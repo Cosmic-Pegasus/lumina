@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
+import { recordLastActivity } from '../utils/resumeActivity';
 import {
     ChevronLeft, ChevronRight, Clock, BookOpen,
     Lightbulb, Eye, EyeOff, Brain, Check, X,
@@ -656,6 +657,12 @@ const UnseenPassageViewer = () => {
                     const gen = data.find(d => d.mode === 'generation');
                     const mins = gen?.passage_meta?.recommended_time_mins || 25;
                     setTimeLeft(mins * 60);
+                    recordLastActivity({
+                        path: `/subjects/english/unseen/passage/${passageId}`,
+                        title: gen?.title || `Passage ${passageId}`,
+                        section: 'Unseen Reading',
+                        detail: `Passage ${passageId} of 5`,
+                    });
                 }
             } catch (err) {
                 console.error('Failed to load passage', err);

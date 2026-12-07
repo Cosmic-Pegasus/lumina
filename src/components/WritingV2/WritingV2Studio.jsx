@@ -8,9 +8,10 @@ import {
   ListChecks,
   Sun,
   Moon,
-  BookOpen,
   PenTool,
 } from 'lucide-react';
+import { recordLastActivity } from '../../utils/resumeActivity';
+import LevelUnlockOverlay from '../EnglishV2/components/LevelUnlockOverlay';
 import {
   normalizeWritingV2,
   buildWritingPath,
@@ -21,7 +22,6 @@ import {
 } from './writingV2Utils';
 import WritingOnboarding from './views/WritingOnboarding';
 import WritingStepView from './views/WritingStepView';
-import WritingFullGuideView from './views/WritingFullGuideView';
 import { WritingJourneyRail, MobileWritingSheet } from './components/WritingJourneyRail';
 import QuickRecapModal from './components/QuickRecapModal';
 import './writingV2.css';
@@ -39,17 +39,16 @@ export default function WritingV2Studio({ rawData, skillId }) {
   });
 
   const [progress, setProgress] = useState(() => loadWritingProgress(unitKey));
-  const [viewMode, setViewMode] = useState('guided'); // 'guided' | 'library'
   const [showOnboarding, setShowOnboarding] = useState(() => !loadWritingProgress(unitKey).tier);
   const [mobileSheetOpen, setMobileSheetOpen] = useState(false);
   const [recapOpen, setRecapOpen] = useState(false);
+  const [unlockEvent, setUnlockEvent] = useState(null);
 
   // Sync when unit changes
   useEffect(() => {
     const loaded = loadWritingProgress(unitKey);
     setProgress(loaded);
     setShowOnboarding(!loaded.tier);
-    setViewMode('guided');
   }, [unitKey]);
 
   const activeTier = progress.tier || 'weak';
@@ -57,6 +56,19 @@ export default function WritingV2Studio({ rawData, skillId }) {
   const path = useMemo(() => buildWritingPath(data, activeTier), [data, activeTier]);
   const safeIndex = Math.min(Math.max(0, progress.stepIndex || 0), Math.max(0, path.steps.length - 1));
   const currentStep = path.steps[safeIndex];
+
+  useEffect(() => {
+    if (!data?.meta?.unit_title) return;
+    const tierProfile = WRITING_TIER_PROFILES[activeTier];
+    recordLastActivity({
+      path: `/subjects/english/writing/${skillId}`,
+      title: data.meta.unit_title,
+      section: 'Writing Study',
+      detail: showOnboarding
+        ? `${data.meta.board_question_slot || 'Section B'} · Writing Studio`
+        : `${tierProfile?.shortName || 'Level 1'} · Step ${safeIndex + 1} of ${path.steps.length}`,
+    });
+  }, [data, skillId, activeTier, safeIndex, path.steps.length, showOnboarding]);
 
   const updateProgress = (updater) => {
     setProgress((prev) => {
@@ -87,12 +99,12 @@ export default function WritingV2Studio({ rawData, skillId }) {
       stepIndex: 0,
     }));
     setShowOnboarding(false);
-    setViewMode('guided');
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   const handleUpgradeTier = (targetTier) => {
     const targetLevel = WRITING_TIER_PROFILES[targetTier]?.levelNum || 2;
+    const targetProfile = WRITING_TIER_PROFILES[targetTier];
     const newPath = buildWritingPath(data, targetTier);
     const firstNewIdx = newPath.steps.findIndex((s) => s.level === targetLevel);
     updateProgress((prev) => ({
@@ -102,7 +114,17 @@ export default function WritingV2Studio({ rawData, skillId }) {
       stepIndex: firstNewIdx >= 0 ? firstNewIdx : prev.stepIndex,
     }));
     setShowOnboarding(false);
-    setViewMode('guided');
+    setUnlockEvent({
+      id: Date.now(),
+      levelNum: targetLevel,
+      title: `Level ${targetLevel} Unlocked`,
+      tierLabel: targetProfile?.name,
+      subtitle:
+        targetLevel === 2
+          ? 'All CBSE question variations, board PYQ models, and the score clinic are now open.'
+          : 'Word-budget plan, phrasing upgrades, and final topper polish are now open.',
+      mode: 'study',
+    });
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
@@ -156,13 +178,6 @@ export default function WritingV2Studio({ rawData, skillId }) {
           isPaper={isPaper}
           onToggleTheme={toggleTheme}
           onSelectTier={handleSelectTier}
-          onOpenLibrary={() => {
-            if (!progress.tier) {
-              updateProgress((prev) => ({ ...prev, tier: 'weak', unlockedLevel: Math.max(prev.unlockedLevel || 1, 1) }));
-            }
-            setShowOnboarding(false);
-            setViewMode('library');
-          }}
           onOpenRecap={() => setRecapOpen(true)}
         />
         <QuickRecapModal open={recapOpen} onClose={() => setRecapOpen(false)} data={data} />
@@ -180,8 +195,8 @@ export default function WritingV2Studio({ rawData, skillId }) {
       <WritingJourneyRail
         meta={data.meta}
         tier={activeTier}
-        mode={viewMode}
-        onChangeMode={setViewMode}
+        mode="guided"
+        onChangeMode={() => {}}
         onChangeLevel={() => setShowOnboarding(true)}
         steps={path.steps}
         stages={path.stages}
@@ -218,15 +233,6 @@ export default function WritingV2Studio({ rawData, skillId }) {
 
             <button
               type="button"
-              className="wr2-ctrl-btn wr2-show-md"
-              onClick={() => setViewMode((m) => (m === 'guided' ? 'library' : 'guided'))}
-            >
-              <BookOpen size={14} />
-              <span>{viewMode === 'guided' ? 'Full Guide' : 'Guided'}</span>
-            </button>
-
-            <button
-              type="button"
               className="wr2-ctrl-btn"
               onClick={toggleTheme}
               aria-label={isPaper ? 'Switch to dark mode' : 'Switch to paper mode'}
@@ -239,27 +245,19 @@ export default function WritingV2Studio({ rawData, skillId }) {
 
         {/* Scrollable Study Canvas */}
         <main className="wr2-canvas">
-          {viewMode === 'library' ? (
-            <WritingFullGuideView
-              data={data}
-              unlockedLevel={unlockedLevel}
-              onUpgradeTier={handleUpgradeTier}
-            />
-          ) : (
-            <WritingStepView
-              step={currentStep}
-              stepIndex={safeIndex}
-              totalSteps={path.steps.length}
-              data={data}
-              isCompleted={completedSet.has(currentStep?.id)}
-              onToggleComplete={handleToggleComplete}
-              onPrev={handlePrevStep}
-              onNext={handleNextStep}
-              tier={activeTier}
-              unlockedLevel={unlockedLevel}
-              onUnlockAndContinue={handleUpgradeTier}
-            />
-          )}
+          <WritingStepView
+            step={currentStep}
+            stepIndex={safeIndex}
+            totalSteps={path.steps.length}
+            data={data}
+            isCompleted={completedSet.has(currentStep?.id)}
+            onToggleComplete={handleToggleComplete}
+            onPrev={handlePrevStep}
+            onNext={handleNextStep}
+            tier={activeTier}
+            unlockedLevel={unlockedLevel}
+            onUnlockAndContinue={handleUpgradeTier}
+          />
         </main>
       </div>
 
@@ -268,7 +266,7 @@ export default function WritingV2Studio({ rawData, skillId }) {
         <button
           type="button"
           className="wr2-mob-btn"
-          disabled={viewMode !== 'guided' || safeIndex === 0}
+          disabled={safeIndex === 0}
           onClick={handlePrevStep}
         >
           <ChevronLeft size={16} />
@@ -295,7 +293,7 @@ export default function WritingV2Studio({ rawData, skillId }) {
           <span>Recap</span>
         </button>
 
-        {viewMode === 'guided' && isLastStep && nextLockedLevel ? (
+        {isLastStep && nextLockedLevel ? (
           <button
             type="button"
             className="wr2-mob-btn is-next"
@@ -309,16 +307,14 @@ export default function WritingV2Studio({ rawData, skillId }) {
             type="button"
             className="wr2-mob-btn is-next"
             onClick={() => {
-              if (viewMode !== 'guided') {
-                setViewMode('guided');
-              } else if (!isLastStep) {
+              if (!isLastStep) {
                 handleNextStep();
               } else {
                 setRecapOpen(true);
               }
             }}
           >
-            <span>{viewMode !== 'guided' ? 'Guided' : isLastStep ? 'Finish' : 'Next'}</span>
+            <span>{isLastStep ? 'Finish' : 'Next'}</span>
             <ChevronRight size={16} />
           </button>
         )}
@@ -330,8 +326,8 @@ export default function WritingV2Studio({ rawData, skillId }) {
         onClose={() => setMobileSheetOpen(false)}
         meta={data.meta}
         tier={activeTier}
-        mode={viewMode}
-        onChangeMode={setViewMode}
+        mode="guided"
+        onChangeMode={() => {}}
         onChangeLevel={() => setShowOnboarding(true)}
         steps={path.steps}
         stages={path.stages}
@@ -344,6 +340,7 @@ export default function WritingV2Studio({ rawData, skillId }) {
 
       {/* 1-Minute Pre-Exam Quick Recap Sheet */}
       <QuickRecapModal open={recapOpen} onClose={() => setRecapOpen(false)} data={data} />
+      <LevelUnlockOverlay unlockEvent={unlockEvent} onDismiss={() => setUnlockEvent(null)} />
     </div>
   );
 }

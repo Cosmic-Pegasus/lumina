@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowLeft, ArrowRight, BookOpen, Zap, PenTool } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Zap, PenTool } from 'lucide-react';
 import { TIER_PROFILES, buildGuidedPath, getTierGoal } from '../guidedCurriculum';
 import ProsePoints from '../components/ProsePoints';
 
@@ -35,16 +35,6 @@ export default function GuidedOnboarding({ data, practiceUrl, onSelectTier, onOp
           >
             <Zap size={14} />
             <span>1-Min Recap</span>
-          </button>
-
-          <button
-            type="button"
-            className="ev2-ctrl-btn"
-            style={{ whiteSpace: 'nowrap' }}
-            onClick={() => onOpenLibrary('overview')}
-          >
-            <BookOpen size={14} />
-            <span>All Notes</span>
           </button>
         </div>
       </div>

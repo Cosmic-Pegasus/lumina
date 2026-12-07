@@ -13,9 +13,12 @@ import {
   Sigma,
   Activity,
   ChevronRight,
+  Play,
+  X,
 } from 'lucide-react';
 import { chapters } from '../data/mockData';
 import { ALL_WRITING_UNITS } from '../components/WritingV2/writingV2Utils';
+import { getLastActivity, LAST_ACTIVITY_EVENT } from '../utils/resumeActivity';
 import Heatwave from '../components/Heatwave';
 import WarpText from '../components/WarpText';
 import RotatingText from '../components/RotatingText';
@@ -91,8 +94,23 @@ export default function LandingPage() {
   const [heroQuery, setHeroQuery] = useState('');
   const [searchFocused, setSearchFocused] = useState(false);
   const [lockedNoteId, setLockedNoteId] = useState(null);
+  const [lastActivity, setLastActivity] = useState(() => getLastActivity());
+  const [resumeHidden, setResumeHidden] = useState(false);
   const searchWrapRef = useRef(null);
   const roadmapSurfaceRef = useRef(null);
+
+  useEffect(() => {
+    const syncActivity = () => setLastActivity(getLastActivity());
+    syncActivity();
+    window.addEventListener(LAST_ACTIVITY_EVENT, syncActivity);
+    window.addEventListener('storage', syncActivity);
+    window.addEventListener('focus', syncActivity);
+    return () => {
+      window.removeEventListener(LAST_ACTIVITY_EVENT, syncActivity);
+      window.removeEventListener('storage', syncActivity);
+      window.removeEventListener('focus', syncActivity);
+    };
+  }, []);
 
   useEffect(() => {
     const handleClickOutside = (e) => {
@@ -540,6 +558,50 @@ export default function LandingPage() {
           </div>
         </div>
       </footer>
+      {/* Floating Continue Where You Left Off Button */}
+      <AnimatePresence>
+        {lastActivity && !resumeHidden && (
+          <motion.div
+            initial={{ opacity: 0, y: 16, scale: 0.96 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: 12, scale: 0.96 }}
+            transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+            className="fixed bottom-4 left-4 right-4 sm:left-auto sm:bottom-6 sm:right-6 z-40 sm:w-[340px]"
+          >
+            <div className="relative flex items-center gap-3 rounded-2xl bg-[#1a1815]/95 backdrop-blur-sm border border-[#dfa44d]/45 hover:border-[#dfa44d] p-3 pr-9 transition-colors">
+              <Link
+                to={lastActivity.path}
+                className="flex items-center gap-3 flex-1 min-w-0 group"
+              >
+                <span className="w-10 h-10 rounded-xl bg-[#dfa44d] text-[#17120b] flex items-center justify-center shrink-0">
+                  <Play size={16} fill="currentColor" />
+                </span>
+                <span className="min-w-0 flex-1 text-left">
+                  <span className="block text-[11px] font-medium text-[#dfa44d] leading-tight mb-0.5">
+                    Continue where you left off
+                  </span>
+                  <span className="block text-sm font-medium text-[#ece7dd] truncate group-hover:text-[#dfa44d] transition-colors">
+                    {lastActivity.title}
+                  </span>
+                  <span className="block text-xs text-[#a69e90] truncate">
+                    {lastActivity.detail || lastActivity.section}
+                  </span>
+                </span>
+                <ArrowRight size={15} className="text-[#dfa44d] shrink-0 group-hover:translate-x-0.5 transition-transform" />
+              </Link>
+
+              <button
+                type="button"
+                onClick={() => setResumeHidden(true)}
+                aria-label="Hide continue prompt"
+                className="absolute top-2 right-2 w-6 h-6 rounded-md text-[#928b7f] hover:text-[#ece7dd] hover:bg-[#26221d] flex items-center justify-center transition-colors cursor-pointer"
+              >
+                <X size={13} />
+              </button>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 }

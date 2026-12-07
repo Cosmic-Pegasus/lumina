@@ -168,28 +168,6 @@ export function WritingJourneyRail({
             {doneInPath}/{steps.length} complete
           </span>
         </div>
-
-        {/* Mode toggle */}
-        <div className="wr2-mode-switch" role="tablist">
-          <button
-            type="button"
-            role="tab"
-            aria-selected={mode === 'guided'}
-            className={`wr2-mode-tab ${mode === 'guided' ? 'is-active' : ''}`}
-            onClick={() => onChangeMode('guided')}
-          >
-            Guided Path
-          </button>
-          <button
-            type="button"
-            role="tab"
-            aria-selected={mode === 'library'}
-            className={`wr2-mode-tab ${mode === 'library' ? 'is-active' : ''}`}
-            onClick={() => onChangeMode('library')}
-          >
-            Full Guide
-          </button>
-        </div>
       </div>
 
       <div className="wr2-sb-scroll">
@@ -259,30 +237,6 @@ export function MobileWritingSheet({
               <X size={18} />
             </button>
           </div>
-        </div>
-
-        {/* Guided vs Full Guide switch inside sheet */}
-        <div className="wr2-sheet-modes">
-          <button
-            type="button"
-            className={`wr2-mode-tab ${mode === 'guided' ? 'is-active' : ''}`}
-            onClick={() => {
-              onChangeMode('guided');
-              onClose();
-            }}
-          >
-            Guided Steps
-          </button>
-          <button
-            type="button"
-            className={`wr2-mode-tab ${mode === 'library' ? 'is-active' : ''}`}
-            onClick={() => {
-              onChangeMode('library');
-              onClose();
-            }}
-          >
-            All Notes (Full Guide)
-          </button>
         </div>
 
         <div className="wr2-sheet-body">

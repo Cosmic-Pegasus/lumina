@@ -19,6 +19,8 @@ import {
   loadPracticeState,
   savePracticeState,
 } from './writingPracticeUtils';
+import { recordLastActivity } from '../../utils/resumeActivity';
+import LevelUnlockOverlay from '../EnglishV2/components/LevelUnlockOverlay';
 import McqDrillCard from './practice/McqDrillCard';
 import MistakeSpotCard from './practice/MistakeSpotCard';
 import PyqPracticeCard from './practice/PyqPracticeCard';
@@ -107,6 +109,7 @@ export default function WritingPracticeEngine() {
   const [practiceState, setPracticeState] = useState(() => loadPracticeState(skillId));
   const [levelFilter, setLevelFilter] = useState('all'); // 'all' | 1 | 2 | 3
   const [mobileSheetOpen, setMobileSheetOpen] = useState(false);
+  const [unlockEvent, setUnlockEvent] = useState(null);
 
   useEffect(() => {
     let cancelled = false;
@@ -143,6 +146,55 @@ export default function WritingPracticeEngine() {
   const currentTask = queue.tasks[safeIndex];
   const studyUrl = `/subjects/english/writing/${skillId}`;
 
+  useEffect(() => {
+    if (!loadState.data?.meta?.unit_title || queue.tasks.length === 0) return;
+    recordLastActivity({
+      path: `/subjects/english/writing/${skillId}/practice`,
+      title: loadState.data.meta.unit_title,
+      section: 'Writing Practice',
+      detail: `Task ${Math.max(1, filteredIndices.indexOf(safeIndex) + 1)} of ${filteredIndices.length}`,
+    });
+  }, [loadState.data, skillId, queue.tasks.length, filteredIndices, safeIndex]);
+
+  const maybeCelebrateLevelUnlock = (prevCompletedList, nextCompletedList) => {
+    const prevSet = new Set(prevCompletedList || []);
+    const nextSet = new Set(nextCompletedList || []);
+    const checkTier = (lvl, nextLvl, tierLabel, subtitle) => {
+      if (!queue.availableLevels.includes(nextLvl)) return false;
+      const lvlTasks = queue.tasks.filter((t) => t.level === lvl);
+      if (!lvlTasks.length) return false;
+      const wasDone = lvlTasks.every((t) => prevSet.has(t.id));
+      const nowDone = lvlTasks.every((t) => nextSet.has(t.id));
+      if (!wasDone && nowDone) {
+        setUnlockEvent({
+          id: Date.now(),
+          levelNum: nextLvl,
+          title: `Level ${nextLvl} Unlocked`,
+          tierLabel,
+          subtitle,
+          mode: 'practice',
+        });
+        return true;
+      }
+      return false;
+    };
+    if (
+      !checkTier(
+        1,
+        2,
+        'Level 2 · Standard Practice',
+        'All Level 1 drills completed — board PYQ & format analysis tasks are now ready.'
+      )
+    ) {
+      checkTier(
+        2,
+        3,
+        'Level 3 · Topper Practice',
+        'All Level 2 drills completed — full topper exam simulation tasks are now ready.'
+      );
+    }
+  };
+
   const updatePracticeState = (updater) => {
     setPracticeState((prev) => {
       const next = typeof updater === 'function' ? updater(prev) : updater;
@@ -165,25 +217,31 @@ export default function WritingPracticeEngine() {
 
   const handleMarkDone = (taskId, forceDone = false) => {
     updatePracticeState((prev) => {
-      const set = new Set(prev.completed || []);
+      const prevList = prev.completed || [];
+      const set = new Set(prevList);
       if (forceDone) set.add(taskId);
       else if (set.has(taskId)) set.delete(taskId);
       else set.add(taskId);
-      return { ...prev, completed: Array.from(set) };
+      const nextList = Array.from(set);
+      maybeCelebrateLevelUnlock(prevList, nextList);
+      return { ...prev, completed: nextList };
     });
   };
 
   const handleSelectMcqChoice = (taskId, choiceKey) => {
     updatePracticeState((prev) => {
+      const prevList = prev.completed || [];
       const nextAnswers = { ...(prev.mcqAnswers || {}) };
-      const set = new Set(prev.completed || []);
+      const set = new Set(prevList);
       if (choiceKey == null) {
         delete nextAnswers[taskId];
       } else {
         nextAnswers[taskId] = choiceKey;
         set.add(taskId);
       }
-      return { ...prev, mcqAnswers: nextAnswers, completed: Array.from(set) };
+      const nextList = Array.from(set);
+      maybeCelebrateLevelUnlock(prevList, nextList);
+      return { ...prev, mcqAnswers: nextAnswers, completed: nextList };
     });
   };
 
@@ -456,6 +514,7 @@ export default function WritingPracticeEngine() {
       </nav>
 
       {/* Mobile Slide-Up Task Sheet */}
+      <LevelUnlockOverlay unlockEvent={unlockEvent} onDismiss={() => setUnlockEvent(null)} />
       {mobileSheetOpen && (
         <div className="wr2-sheet-backdrop" role="dialog" aria-modal="true" aria-label="Practice task selector">
           <div className="wr2-sheet-overlay" onClick={() => setMobileSheetOpen(false)} />

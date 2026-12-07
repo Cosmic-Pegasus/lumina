@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowLeft, ArrowRight, BookOpen, Clock, PenTool, Sun, Moon } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Clock, PenTool, Sun, Moon } from 'lucide-react';
 import { WRITING_TIER_PROFILES, buildWritingPath, getTierGoal } from '../writingV2Utils';
 
 export default function WritingOnboarding({
@@ -8,7 +8,6 @@ export default function WritingOnboarding({
   isPaper,
   onToggleTheme,
   onSelectTier,
-  onOpenLibrary,
   onOpenRecap,
 }) {
   const { meta } = data;
@@ -34,10 +33,6 @@ export default function WritingOnboarding({
           <button type="button" className="wr2-ctrl-btn" onClick={onOpenRecap}>
             <Clock size={14} />
             <span>1-Min Recap</span>
-          </button>
-          <button type="button" className="wr2-ctrl-btn" onClick={onOpenLibrary}>
-            <BookOpen size={14} />
-            <span>Full Guide</span>
           </button>
           <button
             type="button"

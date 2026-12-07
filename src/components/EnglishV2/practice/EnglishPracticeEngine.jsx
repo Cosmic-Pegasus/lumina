@@ -18,6 +18,8 @@ import {
   Lock,
 } from 'lucide-react';
 import '../englishV2.css';
+import { recordLastActivity } from '../../../utils/resumeActivity';
+import LevelUnlockOverlay from '../components/LevelUnlockOverlay';
 import {
   PRACTICE_TIER_PROFILES,
   normalizeEnglishPractice,
@@ -56,6 +58,7 @@ export default function EnglishPracticeEngine({ content, chapterId }) {
   const [paperTheme, setPaperTheme] = useState(Boolean(saved.paperTheme));
   const [zenMode, setZenMode] = useState(false);
   const [mobileDrawerOpen, setMobileDrawerOpen] = useState(false);
+  const [unlockEvent, setUnlockEvent] = useState(null);
 
   const practicePath = useMemo(
     () => buildPracticePath(practiceData, tier || 'weak'),
@@ -65,6 +68,19 @@ export default function EnglishPracticeEngine({ content, chapterId }) {
   const currentTaskIdx = tier ? taskByTier[tier] || 0 : 0;
   const safeTaskIdx = Math.min(Math.max(0, currentTaskIdx), Math.max(0, practicePath.tasks.length - 1));
   const activeTask = practicePath.tasks[safeTaskIdx];
+
+  useEffect(() => {
+    if (!practiceData?.meta?.chapter_title) return;
+    const tierInfo = tier ? PRACTICE_TIER_PROFILES[tier] : null;
+    recordLastActivity({
+      path: `/subjects/english/chapters/${chapterId}/practice${tier ? `?level=${tier}` : ''}`,
+      title: practiceData.meta.chapter_title,
+      section: 'Literature Practice',
+      detail: tierInfo
+        ? `${tierInfo.shortName} · Task ${safeTaskIdx + 1} of ${practicePath.tasks.length}`
+        : `${practiceData.meta.book || 'English'} · Practice Arena`,
+    });
+  }, [practiceData, chapterId, tier, safeTaskIdx, practicePath.tasks.length]);
 
   useEffect(() => {
     try {
@@ -84,6 +100,19 @@ export default function EnglishPracticeEngine({ content, chapterId }) {
       // Ignore quota errors
     }
   }, [storageKey, tier, taskByTier, completedTasks, mcqAnswers, extractStates, subjectiveStates, paperTheme]);
+
+  useEffect(() => {
+    if (!practiceData?.meta?.chapter_title) return;
+    const tierInfo = tier ? PRACTICE_TIER_PROFILES[tier] : null;
+    recordLastActivity({
+      path: `/subjects/english/chapters/${chapterId}/practice${tier ? `?level=${tier}` : ''}`,
+      title: practiceData.meta.chapter_title,
+      section: 'Literature Practice',
+      detail: tierInfo
+        ? `${tierInfo.shortName} · Task ${safeTaskIdx + 1} of ${practicePath.tasks.length}`
+        : `${practiceData.meta.book || 'English'} · Practice Arena`,
+    });
+  }, [practiceData, chapterId, tier, safeTaskIdx, practicePath.tasks.length]);
 
   useEffect(() => {
     const onKey = (e) => {
@@ -122,12 +151,26 @@ export default function EnglishPracticeEngine({ content, chapterId }) {
       setCompletedTasks((prev) => [...prev, activeTask.id]);
     }
     const nextPath = buildPracticePath(practiceData, nextTierId);
+    const nextProfile = PRACTICE_TIER_PROFILES[nextTierId];
     const startAt = nextPath.levelStartIndex?.[nextTierId];
     setTier(nextTierId);
     setTaskByTier((prev) => ({
       ...prev,
       [nextTierId]: typeof startAt === 'number' && startAt >= 0 ? startAt : 0,
     }));
+    if (nextProfile) {
+      setUnlockEvent({
+        id: Date.now(),
+        levelNum: nextProfile.levelNum,
+        title: `Level ${nextProfile.levelNum} Unlocked`,
+        tierLabel: nextProfile.name,
+        subtitle:
+          nextProfile.levelNum === 2
+            ? 'Guided 4-mark extract drills and board-style PYQs are now unlocked.'
+            : '5-mark cross-chapter synthesis and topper essay drills are now unlocked.',
+        mode: 'practice',
+      });
+    }
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
@@ -555,6 +598,8 @@ export default function EnglishPracticeEngine({ content, chapterId }) {
         progressPct={pct}
         onReset={handleResetProgress}
       />
+
+      <LevelUnlockOverlay unlockEvent={unlockEvent} onDismiss={() => setUnlockEvent(null)} />
     </div>
   );
 }
