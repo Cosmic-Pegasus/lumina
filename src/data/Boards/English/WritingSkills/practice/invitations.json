@@ -1,0 +1,751 @@
+[
+    {
+  "schema_version": "writing-practice-1.0",
+  "unit_id": "LUMINA-ENG12-WRITING-02",
+  "batch": {
+    "number": 1,
+    "total": 3,
+    "level": "weak",
+    "is_final": false
+  },
+  "meta": {
+    "unit_title": "Invitations (Card and Letters)",
+    "board_question_slot": "Q4",
+    "marks_total": 4,
+    "word_limit": "~50 words",
+    "syllabus_cycle": "2026-27"
+  },
+  "level_1_weak": {
+    "goal": "Lock the invitation formats fast and practice 2 simple board questions without wasting time.",
+    "quick_mcqs": [
+      {
+        "q_id": "W-MCQ-1",
+        "question": "Which type of invitation must always be put inside a box?",
+        "options": [
+          "A. Formal printed invitation card",
+          "B. Formal invitation letter to a Chief Guest",
+          "C. Informal invitation letter to a friend",
+          "D. All three invitation types"
+        ],
+        "correct_option": "A",
+        "why_correct": "Only a formal printed invitation card goes inside a box; formal and informal invitation letters are written without a box."
+      },
+      {
+        "q_id": "W-MCQ-2",
+        "question": "Which grammatical person is used in a formal printed invitation card?",
+        "options": [
+          "A. First person (I / We)",
+          "B. Second person (You)",
+          "C. Third person (Mr. Sharma requests...)",
+          "D. A mix of first and third person"
+        ],
+        "correct_option": "C",
+        "why_correct": "A formal printed card is always written in the third person, with no 'I', 'We', or 'You'."
+      },
+      {
+        "q_id": "W-MCQ-3",
+        "question": "Your school wants to invite a famous author as Chief Guest for Annual Day. Which format should you write?",
+        "options": [
+          "A. Formal printed invitation card",
+          "B. Formal invitation letter",
+          "C. Informal invitation letter",
+          "D. School notice in a box"
+        ],
+        "correct_option": "B",
+        "why_correct": "A personal invite to one VIP like a Chief Guest, Judge, or Speaker is always a formal letter, not a printed card."
+      },
+      {
+        "q_id": "W-MCQ-4",
+        "question": "Which item should you never include in an informal invitation letter?",
+        "options": [
+          "A. Sender's address at the top left",
+          "B. Date in expanded form",
+          "C. Receiver's address and Subject line",
+          "D. Friendly closing like Yours lovingly"
+        ],
+        "correct_option": "C",
+        "why_correct": "Informal invitation letters never use a receiver's address or Subject line; those belong only to formal letters."
+      }
+    ],
+    "guided_pyqs": [
+      {
+        "q_id": "W-PYQ-1",
+        "sub_type": "Formal Printed Card",
+        "source": "pyq",
+        "pyq_ref": "2025 Set 1/1/1 Q4(a)",
+        "question_prompt": "You are Mr. Abhishek Sharma. You are planning to celebrate your parents' 50th wedding anniversary in a grand manner. Draft a formal invitation card for your friends and relatives. Mention all necessary details. (50 words)",
+        "cues_to_cover": [
+          "Host name: Mr. Abhishek Sharma",
+          "Occasion: Parents' 50th wedding anniversary",
+          "Day, expanded date, and time",
+          "Venue name and city",
+          "RSVP with name and phone number at bottom left"
+        ],
+        "quick_plan": "Draw a box and centre-align the main lines in third person. Put host, invite line, event title, parents' names, day/date/time, venue, and finish with RSVP on the bottom left.",
+        "model_answer": {
+          "in_box": true,
+          "body_word_count": 52,
+          "blocks": [
+            {
+              "align": "center",
+              "style": "bold",
+              "text": "Mr. Abhishek Sharma"
+            },
+            {
+              "align": "center",
+              "style": "normal",
+              "text": "requests the gracious presence of friends and relatives at the"
+            },
+            {
+              "align": "center",
+              "style": "uppercase",
+              "text": "50TH WEDDING ANNIVERSARY"
+            },
+            {
+              "align": "center",
+              "style": "normal",
+              "text": "of his parents, Mr. Rajesh Sharma and Mrs. Sunita Sharma"
+            },
+            {
+              "align": "center",
+              "style": "bold",
+              "text": "on Saturday, 15 August 2026 at 7:00 p.m."
+            },
+            {
+              "align": "center",
+              "style": "normal",
+              "text": "at Grand Orchid Hall, Civil Lines, Jaipur"
+            },
+            {
+              "align": "center",
+              "style": "normal",
+              "text": "followed by dinner and live music."
+            },
+            {
+              "align": "left",
+              "style": "bold",
+              "text": "RSVP"
+            },
+            {
+              "align": "left",
+              "style": "normal",
+              "text": "Abhishek Sharma"
+            },
+            {
+              "align": "left",
+              "style": "normal",
+              "text": "Phone: 98100XXXXX"
+            }
+          ],
+          "table": null
+        },
+        "self_check_rubric": [
+          {
+            "part": "Format",
+            "marks": 1,
+            "check": "Is the card inside a box, centre-aligned, written in third person, with RSVP on the bottom left?"
+          },
+          {
+            "part": "Content",
+            "marks": 2,
+            "check": "Did you include the host, parents' 50th anniversary, day, expanded date, time, venue, and contact details?"
+          },
+          {
+            "part": "Spelling and Grammar",
+            "marks": 1,
+            "check": "Are spelling, punctuation, and grammar accurate within the 50-word limit?"
+          }
+        ]
+      },
+      {
+        "q_id": "W-PYQ-2",
+        "sub_type": "Informal Invitation Letter",
+        "source": "pyq",
+        "pyq_ref": "2026 Set 1/4/1 Q4(a)",
+        "question_prompt": "You are Sonam/Sushil of 26, R.J. Nagar, Laketown. You have got a job as a software engineer in a company in London. Before leaving for London, you would like to throw a party for your friends. Write an informal invitation, inviting your friends to the party. (50 words)",
+        "cues_to_cover": [
+          "Sender's address: 26, R.J. Nagar, Laketown",
+          "Good news: Software engineer job in London",
+          "Event: Farewell party for friends",
+          "Day, expanded date, time, and venue",
+          "Warm closing with Sonam or Sushil"
+        ],
+        "quick_plan": "Skip the box, receiver's address, and subject line. Write sender's address, expanded date, 'Dear Friends,', a warm 50-word invite with party details, and sign off with 'Yours lovingly,' and your name.",
+        "model_answer": {
+          "in_box": false,
+          "body_word_count": 52,
+          "blocks": [
+            {
+              "align": "left",
+              "style": "normal",
+              "text": "26, R.J. Nagar"
+            },
+            {
+              "align": "left",
+              "style": "normal",
+              "text": "Laketown"
+            },
+            {
+              "align": "left",
+              "style": "normal",
+              "text": "12 August 2026"
+            },
+            {
+              "align": "left",
+              "style": "normal",
+              "text": "Dear Friends,"
+            },
+            {
+              "align": "left",
+              "style": "normal",
+              "text": "I am thrilled to share that I have got a software engineer job in London. Before leaving, I am hosting a farewell party to celebrate with all of you. Please join me on Saturday, 22 August 2026 at 7:00 p.m. at my residence for dinner and music. Looking forward to seeing you!"
+            },
+            {
+              "align": "left",
+              "style": "normal",
+              "text": "Yours lovingly,"
+            },
+            {
+              "align": "left",
+              "style": "normal",
+              "text": "Sonam"
+            }
+          ],
+          "table": null
+        },
+        "self_check_rubric": [
+          {
+            "part": "Format",
+            "marks": 1,
+            "check": "Did you write sender's address, expanded date, friendly salutation, and informal closing with no box, receiver's address, or subject line?"
+          },
+          {
+            "part": "Content",
+            "marks": 2,
+            "check": "Did you share the London job news and state the farewell party, day, expanded date, time, and venue in a warm tone?"
+          },
+          {
+            "part": "Spelling and Grammar",
+            "marks": 1,
+            "check": "Are spelling, punctuation, and grammar accurate within the 50-word body limit?"
+          }
+        ]
+      }
+    ]
+  }
+},
+{
+  "schema_version": "writing-practice-1.0",
+  "unit_id": "LUMINA-ENG12-WRITING-02",
+  "batch": {
+    "number": 2,
+    "total": 3,
+    "level": "moderate",
+    "is_final": false
+  },
+  "level_2_moderate": {
+    "goal": "Catch mark-losing mistakes fast and master every board invitation type.",
+    "spot_the_mistake": [
+      {
+        "q_id": "M-FIX-1",
+        "title": "First Person in Card",
+        "flawed_snippet": "Dear Friends,\nWe cordially invite you to our school's Annual Exhibition on 14th August, 2026 at 10 a.m. in the School Hall.\nYours lovingly,\nPrincipal",
+        "question": "What is wrong in this formal printed invitation card and how many marks will be cut?",
+        "whats_wrong": "A formal printed card must be inside a box, centre-aligned, and written in third person without 'Dear Friends', 'We', 'you', or 'Yours lovingly'. It also misses RSVP and uses '14th August, 2026' instead of the expanded date '14 August 2026'.",
+        "marks_lost": "-1 Format",
+        "fixed_snippet": "The Principal, Staff, and Students of\nSunrise Public School\ncordially invite parents and guests to the\nANNUAL EXHIBITION\non Friday, 14 August 2026 at 10:00 a.m.\nin the School Hall.\nRSVP: School Office (011-2456XXXX)"
+      },
+      {
+        "q_id": "M-FIX-2",
+        "title": "Formal Letter Format Errors",
+        "flawed_snippet": "Tyagraj Public School, Surya Nagar\n20th September, 2026\nThe Education Minister, New Delhi\nDear Sir,\nWe invite you to be Chief Guest at our Annual Day on 5 October 2026.\nYours lovingly,\nSaurabh Trehan",
+        "question": "Spot the format errors in this formal invitation letter and state the marks cut.",
+        "whats_wrong": "The letter misses a Subject line, writes the date as '20th September, 2026' instead of '20 September 2026', and uses the informal closing 'Yours lovingly' instead of 'Yours truly' with the sender's designation.",
+        "marks_lost": "-0.5 Format",
+        "fixed_snippet": "Tyagraj Public School, Surya Nagar\n20 September 2026\nThe Education Minister, New Delhi\nSubject: Invitation to be Chief Guest at Annual Day\nSir,\n...\nYours truly,\nSaurabh Trehan (Principal)"
+      }
+    ],
+    "board_pyqs": [
+      {
+        "q_id": "M-PYQ-1",
+        "sub_type": "Formal Letter to VIP",
+        "source": "pyq",
+        "pyq_ref": "2024 Set 1/1/2 Q4(a)",
+        "question_prompt": "Write a formal invitation letter inviting Shri Saras Rathore, the Education Minister to be the Chief Guest at your high school's annual day celebrations. Include details of the event such as date and time, cultural events, etc. You are Savitri/Saurabh Trehan, Principal, Tyagraj Public School, Surya Nagar. (50 words)",
+        "cues_to_cover": [
+          "Sender's address: Tyagraj Public School, Surya Nagar",
+          "Receiver: Shri Saras Rathore, Hon'ble Education Minister",
+          "Clear Subject line for Annual Day invitation",
+          "Day, expanded date, time, venue, and cultural events",
+          "Polite request for confirmation and sign-off as Principal"
+        ],
+        "model_answer": {
+          "in_box": false,
+          "body_word_count": 51,
+          "blocks": [
+            {
+              "align": "left",
+              "style": "normal",
+              "text": "Tyagraj Public School"
+            },
+            {
+              "align": "left",
+              "style": "normal",
+              "text": "Surya Nagar"
+            },
+            {
+              "align": "left",
+              "style": "normal",
+              "text": "10 October 2026"
+            },
+            {
+              "align": "left",
+              "style": "normal",
+              "text": "Shri Saras Rathore"
+            },
+            {
+              "align": "left",
+              "style": "normal",
+              "text": "Hon'ble Education Minister"
+            },
+            {
+              "align": "left",
+              "style": "normal",
+              "text": "Ministry of Education, New Delhi"
+            },
+            {
+              "align": "left",
+              "style": "bold",
+              "text": "Subject: Invitation to be Chief Guest at Annual Day"
+            },
+            {
+              "align": "left",
+              "style": "normal",
+              "text": "Sir,"
+            },
+            {
+              "align": "left",
+              "style": "normal",
+              "text": "Tyagraj Public School is celebrating its Annual Day on Saturday, 24 October 2026 at 5:00 p.m. in the School Auditorium. The evening features classical dance, a short play, and the prize distribution ceremony. It would be a great honour if you grace the occasion as Chief Guest. Kindly confirm your availability."
+            },
+            {
+              "align": "left",
+              "style": "normal",
+              "text": "Yours truly,"
+            },
+            {
+              "align": "left",
+              "style": "normal",
+              "text": "Saurabh Trehan"
+            },
+            {
+              "align": "left",
+              "style": "normal",
+              "text": "Principal"
+            }
+          ],
+          "table": null
+        },
+        "self_check_rubric": [
+          {
+            "part": "Format",
+            "marks": 1,
+            "check": "Did you include sender's address, expanded date, receiver's address, Subject, salutation, and 'Yours truly' with designation, with no box?"
+          },
+          {
+            "part": "Content",
+            "marks": 2,
+            "check": "Did you invite Shri Saras Rathore as Chief Guest and state the Annual Day date, time, venue, cultural events, and confirmation request?"
+          },
+          {
+            "part": "Spelling and Grammar",
+            "marks": 1,
+            "check": "Are spelling, punctuation, and formal grammar accurate within the 50-word body limit?"
+          }
+        ]
+      },
+      {
+        "q_id": "M-PYQ-2",
+        "sub_type": "School Event Card",
+        "source": "pyq",
+        "pyq_ref": "2025 Set 1/2/1 Q4(a)",
+        "question_prompt": "Draft an invitation card on behalf of the Principal of J.B. Bhatia Public School for the launch of 'Yoga for Life' programme in the school. Mention a compelling highlight of the programme along with other necessary details. (50 words)",
+        "cues_to_cover": [
+          "Host: The Principal, Staff, and Students of J.B. Bhatia Public School",
+          "Event: Launch of 'Yoga for Life' programme",
+          "One compelling highlight of the programme",
+          "Day, expanded date, time, and school venue",
+          "RSVP with contact details at bottom left"
+        ],
+        "model_answer": {
+          "in_box": true,
+          "body_word_count": 50,
+          "blocks": [
+            {
+              "align": "center",
+              "style": "bold",
+              "text": "The Principal, Staff, and Students of"
+            },
+            {
+              "align": "center",
+              "style": "uppercase",
+              "text": "J.B. BHATIA PUBLIC SCHOOL"
+            },
+            {
+              "align": "center",
+              "style": "normal",
+              "text": "cordially invite parents and guests to the launch of"
+            },
+            {
+              "align": "center",
+              "style": "uppercase",
+              "text": "YOGA FOR LIFE PROGRAMME"
+            },
+            {
+              "align": "center",
+              "style": "bold",
+              "text": "on Sunday, 21 June 2026 at 8:00 a.m."
+            },
+            {
+              "align": "center",
+              "style": "normal",
+              "text": "at the School Sports Ground."
+            },
+            {
+              "align": "center",
+              "style": "normal",
+              "text": "Highlight: Live wellness session by Yoga Guru Acharya Dev."
+            },
+            {
+              "align": "left",
+              "style": "bold",
+              "text": "RSVP"
+            },
+            {
+              "align": "left",
+              "style": "normal",
+              "text": "School Office"
+            },
+            {
+              "align": "left",
+              "style": "normal",
+              "text": "Phone: 011-2654XXXX"
+            }
+          ],
+          "table": null
+        },
+        "self_check_rubric": [
+          {
+            "part": "Format",
+            "marks": 1,
+            "check": "Is the card inside a box, centre-aligned, written in third person, with RSVP at the bottom left?"
+          },
+          {
+            "part": "Content",
+            "marks": 2,
+            "check": "Did you include the school name, 'Yoga for Life' launch, a compelling highlight, day, expanded date, time, venue, and RSVP?"
+          },
+          {
+            "part": "Spelling and Grammar",
+            "marks": 1,
+            "check": "Are spelling, punctuation, and grammar accurate within the 50-word limit?"
+          }
+        ]
+      },
+      {
+        "q_id": "M-PYQ-3",
+        "sub_type": "Informal Family Letter",
+        "source": "pyq",
+        "pyq_ref": "2024 Set 1/4/1 Q4(a)",
+        "question_prompt": "You are Mr. Srikanth Sharma. You have recently built a new house in the hills of Uttarakhand. Draft a letter inviting your brother and his family to spend a few days with you in your new home. Include relevant details. (50 words)",
+        "cues_to_cover": [
+          "Sender's address in Uttarakhand and expanded date",
+          "Warm salutation to brother",
+          "News of the newly built house in the hills",
+          "Suggested dates and duration of stay",
+          "Friendly closing signed as Srikanth"
+        ],
+        "model_answer": {
+          "in_box": false,
+          "body_word_count": 51,
+          "blocks": [
+            {
+              "align": "left",
+              "style": "normal",
+              "text": "12, Pine View Cottage"
+            },
+            {
+              "align": "left",
+              "style": "normal",
+              "text": "Nainital, Uttarakhand"
+            },
+            {
+              "align": "left",
+              "style": "normal",
+              "text": "5 May 2026"
+            },
+            {
+              "align": "left",
+              "style": "normal",
+              "text": "Dear Ramesh,"
+            },
+            {
+              "align": "left",
+              "style": "normal",
+              "text": "I am delighted to share that our new house in Nainital is finally ready. I warmly invite you and your family to spend a week with us from 18 May to 24 May 2026. Enjoy the cool hill weather, peaceful valley views, and fresh mountain air. Please confirm your arrival soon."
+            },
+            {
+              "align": "left",
+              "style": "normal",
+              "text": "Yours affectionately,"
+            },
+            {
+              "align": "left",
+              "style": "normal",
+              "text": "Srikanth"
+            }
+          ],
+          "table": null
+        },
+        "self_check_rubric": [
+          {
+            "part": "Format",
+            "marks": 1,
+            "check": "Did you include sender's address, expanded date, friendly salutation, and informal closing without a box, receiver's address, or Subject?"
+          },
+          {
+            "part": "Content",
+            "marks": 2,
+            "check": "Did you mention the new Uttarakhand home, invite your brother and family, and specify dates, duration, and hill appeal?"
+          },
+          {
+            "part": "Spelling and Grammar",
+            "marks": 1,
+            "check": "Are spelling, punctuation, and grammar accurate within the 50-word body limit?"
+          }
+        ]
+      }
+    ]
+  }
+},
+{
+  "schema_version": "writing-practice-1.0",
+  "unit_id": "LUMINA-ENG12-WRITING-02",
+  "batch": {
+    "number": 3,
+    "total": 3,
+    "level": "topper",
+    "is_final": true
+  },
+  "level_3_topper": {
+    "goal": "Crack tricky invitation prompts cleanly and lock full marks with zero deductions.",
+    "tricky_pyqs": [
+      {
+        "q_id": "T-PYQ-1",
+        "sub_type": "Fundraising Event Card",
+        "source": "pyq",
+        "pyq_ref": "2025 Set 1/5/1 Q4(a)",
+        "question_prompt": "You are Rubaya/Roopesh Khan, the Principal of St. Rose School, Bhagirath Lane, Uttarbagh. You want to add a new wing to your school building. Write a formal invitation inviting guests to a cultural evening aimed at raising funds. Mention a compelling highlight of the programme along with other necessary details. (50 words)",
+        "cues_to_cover": [
+          "Host: The Principal, Staff, and Students of St. Rose School, Uttarbagh",
+          "Event and cause: Fundraising cultural evening for a new school wing",
+          "One compelling programme highlight",
+          "Day, expanded date, time, and Bhagirath Lane venue",
+          "RSVP with Rubaya/Roopesh Khan, Principal, and phone number"
+        ],
+        "common_trap": "Because the prompt names the Principal, many students write a first-person formal letter instead of a third-person printed card in a box, or forget the fundraising cause.",
+        "model_answer": {
+          "in_box": true,
+          "body_word_count": 51,
+          "blocks": [
+            {
+              "align": "center",
+              "style": "bold",
+              "text": "The Principal, Staff, and Students of"
+            },
+            {
+              "align": "center",
+              "style": "uppercase",
+              "text": "ST. ROSE SCHOOL, UTTARBAGH"
+            },
+            {
+              "align": "center",
+              "style": "normal",
+              "text": "cordially invite guests to a"
+            },
+            {
+              "align": "center",
+              "style": "uppercase",
+              "text": "FUNDRAISING CULTURAL EVENING"
+            },
+            {
+              "align": "center",
+              "style": "normal",
+              "text": "to raise funds for a new wing"
+            },
+            {
+              "align": "center",
+              "style": "bold",
+              "text": "on Saturday, 14 November 2026 at 6:00 p.m."
+            },
+            {
+              "align": "center",
+              "style": "normal",
+              "text": "at School Auditorium, Bhagirath Lane."
+            },
+            {
+              "align": "center",
+              "style": "normal",
+              "text": "Highlight: Live folk music and student theatre."
+            },
+            {
+              "align": "left",
+              "style": "bold",
+              "text": "RSVP"
+            },
+            {
+              "align": "left",
+              "style": "normal",
+              "text": "Rubaya Khan, Principal"
+            },
+            {
+              "align": "left",
+              "style": "normal",
+              "text": "Phone: 98110XXXXX"
+            }
+          ],
+          "table": null
+        },
+        "self_check_rubric": [
+          {
+            "part": "Format",
+            "marks": 1,
+            "check": "Is it a third-person printed card inside a box, centre-aligned, with RSVP on the bottom left?"
+          },
+          {
+            "part": "Content",
+            "marks": 2,
+            "check": "Did you include the school name, fundraising purpose for the new wing, a compelling highlight, day, expanded date, time, Bhagirath Lane venue, and Principal's name in RSVP?"
+          },
+          {
+            "part": "Spelling and Grammar",
+            "marks": 1,
+            "check": "Are spelling, punctuation, and third-person grammar accurate within the 50-word limit?"
+          }
+        ],
+        "topper_tip": "Whenever a formal invitation targets general guests, choose a boxed third-person card and place the named sender under RSVP. Naming the exact cause and highlight in one tight line locks full Content marks."
+      },
+      {
+        "q_id": "T-PYQ-2",
+        "sub_type": "Virtual Event Letter",
+        "source": "pyq",
+        "pyq_ref": "2026 Set 1/1/3 Q4(a)",
+        "question_prompt": "Draft a formal invitation letter from Reeva Shah / Riyaan Sharma, Head, National Youth Advisory Panel, inviting young changemakers from Nathan College, to attend a global virtual event, 'Voices of Tomorrow : Youth for Change' organised by the UN Youth Forum. Mention a compelling highlight of the programme along with other necessary details. (50 words)",
+        "cues_to_cover": [
+          "Sender: National Youth Advisory Panel and expanded date",
+          "Receiver: Youth club or student coordinator at Nathan College",
+          "Subject line naming 'Voices of Tomorrow: Youth for Change'",
+          "Organiser (UN Youth Forum), day, expanded date, time with IST, virtual platform, and registration link",
+          "One compelling highlight and formal closing with Reeva Shah or Riyaan Sharma and designation"
+        ],
+        "common_trap": "Students often invent a physical auditorium for a virtual event, skip the time zone or online platform, or put this formal letter inside a box.",
+        "model_answer": {
+          "in_box": false,
+          "body_word_count": 52,
+          "blocks": [
+            {
+              "align": "left",
+              "style": "normal",
+              "text": "National Youth Advisory Panel"
+            },
+            {
+              "align": "left",
+              "style": "normal",
+              "text": "New Delhi"
+            },
+            {
+              "align": "left",
+              "style": "normal",
+              "text": "18 September 2026"
+            },
+            {
+              "align": "left",
+              "style": "normal",
+              "text": "The Coordinator, Youth Changemakers Club"
+            },
+            {
+              "align": "left",
+              "style": "normal",
+              "text": "Nathan College"
+            },
+            {
+              "align": "left",
+              "style": "normal",
+              "text": "Mumbai"
+            },
+            {
+              "align": "left",
+              "style": "bold",
+              "text": "Subject: Invitation to 'Voices of Tomorrow: Youth for Change'"
+            },
+            {
+              "align": "left",
+              "style": "normal",
+              "text": "Sir/Madam,"
+            },
+            {
+              "align": "left",
+              "style": "normal",
+              "text": "The National Youth Advisory Panel invites young changemakers of Nathan College to the global virtual event, 'Voices of Tomorrow: Youth for Change', organised by the UN Youth Forum on Saturday, 3 October 2026 at 5:00 p.m. IST on Zoom. The key highlight is a live Q&A with climate leaders. Register at unyouth.org."
+            },
+            {
+              "align": "left",
+              "style": "normal",
+              "text": "Yours truly,"
+            },
+            {
+              "align": "left",
+              "style": "normal",
+              "text": "Reeva Shah"
+            },
+            {
+              "align": "left",
+              "style": "normal",
+              "text": "Head, National Youth Advisory Panel"
+            }
+          ],
+          "table": null
+        },
+        "self_check_rubric": [
+          {
+            "part": "Format",
+            "marks": 1,
+            "check": "Did you include sender's address, expanded date, receiver's address, Subject, salutation, and 'Yours truly' with designation, without drawing a box?"
+          },
+          {
+            "part": "Content",
+            "marks": 2,
+            "check": "Did you include the exact event title, UN Youth Forum, day, expanded date, IST time, online platform, registration link, and a compelling highlight?"
+          },
+          {
+            "part": "Spelling and Grammar",
+            "marks": 1,
+            "check": "Are spelling, punctuation, and formal grammar accurate within the 50-word body limit?"
+          }
+        ],
+        "topper_tip": "For global virtual events, replace a physical hall with the online platform, time zone (IST), and a short registration link. That proves you read every word of the prompt."
+      }
+    ]
+  },
+  "qa_audit": {
+    "qa_status": "verified",
+    "exact_counts_met": true,
+    "all_word_counts_verified": true,
+    "rubric_marks_match_total": true,
+    "all_sub_formats_covered": true,
+    "zero_duplicate_prompts": true,
+    "simple_language_verified": true,
+    "audit_notes": "All 13 items complete across 3 batches (4 quick MCQs, 2 guided PYQs, 2 mistake drills, 3 board PYQs, 2 tricky PYQs). All 7 prompts are distinct real CBSE PYQs (2024-2026) covering 3 Formal Printed Cards, 2 Formal Invitation Letters, and 2 Informal Invitation Letters. All body word counts fall within 50-52 words, all dates are expanded, and every rubric totals 4 marks."
+  }
+}
+]

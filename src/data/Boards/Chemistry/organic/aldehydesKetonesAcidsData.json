@@ -1,0 +1,2509 @@
+{
+  "chapterMeta": {
+    "weightageMarks": 8,
+    "survivalSummary": "Command the 9 named reactions (Rosenmund, Stephen, Etard, Gattermann-Koch, Clemmensen, Wolff-Kishner, Aldol, Cannizzaro, HVZ), 4 distinguishing tests (Tollens, Fehling, Iodoform, NaHCO3), and 0.5m+0.5m Give Reasons.",
+    "masterySummary": "Master reagent chemoselectivity (NaBH4 vs LiAlH4 vs B2H6 vs DIBAL-H), acid/base substrate clashes (Clemmensen vs Wolff-Kishner), polyfunctional IUPAC locant traps, and Semicarbazide lone-pair resonance locks."
+  },
+  "structureVault": [
+    {
+      "id": "mol-formaldehyde",
+      "tier": "survival",
+      "vaultCategory": "Trivial Bosses",
+      "commonName": "Formaldehyde",
+      "iupacName": "Methanal",
+      "functionalClass": "Aliphatic Aldehyde",
+      "smiles": "C=O",
+      "svgTemplate": "aliphatic-carbonyl",
+      "colorAnatomy": {
+        "skeletonSlateGrey": "None (single-carbon parent chain)",
+        "principalElectricBlue": "Carbonyl group C=O at C1 (sp2 planar, 120 deg)",
+        "reactiveAmberCrimson": "Two flanking H atoms (zero +I effect, zero steric hindrance; 0 alpha-H)"
+      },
+      "locantAnchors": [
+        {
+          "atomNumber": 1,
+          "label": "C1 [Principal Aldehyde Carbon]"
+        }
+      ],
+      "specialVisualCallout": "Highlight 0 alpha-carbons -> Undergoes Cannizzaro reaction with conc. NaOH; highest nucleophilic addition reactivity.",
+      "examTrigger": "Reacts with Grignard reagent (RMgX / H3O+) to yield Primary (1 deg) Alcohols; undergoes Cannizzaro disproportionation."
+    },
+    {
+      "id": "mol-acetaldehyde",
+      "tier": "survival",
+      "vaultCategory": "Trivial Bosses",
+      "commonName": "Acetaldehyde",
+      "iupacName": "Ethanal",
+      "functionalClass": "Aliphatic Aldehyde",
+      "smiles": "CC=O",
+      "svgTemplate": "aliphatic-carbonyl",
+      "colorAnatomy": {
+        "skeletonSlateGrey": "C1-C2 sigma backbone (sp3-sp2 overlap)",
+        "principalElectricBlue": "Terminal aldehyde group -CHO at C1 (delta+ on C1, delta- on O)",
+        "reactiveAmberCrimson": "C2 methyl group (-CH3) bearing 3 acidic alpha-hydrogens"
+      },
+      "locantAnchors": [
+        {
+          "atomNumber": 1,
+          "label": "C1 [Principal Aldehyde Carbon]"
+        },
+        {
+          "atomNumber": 2,
+          "label": "C2 [Alpha-Carbon with 3 Alpha-H]"
+        }
+      ],
+      "specialVisualCallout": "Dual-tag C2 methyl as both Enolate Nucleophile (Aldol) and CH3-C=O Haloform Trigger (Iodoform).",
+      "examTrigger": "Only aldehyde that gives positive Iodoform test (yellow CHI3 ppt); formed by hydration of ethyne (HgSO4/H2SO4, 333 K)."
+    },
+    {
+      "id": "mol-acetone",
+      "tier": "survival",
+      "vaultCategory": "Trivial Bosses",
+      "commonName": "Acetone",
+      "iupacName": "Propanone",
+      "functionalClass": "Aliphatic Ketone",
+      "smiles": "CC(=O)C",
+      "svgTemplate": "aliphatic-carbonyl",
+      "colorAnatomy": {
+        "skeletonSlateGrey": "3-carbon continuous chain (C1-C2-C3)",
+        "principalElectricBlue": "Internal ketonic carbonyl C=O at C2",
+        "reactiveAmberCrimson": "Two flanking alpha-methyl groups (-CH3 at C1 and C3) with 6 total alpha-H and dual +I effect"
+      },
+      "locantAnchors": [
+        {
+          "atomNumber": 1,
+          "label": "C1 [Alpha-Methyl]"
+        },
+        {
+          "atomNumber": 2,
+          "label": "C2 [Principal Ketone Carbon]"
+        },
+        {
+          "atomNumber": 3,
+          "label": "C3 [Alpha-Methyl]"
+        }
+      ],
+      "specialVisualCallout": "Show dual +I electron-pushing arrows from C1 and C3 toward C2, reducing delta+ electrophilicity.",
+      "examTrigger": "Gives yellow CHI3 ppt with I2/NaOH; fails Tollens and Fehling tests; reacts with HCN/OH- to form acetone cyanohydrin."
+    },
+    {
+      "id": "mol-benzaldehyde",
+      "tier": "survival",
+      "vaultCategory": "Trivial Bosses",
+      "commonName": "Benzaldehyde",
+      "iupacName": "Benzenecarbaldehyde",
+      "functionalClass": "Aromatic Aldehyde",
+      "smiles": "O=Cc1ccccc1",
+      "svgTemplate": "benzene-acyl",
+      "colorAnatomy": {
+        "skeletonSlateGrey": "Phenyl ring (C6H5-) numbered C1 at ipso-carbon",
+        "principalElectricBlue": "Carbaldehyde group -CHO attached to C1",
+        "reactiveAmberCrimson": "Meta positions (C3, C5) targeted by electrophiles; 0 alpha-H at C1"
+      },
+      "locantAnchors": [
+        {
+          "atomNumber": 1,
+          "label": "C1 [Ipso Ring Carbon attached to -CHO]"
+        },
+        {
+          "atomNumber": 3,
+          "label": "C3 [Meta Position for Electrophilic Attack]"
+        }
+      ],
+      "specialVisualCallout": "Show +R pi-delocalization from benzene ring into C=O (quenches delta+ on carbonyl C) and -M deactivation of ortho/para ring positions.",
+      "examTrigger": "Reduces Tollens reagent (silver mirror) but FAILS Fehling solution; undergoes Cannizzaro reaction with 50% NaOH; nitration gives m-nitrobenzaldehyde."
+    },
+    {
+      "id": "mol-acetophenone",
+      "tier": "survival",
+      "vaultCategory": "Trivial Bosses",
+      "commonName": "Acetophenone",
+      "iupacName": "1-Phenylethan-1-one",
+      "functionalClass": "Aromatic Ketone",
+      "smiles": "CC(=O)c1ccccc1",
+      "svgTemplate": "benzene-acyl",
+      "colorAnatomy": {
+        "skeletonSlateGrey": "Phenyl ring substituent at C1",
+        "principalElectricBlue": "Carbonyl C=O at C1 of the ethanone parent chain",
+        "reactiveAmberCrimson": "C2 methyl group (-CH3) with 3 acidic alpha-H (Iodoform & Aldol active)"
+      },
+      "locantAnchors": [
+        {
+          "atomNumber": 1,
+          "label": "C1 [Principal Carbonyl Carbon]"
+        },
+        {
+          "atomNumber": 2,
+          "label": "C2 [Alpha-Methyl Carbon]"
+        }
+      ],
+      "specialVisualCallout": "Combine Phenyl +R resonance quenching and bulky steric hindrance -> Least reactive toward nucleophilic addition.",
+      "examTrigger": "Gives yellow CHI3 ppt with I2/NaOH (distinguishes it from Benzophenone); prepared via Friedel-Crafts acylation of benzene with CH3COCl/Anhyd. AlCl3."
+    },
+    {
+      "id": "mol-benzophenone",
+      "tier": "survival",
+      "vaultCategory": "Trivial Bosses",
+      "commonName": "Benzophenone",
+      "iupacName": "Diphenylmethanone",
+      "functionalClass": "Aromatic Ketone",
+      "smiles": "O=C(c1ccccc1)c2ccccc2",
+      "svgTemplate": "benzene-acyl",
+      "colorAnatomy": {
+        "skeletonSlateGrey": "Two flanking phenyl rings (C6H5-)",
+        "principalElectricBlue": "Central methanone carbonyl group C=O at C1",
+        "reactiveAmberCrimson": "Zero alpha-hydrogens and zero methyl ketone groups (inert to Iodoform & Aldol)"
+      },
+      "locantAnchors": [
+        {
+          "atomNumber": 1,
+          "label": "C1 [Central Methanone Carbon]"
+        }
+      ],
+      "specialVisualCallout": "Highlight severe steric blockade from two phenyl rings and absence of -CH3 group.",
+      "examTrigger": "Fails Iodoform test, Tollens test, and Fehling test; distinguished from Acetophenone via I2/NaOH."
+    },
+    {
+      "id": "mol-acrolein",
+      "tier": "mastery",
+      "vaultCategory": "Trivial Bosses",
+      "commonName": "Acrolein",
+      "iupacName": "Prop-2-enal",
+      "functionalClass": "Alpha,Beta-Unsaturated Aldehyde",
+      "smiles": "C=CC=O",
+      "svgTemplate": "polyfunctional-chain",
+      "colorAnatomy": {
+        "skeletonSlateGrey": "3-carbon propene chain (C1-C2=C3)",
+        "principalElectricBlue": "Aldehyde group -CHO at C1 (sets suffix -al and C1 anchor)",
+        "reactiveAmberCrimson": "Alkene double bond C2=C3 (demoted to -2-en- infix; preserved during NaBH4/LiAlH4 reduction)"
+      },
+      "locantAnchors": [
+        {
+          "atomNumber": 1,
+          "label": "C1 [Principal Aldehyde Carbon]"
+        },
+        {
+          "atomNumber": 2,
+          "label": "C2 [Alpha-Alkene Carbon]"
+        },
+        {
+          "atomNumber": 3,
+          "label": "C3 [Beta-Alkene Carbon]"
+        }
+      ],
+      "specialVisualCallout": "Aldehyde outranks alkene -> Numbering starts at -CHO (C1), giving Prop-2-enal, never Prop-1-en-3-al.",
+      "examTrigger": "Tests IUPAC priority (Aldehyde > Alkene) and chemoselective hydride reduction (NaBH4 reduces C=O to -CH2OH while leaving C=C intact)."
+    },
+    {
+      "id": "mol-formic-acid",
+      "tier": "survival",
+      "vaultCategory": "Trivial Bosses",
+      "commonName": "Formic acid",
+      "iupacName": "Methanoic acid",
+      "functionalClass": "Aliphatic Carboxylic Acid",
+      "smiles": "O=CO",
+      "svgTemplate": "aliphatic-carbonyl",
+      "colorAnatomy": {
+        "skeletonSlateGrey": "Single-carbon methanoic core",
+        "principalElectricBlue": "Carboxyl group -COOH at C1 (sp2 resonance-hybrid)",
+        "reactiveAmberCrimson": "Direct H-C1 bond (0 alpha-carbons, 0 alpha-hydrogens -> Fails HVZ reaction)"
+      },
+      "locantAnchors": [
+        {
+          "atomNumber": 1,
+          "label": "C1 [Carboxyl Carbon]"
+        }
+      ],
+      "specialVisualCallout": "Mark absence of alpha-carbon in crimson -> Cannot form enol tautomer with Red P / X2.",
+      "examTrigger": "Fails HVZ reaction due to absence of alpha-hydrogen; stronger acid than ethanoic acid (lacks destabilizing +I methyl group)."
+    },
+    {
+      "id": "mol-acetic-acid",
+      "tier": "survival",
+      "vaultCategory": "Trivial Bosses",
+      "commonName": "Acetic acid",
+      "iupacName": "Ethanoic acid",
+      "functionalClass": "Aliphatic Carboxylic Acid",
+      "smiles": "CC(=O)O",
+      "svgTemplate": "aliphatic-carbonyl",
+      "colorAnatomy": {
+        "skeletonSlateGrey": "2-carbon ethane backbone",
+        "principalElectricBlue": "Carboxyl group -COOH at C1 (delocalized carboxylate resonance upon deprotonation)",
+        "reactiveAmberCrimson": "C2 methyl group (-CH3) with +I effect (increases pKa) and 3 alpha-H (HVZ active)"
+      },
+      "locantAnchors": [
+        {
+          "atomNumber": 1,
+          "label": "C1 [Principal Carboxyl Carbon]"
+        },
+        {
+          "atomNumber": 2,
+          "label": "C2 [Alpha-Carbon]"
+        }
+      ],
+      "specialVisualCallout": "Show lone-pair delocalization from -OH oxygen into C=O pi-bond (makes carboxyl C less electrophilic than aldehydes/ketones).",
+      "examTrigger": "Gives brisk effervescence of CO2 with NaHCO3; turns blue litmus red; undergoes HVZ alpha-halogenation and Soda-lime decarboxylation to methane."
+    },
+    {
+      "id": "mol-propionic-acid",
+      "tier": "survival",
+      "vaultCategory": "Trivial Bosses",
+      "commonName": "Propionic acid",
+      "iupacName": "Propanoic acid",
+      "functionalClass": "Aliphatic Carboxylic Acid",
+      "smiles": "CCC(=O)O",
+      "svgTemplate": "aliphatic-carbonyl",
+      "colorAnatomy": {
+        "skeletonSlateGrey": "3-carbon propane chain (C3-C2-C1)",
+        "principalElectricBlue": "Carboxyl group -COOH at C1",
+        "reactiveAmberCrimson": "C2 methylene group (-CH2-) with 2 targetable alpha-hydrogens"
+      },
+      "locantAnchors": [
+        {
+          "atomNumber": 1,
+          "label": "C1 [Principal Carboxyl Carbon]"
+        },
+        {
+          "atomNumber": 2,
+          "label": "C2 [Alpha-CH2 Target for HVZ]"
+        },
+        {
+          "atomNumber": 3,
+          "label": "C3 [Beta-CH3]"
+        }
+      ],
+      "specialVisualCallout": "Highlight C2 alpha-hydrogens vs C3 beta-hydrogens -> Red P / Cl2 exclusively substitutes at C2.",
+      "examTrigger": "Reacts with Cl2 / Red P followed by H2O (HVZ) to yield 2-chloropropanoic acid; sodium salt + NaOH/CaO heat steps down to ethane."
+    },
+    {
+      "id": "mol-oxalic-acid",
+      "tier": "survival",
+      "vaultCategory": "Trivial Bosses",
+      "commonName": "Oxalic acid",
+      "iupacName": "Ethanedioic acid",
+      "functionalClass": "Aliphatic Dicarboxylic Acid",
+      "smiles": "O=C(O)C(=O)O",
+      "svgTemplate": "dicarboxylic",
+      "colorAnatomy": {
+        "skeletonSlateGrey": "Direct C1-C2 sigma bond linking both carboxyl carbons",
+        "principalElectricBlue": "Two symmetrical -COOH groups at C1 and C2 (retains 'e' in alkane -> ethanedioic acid)",
+        "reactiveAmberCrimson": "Mutual -I electron withdrawal between C1 and C2; zero alpha-H"
+      },
+      "locantAnchors": [
+        {
+          "atomNumber": 1,
+          "label": "C1 [Carboxyl Carbon 1]"
+        },
+        {
+          "atomNumber": 2,
+          "label": "C2 [Carboxyl Carbon 2]"
+        }
+      ],
+      "specialVisualCallout": "Spelling trap badge: Terminal 'e' of parent alkane is RETAINED before '-dioic acid' (Ethanedioic acid, not Ethandioic acid).",
+      "examTrigger": "Tests dicarboxylic IUPAC nomenclature and strong -I inductive enhancement of acidity."
+    },
+    {
+      "id": "mol-benzoic-acid",
+      "tier": "survival",
+      "vaultCategory": "Trivial Bosses",
+      "commonName": "Benzoic acid",
+      "iupacName": "Benzenecarboxylic acid",
+      "functionalClass": "Aromatic Carboxylic Acid",
+      "smiles": "O=C(O)c1ccccc1",
+      "svgTemplate": "benzene-acyl",
+      "colorAnatomy": {
+        "skeletonSlateGrey": "Benzene ring numbered C1 at ipso attachment site",
+        "principalElectricBlue": "Carboxyl group -COOH attached to C1",
+        "reactiveAmberCrimson": "Meta carbons (C3, C5) open for electrophilic substitution; 0 alpha-H at C1"
+      },
+      "locantAnchors": [
+        {
+          "atomNumber": 1,
+          "label": "C1 [Ring Carbon bearing -COOH]"
+        },
+        {
+          "atomNumber": 3,
+          "label": "C3 [Meta Position]"
+        }
+      ],
+      "specialVisualCallout": "Universal product of vigorous KMnO4/KOH/Heat oxidation of ANY primary or secondary alkylbenzene (Toluene, Ethylbenzene, Propylbenzene).",
+      "examTrigger": "Distinguished from Phenol using NaHCO3 (gives brisk CO2 effervescence; phenol fails); fails HVZ reaction (0 alpha-H)."
+    },
+    {
+      "id": "mol-3-hydroxybutanal",
+      "tier": "survival",
+      "vaultCategory": "Polyfunctional Numbering Traps",
+      "commonName": "Aldol (Acetaldehyde dimer)",
+      "iupacName": "3-Hydroxybutanal",
+      "functionalClass": "Beta-Hydroxy Aldehyde",
+      "smiles": "CC(O)CC=O",
+      "svgTemplate": "polyfunctional-chain",
+      "colorAnatomy": {
+        "skeletonSlateGrey": "4-carbon continuous butane chain (C1-C2-C3-C4)",
+        "principalElectricBlue": "Terminal aldehyde group -CHO at C1 (sets suffix -al and C1 anchor)",
+        "reactiveAmberCrimson": "Secondary alcohol group -OH at C3 (demoted to prefix 3-hydroxy-; leaves with C2 alpha-H on heating)"
+      },
+      "locantAnchors": [
+        {
+          "atomNumber": 1,
+          "label": "C1 [Principal Aldehyde Carbon]"
+        },
+        {
+          "atomNumber": 2,
+          "label": "C2 [Alpha-Carbon with acidic H]"
+        },
+        {
+          "atomNumber": 3,
+          "label": "C3 [Beta-Carbon bearing demoted -OH]"
+        },
+        {
+          "atomNumber": 4,
+          "label": "C4 [Terminal Methyl]"
+        }
+      ],
+      "specialVisualCallout": "Priority rule: -CHO outranks -OH -> Suffix is -al (0.5m) and -OH is numbered at C3 as 3-hydroxy- (0.5m).",
+      "examTrigger": "Direct aldol addition intermediate of ethanal with dil. NaOH; rapidly dehydrates on heating (-H2O) to yield But-2-enal."
+    },
+    {
+      "id": "mol-but-2-enal",
+      "tier": "survival",
+      "vaultCategory": "Polyfunctional Numbering Traps",
+      "commonName": "Crotonaldehyde",
+      "iupacName": "But-2-enal",
+      "functionalClass": "Alpha,Beta-Unsaturated Aldehyde",
+      "smiles": "CC=CC=O",
+      "svgTemplate": "polyfunctional-chain",
+      "colorAnatomy": {
+        "skeletonSlateGrey": "4-carbon chain (C1-C2=C3-C4)",
+        "principalElectricBlue": "Aldehyde carbonyl -CHO at C1",
+        "reactiveAmberCrimson": "Conjugated alkene double bond between C2 (alpha) and C3 (beta)"
+      },
+      "locantAnchors": [
+        {
+          "atomNumber": 1,
+          "label": "C1 [Principal Aldehyde Carbon]"
+        },
+        {
+          "atomNumber": 2,
+          "label": "C2 [Alpha-Alkene Carbon]"
+        },
+        {
+          "atomNumber": 3,
+          "label": "C3 [Beta-Alkene Carbon]"
+        }
+      ],
+      "specialVisualCallout": "Show conjugated pi-system between C2=C3 and C1=O driving spontaneous dehydration of 3-hydroxybutanal upon heating.",
+      "examTrigger": "Final Aldol condensation product of ethanal (dil. NaOH + Heat); hydrogenation with H2/Ni reduces both C=C and C=O to Butan-1-ol."
+    },
+    {
+      "id": "mol-2-methyl-4-oxopentanoic-acid",
+      "tier": "mastery",
+      "vaultCategory": "Polyfunctional Numbering Traps",
+      "commonName": "2-Methyl-4-oxovaleric acid",
+      "iupacName": "2-Methyl-4-oxopentanoic acid",
+      "functionalClass": "Keto Carboxylic Acid",
+      "smiles": "CC(=O)CC(C)C(=O)O",
+      "svgTemplate": "polyfunctional-chain",
+      "colorAnatomy": {
+        "skeletonSlateGrey": "5-carbon pentanoic acid main chain (C1 to C5)",
+        "principalElectricBlue": "Carboxyl group -COOH at C1 (highest priority boss group in syllabus)",
+        "reactiveAmberCrimson": "Demoted ketone C=O at C4 (prefix 4-oxo-) and methyl branch at C2 (prefix 2-methyl-)"
+      },
+      "locantAnchors": [
+        {
+          "atomNumber": 1,
+          "label": "C1 [Principal Carboxyl Carbon]"
+        },
+        {
+          "atomNumber": 2,
+          "label": "C2 [Alpha-Carbon with Methyl Branch]"
+        },
+        {
+          "atomNumber": 4,
+          "label": "C4 [Demoted Ketone Carbon -> 4-oxo]"
+        },
+        {
+          "atomNumber": 5,
+          "label": "C5 [Terminal Methyl]"
+        }
+      ],
+      "specialVisualCallout": "Alphabetical prefix trap: 'm' in 2-methyl precedes 'o' in 4-oxo -> 2-Methyl-4-oxopentanoic acid (never number from ketone end).",
+      "examTrigger": "Tests supreme priority of -COOH over ketone (>C=O) and alphabetical ordering of 'methyl' before 'oxo'."
+    },
+    {
+      "id": "mol-cyclohexanecarbaldehyde",
+      "tier": "mastery",
+      "vaultCategory": "Polyfunctional Numbering Traps",
+      "commonName": "Formylcyclohexane",
+      "iupacName": "Cyclohexanecarbaldehyde",
+      "functionalClass": "Alicyclic Aldehyde",
+      "smiles": "O=CC1CCCCC1",
+      "svgTemplate": "aliphatic-carbonyl",
+      "colorAnatomy": {
+        "skeletonSlateGrey": "6-membered saturated cyclohexane ring",
+        "principalElectricBlue": "Exocyclic -CHO group (named with special suffix -carbaldehyde)",
+        "reactiveAmberCrimson": "Ring carbon C1 bearing 1 alpha-hydrogen"
+      },
+      "locantAnchors": [
+        {
+          "atomNumber": 1,
+          "label": "C1 [Ring Carbon directly attached to -CHO]"
+        }
+      ],
+      "specialVisualCallout": "In alicyclic aldehydes, the aldehyde carbon is NOT part of the ring count -> Ring carbon attached to -CHO is designated C1.",
+      "examTrigger": "Tests IUPAC suffix '-carbaldehyde' when -CHO is directly attached to a cycloalkane ring."
+    },
+    {
+      "id": "mol-2-chloropropanoic-acid",
+      "tier": "survival",
+      "vaultCategory": "Polyfunctional Numbering Traps",
+      "commonName": "Alpha-chloropropionic acid",
+      "iupacName": "2-Chloropropanoic acid",
+      "functionalClass": "Alpha-Halocarboxylic Acid",
+      "smiles": "CC(Cl)C(=O)O",
+      "svgTemplate": "polyfunctional-chain",
+      "colorAnatomy": {
+        "skeletonSlateGrey": "3-carbon propanoic acid backbone (C1-C2-C3)",
+        "principalElectricBlue": "Carboxyl group -COOH at C1",
+        "reactiveAmberCrimson": "Alpha-chlorine substituent (-Cl) at C2 exerting strong -I electron withdrawal"
+      },
+      "locantAnchors": [
+        {
+          "atomNumber": 1,
+          "label": "C1 [Principal Carboxyl Carbon]"
+        },
+        {
+          "atomNumber": 2,
+          "label": "C2 [Alpha-Carbon bearing -Cl]"
+        },
+        {
+          "atomNumber": 3,
+          "label": "C3 [Beta-Methyl Carbon]"
+        }
+      ],
+      "specialVisualCallout": "Proximity rule: -Cl at C2 (alpha) stabilizes carboxylate anion much more strongly than -Cl at C3 (beta).",
+      "examTrigger": "Direct HVZ product of propanoic acid (1. Cl2/Red P, 2. H2O); stronger acid (lower pKa) than propanoic acid and 3-chloropropanoic acid."
+    },
+    {
+      "id": "mol-3-nitrobenzaldehyde",
+      "tier": "survival",
+      "vaultCategory": "Polyfunctional Numbering Traps",
+      "commonName": "m-Nitrobenzaldehyde",
+      "iupacName": "3-Nitrobenzaldehyde",
+      "functionalClass": "Substituted Aromatic Aldehyde",
+      "smiles": "O=Cc1cccc([N+](=O)[O-])c1",
+      "svgTemplate": "benzene-acyl",
+      "colorAnatomy": {
+        "skeletonSlateGrey": "Benzene ring numbered C1 to C6",
+        "principalElectricBlue": "Aldehyde group -CHO at C1 (meta-directing, ring-deactivating -M/-I group)",
+        "reactiveAmberCrimson": "Nitro group -NO2 installed selectively at meta position (C3)"
+      },
+      "locantAnchors": [
+        {
+          "atomNumber": 1,
+          "label": "C1 [Ring Carbon bearing -CHO]"
+        },
+        {
+          "atomNumber": 3,
+          "label": "C3 [Meta Carbon bearing -NO2]"
+        }
+      ],
+      "specialVisualCallout": "Show delta+ resonance charges on ortho (C2, C6) and para (C4) carbons repelling NO2+, forcing meta (C3) attack.",
+      "examTrigger": "Major product when Benzaldehyde is treated with conc. HNO3 + conc. H2SO4 at 273-283 K."
+    },
+    {
+      "id": "mol-semicarbazide",
+      "tier": "mastery",
+      "vaultCategory": "Reagent & Derivative Structures",
+      "commonName": "Semicarbazide",
+      "iupacName": "Aminourea",
+      "functionalClass": "Ammonia Derivative Reagent",
+      "smiles": "NC(=O)NN",
+      "svgTemplate": "derivative-lock",
+      "colorAnatomy": {
+        "skeletonSlateGrey": "Central hydrazine-carbonyl linkage (-NH-CO-)",
+        "principalElectricBlue": "Terminal hydrazine -NH2 group (free nucleophilic lone pair -> attacks aldehyde/ketone C=O)",
+        "reactiveAmberCrimson": "Amide -NH2 group directly attached to C=O (lone pair locked in resonance -> unreactive)"
+      },
+      "locantAnchors": [
+        {
+          "atomNumber": 1,
+          "label": "N1 [Terminal Nucleophilic -NH2 (Active)]"
+        },
+        {
+          "atomNumber": 2,
+          "label": "N2 [Internal -NH-]"
+        },
+        {
+          "atomNumber": 3,
+          "label": "C3 [Internal Amide C=O]"
+        },
+        {
+          "atomNumber": 4,
+          "label": "N4 [Resonance-Locked Amide -NH2 (Inactive)]"
+        }
+      ],
+      "specialVisualCallout": "Red Lock on amide -NH2 [resonance delocalized into C=O]; Green Target on terminal hydrazine -NH2 [sole nucleophile].",
+      "examTrigger": "High-frequency Give Reason & Product Structure trap: Only 1 of the 2 -NH2 groups condenses with aldehydes/ketones."
+    },
+    {
+      "id": "mol-ethanal-semicarbazone",
+      "tier": "mastery",
+      "vaultCategory": "Reagent & Derivative Structures",
+      "commonName": "Acetaldehyde semicarbazone",
+      "iupacName": "2-Ethylidenehydrazinecarboxamide",
+      "functionalClass": "Semicarbazone Derivative",
+      "smiles": "CC=NNC(=O)N",
+      "svgTemplate": "derivative-lock",
+      "colorAnatomy": {
+        "skeletonSlateGrey": "Ethylidene carbon chain (CH3-CH=)",
+        "principalElectricBlue": "Newly forged imine double bond C=N linked to hydrazine nitrogen (-CH=N-NH-)",
+        "reactiveAmberCrimson": "Untouched terminal -CO-NH2 amide group remaining intact on the right end"
+      },
+      "locantAnchors": [
+        {
+          "atomNumber": 1,
+          "label": "C1 [Imine Carbon from Ethanal]"
+        },
+        {
+          "atomNumber": 2,
+          "label": "C2 [Methyl Carbon]"
+        }
+      ],
+      "specialVisualCallout": "Penalty alert: Drawing CH3-CH=N-CO-NH-NH2 gets 0 marks; the C=N bond MUST connect away from the -C(=O)NH2 end.",
+      "examTrigger": "Formed by condensation of ethanal with semicarbazide at controlled weakly acidic pH (~3.5)."
+    },
+    {
+      "id": "mol-2-4-dnp",
+      "tier": "survival",
+      "vaultCategory": "Reagent & Derivative Structures",
+      "commonName": "2,4-DNP (Brady's Reagent)",
+      "iupacName": "(2,4-Dinitrophenyl)hydrazine",
+      "functionalClass": "Ammonia Derivative Reagent",
+      "smiles": "NNc1ccc([N+](=O)[O-])cc1[N+](=O)[O-]",
+      "svgTemplate": "derivative-lock",
+      "colorAnatomy": {
+        "skeletonSlateGrey": "Benzene ring bearing 2,4-dinitro groups",
+        "principalElectricBlue": "Terminal nucleophilic -NH2 of the hydrazine moiety (-NH-NH2)",
+        "reactiveAmberCrimson": "Two strongly electron-withdrawing -NO2 groups at C2 and C4 creating insoluble coloured crystal lattice"
+      },
+      "locantAnchors": [
+        {
+          "atomNumber": 1,
+          "label": "C1 [Ring Carbon attached to -NH-NH2]"
+        },
+        {
+          "atomNumber": 2,
+          "label": "C2 [Ortho -NO2]"
+        },
+        {
+          "atomNumber": 4,
+          "label": "C4 [Para -NO2]"
+        }
+      ],
+      "specialVisualCallout": "Box the terminal H2 of -NH-NH2 in green -> Eliminates with carbonyl =O as H2O to form yellow/orange/red 2,4-DNP-hydrazone.",
+      "examTrigger": "Universal qualitative test for ANY aldehyde or ketone (forms yellow, orange, or red crystalline precipitate)."
+    },
+    {
+      "id": "mol-ethanal-2-4-dnp-hydrazone",
+      "tier": "survival",
+      "vaultCategory": "Reagent & Derivative Structures",
+      "commonName": "Acetaldehyde 2,4-dinitrophenylhydrazone",
+      "iupacName": "1-(2,4-Dinitrophenyl)-2-ethylidenehydrazine",
+      "functionalClass": "2,4-DNP Hydrazone Derivative",
+      "smiles": "CC=NNc1ccc([N+](=O)[O-])cc1[N+](=O)[O-]",
+      "svgTemplate": "derivative-lock",
+      "colorAnatomy": {
+        "skeletonSlateGrey": "2,4-Dinitrophenyl aromatic scaffold",
+        "principalElectricBlue": "Hydrazone C=N-NH linkage formed after H2O elimination",
+        "reactiveAmberCrimson": "2,4-Dinitro chromophores conferring bright orange-yellow crystalline appearance"
+      },
+      "locantAnchors": [
+        {
+          "atomNumber": 1,
+          "label": "C1 [Aldehyde Carbon in C=N bond]"
+        }
+      ],
+      "specialVisualCallout": "Highlight C=N double bond replacing C=O; zero water molecules attached to the structure.",
+      "examTrigger": "CBSE 2024 PYQ structure question: Product formed when ethanal reacts with 2,4-dinitrophenylhydrazine."
+    },
+    {
+      "id": "mol-acetone-cyanohydrin",
+      "tier": "survival",
+      "vaultCategory": "Reagent & Derivative Structures",
+      "commonName": "Acetone cyanohydrin",
+      "iupacName": "2-Hydroxy-2-methylpropanenitrile",
+      "functionalClass": "Cyanohydrin (Geminal Hydroxy Nitrile)",
+      "smiles": "CC(C)(O)C#N",
+      "svgTemplate": "polyfunctional-chain",
+      "colorAnatomy": {
+        "skeletonSlateGrey": "Isobutyl-like 3-carbon framework",
+        "principalElectricBlue": "Nitrile group -CN at C1 (outranks -OH in IUPAC; adds +1 carbon to chain)",
+        "reactiveAmberCrimson": "Hydroxyl group -OH and methyl group -CH3 both attached to tetrahedral sp3 C2"
+      },
+      "locantAnchors": [
+        {
+          "atomNumber": 1,
+          "label": "C1 [Principal Nitrile Carbon -CN]"
+        },
+        {
+          "atomNumber": 2,
+          "label": "C2 [Former Ketone Carbon bearing -OH and -CH3]"
+        },
+        {
+          "atomNumber": 3,
+          "label": "C3 [Terminal Methyl]"
+        }
+      ],
+      "specialVisualCallout": "Highlight sp2 (120 deg) -> sp3 (109.5 deg) tetrahedral transition with both -OH and -CN on the same central carbon.",
+      "examTrigger": "Formed by base-catalyzed nucleophilic addition of HCN (HCN + OH-) to propanone; hydrolyzes with H3O+/Heat to alpha-hydroxy acid."
+    },
+    {
+      "id": "mol-1-1-diethoxyethane",
+      "tier": "mastery",
+      "vaultCategory": "Reagent & Derivative Structures",
+      "commonName": "Acetaldehyde diethyl acetal",
+      "iupacName": "1,1-Diethoxyethane",
+      "functionalClass": "Acetal (Geminal Dialkoxy Alkane)",
+      "smiles": "CCOC(C)OCC",
+      "svgTemplate": "derivative-lock",
+      "colorAnatomy": {
+        "skeletonSlateGrey": "2-carbon ethane core (C1-C2)",
+        "principalElectricBlue": "Central sp3 carbon C1 flanked by two geminal ethoxy linkages",
+        "reactiveAmberCrimson": "Two ethoxy groups (-OCH2CH3) at C1 (stable to bases/nucleophiles; cleaved by dil. HCl/H2O)"
+      },
+      "locantAnchors": [
+        {
+          "atomNumber": 1,
+          "label": "C1 [Geminal Diethoxy Carbon]"
+        },
+        {
+          "atomNumber": 2,
+          "label": "C2 [Methyl Carbon]"
+        }
+      ],
+      "specialVisualCallout": "Contrast 1 eq ROH -> Hemiacetal [CH3CH(OH)(OC2H5)] vs. Excess/2 eq ROH -> Full Acetal [CH3CH(OC2H5)2].",
+      "examTrigger": "CBSE 2023 PYQ: Formed when ethanal is treated with excess ethanol in the presence of dry HCl gas."
+    }
+  ],
+  "namedReactions": [
+    {
+      "id": "nr-rosenmund",
+      "name": "Rosenmund Reduction",
+      "tier": "survival",
+      "reactant": {
+        "name": "Acyl Chloride",
+        "displayFormula": "R-COCl",
+        "representativeSmiles": "CC(=O)Cl",
+        "oldGroupInRed": "-COCl"
+      },
+      "reagentsOverArrow": "H2 / Pd-BaSO4",
+      "conditionsBelowArrow": "Boiling xylene / Poisoned catalyst",
+      "product": {
+        "name": "Aldehyde",
+        "displayFormula": "R-CHO",
+        "representativeSmiles": "CC=O",
+        "newGroupInGreen": "-CHO"
+      },
+      "byproducts": "+ HCl",
+      "equationLatex": "R-COCl + H_{2} \\xrightarrow[Boiling\\ xylene]{Pd-BaSO_{4}} R-CHO + HCl",
+      "redPenPenaltyBadge": "Omit BaSO4 over-reduces to alcohol (0m)",
+      "examinerTrapNote": "Barium sulfate acts as a catalytic poison to arrest reduction at the aldehyde stage."
+    },
+    {
+      "id": "nr-stephen",
+      "name": "Stephen Reaction",
+      "tier": "survival",
+      "reactant": {
+        "name": "Nitrile",
+        "displayFormula": "R-CN",
+        "representativeSmiles": "CC#N",
+        "oldGroupInRed": "-CN"
+      },
+      "reagentsOverArrow": "SnCl2 + HCl",
+      "conditionsBelowArrow": "Followed by H3O+ hydrolysis",
+      "product": {
+        "name": "Aldehyde",
+        "displayFormula": "R-CHO",
+        "representativeSmiles": "CC=O",
+        "newGroupInGreen": "-CHO"
+      },
+      "byproducts": "+ NH4Cl",
+      "equationLatex": "R-CN + SnCl_{2} + HCl \\rightarrow R-CH=NH \\xrightarrow{H_{3}O^{+}} R-CHO",
+      "redPenPenaltyBadge": "Forget H3O+ hydrolysis yields imine (0m)",
+      "examinerTrapNote": "Reduces nitriles to imines via stannous chloride and HCl before acid hydrolysis to aldehydes."
+    },
+    {
+      "id": "nr-etard",
+      "name": "Etard Reaction",
+      "tier": "survival",
+      "reactant": {
+        "name": "Toluene",
+        "displayFormula": "C6H5CH3",
+        "representativeSmiles": "Cc1ccccc1",
+        "oldGroupInRed": "-CH3"
+      },
+      "reagentsOverArrow": "CrO2Cl2",
+      "conditionsBelowArrow": "In CS2 solvent, then H3O+",
+      "product": {
+        "name": "Benzaldehyde",
+        "displayFormula": "C6H5CHO",
+        "representativeSmiles": "O=Cc1ccccc1",
+        "newGroupInGreen": "-CHO"
+      },
+      "byproducts": "+ Chromium complex byproduct",
+      "equationLatex": "C_{6}H_{5}CH_{3} + CrO_{2}Cl_{2} \\xrightarrow{CS_{2}} \\text{Complex} \\xrightarrow{H_{3}O^{+}} C_{6}H_{5}CHO",
+      "redPenPenaltyBadge": "Forget CS2 solvent medium trap (0m)",
+      "examinerTrapNote": "Chromyl chloride forms a brown chromium complex that prevents over-oxidation to benzoic acid."
+    },
+    {
+      "id": "nr-gattermann-koch",
+      "name": "Gattermann-Koch Reaction",
+      "tier": "survival",
+      "reactant": {
+        "name": "Benzene",
+        "displayFormula": "C6H6",
+        "representativeSmiles": "c1ccccc1",
+        "oldGroupInRed": "Benzene ring C-H"
+      },
+      "reagentsOverArrow": "CO + HCl",
+      "conditionsBelowArrow": "Anhydrous AlCl3 / CuCl catalyst",
+      "product": {
+        "name": "Benzaldehyde",
+        "displayFormula": "C6H5CHO",
+        "representativeSmiles": "O=Cc1ccccc1",
+        "newGroupInGreen": "-CHO"
+      },
+      "byproducts": "+ HCl",
+      "equationLatex": "C_{6}H_{6} + CO + HCl \\xrightarrow[CuCl]{\\text{Anhydrous } AlCl_{3}} C_{6}H_{5}CHO",
+      "redPenPenaltyBadge": "Omit anhydrous AlCl3 catalyst (0m)",
+      "examinerTrapNote": "Direct formylation of benzene using carbon monoxide and HCl under Lewis acid catalysis."
+    },
+    {
+      "id": "nr-clemmensen",
+      "name": "Clemmensen Reduction",
+      "tier": "survival",
+      "reactant": {
+        "name": "Aldehyde or Ketone",
+        "displayFormula": "R-CO-R'",
+        "representativeSmiles": "CC(=O)C",
+        "oldGroupInRed": ">C=O"
+      },
+      "reagentsOverArrow": "Zn(Hg) + conc. HCl",
+      "conditionsBelowArrow": "Strongly acidic reflux",
+      "product": {
+        "name": "Hydrocarbon / Alkane",
+        "displayFormula": "R-CH2-R'",
+        "representativeSmiles": "CCC",
+        "newGroupInGreen": "-CH2-"
+      },
+      "byproducts": "+ H2O",
+      "equationLatex": "R-CO-R' + 4[H] \\xrightarrow[conc.\\ HCl]{Zn(Hg)} R-CH_{2}-R' + H_{2}O",
+      "redPenPenaltyBadge": "Use on acid-sensitive substrates fails (0m)",
+      "examinerTrapNote": "Converts carbonyl to methylene but destroys acid-sensitive groups like alkenes or -OH."
+    },
+    {
+      "id": "nr-wolff-kishner",
+      "name": "Wolff-Kishner Reduction",
+      "tier": "survival",
+      "reactant": {
+        "name": "Aldehyde or Ketone",
+        "displayFormula": "R-CO-R'",
+        "representativeSmiles": "CC(=O)C",
+        "oldGroupInRed": ">C=O"
+      },
+      "reagentsOverArrow": "NH2NH2, then KOH",
+      "conditionsBelowArrow": "Ethylene glycol, Heat",
+      "product": {
+        "name": "Hydrocarbon / Alkane",
+        "displayFormula": "R-CH2-R'",
+        "representativeSmiles": "CCC",
+        "newGroupInGreen": "-CH2-"
+      },
+      "byproducts": "+ N2 + H2O",
+      "equationLatex": "R-CO-R' \\xrightarrow{1. NH_{2}NH_{2}} \\text{Hydrazone} \\xrightarrow[Heat]{KOH / \\text{Glycol}} R-CH_{2}-R' + N_{2}",
+      "redPenPenaltyBadge": "Use on base-sensitive substrates fails (0m)",
+      "examinerTrapNote": "Base-catalyzed hydrocarbon reduction releasing nitrogen gas; safe for acid-sensitive groups."
+    },
+    {
+      "id": "nr-aldol",
+      "name": "Aldol Condensation",
+      "tier": "survival",
+      "reactant": {
+        "name": "Aldehyde/Ketone with alpha-H",
+        "displayFormula": "CH3CHO",
+        "representativeSmiles": "CC=O",
+        "oldGroupInRed": "Alpha-H carbon"
+      },
+      "reagentsOverArrow": "dil. NaOH",
+      "conditionsBelowArrow": "Room temp for addition, Heat for dehydration",
+      "product": {
+        "name": "Alpha,Beta-Unsaturated Aldehyde",
+        "displayFormula": "CH3CH=CHCHO",
+        "representativeSmiles": "CC=CC=O",
+        "newGroupInGreen": "Conjugated C=C-C=O"
+      },
+      "byproducts": "+ H2O",
+      "equationLatex": "2CH_{3}CHO \\xrightarrow{dil.\\ NaOH} \\text{Aldol} \\xrightarrow{\\Delta, -H_{2}O} CH_{3}CH=CHCHO",
+      "redPenPenaltyBadge": "Apply to substrates lacking alpha-H (0m)",
+      "examinerTrapNote": "Requires alpha-hydrogens; yields beta-hydroxy carbonyl which dehydrates on heating."
+    },
+    {
+      "id": "nr-cannizzaro",
+      "name": "Cannizzaro Reaction",
+      "tier": "survival",
+      "reactant": {
+        "name": "Aldehyde without alpha-H",
+        "displayFormula": "HCHO or C6H5CHO",
+        "representativeSmiles": "O=Cc1ccccc1",
+        "oldGroupInRed": "-CHO (0 alpha-H)"
+      },
+      "reagentsOverArrow": "conc. NaOH (50%)",
+      "conditionsBelowArrow": "Heating / Disproportionation",
+      "product": {
+        "name": "Alcohol + Carboxylate Salt",
+        "displayFormula": "CH3OH + HCOONa",
+        "representativeSmiles": "CO",
+        "newGroupInGreen": "-CH2OH and -COO-Na+"
+      },
+      "byproducts": "Self-redox products",
+      "equationLatex": "2C_{6}H_{5}CHO + conc.\\ NaOH \\rightarrow C_{6}H_{5}CH_{2}OH + C_{6}H_{5}COONa",
+      "redPenPenaltyBadge": "Apply to aldehyde possessing alpha-H (0m)",
+      "examinerTrapNote": "Disproportionation of aldehydes lacking alpha-hydrogens into alcohol and salt."
+    },
+    {
+      "id": "nr-hvz",
+      "name": "Hell-Volhard-Zelinsky (HVZ) Reaction",
+      "tier": "survival",
+      "reactant": {
+        "name": "Carboxylic Acid with alpha-H",
+        "displayFormula": "R-CH2-COOH",
+        "representativeSmiles": "CC(=O)O",
+        "oldGroupInRed": "Alpha-CH2"
+      },
+      "reagentsOverArrow": "X2 / Red Phosphorus",
+      "conditionsBelowArrow": "Followed by H2O (X = Cl, Br)",
+      "product": {
+        "name": "Alpha-Halocarboxylic Acid",
+        "displayFormula": "R-CH(X)-COOH",
+        "representativeSmiles": "CC(Cl)C(=O)O",
+        "newGroupInGreen": "-CH(X)-"
+      },
+      "byproducts": "+ HX",
+      "equationLatex": "R-CH_{2}-COOH \\xrightarrow[2. H_{2}O]{1. X_{2} / \\text{Red P}} R-CH(X)-COOH + HX",
+      "redPenPenaltyBadge": "Omit Red Phosphorus catalyst (0m)",
+      "examinerTrapNote": "Halogenation at the alpha-carbon of carboxylic acids requiring red phosphorus."
+    }
+  ],
+  "chemoselectivityBattleCards": [
+    {
+      "id": "clash-clemmensen-vs-wolff",
+      "tier": "mastery",
+      "clashTitle": "Clemmensen vs. Wolff-Kishner Reduction [C=O -> CH2]",
+      "competingReagents": [
+        "Zn(Hg) / conc. HCl (Clemmensen)",
+        "NH2NH2 / KOH, Glycol, Heat (Wolff-Kishner)"
+      ],
+      "decisionRule": [
+        {
+          "substrateCondition": "Molecule contains acid-sensitive groups (-OH, alkenes, acetals)",
+          "winningReagent": "Wolff-Kishner: 1. NH2NH2, 2. KOH / Ethylene glycol, Heat",
+          "losingReagentPenalty": "Clemmensen HCl protonates -OH or alkene -> 0 marks"
+        },
+        {
+          "substrateCondition": "Molecule contains base-sensitive groups (halogens, esters)",
+          "winningReagent": "Clemmensen: Zn(Hg) + conc. HCl",
+          "losingReagentPenalty": "Wolff-Kishner base causes elimination/hydrolysis -> 0 marks"
+        }
+      ],
+      "exampleMoleculeSmiles": "CC(=O)C=C"
+    },
+    {
+      "id": "clash-nabh4-vs-lialh4",
+      "tier": "mastery",
+      "clashTitle": "NaBH4 vs. LiAlH4 Hydride Reduction Chemoselectivity",
+      "competingReagents": [
+        "NaBH4 in Protic Solvent",
+        "LiAlH4 in Dry Ether, then H3O+"
+      ],
+      "decisionRule": [
+        {
+          "substrateCondition": "Selectively reduce aldehyde/ketone in presence of ester or carboxylic acid",
+          "winningReagent": "NaBH4 (Mild, ignores esters and acids)",
+          "losingReagentPenalty": "LiAlH4 reduces ester/acid as well -> 0 marks"
+        },
+        {
+          "substrateCondition": "Reduce carboxylic acid or ester to primary alcohol",
+          "winningReagent": "LiAlH4 or B2H6",
+          "losingReagentPenalty": "NaBH4 is too weak; fails to react -> 0 marks"
+        }
+      ],
+      "exampleMoleculeSmiles": "CCOC(=O)CC=O"
+    },
+    {
+      "id": "clash-pcc-vs-kmno4",
+      "tier": "mastery",
+      "clashTitle": "PCC vs. Strong Oxidizers (KMnO4 / K2Cr2O7)",
+      "competingReagents": [
+        "PCC (Pyridinium Chlorochromate)",
+        "Alkaline KMnO4 or Acidic K2Cr2O7"
+      ],
+      "decisionRule": [
+        {
+          "substrateCondition": "Convert 1-deg alcohol strictly to aldehyde without over-oxidation",
+          "winningReagent": "PCC or Anhydrous CrO3",
+          "losingReagentPenalty": "Strong oxidizer over-oxidizes to carboxylic acid -> 0 marks"
+        },
+        {
+          "substrateCondition": "Convert 1-deg alcohol or aldehyde directly to carboxylic acid",
+          "winningReagent": "KMnO4 / KOH or Jones Reagent",
+          "losingReagentPenalty": "PCC stops at aldehyde stage -> 0 marks"
+        }
+      ],
+      "exampleMoleculeSmiles": "CCO"
+    }
+  ],
+  "reagentMatrix": [
+    {
+      "id": "rm-pcc-oxidation",
+      "tier": "survival",
+      "filterPill": "Selective Oxidizers",
+      "transformationTitle": "1° Alcohol -> Aldehyde (Controlled Oxidation)",
+      "leftColumnReactantSvg": {
+        "displayFormula": "R-CH2OH",
+        "representativeSmiles": "CCCCCCO",
+        "oldGroupInRed": "-CH2OH (1° Alcohol)"
+      },
+      "centerColumnArrow": {
+        "reagentPillAbove": "PCC or Anhyd. CrO3 / CH2Cl2",
+        "penaltyBadgeBelow": "KMnO4 -> Over-oxidizes to Acid (0m)"
+      },
+      "rightColumnProductSvg": {
+        "displayFormula": "R-CHO",
+        "representativeSmiles": "CCCCCC=O",
+        "newGroupInGreen": "-CHO (Aldehyde)"
+      },
+      "chemoselectivityNote": "Mild anhydrous chromium oxidizer halts strictly at the aldehyde stage without cleaving C=C double bonds."
+    },
+    {
+      "id": "rm-dichromate-2deg-alcohol",
+      "tier": "survival",
+      "filterPill": "Selective Oxidizers",
+      "transformationTitle": "2° Alcohol -> Ketone",
+      "leftColumnReactantSvg": {
+        "displayFormula": "R-CH(OH)-R'",
+        "representativeSmiles": "CC(O)C",
+        "oldGroupInRed": ">CH-OH (2° Alcohol)"
+      },
+      "centerColumnArrow": {
+        "reagentPillAbove": "K2Cr2O7 / H2SO4 or CrO3",
+        "penaltyBadgeBelow": "1° Alcohol -> Over-oxidizes to Acid"
+      },
+      "rightColumnProductSvg": {
+        "displayFormula": "R-CO-R'",
+        "representativeSmiles": "CC(=O)C",
+        "newGroupInGreen": ">C=O (Ketone)"
+      },
+      "chemoselectivityNote": "Secondary alcohols lack a carbonyl C-H bond in the product ketone, resisting over-oxidation to carboxylic acids."
+    },
+    {
+      "id": "rm-cu-573k-dehydrogenation",
+      "tier": "survival",
+      "filterPill": "Selective Oxidizers",
+      "transformationTitle": "1° / 2° Alcohol Vapors -> Aldehyde / Ketone",
+      "leftColumnReactantSvg": {
+        "displayFormula": "R-CH2OH",
+        "representativeSmiles": "CCO",
+        "oldGroupInRed": "-CH2OH"
+      },
+      "centerColumnArrow": {
+        "reagentPillAbove": "Cu / 573 K (Vapour Phase)",
+        "penaltyBadgeBelow": "3° Alcohol -> Dehydrates to Alkene"
+      },
+      "rightColumnProductSvg": {
+        "displayFormula": "R-CHO + H2",
+        "representativeSmiles": "CC=O",
+        "newGroupInGreen": "-CHO"
+      },
+      "chemoselectivityNote": "Catalytic dehydrogenation strips H2 gas from 1° and 2° alcohols at 573 K, whereas 3° alcohols undergo elimination to alkenes."
+    },
+    {
+      "id": "rm-ozonolysis-alkene",
+      "tier": "survival",
+      "filterPill": "Selective Oxidizers",
+      "transformationTitle": "Alkene -> Aldehydes / Ketones (Reductive Ozonolysis)",
+      "leftColumnReactantSvg": {
+        "displayFormula": "R-CH=CH-R'",
+        "representativeSmiles": "CC=CC",
+        "oldGroupInRed": "-CH=CH- (Alkene C=C)"
+      },
+      "centerColumnArrow": {
+        "reagentPillAbove": "1. O3, 2. Zn / H2O",
+        "penaltyBadgeBelow": "Omit Zn -> Oxidizes to Acid (0m)"
+      },
+      "rightColumnProductSvg": {
+        "displayFormula": "R-CHO + R'-CHO",
+        "representativeSmiles": "CC=O",
+        "newGroupInGreen": "Two >C=O Carbonyl Ends"
+      },
+      "chemoselectivityNote": "Zinc dust destroys H2O2 generated during ozonide hydrolysis, preventing aldehydes from oxidizing into carboxylic acids."
+    },
+    {
+      "id": "rm-strong-oxidation-to-acid",
+      "tier": "survival",
+      "filterPill": "Selective Oxidizers",
+      "transformationTitle": "1° Alcohol or Aldehyde -> Carboxylic Acid",
+      "leftColumnReactantSvg": {
+        "displayFormula": "R-CH2OH",
+        "representativeSmiles": "CCCCO",
+        "oldGroupInRed": "-CH2OH"
+      },
+      "centerColumnArrow": {
+        "reagentPillAbove": "1. Alk. KMnO4, 2. H3O+ (or CrO3/H2SO4)",
+        "penaltyBadgeBelow": "PCC -> Halts at Aldehyde (0m)"
+      },
+      "rightColumnProductSvg": {
+        "displayFormula": "R-COOH",
+        "representativeSmiles": "CCCC(=O)O",
+        "newGroupInGreen": "-COOH (Carboxylic Acid)"
+      },
+      "chemoselectivityNote": "Strong aqueous oxidizers (Jones reagent, acidic K2Cr2O7, or alkaline KMnO4) drive 1° alcohols completely to carboxylic acids."
+    },
+    {
+      "id": "rm-dibal-h-reduction",
+      "tier": "mastery",
+      "filterPill": "Selective Reducers",
+      "transformationTitle": "Unsaturated Nitrile or Ester -> Aldehyde",
+      "leftColumnReactantSvg": {
+        "displayFormula": "R-CH=CH-CN (or R-COOR')",
+        "representativeSmiles": "CC=CC#N",
+        "oldGroupInRed": "-CN or -COOR'"
+      },
+      "centerColumnArrow": {
+        "reagentPillAbove": "1. DIBAL-H [AlH(i-Bu)2], 2. H2O",
+        "penaltyBadgeBelow": "LiAlH4 -> Over-reduces to Amine (0m)"
+      },
+      "rightColumnProductSvg": {
+        "displayFormula": "R-CH=CH-CHO",
+        "representativeSmiles": "CC=CC=O",
+        "newGroupInGreen": "-CHO (C=C preserved)"
+      },
+      "chemoselectivityNote": "DIBAL-H selectively reduces nitriles and esters to aldehydes while leaving isolated or conjugated C=C double bonds untouched."
+    },
+    {
+      "id": "rm-nabh4-selective-reduction",
+      "tier": "mastery",
+      "filterPill": "Selective Reducers",
+      "transformationTitle": "Keto-Ester / Aldehyde -> Hydroxy-Ester / Alcohol",
+      "leftColumnReactantSvg": {
+        "displayFormula": "R-CO-CH2-COOR'",
+        "representativeSmiles": "CCOC(=O)CC(=O)C",
+        "oldGroupInRed": "Ketone >C=O only"
+      },
+      "centerColumnArrow": {
+        "reagentPillAbove": "NaBH4 / Protic Solvent (CH3OH)",
+        "penaltyBadgeBelow": "LiAlH4 -> Cleaves Ester Group (0m)"
+      },
+      "rightColumnProductSvg": {
+        "displayFormula": "R-CH(OH)-CH2-COOR'",
+        "representativeSmiles": "CCOC(=O)CC(O)C",
+        "newGroupInGreen": ">CH-OH (Ester intact)"
+      },
+      "chemoselectivityNote": "Mild NaBH4 selectively reduces aldehydes and ketones to alcohols while ignoring esters, carboxylic acids, and C=C bonds."
+    },
+    {
+      "id": "rm-lialh4-acid-ester-reduction",
+      "tier": "survival",
+      "filterPill": "Selective Reducers",
+      "transformationTitle": "Carboxylic Acid -> 1° Alcohol",
+      "leftColumnReactantSvg": {
+        "displayFormula": "R-COOH",
+        "representativeSmiles": "CC(=O)O",
+        "oldGroupInRed": "-COOH"
+      },
+      "centerColumnArrow": {
+        "reagentPillAbove": "1. LiAlH4 / dry ether, 2. H3O+",
+        "penaltyBadgeBelow": "NaBH4 -> Fails on Acids (0m)"
+      },
+      "rightColumnProductSvg": {
+        "displayFormula": "R-CH2OH",
+        "representativeSmiles": "CCO",
+        "newGroupInGreen": "-CH2OH"
+      },
+      "chemoselectivityNote": "Powerful nucleophilic hydride donor LiAlH4 reduces carboxylic acids to one 1° alcohol and cleaves esters into two alcohols."
+    },
+    {
+      "id": "rm-b2h6-chemoselective-acid",
+      "tier": "mastery",
+      "filterPill": "Selective Reducers",
+      "transformationTitle": "Carboxylic Acid -> 1° Alcohol (Chemoselective)",
+      "leftColumnReactantSvg": {
+        "displayFormula": "O2N-R-COOH",
+        "representativeSmiles": "O=C(O)c1ccc([N+](=O)[O-])cc1",
+        "oldGroupInRed": "-COOH"
+      },
+      "centerColumnArrow": {
+        "reagentPillAbove": "1. B2H6 / THF, 2. H3O+",
+        "penaltyBadgeBelow": "LiAlH4 -> Reduces Nitro Group (0m)"
+      },
+      "rightColumnProductSvg": {
+        "displayFormula": "O2N-R-CH2OH",
+        "representativeSmiles": "OCc1ccc([N+](=O)[O-])cc1",
+        "newGroupInGreen": "-CH2OH (-NO2/Ester/Halo intact)"
+      },
+      "chemoselectivityNote": "Diborane (B2H6) is an electrophilic reducer that selectively targets -COOH without reducing esters, nitro, or halo groups."
+    },
+    {
+      "id": "rm-hcn-cyanohydrin",
+      "tier": "survival",
+      "filterPill": "Step-Up +1C",
+      "transformationTitle": "Aldehyde / Ketone -> Cyanohydrin (+1 Carbon)",
+      "leftColumnReactantSvg": {
+        "displayFormula": "R-CO-R'",
+        "representativeSmiles": "CC(=O)C",
+        "oldGroupInRed": ">C=O"
+      },
+      "centerColumnArrow": {
+        "reagentPillAbove": "HCN / OH- (Base Catalyst)",
+        "penaltyBadgeBelow": "Omit OH- -> Reaction Stalls (0m)"
+      },
+      "rightColumnProductSvg": {
+        "displayFormula": "R-C(OH)(CN)-R'",
+        "representativeSmiles": "CC(C)(O)C#N",
+        "newGroupInGreen": ">C(OH)(CN)"
+      },
+      "chemoselectivityNote": "Base catalyst deprotonates weak acid HCN to generate the strong :CN- nucleophile; severely hindered ketones fail to react."
+    },
+    {
+      "id": "rm-grignard-carbonation",
+      "tier": "survival",
+      "filterPill": "Step-Up +1C",
+      "transformationTitle": "Grignard Reagent -> Carboxylic Acid (+1 Carbon)",
+      "leftColumnReactantSvg": {
+        "displayFormula": "R-MgX",
+        "representativeSmiles": "Br[Mg]c1ccccc1",
+        "oldGroupInRed": "-MgBr"
+      },
+      "centerColumnArrow": {
+        "reagentPillAbove": "1. CO2 (Dry Ice) / dry ether, 2. H3O+",
+        "penaltyBadgeBelow": "Omit Dry Ether -> Alkane (0m)"
+      },
+      "rightColumnProductSvg": {
+        "displayFormula": "R-COOH",
+        "representativeSmiles": "O=C(O)c1ccccc1",
+        "newGroupInGreen": "-COOH (+1 Carbon)"
+      },
+      "chemoselectivityNote": "Extends carbon chain by exactly one carbon; trace moisture in Step 1 protonates RMgX to a hydrocarbon R-H."
+    },
+    {
+      "id": "rm-nitrile-grignard-ketone",
+      "tier": "mastery",
+      "filterPill": "Step-Up +1C",
+      "transformationTitle": "Nitrile + Grignard Reagent -> Ketone",
+      "leftColumnReactantSvg": {
+        "displayFormula": "R-C#N + R'-MgX",
+        "representativeSmiles": "CCC#N",
+        "oldGroupInRed": "-C#N"
+      },
+      "centerColumnArrow": {
+        "reagentPillAbove": "1. R'MgX / dry ether, 2. H3O+",
+        "penaltyBadgeBelow": "Omit H3O+ -> Imine Salt (0m)"
+      },
+      "rightColumnProductSvg": {
+        "displayFormula": "R-CO-R'",
+        "representativeSmiles": "CCC(=O)c1ccccc1",
+        "newGroupInGreen": "-CO-R'"
+      },
+      "chemoselectivityNote": "Grignard addition to a nitrile forms an unreactive magnesium imine salt that resists second addition and hydrolyzes cleanly to a ketone."
+    },
+    {
+      "id": "rm-sodalime-decarboxylation",
+      "tier": "survival",
+      "filterPill": "Step-Down -1C",
+      "transformationTitle": "Sodium Carboxylate Salt -> Alkane (-1 Carbon)",
+      "leftColumnReactantSvg": {
+        "displayFormula": "R-COONa",
+        "representativeSmiles": "CCC(=O)[O-].[Na+]",
+        "oldGroupInRed": "-COONa (Carboxylate Carbon)"
+      },
+      "centerColumnArrow": {
+        "reagentPillAbove": "NaOH + CaO (3:1 Soda Lime), Heat",
+        "penaltyBadgeBelow": "Forget -1C step-down to alkane (0m)"
+      },
+      "rightColumnProductSvg": {
+        "displayFormula": "R-H + Na2CO3",
+        "representativeSmiles": "CC",
+        "newGroupInGreen": "-H (Alkane with 1 less C)"
+      },
+      "chemoselectivityNote": "Excises the entire carboxyl carbon as Na2CO3; CaO keeps NaOH dry and prevents etching of glassware."
+    },
+    {
+      "id": "rm-iodoform-step-down",
+      "tier": "survival",
+      "filterPill": "Step-Down -1C",
+      "transformationTitle": "Methyl Ketone -> Carboxylate Salt + Iodoform (-1 Carbon)",
+      "leftColumnReactantSvg": {
+        "displayFormula": "R-CO-CH3",
+        "representativeSmiles": "CC(=O)c1ccccc1",
+        "oldGroupInRed": "-CO-CH3 (Methyl Ketone)"
+      },
+      "centerColumnArrow": {
+        "reagentPillAbove": "I2 + NaOH, Heat (NaOI in situ)",
+        "penaltyBadgeBelow": "Non-methyl ketone -> No reaction (0m)"
+      },
+      "rightColumnProductSvg": {
+        "displayFormula": "R-COONa + CHI3 (yellow ppt)",
+        "representativeSmiles": "O=C([O-])c1ccccc1.[Na+]",
+        "newGroupInGreen": "-COONa + CHI3"
+      },
+      "chemoselectivityNote": "Cleaves the alpha-methyl carbon as yellow CHI3 precipitate while oxidizing the remaining acyl chain to a carboxylate salt."
+    },
+    {
+      "id": "rm-toluene-sidechain-chlorination",
+      "tier": "survival",
+      "filterPill": "Selective Oxidizers",
+      "transformationTitle": "Toluene -> Benzal Chloride -> Benzaldehyde",
+      "leftColumnReactantSvg": {
+        "displayFormula": "C6H5-CH3",
+        "representativeSmiles": "Cc1ccccc1",
+        "oldGroupInRed": "-CH3 (Benzylic Methyl)"
+      },
+      "centerColumnArrow": {
+        "reagentPillAbove": "1. Cl2 / hv, 2. H2O / 373 K",
+        "penaltyBadgeBelow": "FeCl3 catalyst -> Ring substitution (0m)"
+      },
+      "rightColumnProductSvg": {
+        "displayFormula": "C6H5-CHO",
+        "representativeSmiles": "O=Cc1ccccc1",
+        "newGroupInGreen": "-CHO ( via C6H5CHCl2)"
+      },
+      "chemoselectivityNote": "Free-radical side-chain chlorination stops at gem-dichloride (benzal chloride), which hydrolyzes at 373 K into benzaldehyde."
+    },
+    {
+      "id": "rm-alkylbenzene-kmno4-oxidation",
+      "tier": "survival",
+      "filterPill": "Selective Oxidizers",
+      "transformationTitle": "1° or 2° Alkylbenzene -> Benzoic Acid (Side-Chain Burn-Down)",
+      "leftColumnReactantSvg": {
+        "displayFormula": "C6H5-CH2-R",
+        "representativeSmiles": "CCCc1ccccc1",
+        "oldGroupInRed": "-CH2CH2CH3 (Entire Alkyl Chain)"
+      },
+      "centerColumnArrow": {
+        "reagentPillAbove": "1. KMnO4 / KOH, Heat, 2. H3O+",
+        "penaltyBadgeBelow": "Keep side-chain carbons -> 0 marks"
+      },
+      "rightColumnProductSvg": {
+        "displayFormula": "C6H5-COOH",
+        "representativeSmiles": "O=C(O)c1ccccc1",
+        "newGroupInGreen": "-COOH (Single Benzoic Carboxyl)"
+      },
+      "chemoselectivityNote": "Cleaves any primary or secondary alkyl side chain completely to benzoic acid; 3° alkylbenzenes (0 benzylic H) fail to react."
+    },
+    {
+      "id": "rm-alkyne-hydration",
+      "tier": "survival",
+      "filterPill": "Functional Swaps",
+      "transformationTitle": "Alkyne -> Ethanal (from Ethyne) or Ketone (Higher Alkynes)",
+      "leftColumnReactantSvg": {
+        "displayFormula": "R-C#CH",
+        "representativeSmiles": "CC#C",
+        "oldGroupInRed": "-C#CH (Alkyne Triple Bond)"
+      },
+      "centerColumnArrow": {
+        "reagentPillAbove": "H2O, dil. H2SO4 / HgSO4, 333 K",
+        "penaltyBadgeBelow": "Higher alkynes give ketones only"
+      },
+      "rightColumnProductSvg": {
+        "displayFormula": "R-CO-CH3 (or CH3CHO from C2H2)",
+        "representativeSmiles": "CC(=O)C",
+        "newGroupInGreen": "-CO-CH3 (via Markovnikov Enol)"
+      },
+      "chemoselectivityNote": "Ethyne is the sole alkyne that yields an aldehyde (ethanal); all other alkynes undergo Markovnikov hydration to ketones."
+    },
+    {
+      "id": "rm-dialkylcadmium-ketone",
+      "tier": "mastery",
+      "filterPill": "Functional Swaps",
+      "transformationTitle": "Acyl Chloride + Dialkylcadmium -> Ketone",
+      "leftColumnReactantSvg": {
+        "displayFormula": "2 R'-COCl + R2Cd",
+        "representativeSmiles": "CC(=O)Cl",
+        "oldGroupInRed": "-COCl (Acyl Chloride)"
+      },
+      "centerColumnArrow": {
+        "reagentPillAbove": "R2Cd (prepared from 2 RMgX + CdCl2)",
+        "penaltyBadgeBelow": "Direct RMgX gives 3° alcohol (0m)"
+      },
+      "rightColumnProductSvg": {
+        "displayFormula": "2 R'-CO-R + CdCl2",
+        "representativeSmiles": "CCC(=O)C",
+        "newGroupInGreen": "-CO-R (Ketone)"
+      },
+      "chemoselectivityNote": "Less electropositive cadmium makes R2Cd mild enough to substitute -Cl in acyl chlorides without attacking the resulting ketone."
+    },
+    {
+      "id": "rm-friedel-crafts-acylation",
+      "tier": "survival",
+      "filterPill": "Functional Swaps",
+      "transformationTitle": "Benzene + Acyl Chloride -> Aromatic Ketone",
+      "leftColumnReactantSvg": {
+        "displayFormula": "C6H6 + R-COCl",
+        "representativeSmiles": "c1ccccc1",
+        "oldGroupInRed": "Aromatic C-H"
+      },
+      "centerColumnArrow": {
+        "reagentPillAbove": "R-COCl / Anhydrous AlCl3",
+        "penaltyBadgeBelow": "Omit Anhyd. AlCl3 catalyst (0m)"
+      },
+      "rightColumnProductSvg": {
+        "displayFormula": "C6H5-CO-R + HCl",
+        "representativeSmiles": "CC(=O)c1ccccc1",
+        "newGroupInGreen": "-CO-R (Aryl Ketone)"
+      },
+      "chemoselectivityNote": "Anhydrous AlCl3 generates the acylium cation (R-C+=O) for electrophilic aromatic substitution on benzene."
+    },
+    {
+      "id": "rm-nitrile-amide-ester-hydrolysis",
+      "tier": "survival",
+      "filterPill": "Functional Swaps",
+      "transformationTitle": "Nitrile / Amide / Ester -> Carboxylic Acid",
+      "leftColumnReactantSvg": {
+        "displayFormula": "R-C#N (or R-CONH2 / R-COOR')",
+        "representativeSmiles": "CC#N",
+        "oldGroupInRed": "-C#N, -CONH2, or -COOR'"
+      },
+      "centerColumnArrow": {
+        "reagentPillAbove": "H3O+, Heat (or 1. NaOH/Heat, 2. H3O+)",
+        "penaltyBadgeBelow": "Omit Heat -> Stops at Amide"
+      },
+      "rightColumnProductSvg": {
+        "displayFormula": "R-COOH",
+        "representativeSmiles": "CC(=O)O",
+        "newGroupInGreen": "-COOH (Same Carbon Count)"
+      },
+      "chemoselectivityNote": "Complete aqueous acid/base reflux cleaves nitriles (via amide intermediate), amides, and esters back to the parent carboxylic acid."
+    },
+    {
+      "id": "rm-fischer-esterification",
+      "tier": "survival",
+      "filterPill": "Functional Swaps",
+      "transformationTitle": "Carboxylic Acid + Alcohol -> Ester (Fischer Esterification)",
+      "leftColumnReactantSvg": {
+        "displayFormula": "R-COOH + R'-OH",
+        "representativeSmiles": "CC(=O)O",
+        "oldGroupInRed": "Carboxyl -OH"
+      },
+      "centerColumnArrow": {
+        "reagentPillAbove": "Conc. H2SO4 or dry HCl gas, Reflux (Reversible)",
+        "penaltyBadgeBelow": "Unidirectional arrow -> Penalty (0m)"
+      },
+      "rightColumnProductSvg": {
+        "displayFormula": "R-COOR' + H2O",
+        "representativeSmiles": "CCOC(=O)C",
+        "newGroupInGreen": "-COOR' (Ester Linkage)"
+      },
+      "chemoselectivityNote": "Reversible acyl-oxygen cleavage equilibrium shifted right by continuous water removal (Le Chatelier's principle)."
+    },
+    {
+      "id": "rm-thionyl-chloride-acyl-chloride",
+      "tier": "survival",
+      "filterPill": "Functional Swaps",
+      "transformationTitle": "Carboxylic Acid -> Acyl Chloride",
+      "leftColumnReactantSvg": {
+        "displayFormula": "R-COOH",
+        "representativeSmiles": "CC(=O)O",
+        "oldGroupInRed": "-OH"
+      },
+      "centerColumnArrow": {
+        "reagentPillAbove": "SOCl2 (or PCl5 / PCl3)",
+        "penaltyBadgeBelow": "Omit SO2 + HCl gas byproducts"
+      },
+      "rightColumnProductSvg": {
+        "displayFormula": "R-COCl + SO2(g) + HCl(g)",
+        "representativeSmiles": "CC(=O)Cl",
+        "newGroupInGreen": "-Cl (Pure Acyl Chloride)"
+      },
+      "chemoselectivityNote": "Thionyl chloride (SOCl2) is preferred over PCl5/PCl3 because gaseous SO2 and HCl escape spontaneously, leaving pure R-COCl."
+    },
+    {
+      "id": "rm-anhydride-dehydration",
+      "tier": "mastery",
+      "filterPill": "Functional Swaps",
+      "transformationTitle": "Carboxylic Acid -> Symmetrical Acid Anhydride",
+      "leftColumnReactantSvg": {
+        "displayFormula": "2 R-COOH",
+        "representativeSmiles": "CC(=O)O",
+        "oldGroupInRed": "Two -COOH Groups (-H2O)"
+      },
+      "centerColumnArrow": {
+        "reagentPillAbove": "P2O5 (or conc. H2SO4), Strong Heat",
+        "penaltyBadgeBelow": "Omit P2O5/Heat dehydrating agent (0m)"
+      },
+      "rightColumnProductSvg": {
+        "displayFormula": "(R-CO)2O + H2O",
+        "representativeSmiles": "CC(=O)OC(=O)C",
+        "newGroupInGreen": "-CO-O-CO- (Anhydride)"
+      },
+      "chemoselectivityNote": "P2O5 dehydrates two molecules of acid into a symmetrical anhydride; unsymmetrical anhydrides require RCOCl + R'COONa."
+    },
+    {
+      "id": "rm-amide-from-acid-ammonia",
+      "tier": "survival",
+      "filterPill": "Functional Swaps",
+      "transformationTitle": "Carboxylic Acid -> Ammonium Salt -> Amide",
+      "leftColumnReactantSvg": {
+        "displayFormula": "R-COOH",
+        "representativeSmiles": "CC(=O)O",
+        "oldGroupInRed": "-COOH"
+      },
+      "centerColumnArrow": {
+        "reagentPillAbove": "1. NH3 (forms RCOO-NH4+ salt), 2. Heat (-H2O)",
+        "penaltyBadgeBelow": "Omit Heat -> Ammonium salt (0m)"
+      },
+      "rightColumnProductSvg": {
+        "displayFormula": "R-CONH2 + H2O",
+        "representativeSmiles": "CC(=O)N",
+        "newGroupInGreen": "-CONH2 (Amide)"
+      },
+      "chemoselectivityNote": "Room-temperature reaction with NH3 halts at the ionic ammonium carboxylate salt; strong thermal heating is mandatory to dehydrate to the amide."
+    }
+  ],
+  "giveReasonBank": [
+    {
+      "id": "gr-boiling-point-carbonyl-vs-alcohol-alkane",
+      "tier": "survival",
+      "topicTag": "Boiling Point & Solubility",
+      "question": "Why do aldehydes and ketones have higher boiling points than hydrocarbons and ethers of comparable molecular mass, but lower boiling points than corresponding alcohols?",
+      "point1_halfMark": "Aldehydes and ketones possess a polar carbonyl group that creates strong **intermolecular dipole-dipole interactions**, exceeding the weak **van der Waals dispersion forces** in alkanes and weak dipoles in ethers.",
+      "point2_halfMark": "Their boiling points are lower than alcohols due to the **absence of intermolecular hydrogen bonding** between carbonyl molecules, whereas alcohols form extensive **intermolecular H-bonded networks**.",
+      "rankingOrderLatex": "CH_{3}CH_{2}CH_{2}CH_{3} < C_{2}H_{5}-O-C_{2}H_{5} < CH_{3}CH_{2}CH_{2}CHO < CH_{3}CH_{2}CH_{2}CH_{2}OH"
+    },
+    {
+      "id": "gr-solubility-chain-length-carbonyls",
+      "tier": "survival",
+      "topicTag": "Boiling Point & Solubility",
+      "question": "Why are lower members of aldehydes and ketones (methanal, ethanal, propanone) miscible with water in all proportions, while higher homologues are practically insoluble?",
+      "point1_halfMark": "Lower carbonyl members form **intermolecular hydrogen bonds with water** via their polar $\\delta-$ **carbonyl oxygen atom** acting as a hydrogen-bond acceptor.",
+      "point2_halfMark": "In higher homologues, an **increase in the size of the hydrophobic alkyl chain** geometrically **disrupts hydrogen bonding with water**, sharply decreasing aqueous solubility.",
+      "rankingOrderLatex": "CH_{3}CHO > CH_{3}CH_{2}CHO > CH_{3}CH_{2}CH_{2}CHO > C_{6}H_{5}CHO"
+    },
+    {
+      "id": "gr-aldehyde-vs-ketone-reactivity",
+      "tier": "survival",
+      "topicTag": "Nucleophilic Reactivity",
+      "question": "Why are aldehydes consistently more reactive than ketones towards nucleophilic addition reactions?",
+      "point1_halfMark": "**Steric Argument**: Ketones carry **two bulky alkyl/aryl groups** that cause severe **steric hindrance** to the approaching nucleophile and crowd the $109.5^{\\circ}$ **tetrahedral intermediate**.",
+      "point2_halfMark": "**Electronic Argument**: Two alkyl groups in ketones exert a stronger **+I inductive effect**, neutralizing the **$\\delta+$ electrophilicity of the carbonyl carbon** more than a single alkyl group in aldehydes.",
+      "rankingOrderLatex": "CH_{3}COCH_{3} < CH_{3}CHO < HCHO"
+    },
+    {
+      "id": "gr-benzaldehyde-vs-aliphatic-reactivity",
+      "tier": "survival",
+      "topicTag": "Nucleophilic Reactivity",
+      "question": "Why are aromatic aldehydes and ketones (such as benzaldehyde and acetophenone) less reactive than aliphatic aldehydes towards nucleophilic addition?",
+      "point1_halfMark": "The benzene ring donates $\\pi$-electron density into the carbonyl group via the **+R (positive resonance) effect**, which **quenches the $\\delta+$ charge** and lowers the **electrophilicity of the carbonyl carbon**.",
+      "point2_halfMark": "The bulky **phenyl ring** introduces significant **steric hindrance**, further retarding nucleophilic attack on the planar $sp^{2}$ carbonyl carbon.",
+      "rankingOrderLatex": "C_{6}H_{5}COCH_{3} < CH_{3}COCH_{3} < C_{6}H_{5}CHO < CH_{3}CHO < HCHO"
+    },
+    {
+      "id": "gr-grignard-steric-reactivity-order",
+      "tier": "mastery",
+      "topicTag": "Nucleophilic Reactivity",
+      "question": "Account for the increasing order of reactivity of CH3CHO, CH3COCH3, and (CH3)3C-CO-CH3 towards nucleophilic addition of CH3MgBr.",
+      "point1_halfMark": "In $(CH_{3})_{3}C-CO-CH_{3}$, the massive **tert-butyl group** creates extreme **steric hindrance** against the bulky Grignard nucleophile and exerts the strongest **+I electron-donating effect**.",
+      "point2_halfMark": "Ethanal ($CH_{3}CHO$) has only one small hydrogen atom and one methyl group, offering **minimum steric crowding** and the **highest $\\delta+$ electrophilic character** at the carbonyl carbon.",
+      "rankingOrderLatex": "(CH_{3})*{3}C-CO-CH*{3} < CH_{3}-CO-CH_{3} < CH_{3}CHO"
+    },
+    {
+      "id": "gr-hcn-base-catalyst-role",
+      "tier": "survival",
+      "topicTag": "Reagent Logic",
+      "question": "Why does pure HCN react very slowly with aldehydes and ketones, requiring a base catalyst (OH-) for cyanohydrin formation?",
+      "point1_halfMark": "Pure $HCN$ is a **very weak acid** that dissociates negligibly, providing an extremely low concentration of the active **nucleophilic cyanide ion ($:CN^{-}$)**.",
+      "point2_halfMark": "The **base catalyst ($OH^{-}$)** abstracts a proton from $HCN$ to generate a **high concentration of the strong $:CN^{-}$ nucleophile**, accelerating nucleophilic attack on the carbonyl carbon.",
+      "rankingOrderLatex": ""
+    },
+    {
+      "id": "gr-nahso3-purification-principle",
+      "tier": "mastery",
+      "topicTag": "Reagent Logic",
+      "question": "Explain the chemical principle behind using saturated aqueous sodium bisulfite (NaHSO3) for the purification and separation of aldehydes and unhindered ketones.",
+      "point1_halfMark": "Aldehydes and unhindered methyl ketones react with $NaHSO_{3}$ to form a **crystalline, solid bisulfite addition compound** ($>C(OH)SO_{3}^{-}Na^{+}$) that is separated from non-carbonyl liquid impurities by **filtration**.",
+      "point2_halfMark": "The reaction is **reversible**; treating the isolated solid crystals with **dilute mineral acid ($HCl$) or aqueous alkali ($NaOH$)** cleaves the adduct to **regenerate the pure parent carbonyl compound**.",
+      "rankingOrderLatex": ""
+    },
+    {
+      "id": "gr-ammonia-derivatives-ph-control",
+      "tier": "mastery",
+      "topicTag": "Reagent Logic",
+      "question": "Why is careful pH control (weakly acidic medium, pH ~ 3.5) necessary during the condensation of aldehydes and ketones with ammonia derivatives (NH2-Z)?",
+      "point1_halfMark": "A **weakly acidic medium** protonates the **carbonyl oxygen**, increasing the **$\\delta+$ electrophilicity of the carbonyl carbon** so the weak neutral nucleophile ($NH_{2}-Z$) can attack.",
+      "point2_halfMark": "If the medium is **too strongly acidic**, the basic ammonia derivative becomes **completely protonated to $NH_{3}^{+}-Z$**, losing its **unshared nitrogen lone pair** and failing to act as a nucleophile.",
+      "rankingOrderLatex": ""
+    },
+    {
+      "id": "gr-semicarbazide-one-nh2-reactive",
+      "tier": "mastery",
+      "topicTag": "Reagent Logic",
+      "question": "Semicarbazide (NH2-NH-CO-NH2) contains two -NH2 groups, yet only one is involved in the formation of semicarbazones. Give reason.",
+      "point1_halfMark": "The amide **$-NH_{2}$ group directly attached to the $>C=O$ group** has its lone pair locked in **resonance delocalization** with the adjacent carbonyl $\\pi$-system.",
+      "point2_halfMark": "Consequently, its electron density is unavailable for attack, whereas the **terminal hydrazine $-NH_{2}$ group** possesses a **free, localized lone pair** and acts as the sole nucleophile.",
+      "rankingOrderLatex": ""
+    },
+    {
+      "id": "gr-alpha-hydrogen-acidity-enolization",
+      "tier": "survival",
+      "topicTag": "Acidity & pKa",
+      "question": "Why are the alpha-hydrogens of aldehydes and ketones acidic in nature?",
+      "point1_halfMark": "The **strong electron-withdrawing inductive effect (-I effect)** of the adjacent carbonyl group polarizes and weakens the **$C_{\\alpha}-H$ $\\sigma$-bond**, facilitating proton abstraction by a base.",
+      "point2_halfMark": "The resulting conjugate base (**enolate anion**) is **stabilized by resonance**, delocalizing the negative charge onto the **electronegative carbonyl oxygen atom**.",
+      "rankingOrderLatex": ""
+    },
+    {
+      "id": "gr-aromatic-carbonyl-meta-directing",
+      "tier": "survival",
+      "topicTag": "Electrophilic Substitution",
+      "question": "Why does the carbonyl group (-CHO, -COR, or -COOH) act as a ring-deactivating and meta-directing group during electrophilic aromatic substitution?",
+      "point1_halfMark": "The carbonyl group withdraws $\\pi$-electron density from the benzene ring via strong **-M (negative resonance) and -I effects**, **deactivating the aromatic ring** toward electrophilic attack.",
+      "point2_halfMark": "Resonance structures place **$\\delta+$ positive charges on the ortho and para positions**, repelling the positively charged electrophile ($E^{+}$) to attack the **meta position**.",
+      "rankingOrderLatex": ""
+    },
+    {
+      "id": "gr-carboxylic-acid-vs-phenol-acidity",
+      "tier": "survival",
+      "topicTag": "Acidity & pKa",
+      "question": "Why are carboxylic acids significantly stronger acids (lower pKa) than phenols, even though both conjugate bases are stabilized by resonance?",
+      "point1_halfMark": "In the **carboxylate ion ($R-COO^{-}$)**, the negative charge is delocalized equally over **two highly electronegative oxygen atoms**, yielding **two equivalent resonance structures**.",
+      "point2_halfMark": "In the **phenoxide ion ($C_{6}H_{5}O^{-}$)**, the negative charge is delocalized over **less electronegative carbon atoms** of the benzene ring, yielding **non-equivalent and less stable resonance structures**.",
+      "rankingOrderLatex": "R-OH < C_{6}H_{5}-OH < H_{2}CO_{3} < R-COOH"
+    },
+    {
+      "id": "gr-carboxyl-carbon-less-electrophilic",
+      "tier": "mastery",
+      "topicTag": "Nucleophilic Reactivity",
+      "question": "Why is the carboxyl carbon of carboxylic acids less electrophilic than the carbonyl carbon of aldehydes and ketones?",
+      "point1_halfMark": "In carboxylic acids, the **lone pair of electrons on the hydroxyl ($-OH$) oxygen** delocalizes into the $\\pi$-system of the carbonyl group via **+R resonance**.",
+      "point2_halfMark": "This resonance donation **neutralizes the $\\delta+$ partial positive charge** on the carboxyl carbon, making it **less electrophilic** than the unstabilized carbonyl carbon in aldehydes and ketones.",
+      "rankingOrderLatex": "R-COOH < R-CO-R < R-CHO"
+    },
+    {
+      "id": "gr-ewg-edg-inductive-acidity-pka",
+      "tier": "survival",
+      "topicTag": "Acidity & pKa",
+      "question": "Why does nitroacetic acid (O2N-CH2-COOH) or chloroacetic acid (Cl-CH2-COOH) have a lower pKa (higher acidic strength) than ethanoic acid (CH3COOH)?",
+      "point1_halfMark": "Electron-withdrawing groups ($-NO_{2}$, $-Cl$, $-F$, $-CF_{3}$) exert a **-I (negative inductive) effect** that **disperses the negative charge** and increases the **thermodynamic stability of the carboxylate conjugate base**.",
+      "point2_halfMark": "In ethanoic acid, the methyl group ($-CH_{3}$) exerts an electron-donating **+I effect** that **intensifies the negative charge** and **destabilizes the carboxylate anion**, increasing its $pK_{a}$.",
+      "rankingOrderLatex": "CF_{3}COOH > O_{2}N-CH_{2}COOH > F-CH_{2}COOH > Cl-CH_{2}COOH > HCOOH > CH_{3}COOH"
+    },
+    {
+      "id": "gr-socl2-preferred-for-acyl-chlorides",
+      "tier": "survival",
+      "topicTag": "Reagent Logic",
+      "question": "Why is thionyl chloride (SOCl2) preferred over PCl5 and PCl3 for converting carboxylic acids into acyl chlorides?",
+      "point1_halfMark": "The reaction of a carboxylic acid with $SOCl_{2}$ produces **gaseous byproducts—sulphur dioxide ($SO_{2}\\uparrow$) and hydrogen chloride ($HCl\\uparrow$)**.",
+      "point2_halfMark": "Both gases **escape spontaneously** from the reaction mixture, driving the equilibrium forward and leaving behind **pure acyl chloride ($R-COCl$)** without requiring fractional distillation.",
+      "rankingOrderLatex": ""
+    },
+    {
+      "id": "gr-sodalime-role-of-cao",
+      "tier": "mastery",
+      "topicTag": "Reagent Logic",
+      "question": "Why is soda lime (a 3:1 mixture of NaOH and CaO) used instead of pure NaOH in the thermal decarboxylation of sodium salts of carboxylic acids?",
+      "point1_halfMark": "Pure $NaOH$ is **highly deliquescent** (rapidly absorbs atmospheric moisture) and **corrodes or etches laboratory glassware** when heated strongly.",
+      "point2_halfMark": "Calcium oxide ($CaO$) acts as a **drying absorbent** that keeps $NaOH$ dry and porous while **moderating the violent exothermicity** of the reaction.",
+      "rankingOrderLatex": ""
+    },
+    {
+      "id": "gr-formic-benzoic-acid-fail-hvz",
+      "tier": "survival",
+      "topicTag": "Reagent Logic",
+      "question": "Why do methanoic acid (HCOOH) and benzoic acid (C6H5COOH) fail to undergo the Hell-Volhard-Zelinsky (HVZ) reaction with Cl2 / Red P?",
+      "point1_halfMark": "The HVZ $\\alpha$-halogenation strictly requires the starting carboxylic acid to possess **at least one $\\alpha$-hydrogen atom**.",
+      "point2_halfMark": "Methanoic acid and benzoic acid **possess zero $\\alpha$-hydrogens**, so they cannot undergo tautomerization to form the mandatory **enol intermediate of the acyl halide**.",
+      "rankingOrderLatex": ""
+    },
+    {
+      "id": "gr-nabh4-fails-carboxylic-acids",
+      "tier": "mastery",
+      "topicTag": "Reagent Logic",
+      "question": "Why is sodium borohydride (NaBH4) incapable of reducing carboxylic acids to primary alcohols, whereas LiAlH4 and B2H6 succeed?",
+      "point1_halfMark": "$NaBH_{4}$ is a **mild, weak hydride donor**, and in neutral or basic media the carboxylic acid deprotonates to a **resonance-stabilized carboxylate anion ($R-COO^{-}$)** that electrostatically **repels $BH_{4}^{-}$**.",
+      "point2_halfMark": "Reduction of $-COOH$ requires the **fiercely polarized nucleophilic hydride of $LiAlH_{4}$** or the **electrophilic reducing agent diborane ($B_{2}H_{6}$)**.",
+      "rankingOrderLatex": ""
+    }
+  ],
+  "decoderRingClues": [
+    {
+      "id": "clue-2-4-dnp",
+      "tier": "survival",
+      "isCoreDistinguishingTest": true,
+      "testName": "2,4-DNP Test [Brady's Reagent: 2,4-Dinitrophenylhydrazine]",
+      "examPhraseInQuestion": "Forms a yellow, orange, or red crystalline 2,4-DNP derivative (hydrazone precipitate)",
+      "instantStructuralDeduction": "Compound contains a Carbonyl group [Aldehyde -CHO or Ketone >C=O]; rules out Alcohols, Phenols, Ethers, Carboxylic Acids, and Esters",
+      "positiveExamples": [
+        {
+          "name": "Ethanal",
+          "smiles": "CC=O"
+        },
+        {
+          "name": "Pentan-2-one",
+          "smiles": "CCCC(=O)C"
+        },
+        {
+          "name": "Benzaldehyde",
+          "smiles": "O=Cc1ccccc1"
+        }
+      ],
+      "falseTrapExamples": [
+        {
+          "name": "Ethanoic acid",
+          "smiles": "CC(=O)O",
+          "whyItFails": "Carboxyl C=O is resonance-stabilized by -OH lone pair and does not form a 2,4-DNP hydrazone"
+        },
+        {
+          "name": "Ethanol",
+          "smiles": "CCO",
+          "whyItFails": "Lacks a C=O double bond"
+        }
+      ]
+    },
+    {
+      "id": "clue-tollens",
+      "tier": "survival",
+      "isCoreDistinguishingTest": true,
+      "testName": "Tollens' Test [Ammoniacal Silver Nitrate: [Ag(NH3)2]+ / OH-, Warm]",
+      "examPhraseInQuestion": "Reduces Tollens' reagent to deposit a bright metallic silver mirror on the inner walls of the test tube",
+      "instantStructuralDeduction": "Compound is an Aldehyde [Aliphatic R-CHO or Aromatic Ar-CHO]; distinguishes any Aldehyde from any Ketone",
+      "positiveExamples": [
+        {
+          "name": "Ethanal",
+          "smiles": "CC=O"
+        },
+        {
+          "name": "Benzaldehyde",
+          "smiles": "O=Cc1ccccc1"
+        }
+      ],
+      "falseTrapExamples": [
+        {
+          "name": "Propanone",
+          "smiles": "CC(=O)C",
+          "whyItFails": "Ketones lack the vulnerable aldehydic C-H bond required for mild oxidation"
+        },
+        {
+          "name": "Acetophenone",
+          "smiles": "CC(=O)c1ccccc1",
+          "whyItFails": "Aromatic ketone; cannot be oxidized by mild Tollens' reagent"
+        }
+      ]
+    },
+    {
+      "id": "clue-fehlings",
+      "tier": "survival",
+      "isCoreDistinguishingTest": true,
+      "testName": "Fehling's Test [Fehling A (aq. CuSO4) + Fehling B (Alkaline Rochelle Salt)]",
+      "examPhraseInQuestion": "Reduces Fehling's solution on heating to give a reddish-brown precipitate of cuprous oxide (Cu2O)",
+      "instantStructuralDeduction": "Compound is strictly an Aliphatic Aldehyde [R-CHO]; distinguishes Aliphatic Aldehydes from Aromatic Aldehydes and Ketones",
+      "positiveExamples": [
+        {
+          "name": "Ethanal",
+          "smiles": "CC=O"
+        },
+        {
+          "name": "Propanal",
+          "smiles": "CCC=O"
+        }
+      ],
+      "falseTrapExamples": [
+        {
+          "name": "Benzaldehyde",
+          "smiles": "O=Cc1ccccc1",
+          "whyItFails": "Aromatic aldehydes have a resonance-stabilized C-H/C=O system that weaker oxidant Cu2+ cannot oxidize"
+        },
+        {
+          "name": "Propanone",
+          "smiles": "CC(=O)C",
+          "whyItFails": "Ketones fail both Fehling's and Tollens' tests"
+        }
+      ]
+    },
+    {
+      "id": "clue-iodoform",
+      "tier": "survival",
+      "isCoreDistinguishingTest": true,
+      "testName": "Iodoform Test [I2 + NaOH, Heat (or NaOI in situ)]",
+      "examPhraseInQuestion": "Gives a dense yellow precipitate of iodoform (CHI3) with characteristic antiseptic smell on heating with I2 and NaOH",
+      "instantStructuralDeduction": "Compound contains a Methyl Ketone [CH3-C(=O)-], Ethanal [CH3-CHO], or a Methyl Secondary Alcohol [CH3-CH(OH)-] / Ethanol",
+      "positiveExamples": [
+        {
+          "name": "Pentan-2-one",
+          "smiles": "CCCC(=O)C"
+        },
+        {
+          "name": "Acetophenone",
+          "smiles": "CC(=O)c1ccccc1"
+        },
+        {
+          "name": "Ethanal",
+          "smiles": "CC=O"
+        }
+      ],
+      "falseTrapExamples": [
+        {
+          "name": "Pentan-3-one",
+          "smiles": "CCC(=O)CC",
+          "whyItFails": "Flanked by two ethyl groups; lacks the mandatory CH3-C(=O)- methyl ketone unit"
+        },
+        {
+          "name": "Benzophenone",
+          "smiles": "O=C(c1ccccc1)c2ccccc2",
+          "whyItFails": "Lacks a methyl group attached to the carbonyl carbon"
+        },
+        {
+          "name": "Propanal",
+          "smiles": "CCC=O",
+          "whyItFails": "Ethanal is the ONLY aldehyde that gives a positive Iodoform test"
+        }
+      ]
+    },
+    {
+      "id": "clue-sodium-bicarbonate",
+      "tier": "survival",
+      "isCoreDistinguishingTest": true,
+      "testName": "Sodium Bicarbonate Test [Saturated Aq. NaHCO3]",
+      "examPhraseInQuestion": "Turns blue litmus red and produces brisk effervescence of colourless, odourless CO2 gas with aqueous NaHCO3",
+      "instantStructuralDeduction": "Compound is a Carboxylic Acid [-COOH]; gold-standard test to distinguish Carboxylic Acids from Phenols",
+      "positiveExamples": [
+        {
+          "name": "Ethanoic acid",
+          "smiles": "CC(=O)O"
+        },
+        {
+          "name": "Benzoic acid",
+          "smiles": "O=C(O)c1ccccc1"
+        }
+      ],
+      "falseTrapExamples": [
+        {
+          "name": "Phenol",
+          "smiles": "Oc1ccccc1",
+          "whyItFails": "Phenols are weaker acids than carbonic acid (H2CO3) and fail to liberate CO2 from NaHCO3"
+        }
+      ]
+    },
+    {
+      "id": "clue-cannizzaro-vs-aldol-roadmap",
+      "tier": "mastery",
+      "isCoreDistinguishingTest": false,
+      "testName": "Alpha-Hydrogen Base Test [Conc. 50% NaOH vs. Dil. NaOH]",
+      "examPhraseInQuestion": "Does not undergo Aldol condensation with dilute alkali, but reacts with concentrated NaOH to give an alcohol and a sodium carboxylate salt",
+      "instantStructuralDeduction": "Aldehyde lacking alpha-hydrogens [0 alpha-H], specifically Methanal (HCHO), Benzaldehyde (C6H5CHO), or 2,2-Dimethylpropanal",
+      "positiveExamples": [
+        {
+          "name": "Benzaldehyde",
+          "smiles": "O=Cc1ccccc1"
+        },
+        {
+          "name": "Methanal",
+          "smiles": "C=O"
+        }
+      ],
+      "falseTrapExamples": [
+        {
+          "name": "Ethanal",
+          "smiles": "CC=O",
+          "whyItFails": "Possesses 3 acidic alpha-hydrogens; undergoes Aldol condensation instead of Cannizzaro reaction"
+        }
+      ]
+    },
+    {
+      "id": "clue-ester-lialh4-cleavage",
+      "tier": "mastery",
+      "isCoreDistinguishingTest": false,
+      "testName": "LiAlH4 Reductive Cleavage Clue [Molecular Formula CnH2nO2]",
+      "examPhraseInQuestion": "Compound (A) with molecular formula CnH2nO2 fails NaHCO3 test and on reduction with LiAlH4 yields TWO alcohols (B) and (C)",
+      "instantStructuralDeduction": "Compound (A) is an Ester [R-COOR'] which undergoes acyl-oxygen cleavage with LiAlH4 into R-CH2OH (1° alcohol) + R'-OH",
+      "positiveExamples": [
+        {
+          "name": "Ethyl butanoate",
+          "smiles": "CCCC(=O)OCC"
+        }
+      ],
+      "falseTrapExamples": [
+        {
+          "name": "Hexanoic acid",
+          "smiles": "CCCCCC(=O)O",
+          "whyItFails": "A carboxylic acid of formula C6H12O2 reduces with LiAlH4 to give only ONE alcohol (Hexan-1-ol), not two"
+        }
+      ]
+    }
+  ],
+  "conversionCheatCodes": {
+    "stepUpPlusOneCarbon": [
+      {
+        "id": "cc-stepup-grignard-carbonation",
+        "title": "Grignard Carbonation Route (Halide to Acid +1C)",
+        "pathwayLatex": "R-Br \\xrightarrow[\\text{dry ether}]{Mg} R-MgBr \\xrightarrow[2.\\ H_{3}O^{+}]{1.\\ CO_{2}\\ (\\text{dry ether})} R-COOH",
+        "startSmiles": "Brc1ccccc1",
+        "intermediateSmiles": "Br[Mg]c1ccccc1",
+        "endSmiles": "O=C(O)c1ccccc1",
+        "penaltyBadge": "Omit dry ether -> Alkane (0m)"
+      },
+      {
+        "id": "cc-stepup-nitrile-hydrolysis",
+        "title": "Nitrile Substitution & Acid Hydrolysis Route (+1C)",
+        "pathwayLatex": "R-CH_{2}Cl \\xrightarrow[\\Delta]{\\text{alc. } KCN} R-CH_{2}CN \\xrightarrow[\\Delta]{H_{3}O^{+}} R-CH_{2}COOH",
+        "startSmiles": "CCCl",
+        "intermediateSmiles": "CCC#N",
+        "endSmiles": "CCC(=O)O",
+        "penaltyBadge": "Omit heat -> Stops at amide (0m)"
+      }
+    ],
+    "stepDownMinusOneCarbon": [
+      {
+        "id": "cc-stepdown-sodalime-decarboxylation",
+        "title": "Soda-Lime Thermal Decarboxylation (Acid to Alkane -1C)",
+        "pathwayLatex": "R-COOH \\xrightarrow{NaOH} R-COONa \\xrightarrow[\\Delta]{NaOH + CaO\\ (3:1)} R-H + Na_{2}CO_{3}",
+        "startSmiles": "CC(=O)O",
+        "intermediateSmiles": "CC(=O)[O-].[Na+]",
+        "endSmiles": "C",
+        "penaltyBadge": "Keep carboxyl C -> Wrong alkane (0m)"
+      },
+      {
+        "id": "cc-stepdown-hoffmann-bromamide",
+        "title": "Amide Dehydration + Hoffmann Bromamide Degradation (-1C)",
+        "pathwayLatex": "R-COOH \\xrightarrow[2.\\ \\Delta\\ (-H_{2}O)]{1.\\ NH_{3}} R-CONH_{2} \\xrightarrow{Br_{2} + 4NaOH} R-NH_{2} + Na_{2}CO_{3}",
+        "startSmiles": "CC(=O)O",
+        "intermediateSmiles": "CC(=O)N",
+        "endSmiles": "CN",
+        "penaltyBadge": "Omit NH3 heat -> Salt only (0m)"
+      },
+      {
+        "id": "cc-stepdown-iodoform-cleavage",
+        "title": "Haloform (Iodoform) Methyl Ketone Cleavage (-1C)",
+        "pathwayLatex": "R-CO-CH_{3} \\xrightarrow[\\Delta]{I_{2} + NaOH} R-COONa + CHI_{3}\\downarrow \\xrightarrow{H_{3}O^{+}} R-COOH",
+        "startSmiles": "CC(=O)c1ccccc1",
+        "intermediateSmiles": "O=C([O-])c1ccccc1.[Na+]",
+        "endSmiles": "O=C(O)c1ccccc1",
+        "penaltyBadge": "Non-methyl ketone -> Fails reaction (0m)"
+      }
+    ],
+    "aromaticAndProtectionResetButtons": [
+      {
+        "id": "cc-reset-alkylbenzene-burndown",
+        "title": "Alkylbenzene Side-Chain Burn-Down to Benzoic Acid",
+        "pathwayLatex": "C_{6}H_{5}-CH_{2}CH_{2}CH_{3} \\xrightarrow[\\Delta]{KMnO_{4} / KOH} C_{6}H_{5}-COO^{-}K^{+} \\xrightarrow{H_{3}O^{+}} C_{6}H_{5}-COOH",
+        "startSmiles": "CCCc1ccccc1",
+        "endSmiles": "O=C(O)c1ccccc1",
+        "exceptionTrap": "3° alkyl groups like tert-butylbenzene have 0 benzylic H -> No reaction; any 1° or 2° alkyl chain burns down completely to a single -COOH group."
+      },
+      {
+        "id": "cc-reset-acetal-protection",
+        "title": "Acetal / Cyclic Ketal Carbonyl Protection & Acid Deprotection",
+        "pathwayLatex": "CH_{3}CHO + 2C_{2}H_{5}OH \\xrightleftharpoons[\\text{dil. } HCl / H_{2}O]{\\text{dry } HCl\\text{ gas}} CH_{3}CH(OC_{2}H_{5})*{2} + H*{2}O",
+        "startSmiles": "CC=O",
+        "endSmiles": "CCOC(C)OCC",
+        "exceptionTrap": "1 equivalent of ROH stops at Hemiacetal [CH3CH(OH)(OC2H5)]; full base-stable Acetal formation requires excess/2 equivalents of alcohol and dry HCl gas."
+      }
+    ]
+  },
+  "boardMechanisms": [
+    {
+      "id": "mech-hcn-addition",
+      "name": "Base-Catalyzed Nucleophilic Addition of HCN (Cyanohydrin Formation)",
+      "tier": "survival",
+      "pyqFrequency": "High",
+      "overallEquationLatex": "CH_{3}COCH_{3} + HCN \\xrightarrow{OH^{-}} (CH_{3})*{2}C(OH)CN",
+      "verticalStepperCards": [
+        {
+          "stepNumber": 1,
+          "topLeftPill": "STEP 1 OF 3 • NUCLEOPHILE GENERATION",
+          "stepEquationLatex": "H-C\\equiv N + OH^{-} \\rightleftharpoons :C\\equiv N^{-} + H*{2}O",
+          "reactantSmiles": "C#N",
+          "productOrIntermediateSmiles": "[C-]#N",
+          "centerCanvasSvgSpec": {
+            "geometryTransition": "Linear weak acid HCN deprotonated to active nucleophilic cyanide ion (:CN-)",
+            "explicitPartialCharges": [
+              "delta+ on H of HCN",
+              "Full negative charge on C of :CN-"
+            ],
+            "coralCurlyArrowsHexF43F5E": [
+              {
+                "arrowOrder": 1,
+                "source": "Lone pair on base hydroxide oxygen (OH-)",
+                "target": "Acidic hydrogen atom of HCN",
+                "arrowType": "double-barbed-full-head"
+              },
+              {
+                "arrowOrder": 2,
+                "source": "H-CN sigma-bond electron pair",
+                "target": "Carbon atom of cyanide group",
+                "arrowType": "double-barbed-full-head"
+              }
+            ]
+          },
+          "bottomStripExaminerKeyword": "Base catalyst (OH-) deprotonates weak acid HCN to generate high concentration of strong :CN- nucleophile"
+        },
+        {
+          "stepNumber": 2,
+          "topLeftPill": "STEP 2 OF 3 • NUCLEOPHILIC ATTACK",
+          "stepEquationLatex": "(CH_{3})*{2}C=O + :CN^{-} \\rightleftharpoons (CH*{3})*{2}C(O^{-})CN",
+          "reactantSmiles": "CC(=O)C",
+          "productOrIntermediateSmiles": "CC(C)([O-])C#N",
+          "centerCanvasSvgSpec": {
+            "geometryTransition": "Planar 120° sp2 carbonyl carbon -> Tetrahedral 109.5° sp3 alkoxide intermediate",
+            "explicitPartialCharges": [
+              "delta+ on Carbonyl C",
+              "delta- on Carbonyl O",
+              "Full negative charge on Alkoxide O-"
+            ],
+            "coralCurlyArrowsHexF43F5E": [
+              {
+                "arrowOrder": 1,
+                "source": "Lone pair on :CN- carbon atom",
+                "target": "Electrophilic delta+ carbonyl carbon",
+                "arrowType": "double-barbed-full-head"
+              },
+              {
+                "arrowOrder": 2,
+                "source": "C=O pi-bond electron pair",
+                "target": "Electronegative carbonyl oxygen atom",
+                "arrowType": "double-barbed-full-head"
+              }
+            ]
+          },
+          "bottomStripExaminerKeyword": "Hybridisation transition from sp2 planar to sp3 tetrahedral alkoxide anion intermediate"
+        },
+        {
+          "stepNumber": 3,
+          "topLeftPill": "STEP 3 OF 3 • RAPID PROTONATION",
+          "stepEquationLatex": "(CH*{3})*{2}C(O^{-})CN + H*{2}O \\rightarrow (CH_{3})*{2}C(OH)CN + OH^{-}",
+          "reactantSmiles": "CC(C)([O-])C#N",
+          "productOrIntermediateSmiles": "CC(C)(O)C#N",
+          "centerCanvasSvgSpec": {
+            "geometryTransition": "Tetrahedral 109.5° sp3 alkoxide ion -> Neutral tetrahedral cyanohydrin product",
+            "explicitPartialCharges": [
+              "Full negative charge on Alkoxide O-",
+              "delta+ on H of H2O"
+            ],
+            "coralCurlyArrowsHexF43F5E": [
+              {
+                "arrowOrder": 1,
+                "source": "Lone pair on negatively charged alkoxide oxygen (O-)",
+                "target": "Proton (H+) of water molecule",
+                "arrowType": "double-barbed-full-head"
+              },
+              {
+                "arrowOrder": 2,
+                "source": "H-OH sigma-bond electron pair",
+                "target": "Oxygen atom of water (regenerating OH- catalyst)",
+                "arrowType": "double-barbed-full-head"
+              }
+            ]
+          },
+          "bottomStripExaminerKeyword": "Proton capture from solvent yields neutral cyanohydrin and regenerates OH- base catalyst"
+        }
+      ]
+    },
+    {
+      "id": "mech-fischer-esterification",
+      "name": "Fischer Esterification (Acid-Catalyzed Nucleophilic Acyl Substitution)",
+      "tier": "survival",
+      "pyqFrequency": "High",
+      "overallEquationLatex": "CH*{3}COOH + C_{2}H_{5}OH \\xrightleftharpoons{\\text{conc. } H_{2}SO_{4}} CH_{3}COOC_{2}H_{5} + H_{2}O",
+      "verticalStepperCards": [
+        {
+          "stepNumber": 1,
+          "topLeftPill": "STEP 1 OF 5 • CARBONYL PROTONATION",
+          "stepEquationLatex": "CH_{3}-C(=O)-OH + H^{+} \\rightleftharpoons CH_{3}-C(=OH^{+})-OH",
+          "reactantSmiles": "CC(=O)O",
+          "productOrIntermediateSmiles": "CC(=[OH+])O",
+          "centerCanvasSvgSpec": {
+            "geometryTransition": "Planar sp2 carboxyl carbon activated via protonation of carbonyl oxygen",
+            "explicitPartialCharges": [
+              "delta- on Carbonyl O",
+              "Full positive charge on protonated =OH+ oxygen",
+              "Enhanced delta+ on Carboxyl C"
+            ],
+            "coralCurlyArrowsHexF43F5E": [
+              {
+                "arrowOrder": 1,
+                "source": "Lone pair on carbonyl oxygen (=O)",
+                "target": "Acidic proton (H+) from conc. H2SO4 catalyst",
+                "arrowType": "double-barbed-full-head"
+              }
+            ]
+          },
+          "bottomStripExaminerKeyword": "Protonation of carbonyl oxygen increases electrophilicity of carboxyl carbon toward weak alcohol nucleophile"
+        },
+        {
+          "stepNumber": 2,
+          "topLeftPill": "STEP 2 OF 5 • NUCLEOPHILIC ATTACK",
+          "stepEquationLatex": "CH_{3}-C(=OH^{+})-OH + C_{2}H_{5}OH \\rightleftharpoons CH_{3}-C(OH)*{2}-O^{+}H-C*{2}H_{5}",
+          "reactantSmiles": "CC(=[OH+])O",
+          "productOrIntermediateSmiles": "CC(O)(O)[OH+]CC",
+          "centerCanvasSvgSpec": {
+            "geometryTransition": "Planar 120° sp2 activated carbon -> Tetrahedral 109.5° sp3 intermediate",
+            "explicitPartialCharges": [
+              "Enhanced delta+ on Carboxyl C",
+              "Full positive charge on attacking ethanol oxygen (-O+H-C2H5)"
+            ],
+            "coralCurlyArrowsHexF43F5E": [
+              {
+                "arrowOrder": 1,
+                "source": "Lone pair on oxygen atom of ethanol (C2H5OH)",
+                "target": "Electrophilic activated carboxyl carbon",
+                "arrowType": "double-barbed-full-head"
+              },
+              {
+                "arrowOrder": 2,
+                "source": "C=OH+ pi-bond electron pair",
+                "target": "Protonated carbonyl oxygen atom (neutralizing positive charge)",
+                "arrowType": "double-barbed-full-head"
+              }
+            ]
+          },
+          "bottomStripExaminerKeyword": "Nucleophilic attack by ethanol oxygen lone pair forms sp3 tetrahedral intermediate"
+        },
+        {
+          "stepNumber": 3,
+          "topLeftPill": "STEP 3 OF 5 • PROTON TRANSFER",
+          "stepEquationLatex": "CH_{3}-C(OH)*{2}-O^{+}H-C*{2}H_{5} \\rightleftharpoons CH_{3}-C(OH)(O^{+}H_{2})-OC_{2}H_{5}",
+          "reactantSmiles": "CC(O)(O)[OH+]CC",
+          "productOrIntermediateSmiles": "CC(O)([OH2+])OCC",
+          "centerCanvasSvgSpec": {
+            "geometryTransition": "Tetrahedral sp3 intermediate converts -OH into superior -OH2+ leaving group",
+            "explicitPartialCharges": [
+              "Full positive charge shifting from ethoxy O+ to alkyloxonium -OH2+ leaving group"
+            ],
+            "coralCurlyArrowsHexF43F5E": [
+              {
+                "arrowOrder": 1,
+                "source": "Lone pair on one of the original acid hydroxyl oxygens (-OH)",
+                "target": "Extra proton on the attached ethanol oxygen (-O+H-C2H5)",
+                "arrowType": "double-barbed-full-head"
+              },
+              {
+                "arrowOrder": 2,
+                "source": "O-H sigma-bond on protonated ethoxy group",
+                "target": "Ethoxy oxygen atom",
+                "arrowType": "double-barbed-full-head"
+              }
+            ]
+          },
+          "bottomStripExaminerKeyword": "Internal proton shift converts poor -OH group into superior water leaving group (-OH2+)"
+        },
+        {
+          "stepNumber": 4,
+          "topLeftPill": "STEP 4 OF 5 • ELIMINATION OF WATER",
+          "stepEquationLatex": "CH_{3}-C(OH)(O^{+}H_{2})-OC_{2}H_{5} \\rightleftharpoons CH_{3}-C(=OH^{+})-OC_{2}H_{5} + H_{2}O",
+          "reactantSmiles": "CC(O)([OH2+])OCC",
+          "productOrIntermediateSmiles": "CC(=[OH+])OCC",
+          "centerCanvasSvgSpec": {
+            "geometryTransition": "Tetrahedral 109.5° sp3 collapses back to planar 120° sp2 protonated ester",
+            "explicitPartialCharges": [
+              "Full positive charge on -OH2+ leaving group",
+              "Full positive charge on reformed =OH+ carbonyl oxygen"
+            ],
+            "coralCurlyArrowsHexF43F5E": [
+              {
+                "arrowOrder": 1,
+                "source": "Lone pair on remaining -OH oxygen atom",
+                "target": "C-O bond to reform C=O pi-bond",
+                "arrowType": "double-barbed-full-head"
+              },
+              {
+                "arrowOrder": 2,
+                "source": "C-OH2+ sigma-bond electron pair (acyl-oxygen cleavage)",
+                "target": "Oxygen atom of departing H2O molecule",
+                "arrowType": "double-barbed-full-head"
+              }
+            ]
+          },
+          "bottomStripExaminerKeyword": "Acyl-oxygen bond cleavage expels neutral H2O molecule and reforms C=O pi-bond"
+        },
+        {
+          "stepNumber": 5,
+          "topLeftPill": "STEP 5 OF 5 • DEPROTONATION",
+          "stepEquationLatex": "CH_{3}-C(=OH^{+})-OC_{2}H_{5} \\rightleftharpoons CH_{3}COOC_{2}H_{5} + H^{+}",
+          "reactantSmiles": "CC(=[OH+])OCC",
+          "productOrIntermediateSmiles": "CCOC(=O)C",
+          "centerCanvasSvgSpec": {
+            "geometryTransition": "Planar 120° sp2 protonated ester -> Neutral ethyl ethanoate ester",
+            "explicitPartialCharges": [
+              "Full positive charge on =OH+ oxygen"
+            ],
+            "coralCurlyArrowsHexF43F5E": [
+              {
+                "arrowOrder": 1,
+                "source": "Lone pair on solvent/base molecule",
+                "target": "Proton on =OH+ carbonyl oxygen",
+                "arrowType": "double-barbed-full-head"
+              },
+              {
+                "arrowOrder": 2,
+                "source": "O-H+ sigma-bond electron pair",
+                "target": "Carbonyl oxygen atom of ethyl ethanoate",
+                "arrowType": "double-barbed-full-head"
+              }
+            ]
+          },
+          "bottomStripExaminerKeyword": "Deprotonation yields neutral ester and regenerates H+ catalyst; reversible arrows mandatory throughout"
+        }
+      ]
+    },
+    {
+      "id": "mech-aldol-condensation",
+      "name": "Base-Catalyzed Aldol Condensation (Enolization, Addition & Dehydration)",
+      "tier": "survival",
+      "pyqFrequency": "High",
+      "overallEquationLatex": "2CH_{3}CHO \\xrightarrow{\\text{dil. } NaOH} CH_{3}CH(OH)CH_{2}CHO \\xrightarrow[\\Delta]{-H_{2}O} CH_{3}CH=CHCHO",
+      "verticalStepperCards": [
+        {
+          "stepNumber": 1,
+          "topLeftPill": "STEP 1 OF 4 • ENOLIZATION (DEPROTONATION)",
+          "stepEquationLatex": "H-CH_{2}-CHO + OH^{-} \\rightleftharpoons [^{-}CH_{2}-CH=O \\leftrightarrow CH_{2}=CH-O^{-}] + H_{2}O",
+          "reactantSmiles": "CC=O",
+          "productOrIntermediateSmiles": "[CH2-]C=O",
+          "centerCanvasSvgSpec": {
+            "geometryTransition": "sp3 alpha-carbon deprotonated to planar resonance-stabilized enolate nucleophile",
+            "explicitPartialCharges": [
+              "Acidic delta+ alpha-H",
+              "Delocalized negative charge across alpha-C and carbonyl O-"
+            ],
+            "coralCurlyArrowsHexF43F5E": [
+              {
+                "arrowOrder": 1,
+                "source": "Lone pair on hydroxide base oxygen (OH-)",
+                "target": "Acidic alpha-hydrogen of first ethanal molecule",
+                "arrowType": "double-barbed-full-head"
+              },
+              {
+                "arrowOrder": 2,
+                "source": "C(alpha)-H sigma-bond electron pair",
+                "target": "Alpha-carbon atom (forming resonance-stabilized enolate ion)",
+                "arrowType": "double-barbed-full-head"
+              }
+            ]
+          },
+          "bottomStripExaminerKeyword": "Dilute OH- abstracts acidic alpha-hydrogen to generate resonance-stabilized enolate nucleophile"
+        },
+        {
+          "stepNumber": 2,
+          "topLeftPill": "STEP 2 OF 4 • NUCLEOPHILIC C-C ATTACK",
+          "stepEquationLatex": "CH_{3}-CH=O + ^{-}CH_{2}-CHO \\rightleftharpoons CH_{3}-CH(O^{-})-CH_{2}-CHO",
+          "reactantSmiles": "CC=O",
+          "productOrIntermediateSmiles": "CC([O-])CC=O",
+          "centerCanvasSvgSpec": {
+            "geometryTransition": "Second ethanal C=O transitions from planar 120° sp2 -> tetrahedral 109.5° sp3 alkoxide",
+            "explicitPartialCharges": [
+              "delta+ on Carbonyl C of second ethanal",
+              "Full negative charge on attacking enolate alpha-C",
+              "Full negative charge on resulting beta-alkoxide O-"
+            ],
+            "coralCurlyArrowsHexF43F5E": [
+              {
+                "arrowOrder": 1,
+                "source": "Electron pair on nucleophilic alpha-carbon of enolate ion",
+                "target": "Electrophilic carbonyl carbon of second un-ionized ethanal molecule",
+                "arrowType": "double-barbed-full-head"
+              },
+              {
+                "arrowOrder": 2,
+                "source": "C=O pi-bond of second ethanal molecule",
+                "target": "Carbonyl oxygen atom of second ethanal molecule",
+                "arrowType": "double-barbed-full-head"
+              }
+            ]
+          },
+          "bottomStripExaminerKeyword": "Enolate alpha-carbon attacks electrophilic carbonyl carbon of second aldehyde to forge new C-C sigma bond"
+        },
+        {
+          "stepNumber": 3,
+          "topLeftPill": "STEP 3 OF 4 • PROTONATION TO ALDOL",
+          "stepEquationLatex": "CH_{3}-CH(O^{-})-CH_{2}-CHO + H_{2}O \\rightleftharpoons CH_{3}-CH(OH)-CH_{2}-CHO + OH^{-}",
+          "reactantSmiles": "CC([O-])CC=O",
+          "productOrIntermediateSmiles": "CC(O)CC=O",
+          "centerCanvasSvgSpec": {
+            "geometryTransition": "Tetrahedral sp3 alkoxide intermediate -> Neutral beta-hydroxy aldehyde (3-Hydroxybutanal)",
+            "explicitPartialCharges": [
+              "Full negative charge on beta-alkoxide O-",
+              "delta+ on H of water"
+            ],
+            "coralCurlyArrowsHexF43F5E": [
+              {
+                "arrowOrder": 1,
+                "source": "Lone pair on beta-alkoxide oxygen (O-)",
+                "target": "Proton of water molecule",
+                "arrowType": "double-barbed-full-head"
+              },
+              {
+                "arrowOrder": 2,
+                "source": "H-OH sigma-bond electron pair",
+                "target": "Oxygen atom of water",
+                "arrowType": "double-barbed-full-head"
+              }
+            ]
+          },
+          "bottomStripExaminerKeyword": "Alkoxide abstracts proton from water to form 3-hydroxybutanal (beta-hydroxy aldehyde / Aldol)"
+        },
+        {
+          "stepNumber": 4,
+          "topLeftPill": "STEP 4 OF 4 • THERMAL DEHYDRATION",
+          "stepEquationLatex": "CH_{3}-CH(OH)-CH(H)-CHO \\xrightarrow{\\Delta,\\ OH^{-}} CH_{3}-CH=CH-CHO + H_{2}O",
+          "reactantSmiles": "CC(O)CC=O",
+          "productOrIntermediateSmiles": "CC=CC=O",
+          "centerCanvasSvgSpec": {
+            "geometryTransition": "sp3 C2-C3 single bond eliminates H2O on heating -> Conjugated planar sp2 C2=C3 alkene",
+            "explicitPartialCharges": [
+              "Acidic remaining alpha-H at C2",
+              "Leaving hydroxyl group -OH at C3 (beta)"
+            ],
+            "coralCurlyArrowsHexF43F5E": [
+              {
+                "arrowOrder": 1,
+                "source": "Lone pair on base OH-",
+                "target": "Second alpha-hydrogen at C2",
+                "arrowType": "double-barbed-full-head"
+              },
+              {
+                "arrowOrder": 2,
+                "source": "C2-H sigma-bond electron pair",
+                "target": "C2-C3 bond to form conjugated C=C pi-bond",
+                "arrowType": "double-barbed-full-head"
+              },
+              {
+                "arrowOrder": 3,
+                "source": "C3-OH sigma-bond electron pair",
+                "target": "Departing beta-hydroxyl oxygen",
+                "arrowType": "double-barbed-full-head"
+              }
+            ]
+          },
+          "bottomStripExaminerKeyword": "Heating eliminates H2O across alpha-beta carbons to yield conjugated alpha,beta-unsaturated aldehyde (But-2-enal)"
+        }
+      ]
+    },
+    {
+      "id": "mech-acetal-formation",
+      "name": "Acid-Catalyzed Addition of Alcohols (Hemiacetal & Acetal Formation)",
+      "tier": "mastery",
+      "pyqFrequency": "Moderate",
+      "overallEquationLatex": "CH_{3}CHO + 2C_{2}H_{5}OH \\xrightleftharpoons{\\text{dry } HCl} CH_{3}CH(OC_{2}H_{5})*{2} + H*{2}O",
+      "verticalStepperCards": [
+        {
+          "stepNumber": 1,
+          "topLeftPill": "STEP 1 OF 4 • PROTONATION & 1ST ROH ATTACK",
+          "stepEquationLatex": "CH_{3}CH=O + H^{+} + C_{2}H_{5}OH \\rightleftharpoons CH_{3}CH(OH)-O^{+}H-C_{2}H_{5}",
+          "reactantSmiles": "CC=O",
+          "productOrIntermediateSmiles": "CC(O)[OH+]CC",
+          "centerCanvasSvgSpec": {
+            "geometryTransition": "Dry HCl protonates carbonyl O; planar sp2 carbon attacked by 1st ethanol -> sp3 oxonium adduct",
+            "explicitPartialCharges": [
+              "Enhanced delta+ on protonated carbonyl C",
+              "Full positive charge on attached ethanol oxygen (-O+H-C2H5)"
+            ],
+            "coralCurlyArrowsHexF43F5E": [
+              {
+                "arrowOrder": 1,
+                "source": "Lone pair on 1st ethanol oxygen (C2H5OH)",
+                "target": "Acid-activated carbonyl carbon of ethanal",
+                "arrowType": "double-barbed-full-head"
+              },
+              {
+                "arrowOrder": 2,
+                "source": "C=OH+ pi-bond electron pair",
+                "target": "Protonated carbonyl oxygen atom",
+                "arrowType": "double-barbed-full-head"
+              }
+            ]
+          },
+          "bottomStripExaminerKeyword": "Dry HCl protonates carbonyl oxygen to activate carbon for attack by weak neutral alcohol nucleophile"
+        },
+        {
+          "stepNumber": 2,
+          "topLeftPill": "STEP 2 OF 4 • HEMIACETAL FORMATION",
+          "stepEquationLatex": "CH_{3}CH(OH)-O^{+}H-C_{2}H_{5} \\rightleftharpoons CH_{3}CH(OH)(OC_{2}H_{5}) + H^{+}",
+          "reactantSmiles": "CC(O)[OH+]CC",
+          "productOrIntermediateSmiles": "CC(O)OCC",
+          "centerCanvasSvgSpec": {
+            "geometryTransition": "Tetrahedral sp3 protonated adduct -> Neutral Hemiacetal (1 -OH and 1 -OC2H5 on C1)",
+            "explicitPartialCharges": [
+              "Full positive charge on -O+H-C2H5 oxygen"
+            ],
+            "coralCurlyArrowsHexF43F5E": [
+              {
+                "arrowOrder": 1,
+                "source": "O-H+ sigma-bond electron pair on ethoxy oxygen",
+                "target": "Ethoxy oxygen atom (releasing H+)",
+                "arrowType": "double-barbed-full-head"
+              }
+            ]
+          },
+          "bottomStripExaminerKeyword": "Deprotonation yields neutral Hemiacetal containing geminal hydroxyl (-OH) and alkoxy (-OR) groups"
+        },
+        {
+          "stepNumber": 3,
+          "topLeftPill": "STEP 3 OF 4 • DEHYDRATION TO OXONIUM ION",
+          "stepEquationLatex": "CH_{3}CH(OH)(OC_{2}H_{5}) + H^{+} \\rightleftharpoons [CH_{3}CH=O^{+}C_{2}H_{5}] + H_{2}O",
+          "reactantSmiles": "CC(O)OCC",
+          "productOrIntermediateSmiles": "CC=[O+]CC",
+          "centerCanvasSvgSpec": {
+            "geometryTransition": "Tetrahedral sp3 hemiacetal expels H2O -> Planar sp2 resonance-stabilized oxonium ion",
+            "explicitPartialCharges": [
+              "Full positive charge on protonated -OH2+ leaving group",
+              "Full positive charge onplanar =O+C2H5 oxonium oxygen"
+            ],
+            "coralCurlyArrowsHexF43F5E": [
+              {
+                "arrowOrder": 1,
+                "source": "Lone pair on adjacent ethoxy oxygen (-OC2H5)",
+                "target": "C-O bond to form C=O+ pi-bond",
+                "arrowType": "double-barbed-full-head"
+              },
+              {
+                "arrowOrder": 2,
+                "source": "C-OH2+ sigma-bond electron pair",
+                "target": "Departing water oxygen atom",
+                "arrowType": "double-barbed-full-head"
+              }
+            ]
+          },
+          "bottomStripExaminerKeyword": "Protonation of -OH and lone-pair push from ether oxygen expels H2O to form planar oxonium cation"
+        },
+        {
+          "stepNumber": 4,
+          "topLeftPill": "STEP 4 OF 4 • 2ND ROH ATTACK TO ACETAL",
+          "stepEquationLatex": "[CH_{3}CH=O^{+}C_{2}H_{5}] + C_{2}H_{5}OH \\rightleftharpoons CH_{3}CH(OC_{2}H_{5})*{2} + H^{+}",
+          "reactantSmiles": "CC=[O+]CC",
+          "productOrIntermediateSmiles": "CCOC(C)OCC",
+          "centerCanvasSvgSpec": {
+            "geometryTransition": "Planar sp2 oxonium carbon -> Tetrahedral sp3 gem-diethoxy Acetal (1,1-Diethoxyethane)",
+            "explicitPartialCharges": [
+              "delta+ on oxonium carbon",
+              "Full positive charge on =O+C2H5 oxygen"
+            ],
+            "coralCurlyArrowsHexF43F5E": [
+              {
+                "arrowOrder": 1,
+                "source": "Lone pair on 2nd molecule of ethanol (C2H5OH)",
+                "target": "Electrophilic oxonium carbon atom",
+                "arrowType": "double-barbed-full-head"
+              },
+              {
+                "arrowOrder": 2,
+                "source": "C=O+ pi-bond electron pair",
+                "target": "Oxonium ethoxy oxygen atom",
+                "arrowType": "double-barbed-full-head"
+              }
+            ]
+          },
+          "bottomStripExaminerKeyword": "Attack by second equivalent of alcohol followed by deprotonation yields base-stable gem-dialkoxy Acetal"
+        }
+      ]
+    },
+    {
+      "id": "mech-cannizzaro-disproportionation",
+      "name": "Cannizzaro Disproportionation (Hydroxide Attack & Hydride Transfer)",
+      "tier": "mastery",
+      "pyqFrequency": "High",
+      "overallEquationLatex": "2C*{6}H_{5}CHO + \\text{conc. } NaOH \\rightarrow C_{6}H_{5}CH_{2}OH + C_{6}H_{5}COONa",
+      "verticalStepperCards": [
+        {
+          "stepNumber": 1,
+          "topLeftPill": "STEP 1 OF 3 • HYDROXIDE NUCLEOPHILIC ATTACK",
+          "stepEquationLatex": "C_{6}H_{5}-CH=O + OH^{-} \\rightleftharpoons C_{6}H_{5}-CH(O^{-})OH",
+          "reactantSmiles": "O=Cc1ccccc1",
+          "productOrIntermediateSmiles": "OC([O-])c1ccccc1",
+          "centerCanvasSvgSpec": {
+            "geometryTransition": "Planar 120° sp2 benzaldehyde (0 alpha-H) -> Tetrahedral 109.5° sp3 hydroxy-alkoxide ion",
+            "explicitPartialCharges": [
+              "delta+ on Carbonyl C",
+              "Full negative charge on Alkoxide O-"
+            ],
+            "coralCurlyArrowsHexF43F5E": [
+              {
+                "arrowOrder": 1,
+                "source": "Lone pair on concentrated hydroxide ion (OH-)",
+                "target": "Electrophilic carbonyl carbon of 1st benzaldehyde molecule",
+                "arrowType": "double-barbed-full-head"
+              },
+              {
+                "arrowOrder": 2,
+                "source": "C=O pi-bond electron pair",
+                "target": "Carbonyl oxygen atom",
+                "arrowType": "double-barbed-full-head"
+              }
+            ]
+          },
+          "bottomStripExaminerKeyword": "In absence of alpha-hydrogens, concentrated OH- attacks carbonyl carbon directly to form tetrahedral intermediate"
+        },
+        {
+          "stepNumber": 2,
+          "topLeftPill": "STEP 2 OF 3 • INTERMOLECULAR HYDRIDE TRANSFER",
+          "stepEquationLatex": "C_{6}H_{5}-CH(O^{-})OH + C_{6}H_{5}-CH=O \\rightarrow C_{6}H_{5}-COOH + C_{6}H_{5}-CH_{2}O^{-}",
+          "reactantSmiles": "OC([O-])c1ccccc1",
+          "productOrIntermediateSmiles": "[O-]Cc1ccccc1",
+          "centerCanvasSvgSpec": {
+            "geometryTransition": "1st molecule collapses to sp2 benzoic acid while transferring H:- to reduce 2nd molecule to sp3 alkoxide",
+            "explicitPartialCharges": [
+              "Full negative charge on collapsing O-",
+              "delta+ on Carbonyl C of 2nd benzaldehyde molecule"
+            ],
+            "coralCurlyArrowsHexF43F5E": [
+              {
+                "arrowOrder": 1,
+                "source": "Lone pair on alkoxide oxygen (O-) of tetrahedral intermediate",
+                "target": "C-O bond to reform C=O double bond",
+                "arrowType": "double-barbed-full-head"
+              },
+              {
+                "arrowOrder": 2,
+                "source": "C-H sigma-bond electron pair (hydride ion H:- transfer)",
+                "target": "Electrophilic carbonyl carbon of 2nd benzaldehyde molecule",
+                "arrowType": "double-barbed-full-head"
+              },
+              {
+                "arrowOrder": 3,
+                "source": "C=O pi-bond of 2nd benzaldehyde molecule",
+                "target": "Oxygen atom of 2nd benzaldehyde molecule",
+                "arrowType": "double-barbed-full-head"
+              }
+            ]
+          },
+          "bottomStripExaminerKeyword": "Rate-determining intermolecular hydride (H:-) transfer oxidizes one molecule to acid and reduces second to alkoxide"
+        },
+        {
+          "stepNumber": 3,
+          "topLeftPill": "STEP 3 OF 3 • RAPID PROTON EXCHANGE",
+          "stepEquationLatex": "C_{6}H_{5}-COOH + C_{6}H_{5}-CH_{2}O^{-} \\rightarrow C_{6}H_{5}-COO^{-} + C_{6}H_{5}-CH_{2}OH",
+          "reactantSmiles": "O=C(O)c1ccccc1",
+          "productOrIntermediateSmiles": "OCc1ccccc1",
+          "centerCanvasSvgSpec": {
+            "geometryTransition": "Proton transfer yields resonance-stabilized benzoate salt and neutral benzyl alcohol",
+            "explicitPartialCharges": [
+              "Full negative charge on benzyl alkoxide O-",
+              "Acidic delta+ carboxyl proton on benzoic acid"
+            ],
+            "coralCurlyArrowsHexF43F5E": [
+              {
+                "arrowOrder": 1,
+                "source": "Lone pair on strongly basic benzyl alkoxide oxygen (C6H5CH2O-)",
+                "target": "Acidic carboxyl proton of benzoic acid (C6H5COOH)",
+                "arrowType": "double-barbed-full-head"
+              },
+              {
+                "arrowOrder": 2,
+                "source": "O-H sigma-bond of benzoic acid",
+                "target": "Carboxylate oxygen atom (forming resonance-stabilized benzoate ion)",
+                "arrowType": "double-barbed-full-head"
+              }
+            ]
+          },
+          "bottomStripExaminerKeyword": "Rapid acid-base proton exchange yields primary alcohol (reduced product) and carboxylate salt (oxidized product)"
+        }
+      ]
+    }
+  ]
+}

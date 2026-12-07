@@ -1,0 +1,591 @@
+[{
+  "schema_version": "writing-practice-1.0",
+  "unit_id": "LUMINA-ENG12-WRITING-03",
+  "batch": {
+    "number": 1,
+    "total": 3,
+    "level": "weak",
+    "is_final": false
+  },
+  "meta": {
+    "unit_title": "Replies to Invitations",
+    "board_question_slot": "Q4",
+    "marks_total": 4,
+    "word_limit": "~50 words",
+    "syllabus_cycle": "2026-27"
+  },
+  "level_1_weak": {
+    "goal": "Lock the format fast and practice 2 simple board questions without wasting time.",
+    "quick_mcqs": [
+      {
+        "q_id": "W-MCQ-1",
+        "question": "Which rule is always true for a Formal Card-Reply?",
+        "options": [
+          "A. Use first person (I/we) and sign at the end",
+          "B. Use third person (he/she/they) and put it in a box",
+          "C. Start with 'Dear Sir' and end with 'Yours truly'",
+          "D. Write 120-150 words without a box"
+        ],
+        "correct_option": "B",
+        "why_correct": "A Formal Card-Reply is always written in third person inside a box, with no salutation or signature."
+      },
+      {
+        "q_id": "W-MCQ-2",
+        "question": "What are the official CBSE word limit and total marks for a Reply to an Invitation?",
+        "options": [
+          "A. 50 words and 4 marks",
+          "B. 100 words and 4 marks",
+          "C. 120-150 words and 5 marks",
+          "D. 50 words and 5 marks"
+        ],
+        "correct_option": "A",
+        "why_correct": "Question 4 carries 4 marks (Format 1, Content 2, Spelling and Grammar 1) with a 50-word limit."
+      },
+      {
+        "q_id": "W-MCQ-3",
+        "question": "When refusing an invitation, which detail is mandatory for full Content marks?",
+        "options": [
+          "A. Suggest another guest to go in your place",
+          "B. Ask the host to shift the event date",
+          "C. Thank the host and give a polite reason for refusal",
+          "D. Skip the event date and venue"
+        ],
+        "correct_option": "C",
+        "why_correct": "Every refusal must thank the host, mention the event details, and give a short, polite reason for not attending."
+      },
+      {
+        "q_id": "W-MCQ-4",
+        "question": "Which date and closing pair matches the CBSE format for a Formal Letter Reply?",
+        "options": [
+          "A. 12th Aug, 2026 | Yours lovingly",
+          "B. 12/08/2026 | Your's faithfully",
+          "C. 12 August 2026 | Yours truly",
+          "D. Aug 12th 2026 | Best regards"
+        ],
+        "correct_option": "C",
+        "why_correct": "Use an expanded date without 'th' or commas (12 August 2026) and close formal letters with 'Yours truly'."
+      }
+    ],
+    "guided_pyqs": [
+      {
+        "q_id": "W-PYQ-1",
+        "sub_type": "Formal Acceptance Letter",
+        "source": "pyq",
+        "pyq_ref": "2025 Set 1/1/1 Q4(b)",
+        "question_prompt": "You are Mrs. Sonali Gupta, a nutritionist. You are invited by the Principal of Radiant Public School, Jammu to address the students on 'Forming Healthy Food Habits'. Write a formal letter of reply accepting the invitation.",
+        "cues_to_cover": [
+          "Sender: Mrs. Sonali Gupta (Nutritionist)",
+          "Receiver: The Principal, Radiant Public School, Jammu",
+          "Event: Talk on 'Forming Healthy Food Habits'",
+          "Invent day, date, time, and school venue",
+          "Thank the host and clearly confirm acceptance"
+        ],
+        "quick_plan": "Use formal letter format: sender's address, expanded date, receiver's address, subject, and 'Sir/Madam'. In one 50-word paragraph, thank the Principal, confirm the talk details, and accept politely.",
+        "model_answer": {
+          "in_box": false,
+          "body_word_count": 51,
+          "blocks": [
+            {
+              "align": "left",
+              "style": "normal",
+              "text": "24, Green Park\nJammu"
+            },
+            {
+              "align": "left",
+              "style": "normal",
+              "text": "14 August 2026"
+            },
+            {
+              "align": "left",
+              "style": "normal",
+              "text": "The Principal\nRadiant Public School\nJammu"
+            },
+            {
+              "align": "left",
+              "style": "bold",
+              "text": "Subject: Acceptance of Invitation"
+            },
+            {
+              "align": "left",
+              "style": "normal",
+              "text": "Sir/Madam,"
+            },
+            {
+              "align": "left",
+              "style": "normal",
+              "text": "Thank you for your kind invitation to address the students of Radiant Public School on 'Forming Healthy Food Habits' on Saturday, 22 August 2026 at 10:00 a.m. in the school auditorium. I am delighted to accept the invitation and confirm my presence on time. I look forward to an engaging session."
+            },
+            {
+              "align": "left",
+              "style": "normal",
+              "text": "Yours truly,\nMrs. Sonali Gupta\n(Nutritionist)"
+            }
+          ],
+          "table": null
+        },
+        "self_check_rubric": [
+          {
+            "part": "Format",
+            "marks": 1,
+            "check": "Did I include sender's address, expanded date, receiver's address, subject, salutation, 'Yours truly', and name without a box?"
+          },
+          {
+            "part": "Content",
+            "marks": 2,
+            "check": "Did I thank the Principal, name the topic, mention day, date, time, and venue, and clearly confirm acceptance?"
+          },
+          {
+            "part": "Spelling and Grammar",
+            "marks": 1,
+            "check": "Is the body strictly within 45-55 words with zero spelling, tense, or punctuation mistakes?"
+          }
+        ]
+      },
+      {
+        "q_id": "W-PYQ-2",
+        "sub_type": "Informal Acceptance Letter",
+        "source": "pyq",
+        "pyq_ref": "2025 Set 1/4/1 Q4(b)",
+        "question_prompt": "You are Sonali/Sohail of 4, A.C. Nagar, Akashgarh. Your friend Jyoti has invited you to a party to celebrate her appointment as Junior Scientist in ISRO. Write an informal letter of reply accepting the invitation.",
+        "cues_to_cover": [
+          "Sender: Sonali/Sohail, 4, A.C. Nagar, Akashgarh",
+          "Receiver: Friend Jyoti",
+          "Occasion: Party for her appointment as Junior Scientist in ISRO",
+          "Congratulate her warmly and confirm attendance",
+          "Invent day, date, time, and venue of the party"
+        ],
+        "quick_plan": "Use informal letter format: sender's address, expanded date, and 'Dear Jyoti,' (no receiver address or subject). In one warm 50-word paragraph, congratulate her, confirm the party details, and accept happily.",
+        "model_answer": {
+          "in_box": false,
+          "body_word_count": 50,
+          "blocks": [
+            {
+              "align": "left",
+              "style": "normal",
+              "text": "4, A.C. Nagar\nAkashgarh"
+            },
+            {
+              "align": "left",
+              "style": "normal",
+              "text": "16 August 2026"
+            },
+            {
+              "align": "left",
+              "style": "normal",
+              "text": "Dear Jyoti,"
+            },
+            {
+              "align": "left",
+              "style": "normal",
+              "text": "Heartiest congratulations on your appointment as Junior Scientist in ISRO! I am so proud of your achievement. Thank you for inviting me to your celebration party on Sunday, 23 August 2026 at 7:00 p.m. at Hotel Royal Palace. I would love to attend and will definitely be there on time."
+            },
+            {
+              "align": "left",
+              "style": "normal",
+              "text": "Yours affectionately,\nSonali"
+            }
+          ],
+          "table": null
+        },
+        "self_check_rubric": [
+          {
+            "part": "Format",
+            "marks": 1,
+            "check": "Did I include sender's address, expanded date, 'Dear Jyoti,', 'Yours affectionately,', and name with no subject line or box?"
+          },
+          {
+            "part": "Content",
+            "marks": 2,
+            "check": "Did I congratulate Jyoti on her ISRO appointment, mention day, date, time, and venue, and clearly confirm attendance?"
+          },
+          {
+            "part": "Spelling and Grammar",
+            "marks": 1,
+            "check": "Is the body strictly within 45-55 words with warm, natural English and zero grammar or spelling errors?"
+          }
+        ]
+      }
+    ]
+  }
+},
+{
+  "schema_version": "writing-practice-1.0",
+  "unit_id": "LUMINA-ENG12-WRITING-03",
+  "batch": {
+    "number": 2,
+    "total": 3,
+    "level": "moderate",
+    "is_final": false
+  },
+  "level_2_moderate": {
+    "goal": "Catch mark-losing mistakes fast and master every board question type.",
+    "spot_the_mistake": [
+      {
+        "q_id": "M-FIX-1",
+        "title": "Wrong Person in Card Reply",
+        "flawed_snippet": "14, Park Lane, Pune\n18 August 2026\n\nMrs. Meera Sen thanks the Principal of Lotus School for inviting me to the Annual Day on 25 August 2026. I have great pleasure in accepting the invitation.\n\nYours truly,\nMeera Sen",
+        "question": "What is wrong here and how many marks will be cut?",
+        "whats_wrong": "A formal card-reply must stay in third person throughout ('her' and 'she', never 'me' or 'I') and never includes a sign-off or signature like 'Yours truly'.",
+        "marks_lost": "-0.5 Format",
+        "fixed_snippet": "14, Park Lane, Pune\n18 August 2026\n\nMrs. Meera Sen thanks the Principal of Lotus School for the kind invitation to the Annual Day on 25 August 2026 at 5:00 p.m. in the school auditorium. She has great pleasure in accepting the invitation and confirms her presence."
+      },
+      {
+        "q_id": "M-FIX-2",
+        "title": "Missing Reason and Date Error",
+        "flawed_snippet": "12th Aug, 2026\nSir,\nI got your invitation for the debate competition. I cannot come to your school. Sorry for that.\n\nYour's faithfully,\nDr. Rao",
+        "question": "What is wrong here and how many marks will be cut?",
+        "whats_wrong": "It uses a short date with 'th' and a comma, spells 'Yours' with an apostrophe, skips the event date, time, and venue, and gives no polite reason for refusing.",
+        "marks_lost": "-0.5 Format, -1 Content",
+        "fixed_snippet": "12 August 2026\nSir,\nThank you for inviting me to judge the Inter-School Debate Competition on 20 August 2026 at 10:00 a.m. in the school auditorium. However, I regret my inability to attend due to a prior official engagement. I wish the event great success.\n\nYours truly,\nDr. Rao"
+      }
+    ],
+    "board_pyqs": [
+      {
+        "q_id": "M-PYQ-1",
+        "sub_type": "Formal Refusal Letter",
+        "source": "pyq",
+        "pyq_ref": "2025 Set 1/2/1 Q4(b)",
+        "question_prompt": "You are Mrs. Savita Manjrekhar, a professor in English. You are invited to be one of the judges for the inter-school debate competition by the Principal of J.M. Public School, Cochin. Write a formal letter expressing your inability to accept the invitation.",
+        "cues_to_cover": [
+          "Sender: Mrs. Savita Manjrekhar (Professor of English)",
+          "Receiver: The Principal, J.M. Public School, Cochin",
+          "Event: Judge for the Inter-School Debate Competition",
+          "Invent day, date, time, and venue",
+          "Politely refuse with a clear reason and wish them success"
+        ],
+        "model_answer": {
+          "in_box": false,
+          "body_word_count": 49,
+          "blocks": [
+            {
+              "align": "left",
+              "style": "normal",
+              "text": "12, MG Road\nCochin"
+            },
+            {
+              "align": "left",
+              "style": "normal",
+              "text": "18 August 2026"
+            },
+            {
+              "align": "left",
+              "style": "normal",
+              "text": "The Principal\nJ.M. Public School\nCochin"
+            },
+            {
+              "align": "left",
+              "style": "bold",
+              "text": "Subject: Inability to Attend Inter-School Debate Competition"
+            },
+            {
+              "align": "left",
+              "style": "normal",
+              "text": "Sir/Madam,"
+            },
+            {
+              "align": "left",
+              "style": "normal",
+              "text": "Thank you for your kind invitation to judge the Inter-School Debate Competition on Friday, 28 August 2026 at 10:00 a.m. in the school auditorium. I regret my inability to attend due to a prior university seminar on the same day. I extend my best wishes for the event's success."
+            },
+            {
+              "align": "left",
+              "style": "normal",
+              "text": "Yours truly,\nMrs. Savita Manjrekhar\n(Professor of English)"
+            }
+          ],
+          "table": null
+        },
+        "self_check_rubric": [
+          {
+            "part": "Format",
+            "marks": 1,
+            "check": "Did I write sender's address, expanded date, receiver's address, subject, salutation, 'Yours truly', and name without a box?"
+          },
+          {
+            "part": "Content",
+            "marks": 2,
+            "check": "Did I thank the Principal, state day, date, time, and venue, give a polite reason for refusal, and wish them success?"
+          },
+          {
+            "part": "Spelling and Grammar",
+            "marks": 1,
+            "check": "Is the body within 45-55 words with formal tone and zero spelling or grammar errors?"
+          }
+        ]
+      },
+      {
+        "q_id": "M-PYQ-2",
+        "sub_type": "Informal Refusal Letter",
+        "source": "pyq",
+        "pyq_ref": "2026 Set 1/5/1 Q4(b)",
+        "question_prompt": "You are Aarti/Aarav of 132, Shivaji Nagar, Meetnagar. Your friends have invited you to watch a live cricket match on 27th November, 2025 at the Naoroji Stadium. Unfortunately you have already agreed to volunteer on the same day at a community clean-up drive. Write an informal letter regretting your inability to accept the invitation.",
+        "cues_to_cover": [
+          "Sender: Aarti/Aarav, 132, Shivaji Nagar, Meetnagar",
+          "Receiver: Friends (friendly greeting, no subject line)",
+          "Event: Live cricket match on 27 November 2025 at Naoroji Stadium",
+          "Reason: Already agreed to volunteer at a community clean-up drive",
+          "Express warm regret and wish them a great time"
+        ],
+        "model_answer": {
+          "in_box": false,
+          "body_word_count": 49,
+          "blocks": [
+            {
+              "align": "left",
+              "style": "normal",
+              "text": "132, Shivaji Nagar\nMeetnagar"
+            },
+            {
+              "align": "left",
+              "style": "normal",
+              "text": "20 November 2025"
+            },
+            {
+              "align": "left",
+              "style": "normal",
+              "text": "Dear Friends,"
+            },
+            {
+              "align": "left",
+              "style": "normal",
+              "text": "Thank you so much for inviting me to watch the live cricket match on Thursday, 27 November 2025 at 2:00 p.m. at Naoroji Stadium. I would have loved to join you, but I have already agreed to volunteer at a community clean-up drive that day. Have a great time!"
+            },
+            {
+              "align": "left",
+              "style": "normal",
+              "text": "Yours affectionately,\nAarti"
+            }
+          ],
+          "table": null
+        },
+        "self_check_rubric": [
+          {
+            "part": "Format",
+            "marks": 1,
+            "check": "Did I include sender's address, expanded date, 'Dear Friends,', and 'Yours affectionately,' with no subject line or box?"
+          },
+          {
+            "part": "Content",
+            "marks": 2,
+            "check": "Did I thank my friends, include the match date, time, and stadium, and state the clean-up drive volunteering reason?"
+          },
+          {
+            "part": "Spelling and Grammar",
+            "marks": 1,
+            "check": "Is the body within 45-55 words with warm, clear sentences and zero spelling or grammar mistakes?"
+          }
+        ]
+      },
+      {
+        "q_id": "M-PYQ-3",
+        "sub_type": "Formal Card Reply - Accept",
+        "source": "pyq",
+        "pyq_ref": "2025 Set 1/6/1 Q4(b)",
+        "question_prompt": "You are Shreya/Sanjay Rao. Your child is participating in a play to be enacted on the school annual day. You have received an invitation to attend the same. Draft a reply in not more than 50 words accepting the invitation.",
+        "cues_to_cover": [
+          "Put the formal card-reply inside a neat box",
+          "Use third person only (Mrs. Shreya Rao / she / her)",
+          "Skip salutation and signature completely",
+          "Thank the Principal and mention the Annual Day play",
+          "Include day, date, time, venue, and confirm attendance"
+        ],
+        "model_answer": {
+          "in_box": true,
+          "body_word_count": 49,
+          "blocks": [
+            {
+              "align": "left",
+              "style": "normal",
+              "text": "18, Rose Avenue\nBengaluru"
+            },
+            {
+              "align": "left",
+              "style": "normal",
+              "text": "18 October 2026"
+            },
+            {
+              "align": "left",
+              "style": "normal",
+              "text": "Mrs. Shreya Rao thanks the Principal and staff of Greenfield Public School for their kind invitation to the School Annual Day on Saturday, 24 October 2026 at 5:00 p.m. in the school auditorium. She is delighted to accept and looks forward to watching her child perform in the play."
+            }
+          ],
+          "table": null
+        },
+        "self_check_rubric": [
+          {
+            "part": "Format",
+            "marks": 1,
+            "check": "Is the reply inside a box with sender's address and expanded date, strictly in third person, with no salutation or signature?"
+          },
+          {
+            "part": "Content",
+            "marks": 2,
+            "check": "Did I thank the school, mention the Annual Day play along with day, date, time, and venue, and confirm attendance?"
+          },
+          {
+            "part": "Spelling and Grammar",
+            "marks": 1,
+            "check": "Is the body within 45-55 words with accurate third-person grammar and zero spelling mistakes?"
+          }
+        ]
+      }
+    ]
+  }
+},
+{
+  "schema_version": "writing-practice-1.0",
+  "unit_id": "LUMINA-ENG12-WRITING-03",
+  "batch": {
+    "number": 3,
+    "total": 3,
+    "level": "topper",
+    "is_final": true
+  },
+  "level_3_topper": {
+    "goal": "Crack tricky board prompts cleanly and lock full marks with zero deductions.",
+    "tricky_pyqs": [
+      {
+        "q_id": "T-PYQ-1",
+        "sub_type": "Formal Card Reply - Refuse",
+        "source": "pyq",
+        "pyq_ref": "2026 Set 1/5/2 Q4(b)",
+        "question_prompt": "You have been invited to give away the prizes for excellence in sports to the students of Mayfair Public School, Joshpur. Unfortunately, you have committed to be the Chief Guest at an inaugural function of a sports city centre. Write a formal reply to the Principal of Mayfair Public School expressing your inability to attend as you have another commitment. You are Gayatri/Ganesh Talwar.",
+        "cues_to_cover": [
+          "Put the formal card-reply inside a clean box",
+          "Write strictly in third person (Mrs. Gayatri Talwar / she / her) with no salutation or signature",
+          "Thank the Principal of Mayfair Public School, Joshpur",
+          "Include day or date, time, venue, and the sports prize event",
+          "Give the exact reason from the prompt (Chief Guest at a sports city centre inauguration) and wish them success"
+        ],
+        "common_trap": "Students write a vague 'personal work' excuse instead of the exact sports city centre commitment given in the prompt, or slip into first person ('I') inside a card-reply.",
+        "model_answer": {
+          "in_box": true,
+          "body_word_count": 53,
+          "blocks": [
+            {
+              "align": "left",
+              "style": "normal",
+              "text": "22, Civil Lines\nJoshpur"
+            },
+            {
+              "align": "left",
+              "style": "normal",
+              "text": "12 November 2026"
+            },
+            {
+              "align": "left",
+              "style": "normal",
+              "text": "Mrs. Gayatri Talwar thanks the Principal, Mayfair Public School, Joshpur, for inviting her to present sports prizes on 21 November 2026 at 10:00 a.m. at the school ground. She regrets her inability to attend due to a prior commitment as Chief Guest at a sports city centre inauguration. She wishes the event success."
+            }
+          ],
+          "table": null
+        },
+        "self_check_rubric": [
+          {
+            "part": "Format",
+            "marks": 1,
+            "check": "Is the reply inside a box with sender's address and expanded date, strictly in third person, with no salutation or signature?"
+          },
+          {
+            "part": "Content",
+            "marks": 2,
+            "check": "Did I thank the Principal, give the exact sports city centre conflict, include date, time, and venue, and end with best wishes?"
+          },
+          {
+            "part": "Spelling and Grammar",
+            "marks": 1,
+            "check": "Is the body within 45-55 words with accurate third-person pronouns and zero spelling or grammar errors?"
+          }
+        ],
+        "topper_tip": "Always reuse the exact reason given in the question instead of inventing a generic one. Ending a refusal card-reply with a short line wishing the event success keeps the tone polite without breaking the 50-word limit."
+      },
+      {
+        "q_id": "T-PYQ-2",
+        "sub_type": "Formal Reply on Behalf",
+        "source": "pyq",
+        "pyq_ref": "2024 Set 1/3/1 Q4(b)",
+        "question_prompt": "You are the PA to the Chairman, State Book Trust. The Chairman has been invited to inaugurate the annual book fair to be held at Olympic Maidan from 5th March, 2024 to 12th March, 2024. Write an appropriate formal letter of acceptance on his behalf.",
+        "cues_to_cover": [
+          "Sender: Office of the Chairman, State Book Trust (signed by Personal Assistant)",
+          "Receiver: The Organising Secretary, Annual Book Fair Committee",
+          "Event: Inauguration of the Annual Book Fair at Olympic Maidan",
+          "Include the full fair dates (5 March 2024 to 12 March 2024) and confirm arrival time on the opening day",
+          "Write clearly on behalf of the Chairman ('On behalf of the Chairman... He is pleased to accept')"
+        ],
+        "common_trap": "Students write 'I am happy to inaugurate the fair' as if the PA is the Chief Guest, or forget to state an exact arrival date and time on the opening day of the week-long fair.",
+        "model_answer": {
+          "in_box": false,
+          "body_word_count": 52,
+          "blocks": [
+            {
+              "align": "left",
+              "style": "normal",
+              "text": "Office of the Chairman\nState Book Trust\nNew Delhi"
+            },
+            {
+              "align": "left",
+              "style": "normal",
+              "text": "26 February 2024"
+            },
+            {
+              "align": "left",
+              "style": "normal",
+              "text": "The Organising Secretary\nAnnual Book Fair Committee\nNew Delhi"
+            },
+            {
+              "align": "left",
+              "style": "bold",
+              "text": "Subject: Acceptance of Invitation to Inaugurate Annual Book Fair"
+            },
+            {
+              "align": "left",
+              "style": "normal",
+              "text": "Sir/Madam,"
+            },
+            {
+              "align": "left",
+              "style": "normal",
+              "text": "On behalf of the Chairman, State Book Trust, I thank you for inviting him to inaugurate the Annual Book Fair at Olympic Maidan from 5 March 2024 to 12 March 2024. He is pleased to accept the invitation and will arrive on 5 March 2024 at 10:00 a.m. for the inaugural ceremony."
+            },
+            {
+              "align": "left",
+              "style": "normal",
+              "text": "Yours truly,\nPersonal Assistant\n(to the Chairman, State Book Trust)"
+            }
+          ],
+          "table": null
+        },
+        "self_check_rubric": [
+          {
+            "part": "Format",
+            "marks": 1,
+            "check": "Did I use formal letter format with expanded dates, 'Yours truly,', and sign as Personal Assistant to the Chairman without a box?"
+          },
+          {
+            "part": "Content",
+            "marks": 2,
+            "check": "Did I write on the Chairman's behalf, mention Olympic Maidan and 5 to 12 March 2024, and confirm arrival time on 5 March?"
+          },
+          {
+            "part": "Spelling and Grammar",
+            "marks": 1,
+            "check": "Is the body within 45-55 words with clear pronoun roles ('I' for PA, 'He/him' for Chairman) and zero errors?"
+          }
+        ],
+        "topper_tip": "When replying as a PA or Secretary, start with 'On behalf of...' so the examiner immediately sees you read the role right. For multi-day events, confirm the guest's exact arrival date and time on opening day."
+      }
+    ]
+  },
+  "qa_audit": {
+    "qa_status": "verified",
+    "exact_counts_met": true,
+    "all_word_counts_verified": true,
+    "rubric_marks_match_total": true,
+    "all_sub_formats_covered": true,
+    "zero_duplicate_prompts": true,
+    "simple_language_verified": true,
+    "audit_notes": "All 13 items (4 quick MCQs, 2 spot-the-mistake drills, and 7 unique CBSE PYQs from the uploaded 2024, 2025, and 2026 PYQ files) are complete. All 7 model answer bodies fall strictly within 49-53 words, follow 2026-27 CBSE 4-mark rubrics (Format 1, Content 2, Spelling and Grammar 1), and cover Formal Letter Accept/Refuse, Informal Letter Accept/Refuse, Formal Card-Reply Accept/Refuse (in box), and PA Reply on Behalf."
+  }
+}
+
+]

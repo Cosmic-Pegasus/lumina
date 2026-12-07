@@ -1,0 +1,776 @@
+[{
+  "schema_version": "writing-1.0",
+  "unit_id": "LUMINA-ENG12-WRITING-03",
+  "batch": {
+    "number": 1,
+    "total": 2,
+    "level": "weak_and_moderate",
+    "is_final": false
+  },
+  "meta": {
+    "unit_title": "Replies to Invitations (Acceptance & Refusal)",
+    "board_question_slot": "Q4",
+    "marks_total": 4,
+    "word_limit": "~50 words",
+    "box_required": "depends_on_type",
+    "syllabus_cycle": "2026-27",
+    "rubric": [
+      {
+        "part": "Format",
+        "marks": 1
+      },
+      {
+        "part": "Content",
+        "marks": 2
+      },
+      {
+        "part": "Spelling and Grammar",
+        "marks": 1
+      }
+    ],
+    "format_marking_rule": "Missing 1-2 format parts drops Format to 0.5 mark; missing more than 2 drops Format to 0."
+  },
+  "level_1_weak": {
+    "goal": "Learn the exact format and basic rules so you never lose easy marks.",
+    "quick_overview": "A reply to an invitation is a short 50-word response saying yes (acceptance) or politely saying no (refusal) to an event. First check whether the question asks for a formal letter, a formal third-person reply, or an informal letter to a friend or relative.",
+    "format_layouts": [
+      {
+        "sub_type": "Formal Letter of Reply",
+        "in_box": false,
+        "blocks": [
+          {
+            "label": "Sender's Address",
+            "align": "left",
+            "style": "normal",
+            "text": "[House No., Street, City]"
+          },
+          {
+            "label": "Date",
+            "align": "left",
+            "style": "normal",
+            "text": "[Day Month Year, e.g. 12 August 2026]"
+          },
+          {
+            "label": "Receiver's Designation",
+            "align": "left",
+            "style": "normal",
+            "text": "[The Principal / The Secretary / The HR Head]"
+          },
+          {
+            "label": "Receiver's Address",
+            "align": "left",
+            "style": "normal",
+            "text": "[School / Organisation Name, City]"
+          },
+          {
+            "label": "Subject",
+            "align": "left",
+            "style": "bold",
+            "text": "Subject: [Acceptance / Refusal of invitation to Event Name]"
+          },
+          {
+            "label": "Salutation",
+            "align": "left",
+            "style": "normal",
+            "text": "Dear Sir/Madam,"
+          },
+          {
+            "label": "Body (About 50 Words)",
+            "align": "left",
+            "style": "normal",
+            "text": "[Thank the host + repeat event, day, date, time, and venue + clearly accept OR politely refuse with a valid reason and good wishes.]"
+          },
+          {
+            "label": "Closing",
+            "align": "left",
+            "style": "normal",
+            "text": "Yours truly,"
+          },
+          {
+            "label": "Sender's Name",
+            "align": "left",
+            "style": "normal",
+            "text": "[Full Name]"
+          },
+          {
+            "label": "Designation (If Given)",
+            "align": "left",
+            "style": "normal",
+            "text": "([Designation / Profession])"
+          }
+        ],
+        "table": null
+      },
+      {
+        "sub_type": "Formal Card Reply (Third-Person Note)",
+        "in_box": true,
+        "blocks": [
+          {
+            "label": "Sender's Address",
+            "align": "left",
+            "style": "normal",
+            "text": "[House No., Street, City]"
+          },
+          {
+            "label": "Date",
+            "align": "left",
+            "style": "normal",
+            "text": "[Day Month Year, e.g. 15 October 2026]"
+          },
+          {
+            "label": "Third-Person Body (About 50 Words)",
+            "align": "left",
+            "style": "normal",
+            "text": "[Mr./Mrs./Dr. Name thanks Host Name for the kind invitation to Event Name on Day, Date at Time at Venue. He/She has great pleasure in accepting OR regrets his/her inability to attend due to Reason and wishes the event great success.]"
+          }
+        ],
+        "table": null
+      },
+      {
+        "sub_type": "Informal Letter of Reply",
+        "in_box": false,
+        "blocks": [
+          {
+            "label": "Sender's Address",
+            "align": "left",
+            "style": "normal",
+            "text": "[House No., Street, City]"
+          },
+          {
+            "label": "Date",
+            "align": "left",
+            "style": "normal",
+            "text": "[Day Month Year, e.g. 10 November 2026]"
+          },
+          {
+            "label": "Salutation",
+            "align": "left",
+            "style": "normal",
+            "text": "Dear [Friend / Relative's First Name],"
+          },
+          {
+            "label": "Body (About 50 Words)",
+            "align": "left",
+            "style": "normal",
+            "text": "[Warm thanks or congratulations + repeat event, day, date, time, and venue + happily accept OR politely say no with a clear reason and warm wishes.]"
+          },
+          {
+            "label": "Closing",
+            "align": "left",
+            "style": "normal",
+            "text": "Yours affectionately,"
+          },
+          {
+            "label": "Sender's First Name",
+            "align": "left",
+            "style": "normal",
+            "text": "[First Name]"
+          }
+        ],
+        "table": null
+      }
+    ],
+    "ready_templates": [
+      {
+        "sub_type": "Formal Letter Reply - Acceptance",
+        "in_box": false,
+        "when_to_use": "Use when accepting a formal invite to be a Chief Guest, Speaker, Judge, or corporate/school guest.",
+        "blocks": [
+          {
+            "align": "left",
+            "style": "normal",
+            "text": "[Your Address, City]"
+          },
+          {
+            "align": "left",
+            "style": "normal",
+            "text": "[12 August 2026]"
+          },
+          {
+            "align": "left",
+            "style": "normal",
+            "text": "[The Principal / Organiser]"
+          },
+          {
+            "align": "left",
+            "style": "normal",
+            "text": "[School / Organisation Name, City]"
+          },
+          {
+            "align": "left",
+            "style": "bold",
+            "text": "Subject: Acceptance of invitation to [Event Name]"
+          },
+          {
+            "align": "left",
+            "style": "normal",
+            "text": "Dear Sir/Madam,"
+          },
+          {
+            "align": "left",
+            "style": "normal",
+            "text": "Thank you very much for inviting me to [role/event, e.g. address the students on Topic] on [Day, Date] at [Time] at [Venue]. I gladly accept your kind invitation and confirm my presence. I look forward to being a part of this meaningful event."
+          },
+          {
+            "align": "left",
+            "style": "normal",
+            "text": "Yours truly,"
+          },
+          {
+            "align": "left",
+            "style": "normal",
+            "text": "[Your Full Name]"
+          }
+        ],
+        "table": null
+      },
+      {
+        "sub_type": "Formal Letter Reply - Refusal",
+        "in_box": false,
+        "when_to_use": "Use when politely declining a formal invite from a Principal, Club, or Office Head.",
+        "blocks": [
+          {
+            "align": "left",
+            "style": "normal",
+            "text": "[Your Address, City]"
+          },
+          {
+            "align": "left",
+            "style": "normal",
+            "text": "[12 August 2026]"
+          },
+          {
+            "align": "left",
+            "style": "normal",
+            "text": "[The Principal / Organiser]"
+          },
+          {
+            "align": "left",
+            "style": "normal",
+            "text": "[School / Organisation Name, City]"
+          },
+          {
+            "align": "left",
+            "style": "bold",
+            "text": "Subject: Inability to attend [Event Name]"
+          },
+          {
+            "align": "left",
+            "style": "normal",
+            "text": "Dear Sir/Madam,"
+          },
+          {
+            "align": "left",
+            "style": "normal",
+            "text": "Thank you for inviting me to [role/event] on [Day, Date] at [Time] at [Venue]. However, I regret my inability to attend due to [valid reason, e.g. a prior official engagement]. Please accept my best wishes for the grand success of the programme."
+          },
+          {
+            "align": "left",
+            "style": "normal",
+            "text": "Yours truly,"
+          },
+          {
+            "align": "left",
+            "style": "normal",
+            "text": "[Your Full Name]"
+          }
+        ],
+        "table": null
+      },
+      {
+        "sub_type": "Formal Card Reply (Third-Person Note)",
+        "in_box": true,
+        "when_to_use": "Use when replying to a printed formal card or when the question asks for a short formal reply note (not a letter).",
+        "blocks": [
+          {
+            "align": "left",
+            "style": "normal",
+            "text": "[Your Address, City]"
+          },
+          {
+            "align": "left",
+            "style": "normal",
+            "text": "[15 October 2026]"
+          },
+          {
+            "align": "left",
+            "style": "normal",
+            "text": "[Mr./Mrs./Dr. Your Name] thanks [Host Name] for the kind invitation to [Event Name] on [Day, Date] at [Time] at [Venue]. [ACCEPT: He/She has great pleasure in accepting the invitation and confirms his/her presence. OR REFUSE: He/She regrets his/her inability to attend due to a prior engagement and wishes the event great success.]"
+          }
+        ],
+        "table": null
+      },
+      {
+        "sub_type": "Informal Letter Reply - Acceptance",
+        "in_box": false,
+        "when_to_use": "Use when saying yes to a friend, cousin, or relative for a wedding, birthday, engagement, or party.",
+        "blocks": [
+          {
+            "align": "left",
+            "style": "normal",
+            "text": "[Your Address]"
+          },
+          {
+            "align": "left",
+            "style": "normal",
+            "text": "[City]"
+          },
+          {
+            "align": "left",
+            "style": "normal",
+            "text": "[10 November 2026]"
+          },
+          {
+            "align": "left",
+            "style": "normal",
+            "text": "Dear [Name],"
+          },
+          {
+            "align": "left",
+            "style": "normal",
+            "text": "Heartiest congratulations on [occasion]! Thank you so much for inviting me to [Event Name] on [Day, Date] at [Time] at [Venue]. I am really excited and will definitely be there to celebrate this special day with you and your family."
+          },
+          {
+            "align": "left",
+            "style": "normal",
+            "text": "Yours affectionately,"
+          },
+          {
+            "align": "left",
+            "style": "normal",
+            "text": "[Your First Name]"
+          }
+        ],
+        "table": null
+      },
+      {
+        "sub_type": "Informal Letter Reply - Refusal",
+        "in_box": false,
+        "when_to_use": "Use when saying no to a friend, cousin, or relative with a clear reason and warm wishes.",
+        "blocks": [
+          {
+            "align": "left",
+            "style": "normal",
+            "text": "[Your Address]"
+          },
+          {
+            "align": "left",
+            "style": "normal",
+            "text": "[City]"
+          },
+          {
+            "align": "left",
+            "style": "normal",
+            "text": "[10 November 2026]"
+          },
+          {
+            "align": "left",
+            "style": "normal",
+            "text": "Dear [Name],"
+          },
+          {
+            "align": "left",
+            "style": "normal",
+            "text": "Thank you so much for inviting me to [Event Name] on [Day, Date] at [Time] at [Venue]. I really wish I could join you, but I will not be able to attend due to [clear reason]. Please accept my warm wishes for a wonderful celebration."
+          },
+          {
+            "align": "left",
+            "style": "normal",
+            "text": "Yours affectionately,"
+          },
+          {
+            "align": "left",
+            "style": "normal",
+            "text": "[Your First Name]"
+          }
+        ],
+        "table": null
+      }
+    ],
+    "must_follow_rules": [
+      "Keep the reply body strictly around 50 words (45-55 words).",
+      "Put a box ONLY around a Formal Card Reply (third-person note); do NOT draw a box around Formal or Informal Letter Replies.",
+      "Always repeat the event name, day, date (e.g. 12 August 2026), time, and venue in the body even if the question expects you to invent them.",
+      "Every refusal MUST state a clear, polite reason (like a prior commitment or family function) and end with good wishes.",
+      "Use third person (he/she/they) with no salutation or signature in a Formal Card Reply; use first person (I) with 'Yours truly' in a Formal Letter Reply."
+    ],
+    "level_1_checklist": [
+      "Did I choose the exact reply type asked for (Formal Letter, Formal Card, or Informal Letter) and use a box only for a Formal Card Reply?",
+      "Did I mention the event, day, date, time, and venue in about 50 words?",
+      "If it is a refusal, did I include a polite reason and good wishes?"
+    ]
+  },
+  "level_2_moderate": {
+    "goal": "Handle every board question type cleanly and score 90% or more.",
+    "question_types": [
+      {
+        "type_name": "Formal Guest Acceptance",
+        "what_changes": "Write a formal letter as an expert, speaker, judge, or Chief Guest confirming your presence and naming the exact topic or role.",
+        "example_line": "I gladly accept your kind invitation to address the students on 'Forming Healthy Food Habits' and confirm my presence."
+      },
+      {
+        "type_name": "Formal Guest Refusal",
+        "what_changes": "Write a polite formal letter or third-person reply citing a realistic reason like a prior engagement or outstation tour, and wish the programme success.",
+        "example_line": "I regret my inability to attend due to a prior official commitment and wish the seminar great success."
+      },
+      {
+        "type_name": "Informal Friend Acceptance",
+        "what_changes": "Skip receiver's address and subject line; open with warm congratulations or excitement and confirm you will attend.",
+        "example_line": "Heartiest congratulations on your appointment at ISRO! I will definitely be there to celebrate with you."
+      },
+      {
+        "type_name": "Informal Friend Refusal",
+        "what_changes": "Keep the tone warm and personal, clearly explain why you cannot make it (such as a family function or prior volunteer work), and send good wishes.",
+        "example_line": "I would have loved to watch the match with you all, but I have already committed to a community clean-up drive that day."
+      },
+      {
+        "type_name": "Office or School Parent Reply",
+        "what_changes": "When replying to an HR Head (office seminar/workshop) or your child's school (Annual Day/PTM), use a crisp formal letter and mention your role or child's participation.",
+        "example_line": "I am pleased to confirm my attendance at the team-building seminar scheduled for Friday, 18 September 2026 at 10:00 a.m."
+      },
+      {
+        "type_name": "Reply on Someone's Behalf",
+        "what_changes": "If you are writing as a Personal Assistant (PA) or Secretary for a Chairman or senior officer, write in third person about the officer's schedule and sign with your own designation.",
+        "example_line": "On behalf of the Chairman, State Book Trust, I am pleased to confirm his acceptance to inaugurate the Annual Book Fair."
+      }
+    ],
+    "model_answers": [
+      {
+        "model_id": "M1",
+        "sub_type": "Formal Letter Reply - Acceptance",
+        "source": "pyq",
+        "pyq_ref": "CBSE 2025 Q4(b) Set 1/1/1-3 (3x)",
+        "question_prompt": "You are Mrs. Sonali Gupta, a nutritionist. You are invited by the Principal of Radiant Public School, Jammu to address the students on 'Forming Healthy Food Habits'. Write a formal letter of reply accepting the invitation in about 50 words.",
+        "in_box": false,
+        "body_word_count": 49,
+        "blocks": [
+          {
+            "align": "left",
+            "style": "normal",
+            "text": "14 Green Park, Jammu"
+          },
+          {
+            "align": "left",
+            "style": "normal",
+            "text": "12 August 2026"
+          },
+          {
+            "align": "left",
+            "style": "normal",
+            "text": "The Principal"
+          },
+          {
+            "align": "left",
+            "style": "normal",
+            "text": "Radiant Public School, Jammu"
+          },
+          {
+            "align": "left",
+            "style": "bold",
+            "text": "Subject: Acceptance of invitation to address students"
+          },
+          {
+            "align": "left",
+            "style": "normal",
+            "text": "Dear Sir/Madam,"
+          },
+          {
+            "align": "left",
+            "style": "normal",
+            "text": "Thank you very much for inviting me to address the students of Radiant Public School on 'Forming Healthy Food Habits' on Friday, 21 August 2026 at 10:00 a.m. in the school auditorium. I gladly accept your kind invitation and confirm my presence. I look forward to an interactive session."
+          },
+          {
+            "align": "left",
+            "style": "normal",
+            "text": "Yours truly,"
+          },
+          {
+            "align": "left",
+            "style": "normal",
+            "text": "Sonali Gupta"
+          },
+          {
+            "align": "left",
+            "style": "normal",
+            "text": "(Nutritionist)"
+          }
+        ],
+        "table": null,
+        "marks_earned": [
+          {
+            "part": "Format",
+            "marks": 1,
+            "why": "Includes sender's address, clean date, receiver's details, short subject, salutation, 'Yours truly', and sender's name with no box."
+          },
+          {
+            "part": "Content",
+            "marks": 2,
+            "why": "Thanks the Principal, repeats the exact topic, adds day, date, time, and venue, and clearly confirms acceptance."
+          },
+          {
+            "part": "Spelling and Grammar",
+            "marks": 1,
+            "why": "Crisp formal sentences with zero spelling or grammar errors inside 49 words."
+          }
+        ]
+      },
+      {
+        "model_id": "M2",
+        "sub_type": "Formal Card Reply (Third-Person Note) - Refusal",
+        "source": "pyq",
+        "pyq_ref": "CBSE 2025 Q4(b) Set 1/7/2",
+        "question_prompt": "You are Rita/Ramesh Jain, a renowned author. You have been invited by the Head Librarian, Capital Library, to inaugurate a Book Fair for elementary school children. Draft a formal reply in not more than 50 words, declining the invitation, giving a suitable reason.",
+        "in_box": true,
+        "body_word_count": 49,
+        "blocks": [
+          {
+            "align": "left",
+            "style": "normal",
+            "text": "24 Civil Lines, New Delhi"
+          },
+          {
+            "align": "left",
+            "style": "normal",
+            "text": "15 October 2026"
+          },
+          {
+            "align": "left",
+            "style": "normal",
+            "text": "Mrs. Rita Jain thanks the Head Librarian, Capital Library, for the kind invitation to inaugurate the Children's Book Fair on Sunday, 25 October 2026 at 10:30 a.m. at the Library Hall. She regrets her inability to attend due to an urgent outstation commitment and wishes the event great success."
+          }
+        ],
+        "table": null,
+        "marks_earned": [
+          {
+            "part": "Format",
+            "marks": 1,
+            "why": "Properly boxed third-person formal reply with address and clean date, and no salutation or signature."
+          },
+          {
+            "part": "Content",
+            "marks": 2,
+            "why": "Names the host, event, day, date, time, and venue, states a valid reason for declining, and adds good wishes."
+          },
+          {
+            "part": "Spelling and Grammar",
+            "marks": 1,
+            "why": "Clean third-person grammar throughout with no spelling errors in 49 words."
+          }
+        ]
+      },
+      {
+        "model_id": "M3",
+        "sub_type": "Informal Letter Reply - Acceptance",
+        "source": "pyq",
+        "pyq_ref": "CBSE 2025 Q4(b) Set 1/4/1-3 (3x)",
+        "question_prompt": "You are Sonali/Sohail of 4, A.C. Nagar, Akashgarh. Your friend Jyoti has invited you to a party to celebrate her appointment as Junior Scientist in ISRO. Write an informal letter of reply accepting the invitation in about 50 words.",
+        "in_box": false,
+        "body_word_count": 49,
+        "blocks": [
+          {
+            "align": "left",
+            "style": "normal",
+            "text": "4, A.C. Nagar"
+          },
+          {
+            "align": "left",
+            "style": "normal",
+            "text": "Akashgarh"
+          },
+          {
+            "align": "left",
+            "style": "normal",
+            "text": "10 November 2026"
+          },
+          {
+            "align": "left",
+            "style": "normal",
+            "text": "Dear Jyoti,"
+          },
+          {
+            "align": "left",
+            "style": "normal",
+            "text": "Heartiest congratulations on your appointment as a Junior Scientist at ISRO! I am so proud of you. Thank you for inviting me to your celebration party on Saturday, 14 November 2026 at 7:00 p.m. at Hotel Sunrise. I will definitely be there to celebrate your big success with everyone."
+          },
+          {
+            "align": "left",
+            "style": "normal",
+            "text": "Yours affectionately,"
+          },
+          {
+            "align": "left",
+            "style": "normal",
+            "text": "Sonali"
+          }
+        ],
+        "table": null,
+        "marks_earned": [
+          {
+            "part": "Format",
+            "marks": 1,
+            "why": "Uses the exact informal letter layout (address from prompt, clean date, friendly salutation, warm closing, first name) with no box."
+          },
+          {
+            "part": "Content",
+            "marks": 2,
+            "why": "Congratulates Jyoti on her ISRO achievement, confirms day, date, time, and venue, and warmly accepts the invite."
+          },
+          {
+            "part": "Spelling and Grammar",
+            "marks": 1,
+            "why": "Natural, error-free informal English strictly within 49 words."
+          }
+        ]
+      }
+    ],
+    "bad_vs_good_example": {
+      "mistake_title": "Missing Format, Reason, and Details",
+      "what_went_wrong": "For a formal refusal to a school Principal (declining to judge an inter-school debate), the student skipped the letter layout, gave no reason or event details, and made spelling and grammar errors.",
+      "bad_answer_text": "Hey Principal, Thankyou for invite me to judge the debate competetion. I am very sorry to cannot come. Bye, Savita",
+      "marks_lost": [
+        "-1 Format: Missing sender's address, date, receiver's address, subject line, and formal closing ('Yours truly').",
+        "-1 Content: Missing day, date, time, venue, reason for refusal, and good wishes, plus overly casual tone ('Hey Principal', 'Bye') for a formal reply.",
+        "-0.5 Spelling and Grammar: Errors in 'Thankyou' (Thank you), 'for invite me' (for inviting me), 'competetion' (competition), and 'to cannot come' (that I cannot attend)."
+      ],
+      "score_given": "1.5/4",
+      "how_to_fix": "Add the full formal letter layout with 'Dear Sir/Madam' and 'Yours truly', repeat the debate date, time, and venue, state a polite reason like a prior university meeting, and end with best wishes for the event."
+    },
+    "common_mistakes": [
+      {
+        "trap_id": "T1",
+        "dont_write": "Using 'I' or 'you' inside a boxed Formal Card Reply ('I thank you for inviting me').",
+        "write_instead": "Use third person throughout ('Mrs. Rita Jain thanks the Head Librarian for the kind invitation')."
+      },
+      {
+        "trap_id": "T2",
+        "dont_write": "Refusing bluntly without a reason ('I am sorry, I cannot attend the ceremony.').",
+        "write_instead": "Always add a polite reason and good wishes ('I regret my inability to attend due to a prior engagement and wish the ceremony great success.')."
+      },
+      {
+        "trap_id": "T3",
+        "dont_write": "Skipping date, time, and venue because the question did not give them.",
+        "write_instead": "Invent realistic day, date, time, and venue details and include them cleanly to confirm the schedule."
+      },
+      {
+        "trap_id": "T4",
+        "dont_write": "Adding Receiver's Address, Subject line, or a box to an Informal Letter Reply.",
+        "write_instead": "Use only Sender's Address, Date, 'Dear [Name],', short body, 'Yours affectionately,', and your first name, without a box."
+      },
+      {
+        "trap_id": "T5",
+        "dont_write": "Writing '12th Aug, 2026' or closing a Formal Letter Reply with 'Yours faithfully'.",
+        "write_instead": "Write clean expanded dates ('12 August 2026') and always close formal letters with 'Yours truly'."
+      }
+    ],
+    "level_2_checklist": [
+      "Did I match every extra prompt hint (like congratulating graduating students, offering help, or stating a given reason)?",
+      "Did I keep a Formal Card Reply strictly in third person inside a box, and keep Letter Replies outside a box?",
+      "Did I verify that my reply body stays between 45 and 55 words with clean spelling and grammar?"
+    ]
+  }
+},
+{
+  "schema_version": "writing-1.0",
+  "unit_id": "LUMINA-ENG12-WRITING-03",
+  "batch": {
+    "number": 2,
+    "total": 2,
+    "level": "topper",
+    "is_final": true
+  },
+  "level_3_topper": {
+    "goal": "Polish your flow, use every question hint, and score full marks.",
+    "paragraph_plan": [
+      {
+        "step": "Line 1: Thanks and Event Details",
+        "what_to_write": "Thank the host warmly (or congratulate them first in an informal reply) and repeat the event name, day, date, time, and venue.",
+        "target_words": "22-28 words"
+      },
+      {
+        "step": "Line 2: Clear Yes or Polite No",
+        "what_to_write": "Clearly confirm your attendance if accepting, or politely express your inability to attend with a valid, realistic reason if refusing.",
+        "target_words": "12-16 words"
+      },
+      {
+        "step": "Line 3: Closing Touch and Extra Hint",
+        "what_to_write": "End with good wishes for the event or couple, and include any special detail asked in the prompt (like offering help or congratulating students).",
+        "target_words": "8-12 words"
+      }
+    ],
+    "better_lines": [
+      {
+        "basic_line": "Yes, I will come to your school programme.",
+        "better_line": "I gladly accept your kind invitation and confirm my presence at the programme.",
+        "where_to_use": "Formal acceptance"
+      },
+      {
+        "basic_line": "Sorry, I am busy so I cannot come.",
+        "better_line": "I regret my inability to attend due to a prior official commitment.",
+        "where_to_use": "Formal refusal"
+      },
+      {
+        "basic_line": "All the best for your function.",
+        "better_line": "Please accept my best wishes for the grand success of the event.",
+        "where_to_use": "Formal refusal ending"
+      },
+      {
+        "basic_line": "I am happy you invited me to your party and I will come.",
+        "better_line": "I am thrilled to receive your invitation and will definitely be there to celebrate with you.",
+        "where_to_use": "Informal acceptance"
+      },
+      {
+        "basic_line": "I cannot come to your wedding because I have work.",
+        "better_line": "I truly wish I could join you, but an unavoidable family commitment keeps me away.",
+        "where_to_use": "Informal refusal"
+      },
+      {
+        "basic_line": "He says yes to coming for the book fair.",
+        "better_line": "He has great pleasure in accepting the invitation to inaugurate the Annual Book Fair.",
+        "where_to_use": "Third-person card reply"
+      }
+    ],
+    "using_question_hints": {
+      "rule": "Read the last two lines of the question carefully because CBSE often hides a 0.5-mark extra task there, such as congratulating students, offering help, or using a specific refusal reason. Turn every single hint into a short phrase so you lock in all 2 Content marks.",
+      "quick_example": "Prompt hint: 'Also offer any help that may be needed during the event' (2024 PYQ) -> Answer line: 'Please let me know if I can help with any arrangements before the party.'"
+    },
+    "which_question_to_pick": {
+      "applicable": true,
+      "paired_option": "Q4(a) Invitation (Card or Letter) vs Q4(b) Reply to an Invitation",
+      "when_to_pick_this": "Pick the Reply option when the prompt clearly tells you whether it is formal or informal and whether to accept or refuse. Replies are faster to write, need less design effort than a printed invitation card, and have a very predictable 3-line body.",
+      "when_to_skip_this": "Skip the Reply only if you are confused between formal letter vs third-person card format, while the paired Invitation option is a straightforward card or letter you know cold."
+    },
+    "level_3_checklist": [
+      "Did I use every single prompt hint (role, topic, given reason, congratulations, or offer of help)?",
+      "Are my pronouns 100% consistent (third person only in a Formal Card Reply; first person in Formal and Informal Letters)?",
+      "Does my body read smoothly in 3 crisp lines within 45-55 words with zero spelling or tense errors?"
+    ]
+  },
+  "quick_revision": {
+    "format_order": [
+      "Formal Letter Reply (No Box): Sender's Address -> Date -> Receiver's Designation & Address -> Subject -> Dear Sir/Madam, -> Body (~50 words) -> Yours truly, -> Full Name & Designation",
+      "Formal Card Reply (In a Box): Sender's Address -> Date -> Third-person Body (~50 words, no salutation, no signature)",
+      "Informal Letter Reply (No Box): Sender's Address -> Date -> Dear [First Name], -> Body (~50 words) -> Yours affectionately, -> First Name"
+    ],
+    "final_check_before_submitting": [
+      "Did I check whether the question asked to accept or refuse?",
+      "Did I draw a box ONLY if I wrote a Formal Card Reply (third-person note)?",
+      "Did I include the event name, day, expanded date (e.g. 12 August 2026), time, and venue?",
+      "If refusing, did I state a polite reason AND add good wishes?",
+      "Is the body strictly around 50 words (45-55 words) with 'Yours truly' on formal letters?"
+    ],
+    "top_3_reminders": [
+      "Never refuse without a polite reason and good wishes.",
+      "Formal Card Reply = box + third person + no signature; Letter Replies = no box + first person + closing.",
+      "Always repeat (or invent) day, date, time, and venue so the schedule is clearly confirmed."
+    ]
+  },
+  "qa_audit": {
+    "qa_status": "verified",
+    "rubric_marks_match_total": true,
+    "all_model_word_counts_checked": true,
+    "all_board_types_covered": true,
+    "simple_language_and_headings_verified": true,
+    "bad_example_deductions_accurate": true,
+    "audit_notes": "Verified against 2022-2026 CBSE Class 12 Section B PYQ PDFs uploaded in this chat. Rubric totals 4 marks (Format 1, Content 2, Spelling and Grammar 1). All three Batch 1 model answers (M1 Formal Letter Acceptance, M2 Formal Card Refusal, M3 Informal Letter Acceptance) are manually counted at 49 body words each, strictly inside the 45-55 word band. All real PYQ twists (expert speaker/judge replies, corporate HR/parent replies, PA replies on someone's behalf, informal celebrations/refusals, and extra prompt hints) are covered in plain student English."
+  }
+}]

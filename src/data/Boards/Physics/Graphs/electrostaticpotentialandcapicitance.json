@@ -1,0 +1,712 @@
+{
+  "batch": {
+    "batch_number": 1,
+    "graph_ids": [
+      "GRAPH_01",
+      "GRAPH_02",
+      "GRAPH_03"
+    ],
+    "is_final_batch": false,
+    "next_graph_id": "GRAPH_04"
+  },
+  "graphs": [
+    {
+      "graph_id": "GRAPH_01",
+      "chapter_id": "CH_02",
+      "chapter": "Electrostatic Potential and Capacitance",
+      "title": "Point Charge Potential V and Electric Field |E| vs Distance r",
+      "priority": "MUST_DO_PARETO",
+      "student_tier": "Tier 1: Weak",
+      "system_links": {
+        "topic_ids": [
+          "TOPIC_01",
+          "TOPIC_02"
+        ],
+        "formula_ids": [
+          "FORM_01_01",
+          "FORM_02_01"
+        ],
+        "linked_deriv_ids": [
+          "DERIV_01"
+        ],
+        "linked_arch_qids": [
+          "ARCH_Q01",
+          "ARCH_Q02"
+        ],
+        "linked_question_ids": [
+          "Q_01",
+          "Q_02",
+          "Q_03",
+          "Q_07",
+          "Q_08",
+          "Q_10",
+          "Q_11",
+          "Q_17",
+          "Q_20",
+          "Q_21"
+        ]
+      },
+      "pyq_and_ncert_citations": [
+        "NCERT Ch 2 Fig. 2.4 (p. 49)",
+        "NCERT Ch 2 Eq. 2.8 (p. 48)",
+        "NCERT Ch 2 Sec. 2.4 (p. 51)"
+      ],
+      "how_asked": [
+        {
+          "question": "Plot a graph comparing the variation of potential V and electric field E due to a point charge Q as a function of distance r from the point charge. Which of the two curves is steeper and why?",
+          "type": "compare",
+          "source": "report"
+        },
+        {
+          "question": "In the graph showing variation of V and E with r for a point charge (Curves A and B intersecting at r = 1 m, where Curve A lies above Curve B for r > 1 m), identify A and B.",
+          "type": "identify",
+          "source": "report"
+        }
+      ],
+      "trigger_keywords": [
+        "variation of V and E with r",
+        "point charge potential and field graph",
+        "intersecting hyperbolas at r = 1",
+        "steeper decay curve E vs V"
+      ],
+      "marking_scheme": [
+        {
+          "checkpoint": "Plot both hyperbolic decay curves in Quadrant I without touching either coordinate axis.",
+          "marks": 0.5,
+          "at_elements": [
+            "V_curve",
+            "E_curve"
+          ]
+        },
+        {
+          "checkpoint": "Show the two curves intersecting at r = 1 m with E > V for r < 1 m and V > E for r > 1 m.",
+          "marks": 0.5,
+          "at_elements": [
+            "crossover_point"
+          ]
+        },
+        {
+          "checkpoint": "Label the steeper curve as E ∝ 1/r² and the flatter curve as V ∝ 1/r.",
+          "marks": 1.0,
+          "at_elements": [
+            "curve_labels"
+          ]
+        }
+      ],
+      "anatomy": {
+        "governing_equations": [
+          "V(r) = \\dfrac{1}{4\\pi\\varepsilon_0}\\dfrac{Q}{r}",
+          "E(r) = \\dfrac{1}{4\\pi\\varepsilon_0}\\dfrac{|Q|}{r^2}"
+        ],
+        "x_axis": {
+          "variable": "Radial distance from the point charge",
+          "symbol": "r",
+          "unit": "\\text{m}",
+          "landmarks": [
+            "r \\to 0^+",
+            "r = 1\\text{ m}",
+            "r \\to \\infty"
+          ]
+        },
+        "y_axis": {
+          "variable": "Electrostatic potential and electric field magnitude",
+          "symbol": "V, E",
+          "unit": "\\text{V}, \\text{V m}^{-1}",
+          "landmarks": [
+            "y \\to +\\infty",
+            "y = \\dfrac{Q}{4\\pi\\varepsilon_0}",
+            "y \\to 0"
+          ]
+        },
+        "quadrants": "Both V(r) and |E(r)| occupy Quadrant I for Q > 0, whereas for Q < 0 the scalar potential V(r) reflects into Quadrant IV while |E(r)| stays in Quadrant I.",
+        "curve_shape": "Two downward-sloping asymptotic hyperbolas in Quadrant I that cross at r = 1 m, with the steeper E curve above V for r < 1 m and below V for r > 1 m.",
+        "key_coordinates": [
+          "As r \\to 0^+, both V \\to +\\infty and E \\to +\\infty along the vertical Y-axis asymptote with E rising steeper than V.",
+          "At r = 1\\text{ m}, both curves intersect at the normalized coordinate \\left(1\\text{ m}, \\dfrac{Q}{4\\pi\\varepsilon_0}\\right).",
+          "As r \\to \\infty, both V \\to 0 and E \\to 0 asymptotically along the positive X-axis with E decaying faster than V."
+        ],
+        "slope": {
+          "equations": [
+            "\\dfrac{dV}{dr} = -\\dfrac{Q}{4\\pi\\varepsilon_0 r^2} = -E(r)",
+            "\\dfrac{dE}{dr} = -\\dfrac{2Q}{4\\pi\\varepsilon_0 r^3}"
+          ],
+          "meaning": "The negative slope of the V-r curve gives the local electric field E(r), and at r = 1 m the E-r curve is exactly twice as steep as the V-r curve."
+        },
+        "area": {
+          "equations": [
+            "\\int_{r_A}^{r_B} E(r)\\,dr = -\\Delta V = V(r_A) - V(r_B)"
+          ],
+          "meaning": "The area bounded under the E-r curve between two radial distances r_A and r_B equals the potential difference V(r_A) - V(r_B) in volts."
+        }
+      },
+      "diagrams": [
+        {
+          "diagram_id": "GRAPH_01_MAIN",
+          "type": "main",
+          "caption": "Comparison of potential $V \\propto \\dfrac{1}{r}$ and electric field $E \\propto \\dfrac{1}{r^2}$ versus distance $r$ for a positive point charge $Q > 0$.",
+          "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 560 320' role='img' aria-label='Point charge V and E versus r'><defs><marker id='arr01m' viewBox='0 0 10 10' refX='8' refY='5' markerWidth='6' markerHeight='6' orient='auto-start-reverse'><path d='M 0,1 L 9,5 L 0,9 z' fill='#111827'/></marker></defs><line x1='80' y1='260' x2='510' y2='260' stroke='#111827' stroke-width='2' marker-end='url(#arr01m)'/><line x1='80' y1='260' x2='80' y2='30' stroke='#111827' stroke-width='2' marker-end='url(#arr01m)'/><line x1='200' y1='145' x2='200' y2='260' stroke='#9ca3af' stroke-width='1.5' stroke-dasharray='5,4'/><line x1='80' y1='145' x2='200' y2='145' stroke='#9ca3af' stroke-width='1.5' stroke-dasharray='5,4'/><path d='M 110,65 Q 145,125 200,145 T 480,232' fill='none' stroke='#2563eb' stroke-width='2.5'/><path d='M 135,40 Q 168,120 200,145 Q 255,240 480,252' fill='none' stroke='#111827' stroke-width='2.5'/><circle cx='200' cy='145' r='3.5' fill='#111827'/><text x='62' y='276' font-family='sans-serif' font-size='14' font-weight='600' fill='#111827'>O</text><text x='500' y='282' font-family='sans-serif' font-size='14' font-weight='600' fill='#111827'>r</text><text x='36' y='42' font-family='sans-serif' font-size='14' font-weight='600' fill='#111827'>V, E</text><text x='195' y='280' font-family='sans-serif' font-size='14' font-weight='600' fill='#111827'>1</text><text x='62' y='150' font-family='sans-serif' font-size='14' font-weight='600' fill='#111827'>1</text><text x='150' y='60' font-family='sans-serif' font-size='14' font-weight='600' fill='#111827'>E ∝ 1/r²</text><text x='350' y='185' font-family='sans-serif' font-size='14' font-weight='600' fill='#2563eb'>V ∝ 1/r</text></svg>",
+          "required_labels_drawn": [
+            "O",
+            "r",
+            "V, E",
+            "1",
+            "E ∝ 1/r²",
+            "V ∝ 1/r"
+          ]
+        },
+        {
+          "diagram_id": "GRAPH_01_VAR1",
+          "type": "variation",
+          "caption": "Field magnitude $|\\vec{E}|$ in Quadrant I and negative potential $V$ in Quadrant IV for a negative point charge $-Q$.",
+          "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 560 320' role='img' aria-label='Negative point charge E and V versus r'><defs><marker id='arr01v1' viewBox='0 0 10 10' refX='8' refY='5' markerWidth='6' markerHeight='6' orient='auto-start-reverse'><path d='M 0,1 L 9,5 L 0,9 z' fill='#111827'/></marker></defs><line x1='80' y1='160' x2='510' y2='160' stroke='#111827' stroke-width='2' marker-end='url(#arr01v1)'/><line x1='80' y1='290' x2='80' y2='30' stroke='#111827' stroke-width='2' marker-end='url(#arr01v1)'/><path d='M 125,40 Q 160,130 480,152' fill='none' stroke='#111827' stroke-width='2.5'/><path d='M 115,280 Q 165,195 480,172' fill='none' stroke='#2563eb' stroke-width='2.5'/><text x='60' y='165' font-family='sans-serif' font-size='14' font-weight='600' fill='#111827'>O</text><text x='500' y='182' font-family='sans-serif' font-size='14' font-weight='600' fill='#111827'>r</text><text x='20' y='42' font-family='sans-serif' font-size='14' font-weight='600' fill='#111827'>+V, |E⃗|</text><text x='45' y='285' font-family='sans-serif' font-size='14' font-weight='600' fill='#111827'>−V</text><text x='155' y='75' font-family='sans-serif' font-size='14' font-weight='600' fill='#111827'>|E⃗| ∝ 1/r²</text><text x='155' y='250' font-family='sans-serif' font-size='14' font-weight='600' fill='#2563eb'>V ∝ −1/r</text></svg>",
+          "required_labels_drawn": [
+            "O",
+            "r",
+            "+V, |E⃗|",
+            "−V",
+            "|E⃗| ∝ 1/r²",
+            "V ∝ −1/r"
+          ]
+        },
+        {
+          "diagram_id": "GRAPH_01_VAR2",
+          "type": "variation",
+          "caption": "Linearized potential $V \\propto \\dfrac{1}{r}$ and parabolic field $E \\propto \\left(\\dfrac{1}{r}\\right)^2$ plotted against inverse distance $\\dfrac{1}{r}$.",
+          "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 560 320' role='img' aria-label='Point charge V and E versus 1/r'><defs><marker id='arr01v2' viewBox='0 0 10 10' refX='8' refY='5' markerWidth='6' markerHeight='6' orient='auto-start-reverse'><path d='M 0,1 L 9,5 L 0,9 z' fill='#111827'/></marker></defs><line x1='80' y1='260' x2='510' y2='260' stroke='#111827' stroke-width='2' marker-end='url(#arr01v2)'/><line x1='80' y1='260' x2='80' y2='30' stroke='#111827' stroke-width='2' marker-end='url(#arr01v2)'/><path d='M 80,260 Q 250,260 430,50' fill='none' stroke='#111827' stroke-width='2.5'/><line x1='80' y1='260' x2='450' y2='80' stroke='#2563eb' stroke-width='2.5'/><text x='62' y='276' font-family='sans-serif' font-size='14' font-weight='600' fill='#111827'>O</text><text x='495' y='282' font-family='sans-serif' font-size='14' font-weight='600' fill='#111827'>1/r</text><text x='36' y='42' font-family='sans-serif' font-size='14' font-weight='600' fill='#111827'>V, E</text><text x='320' y='65' font-family='sans-serif' font-size='14' font-weight='600' fill='#111827'>E ∝ (1/r)²</text><text x='395' y='140' font-family='sans-serif' font-size='14' font-weight='600' fill='#2563eb'>V ∝ 1/r</text></svg>",
+          "required_labels_drawn": [
+            "O",
+            "1/r",
+            "V, E",
+            "E ∝ (1/r)²",
+            "V ∝ 1/r"
+          ]
+        }
+      ],
+      "board_variations": [
+        {
+          "variation_id": "VAR_1",
+          "type": "axis_flip_linearization",
+          "condition": "Plotting V and E against inverse distance 1/r on the horizontal axis.",
+          "equations": [
+            "V = \\dfrac{Q}{4\\pi\\varepsilon_0}\\left(\\dfrac{1}{r}\\right)",
+            "E = \\dfrac{Q}{4\\pi\\varepsilon_0}\\left(\\dfrac{1}{r}\\right)^2"
+          ],
+          "how_to_solve": "Plot V versus 1/r as a straight line through the origin and E versus 1/r as an upward-opening parabola with a flat horizontal tangent at the origin."
+        },
+        {
+          "variation_id": "VAR_2",
+          "type": "two_curve_comparison",
+          "condition": "Superimposing V versus r and E versus r on the same Quadrant I axes.",
+          "equations": [
+            "\\dfrac{E(r)}{V(r)} = \\dfrac{1}{r}"
+          ],
+          "how_to_solve": "Apply the Left-High Right-Low rule: identify the curve that stays higher for r < 1 m and lower for r > 1 m as E(r) and the slower-decaying upper curve for r > 1 m as V(r)."
+        },
+        {
+          "variation_id": "VAR_3",
+          "type": "polarity_or_medium_mutation",
+          "condition": "Replacing +Q with a negative charge -Q or immersing the point charge in a dielectric medium of constant K > 1.",
+          "equations": [
+            "V_{-Q}(r) = -\\dfrac{|Q|}{4\\pi\\varepsilon_0 r}",
+            "V_{\\text{med}}(r) = \\dfrac{V_{\\text{air}}(r)}{K}",
+            "E_{\\text{med}}(r) = \\dfrac{E_{\\text{air}}(r)}{K}"
+          ],
+          "how_to_solve": "For -Q, reflect only V(r) into Quadrant IV while keeping |E(r)| in Quadrant I; for a dielectric K > 1, scale both curves downward by a factor of 1/K while preserving their crossover at r = 1 m."
+        }
+      ],
+      "common_mistakes": [
+        {
+          "mistake": "Drawing the V-r or E-r hyperbolic curves touching or intersecting the X-axis or Y-axis.",
+          "marks_lost_at": "diagram",
+          "correct_practice": "Keep both curves strictly asymptotic to the axes because V and E diverge as r → 0 and vanish only as r → ∞."
+        },
+        {
+          "mistake": "Drawing V and E as non-intersecting parallel decay curves or reversing their positions after r = 1 m.",
+          "marks_lost_at": "diagram",
+          "correct_practice": "Cross the two curves cleanly at r = 1 m with E above V for r < 1 m and V above E for r > 1 m."
+        }
+      ],
+      "exam_extras": {
+        "linked_questions": [
+          {
+            "question": "Plot a graph comparing the variation of potential V and electric field E due to a point charge Q as a function of distance r from the point charge. Which of the two curves is steeper and why?",
+            "answer": "Both $V$ and $E$ decay hyperbolically in Quadrant I and intersect at $r = 1\\text{ m}$ (1 Mark). The $E$ curve is steeper because $E \\propto \\dfrac{1}{r^2}$ follows the inverse-square law whereas $V \\propto \\dfrac{1}{r}$, making $\\left|\\dfrac{dE}{dr}\\right| > \\left|\\dfrac{dV}{dr}\\right|$ near the charge (1 Mark)."
+          },
+          {
+            "question": "In the graph showing variation of V and E with r for a point charge (Curves A and B intersecting at r = 1 m, where Curve A lies above Curve B for r > 1 m), identify A and B.",
+            "answer": "Curve A represents electrostatic potential $V \\propto \\dfrac{1}{r}$ because it decays slower at large distances ($r > 1\\text{ m}$), and Curve B represents electric field $E \\propto \\dfrac{1}{r^2}$ (1 Mark)."
+          }
+        ],
+        "numerical_trap": {
+          "pattern": "Examiners plot E on the Y-axis against 1/r (instead of 1/r²) on the X-axis to trap students into selecting a straight line.",
+          "key_step": "Check the exponent on the X-axis label first: E is linear against 1/r² but parabolic against 1/r."
+        }
+      },
+      "verification": {
+        "svg_labels_complete": true,
+        "no_latex_in_svg": true,
+        "curve_math_accurate": true,
+        "latex_balanced": true,
+        "marks_sum_ok": true,
+        "notes": null
+      }
+    },
+    {
+      "graph_id": "GRAPH_02",
+      "chapter_id": "CH_02",
+      "chapter": "Electrostatic Potential and Capacitance",
+      "title": "Linearized Point Charge Potential V vs Inverse Distance 1/r (Two-Charge Comparison)",
+      "priority": "MUST_DO_PARETO",
+      "student_tier": "Tier 1: Weak",
+      "system_links": {
+        "topic_ids": [
+          "TOPIC_02"
+        ],
+        "formula_ids": [
+          "FORM_02_01"
+        ],
+        "linked_deriv_ids": [
+          "DERIV_01"
+        ],
+        "linked_arch_qids": [
+          "ARCH_Q02"
+        ],
+        "linked_question_ids": [
+          "Q_04"
+        ]
+      },
+      "pyq_and_ncert_citations": [
+        "CBSE 2022 Set 55/4/3 Sec E Q34(b) (p. 25)",
+        "NCERT Ch 2 Sec. 2.3 Eq. 2.8 (p. 48)"
+      ],
+      "how_asked": [
+        {
+          "question": "The figure shows the variation of potential V with 1/r for two point charges Q1 and Q2, where V is the potential at a distance r due to a point charge. Find Q1/Q2 if the lines make angles 60° and 30° with the 1/r axis.",
+          "type": "slope_ratio",
+          "source": "report"
+        },
+        {
+          "question": "Two straight lines A and B on a V vs 1/r graph lie in the first and fourth quadrants respectively, with line B making a larger acute angle with the 1/r axis than line A. State the signs of QA and QB and compare their magnitudes.",
+          "type": "compare",
+          "source": "report"
+        }
+      ],
+      "trigger_keywords": [
+        "variation of potential V with 1/r",
+        "two point charges Q1 and Q2",
+        "ratio Q1/Q2 from slope",
+        "angles 60 and 30 with 1/r axis"
+      ],
+      "marking_scheme": [
+        {
+          "checkpoint": "Draw straight lines passing strictly through the origin (0, 0).",
+          "marks": 0.5,
+          "at_elements": [
+            "origin",
+            "Q1_ray",
+            "Q2_ray"
+          ]
+        },
+        {
+          "checkpoint": "Label the horizontal axis as 1/r (m⁻¹) and mark inclination angles θ₁ and θ₂.",
+          "marks": 0.5,
+          "at_elements": [
+            "x_axis_label",
+            "angle_labels"
+          ]
+        },
+        {
+          "checkpoint": "Equate the ratio of slopes tan θ₁ / tan θ₂ to the charge ratio Q₁ / Q₂.",
+          "marks": 1.0,
+          "at_elements": [
+            "slope_relation"
+          ]
+        }
+      ],
+      "anatomy": {
+        "governing_equations": [
+          "V = \\left(\\dfrac{Q}{4\\pi\\varepsilon_0}\\right)\\left(\\dfrac{1}{r}\\right)"
+        ],
+        "x_axis": {
+          "variable": "Reciprocal of radial distance from the point charge",
+          "symbol": "\\dfrac{1}{r}",
+          "unit": "\\text{m}^{-1}",
+          "landmarks": [
+            "\\dfrac{1}{r} = 0\\text{ (i.e., } r \\to \\infty\\text{)}",
+            "\\dfrac{1}{r} = 1\\text{ m}^{-1}"
+          ]
+        },
+        "y_axis": {
+          "variable": "Electrostatic potential",
+          "symbol": "V",
+          "unit": "\\text{V}",
+          "landmarks": [
+            "V = 0\\text{ V}",
+            "V = \\dfrac{Q}{4\\pi\\varepsilon_0}"
+          ]
+        },
+        "quadrants": "The line occupies Quadrant I for a positive charge (Q > 0) and Quadrant IV for a negative charge (Q < 0), while Quadrants II and III are forbidden because r > 0.",
+        "curve_shape": "A straight ray starting at the origin (0, 0) and sloping linearly upward in Quadrant I for +Q or downward in Quadrant IV for -Q.",
+        "key_coordinates": [
+          "At \\dfrac{1}{r} = 0 (infinite separation r \\to \\infty), the line passes through the origin V = 0\\text{ V}.",
+          "At \\dfrac{1}{r} = 1\\text{ m}^{-1} (unit distance r = 1\\text{ m}), the potential equals V = \\dfrac{Q}{4\\pi\\varepsilon_0}.",
+          "As \\dfrac{1}{r} \\to \\infty (approaching the charge r \\to 0), V diverges linearly toward \\pm\\infty."
+        ],
+        "slope": {
+          "equations": [
+            "\\text{Slope} = m = \\tan\\theta = \\dfrac{\\Delta V}{\\Delta(1/r)} = \\dfrac{Q}{4\\pi\\varepsilon_0}",
+            "\\dfrac{Q_1}{Q_2} = \\dfrac{\\tan\\theta_1}{\\tan\\theta_2}"
+          ],
+          "meaning": "The slope of the V versus 1/r line equals Q / (4πε₀) in V·m, so a steeper line indicates a larger source charge magnitude |Q| and its sign gives the charge polarity."
+        },
+        "area": {
+          "equations": [
+            "\\text{None}"
+          ],
+          "meaning": "Mathematically the triangular area equals half the electric field magnitude E(r)/2, but CBSE board exams never test the area of a V versus 1/r plot."
+        }
+      },
+      "diagrams": [
+        {
+          "diagram_id": "GRAPH_02_MAIN",
+          "type": "main",
+          "caption": "Linearized potential $V$ versus $\\dfrac{1}{r}$ for two positive point charges $Q_1 > Q_2$ at angles $\\theta_1 > \\theta_2$.",
+          "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 560 320' role='img' aria-label='V versus 1/r for two positive charges Q1 and Q2'><defs><marker id='arr02m' viewBox='0 0 10 10' refX='8' refY='5' markerWidth='6' markerHeight='6' orient='auto-start-reverse'><path d='M 0,1 L 9,5 L 0,9 z' fill='#111827'/></marker></defs><line x1='80' y1='260' x2='510' y2='260' stroke='#111827' stroke-width='2' marker-end='url(#arr02m)'/><line x1='80' y1='260' x2='80' y2='30' stroke='#111827' stroke-width='2' marker-end='url(#arr02m)'/><line x1='80' y1='260' x2='310' y2='50' stroke='#111827' stroke-width='2.5'/><line x1='80' y1='260' x2='460' y2='130' stroke='#2563eb' stroke-width='2.5'/><path d='M 125,260 A 45,45 0 0,0 113,230' fill='none' stroke='#111827' stroke-width='1.5'/><path d='M 155,260 A 75,75 0 0,0 151,236' fill='none' stroke='#2563eb' stroke-width='1.5'/><text x='62' y='276' font-family='sans-serif' font-size='14' font-weight='600' fill='#111827'>O</text><text x='495' y='282' font-family='sans-serif' font-size='14' font-weight='600' fill='#111827'>1/r</text><text x='58' y='42' font-family='sans-serif' font-size='14' font-weight='600' fill='#111827'>V</text><text x='320' y='55' font-family='sans-serif' font-size='14' font-weight='600' fill='#111827'>Q₁</text><text x='470' y='135' font-family='sans-serif' font-size='14' font-weight='600' fill='#2563eb'>Q₂</text><text x='130' y='225' font-family='sans-serif' font-size='14' font-weight='600' fill='#111827'>θ₁</text><text x='172' y='248' font-family='sans-serif' font-size='14' font-weight='600' fill='#2563eb'>θ₂</text></svg>",
+          "required_labels_drawn": [
+            "O",
+            "1/r",
+            "V",
+            "Q₁",
+            "Q₂",
+            "θ₁",
+            "θ₂"
+          ]
+        },
+        {
+          "diagram_id": "GRAPH_02_VAR1",
+          "type": "variation",
+          "caption": "Potential $V$ versus $\\dfrac{1}{r}$ for opposite polarity charges $Q_1 > 0$ (Quadrant I) and $Q_2 < 0$ (Quadrant IV).",
+          "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 560 320' role='img' aria-label='V versus 1/r for positive charge Q1 and negative charge Q2'><defs><marker id='arr02v1' viewBox='0 0 10 10' refX='8' refY='5' markerWidth='6' markerHeight='6' orient='auto-start-reverse'><path d='M 0,1 L 9,5 L 0,9 z' fill='#111827'/></marker></defs><line x1='80' y1='160' x2='510' y2='160' stroke='#111827' stroke-width='2' marker-end='url(#arr02v1)'/><line x1='80' y1='290' x2='80' y2='30' stroke='#111827' stroke-width='2' marker-end='url(#arr02v1)'/><line x1='80' y1='160' x2='420' y2='55' stroke='#111827' stroke-width='2.5'/><line x1='80' y1='160' x2='360' y2='275' stroke='#2563eb' stroke-width='2.5'/><text x='60' y='165' font-family='sans-serif' font-size='14' font-weight='600' fill='#111827'>O</text><text x='495' y='182' font-family='sans-serif' font-size='14' font-weight='600' fill='#111827'>1/r</text><text x='45' y='42' font-family='sans-serif' font-size='14' font-weight='600' fill='#111827'>+V</text><text x='45' y='285' font-family='sans-serif' font-size='14' font-weight='600' fill='#111827'>−V</text><text x='430' y='60' font-family='sans-serif' font-size='14' font-weight='600' fill='#111827'>Q₁ &gt; 0</text><text x='370' y='275' font-family='sans-serif' font-size='14' font-weight='600' fill='#2563eb'>Q₂ &lt; 0</text></svg>",
+          "required_labels_drawn": [
+            "O",
+            "1/r",
+            "+V",
+            "−V",
+            "Q₁ > 0",
+            "Q₂ < 0"
+          ]
+        },
+        {
+          "diagram_id": "GRAPH_02_VAR2",
+          "type": "variation",
+          "caption": "Axis-flipped plot of $\\dfrac{1}{r}$ on the Y-axis versus $V$ on the X-axis where the flatter ray corresponds to the larger charge $Q_1 > Q_2$.",
+          "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 560 320' role='img' aria-label='Axis flipped 1/r versus V for Q1 and Q2'><defs><marker id='arr02v2' viewBox='0 0 10 10' refX='8' refY='5' markerWidth='6' markerHeight='6' orient='auto-start-reverse'><path d='M 0,1 L 9,5 L 0,9 z' fill='#111827'/></marker></defs><line x1='80' y1='260' x2='510' y2='260' stroke='#111827' stroke-width='2' marker-end='url(#arr02v2)'/><line x1='80' y1='260' x2='80' y2='30' stroke='#111827' stroke-width='2' marker-end='url(#arr02v2)'/><line x1='80' y1='260' x2='310' y2='50' stroke='#2563eb' stroke-width='2.5'/><line x1='80' y1='260' x2='460' y2='130' stroke='#111827' stroke-width='2.5'/><text x='62' y='276' font-family='sans-serif' font-size='14' font-weight='600' fill='#111827'>O</text><text x='500' y='282' font-family='sans-serif' font-size='14' font-weight='600' fill='#111827'>V</text><text x='48' y='42' font-family='sans-serif' font-size='14' font-weight='600' fill='#111827'>1/r</text><text x='320' y='55' font-family='sans-serif' font-size='14' font-weight='600' fill='#2563eb'>Q₂</text><text x='470' y='135' font-family='sans-serif' font-size='14' font-weight='600' fill='#111827'>Q₁</text></svg>",
+          "required_labels_drawn": [
+            "O",
+            "V",
+            "1/r",
+            "Q₂",
+            "Q₁"
+          ]
+        }
+      ],
+      "board_variations": [
+        {
+          "variation_id": "VAR_1",
+          "type": "axis_flip_linearization",
+          "condition": "Axes flipped so 1/r is plotted on the Y-axis and V is plotted on the X-axis.",
+          "equations": [
+            "\\text{Slope} = \\dfrac{\\Delta(1/r)}{\\Delta V} = \\dfrac{4\\pi\\varepsilon_0}{Q}"
+          ],
+          "how_to_solve": "Invert the slope relation: when 1/r is on the Y-axis, the flatter line closer to the V-axis represents the larger charge magnitude |Q|."
+        },
+        {
+          "variation_id": "VAR_2",
+          "type": "two_curve_comparison",
+          "condition": "Two lines for point charges Q₁ and Q₂ making inclination angles θ₁ and θ₂ with the horizontal 1/r-axis.",
+          "equations": [
+            "\\dfrac{Q_1}{Q_2} = \\dfrac{\\text{Slope}_1}{\\text{Slope}_2} = \\dfrac{\\tan\\theta_1}{\\tan\\theta_2}"
+          ],
+          "how_to_solve": "Compute the ratio of charges directly from the ratio of the tangents of their inclination angles with the 1/r-axis (for 60° and 30°, Q₁/Q₂ = 3)."
+        },
+        {
+          "variation_id": "VAR_3",
+          "type": "polarity_or_medium_mutation",
+          "condition": "One ray lies in Quadrant I above the 1/r-axis and the second ray lies in Quadrant IV below the 1/r-axis.",
+          "equations": [
+            "\\dfrac{Q_1}{Q_2} = -\\dfrac{|\\tan\\theta_1|}{|\\tan\\theta_2|}"
+          ],
+          "how_to_solve": "Assign positive polarity (Q₁ > 0) to the Quadrant I ray, negative polarity (Q₂ < 0) to the Quadrant IV ray, and compare |tan θ| for their relative magnitudes."
+        }
+      ],
+      "common_mistakes": [
+        {
+          "mistake": "Drawing a downward-sloping hyperbola instead of a straight line when the X-axis is labeled 1/r.",
+          "marks_lost_at": "diagram",
+          "correct_practice": "Read the X-axis variable carefully: V versus r is hyperbolic, whereas V versus 1/r is a straight line through the origin."
+        },
+        {
+          "mistake": "Using sin θ₁ / sin θ₂ or θ₁ / θ₂ instead of tan θ₁ / tan θ₂ when calculating the charge ratio.",
+          "marks_lost_at": "slope",
+          "correct_practice": "Always evaluate the slope as tan θ = V / (1/r) so that for 60° and 30° the ratio is tan 60° / tan 30° = 3:1."
+        }
+      ],
+      "exam_extras": {
+        "linked_questions": [
+          {
+            "question": "The figure shows the variation of potential V with 1/r for two point charges Q1 and Q2, where V is the potential at a distance r due to a point charge. Find Q1/Q2 given the lines make angles 60° and 30° with the 1/r axis. (CBSE 2022 Set 55/4/3 Q34(b))",
+            "answer": "Since $V = \\dfrac{Q}{4\\pi\\varepsilon_0}\\left(\\dfrac{1}{r}\\right)$, the slope of the $V$ versus $\\dfrac{1}{r}$ line is $\\tan\\theta = \\dfrac{Q}{4\\pi\\varepsilon_0} \\propto Q$ (0.5 Mark). Therefore, $\\dfrac{Q_1}{Q_2} = \\dfrac{\\tan 60^\\circ}{\\tan 30^\\circ} = \\dfrac{\\sqrt{3}}{1/\\sqrt{3}} = 3:1$ (0.5 Mark)."
+          },
+          {
+            "question": "Two straight lines A and B on a V vs 1/r graph lie in the first and fourth quadrants respectively, with line B making a larger acute angle with the 1/r axis than line A. State the signs of QA and QB and compare their magnitudes.",
+            "answer": "$Q_A$ is positive ($V > 0$) and $Q_B$ is negative ($V < 0$) (1 Mark). Since $|\\text{Slope}| = \\dfrac{|Q|}{4\\pi\\varepsilon_0}$ and $\\theta_B > \\theta_A$, the magnitude of charge B is greater than charge A ($|Q_B| > |Q_A|$) (1 Mark)."
+          }
+        ],
+        "numerical_trap": {
+          "pattern": "Examiners mark the angle θ with the vertical V-axis instead of the horizontal 1/r-axis or swap V and 1/r on the axes.",
+          "key_step": "Always measure θ from the 1/r-axis or use the rule that the ray closer to the V-axis always has the larger charge magnitude |Q|."
+        }
+      },
+      "verification": {
+        "svg_labels_complete": true,
+        "no_latex_in_svg": true,
+        "curve_math_accurate": true,
+        "latex_balanced": true,
+        "marks_sum_ok": true,
+        "notes": null
+      }
+    },
+    {
+      "graph_id": "GRAPH_03",
+      "chapter_id": "CH_03",
+      "chapter": "Electrostatic Potential and Capacitance",
+      "title": "Electric Dipole Potential V vs Distance r, Inverse Square 1/r², and Angle θ",
+      "priority": "HIGH",
+      "student_tier": "Tier 2: Moderate",
+      "system_links": {
+        "topic_ids": [
+          "TOPIC_03"
+        ],
+        "formula_ids": [
+          "FORM_03_01"
+        ],
+        "linked_deriv_ids": [
+          "DERIV_02"
+        ],
+        "linked_arch_qids": [
+          "ARCH_Q03"
+        ],
+        "linked_question_ids": [
+          "Q_05",
+          "Q_12",
+          "Q_15",
+          "Q_22"
+        ]
+      },
+      "pyq_and_ncert_citations": [
+        "NCERT Ch 2 Sec. 2.4 Eq. 2.14-2.16 (pp. 50-51)",
+        "CBSE 2024 Set 55/S/1 Q29"
+      ],
+      "how_asked": [
+        {
+          "question": "Compare graphically the variation of electrostatic potential with distance r for (i) a point charge, and (ii) an electric dipole along its axis for r >> a.",
+          "type": "compare",
+          "source": "report"
+        },
+        {
+          "question": "Draw a graph showing the variation of electrostatic potential V with 1/r² for a point on the (i) axial line (θ = 0°) and (ii) equatorial line (θ = 90°) of a short electric dipole.",
+          "type": "plot",
+          "source": "report"
+        }
+      ],
+      "trigger_keywords": [
+        "potential of electric dipole vs r",
+        "dipole vs point charge potential graph",
+        "V vs 1/r² axial and equatorial",
+        "dipole potential variation with angle theta"
+      ],
+      "marking_scheme": [
+        {
+          "checkpoint": "Plot the dipole axial potential V ∝ 1/r² decaying steeper than the point charge potential V ∝ 1/r in Quadrant I.",
+          "marks": 1.0,
+          "at_elements": [
+            "dipole_curve",
+            "monopole_curve"
+          ]
+        },
+        {
+          "checkpoint": "Label the proporcionalities V ∝ 1/r² (for r >> a) and V ∝ 1/r on the respective curves.",
+          "marks": 0.5,
+          "at_elements": [
+            "curve_labels"
+          ]
+        },
+        {
+          "checkpoint": "Specify the orientation angle θ = 0° (axial) or θ = 90° (equatorial, V = 0) when plotting V against r or 1/r².",
+          "marks": 0.5,
+          "at_elements": [
+            "angle_labels"
+          ]
+        }
+      ],
+      "anatomy": {
+        "governing_equations": [
+          "V(r, \\theta) = \\dfrac{1}{4\\pi\\varepsilon_0}\\dfrac{\\vec{p}\\cdot\\hat{r}}{r^2} = \\dfrac{p\\cos\\theta}{4\\pi\\varepsilon_0 r^2} \\quad (r \\gg a)",
+          "V_{\\text{axial}}(r) = \\pm\\dfrac{1}{4\\pi\\varepsilon_0}\\dfrac{p}{r^2}",
+          "V_{\\text{eq}}(r) = 0"
+        ],
+        "x_axis": {
+          "variable": "Radial distance r, inverse-square distance 1/r², or polar angle θ",
+          "symbol": "r, \\dfrac{1}{r^2}, \\theta",
+          "unit": "\\text{m}, \\text{m}^{-2}, \\text{rad}",
+          "landmarks": [
+            "r = 1\\text{ m}",
+            "\\theta = 0^\\circ, 90^\\circ, 180^\\circ"
+          ]
+        },
+        "y_axis": {
+          "variable": "Electrostatic potential of the dipole",
+          "symbol": "V",
+          "unit": "\\text{V}",
+          "landmarks": [
+            "V = +V_0",
+            "V = 0",
+            "V = -V_0"
+          ]
+        },
+        "quadrants": "Along the positive axis (θ = 0°), V(r) lies in Quadrant I; along the negative axis (θ = 180°), V(r) lies in Quadrant IV; and on the equatorial plane (θ = 90°), V = 0 lies on the positive X-axis.",
+        "curve_shape": "Against r (for θ = 0°), V forms a steep inverse-square hyperbola in Quadrant I; against 1/r², it forms a straight ray from the origin; and against θ, it forms a smooth cosine wave.",
+        "key_coordinates": [
+          "For small r (where r \\gg a still holds), V_{\\text{axial}} diverges steeply upward along the Y-axis as 1/r^2.",
+          "On the equatorial plane (\\theta = 90^\\circ and 270^\\circ), the dipole potential is identically zero (V = 0\\text{ V}) at all distances r.",
+          "As r \\to \\infty, V_{\\text{dipole}} \\to 0 asymptotically much faster than a point charge potential."
+        ],
+        "slope": {
+          "equations": [
+            "\\dfrac{dV_{\\text{axial}}}{dr} = -\\dfrac{2p}{4\\pi\\varepsilon_0 r^3} = -E_{\\text{axial}}(r)",
+            "\\dfrac{\\Delta V}{\\Delta(1/r^2)} = \\dfrac{p\\cos\\theta}{4\\pi\\varepsilon_0}"
+          ],
+          "meaning": "The negative slope of V versus r gives the axial electric field, while the slope of V versus 1/r² equals (p cos θ)/(4πε₀), so a steeper line for θ = 0° indicates a larger dipole moment p."
+        },
+        "area": {
+          "equations": [
+            "\\text{None}"
+          ],
+          "meaning": "The area under the V versus r or V versus 1/r² curve does not represent a physically meaningful board exam quantity."
+        }
+      },
+      "diagrams": [
+        {
+          "diagram_id": "GRAPH_03_MAIN",
+          "type": "main",
+          "caption": "Comparison of axial dipole potential $V_{\\text{dipole}} \\propto \\dfrac{1}{r^2}$ and point-charge potential $V_{\\text{point}} \\propto \\dfrac{1}{r}$ versus radial distance $r$ ($r \\gg a$).",
+          "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 560 320' role='img' aria-label='Dipole potential versus point charge potential with distance r'><defs><marker id='arr03m' viewBox='0 0 10 10' refX='8' refY='5' markerWidth='6' markerHeight='6' orient='auto-start-reverse'><path d='M 0,1 L 9,5 L 0,9 z' fill='#111827'/></marker></defs><line x1='80' y1='260' x2='510' y2='260' stroke='#111827' stroke-width='2' marker-end='url(#arr03m)'/><line x1='80' y1='260' x2='80' y2='30' stroke='#111827' stroke-width='2' marker-end='url(#arr03m)'/><line x1='200' y1='145' x2='200' y2='260' stroke='#9ca3af' stroke-width='1.5' stroke-dasharray='5,4'/><path d='M 110,65 Q 145,125 200,145 T 480,232' fill='none' stroke='#2563eb' stroke-width='2.5' stroke-dasharray='6,4'/><path d='M 135,40 Q 168,120 200,145 Q 255,240 480,252' fill='none' stroke='#111827' stroke-width='2.5'/><circle cx='200' cy='145' r='3.5' fill='#111827'/><text x='62' y='276' font-family='sans-serif' font-size='14' font-weight='600' fill='#111827'>O</text><text x='500' y='282' font-family='sans-serif' font-size='14' font-weight='600' fill='#111827'>r</text><text x='58' y='42' font-family='sans-serif' font-size='14' font-weight='600' fill='#111827'>V</text><text x='195' y='280' font-family='sans-serif' font-size='14' font-weight='600' fill='#111827'>1</text><text x='150' y='60' font-family='sans-serif' font-size='14' font-weight='600' fill='#111827'>V ∝ 1/r²</text><text x='350' y='185' font-family='sans-serif' font-size='14' font-weight='600' fill='#2563eb'>V ∝ 1/r</text></svg>",
+          "required_labels_drawn": [
+            "O",
+            "r",
+            "V",
+            "1",
+            "V ∝ 1/r²",
+            "V ∝ 1/r"
+          ]
+        },
+        {
+          "diagram_id": "GRAPH_03_VAR1",
+          "type": "variation",
+          "caption": "Linearized dipole potential $V$ versus $\\dfrac{1}{r^2}$ along the positive axis ($\\theta = 0^\\circ$), equatorial plane ($\\theta = 90^\\circ$), and negative axis ($\\theta = 180^\\circ$).",
+          "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 560 320' role='img' aria-label='Dipole potential V versus 1/r2 for 0, 90, and 180 degrees'><defs><marker id='arr03v1' viewBox='0 0 10 10' refX='8' refY='5' markerWidth='6' markerHeight='6' orient='auto-start-reverse'><path d='M 0,1 L 9,5 L 0,9 z' fill='#111827'/></marker></defs><line x1='80' y1='160' x2='510' y2='160' stroke='#111827' stroke-width='2' marker-end='url(#arr03v1)'/><line x1='80' y1='290' x2='80' y2='30' stroke='#111827' stroke-width='2' marker-end='url(#arr03v1)'/><line x1='80' y1='160' x2='420' y2='50' stroke='#111827' stroke-width='2.5'/><line x1='80' y1='160' x2='440' y2='160' stroke='#2563eb' stroke-width='3.5' stroke-dasharray='6,4'/><line x1='80' y1='160' x2='420' y2='270' stroke='#4b5563' stroke-width='2.5' stroke-dasharray='6,4'/><text x='60' y='165' font-family='sans-serif' font-size='14' font-weight='600' fill='#111827'>O</text><text x='490' y='185' font-family='sans-serif' font-size='14' font-weight='600' fill='#111827'>1/r²</text><text x='45' y='42' font-family='sans-serif' font-size='14' font-weight='600' fill='#111827'>+V</text><text x='45' y='285' font-family='sans-serif' font-size='14' font-weight='600' fill='#111827'>−V</text><text x='430' y='55' font-family='sans-serif' font-size='14' font-weight='600' fill='#111827'>θ = 0°</text><text x='390' y='145' font-family='sans-serif' font-size='14' font-weight='600' fill='#2563eb'>θ = 90°</text><text x='430' y='275' font-family='sans-serif' font-size='14' font-weight='600' fill='#4b5563'>θ = 180°</text></svg>",
+          "required_labels_drawn": [
+            "O",
+            "1/r²",
+            "+V",
+            "−V",
+            "θ = 0°",
+            "θ = 90°",
+            "θ = 180°"
+          ]
+        },
+        {
+          "diagram_id": "GRAPH_03_VAR2",
+          "type": "variation",
+          "caption": "Angular variation of dipole potential $V(\\theta) = V_0\\cos\\theta$ at a fixed radial distance $r$ for $0^\\circ \\le \\theta \\le 180^\\circ$.",
+          "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 560 320' role='img' aria-label='Dipole potential V versus angle theta'><defs><marker id='arr03v2' viewBox='0 0 10 10' refX='8' refY='5' markerWidth='6' markerHeight='6' orient='auto-start-reverse'><path d='M 0,1 L 9,5 L 0,9 z' fill='#111827'/></marker></defs><line x1='80' y1='160' x2='510' y2='160' stroke='#111827' stroke-width='2' marker-end='url(#arr03v2)'/><line x1='80' y1='290' x2='80' y2='30' stroke='#111827' stroke-width='2' marker-end='url(#arr03v2)'/><line x1='440' y1='160' x2='440' y2='260' stroke='#9ca3af' stroke-width='1.5' stroke-dasharray='5,4'/><line x1='80' y1='260' x2='440' y2='260' stroke='#9ca3af' stroke-width='1.5' stroke-dasharray='5,4'/><path d='M 80,60 C 155,60 195,110 260,160 C 325,210 365,260 440,260' fill='none' stroke='#111827' stroke-width='2.5'/><circle cx='260' cy='160' r='3.5' fill='#2563eb'/><text x='60' y='165' font-family='sans-serif' font-size='14' font-weight='600' fill='#111827'>O</text><text x='500' y='182' font-family='sans-serif' font-size='14' font-weight='600' fill='#111827'>θ</text><text x='38' y='65' font-family='sans-serif' font-size='14' font-weight='600' fill='#111827'>+V₀</text><text x='38' y='265' font-family='sans-serif' font-size='14' font-weight='600' fill='#111827'>−V₀</text><text x='250' y='145' font-family='sans-serif' font-size='14' font-weight='600' fill='#2563eb'>90°</text><text x='425' y='145' font-family='sans-serif' font-size='14' font-weight='600' fill='#111827'>180°</text></svg>",
+          "required_labels_drawn": [
+            "O",
+            "θ",
+            "+V₀",
+            "−V₀",
+            "90°",
+            "180°"
+          ]
+        }
+      ],
+      "board_variations": [
+        {
+          "variation_id": "VAR_1",
+          "type": "axis_flip_linearization",
+          "condition": "Plotting dipole potential V against inverse-square distance 1/r² for fixed orientation angle θ.",
+          "equations": [
+            "V = \\left(\\dfrac{p\\cos\\theta}{4\\pi\\varepsilon_0}\\right)\\left(\\dfrac{1}{r^2}\\right)",
+            "\\dfrac{p_1}{p_2} = \\dfrac{\\text{Slope}_1}{\\text{Slope}_2}"
+          ],
+          "how_to_solve": "Draw a straight ray through the origin with positive slope +p/(4πε₀) for θ = 0°, zero slope along the axis for θ = 90°, and negative slope -p/(4πε₀) for θ = 180°."
+        },
+        {
+          "variation_id": "VAR_2",
+          "type": "two_curve_comparison",
+          "condition": "Comparing V_dipole (∝ 1/r²) and V_point (∝ 1/r) versus radial distance r on the same Quadrant I axes.",
+          "equations": [
+            "V_{\\text{dipole}} \\propto \\dfrac{1}{r^2}",
+            "V_{\\text{point}} \\propto \\dfrac{1}{r}"
+          ],
+          "how_to_solve": "Identify the curve that drops faster and lies lower at large distances (r > 1 m) as V_dipole and the flatter upper curve for r > 1 m as V_point."
+        },
+        {
+          "variation_id": "VAR_3",
+          "type": "polarity_or_medium_mutation",
+          "condition": "Varying polar angle θ from 0° to 180° at a constant radial distance r.",
+          "equations": [
+            "V(\\theta) = V_0\\cos\\theta \\quad \\text{where } V_0 = \\dfrac{p}{4\\pi\\varepsilon_0 r^2}"
+          ],
+          "how_to_solve": "Plot a cosine wave starting at +V₀ at θ = 0°, crossing zero at the equatorial plane θ = 90°, and reaching -V₀ at θ = 180°."
+        }
+      ],
+      "common_mistakes": [
+        {
+          "mistake": "Confusing the dipole potential decay rate (V ∝ 1/r²) with the dipole electric field decay rate (E ∝ 1/r³).",
+          "marks_lost_at": "diagram",
+          "correct_practice": "Label the dipole potential curve explicitly as V ∝ 1/r² (and reserve 1/r³ strictly for the dipole electric field)."
+        },
+        {
+          "mistake": "Assuming the dipole electric field is also zero on the equatorial plane (θ = 90°) where the potential graph crosses V = 0.",
+          "marks_lost_at": "axis",
+          "correct_practice": "Remember that at θ = 90°, V = 0 but the equatorial electric field E = p / (4πε₀r³) is non-zero."
+        }
+      ],
+      "exam_extras": {
+        "linked_questions": [
+          {
+            "question": "Compare graphically the variation of electrostatic potential with distance r for (i) a point charge, and (ii) an electric dipole along its axis for r >> a.",
+            "answer": "Plot both hyperbolic decay curves in Quadrant I intersecting at $r = 1\\text{ m}$, with the dipole curve falling steeper than the point-charge curve (1 Mark). For a point charge $V \\propto \\dfrac{1}{r}$, whereas for a short electric dipole along its axis $V \\propto \\dfrac{1}{r^2}$ (1 Mark)."
+          },
+          {
+            "question": "Draw a graph showing the variation of electrostatic potential V with 1/r² for a point on the (i) axial line (θ = 0°) and (ii) equatorial line (θ = 90°) of a short electric dipole.",
+            "answer": "For the axial line ($\\theta = 0^\\circ$), $V = \\dfrac{p}{4\\pi\\varepsilon_0}\\left(\\dfrac{1}{r^2}\\right)$ is a straight line through the origin in Quadrant I with positive slope $\\dfrac{p}{4\\pi\\varepsilon_0}$ (0.5 Mark). For the equatorial line ($\\theta = 90^\\circ$), $V = 0$, which is a horizontal line coinciding with the $\\dfrac{1}{r^2}$-axis (0.5 Mark)."
+          }
+        ],
+        "numerical_trap": {
+          "pattern": "Examiners ask for the slope of V versus 1/r² at an arbitrary angle θ = 60° or on the equatorial line θ = 90°.",
+          "key_step": "Multiply the axial slope p/(4πε₀) by cos θ before computing the numerical value (at θ = 60° the slope halves; at θ = 90° the slope is zero)."
+        }
+      },
+      "verification": {
+        "svg_labels_complete": true,
+        "no_latex_in_svg": true,
+        "curve_math_accurate": true,
+        "latex_balanced": true,
+        "marks_sum_ok": true,
+        "notes": null
+      }
+    }
+  ]
+}

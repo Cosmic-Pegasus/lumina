@@ -1,0 +1,748 @@
+[{
+  "schema_version": "writing-1.0",
+  "unit_id": "LUMINA-ENG12-WRITING-02",
+  "batch": {
+    "number": 1,
+    "total": 2,
+    "level": "weak_and_moderate",
+    "is_final": false
+  },
+  "meta": {
+    "unit_title": "Invitations (Formal Card, Formal Letter, Informal Letter)",
+    "board_question_slot": "Q4",
+    "marks_total": 4,
+    "word_limit": "~50 words",
+    "box_required": "depends_on_type",
+    "syllabus_cycle": "2026-27",
+    "rubric": [
+      {
+        "part": "Format",
+        "marks": 1
+      },
+      {
+        "part": "Content",
+        "marks": 2
+      },
+      {
+        "part": "Spelling and Grammar",
+        "marks": 1
+      }
+    ],
+    "format_marking_rule": "Missing 1-2 format parts drops Format to 0.5 mark; missing more than 2 parts drops Format to 0."
+  },
+  "level_1_weak": {
+    "goal": "Learn the exact format and basic rules so you never lose easy marks.",
+    "quick_overview": "An invitation asks people to attend an event like a school function, family celebration, workshop, or party. First choose the right type (Card, Formal Letter, or Informal Letter), then give the exact Day, Date, Time, and Venue in about 50 words.",
+    "format_layouts": [
+      {
+        "sub_type": "Formal Printed Card",
+        "in_box": true,
+        "blocks": [
+          {
+            "label": "Host Name",
+            "align": "center",
+            "style": "uppercase",
+            "text": "NAME OF HOST / SCHOOL / FAMILY"
+          },
+          {
+            "label": "Invite Line",
+            "align": "center",
+            "style": "normal",
+            "text": "cordially invite you to the"
+          },
+          {
+            "label": "Event Name",
+            "align": "center",
+            "style": "uppercase",
+            "text": "NAME OF THE EVENT / OCCASION"
+          },
+          {
+            "label": "Day, Date and Time",
+            "align": "center",
+            "style": "bold",
+            "text": "on [Day], [Date] at [Time]"
+          },
+          {
+            "label": "Venue",
+            "align": "center",
+            "style": "normal",
+            "text": "at [Venue Name and Place]."
+          },
+          {
+            "label": "Chief Guest or Highlight",
+            "align": "center",
+            "style": "bold",
+            "text": "Chief Guest / Highlight: [Key Detail]"
+          },
+          {
+            "label": "R.S.V.P. Heading",
+            "align": "left",
+            "style": "bold",
+            "text": "R.S.V.P."
+          },
+          {
+            "label": "Contact Person and Phone",
+            "align": "left",
+            "style": "normal",
+            "text": "[Host Name / Post] | Phone: [Number]"
+          }
+        ],
+        "table": null
+      },
+      {
+        "sub_type": "Formal Letter Invitation",
+        "in_box": false,
+        "blocks": [
+          {
+            "label": "Sender's Address",
+            "align": "left",
+            "style": "normal",
+            "text": "[Sender's School / Office Address]"
+          },
+          {
+            "label": "Date",
+            "align": "left",
+            "style": "normal",
+            "text": "[Day Month Year, e.g. 10 October 2026]"
+          },
+          {
+            "label": "Receiver's Address",
+            "align": "left",
+            "style": "normal",
+            "text": "[Guest Name, Post and Address]"
+          },
+          {
+            "label": "Subject Line",
+            "align": "left",
+            "style": "bold",
+            "text": "Subject: Invitation to [Role and Event Name]"
+          },
+          {
+            "label": "Salutation",
+            "align": "left",
+            "style": "normal",
+            "text": "Dear Sir/Madam,"
+          },
+          {
+            "label": "Body (~50 words)",
+            "align": "left",
+            "style": "normal",
+            "text": "[Event name, Day, Date, Time, Venue, guest's role, and polite request to confirm attendance]"
+          },
+          {
+            "label": "Closing",
+            "align": "left",
+            "style": "normal",
+            "text": "Yours truly,"
+          },
+          {
+            "label": "Sender Name and Post",
+            "align": "left",
+            "style": "normal",
+            "text": "[Your Name] ([Your Post])"
+          }
+        ],
+        "table": null
+      },
+      {
+        "sub_type": "Informal Letter Invitation",
+        "in_box": false,
+        "blocks": [
+          {
+            "label": "Sender's Address",
+            "align": "left",
+            "style": "normal",
+            "text": "[House Number, Colony, City]"
+          },
+          {
+            "label": "Date",
+            "align": "left",
+            "style": "normal",
+            "text": "[Day Month Year, e.g. 5 November 2026]"
+          },
+          {
+            "label": "Salutation",
+            "align": "left",
+            "style": "normal",
+            "text": "Dear [Friend or Relative's Name],"
+          },
+          {
+            "label": "Body (~50 words)",
+            "align": "left",
+            "style": "normal",
+            "text": "[Warm reason for the event, Day, Date, Time, Venue, and friendly invite line]"
+          },
+          {
+            "label": "Closing",
+            "align": "left",
+            "style": "normal",
+            "text": "Yours affectionately,"
+          },
+          {
+            "label": "Sender First Name",
+            "align": "left",
+            "style": "normal",
+            "text": "[Your First Name]"
+          }
+        ],
+        "table": null
+      }
+    ],
+    "ready_templates": [
+      {
+        "sub_type": "Formal Printed Card",
+        "in_box": true,
+        "when_to_use": "Use when inviting many guests (parents, residents, relatives) to a school function, launch, wedding, or anniversary.",
+        "blocks": [
+          {
+            "align": "center",
+            "style": "uppercase",
+            "text": "THE PRINCIPAL, STAFF AND STUDENTS"
+          },
+          {
+            "align": "center",
+            "style": "normal",
+            "text": "of"
+          },
+          {
+            "align": "center",
+            "style": "bold",
+            "text": "[School / Organisation Name, City]"
+          },
+          {
+            "align": "center",
+            "style": "normal",
+            "text": "cordially invite you to the"
+          },
+          {
+            "align": "center",
+            "style": "uppercase",
+            "text": "[EVENT NAME]"
+          },
+          {
+            "align": "center",
+            "style": "bold",
+            "text": "on [Day], [Date] at [Time]"
+          },
+          {
+            "align": "center",
+            "style": "normal",
+            "text": "at [Venue]."
+          },
+          {
+            "align": "center",
+            "style": "bold",
+            "text": "Highlight: [One exciting attraction or Chief Guest name]."
+          },
+          {
+            "align": "left",
+            "style": "bold",
+            "text": "R.S.V.P."
+          },
+          {
+            "align": "left",
+            "style": "normal",
+            "text": "[Host Post / Name] | Phone: [Number]"
+          }
+        ],
+        "table": null
+      },
+      {
+        "sub_type": "Formal Letter Invitation",
+        "in_box": false,
+        "when_to_use": "Use when inviting one specific VIP such as a Chief Guest, Judge, Speaker, Author, or Panelist.",
+        "blocks": [
+          {
+            "align": "left",
+            "style": "normal",
+            "text": "[School / Organisation Name, City]"
+          },
+          {
+            "align": "left",
+            "style": "normal",
+            "text": "[Date]"
+          },
+          {
+            "align": "left",
+            "style": "normal",
+            "text": "[Guest Name, Designation, Address]"
+          },
+          {
+            "align": "left",
+            "style": "bold",
+            "text": "Subject: Invitation to [be Chief Guest / conduct workshop / judge event]"
+          },
+          {
+            "align": "left",
+            "style": "normal",
+            "text": "Dear Sir/Madam,"
+          },
+          {
+            "align": "left",
+            "style": "normal",
+            "text": "Our [school / club] is organising [Event Name] on [Day], [Date] from [Start Time] to [End Time] at [Venue]. We would be honoured if you [grace the occasion as Chief Guest / conduct this session] and inspire our [students / members]. Kindly confirm your availability at your earliest convenience."
+          },
+          {
+            "align": "left",
+            "style": "normal",
+            "text": "Yours truly,"
+          },
+          {
+            "align": "left",
+            "style": "normal",
+            "text": "[Your Name] ([Your Post])"
+          }
+        ],
+        "table": null
+      },
+      {
+        "sub_type": "Informal Letter Invitation",
+        "in_box": false,
+        "when_to_use": "Use when inviting a friend, cousin, sibling, or close relative to a personal party, dinner, trip, or family event.",
+        "blocks": [
+          {
+            "align": "left",
+            "style": "normal",
+            "text": "[Your House No., Colony, City]"
+          },
+          {
+            "align": "left",
+            "style": "normal",
+            "text": "[Date]"
+          },
+          {
+            "align": "left",
+            "style": "normal",
+            "text": "Dear [Name],"
+          },
+          {
+            "align": "left",
+            "style": "normal",
+            "text": "I am very happy to invite you to [Event Name] on [Day], [Date] at [Time] at [Venue]. [Add 1 short line about the celebration or fun planned]. It will not be the same without you, so please do come and join us. See you soon!"
+          },
+          {
+            "align": "left",
+            "style": "normal",
+            "text": "Yours affectionately,"
+          },
+          {
+            "align": "left",
+            "style": "normal",
+            "text": "[Your First Name]"
+          }
+        ],
+        "table": null
+      }
+    ],
+    "must_follow_rules": [
+      "Keep the invitation body around 50 words (stay between 45 and 55 words).",
+      "Draw a neat box ONLY around a Formal Printed Card; never draw a box around Formal or Informal Letters.",
+      "Use third person (no 'I' or 'we') in a Formal Printed Card, and first person ('I', 'we', 'you') in Formal and Informal Letters.",
+      "Write dates cleanly like '14 November 2026' (no '14th', no comma) and always include Day, Date, Time, and Venue.",
+      "Use simple present or future tense, and always close a Formal Letter Invitation with 'Yours truly'."
+    ],
+    "level_1_checklist": [
+      "Did I pick the exact right format (Card in a box vs Formal Letter vs Informal Letter)?",
+      "Did I include all 4 basic details: Day, Date, Time, and Venue?",
+      "Is my word count right around 50 words with clean spelling and grammar?"
+    ]
+  },
+  "level_2_moderate": {
+    "goal": "Handle every board question type cleanly and score 90% or more.",
+    "question_types": [
+      {
+        "type_name": "School Event Card",
+        "what_changes": "Write on behalf of the Principal, Staff and Students inside a box. Recent 2025-2026 board questions often ask for one compelling highlight, so add a short 'Highlight:' line.",
+        "example_line": "Highlight: Live pottery and recycled art showcase by young student artists."
+      },
+      {
+        "type_name": "Family Function Card",
+        "what_changes": "Use a boxed card for grand family events like weddings or 25th/50th anniversaries. Name the family hosts at the top and put the family phone number or address under R.S.V.P.",
+        "example_line": "Mr. Abhishek Sharma cordially invites you to his parents' 50th Wedding Anniversary."
+      },
+      {
+        "type_name": "Chief Guest or Speaker",
+        "what_changes": "Always write a Formal Letter (never a card) when inviting one VIP such as an MLA, Minister, Author, Judge, or Panelist. State their exact role and ask for confirmation.",
+        "example_line": "We would be honoured if you grace the felicitation ceremony as Chief Guest."
+      },
+      {
+        "type_name": "Personal Invite to Friend",
+        "what_changes": "Use an Informal Letter with no Receiver's Address, no Subject line, and no box. Keep the tone warm and personal for farewell parties, potlucks, treks, or housewarmings.",
+        "example_line": "Before I leave for London, I am throwing a farewell party at my home."
+      },
+      {
+        "type_name": "Showroom or Club Launch",
+        "what_changes": "Use a Formal Printed Card when a shop owner, RWA, or club invites many residents or patrons to an opening, exhibition-cum-sale, or fundraiser.",
+        "example_line": "Ms. Sarla Dutta cordially invites you to the grand opening of Child's Planet."
+      }
+    ],
+    "model_answers": [
+      {
+        "model_id": "M1",
+        "sub_type": "Formal Printed Card",
+        "source": "pyq",
+        "pyq_ref": "CBSE 2026 Set 1/3/1 Q4(a)",
+        "question_prompt": "You are the President of Student Council of XYZ Public School, Hawapur. Your school is organising an Arts and Crafts Exhibition as part of its Annual Day celebrations. On behalf of the Principal, draft a formal invitation card in about 50 words to be sent to parents and guests. Mention a compelling highlight of the programme along with other necessary details.",
+        "in_box": true,
+        "body_word_count": 53,
+        "blocks": [
+          {
+            "align": "center",
+            "style": "uppercase",
+            "text": "THE PRINCIPAL, STAFF AND STUDENTS"
+          },
+          {
+            "align": "center",
+            "style": "normal",
+            "text": "of"
+          },
+          {
+            "align": "center",
+            "style": "bold",
+            "text": "XYZ Public School, Hawapur"
+          },
+          {
+            "align": "center",
+            "style": "normal",
+            "text": "cordially invite you to the"
+          },
+          {
+            "align": "center",
+            "style": "uppercase",
+            "text": "ARTS AND CRAFTS EXHIBITION"
+          },
+          {
+            "align": "center",
+            "style": "normal",
+            "text": "during the Annual Day Celebrations"
+          },
+          {
+            "align": "center",
+            "style": "bold",
+            "text": "on Saturday, 14 November 2026 at 10:00 a.m."
+          },
+          {
+            "align": "center",
+            "style": "normal",
+            "text": "at the School Auditorium."
+          },
+          {
+            "align": "center",
+            "style": "bold",
+            "text": "Highlight: Live pottery and recycled art showcase by young student artists."
+          },
+          {
+            "align": "left",
+            "style": "bold",
+            "text": "R.S.V.P."
+          },
+          {
+            "align": "left",
+            "style": "normal",
+            "text": "President, Student Council"
+          },
+          {
+            "align": "left",
+            "style": "normal",
+            "text": "Phone: 98100XXXXX"
+          }
+        ],
+        "table": null,
+        "marks_earned": [
+          {
+            "part": "Format",
+            "marks": 1,
+            "why": "Boxed, centered layout with Host, Event, Day/Date/Time, Venue, and R.S.V.P. in exact order."
+          },
+          {
+            "part": "Content",
+            "marks": 2,
+            "why": "Uses third person and includes Annual Day context, all event details, and a clear compelling highlight."
+          },
+          {
+            "part": "Spelling and Grammar",
+            "marks": 1,
+            "why": "Zero spelling or grammar errors with crisp formal phrasing."
+          }
+        ]
+      },
+      {
+        "model_id": "M2",
+        "sub_type": "Formal Letter Invitation",
+        "source": "pyq",
+        "pyq_ref": "CBSE 2026 Set 1/2/3 Q4(a)",
+        "question_prompt": "As the Chief Editor of the school magazine, draft a formal letter of invitation in about 50 words, inviting Sudhendu Rangarajan, renowned author of children's stories, to conduct a workshop on editing skills for the budding student journalists in the school.",
+        "in_box": false,
+        "body_word_count": 50,
+        "blocks": [
+          {
+            "align": "left",
+            "style": "normal",
+            "text": "Green Valley Public School, New Delhi"
+          },
+          {
+            "align": "left",
+            "style": "normal",
+            "text": "10 October 2026"
+          },
+          {
+            "align": "left",
+            "style": "normal",
+            "text": "Mr. Sudhendu Rangarajan, 24 Park Avenue, New Delhi"
+          },
+          {
+            "align": "left",
+            "style": "bold",
+            "text": "Subject: Invitation to conduct an editing skills workshop"
+          },
+          {
+            "align": "left",
+            "style": "normal",
+            "text": "Dear Sir,"
+          },
+          {
+            "align": "left",
+            "style": "normal",
+            "text": "Our school is organising a workshop on editing skills for budding student journalists on Friday, 23 October 2026 from 10:00 a.m. to 12:30 p.m. in the School Auditorium. We would be honoured if you conduct this session and guide our young writers. Kindly confirm your availability at your earliest convenience."
+          },
+          {
+            "align": "left",
+            "style": "normal",
+            "text": "Yours truly,"
+          },
+          {
+            "align": "left",
+            "style": "normal",
+            "text": "Aarav Sharma (Chief Editor, School Magazine)"
+          }
+        ],
+        "table": null,
+        "marks_earned": [
+          {
+            "part": "Format",
+            "marks": 1,
+            "why": "Correct formal letter layout with no box, clean date, Receiver's Address, Subject, Salutation, and 'Yours truly'."
+          },
+          {
+            "part": "Content",
+            "marks": 2,
+            "why": "Covers the workshop topic, target group, Day, Date, Time, Venue, guest role, and confirmation request in 50 words."
+          },
+          {
+            "part": "Spelling and Grammar",
+            "marks": 1,
+            "why": "Accurate grammar, polite formal tone, and zero spelling mistakes."
+          }
+        ]
+      },
+      {
+        "model_id": "M3",
+        "sub_type": "Informal Letter Invitation",
+        "source": "pyq",
+        "pyq_ref": "CBSE 2026 Set 1/4/1 Q4(a)",
+        "question_prompt": "You are Sonam/Sushil of 26, R.J. Nagar, Laketown. You have got a job as a software engineer in a company in London. Before leaving for London, you would like to throw a party for your friends. Write an informal invitation in about 50 words, inviting your friends to the party.",
+        "in_box": false,
+        "body_word_count": 51,
+        "blocks": [
+          {
+            "align": "left",
+            "style": "normal",
+            "text": "26, R.J. Nagar, Laketown"
+          },
+          {
+            "align": "left",
+            "style": "normal",
+            "text": "5 November 2026"
+          },
+          {
+            "align": "left",
+            "style": "normal",
+            "text": "Dear Rohan,"
+          },
+          {
+            "align": "left",
+            "style": "normal",
+            "text": "I have exciting news to share! I just got a job as a software engineer in London. Before I leave, I am throwing a farewell party on Sunday, 15 November 2026 at 7:00 p.m. at my home. Please come for dinner, music, and fun before I fly out. See you there!"
+          },
+          {
+            "align": "left",
+            "style": "normal",
+            "text": "Yours affectionately,"
+          },
+          {
+            "align": "left",
+            "style": "normal",
+            "text": "Sonam"
+          }
+        ],
+        "table": null,
+        "marks_earned": [
+          {
+            "part": "Format",
+            "marks": 1,
+            "why": "Exact informal letter layout with Sender's Address, Date, Salutation, friendly closing, and no box or Subject line."
+          },
+          {
+            "part": "Content",
+            "marks": 2,
+            "why": "Mentions the London software engineer job, farewell party, Day, Date, Time, and Venue in a warm tone."
+          },
+          {
+            "part": "Spelling and Grammar",
+            "marks": 1,
+            "why": "Natural, error-free sentences that fit neatly within the 50-word limit."
+          }
+        ]
+      }
+    ],
+    "bad_vs_good_example": {
+      "mistake_title": "Wrong Format and Missing Card Details",
+      "what_went_wrong": "The question asked for a formal invitation card for parents, but the student wrote an unboxed letter using 'I' and 'We', skipped the date, time, and highlight, and made grammar and spelling mistakes.",
+      "bad_answer_text": "Dear Parents, I am Principal of XYZ Public School. We is inviting you to our Arts and Crafts Exibition on Saturday at the school. There will be nice stalls. Please come on time and enjoy. Yours truly, Principal",
+      "marks_lost": [
+        "-1 Format: Wrote a letter with 'Dear Parents' and 'Yours truly' instead of a centered card inside a box with R.S.V.P.",
+        "-1 Content: Used first person ('I', 'We') instead of third person, and left out the exact date, time, specific hall, and compelling highlight.",
+        "-0.5 Spelling and Grammar: Grammar mistake ('We is inviting') and spelling error ('Exibition')."
+      ],
+      "score_given": "1.5/4",
+      "how_to_fix": "Put the card in a box, center every event line in third person, add the exact Date, Time, Venue, and Highlight, and place R.S.V.P. at the bottom left."
+    },
+    "common_mistakes": [
+      {
+        "trap_id": "T1",
+        "dont_write": "Putting a Formal Letter or Informal Letter inside a box.",
+        "write_instead": "Draw a box ONLY for a Formal Printed Card; leave all letter invitations unboxed."
+      },
+      {
+        "trap_id": "T2",
+        "dont_write": "Writing 'We are happy to invite you' inside a Formal Printed Card.",
+        "write_instead": "Write in third person: 'The Principal, Staff and Students cordially invite you to...'"
+      },
+      {
+        "trap_id": "T3",
+        "dont_write": "Drafting a printed card for a Chief Guest, Judge, or Guest Speaker.",
+        "write_instead": "Write a Formal Letter Invitation with Receiver's Address, Subject line, and 'Yours truly'."
+      },
+      {
+        "trap_id": "T4",
+        "dont_write": "Adding a Subject line or Receiver's Address in an Informal Letter to a friend.",
+        "write_instead": "Start straight with Sender's Address, Date, and 'Dear [Name],'"
+      },
+      {
+        "trap_id": "T5",
+        "dont_write": "Skipping the 'compelling highlight' asked in 2025-2026 board questions.",
+        "write_instead": "Add one clear 'Highlight:' line naming a specific attraction like a live demo, skit, or Chief Guest address."
+      }
+    ],
+    "level_2_checklist": [
+      "Did I match the format to the audience (Card for mass guests, Formal Letter for VIPs, Informal Letter for friends/family)?",
+      "Did I include every special detail from the question (like Chief Guest name or a compelling highlight)?",
+      "Did I avoid 'I' and 'we' in cards and avoid Subject lines in informal letters?"
+    ]
+  }
+},
+{
+  "schema_version": "writing-1.0",
+  "unit_id": "LUMINA-ENG12-WRITING-02",
+  "batch": {
+    "number": 2,
+    "total": 2,
+    "level": "topper",
+    "is_final": true
+  },
+  "level_3_topper": {
+    "goal": "Polish your flow, use every question hint, and score full marks.",
+    "paragraph_plan": [
+      {
+        "step": "Step 1: Who and What",
+        "what_to_write": "Name the host and the event clearly. Use third person for a printed card, a direct event statement for a formal letter, and a warm opening line for an informal letter.",
+        "target_words": "12-15 words"
+      },
+      {
+        "step": "Step 2: When and Where",
+        "what_to_write": "Give the exact Day, Date, Time, and Venue in one clean flow. Never leave any of these four details out, even if the question says 'invent necessary details'.",
+        "target_words": "12-15 words"
+      },
+      {
+        "step": "Step 3: Special Detail",
+        "what_to_write": "Add the exact detail the question asks for: a compelling highlight or Chief Guest on a card, the VIP's speaking or judging role in a formal letter, or the celebration plan in an informal letter.",
+        "target_words": "12-15 words"
+      },
+      {
+        "step": "Step 4: Closing Action",
+        "what_to_write": "End with R.S.V.P. and phone number on a card, a polite line asking for confirmation in a formal letter, or a warm line asking your friend to join in an informal letter.",
+        "target_words": "8-10 words"
+      }
+    ],
+    "better_lines": [
+      {
+        "basic_line": "We are inviting you to come to our school function.",
+        "better_line": "The Principal, Staff and Students cordially invite you to the Annual Awards Function.",
+        "where_to_use": "Formal Card Opening"
+      },
+      {
+        "basic_line": "There will be many fun things to see at the event.",
+        "better_line": "Highlight: Live robotics showcase and interactive science models by students.",
+        "where_to_use": "Card Highlight Line"
+      },
+      {
+        "basic_line": "Please come and be the Chief Guest for our school function.",
+        "better_line": "We would be honoured if you grace the occasion as Chief Guest and address our students.",
+        "where_to_use": "VIP Formal Letter"
+      },
+      {
+        "basic_line": "Tell us fast if you can come or not.",
+        "better_line": "Kindly confirm your availability at your earliest convenience.",
+        "where_to_use": "Formal Letter Closing"
+      },
+      {
+        "basic_line": "You must come to my family dinner next Sunday.",
+        "better_line": "It would mean a lot to have you and your family join us for dinner this Sunday.",
+        "where_to_use": "Informal Letter Closing"
+      }
+    ],
+    "using_question_hints": {
+      "rule": "Underline every instruction in the prompt—such as host post, audience, occasion, and special asks like 'compelling highlight' or 'bring your own dish'. Turning each prompt hint into a clear phrase secures full 2 out of 2 Content marks.",
+      "quick_example": "Prompt hint: 'Mention a compelling highlight of the Yoga for Life programme' -> Card line: 'Highlight: Live guided breathing and stress-relief session by a certified yoga trainer.'"
+    },
+    "which_question_to_pick": {
+      "applicable": true,
+      "paired_option": "Invitation vs Reply to an Invitation (Q4 Option A vs Option B)",
+      "when_to_pick_this": "Pick the Invitation option when it is a Formal Printed Card for a school or family event, or a straightforward VIP letter where the event details are easy to invent. Cards have a fixed visual layout that makes scoring 4/4 fast and reliable.",
+      "when_to_skip_this": "Skip the Invitation option if the question is unclear about whether to write a card or a letter, while the paired Reply option clearly tells you to write a simple acceptance or refusal letter."
+    },
+    "level_3_checklist": [
+      "Did I include every special prompt requirement (like a compelling highlight, Chief Guest name, or event theme)?",
+      "Are my tone and pronouns 100% consistent (third person in a card, polite formal in a VIP letter, warm in a friend letter)?",
+      "Is the entire body crisp and within 45-55 words with zero filler lines?"
+    ]
+  },
+  "quick_revision": {
+    "format_order": [
+      "Formal Printed Card (IN A BOX, centered): Host Name -> Invite Line -> Event Name -> Day, Date and Time -> Venue -> Chief Guest or Highlight -> R.S.V.P. (bottom left) -> Contact Name/Post and Phone",
+      "Formal Letter Invitation (NO BOX, left-aligned): Sender's Address -> Date -> Receiver's Address -> Subject -> Salutation -> ~50-word Body -> Yours truly, -> Sender Name and Post",
+      "Informal Letter Invitation (NO BOX, left-aligned): Sender's Address -> Date -> Dear [Name], -> ~50-word Body -> Yours affectionately, -> Sender First Name"
+    ],
+    "final_check_before_submitting": [
+      "Is there a neat box ONLY if I wrote a Formal Printed Card (and NO box for letters)?",
+      "Did I write Day, Date (like 14 November 2026), Time, and Venue clearly?",
+      "Are 'I' and 'we' completely missing from my Formal Printed Card?",
+      "Did I end my Formal Letter Invitation with 'Yours truly' and skip the Subject line in an Informal Letter?",
+      "Is my word count right around 50 words with zero spelling or grammar slips?"
+    ],
+    "top_3_reminders": [
+      "Mass invite (parents, relatives, residents) = Boxed Formal Card; Single VIP (Chief Guest, Judge, Speaker) = Unboxed Formal Letter; Friend or close relative = Unboxed Informal Letter.",
+      "Never miss the 'compelling highlight' line when 2025-2026 style board prompts ask for one on a school or club invitation.",
+      "Always write clean expanded dates (10 October 2026) and check that Day, Date, Time, and Venue are all present."
+    ]
+  },
+  "qa_audit": {
+    "qa_status": "verified",
+    "rubric_marks_match_total": true,
+    "all_model_word_counts_checked": true,
+    "all_board_types_covered": true,
+    "simple_language_and_headings_verified": true,
+    "bad_example_deductions_accurate": true,
+    "audit_notes": "Verified against uploaded 2022-2026 CBSE Class 12 English Core Section B PYQs (including 2025-2026 'compelling highlight' card prompts, VIP speaker/author formal letters, and personal informal letters). Rubric totals 4 marks (Format 1, Content 2, Spelling and Grammar 1). Model word counts manually verified: M1 = 53 words, M2 = 50 words, M3 = 51 words. All headings, templates, and deductions use plain everyday student English."
+  }
+}]

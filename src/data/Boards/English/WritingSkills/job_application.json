@@ -1,0 +1,917 @@
+[{
+  "schema_version": "writing-1.0",
+  "unit_id": "LUMINA-ENG12-WRITING-05",
+  "batch": {
+    "number": 1,
+    "total": 2,
+    "level": "weak_and_moderate",
+    "is_final": false
+  },
+  "meta": {
+    "unit_title": "Job Application with Bio-Data",
+    "board_question_slot": "Q5",
+    "marks_total": 5,
+    "word_limit": "120-150 words",
+    "box_required": "depends_on_type",
+    "syllabus_cycle": "2026-27",
+    "rubric": [
+      {
+        "part": "Format",
+        "marks": 1
+      },
+      {
+        "part": "Organisation of Ideas",
+        "marks": 1
+      },
+      {
+        "part": "Content",
+        "marks": 2
+      },
+      {
+        "part": "Spelling and Grammar",
+        "marks": 1
+      }
+    ],
+    "format_marking_rule": "Missing 1 or 2 format parts reduces Format from 1 mark to 0.5 mark; missing more than 2 format parts gives 0 marks for Format."
+  },
+  "level_1_weak": {
+    "goal": "Learn the exact format and basic rules so you never lose easy marks.",
+    "quick_overview": "A job application has two parts: a short formal cover letter applying for an advertised post and a neat bio-data in a box. To score full marks, match every qualification and skill from the newspaper ad and keep your age and degree years realistic.",
+    "format_layouts": [
+      {
+        "sub_type": "Part 1: Cover Letter",
+        "in_box": false,
+        "blocks": [
+          {
+            "label": "Sender's Address",
+            "align": "left",
+            "style": "normal",
+            "text": "House No., Street Name, City (2-3 short lines; invent one if missing)"
+          },
+          {
+            "label": "Date",
+            "align": "left",
+            "style": "normal",
+            "text": "12 August 2026 (leave one blank line above and below)"
+          },
+          {
+            "label": "Receiver's Designation and Address",
+            "align": "left",
+            "style": "normal",
+            "text": "The Principal / The HR Manager, School or Company Name, City"
+          },
+          {
+            "label": "Subject",
+            "align": "left",
+            "style": "bold",
+            "text": "Subject: Application for the post of [Exact Job Title from Ad]"
+          },
+          {
+            "label": "Salutation",
+            "align": "left",
+            "style": "normal",
+            "text": "Sir / Madam"
+          },
+          {
+            "label": "Paragraph 1: Reference to Ad",
+            "align": "left",
+            "style": "normal",
+            "text": "Mention the newspaper name, ad date, and the exact post you are applying for."
+          },
+          {
+            "label": "Paragraph 2: Skills and Experience",
+            "align": "left",
+            "style": "normal",
+            "text": "State your matching degrees, years of experience, and all skills asked in the ad."
+          },
+          {
+            "label": "Paragraph 3: Closing and Interview Request",
+            "align": "left",
+            "style": "normal",
+            "text": "Say that your bio-data is attached and request an interview."
+          },
+          {
+            "label": "Complimentary Close",
+            "align": "left",
+            "style": "normal",
+            "text": "Yours truly"
+          },
+          {
+            "label": "Sender's Name",
+            "align": "left",
+            "style": "normal",
+            "text": "[Your Name given in question]"
+          },
+          {
+            "label": "Enclosure Line",
+            "align": "left",
+            "style": "normal",
+            "text": "Encl.: Bio-Data"
+          }
+        ],
+        "table": null
+      },
+      {
+        "sub_type": "Part 2: Bio-Data",
+        "in_box": true,
+        "blocks": [
+          {
+            "label": "Title",
+            "align": "center",
+            "style": "uppercase",
+            "text": "BIO-DATA"
+          },
+          {
+            "label": "Personal Details",
+            "align": "left",
+            "style": "normal",
+            "text": "Name, Father's/Mother's Name, Date of Birth (match age with degrees), Address, Contact No., Email ID, Marital Status, Languages Known"
+          },
+          {
+            "label": "Education Table",
+            "align": "left",
+            "style": "bold",
+            "text": "Educational Qualifications (Draw a neat 4-column table shown below)"
+          },
+          {
+            "label": "Work Experience",
+            "align": "left",
+            "style": "normal",
+            "text": "Work Experience: [Number of years] as [Role] at [Organisation Name] ([Start Year] - Present)"
+          },
+          {
+            "label": "Skills and Hobbies",
+            "align": "left",
+            "style": "normal",
+            "text": "Skills: [Copy key skills from the ad] | Hobbies: [2 simple hobbies]"
+          },
+          {
+            "label": "Expected Salary",
+            "align": "left",
+            "style": "normal",
+            "text": "Expected Salary: Negotiable / As per norms"
+          },
+          {
+            "label": "References",
+            "align": "left",
+            "style": "normal",
+            "text": "References: 1. [Name, Designation, Organisation, Contact No.]  2. [Name, Designation, Organisation, Contact No.]"
+          }
+        ],
+        "table": {
+          "title": "Educational Qualifications",
+          "headers": [
+            "Exam",
+            "Board/University",
+            "Year",
+            "Marks %"
+          ],
+          "rows": [
+            [
+              "Class XII",
+              "CBSE",
+              "DOB + 18",
+              "92%"
+            ],
+            [
+              "Graduation (Match Ad)",
+              "University Name",
+              "Class XII + 3 or 4",
+              "85%"
+            ],
+            [
+              "PG / B.Ed. (If asked)",
+              "University Name",
+              "Graduation + 2",
+              "86%"
+            ]
+          ]
+        }
+      }
+    ],
+    "ready_templates": [
+      {
+        "sub_type": "Part 1: Cover Letter",
+        "in_box": false,
+        "when_to_use": "Use this exact letter layout for every job application before attaching your bio-data.",
+        "blocks": [
+          {
+            "align": "left",
+            "style": "normal",
+            "text": "[Sender's House No. and Street]\n[Sender's City]"
+          },
+          {
+            "align": "left",
+            "style": "normal",
+            "text": "[Day Month Year, e.g. 15 March 2026]"
+          },
+          {
+            "align": "left",
+            "style": "normal",
+            "text": "[Receiver's Post, e.g. The Principal / The HR Manager]\n[School or Company Name]\n[City]"
+          },
+          {
+            "align": "left",
+            "style": "bold",
+            "text": "Subject: Application for the post of [Job Title]"
+          },
+          {
+            "align": "left",
+            "style": "normal",
+            "text": "Sir / Madam"
+          },
+          {
+            "align": "left",
+            "style": "normal",
+            "text": "With reference to your advertisement in [Newspaper Name] dated [Ad Date], I wish to apply for the post of [Job Title] at your [school / organisation]."
+          },
+          {
+            "align": "left",
+            "style": "normal",
+            "text": "I hold a [Required Degree] from [University Name] and have [Number] years of experience working as a [Previous Role] at [Previous Organisation]. I have strong skills in [Skill 1 from ad], [Skill 2 from ad], and [Skill 3 from ad]. I am confident that my background and dedication match your requirements well."
+          },
+          {
+            "align": "left",
+            "style": "normal",
+            "text": "I have enclosed my detailed bio-data for your review. If given a chance, I will perform my duties sincerely. I am available for an interview on any working day at your convenience."
+          },
+          {
+            "align": "left",
+            "style": "normal",
+            "text": "Yours truly\n[Your Name]\nEncl.: Bio-Data"
+          }
+        ],
+        "table": null
+      },
+      {
+        "sub_type": "Part 2: Bio-Data",
+        "in_box": true,
+        "when_to_use": "Draw this neat box right below the cover letter or on a fresh page.",
+        "blocks": [
+          {
+            "align": "center",
+            "style": "uppercase",
+            "text": "BIO-DATA"
+          },
+          {
+            "align": "left",
+            "style": "normal",
+            "text": "Name: [Your Full Name]\nFather's Name: [Mr. XYZ]\nDate of Birth: [Day Month Year]\nAddress: [Same as Cover Letter]\nContact No.: 98XXXXXX10\nEmail ID: [name@email.com]\nLanguages Known: English, Hindi"
+          },
+          {
+            "align": "left",
+            "style": "bold",
+            "text": "Educational Qualifications:"
+          },
+          {
+            "align": "left",
+            "style": "normal",
+            "text": "Work Experience: [Number] years as [Post] at [Organisation Name] ([Start Year] - Present)\nSkills: [Skill 1], [Skill 2], [Skill 3 from ad]\nHobbies: Reading, Sports\nExpected Salary: As per norms"
+          },
+          {
+            "align": "left",
+            "style": "bold",
+            "text": "References:"
+          },
+          {
+            "align": "left",
+            "style": "normal",
+            "text": "1. [Dr./Mr./Ms. Name 1], [Designation], [Organisation] (Ph: 98XXXXXX21)\n2. [Dr./Mr./Ms. Name 2], [Designation], [Organisation] (Ph: 98XXXXXX32)"
+          }
+        ],
+        "table": {
+          "title": "Educational Qualifications",
+          "headers": [
+            "Exam",
+            "Board/University",
+            "Year",
+            "Marks %"
+          ],
+          "rows": [
+            [
+              "Class XII",
+              "CBSE",
+              "[Year]",
+              "[92%]"
+            ],
+            [
+              "[Graduation Degree]",
+              "[University]",
+              "[Year]",
+              "[85%]"
+            ],
+            [
+              "[PG / Diploma if asked]",
+              "[University]",
+              "[Year]",
+              "[86%]"
+            ]
+          ]
+        }
+      }
+    ],
+    "must_follow_rules": [
+      "The 120-150 word limit applies to the Cover Letter body only; the Bio-Data is attached separately in a box.",
+      "Never draw a box around the Cover Letter, and always draw a neat box around the Bio-Data with a 4-column Education Table and 2 References.",
+      "Always write clean dates like 12 August 2026 (no 'th' and no comma) and end every job application with 'Yours truly'.",
+      "Check your age math before writing: DOB + 18 = Class XII; + 3 (or 4 for B.Tech.) = Graduation; + 2 = PG or B.Ed.; then add your experience years.",
+      "Match every degree and skill asked in the ad (for example, include B.Ed. for a school teacher or B.P.Ed. for a sports coach)."
+    ],
+    "level_1_checklist": [
+      "Did I keep the Cover Letter unboxed and put the Bio-Data inside a clean box?",
+      "Did I include Sender's Address, Date, Receiver's Address, Subject, Salutation, and 'Yours truly' in the exact order?",
+      "Does my Bio-Data have a 4-column Education Table, matching qualifications, correct age math, and 2 References?"
+    ]
+  },
+  "level_2_moderate": {
+    "goal": "Handle every board question type cleanly and score 90% or more.",
+    "question_types": [
+      {
+        "type_name": "School Teaching or Coach Post",
+        "what_changes": "Address the letter to The Principal or The Director. Always include B.Ed. for subject teachers, B.P.Ed. or NIS diploma for sports coaches, and mention handling school events or student mentoring.",
+        "example_line": "I hold an M.A. in History and a B.Ed. degree, with four years of experience teaching Class XII students."
+      },
+      {
+        "type_name": "Corporate or Office Post",
+        "what_changes": "Address the letter to The HR Manager, General Manager, or Personnel Manager. Highlight business degrees (B.Com., BBA, MBA), communication skills, computer tools like MS Excel, and readiness to travel or relocate.",
+        "example_line": "My experience includes managing client presentations, tracking sales data in Excel, and meeting monthly targets."
+      },
+      {
+        "type_name": "Tech or Creative Role",
+        "what_changes": "Name the exact software, coding languages, or tools listed in the ad (such as Python, PyTorch, AutoCAD, or Adobe Photoshop). Mention live projects, campaigns, or a portfolio.",
+        "example_line": "I am skilled in Python, PyTorch, and data analysis, and I have built three live AI projects."
+      },
+      {
+        "type_name": "Fresher or Internship Post",
+        "what_changes": "When the question calls you a fresh graduate or final-year student, keep your DOB younger (around age 18-23). Replace full-time Work Experience with Internships, Academic Projects, and Certifications.",
+        "example_line": "As a final-year Computer Science student, I have completed a six-month internship and verified certifications in AI."
+      }
+    ],
+    "model_answers": [
+      {
+        "model_id": "M1",
+        "sub_type": "School Teaching Post (P.G.T. History)",
+        "source": "pyq",
+        "pyq_ref": "2026 Set 1/3/2 Q5(b)",
+        "question_prompt": "You are Ayesha/Anil of 26, Pinewood Avenue, Mompur. You have recently come across the following advertisement. Write an application with your bio-data in 120-150 words.\n\n[SITUATION VACANT]\nGREEN WOOD PUBLIC SCHOOL, MOMPUR\nRequires: P.G.T. History\nQualification: Post graduate in History with B.Ed. degree\nExperience: Minimum 3 years in teaching Class XII\nSkills Required: Subject knowledge, fluency of language, class management\nApply to the Principal within seven days.",
+        "in_box": false,
+        "body_word_count": 138,
+        "blocks": [
+          {
+            "align": "left",
+            "style": "normal",
+            "text": "26, Pinewood Avenue\nMompur"
+          },
+          {
+            "align": "left",
+            "style": "normal",
+            "text": "14 March 2026"
+          },
+          {
+            "align": "left",
+            "style": "normal",
+            "text": "The Principal\nGreen Wood Public School\nMompur"
+          },
+          {
+            "align": "left",
+            "style": "bold",
+            "text": "Subject: Application for the post of P.G.T. History"
+          },
+          {
+            "align": "left",
+            "style": "normal",
+            "text": "Sir / Madam"
+          },
+          {
+            "align": "left",
+            "style": "normal",
+            "text": "With reference to your advertisement in The National Times dated 12 March 2026, I wish to apply for the post of P.G.T. History at your school."
+          },
+          {
+            "align": "left",
+            "style": "normal",
+            "text": "I hold an M.A. degree in History along with a B.Ed. degree from Delhi University. For the past four years, I have taught History to Class XI and Class XII students at Sunrise Public School, Mompur. I have strong subject knowledge, clear and fluent English, and good classroom management skills. I use maps, timelines, and group discussions to make board exam topics easy to remember. My Class XII students have scored above 90 percent in the last three board results."
+          },
+          {
+            "align": "left",
+            "style": "normal",
+            "text": "I have attached my bio-data for your review. If selected, I will work with full dedication for your students. I am available for an interview on any working day at your convenience."
+          },
+          {
+            "align": "left",
+            "style": "normal",
+            "text": "Yours truly\nAyesha\nEncl.: Bio-Data"
+          },
+          {
+            "align": "center",
+            "style": "uppercase",
+            "text": "BIO-DATA (PUT IN A BOX)"
+          },
+          {
+            "align": "left",
+            "style": "normal",
+            "text": "Name: Ayesha Verma\nFather's Name: Mr. Rajesh Verma\nDate of Birth: 10 May 1996\nAddress: 26, Pinewood Avenue, Mompur\nContact No.: 98XXXXXX45\nEmail ID: ayesha.verma@email.com\nLanguages Known: English, Hindi"
+          },
+          {
+            "align": "left",
+            "style": "normal",
+            "text": "Work Experience: 4 years as P.G.T. History at Sunrise Public School, Mompur (April 2022 - Present)\nSkills: Strong History subject knowledge, fluent English, classroom management, smart-board teaching\nHobbies: Reading historical books, organising student debates\nExpected Salary: As per school norms"
+          },
+          {
+            "align": "left",
+            "style": "bold",
+            "text": "References:"
+          },
+          {
+            "align": "left",
+            "style": "normal",
+            "text": "1. Mrs. Meera Joshi, Principal, Sunrise Public School, Mompur (Ph: 98XXXXXX12)\n2. Dr. Sanjay Rao, Head of History Department, Mompur College (Ph: 98XXXXXX89)"
+          }
+        ],
+        "table": {
+          "title": "Educational Qualifications",
+          "headers": [
+            "Exam",
+            "Board/University",
+            "Year",
+            "Marks %"
+          ],
+          "rows": [
+            [
+              "Class XII",
+              "CBSE",
+              "2014",
+              "93%"
+            ],
+            [
+              "B.A. (Hons.) History",
+              "Delhi University",
+              "2017",
+              "86%"
+            ],
+            [
+              "M.A. History",
+              "Delhi University",
+              "2019",
+              "84%"
+            ],
+            [
+              "B.Ed.",
+              "Delhi University",
+              "2021",
+              "88%"
+            ]
+          ]
+        },
+        "marks_earned": [
+          {
+            "part": "Format",
+            "marks": 1,
+            "why": "Includes every letter part in exact order, clean date, 'Yours truly', and a complete boxed Bio-Data with table and 2 references."
+          },
+          {
+            "part": "Organisation of Ideas",
+            "marks": 1,
+            "why": "Follows the clean 3-paragraph cover letter flow before presenting structured Bio-Data."
+          },
+          {
+            "part": "Content",
+            "marks": 2,
+            "why": "Matches every ad requirement including M.A. History, B.Ed., 4 years of Class XII teaching, fluency, and realistic age math."
+          },
+          {
+            "part": "Spelling and Grammar",
+            "marks": 1,
+            "why": "Clear, simple, and error-free formal English throughout."
+          }
+        ]
+      },
+      {
+        "model_id": "M2",
+        "sub_type": "Corporate Post (Marketing Executive)",
+        "source": "pyq",
+        "pyq_ref": "2025 Set 1/1/1 Q5(a)",
+        "question_prompt": "You are Radhika/Rakesh of 43, J.N. Colony, Cochin. You read the given advertisement and wish to apply for the post advertised. Write a job application along with your bio-data in 120-150 words.\n\n[SITUATION VACANT]\nEDUNET INNOVATIONS\nRequires: Marketing Executive\nQualifications: Graduation in Commerce with Post Graduation in Marketing, Advertising, Business or Economics.\nSkills required: Strong communication, presentation and interpersonal skills. Proficient in software and data analysis. Detail oriented and understanding of product field.\nExperience: Min. 2 years in similar field.\nApply with detailed bio-data to The General Manager, EduNet Innovations, 46 Rose Avenue, Bangalore.",
+        "in_box": false,
+        "body_word_count": 131,
+        "blocks": [
+          {
+            "align": "left",
+            "style": "normal",
+            "text": "43, J.N. Colony\nCochin"
+          },
+          {
+            "align": "left",
+            "style": "normal",
+            "text": "10 May 2026"
+          },
+          {
+            "align": "left",
+            "style": "normal",
+            "text": "The General Manager\nEduNet Innovations\n46, Rose Avenue, Bangalore"
+          },
+          {
+            "align": "left",
+            "style": "bold",
+            "text": "Subject: Application for the post of Marketing Executive"
+          },
+          {
+            "align": "left",
+            "style": "normal",
+            "text": "Sir / Madam"
+          },
+          {
+            "align": "left",
+            "style": "normal",
+            "text": "With reference to your advertisement in The Hindu dated 8 May 2026, I wish to apply for the post of Marketing Executive at EduNet Innovations, Bangalore."
+          },
+          {
+            "align": "left",
+            "style": "normal",
+            "text": "I completed my B.Com. degree and an MBA in Marketing with first division. Over the past three years, I have worked as a Marketing Executive at BrightSpark Learning, Cochin. My work includes handling client presentations, tracking campaign numbers, and studying market trends. I have strong communication and interpersonal skills and pay close attention to detail. I am also skilled in MS Excel, Google Analytics, and CRM software, and I understand the education technology market well."
+          },
+          {
+            "align": "left",
+            "style": "normal",
+            "text": "I am ready to relocate to Bangalore and join immediately. My detailed bio-data is enclosed for your review. I look forward to an opportunity to meet you for an interview."
+          },
+          {
+            "align": "left",
+            "style": "normal",
+            "text": "Yours truly\nRadhika\nEncl.: Bio-Data"
+          },
+          {
+            "align": "center",
+            "style": "uppercase",
+            "text": "BIO-DATA (PUT IN A BOX)"
+          },
+          {
+            "align": "left",
+            "style": "normal",
+            "text": "Name: Radhika Nair\nFather's Name: Mr. Suresh Nair\nDate of Birth: 15 July 1999\nAddress: 43, J.N. Colony, Cochin\nContact No.: 98XXXXXX60\nEmail ID: radhika.nair@email.com\nLanguages Known: English, Hindi, Malayalam"
+          },
+          {
+            "align": "left",
+            "style": "normal",
+            "text": "Work Experience: 3+ years as Marketing Executive at BrightSpark Learning, Cochin (June 2022 - Present)\nSkills: Client presentations, MS Excel, Google Analytics, CRM tools, data analysis, strong communication\nHobbies: Reading business journals, badminton\nExpected Salary: Negotiable"
+          },
+          {
+            "align": "left",
+            "style": "bold",
+            "text": "References:"
+          },
+          {
+            "align": "left",
+            "style": "normal",
+            "text": "1. Mr. Vivek Menon, Marketing Head, BrightSpark Learning, Cochin (Ph: 98XXXXXX33)\n2. Prof. Ananya Das, School of Management, Cochin University (Ph: 98XXXXXX74)"
+          }
+        ],
+        "table": {
+          "title": "Educational Qualifications",
+          "headers": [
+            "Exam",
+            "Board/University",
+            "Year",
+            "Marks %"
+          ],
+          "rows": [
+            [
+              "Class XII",
+              "CBSE",
+              "2017",
+              "94%"
+            ],
+            [
+              "B.Com.",
+              "University of Kerala",
+              "2020",
+              "85%"
+            ],
+            [
+              "MBA (Marketing)",
+              "Cochin University",
+              "2022",
+              "87%"
+            ]
+          ]
+        },
+        "marks_earned": [
+          {
+            "part": "Format",
+            "marks": 1,
+            "why": "Exact formal letter layout followed by a complete boxed Bio-Data with 4-column table and 2 references."
+          },
+          {
+            "part": "Organisation of Ideas",
+            "marks": 1,
+            "why": "Ideas flow smoothly from ad reference to qualifications, skills, relocation readiness, and interview request."
+          },
+          {
+            "part": "Content",
+            "marks": 2,
+            "why": "Covers B.Com. + MBA Marketing, 3+ years experience, presentation skills, software/data analysis, and relocation to Bangalore."
+          },
+          {
+            "part": "Spelling and Grammar",
+            "marks": 1,
+            "why": "Accurate sentences, natural corporate tone, and zero spelling errors."
+          }
+        ]
+      },
+      {
+        "model_id": "M3",
+        "sub_type": "Tech / Final-Year Student Post (AI Engineer)",
+        "source": "pyq",
+        "pyq_ref": "2026 Set 1/1/1 Q5(b)",
+        "question_prompt": "You are Roshni/Rohan, a final year student pursuing a degree in Computer Science. You have read the following advertisement in 'The National Times'. You find yourself suitable for the job and wish to apply for the post. Write this job application along with your bio-data in 120-150 words.\n\n[SITUATION VACANT]\nTECH INNOVATE SOLUTIONS\nAI Engineers Wanted\nQualifications: Bachelor's degree in Computer Science/Information Technology\nProgramming Skills: Proficiency with AI frameworks, understanding of data science, familiarity with PyTorch and Python.\nExperience: 1-2 years work experience, projects, certifications\nWrite to the Public Relations Officer, Tech Innovate Solutions, Markhande Lane, Pune.",
+        "in_box": false,
+        "body_word_count": 135,
+        "blocks": [
+          {
+            "align": "left",
+            "style": "normal",
+            "text": "24, Shanti Vihar\nKothrud, Pune"
+          },
+          {
+            "align": "left",
+            "style": "normal",
+            "text": "18 April 2026"
+          },
+          {
+            "align": "left",
+            "style": "normal",
+            "text": "The Public Relations Officer\nTech Innovate Solutions\nMarkhande Lane, Pune"
+          },
+          {
+            "align": "left",
+            "style": "bold",
+            "text": "Subject: Application for the post of AI Engineer"
+          },
+          {
+            "align": "left",
+            "style": "normal",
+            "text": "Sir / Madam"
+          },
+          {
+            "align": "left",
+            "style": "normal",
+            "text": "With reference to your advertisement in The National Times dated 16 April 2026, I wish to apply for the post of AI Engineer at Tech Innovate Solutions, Pune."
+          },
+          {
+            "align": "left",
+            "style": "normal",
+            "text": "I am a final-year B.Tech. student in Computer Science at Pune Institute of Technology, graduating in May 2026. Over the last two years, I have built strong skills in Python, PyTorch, data science, and core AI frameworks. I completed a six-month Machine Learning internship at DataCore Labs, Pune, and built three live projects in image recognition and chatbot design. I also hold verified certifications in Data Science and Deep Learning. My practical work matches your team's technical needs."
+          },
+          {
+            "align": "left",
+            "style": "normal",
+            "text": "I have enclosed my detailed bio-data along with project highlights for your review. I would be glad to attend an interview and demonstrate my coding skills at your convenience."
+          },
+          {
+            "align": "left",
+            "style": "normal",
+            "text": "Yours truly\nRohan\nEncl.: Bio-Data"
+          },
+          {
+            "align": "center",
+            "style": "uppercase",
+            "text": "BIO-DATA (PUT IN A BOX)"
+          },
+          {
+            "align": "left",
+            "style": "normal",
+            "text": "Name: Rohan Deshmukh\nFather's Name: Mr. Anil Deshmukh\nDate of Birth: 22 August 2004\nAddress: 24, Shanti Vihar, Kothrud, Pune\nContact No.: 98XXXXXX51\nEmail ID: rohan.deshmukh@email.com\nLanguages Known: English, Hindi, Marathi"
+          },
+          {
+            "align": "left",
+            "style": "normal",
+            "text": "Internships and Projects: 6-month Machine Learning Intern at DataCore Labs, Pune (2025); Built 3 AI projects (Image Recognition, Support Chatbot, Sales Predictor)\nCertifications: Deep Learning with PyTorch; Applied Data Science with Python\nTechnical Skills: Python, PyTorch, AI frameworks, Data Science, SQL\nHobbies: Coding contests, chess"
+          },
+          {
+            "align": "left",
+            "style": "bold",
+            "text": "References:"
+          },
+          {
+            "align": "left",
+            "style": "normal",
+            "text": "1. Prof. Kavita Kulkarni, Head of Computer Science, Pune Institute of Technology (Ph: 98XXXXXX14)\n2. Mr. Amit Shah, Senior AI Lead, DataCore Labs, Pune (Ph: 98XXXXXX95)"
+          }
+        ],
+        "table": {
+          "title": "Educational Qualifications",
+          "headers": [
+            "Exam",
+            "Board/University",
+            "Year",
+            "Marks %"
+          ],
+          "rows": [
+            [
+              "Class X",
+              "CBSE",
+              "2020",
+              "95%"
+            ],
+            [
+              "Class XII",
+              "CBSE",
+              "2022",
+              "94%"
+            ],
+            [
+              "B.Tech. Computer Science",
+              "Pune Institute of Technology",
+              "2026 (Pursuing)",
+              "89%"
+            ]
+          ]
+        },
+        "marks_earned": [
+          {
+            "part": "Format",
+            "marks": 1,
+            "why": "Invents a clean sender address since none was given, follows exact letter order, and encloses Bio-Data in a box."
+          },
+          {
+            "part": "Organisation of Ideas",
+            "marks": 1,
+            "why": "Presents final-year student status, internship, projects, and certifications in a logical order."
+          },
+          {
+            "part": "Content",
+            "marks": 2,
+            "why": "Matches all ad skills (Python, PyTorch, AI frameworks, data science, projects, certifications) with realistic student age math."
+          },
+          {
+            "part": "Spelling and Grammar",
+            "marks": 1,
+            "why": "Crisp, clear, and grammatically accurate writing."
+          }
+        ]
+      }
+    ],
+    "bad_vs_good_example": {
+      "mistake_title": "Missing Layout and Weak Bio-Data",
+      "what_went_wrong": "The student skipped the sender's address, date, subject line, and bio-data table, dumped everything into one paragraph, missed the required B.Ed. degree, and made spelling and grammar mistakes.",
+      "bad_answer_text": "To The Principal, Green Wood Public School. Respected Sir, I am saw your add for history teacher and I am very intrested. I have done B.A. and teached history to small classes for 1 year. I have good experiance and want this job urgently. Please call me soon. Thanking you, Yours faithfully, Anil. Bio-data: Name Anil, Age 20, Study B.A., Phone 9811223344.",
+      "marks_lost": [
+        "-1 Format: Missing sender's address, date, subject line, 'Yours truly', Bio-Data box, 4-column table, and references.",
+        "-0.5 Organisation of Ideas: Entire letter is dumped into one paragraph instead of three clear paragraphs.",
+        "-1 Content: Misses required M.A. History, B.Ed. degree, 3 years of Class XII teaching experience, and realistic age.",
+        "-0.5 Spelling and Grammar: Errors like 'am saw', 'add', 'intrested', 'teached', and 'experiance'."
+      ],
+      "score_given": "2/5",
+      "how_to_fix": "Write the full formal letter header on the left, divide the body into 3 short paragraphs matching every ad requirement, fix tense and spelling, and attach a neat boxed Bio-Data with a 4-column table and 2 references."
+    },
+    "common_mistakes": [
+      {
+        "trap_id": "T1",
+        "dont_write": "Yours faithfully / Yours obediently / Thanking you",
+        "write_instead": "Yours truly (followed directly by your name)"
+      },
+      {
+        "trap_id": "T2",
+        "dont_write": "DOB: 2005 with MBA (2023) and 5 years experience",
+        "write_instead": "Check age math: DOB + 18 = Class XII, + 3 = Graduation, + 2 = PG/B.Ed., then add experience years"
+      },
+      {
+        "trap_id": "T3",
+        "dont_write": "Listing only B.A. when the ad asks for M.A. with B.Ed.",
+        "write_instead": "Match every degree, diploma, and skill printed in the advertisement"
+      },
+      {
+        "trap_id": "T4",
+        "dont_write": "Putting the Cover Letter in a box or leaving Bio-Data unboxed",
+        "write_instead": "Keep the Cover Letter without a box and draw a box only around the Bio-Data"
+      },
+      {
+        "trap_id": "T5",
+        "dont_write": "Writing a 220-word Cover Letter repeating every Bio-Data detail",
+        "write_instead": "Keep the Cover Letter body strictly 120-150 words and put full lists in the Bio-Data"
+      },
+      {
+        "trap_id": "T6",
+        "dont_write": "Writing '12th March, 2026' and forgetting References",
+        "write_instead": "Write '12 March 2026' and always add 2 References with designations and phone numbers"
+      }
+    ],
+    "level_2_checklist": [
+      "Did I match every degree, experience year, and skill listed in the newspaper advertisement?",
+      "Is my Cover Letter body strictly between 120 and 150 words, split into 3 clear paragraphs?",
+      "Did I verify that my Date of Birth, degree passing years, and work experience years add up properly?"
+    ]
+  }
+},
+{
+  "schema_version": "writing-1.0",
+  "unit_id": "LUMINA-ENG12-WRITING-05",
+  "batch": {
+    "number": 2,
+    "total": 2,
+    "level": "topper",
+    "is_final": true
+  },
+  "level_3_topper": {
+    "goal": "Polish your flow, use every question hint, and score full marks.",
+    "paragraph_plan": [
+      {
+        "step": "Paragraph 1: Ad Reference and Post",
+        "what_to_write": "Name the newspaper, the ad date (2 to 3 days before your letter date), and the exact job title and organisation.",
+        "target_words": "25-30 words"
+      },
+      {
+        "step": "Paragraph 2: Degrees, Experience, and Matching Skills",
+        "what_to_write": "State your required degree, years of work or internship experience, and weave in every skill and job duty printed in the ad. Add one concrete proof like board results, live projects, or targets met.",
+        "target_words": "65-85 words"
+      },
+      {
+        "step": "Paragraph 3: Bio-Data Mention and Interview Request",
+        "what_to_write": "Mention relocation readiness if the job is in another city, state that your bio-data is attached, and politely ask for an interview.",
+        "target_words": "25-35 words"
+      },
+      {
+        "step": "Attached Box: Complete Bio-Data",
+        "what_to_write": "Start on a fresh section or page inside a clean box with Personal Details, a 4-column Education Table, Work Experience or Projects, Skills, Hobbies, Expected Salary, and 2 References.",
+        "target_words": "Outside 120-150 word limit"
+      }
+    ],
+    "better_lines": [
+      {
+        "basic_line": "I saw your ad in the paper and I want to apply for this job.",
+        "better_line": "With reference to your advertisement in The National Times dated 12 March 2026, I wish to apply for the post of P.G.T. History.",
+        "where_to_use": "Opening Line"
+      },
+      {
+        "basic_line": "I have done my degree and I know computers very well.",
+        "better_line": "I hold a B.Com. degree with an MBA in Marketing and have hands-on skill in MS Excel and data analysis.",
+        "where_to_use": "Qualifications and Skills"
+      },
+      {
+        "basic_line": "I am a very hardworking person and I worked in a school before.",
+        "better_line": "For the past four years, I have taught Class XII students, helping them score above 90 percent in board exams.",
+        "where_to_use": "Work Experience Proof"
+      },
+      {
+        "basic_line": "I am a fresher so I do not have any job experience.",
+        "better_line": "As a final-year Computer Science student, I have completed a six-month internship and built three live AI projects.",
+        "where_to_use": "Fresher or Student Post"
+      },
+      {
+        "basic_line": "Please see my bio-data below and call me for an interview soon.",
+        "better_line": "I have enclosed my detailed bio-data for your review and am available for an interview at your convenience.",
+        "where_to_use": "Closing Paragraph"
+      }
+    ],
+    "using_question_hints": {
+      "rule": "Treat every bullet inside the newspaper advertisement as a scoring checkpoint. Tick off each degree, experience count, skill, and job duty as you place it into Paragraph 2 and your Bio-Data.",
+      "quick_example": "Ad hint: 'Willing to travel, knowledge of MS Excel, 2 years experience' -> Cover Letter line: 'With three years of experience tracking accounts in MS Excel, I am comfortable travelling for client audits.'"
+    },
+    "which_question_to_pick": {
+      "applicable": true,
+      "paired_option": "Letter to the Editor vs Job Application with Bio-Data",
+      "when_to_pick_this": "Pick Job Application when you want safe, predictable marks without inventing deep social arguments. The newspaper ad already hands you 80 percent of the content, and a clean template plus boxed Bio-Data scores 5 out of 5 easily.",
+      "when_to_skip_this": "Skip Job Application if you are running low on time, because drawing the Bio-Data box and 4-column table takes 2 to 3 extra minutes. Also skip it if the job role uses an unfamiliar degree you cannot spell or calculate age math for."
+    },
+    "level_3_checklist": [
+      "Did I include one specific proof of my work (like student results, projects, or targets met) instead of empty praise?",
+      "Did I mention relocation or willingness to travel whenever the ad shows a different city or asks for travel?",
+      "Did I tick off every single qualification, skill, and job duty from the newspaper ad?"
+    ]
+  },
+  "quick_revision": {
+    "format_order": [
+      "Sender's Address (left, 2-3 lines)",
+      "Blank Line + Date (e.g. 12 August 2026)",
+      "Blank Line + Receiver's Post and Address",
+      "Subject: Application for the post of [Job Title]",
+      "Salutation (Sir / Madam)",
+      "Paragraph 1: Newspaper Name, Ad Date, and Post",
+      "Paragraph 2: Degrees, Experience, and Matching Ad Skills",
+      "Paragraph 3: Bio-Data Mention and Interview Request",
+      "Complimentary Close (Yours truly) + Sender's Name + Encl.: Bio-Data",
+      "Boxed BIO-DATA: Personal Details, 4-Column Education Table, Experience/Projects, Skills, Hobbies, Expected Salary, 2 References"
+    ],
+    "final_check_before_submitting": [
+      "Is the Cover Letter unboxed and strictly 120-150 words in 3 clear paragraphs?",
+      "Is the Bio-Data inside a neat pencil box with a 4-column Education Table and 2 References?",
+      "Does my age math add up cleanly (DOB + 18 = Class XII; + 3/4 = Graduation; + 2 = PG/B.Ed.; + Experience)?",
+      "Did I use clean date style (no 'th', no comma) and close with 'Yours truly'?",
+      "Did I use the exact sender name, receiver post, and every required skill from the question?"
+    ],
+    "top_3_reminders": [
+      "Cover Letter stays outside the box (120-150 words); Bio-Data goes inside the box.",
+      "Always verify DOB-to-degree age math so you never look 18 years old with 5 years of experience.",
+      "Match every degree and skill from the ad (such as B.Ed. for teachers or exact software names for tech jobs) and end with 2 References."
+    ]
+  },
+  "qa_audit": {
+    "qa_status": "verified",
+    "rubric_marks_match_total": true,
+    "all_model_word_counts_checked": true,
+    "all_board_types_covered": true,
+    "simple_language_and_headings_verified": true,
+    "bad_example_deductions_accurate": true,
+    "audit_notes": "Built directly from 2022-2026 uploaded CBSE PYQ banks covering School Teaching/Coach, Corporate/Office, Tech/Creative, and Fresher/Final-Year Student prompts. Enforced official 2026-27 5-mark rubric (Format 1, Organisation of Ideas 1, Content 2, Spelling and Grammar 1), verified all three model cover letter bodies stay strictly within 120-150 words, verified realistic DOB-to-degree age math, included 4-column Education Tables and 2 References, and kept every heading and line in plain everyday English."
+  }
+}]

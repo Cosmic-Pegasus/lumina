@@ -1,0 +1,1060 @@
+[
+  [
+    {
+      "chapter": "Application of Derivatives",
+      "unit": "Calculus",
+      "pagination": {
+        "currentBatch": 1,
+        "formulasInThisBatch": 5,
+        "hasMore": true,
+        "nextBatchInstruction": "CONTINUE"
+      },
+      "formulas": [
+        {
+          "formulaId": "aod-f01",
+          "topic": "Dynamic Rate of Change (Related Rates)",
+          "canonicalForm": "\\[ \\frac{dy}{dt} = \\frac{dy}{dx} \\cdot \\frac{dx}{dt} \\]",
+          "description": "Calculates the instantaneous rate of change of a quantity with respect to another, parameterized by time, using the chain rule.",
+          "variants": [
+            {
+              "variantId": "aod-f01-v01",
+              "label": "Parametric Geometric Rate",
+              "latex": "\\[ \\frac{dA}{dt} = \\frac{dA}{dr} \\cdot \\frac{dr}{dt} \\]",
+              "appliesWhen": "Applied to expanding or contracting geometric figures (e.g., circles, spheres, cubes) over time.",
+              "sourceBasis": "observed in PYQ: Archetype 3",
+              "diagramSpec": {
+                "type": "Expanding Circular Wave",
+                "elements": [
+                  "Concentric circles representing waves",
+                  "Radius vector r from the center"
+                ],
+                "keyRelationships": [
+                  "A = \\pi r^2"
+                ],
+                "annotations": [
+                  "dr/dt = 4 cm/s"
+                ]
+              },
+              "workedExample": {
+                "source": "NCERT Ex 6.1 Q5",
+                "question": "A stone is dropped into a quiet lake, and waves move in circles at 4 cm/s. Determine the rate of increase of the enclosed area when the radius is 10 cm.",
+                "solutionSteps": [
+                  {
+                    "step": "Define the geometric formula for the area of a circle.",
+                    "latex": "\\[ A = \\pi r^2 \\]"
+                  },
+                  {
+                    "step": "Differentiate implicitly with respect to time \\( t \\) applying the chain rule.",
+                    "latex": "\\[ \\frac{dA}{dt} = 2\\pi r \\frac{dr}{dt} \\]"
+                  },
+                  {
+                    "step": "Substitute the instantaneous values: \\( r = 10 \\) and \\( \\frac{dr}{dt} = 4 \\).",
+                    "latex": "\\[ \\frac{dA}{dt} = 2\\pi (10)(4) = 80\\pi \\]"
+                  }
+                ],
+                "finalAnswer": "\\[ \\boxed{80\\pi \\text{ cm}^2\\text{/s}} \\]",
+                "presentationNotes": [
+                  "Explicit declaration of variables is required: 'Let A be the area and r be the radius at time t'.",
+                  "The explicit manifestation of the chain rule is mandatory. Omitting the dr/dt multiplier yields zero marks for the step.",
+                  "The final answer must strictly include correct compound units (e.g., cm\u00b2/s); omission results in a 0.5 mark deduction."
+                ],
+                "verified": true
+              }
+            },
+            {
+              "variantId": "aod-f01-v02",
+              "label": "Marginal Economics",
+              "latex": "\\[ MR = \\frac{dR}{dx}, \\quad MC = \\frac{dC}{dx} \\]",
+              "appliesWhen": "Applied to cost and revenue functions in business modeling to find instantaneous marginal rates per production unit.",
+              "sourceBasis": "observed in PYQ: Archetype 5",
+              "diagramSpec": {
+                "type": "",
+                "elements": [],
+                "keyRelationships": [],
+                "annotations": []
+              },
+              "workedExample": {
+                "source": "CBSE Math Derivatives Exam Analysis.pdf",
+                "question": "The total revenue from selling \\( x \\) units is \\( R(x) = 3x^2 + 36x + 5 \\). Find the marginal revenue when \\( x = 5 \\).",
+                "solutionSteps": [
+                  {
+                    "step": "Identify Marginal Revenue (MR) as the first derivative of the revenue function with respect to units \\( x \\).",
+                    "latex": "\\[ MR = \\frac{d}{dx}(3x^2 + 36x + 5) \\]"
+                  },
+                  {
+                    "step": "Perform the differentiation.",
+                    "latex": "\\[ MR = 6x + 36 \\]"
+                  },
+                  {
+                    "step": "Evaluate at the given unit value \\( x = 5 \\).",
+                    "latex": "\\[ MR(5) = 6(5) + 36 = 30 + 36 = 66 \\]"
+                  }
+                ],
+                "finalAnswer": "\\[ \\boxed{66} \\]",
+                "presentationNotes": [
+                  "Must clearly state the derivative operation relating total revenue to marginal revenue."
+                ],
+                "verified": true
+              }
+            }
+          ]
+        },
+        {
+          "formulaId": "aod-f02",
+          "topic": "Monotonicity (Increasing and Decreasing Functions)",
+          "canonicalForm": "\\[ f'(x) > 0 \\implies \\text{strictly increasing}, \\quad f'(x) < 0 \\implies \\text{strictly decreasing} \\]",
+          "description": "Utilizes the polarity of the first derivative to determine the directional trajectory of a continuous and differentiable function over specific intervals.",
+          "variants": [
+            {
+              "variantId": "aod-f02-v01",
+              "label": "Polynomial Interval Analysis",
+              "latex": "\\[ f'(x) = k(x-a)(x-b) \\]",
+              "appliesWhen": "Factoring the derivative of a polynomial to identify distinct sign intervals on a real number line.",
+              "sourceBasis": "observed in PYQ: Archetype 2",
+              "diagramSpec": {
+                "type": "",
+                "elements": [],
+                "keyRelationships": [],
+                "annotations": []
+              },
+              "workedExample": {
+                "source": "CBSE Math Derivatives Exam Analysis.pdf",
+                "question": "Find the intervals where \\( f(x) = x^2 - 4x + 6 \\) is strictly increasing.",
+                "solutionSteps": [
+                  {
+                    "step": "Compute the first derivative of the function.",
+                    "latex": "\\[ f'(x) = 2x - 4 \\]"
+                  },
+                  {
+                    "step": "Equate the derivative to zero to identify critical points.",
+                    "latex": "\\[ 2x - 4 = 0 \\implies x = 2 \\]"
+                  },
+                  {
+                    "step": "Test the intervals \\( (-\\infty, 2) \\) and \\( (2, \\infty) \\) to determine the sign of \\( f'(x) \\).",
+                    "latex": "\\[ \\text{For } x \\in (2, \\infty), f'(x) > 0 \\]"
+                  }
+                ],
+                "finalAnswer": "\\[ \\boxed{(2, \\infty)} \\]",
+                "presentationNotes": [
+                  "Critical points must be explicitly solved for.",
+                  "Use open interval notation for strict monotonicity.",
+                  "Dropping negative signs during factorization is a highly frequent calculation error that inverts the entire sign chart."
+                ],
+                "verified": true
+              }
+            },
+            {
+              "variantId": "aod-f02-v02",
+              "label": "Trigonometric Interval Analysis",
+              "latex": "\\[ f'(x) = k \\cos(nx) \\text{ or } k \\sin(nx) \\]",
+              "appliesWhen": "Utilizing quadrant properties to determine the sign of trigonometric derivatives over a restricted domain.",
+              "sourceBasis": "observed in PYQ: Archetype 2",
+              "diagramSpec": {
+                "type": "",
+                "elements": [],
+                "keyRelationships": [],
+                "annotations": []
+              },
+              "workedExample": {
+                "source": "CBSE Math Derivatives Exam Analysis.pdf",
+                "question": "Determine where \\( f(x) = \\sin 3x \\) is strictly increasing in \\( \\left[0, \\frac{\\pi}{2}\\right] \\).",
+                "solutionSteps": [
+                  {
+                    "step": "Differentiate the trigonometric function using the chain rule.",
+                    "latex": "\\[ f'(x) = 3\\cos 3x \\]"
+                  },
+                  {
+                    "step": "Set the condition for strictly increasing functions.",
+                    "latex": "\\[ 3\\cos 3x > 0 \\implies \\cos 3x > 0 \\]"
+                  },
+                  {
+                    "step": "Solve the inequality based on quadrant positivity for cosine within the mapped domain.",
+                    "latex": "\\[ 0 \\leq 3x < \\frac{\\pi}{2} \\implies 0 \\leq x < \\frac{\\pi}{6} \\]"
+                  }
+                ],
+                "finalAnswer": "\\[ \\boxed{\\left[0, \\frac{\\pi}{6}\\right)} \\]",
+                "presentationNotes": [
+                  "Clearly document the mapping from the original domain boundary to the argument angle."
+                ],
+                "verified": true
+              }
+            }
+          ]
+        },
+        {
+          "formulaId": "aod-f03",
+          "topic": "Local Maxima and Minima (Derivative Tests)",
+          "canonicalForm": "\\[ f''(c) > 0 \\implies \\text{Local Min}; \\quad f''(c) < 0 \\implies \\text{Local Max} \\]",
+          "description": "Identifying extreme values using the second derivative's polarity at a critical point; forms the backbone of optimization problems.",
+          "variants": [
+            {
+              "variantId": "aod-f03-v01",
+              "label": "Second Derivative Test",
+              "latex": "\\[ f''(x)\\big|_{x=c} \\]",
+              "appliesWhen": "A rapid test utilized predominantly in 5-mark optimization word problems.",
+              "sourceBasis": "observed in PYQ: Archetype 1",
+              "diagramSpec": {
+                "type": "",
+                "elements": [],
+                "keyRelationships": [],
+                "annotations": []
+              },
+              "workedExample": {
+                "source": "CBSE Math Derivatives Exam Analysis.pdf",
+                "question": "Find the local minimum of \\( f(x) = x + \\frac{1}{x} \\) for \\( x > 0 \\).",
+                "solutionSteps": [
+                  {
+                    "step": "Find the first derivative and set it to zero.",
+                    "latex": "\\[ f'(x) = 1 - \\frac{1}{x^2} = 0 \\]"
+                  },
+                  {
+                    "step": "Solve for the valid critical point within the given domain \\( x > 0 \\).",
+                    "latex": "\\[ x^2 = 1 \\implies x = 1 \\]"
+                  },
+                  {
+                    "step": "Determine the second derivative and evaluate it at the critical point.",
+                    "latex": "\\[ f''(x) = \\frac{2}{x^3} \\implies f''(1) = 2 \\]"
+                  },
+                  {
+                    "step": "Apply the Second Derivative Test condition and find the functional value.",
+                    "latex": "\\[ \\text{Since } f''(1) > 0, \\text{ local minimum at } x=1. \\quad f(1) = 1 + \\frac{1}{1} = 2 \\]"
+                  }
+                ],
+                "finalAnswer": "\\[ \\boxed{2 \\text{ at } x=1} \\]",
+                "presentationNotes": [
+                  "Abandoning the second derivative test after finding the critical point results in an automatic 1 to 1.5 mark penalty.",
+                  "Explicit evaluation and proof of the sign for f''(c) is strictly required."
+                ],
+                "verified": true
+              }
+            }
+          ]
+        },
+        {
+          "formulaId": "aod-f04",
+          "topic": "Absolute Extrema on Closed Intervals",
+          "canonicalForm": "\\[ \\max/\\min \\{ f(c_1), f(c_2), \\dots, f(a), f(b) \\} \\]",
+          "description": "Identifies the absolute maximum and minimum values over a strict closed boundary by evaluating all critical and endpoint functional values.",
+          "variants": [
+            {
+              "variantId": "aod-f04-v01",
+              "label": "Polynomial Absolute Extrema",
+              "latex": "\\[ f(x) \\text{ evaluated at } x \\in \\{a, b, c_i\\} \\]",
+              "appliesWhen": "Finding the global highest or lowest value over a strict boundary.",
+              "sourceBasis": "observed in PYQ: Archetype 6",
+              "diagramSpec": {
+                "type": "",
+                "elements": [],
+                "keyRelationships": [],
+                "annotations": []
+              },
+              "workedExample": {
+                "source": "CBSE Math Derivatives Exam Analysis.pdf",
+                "question": "Find the absolute maximum of \\( f(x) = x^3 - 3x + 2 \\) on \\( [0, 2] \\).",
+                "solutionSteps": [
+                  {
+                    "step": "Determine the first derivative and factor to find critical points.",
+                    "latex": "\\[ f'(x) = 3x^2 - 3 = 3(x-1)(x+1) = 0 \\]"
+                  },
+                  {
+                    "step": "Identify critical points that fall strictly within the given domain \\( [0, 2] \\).",
+                    "latex": "\\[ x = 1 \\text{ (Reject } x = -1) \\]"
+                  },
+                  {
+                    "step": "Evaluate the function at the valid critical point and the domain endpoints.",
+                    "latex": "\\[ f(0) = 2, \\quad f(1) = 0, \\quad f(2) = 4 \\]"
+                  },
+                  {
+                    "step": "Compare the results to identify the absolute maximum.",
+                    "latex": "\\[ \\max(2, 0, 4) = 4 \\]"
+                  }
+                ],
+                "finalAnswer": "\\[ \\boxed{4 \\text{ at } x=2} \\]",
+                "presentationNotes": [
+                  "Forgetting boundary evaluation guarantees a 1 to 2 mark loss on a 5-mark problem.",
+                  "Rejecting critical points outside the specified domain must be visibly executed."
+                ],
+                "verified": true
+              }
+            }
+          ]
+        },
+        {
+          "formulaId": "aod-f05",
+          "topic": "Supporting Geometric Identities (Constraints)",
+          "canonicalForm": "\\[ V_{\\text{sphere}} = \\frac{4}{3}\\pi r^3, \\quad V_{\\text{cone}} = \\frac{1}{3}\\pi r^2 h, \\quad V_{\\text{cylinder}} = \\pi r^2 h \\]",
+          "description": "Geometric volume and surface area formulas used as mathematical constraints to reduce multivariable functions to a single variable prior to differentiation.",
+          "variants": [
+            {
+              "variantId": "aod-f05-v01",
+              "label": "Cone Inscribed in a Sphere",
+              "latex": "\\[ R^2 + (h-r)^2 = r^2 \\]",
+              "appliesWhen": "Formulating optimization models where a right circular cone is bounded within a sphere.",
+              "sourceBasis": "observed in PYQ: Archetype 1",
+              "diagramSpec": {
+                "type": "Cone Inscribed in Sphere",
+                "elements": [
+                  "Sphere of radius r",
+                  "Right circular cone of base radius R and altitude h",
+                  "Right triangle connecting sphere center, cone base center, and cone base edge"
+                ],
+                "keyRelationships": [
+                  "R^2 + (h-r)^2 = r^2"
+                ],
+                "annotations": [
+                  "Distance from sphere center to cone base is (h-r)"
+                ]
+              },
+              "workedExample": {
+                "source": "NCERT Miscellaneous Exercise, Q12",
+                "question": "Show that the altitude of the right circular cone of maximum volume that can be inscribed in a sphere of radius \\( r \\) is \\( \\frac{4r}{3} \\).",
+                "solutionSteps": [
+                  {
+                    "step": "Let the sphere's constant radius be \\( r \\). Let the cone's base radius be \\( R \\) and altitude be \\( h \\). Construct a right triangle from the center to the base, giving the Pythagorean constraint.",
+                    "latex": "\\[ R^2 + (h-r)^2 = r^2 \\implies R^2 = 2hr - h^2 \\]"
+                  },
+                  {
+                    "step": "Substitute the constraint into the objective function for the cone's volume.",
+                    "latex": "\\[ V = \\frac{1}{3}\\pi R^2 h = \\frac{1}{3}\\pi (2hr - h^2)h = \\frac{1}{3}\\pi (2h^2r - h^3) \\]"
+                  },
+                  {
+                    "step": "Differentiate with respect to altitude \\( h \\) and equate to zero to find the critical point.",
+                    "latex": "\\[ \\frac{dV}{dh} = \\frac{1}{3}\\pi (4hr - 3h^2) = 0 \\implies h = \\frac{4r}{3} \\]"
+                  },
+                  {
+                    "step": "Apply the second derivative test to confirm the maximum volume.",
+                    "latex": "\\[ \\frac{d^2V}{dh^2} = \\frac{1}{3}\\pi (4r - 6h) \\implies \\frac{d^2V}{dh^2}\\bigg|_{h=\\frac{4r}{3}} = \\frac{1}{3}\\pi (4r - 8r) < 0 \\]"
+                  }
+                ],
+                "finalAnswer": "\\[ \\boxed{h = \\frac{4r}{3}} \\]",
+                "presentationNotes": [
+                  "A labeled diagram is mandatory for visualizing the variables and constraints.",
+                  "Explicitly state that the sphere's radius r is a constant to prevent erroneous implicit differentiation.",
+                  "A formal concluding statement citing the Second Derivative Test is required."
+                ],
+                "verified": true
+              }
+            }
+          ]
+        }
+      ],
+      "referenceOnly": [
+        {
+          "formulaId": "aod-ref01",
+          "topic": "Tangents, Normals, and Approximations",
+          "reason": "Removed from the rationalized CBSE syllabus for the 2024-2026 cycle. Kept purely for historical PYQ analysis and JEE reference."
+        }
+      ],
+      "unresolvedItems": []
+    },
+    {
+      "chapter": "Application of Derivatives",
+      "unit": "Calculus",
+      "pagination": {
+        "currentBatch": 2,
+        "formulasInThisBatch": 1,
+        "hasMore": false,
+        "nextBatchInstruction": null
+      },
+      "formulas": [
+        {
+          "formulaId": "aod-f06",
+          "topic": "First Derivative Test for Local Extrema",
+          "canonicalForm": "\\[ f'(x) \\text{ changes sign across } x=c \\]",
+          "description": "Classifies a critical point as a local maximum, minimum, or point of inflection by evaluating the transition of the first derivative's polarity across that point.",
+          "variants": [
+            {
+              "variantId": "aod-f06-v01",
+              "label": "Sign Transition Analysis",
+              "latex": "\\[ \\text{Max: } + \\to -, \\quad \\text{Min: } - \\to +, \\quad \\text{Inflection: No change} \\]",
+              "appliesWhen": "Utilized to determine local extrema when identifying sign changes of the first derivative around critical points where \\( f'(c) = 0 \\) or is undefined.",
+              "sourceBasis": "syllabus-derived, not observed in supplied PYQs",
+              "diagramSpec": {
+                "type": "Number Line Sign Chart",
+                "elements": [
+                  "Horizontal number line with critical point c",
+                  "Plus and minus signs indicating polarity of f'(x) on either side of c"
+                ],
+                "keyRelationships": [],
+                "annotations": [
+                  "Transition + to - indicates Local Max",
+                  "Transition - to + indicates Local Min"
+                ]
+              },
+              "workedExample": {
+                "source": "Gem-constructed",
+                "question": "Find the points of local maxima and minima for \\( f(x) = x^3 - 3x \\) using the First Derivative Test.",
+                "solutionSteps": [
+                  {
+                    "step": "Compute the first derivative and find critical points by setting it to zero.",
+                    "latex": "\\[ f'(x) = 3x^2 - 3 = 3(x-1)(x+1) = 0 \\implies x = 1, x = -1 \\]"
+                  },
+                  {
+                    "step": "Analyze the sign of \\( f'(x) \\) around the critical point \\( x = -1 \\).",
+                    "latex": "\\[ \\text{For } x < -1, f'(x) > 0. \\text{ For } -1 < x < 1, f'(x) < 0. \\text{ Sign changes } + \\text{ to } -. \\]"
+                  },
+                  {
+                    "step": "Analyze the sign of \\( f'(x) \\) around the critical point \\( x = 1 \\).",
+                    "latex": "\\[ \\text{For } -1 < x < 1, f'(x) < 0. \\text{ For } x > 1, f'(x) > 0. \\text{ Sign changes } - \\text{ to } +. \\]"
+                  }
+                ],
+                "finalAnswer": "\\[ \\text{Local max at } x = -1, \\text{ local min at } x = 1 \\]",
+                "presentationNotes": [
+                  "Must explicitly state the sign of f'(x) in the intervals adjacent to the critical point.",
+                  "Clearly declare whether the transition is positive-to-negative or negative-to-positive."
+                ],
+                "verified": true
+              }
+            }
+          ]
+        }
+      ],
+      "referenceOnly": [],
+      "unresolvedItems": [
+        "All testable formulas and their variants from the supplied sources for the 'Application of Derivatives' chapter have been successfully extracted and included across this and the previous batch. The First Derivative Test was added in this final batch to ensure absolute completeness of the Local Maxima/Minima topic. No further formulas remain."
+      ]
+    }
+  ],
+  [
+    {
+      "archetypeId": "archetype-1",
+      "name": "Direct Geometric Rate of Change",
+      "whatYoureGiven": "You are given the rate at which a single geometric dimension changes over time.",
+      "whatItAsks": "To calculate the resulting rate of change for a dependent geometric quantity at one specific instant.",
+      "primaryTrigger": "Look for the phrase 'increasing uniformly at the rate of' followed by a time-based unit. This means the variable is changing over time, so you must differentiate with respect to time \\( t \\).",
+      "secondaryTriggers": [
+        "The question asks 'How fast is the area/volume increasing?'.",
+        "A specific evaluation instant is given, like 'when the radius is...'."
+      ],
+      "commonlyConfusedWith": {
+        "archetype": "Geometric Optimization",
+        "howToTell": "Optimization asks for a maximum or minimum, but rates of change will always give you a speed with a time unit and ask for another speed."
+      },
+      "steps": [
+        {
+          "stepNumber": 1,
+          "instruction": "Declare your variables as functions of time \\( t \\) and state the primary geometric equation.",
+          "latex": "A = \\pi r^2"
+        },
+        {
+          "stepNumber": 2,
+          "instruction": "Differentiate both sides of the equation implicitly with respect to time using the chain rule.",
+          "latex": "\\frac{dA}{dt} = 2\\pi r \\frac{dr}{dt}"
+        },
+        {
+          "stepNumber": 3,
+          "instruction": "Substitute the specific instant values and the given rate into the differentiated equation.",
+          "latex": null
+        },
+        {
+          "stepNumber": 4,
+          "instruction": "Compute the final result and attach the mandatory derived units.",
+          "latex": null
+        }
+      ],
+      "finalAnswer": "\\frac{dA}{dt} = \\text{Value} \\, \\text{units/time}",
+      "maxMarksWriteUp": [
+        "Declare variables as functions of time explicitly.",
+        "Write the primary geometric formula.",
+        "Show the chain rule step clearly during differentiation.",
+        "Substitute the given values and solve.",
+        "Box the final answer and include derived units (e.g., cm^2/s)."
+      ],
+      "relatedFormulaIds": [],
+      "sourcedInstances": [
+        "CBSE 2020",
+        "CBSE 2017",
+        "CBSE 2015"
+      ],
+      "verified": true
+    },
+    {
+      "archetypeId": "archetype-2",
+      "name": "Coupled Related Rates",
+      "whatYoureGiven": "A dynamic physical scenario with multiple changing variables, providing the rate of one variable and a geometric rule linking them.",
+      "whatItAsks": "To find the rate of change of another dependent variable at a specific moment.",
+      "primaryTrigger": "A description of a shape maintaining a specific geometric ratio, like 'height is always one-sixth of the radius'. This means there are too many variables, and you must use this linking equation to eliminate one before differentiating.",
+      "secondaryTriggers": [
+        "Mentions a 'ladder leaning against a wall' being pulled away.",
+        "Given rates are in cubic units while asking for a linear rate."
+      ],
+      "commonlyConfusedWith": {
+        "archetype": "Direct Geometric Rate",
+        "howToTell": "If the main formula has two variables (like \\( r \\) and \\( h \\)) but you only have the rate for one, you must find a linking equation to eliminate the other variable first."
+      },
+      "steps": [
+        {
+          "stepNumber": 1,
+          "instruction": "Identify the primary geometric formula for the shape's volume or area.",
+          "latex": "V = \\frac{1}{3}\\pi r^2 h"
+        },
+        {
+          "stepNumber": 2,
+          "instruction": "Extract the linking constraint (like the ratio of height to radius).",
+          "latex": "r = h \\tan \\alpha"
+        },
+        {
+          "stepNumber": 3,
+          "instruction": "Substitute the linking constraint into the primary formula to reduce it to a single variable.",
+          "latex": "V = \\frac{1}{3}\\pi h^3 \\tan^2 \\alpha"
+        },
+        {
+          "stepNumber": 4,
+          "instruction": "Differentiate the new equation implicitly with respect to time \\( t \\) using the chain rule.",
+          "latex": "\\frac{dV}{dt} = \\pi h^2 \\tan^2 \\alpha \\frac{dh}{dt}"
+        },
+        {
+          "stepNumber": 5,
+          "instruction": "Isolate the unknown rate, substitute the given values, and solve.",
+          "latex": "\\frac{dh}{dt} = \\frac{1}{\\pi h^2 \\tan^2 \\alpha} \\frac{dV}{dt}"
+        }
+      ],
+      "finalAnswer": "\\frac{dh}{dt} = \\text{Value} \\, \\text{units/time}",
+      "maxMarksWriteUp": [
+        "State the primary formula.",
+        "State the linking relationship mathematically with justification.",
+        "Substitute to create a single-variable function.",
+        "Differentiate implicitly with respect to time t.",
+        "Substitute known values and solve.",
+        "State final answer with correct units and interpret negative signs as 'decreasing'."
+      ],
+      "relatedFormulaIds": [],
+      "diagramSpec": {
+        "type": "coordinate-diagram",
+        "canvas": {
+          "xRange": [
+            -5,
+            5
+          ],
+          "yRange": [
+            0,
+            10
+          ]
+        },
+        "elements": [
+          {
+            "kind": "shape",
+            "params": {
+              "shapeType": "cone"
+            },
+            "label": "Conical Funnel"
+          },
+          {
+            "kind": "label",
+            "params": {
+              "x": 0,
+              "y": 5
+            },
+            "label": "h (height)"
+          },
+          {
+            "kind": "label",
+            "params": {
+              "x": 2.5,
+              "y": 10
+            },
+            "label": "r (radius)"
+          },
+          {
+            "kind": "label",
+            "params": {
+              "x": 0,
+              "y": 0
+            },
+            "label": "\\alpha (semi-vertical angle)"
+          }
+        ],
+        "notes": "Cross-section of the conical funnel showing the relationship between r, h, and \\alpha."
+      },
+      "sourcedInstances": [
+        "CBSE 2019",
+        "CBSE 2024"
+      ],
+      "verified": true
+    },
+    {
+      "archetypeId": "archetype-3",
+      "name": "Particle Motion on a Curve",
+      "whatYoureGiven": "The Cartesian equation of a curve and a proportional relationship between the \\( x \\)-velocity and \\( y \\)-velocity.",
+      "whatItAsks": "To find the exact \\((x, y) \\) coordinates on the curve where this specific velocity proportion occurs.",
+      "primaryTrigger": "Phrases like 'ordinate is changing \\( k \\) times as fast as the abscissa'. This explicitly gives you a relationship between time derivatives, meaning \\(\\frac{dy}{dt} = k \\frac{dx}{dt} \\).",
+      "secondaryTriggers": [
+        "The narrative states 'A particle moves along the curve...'.",
+        "The final question asks for 'points on the curve'."
+      ],
+      "commonlyConfusedWith": {
+        "archetype": "Tangents and Normals",
+        "howToTell": "The word 'fast' or 'rate' implies time derivatives (\\(\\frac{dy}{dt} \\)), not spatial slope (\\(\\frac{dy}{dx} \\))."
+      },
+      "steps": [
+        {
+          "stepNumber": 1,
+          "instruction": "Differentiate the given Cartesian equation implicitly with respect to time \\( t \\).",
+          "latex": "\\frac{dy}{dt} = f'(x)\\frac{dx}{dt}"
+        },
+        {
+          "stepNumber": 2,
+          "instruction": "Substitute the given velocity proportion into the differentiated equation.",
+          "latex": "k\\frac{dx}{dt} = f'(x)\\frac{dx}{dt}"
+        },
+        {
+          "stepNumber": 3,
+          "instruction": "Assume the particle is moving (\\( \\frac{dx}{dt} \\neq 0 \\)) and divide out the \\(\\frac{dx}{dt} \\) terms to solve for the \\( x \\)-coordinate.",
+          "latex": "k = f'(x)"
+        },
+        {
+          "stepNumber": 4,
+          "instruction": "Substitute the found \\( x \\)-value(s) back into the original curve equation to find the corresponding \\( y \\)-value(s).",
+          "latex": null
+        }
+      ],
+      "finalAnswer": "(x, y)",
+      "maxMarksWriteUp": [
+        "Differentiate the equation w.r.t time t, explicitly writing the d/dt operators.",
+        "Substitute the rate condition.",
+        "State the assumption dx/dt != 0 before dividing.",
+        "Solve for x.",
+        "Substitute x into original equation to find y.",
+        "Write final answer as coordinate pairs."
+      ],
+      "relatedFormulaIds": [],
+      "sourcedInstances": [
+        "CBSE SQP 2019-20",
+        "CBSE 2023"
+      ],
+      "verified": true
+    },
+    {
+      "archetypeId": "archetype-4",
+      "name": "Marginal Economics Computations",
+      "whatYoureGiven": "An algebraic function representing total cost \\(C(x) \\) or total revenue \\(R(x) \\) based on the number of production units.",
+      "whatItAsks": "To evaluate the instantaneous marginal cost or marginal revenue at a specific production level.",
+      "primaryTrigger": "The terms 'Marginal Cost' or 'Marginal Revenue'. This directly instructs you to find the first derivative of the given function and evaluate it at the given point.",
+      "secondaryTriggers": [
+        "Cost/revenue functions given with polynomial terms (often cubic or quadratic with decimal coefficients)."
+      ],
+      "commonlyConfusedWith": {
+        "archetype": "Competency-Based Optimization",
+        "howToTell": "If it says 'Marginal', evaluate the first derivative at the given point. Do not set the derivative to zero to find a maximum or minimum."
+      },
+      "steps": [
+        {
+          "stepNumber": 1,
+          "instruction": "State the formal economic definition for Marginal Cost or Marginal Revenue.",
+          "latex": "MC = \\frac{dC}{dx}"
+        },
+        {
+          "stepNumber": 2,
+          "instruction": "Differentiate the given polynomial function with respect to \\( x \\).",
+          "latex": "C'(x)"
+        },
+        {
+          "stepNumber": 3,
+          "instruction": "Substitute the given production level value into the derivative.",
+          "latex": "C'(x_0)"
+        },
+        {
+          "stepNumber": 4,
+          "instruction": "Calculate the final numerical value carefully and add the correct currency units.",
+          "latex": null
+        }
+      ],
+      "finalAnswer": "\\text{MC or MR} = \\text{\\rupee } [\\text{value}]",
+      "maxMarksWriteUp": [
+        "State the definition: MC = dC/dx or MR = dR/dx.",
+        "Differentiate the given function.",
+        "Substitute the given value of x.",
+        "Show arithmetic steps clearly to avoid decimal errors.",
+        "Write final answer with currency units."
+      ],
+      "relatedFormulaIds": [],
+      "sourcedInstances": [
+        "CBSE 2013",
+        "CBSE 2013C",
+        "CBSE 2018"
+      ],
+      "verified": true
+    },
+    {
+      "archetypeId": "archetype-5",
+      "name": "Polynomial Monotonicity Analysis",
+      "whatYoureGiven": "A polynomial or rational function.",
+      "whatItAsks": "To find the specific domain intervals where the function is strictly increasing or strictly decreasing.",
+      "primaryTrigger": "The phrase 'intervals in which the function... is strictly increasing or strictly decreasing'. This requires you to find the first derivative, determine critical points, and use a sign chart to analyze the intervals.",
+      "secondaryTriggers": [
+        "A cubic or quartic polynomial function is presented."
+      ],
+      "commonlyConfusedWith": {
+        "archetype": "Single-Variable Unconstrained Optimization",
+        "howToTell": "If the question asks for 'intervals', you only need the first derivative and a sign chart. Do not calculate the second derivative."
+      },
+      "steps": [
+        {
+          "stepNumber": 1,
+          "instruction": "Find the first derivative of the function, \\(f'(x) \\).",
+          "latex": "f'(x)"
+        },
+        {
+          "stepNumber": 2,
+          "instruction": "Factor the derivative completely to easily identify its roots.",
+          "latex": "12(x-3)(x+2)"
+        },
+        {
+          "stepNumber": 3,
+          "instruction": "Set \\( f'(x) = 0 \\) to find the critical points (stationary points).",
+          "latex": "x = -2, x = 3"
+        },
+        {
+          "stepNumber": 4,
+          "instruction": "Plot these critical points on a number line to divide the domain into intervals, then pick a test number in each interval to see if \\(f'(x) \\) is positive or negative.",
+          "latex": null
+        },
+        {
+          "stepNumber": 5,
+          "instruction": "Write the final answer using correct interval notation, associating positive intervals with strictly increasing and negative with strictly decreasing.",
+          "latex": null
+        }
+      ],
+      "finalAnswer": "x \\in (-\\infty, -2) \\cup (3, \\infty) \\text{ (Increasing)}, \\quad x \\in (-2, 3) \\text{ (Decreasing)}",
+      "maxMarksWriteUp": [
+        "Compute f'(x).",
+        "Factorize f'(x) completely.",
+        "Find critical points by setting f'(x) = 0.",
+        "Draw a sign chart or interval table explicitly showing Interval, Sign of f'(x), and Nature.",
+        "State final intervals using open brackets for strict monotonicity."
+      ],
+      "relatedFormulaIds": [],
+      "diagramSpec": {
+        "type": "number-line-sign-chart",
+        "canvas": {
+          "xRange": [
+            -5,
+            5
+          ],
+          "yRange": [
+            -1,
+            1
+          ]
+        },
+        "elements": [
+          {
+            "kind": "line",
+            "params": {
+              "y": 0
+            },
+            "label": "x-axis"
+          },
+          {
+            "kind": "point",
+            "params": {
+              "x": -2,
+              "y": 0
+            },
+            "label": "x = -2"
+          },
+          {
+            "kind": "point",
+            "params": {
+              "x": 3,
+              "y": 0
+            },
+            "label": "x = 3"
+          },
+          {
+            "kind": "label",
+            "params": {
+              "x": -3.5,
+              "y": 0.5
+            },
+            "label": "(+)"
+          },
+          {
+            "kind": "label",
+            "params": {
+              "x": 0.5,
+              "y": 0.5
+            },
+            "label": "(-)"
+          },
+          {
+            "kind": "label",
+            "params": {
+              "x": 4,
+              "y": 0.5
+            },
+            "label": "(+)"
+          }
+        ],
+        "notes": "Sign chart for f'(x) = 12(x-3)(x+2) showing intervals of increase and decrease."
+      },
+      "sourcedInstances": [
+        "CBSE 2024",
+        "CBSE 2026 Sample Paper"
+      ],
+      "verified": true
+    },
+    {
+      "archetypeId": "aod-pyq-a06",
+      "name": "Transcendental Monotonicity Analysis",
+      "whatYoureGiven": "A function that includes trigonometric, exponential, or inverse trigonometric terms. You usually get a specific, restricted domain like an angle interval.",
+      "whatItAsks": "To prove the function is strictly increasing or decreasing, or to find the exact intervals where it behaves this way.",
+      "primaryTrigger": "You see terms like \\(\\sin x\\) or \\(e^x\\) paired with phrases like 'Show that the function is strictly increasing'. This means you must find the first derivative and use quadrant rules (like ASTC) to check its sign, because these functions repeat.",
+      "secondaryTriggers": [
+        "A restricted domain is explicitly given next to the function, such as \\(x \\in (0, \\frac{\\pi}{2})\\)."
+      ],
+      "commonlyConfusedWith": {
+        "archetype": "Polynomial Monotonicity Analysis",
+        "howToTell": "Polynomials use standard algebra and wavy-curve sign charts. Transcendental functions require deep knowledge of unit circle quadrants and periodicity to figure out where the derivative is positive or negative."
+      },
+      "steps": [
+        {
+          "stepNumber": 1,
+          "instruction": "Differentiate the function using the chain, product, or quotient rule to find the first derivative.",
+          "latex": "\\( f'(x) \\)"
+        },
+        {
+          "stepNumber": 2,
+          "instruction": "Simplify the derivative algebraically. If it is a fraction, prove that the denominator is strictly positive.",
+          "latex": null
+        },
+        {
+          "stepNumber": 3,
+          "instruction": "Set the numerator of the derivative to zero and solve to find the critical angles.",
+          "latex": "\\( f'(x) = 0 \\)"
+        },
+        {
+          "stepNumber": 4,
+          "instruction": "Test the sign of the derivative in the resulting sub-intervals by checking standard quadrant behaviors (the ASTC rule).",
+          "latex": null
+        },
+        {
+          "stepNumber": 5,
+          "instruction": "State the final intervals where the function is strictly increasing or strictly decreasing based on your sign tests.",
+          "latex": null
+        }
+      ],
+      "finalAnswer": "\\[ \\text{Strictly increasing on } (a, b) \\]",
+      "maxMarksWriteUp": [
+        "Explicitly state the quadrant logic on the answer sheet. Write 'In the interval (0, pi/2), cos x > 0, hence f'(x) > 0'.",
+        "If there are exponential terms, you must explicitly write that e^x > 0 for all real x."
+      ],
+      "relatedFormulaIds": [],
+      "sourcedInstances": [
+        "CBSE 2026 PYQ",
+        "CBSE 2023",
+        "CBSE 2022"
+      ],
+      "verified": true
+    },
+    {
+      "archetypeId": "aod-pyq-a07",
+      "name": "Absolute Extrema on a Closed Interval",
+      "whatYoureGiven": "A continuous mathematical function and a strict closed interval bounded by square brackets, like \\([a, b]\\).",
+      "whatItAsks": "To find the single highest (absolute maximum) or lowest (absolute minimum) value the function reaches inside that specific window.",
+      "primaryTrigger": "You see the word 'absolute' paired with a closed interval. This tells you to use the Extreme Value Theorem. You just check the critical points and the edges. You do not need to use the second derivative test.",
+      "secondaryTriggers": [
+        "The question asks to 'find the greatest and least values' on a given interval."
+      ],
+      "commonlyConfusedWith": {
+        "archetype": "Single-Variable Unconstrained Optimization",
+        "howToTell": "Unconstrained optimization asks for 'local' maxima/minima and does not limit you to a closed boundary. Absolute extrema problems always give you a hard boundary."
+      },
+      "steps": [
+        {
+          "stepNumber": 1,
+          "instruction": "Find the first derivative of the function.",
+          "latex": "\\( f'(x) \\)"
+        },
+        {
+          "stepNumber": 2,
+          "instruction": "Set the first derivative to zero and solve for x to find all critical points that fall strictly inside the given interval.",
+          "latex": "\\( f'(x) = 0 \\)"
+        },
+        {
+          "stepNumber": 3,
+          "instruction": "Plug the x-coordinates of your critical points back into the original function to evaluate their heights.",
+          "latex": "\\( f(c) \\)"
+        },
+        {
+          "stepNumber": 4,
+          "instruction": "Plug the boundary endpoints of the interval into the original function to evaluate their heights.",
+          "latex": "\\( f(a) \\text{ and } f(b) \\)"
+        },
+        {
+          "stepNumber": 5,
+          "instruction": "Compare all the resulting values. The largest number is your absolute maximum, and the smallest is your absolute minimum.",
+          "latex": null
+        }
+      ],
+      "finalAnswer": "\\[ \\text{Absolute Max: } M \\text{ at } x=c_1, \\text{ Absolute Min: } m \\text{ at } x=c_2 \\]",
+      "maxMarksWriteUp": [
+        "Explicitly show the evaluation of f(x) at every critical point and at both endpoints.",
+        "Do not compute the second derivative; doing so costs you time and earns zero extra marks.",
+        "State both the maximum/minimum value and the x-coordinate where it occurs in your final sentence."
+      ],
+      "relatedFormulaIds": [],
+      "sourcedInstances": [
+        "CBSE 2024",
+        "CBSE 2026 Set 1"
+      ],
+      "verified": true
+    },
+    {
+      "archetypeId": "aod-pyq-a08",
+      "name": "Single-Variable Unconstrained Optimization",
+      "whatYoureGiven": "An algebraic or trigonometric equation with no closed boundary interval provided.",
+      "whatItAsks": "To find the coordinates of local peaks (maxima) and valleys (minima), or to calculate their exact values.",
+      "primaryTrigger": "The phrase 'local maxima and local minima' or 'local maximum value'. This signals that you must find stationary points and classify them using the Second Derivative Test.",
+      "secondaryTriggers": [
+        "You are asked to find the minimum value of a quadratic or rational function.",
+        "You are asked to prove a function has 'neither maxima nor minima'."
+      ],
+      "commonlyConfusedWith": {
+        "archetype": "Polynomial Monotonicity Analysis",
+        "howToTell": "Monotonicity only asks for the intervals where the curve goes up or down. Local optimization requires you to pinpoint the exact peak/valley and classify it using the second derivative."
+      },
+      "steps": [
+        {
+          "stepNumber": 1,
+          "instruction": "Find the first derivative, set it to zero, and solve to locate the stationary points.",
+          "latex": "\\( f'(x) = 0 \\)"
+        },
+        {
+          "stepNumber": 2,
+          "instruction": "Find the second derivative of the function.",
+          "latex": "\\( f''(x) \\)"
+        },
+        {
+          "stepNumber": 3,
+          "instruction": "Evaluate the second derivative at each stationary point. A positive result indicates a local minimum. A negative result indicates a local maximum.",
+          "latex": "\\( f''(c) > 0 \\implies \\text{min}, f''(c) < 0 \\implies \\text{max} \\)"
+        },
+        {
+          "stepNumber": 4,
+          "instruction": "If the second derivative is zero, the test fails. Switch to using the First Derivative Test (sign chart) instead.",
+          "latex": "\\( f''(c) = 0 \\)"
+        },
+        {
+          "stepNumber": 5,
+          "instruction": "Substitute the x-coordinate of the extremum back into the original function to calculate the local extremum value.",
+          "latex": "\\( y = f(c) \\)"
+        }
+      ],
+      "finalAnswer": "\\[ \\text{Local Max/Min Value: } f(c) \\]",
+      "maxMarksWriteUp": [
+        "Explicitly name the test in your working, writing 'By the Second Derivative Test...'.",
+        "Maintain a strict distinction in your writing between the 'point of local minimum' (the x-value) and the 'local minimum value' (the y-value)."
+      ],
+      "relatedFormulaIds": [],
+      "sourcedInstances": [
+        "CBSE 2022",
+        "CBSE 2023"
+      ],
+      "verified": true
+    },
+    {
+      "archetypeId": "aod-pyq-a09",
+      "name": "Geometric and Word Problem Optimization",
+      "whatYoureGiven": "A descriptive word problem about a physical shape or setup, containing one fixed measurement (like a set surface area or a total wire length).",
+      "whatItAsks": "To figure out the dimensions that will make another property (like volume or enclosed area) as large or small as physically possible.",
+      "primaryTrigger": "Geometric words paired with superlatives like 'largest', 'shortest', or 'maximum'. This tells you to build an objective function and use the fixed measurement constraint to reduce it to a single variable before differentiating.",
+      "secondaryTriggers": [
+        "Phrases asking for the 'shortest distance of a point from a curve'.",
+        "Problems describing a 'wire cut into two pieces'."
+      ],
+      "commonlyConfusedWith": {
+        "archetype": "Coupled Related Rates",
+        "howToTell": "Related rates feature a time element (cm/s) where the shape is actively expanding. Geometric optimization features a static, frozen shape and asks for the mathematically perfect dimensions."
+      },
+      "steps": [
+        {
+          "stepNumber": 1,
+          "instruction": "Write down the Objective Function (the property you want to maximize/minimize) and the Constraint Equation (the property that is fixed).",
+          "latex": null
+        },
+        {
+          "stepNumber": 2,
+          "instruction": "Rearrange the constraint equation and substitute it into the objective function so that the objective function only has one independent variable.",
+          "latex": null
+        },
+        {
+          "stepNumber": 3,
+          "instruction": "Differentiate the new single-variable objective function, set it to zero, and solve for the critical point.",
+          "latex": "\\( O'(x) = 0 \\)"
+        },
+        {
+          "stepNumber": 4,
+          "instruction": "Find the second derivative and plug in your critical point. Prove it is negative for a maximum or positive for a minimum.",
+          "latex": "\\( O''(x) \\)"
+        },
+        {
+          "stepNumber": 5,
+          "instruction": "Substitute your optimized variable back into the constraint equation to find the remaining dimensions or the final requested ratio.",
+          "latex": null
+        }
+      ],
+      "finalAnswer": "\\[ \\text{Optimized Property or Ratio} \\]",
+      "maxMarksWriteUp": [
+        "Declare all your variables clearly at the very start of the problem (e.g., Let r be radius...).",
+        "Show the exact algebraic steps where you reduce the two-variable function to a single variable.",
+        "You must perform the second derivative test. Skipping the verification step will result in a heavy penalty.",
+        "If minimizing distance, square the distance formula first and write 'Since D > 0, D is minimized when D^2 is minimized' to save time."
+      ],
+      "relatedFormulaIds": [],
+      "sourcedInstances": [
+        "CBSE 2026 (Shortest distance to parabola)",
+        "CBSE 2024",
+        "NCERT Exemplar"
+      ],
+      "verified": true
+    },
+    {
+      "archetypeId": "aod-pyq-a10",
+      "name": "Competency-Based Case Study Optimization",
+      "whatYoureGiven": "A large paragraph establishing a real-world scenario (like corporate profit, factory manufacturing, or physical infrastructure) split into sequential sub-questions labeled (I), (II), and (III).",
+      "whatItAsks": "To construct an algebraic model from the story, find its critical points, and determine the practical maximum or minimum values bounded by real-world logic.",
+      "primaryTrigger": "The official 'Case Study' layout. The problem will guide you through the calculus steps one part at a time, but you must keep the physical reality (like not having negative items) in mind.",
+      "secondaryTriggers": [
+        "Business and economics terminology like 'Cost', 'Revenue', and 'Profit'.",
+        "Physical projects like setting up a 'rain water harvesting system'."
+      ],
+      "commonlyConfusedWith": {
+        "archetype": "Geometric and Word Problem Optimization",
+        "howToTell": "Standard word problems are a single block of text. Case Studies are chopped into explicitly labeled sub-parts and place a heavy emphasis on practical integer domains."
+      },
+      "steps": [
+        {
+          "stepNumber": 1,
+          "instruction": "Translate the word problem into a mathematical model. For example, construct the Profit function by subtracting Cost from Revenue (Part I).",
+          "latex": "\\( P(x) = R(x) - C(x) \\)"
+        },
+        {
+          "stepNumber": 2,
+          "instruction": "Find the first derivative of your model, equate it to zero, and solve to find the critical points (Part II).",
+          "latex": "\\( P'(x) = 0 \\)"
+        },
+        {
+          "stepNumber": 3,
+          "instruction": "Compute the second derivative to verify mathematically whether your critical point is a maximum or minimum (Part III A).",
+          "latex": "\\( P''(x) \\)"
+        },
+        {
+          "stepNumber": 4,
+          "instruction": "Evaluate the result against the practical constraints of the story. If your critical point is a decimal but the object is a lightbulb, deduce the nearest realistic integer boundary (Part III B).",
+          "latex": null
+        }
+      ],
+      "finalAnswer": "\\[ \\text{Practical Max/Min Value with Units} \\]",
+      "maxMarksWriteUp": [
+        "Articulate your logic when translating the math answer back to reality. Explain why constraints limit your domain (e.g., 'Since bulbs must be integers...').",
+        "Always attach the correct real-world units (like Rupees, liters, or items) to your final numerical answer."
+      ],
+      "relatedFormulaIds": [],
+      "sourcedInstances": [
+        "CBSE Sample Paper 2025-26 (LED Bulbs)",
+        "CBSE 2024 (Rainwater Harvesting)"
+      ],
+      "verified": true
+    }
+  ]
+]

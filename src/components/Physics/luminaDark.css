@@ -1,0 +1,155 @@
+/* ==========================================================================
+   LUMINA CLASS 12 PHYSICS — CALM EDITORIAL DARK THEME
+   "Peace of Mind" Study Room for 2027 Board Exam Preparation
+   ========================================================================== */
+
+:root {
+  --lm-bg: #0c0f12;
+  --lm-bg-surface: #12161a;
+  --lm-bg-surface-elevated: #171d22;
+  --lm-bg-surface-active: #1e252c;
+  --lm-border: rgba(255, 255, 255, 0.07);
+  --lm-border-strong: rgba(255, 255, 255, 0.12);
+  --lm-border-subtle: rgba(255, 255, 255, 0.04);
+  
+  --lm-text-primary: #ecebe6;
+  --lm-text-secondary: #b5bcba;
+  --lm-text-muted: #737c78;
+  --lm-text-faint: #4e5653;
+  
+  --lm-accent-sage: #8fcab5;
+  --lm-accent-sage-soft: rgba(143, 202, 181, 0.12);
+  --lm-accent-sage-border: rgba(143, 202, 181, 0.28);
+  
+  --lm-accent-gold: #e6c17a;
+  --lm-accent-gold-soft: rgba(230, 193, 122, 0.12);
+  --lm-accent-gold-border: rgba(230, 193, 122, 0.28);
+  
+  --lm-accent-sky: #a3bdea;
+  --lm-accent-sky-soft: rgba(163, 189, 234, 0.12);
+  --lm-accent-sky-border: rgba(163, 189, 234, 0.28);
+  
+  --lm-accent-rose: #eba198;
+  --lm-accent-rose-soft: rgba(235, 161, 152, 0.12);
+  --lm-accent-rose-border: rgba(235, 161, 152, 0.28);
+}
+
+.lumina-dark {
+  background-color: var(--lm-bg);
+  color: var(--lm-text-primary);
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  color-scheme: dark;
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+}
+
+/* Subtle background glow */
+.lumina-dark::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 20%;
+  width: 60%;
+  height: 380px;
+  background: radial-gradient(ellipse at top, rgba(143, 202, 181, 0.05) 0%, rgba(163, 189, 234, 0.03) 45%, transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* KaTeX styling inside Lumina Dark */
+.lumina-dark .katex {
+  color: #dce4e0 !important;
+  font-size: 1.04em;
+}
+
+.lumina-dark .katex-display {
+  margin: 0.6em 0 !important;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.2em 0;
+}
+
+.lumina-dark .katex-display > .katex {
+  text-align: left !important;
+}
+
+/* Custom scrollbars */
+.lumina-dark ::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.lumina-dark ::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.lumina-dark ::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 9999px;
+}
+
+.lumina-dark ::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* Smooth lens transitions */
+.lumina-lens-card {
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s ease;
+}
+
+/* SVG blueprint canvas inside dark cards */
+.lumina-dark svg text {
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+}
+
+/* Horizontal rail scroll styling */
+.lumina-rail {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.12) transparent;
+}
+
+.lumina-rail::-webkit-scrollbar {
+  height: 4px;
+}
+
+.lumina-rail::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 9999px;
+}
+
+.lumina-rail-item {
+  scroll-snap-align: start;
+  flex-shrink: 0;
+}
+
+/* Glass card surfaces */
+.lumina-card {
+  background-color: var(--lm-bg-surface);
+  border: 1px solid var(--lm-border);
+  border-radius: 1rem;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.lumina-card:hover {
+  border-color: var(--lm-border-strong);
+}
+
+.lumina-card-elevated {
+  background-color: var(--lm-bg-surface-elevated);
+  border: 1px solid var(--lm-border-strong);
+}
+
+/* MathBlock dark override */
+.lumina-dark .katex-html {
+  color: #e5ece8 !important;
+}
+
+.lumina-dark strong {
+  color: #ffffff !important;
+}
+
+

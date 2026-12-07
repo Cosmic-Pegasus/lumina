@@ -1,0 +1,60 @@
+import json
+
+struct_data = json.load(open('src/data/Boards/Chemistry/organic/structures/aldehyde-ketone-carboxylic-acid.json', encoding='utf-8'))
+all_ids = set(s['structure_id'] for s in struct_data)
+print(f'Total structure IDs: {len(all_ids)}')
+
+# Map blocks to structure IDs
+BLOCK_STRUCTURES = {
+    'AKCA-001': ['MOL-AKCA-001', 'MOL-AKCA-002', 'MOL-AKCA-003', 'MOL-AKCA-004', 'MOL-AKCA-011', 'MOL-AKCA-038', 'MOL-AKCA-039'],
+    'AKCA-002': ['MOL-AKCA-001', 'MOL-AKCA-002', 'MOL-AKCA-005', 'MOL-AKCA-006', 'MOL-AKCA-012', 'MOL-AKCA-038', 'MOL-AKCA-040'],
+    'AKCA-003': ['MOL-AKCA-002', 'MOL-AKCA-003', 'MOL-AKCA-021', 'MOL-AKCA-038', 'MOL-AKCA-041', 'MOL-AKCA-051'],
+    'AKCA-004': ['MOL-AKCA-001', 'MOL-AKCA-007', 'MOL-AKCA-008', 'MOL-AKCA-038', 'MOL-AKCA-052'],
+    'AKCA-005': ['MOL-AKCA-002', 'MOL-AKCA-009', 'MOL-AKCA-010', 'MOL-AKCA-021', 'MOL-AKCA-091'],
+    'AKCA-006': ['MOL-AKCA-021', 'MOL-AKCA-029', 'MOL-AKCA-095'],
+    'AKCA-007': ['MOL-AKCA-001', 'MOL-AKCA-002', 'MOL-AKCA-038', 'MOL-AKCA-043', 'MOL-AKCA-044', 'MOL-AKCA-045'],
+    'AKCA-008': ['MOL-AKCA-001', 'MOL-AKCA-002', 'MOL-AKCA-021', 'MOL-AKCA-038', 'MOL-AKCA-053'],
+    'AKCA-009': ['MOL-AKCA-002', 'MOL-AKCA-018', 'MOL-AKCA-021', 'MOL-AKCA-038', 'MOL-AKCA-054'],
+    'AKCA-010': ['MOL-AKCA-002', 'MOL-AKCA-021', 'MOL-AKCA-038', 'MOL-AKCA-052', 'MOL-AKCA-055'],
+    'AKCA-011': ['MOL-AKCA-001', 'MOL-AKCA-002', 'MOL-AKCA-021', 'MOL-AKCA-038', 'MOL-AKCA-057'],
+    'AKCA-012': ['MOL-AKCA-002', 'MOL-AKCA-003', 'MOL-AKCA-051', 'MOL-AKCA-052'],
+    'AKCA-013': ['MOL-AKCA-002', 'MOL-AKCA-020', 'MOL-AKCA-038', 'MOL-AKCA-049', 'MOL-AKCA-050'],
+    'AKCA-014': ['MOL-AKCA-002', 'MOL-AKCA-021', 'MOL-AKCA-038', 'MOL-AKCA-057', 'MOL-AKCA-058'],
+    'AKCA-015': ['MOL-AKCA-021', 'MOL-AKCA-057', 'MOL-AKCA-058', 'MOL-AKCA-059'],
+    'AKCA-016': ['MOL-AKCA-002', 'MOL-AKCA-021', 'MOL-AKCA-038', 'MOL-AKCA-046', 'MOL-AKCA-057', 'MOL-AKCA-066'],
+    'AKCA-017': ['MOL-AKCA-002', 'MOL-AKCA-008', 'MOL-AKCA-019', 'MOL-AKCA-038', 'MOL-AKCA-047', 'MOL-AKCA-048'],
+    'AKCA-018': ['MOL-AKCA-001', 'MOL-AKCA-021', 'MOL-AKCA-066', 'MOL-AKCA-086'],
+    'AKCA-019': ['MOL-AKCA-066', 'MOL-AKCA-067', 'MOL-AKCA-068', 'MOL-AKCA-069', 'MOL-AKCA-070', 'MOL-AKCA-071', 'MOL-AKCA-072', 'MOL-AKCA-073', 'MOL-AKCA-074', 'MOL-AKCA-075'],
+    'AKCA-020': ['MOL-AKCA-066', 'MOL-AKCA-067', 'MOL-AKCA-079', 'MOL-AKCA-080', 'MOL-AKCA-081', 'MOL-AKCA-082', 'MOL-AKCA-083', 'MOL-AKCA-086', 'MOL-AKCA-089', 'MOL-AKCA-090'],
+    'AKCA-021': ['MOL-AKCA-002', 'MOL-AKCA-021', 'MOL-AKCA-067', 'MOL-AKCA-086'],
+    'AKCA-022': ['MOL-AKCA-086', 'MOL-AKCA-087', 'MOL-AKCA-088'],
+    'AKCA-023': ['MOL-AKCA-067', 'MOL-AKCA-086', 'MOL-AKCA-093'],
+    'AKCA-024': ['MOL-AKCA-068', 'MOL-AKCA-086', 'MOL-AKCA-087'],
+    'AKCA-025': ['MOL-AKCA-067', 'MOL-AKCA-091', 'MOL-AKCA-092', 'MOL-AKCA-093'],
+    'AKCA-026': ['MOL-AKCA-067', 'MOL-AKCA-068', 'MOL-AKCA-086'],
+    'AKCA-027': ['MOL-AKCA-067', 'MOL-AKCA-086', 'MOL-AKCA-091', 'MOL-AKCA-092'],
+    'AKCA-028': ['MOL-AKCA-088', 'MOL-AKCA-093', 'MOL-AKCA-094'],
+    'AKCA-029': ['MOL-AKCA-067', 'MOL-AKCA-086'],
+    'AKCA-030': ['MOL-AKCA-067', 'MOL-AKCA-073', 'MOL-AKCA-085', 'MOL-AKCA-086'],
+    'AKCA-031': ['MOL-AKCA-039', 'MOL-AKCA-042', 'MOL-AKCA-057', 'MOL-AKCA-058', 'MOL-AKCA-059', 'MOL-AKCA-061', 'MOL-AKCA-062', 'MOL-AKCA-063', 'MOL-AKCA-064', 'MOL-AKCA-065'],
+    'AKCA-032': ['MOL-AKCA-001', 'MOL-AKCA-002', 'MOL-AKCA-021', 'MOL-AKCA-038', 'MOL-AKCA-056', 'MOL-AKCA-067', 'MOL-AKCA-086'],
+    'AKCA-033': ['MOL-AKCA-002', 'MOL-AKCA-021', 'MOL-AKCA-028', 'MOL-AKCA-031', 'MOL-AKCA-032', 'MOL-AKCA-033', 'MOL-AKCA-034', 'MOL-AKCA-057'],
+    'AKCA-034': ['MOL-AKCA-067', 'MOL-AKCA-076', 'MOL-AKCA-077', 'MOL-AKCA-078', 'MOL-AKCA-080', 'MOL-AKCA-084'],
+    'AKCA-035': ['MOL-AKCA-066', 'MOL-AKCA-067', 'MOL-AKCA-086'],
+    'AKCA-036': ['MOL-AKCA-086', 'MOL-AKCA-088', 'MOL-AKCA-093', 'MOL-AKCA-094'],
+}
+
+# Check unmapped
+covered = set()
+for b, ids in BLOCK_STRUCTURES.items():
+    covered.update(ids)
+
+unmapped = all_ids - covered
+print(f'Covered: {len(covered)}/95')
+if unmapped:
+    print('Unmapped IDs:', unmapped)
+    for u in unmapped:
+        m = [s for s in struct_data if s['structure_id'] == u][0]
+        print(f"  {u}: {m['common_name']} ({m['iupac_name']})")
+else:
+    print('ALL 95 STRUCTURES ARE 100% COVERED ACROSS STUDY BLOCKS!')

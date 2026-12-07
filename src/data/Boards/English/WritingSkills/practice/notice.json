@@ -1,0 +1,654 @@
+[
+    {
+  "schema_version": "writing-practice-1.0",
+  "unit_id": "LUMINA-ENG12-WRITING-01",
+  "batch": {
+    "number": 1,
+    "total": 3,
+    "level": "weak",
+    "is_final": false
+  },
+  "meta": {
+    "unit_title": "Notice Writing",
+    "board_question_slot": "Q3",
+    "marks_total": 4,
+    "word_limit": "~50 words",
+    "syllabus_cycle": "2026-27"
+  },
+  "level_1_weak": {
+    "goal": "Lock the format fast and practice 2 simple board questions without wasting time.",
+    "quick_mcqs": [
+      {
+        "q_id": "W-MCQ-1",
+        "question": "What is the correct top-to-bottom order of the first four lines in a CBSE notice?",
+        "options": [
+          "A. NOTICE -> Issuing Authority -> Date -> Heading",
+          "B. Issuing Authority -> NOTICE -> Date -> Heading",
+          "C. Date -> Issuing Authority -> NOTICE -> Heading",
+          "D. Heading -> NOTICE -> Date -> Issuing Authority"
+        ],
+        "correct_option": "B",
+        "why_correct": "Always put the school or organisation name first, then NOTICE, date on the left, and the heading."
+      },
+      {
+        "q_id": "W-MCQ-2",
+        "question": "Which date format is safest and officially preferred in a CBSE Class 12 notice?",
+        "options": [
+          "A. 12/08/2026",
+          "B. 12th Aug, 2026",
+          "C. 12 August 2026",
+          "D. Aug 12th 26"
+        ],
+        "correct_option": "C",
+        "why_correct": "Write the expanded date with day, full month name, and year without ordinal letters or commas."
+      },
+      {
+        "q_id": "W-MCQ-3",
+        "question": "What is the official word limit and box rule for Notice Writing in Q3?",
+        "options": [
+          "A. About 50 words for the body, enclosed in a box",
+          "B. 120-150 words for the body, enclosed in a box",
+          "C. About 50 words for the body, with no box",
+          "D. 80-100 words including the heading, enclosed in a box"
+        ],
+        "correct_option": "A",
+        "why_correct": "A CBSE notice must always be drawn inside a neat box with a tight body of about 50 words."
+      },
+      {
+        "q_id": "W-MCQ-4",
+        "question": "Which lines belong at the bottom-left corner of a notice?",
+        "options": [
+          "A. Yours truly, Name, and Class",
+          "B. Thanking you, Signature, and Date",
+          "C. Date, Name, and School Address",
+          "D. Name and Designation in brackets"
+        ],
+        "correct_option": "D",
+        "why_correct": "A notice never uses 'Yours truly' or 'Thanking you'; end with the issuer's name and designation."
+      }
+    ],
+    "guided_pyqs": [
+      {
+        "q_id": "W-PYQ-1",
+        "sub_type": "School Event Notice",
+        "source": "pyq",
+        "pyq_ref": "2025 Set 1/1/1 Q3(a)",
+        "question_prompt": "Your school is organizing an Education Fair in the school premises. As the Head boy / Head girl of Sunshine Public School, Agra, draft a notice informing students of Classes IX-XII about the fair. Include other necessary details. You are Muskan / Manoj. Put your notice in a box.",
+        "cues_to_cover": [
+          "Target group: Students of Classes IX to XII",
+          "Event: Education Fair in the school premises",
+          "Date, day, time, and exact venue inside school",
+          "Key highlight: College representatives and career guidance",
+          "Issuer: Muskan (Head Girl) or Manoj (Head Boy)"
+        ],
+        "quick_plan": "Start with the 4-line header (School Name, NOTICE, Date, Heading). Write 3 short third-person sentences covering who, what, when, where, main benefit, and who to contact, then sign off with Name and Designation.",
+        "model_answer": {
+          "in_box": true,
+          "body_word_count": 50,
+          "blocks": [
+            {
+              "align": "center",
+              "style": "uppercase",
+              "text": "SUNSHINE PUBLIC SCHOOL, AGRA"
+            },
+            {
+              "align": "center",
+              "style": "uppercase",
+              "text": "NOTICE"
+            },
+            {
+              "align": "left",
+              "style": "normal",
+              "text": "10 August 2026"
+            },
+            {
+              "align": "center",
+              "style": "bold",
+              "text": "Education Fair"
+            },
+            {
+              "align": "left",
+              "style": "normal",
+              "text": "All students of Classes IX to XII are informed that the school is organizing an Education Fair on Saturday, 22 August 2026 from 9:00 a.m. to 2:00 p.m. in the school auditorium. Representatives from top colleges will guide students on courses and career options. For further details, contact the undersigned."
+            },
+            {
+              "align": "left",
+              "style": "normal",
+              "text": "Muskan"
+            },
+            {
+              "align": "left",
+              "style": "normal",
+              "text": "(Head Girl)"
+            }
+          ],
+          "table": null
+        },
+        "self_check_rubric": [
+          {
+            "part": "Format",
+            "marks": 1,
+            "check": "Did I draw a neat box and include School Name, NOTICE, expanded Date, Heading, Name, and Designation?"
+          },
+          {
+            "part": "Content",
+            "marks": 2,
+            "check": "Did I state Classes IX-XII, Education Fair, date, time, venue, purpose, and contact line within ~50 words?"
+          },
+          {
+            "part": "Spelling and Grammar",
+            "marks": 1,
+            "check": "Is the body written in clean third-person sentences with zero spelling or tense errors?"
+          }
+        ]
+      },
+      {
+        "q_id": "W-PYQ-2",
+        "sub_type": "RWA Notice",
+        "source": "pyq",
+        "pyq_ref": "2024 Set 1/4/1 Q3(b)",
+        "question_prompt": "The RWA of Ganga Society, Pushp Nagar has planned to start free yoga classes for its residents. You are Sharmila Tiwari, the President of RWA. Draft a notice informing residents about the proposal, timing, venue and other details.",
+        "cues_to_cover": [
+          "Issuing body: RWA, Ganga Society, Pushp Nagar",
+          "Proposal: Free daily yoga classes for residents",
+          "Start date, daily timing, and society venue",
+          "Extra helpful details: Certified trainer, bring own mat, registration",
+          "Issuer: Sharmila Tiwari (President, RWA)"
+        ],
+        "quick_plan": "Put the RWA name on top in capitals, followed by NOTICE, Date, and Heading. State the free yoga plan with start date, timing, and venue in sentence 1, add trainer and mat details in sentences 2-3, and end with registration contact.",
+        "model_answer": {
+          "in_box": true,
+          "body_word_count": 52,
+          "blocks": [
+            {
+              "align": "center",
+              "style": "uppercase",
+              "text": "RWA, GANGA SOCIETY, PUSHP NAGAR"
+            },
+            {
+              "align": "center",
+              "style": "uppercase",
+              "text": "NOTICE"
+            },
+            {
+              "align": "left",
+              "style": "normal",
+              "text": "14 September 2026"
+            },
+            {
+              "align": "center",
+              "style": "bold",
+              "text": "Free Yoga Classes for Residents"
+            },
+            {
+              "align": "left",
+              "style": "normal",
+              "text": "All residents are informed that the RWA is starting free daily yoga classes from Monday, 21 September 2026 at the Central Park from 6:00 a.m. to 7:00 a.m. A certified yoga trainer will lead the sessions for all age groups. Residents should bring their own yoga mats. Contact the undersigned to register."
+            },
+            {
+              "align": "left",
+              "style": "normal",
+              "text": "Sharmila Tiwari"
+            },
+            {
+              "align": "left",
+              "style": "normal",
+              "text": "(President, RWA)"
+            }
+          ],
+          "table": null
+        },
+        "self_check_rubric": [
+          {
+            "part": "Format",
+            "marks": 1,
+            "check": "Did I draw a box with RWA Name, NOTICE, expanded Date, Heading, Sharmila Tiwari, and (President, RWA)?"
+          },
+          {
+            "part": "Content",
+            "marks": 2,
+            "check": "Did I clearly include the free yoga proposal, start date, timing, venue, mat/trainer details, and registration?"
+          },
+          {
+            "part": "Spelling and Grammar",
+            "marks": 1,
+            "check": "Are all sentences short, formal, accurate in grammar, and close to 50 words?"
+          }
+        ]
+      }
+    ]
+  }
+},
+{
+  "schema_version": "writing-practice-1.0",
+  "unit_id": "LUMINA-ENG12-WRITING-01",
+  "batch": {
+    "number": 2,
+    "total": 3,
+    "level": "moderate",
+    "is_final": false
+  },
+  "level_2_moderate": {
+    "goal": "Catch mark-losing mistakes fast and master every board question type.",
+    "spot_the_mistake": [
+      {
+        "q_id": "M-FIX-1",
+        "title": "Wrong Header Order and Date",
+        "flawed_snippet": "NOTICE\n12/08/2026\nSUNSHINE PUBLIC SCHOOL\nNotice for Annual Sports Day",
+        "question": "What is wrong in this notice header and how many marks will be cut?",
+        "whats_wrong": "The school name must come on top, above the word NOTICE. The date must be written in expanded form on the left, and the heading should not repeat the word 'Notice'.",
+        "marks_lost": "-0.5 Format",
+        "fixed_snippet": "SUNSHINE PUBLIC SCHOOL\nNOTICE\n12 August 2026\nAnnual Sports Day"
+      },
+      {
+        "q_id": "M-FIX-2",
+        "title": "First Person and Letter Ending",
+        "flawed_snippet": "I am writing to inform all students that our school is holding a quiz on 18 September 2026 in the hall.\n\nThanking you,\nYours truly,\nRohan",
+        "question": "What is wrong in this body and closing, and how many marks will be cut?",
+        "whats_wrong": "A notice must use third person instead of 'I' and include missing time and contact details. Never use letter endings like 'Thanking you' or 'Yours truly', and always write the designation below the name.",
+        "marks_lost": "-0.5 Format, -0.5 Content",
+        "fixed_snippet": "All students are informed that the school is holding a quiz on 18 September 2026 at 10:00 a.m. in the school hall. For details, contact the undersigned.\n\nRohan\n(Secretary, Quiz Club)"
+      }
+    ],
+    "board_pyqs": [
+      {
+        "q_id": "M-PYQ-1",
+        "sub_type": "Meeting with Agenda",
+        "source": "pyq",
+        "pyq_ref": "2023 Set 1/4/1 Q3(a)",
+        "question_prompt": "As the Secretary of Sahar Group Housing Society, draft a notice in 50 words calling for the Annual General Meeting to discuss issues of security and maintenance of public spaces. Specify the day, date, time and venue. Request the members to attend the meeting and give the benefit of their valuable suggestions on the issues in the given agenda. You are Razia/Rashid.",
+        "cues_to_cover": [
+          "Issuing body: Sahar Group Housing Society",
+          "Event: Annual General Meeting (AGM)",
+          "Day, date, time, and venue inside the society",
+          "Agenda: Colony security and maintenance of public spaces",
+          "Request members to attend and share suggestions",
+          "Issuer: Razia or Rashid (Secretary)"
+        ],
+        "model_answer": {
+          "in_box": true,
+          "body_word_count": 52,
+          "blocks": [
+            {
+              "align": "center",
+              "style": "uppercase",
+              "text": "SAHAR GROUP HOUSING SOCIETY"
+            },
+            {
+              "align": "center",
+              "style": "uppercase",
+              "text": "NOTICE"
+            },
+            {
+              "align": "left",
+              "style": "normal",
+              "text": "10 September 2026"
+            },
+            {
+              "align": "center",
+              "style": "bold",
+              "text": "Annual General Meeting"
+            },
+            {
+              "align": "left",
+              "style": "normal",
+              "text": "All members are informed that the Annual General Meeting will be held on Sunday, 20 September 2026 at 10:00 a.m. in the Society Community Hall. The agenda includes colony security and maintenance of public spaces. All residents are requested to attend punctually and share their valuable suggestions. Contact the undersigned for queries."
+            },
+            {
+              "align": "left",
+              "style": "normal",
+              "text": "Razia"
+            },
+            {
+              "align": "left",
+              "style": "normal",
+              "text": "(Secretary)"
+            }
+          ],
+          "table": null
+        },
+        "self_check_rubric": [
+          {
+            "part": "Format",
+            "marks": 1,
+            "check": "Did I draw a box with Society Name, NOTICE, expanded Date, Heading, Razia/Rashid, and (Secretary)?"
+          },
+          {
+            "part": "Content",
+            "marks": 2,
+            "check": "Did I state AGM, day, date, time, venue, both agenda points, and the request for suggestions within ~50 words?"
+          },
+          {
+            "part": "Spelling and Grammar",
+            "marks": 1,
+            "check": "Are the sentences formal, in third person, and free of grammar or spelling errors?"
+          }
+        ]
+      },
+      {
+        "q_id": "M-PYQ-2",
+        "sub_type": "School Camp Notice",
+        "source": "pyq",
+        "pyq_ref": "2023 Set 1/2/1 Q3(a)",
+        "question_prompt": "In collaboration with the Municipal Health Department your school is organizing a Health Camp with an emphasis on fit living and healthy eating for the benefit of students between the ages of 12 years to 17 years. Draft a notice in 50 words informing students of the event. Also state the day, date, time and venue. You are Amit/Amita - Secretary, Student council.",
+        "cues_to_cover": [
+          "Target group: Students aged 12 to 17 years",
+          "Event: Health Camp with the Municipal Health Department",
+          "Focus: Fit living and healthy eating",
+          "Day, date, time, and venue",
+          "Issuer: Amit or Amita (Secretary, Student Council)"
+        ],
+        "model_answer": {
+          "in_box": true,
+          "body_word_count": 52,
+          "blocks": [
+            {
+              "align": "center",
+              "style": "uppercase",
+              "text": "ABC PUBLIC SCHOOL, NEW DELHI"
+            },
+            {
+              "align": "center",
+              "style": "uppercase",
+              "text": "NOTICE"
+            },
+            {
+              "align": "left",
+              "style": "normal",
+              "text": "8 October 2026"
+            },
+            {
+              "align": "center",
+              "style": "bold",
+              "text": "Health Camp for Students"
+            },
+            {
+              "align": "left",
+              "style": "normal",
+              "text": "All students aged 12 to 17 years are informed that the school, with the Municipal Health Department, is organizing a Health Camp on Friday, 16 October 2026 from 9:00 a.m. to 1:00 p.m. in the school auditorium. Doctors will share tips on fit living and healthy eating. For details, contact the undersigned."
+            },
+            {
+              "align": "left",
+              "style": "normal",
+              "text": "Amita"
+            },
+            {
+              "align": "left",
+              "style": "normal",
+              "text": "(Secretary, Student Council)"
+            }
+          ],
+          "table": null
+        },
+        "self_check_rubric": [
+          {
+            "part": "Format",
+            "marks": 1,
+            "check": "Did I put the notice in a box with School Name, NOTICE, expanded Date, Heading, Name, and Designation?"
+          },
+          {
+            "part": "Content",
+            "marks": 2,
+            "check": "Did I cover age group 12-17, Municipal Health Department, fit living, healthy eating, day, date, time, and venue?"
+          },
+          {
+            "part": "Spelling and Grammar",
+            "marks": 1,
+            "check": "Is the notice written cleanly in third person with accurate spelling and punctuation?"
+          }
+        ]
+      },
+      {
+        "q_id": "M-PYQ-3",
+        "sub_type": "Lost and Found Notice",
+        "source": "pyq",
+        "pyq_ref": "2025 Set 1/6/1 Q3(a)",
+        "question_prompt": "Your school has recently set up a Lost and Found Department. As President of the department, write a notice informing students of the same. Include instructions on details to be submitted, such as description, time, location, etc. of the lost items. Include the necessary details. Put your notice in a box.",
+        "cues_to_cover": [
+          "Announcement: New Lost and Found Department in school",
+          "Location (room number) and working timings",
+          "Required details to submit: Item description, date, time, and location of loss",
+          "Contact line for further help",
+          "Issuer: Invented name and (President, Lost and Found Department)"
+        ],
+        "model_answer": {
+          "in_box": true,
+          "body_word_count": 53,
+          "blocks": [
+            {
+              "align": "center",
+              "style": "uppercase",
+              "text": "GREENFIELD PUBLIC SCHOOL"
+            },
+            {
+              "align": "center",
+              "style": "uppercase",
+              "text": "NOTICE"
+            },
+            {
+              "align": "left",
+              "style": "normal",
+              "text": "4 November 2026"
+            },
+            {
+              "align": "center",
+              "style": "bold",
+              "text": "New Lost and Found Department"
+            },
+            {
+              "align": "left",
+              "style": "normal",
+              "text": "All students are informed that the school has set up a Lost and Found Department in Room 104 near the reception. It will remain open from 10:00 a.m. to 1:00 p.m. on weekdays. Students reporting lost items must submit a clear description, date, time, and location of loss. Contact the undersigned for help."
+            },
+            {
+              "align": "left",
+              "style": "normal",
+              "text": "Rohan Verma"
+            },
+            {
+              "align": "left",
+              "style": "normal",
+              "text": "(President, Lost and Found Department)"
+            }
+          ],
+          "table": null
+        },
+        "self_check_rubric": [
+          {
+            "part": "Format",
+            "marks": 1,
+            "check": "Did I draw a neat box and include an invented School Name, NOTICE, expanded Date, Heading, Name, and Designation?"
+          },
+          {
+            "part": "Content",
+            "marks": 2,
+            "check": "Did I mention the new department, room/timings, and all submission details (description, date, time, location)?"
+          },
+          {
+            "part": "Spelling and Grammar",
+            "marks": 1,
+            "check": "Are all instructions crisp, grammatically correct, and close to the 50-word limit?"
+          }
+        ]
+      }
+    ]
+  }
+},
+{
+  "schema_version": "writing-practice-1.0",
+  "unit_id": "LUMINA-ENG12-WRITING-01",
+  "batch": {
+    "number": 3,
+    "total": 3,
+    "level": "topper",
+    "is_final": true
+  },
+  "level_3_topper": {
+    "goal": "Crack tricky board prompts cleanly and lock full marks with zero deductions.",
+    "tricky_pyqs": [
+      {
+        "q_id": "T-PYQ-1",
+        "sub_type": "Multi-Cue Camp Notice",
+        "source": "pyq",
+        "pyq_ref": "2026 Set 1/1/3 Q3(b)",
+        "question_prompt": "Your school is organising a Night Sky Observation Camp in collaboration with 'Space India'. Students of Classes IX to XII can register to attend the stargazing event which includes telescope and guided sky tour. As Head Girl / Head Boy of Nathan High School, draft a notice informing students about the event details, registration process, cost involved and safety guidelines. You are Riya / Rohan John. Put the notice in a box.",
+        "cues_to_cover": [
+          "Collaboration with Space India for Night Sky Observation Camp",
+          "Target group: Students of Classes IX to XII",
+          "Event details: Date, night timing, school venue, telescope viewing, and guided sky tour",
+          "Cost involved and registration process with last date",
+          "Safety guidelines for night camp (e.g., torches, staying with teachers)",
+          "Issuer: Riya John (Head Girl) or Rohan John (Head Boy), Nathan High School"
+        ],
+        "common_trap": "Students either cross 70 words while covering every detail or forget either the camp fee or safety guidelines.",
+        "model_answer": {
+          "in_box": true,
+          "body_word_count": 53,
+          "blocks": [
+            {
+              "align": "center",
+              "style": "uppercase",
+              "text": "NATHAN HIGH SCHOOL"
+            },
+            {
+              "align": "center",
+              "style": "uppercase",
+              "text": "NOTICE"
+            },
+            {
+              "align": "left",
+              "style": "normal",
+              "text": "2 November 2026"
+            },
+            {
+              "align": "center",
+              "style": "bold",
+              "text": "Night Sky Observation Camp"
+            },
+            {
+              "align": "left",
+              "style": "normal",
+              "text": "Students of Classes IX to XII are invited to a Night Sky Observation Camp with Space India on 14 November 2026 (7-10 p.m.) at the school ground, offering telescope viewing and a guided sky tour. Pay Rs. 300 with consent slips to the undersigned by 10 November. Carry torches and stay with teachers."
+            },
+            {
+              "align": "left",
+              "style": "normal",
+              "text": "Riya John"
+            },
+            {
+              "align": "left",
+              "style": "normal",
+              "text": "(Head Girl)"
+            }
+          ],
+          "table": null
+        },
+        "self_check_rubric": [
+          {
+            "part": "Format",
+            "marks": 1,
+            "check": "Did I draw a box with Nathan High School, NOTICE, expanded Date before the deadline, Heading, Name, and Designation?"
+          },
+          {
+            "part": "Content",
+            "marks": 2,
+            "check": "Did I fit Space India, Classes IX-XII, date/time/venue, telescope + sky tour, fee, registration deadline, and safety rules into ~50 words?"
+          },
+          {
+            "part": "Spelling and Grammar",
+            "marks": 1,
+            "check": "Are all three sentences crisp, grammatically clean, and free of spelling errors?"
+          }
+        ],
+        "topper_tip": "Pack related cues into tight phrases instead of writing one sentence per detail. Putting the registration deadline before the camp date proves logical planning."
+      },
+      {
+        "q_id": "T-PYQ-2",
+        "sub_type": "Dual-Update Library Notice",
+        "source": "pyq",
+        "pyq_ref": "2024 Set 1/2/1 Q3(b)",
+        "question_prompt": "As Chief Librarian of Little Wood Library, Birpur, draft a notice informing members about the change in winter timings, effective from 1st April, 2024. Also inform the members about the newly introduced electronic international journal support service with a remote accessing facility. Invent necessary details.",
+        "cues_to_cover": [
+          "Issuing body: Little Wood Library, Birpur",
+          "Notice date placed before 1 April 2024",
+          "Update 1: Change in winter timings effective from 1 April 2024 with exact new hours",
+          "Update 2: New electronic international journal support service with remote access",
+          "Action step: Where members can get remote login details",
+          "Issuer: Invented full name and (Chief Librarian)"
+        ],
+        "common_trap": "Students write an exam-day date after 1 April 2024, skip inventing an issuer name, or drop the remote access part of the second update.",
+        "model_answer": {
+          "in_box": true,
+          "body_word_count": 52,
+          "blocks": [
+            {
+              "align": "center",
+              "style": "uppercase",
+              "text": "LITTLE WOOD LIBRARY, BIRPUR"
+            },
+            {
+              "align": "center",
+              "style": "uppercase",
+              "text": "NOTICE"
+            },
+            {
+              "align": "left",
+              "style": "normal",
+              "text": "25 March 2024"
+            },
+            {
+              "align": "center",
+              "style": "bold",
+              "text": "Revised Timings and E-Journal Service"
+            },
+            {
+              "align": "left",
+              "style": "normal",
+              "text": "All members are informed that winter timings change from 1 April 2024, and the library will operate from 8:00 a.m. to 7:00 p.m. daily. Additionally, a new electronic international journal support service with remote access has launched. Members may collect their remote login details from the help desk or contact the undersigned."
+            },
+            {
+              "align": "left",
+              "style": "normal",
+              "text": "Meera Nair"
+            },
+            {
+              "align": "left",
+              "style": "normal",
+              "text": "(Chief Librarian)"
+            }
+          ],
+          "table": null
+        },
+        "self_check_rubric": [
+          {
+            "part": "Format",
+            "marks": 1,
+            "check": "Did I draw a box with Library Name, NOTICE, a date before 1 April 2024, a dual-topic Heading, invented Name, and (Chief Librarian)?"
+          },
+          {
+            "part": "Content",
+            "marks": 2,
+            "check": "Did I cover the timing change from 1 April 2024, exact new hours, e-journal service, remote access, and login contact within ~50 words?"
+          },
+          {
+            "part": "Spelling and Grammar",
+            "marks": 1,
+            "check": "Are both updates joined smoothly in formal third-person English with zero spelling mistakes?"
+          }
+        ],
+        "topper_tip": "When a prompt gives an effective date like 1 April 2024, always backdate the notice by 5-10 days. Use a heading that covers both announcements so neither feels hidden."
+      }
+    ]
+  },
+  "qa_audit": {
+    "qa_status": "verified",
+    "exact_counts_met": true,
+    "all_word_counts_verified": true,
+    "rubric_marks_match_total": true,
+    "all_sub_formats_covered": true,
+    "zero_duplicate_prompts": true,
+    "simple_language_verified": true,
+    "audit_notes": "All 13 items complete across Batches 1-3 (4 format MCQs, 2 spot-the-mistake drills, and 7 distinct real CBSE PYQs from the uploaded 2023-2026 PDFs). Covered School Event, RWA, Meeting with Agenda, Health Camp, Lost and Found, Multi-Cue Night Camp, and Dual-Update Library Notice. Every model answer body sits strictly between 50 and 53 words inside structured box-ready blocks with exact 1+2+1=4 CBSE marking checks."
+  }
+}
+]

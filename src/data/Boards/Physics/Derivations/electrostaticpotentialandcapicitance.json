@@ -1,0 +1,1973 @@
+[
+  {
+    "batch": {
+      "batch_number": 1,
+      "derivation_ids": [
+        "$DERIV_01$",
+        "$DERIV_02$",
+        "$DERIV_03$"
+      ],
+      "is_final_batch": false,
+      "next_derivation_id": "$DERIV_04$"
+    },
+    "derivations": [
+      {
+        "derivation_id": "$DERIV_01$",
+        "chapter_id": "$CH_02$",
+        "chapter": "Electrostatic Potential and Capacitance",
+        "title": "Electrostatic Potential Due to an Isolated Point Charge",
+        "total_marks": 3,
+        "priority": "LOW",
+        "student_tier": "Tier 1: Weak",
+        "section": "C",
+        "system_links": {
+          "topic_ids": [
+            "$TOPIC_02$"
+          ],
+          "formula_ids": [
+            "$FORM_01_01$",
+            "$FORM_02_01$"
+          ],
+          "linked_graph_ids": [
+            "$GRAPH_01$",
+            "$GRAPH_02$"
+          ],
+          "linked_arch_qids": [
+            "$ARCH_Q01$",
+            "$ARCH_Q02$"
+          ],
+          "linked_question_ids": [
+            "$Q_01$",
+            "$Q_02$",
+            "$Q_03$",
+            "$Q_04$",
+            "$Q_10$",
+            "$Q_11$",
+            "$Q_20$",
+            "$Q_21$"
+          ]
+        },
+        "pyq_citations": [
+          "CBSE 2024 (55/1/1 Variant)",
+          "CBSE 2023 (55/1/1 Concept Rider)"
+        ],
+        "how_asked": [
+          {
+            "question": "Define electrostatic potential at a point and derive an expression for the electrostatic potential at a point at a distance r from an isolated point charge +Q.",
+            "type": "derive",
+            "source": "report"
+          },
+          {
+            "question": "Show that the electric potential at a point P, at a distance r from a fixed point charge Q, is given by $V = \\dfrac{1}{4\\pi\\epsilon_{0}}\\dfrac{Q}{r}$.",
+            "type": "show",
+            "source": "report"
+          },
+          {
+            "question": "How is the electric potential at a point due to a given charge measured? Obtain an expression for the electric potential at a point due to an isolated point charge and plot a graph showing the variation of potential V and electric field E with distance r.",
+            "type": "obtain",
+            "source": "report"
+          }
+        ],
+        "trigger_keywords": [
+          "Unit Positive Test Charge",
+          "Conservative Field",
+          "Radial Line Integral",
+          "Zero Reference at Infinity"
+        ],
+        "memory_anchor": {
+          "start_with": "Place source charge +Q at origin O, target point P at distance r, and +1 C test charge at intermediate point P' at distance r'.",
+          "key_trick": "Write differential external work $dW = -F dr' = -(Q / 4\\pi\\epsilon_{0}r'^{2}) dr'$ and integrate from $r' = \\infty$ to $r' = r$.",
+          "land_at": "Use $\\int r'^{-2} dr' = -r'^{-1}$ and $V(\\infty) = 0$ to land at scalar $V(r) = Q / (4\\pi\\epsilon_{0}r)$."
+        },
+        "marking_scheme": [
+          {
+            "checkpoint": "Labelled radial path diagram showing +Q at O, P at r, and P' at r' with force expression",
+            "marks": 1,
+            "at_steps": [
+              1
+            ]
+          },
+          {
+            "checkpoint": "Differential work expression $dW = -(Q / 4\\pi\\epsilon_{0}r'^{2}) dr'$ and definite integral setup from $\\infty$ to r",
+            "marks": 1,
+            "at_steps": [
+              2,
+              3
+            ]
+          },
+          {
+            "checkpoint": "Evaluating limits $[1/r']_{\\infty}^{r}$ and stating final scalar potential $V(r) = Q / (4\\pi\\epsilon_{0}r)$",
+            "marks": 1,
+            "at_steps": [
+              4
+            ]
+          }
+        ],
+        "answer": {
+          "setup": [
+            "Consider an isolated point charge $+Q$ ($Q > 0$) fixed at origin $O$ in a Conservative Field, and let $P$ be an observation point at radial distance $r$ from $O$.",
+            "To determine the potential at $P$, a Unit Positive Test Charge ($+1\\text{ C}$) is brought without acceleration along a radial line from infinity to $P$, passing through intermediate point $P'$ at distance $r'$ from $O$."
+          ],
+          "diagrams": [
+            {
+              "diagram_id": "$DERIV_01_D1$",
+              "placement": "start",
+              "caption": "Radial path bringing a unit positive test charge (+1 C) from infinity to point P via intermediate point P'",
+              "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 340' role='img' aria-label='Radial line integration path for point charge potential'><defs><marker id='arr1' viewBox='0 0 10 10' refX='8' refY='5' markerWidth='6' markerHeight='6' orient='auto-start-reverse'><path d='M 0 1 L 9 5 L 0 9 z' fill='#111827'/></marker><marker id='arr2' viewBox='0 0 10 10' refX='8' refY='5' markerWidth='6' markerHeight='6' orient='auto-start-reverse'><path d='M 0 1 L 9 5 L 0 9 z' fill='#374151'/></marker></defs><rect width='600' height='340' fill='#ffffff'/><circle cx='70' cy='180' r='16' fill='#f3f4f6' stroke='#111827' stroke-width='2'/><text x='70' y='185' text-anchor='middle' font-family='serif' font-size='15' font-weight='bold' fill='#111827'>+Q</text><text x='70' y='218' text-anchor='middle' font-family='serif' font-size='16' font-weight='bold' fill='#111827'>O</text><line x1='86' y1='180' x2='240' y2='180' stroke='#111827' stroke-width='2.2' marker-end='url(#arr1)'/><line x1='240' y1='180' x2='540' y2='180' stroke='#6b7280' stroke-width='1.8' stroke-dasharray='6,5'/><circle cx='245' cy='180' r='4.5' fill='#111827'/><text x='245' y='208' text-anchor='middle' font-family='serif' font-size='16' font-weight='bold' fill='#111827'>P</text><circle cx='350' cy='180' r='4' fill='#374151'/><circle cx='420' cy='180' r='5' fill='#111827'/><text x='420' y='162' text-anchor='middle' font-family='serif' font-size='16' font-weight='bold' fill='#111827'>P'</text><text x='420' y='236' text-anchor='middle' font-family='serif' font-size='14' fill='#111827'>+1 C</text><line x1='420' y1='218' x2='420' y2='190' stroke='#374151' stroke-width='1.2' marker-end='url(#arr2)'/><line x1='425' y1='180' x2='485' y2='180' stroke='#111827' stroke-width='2' marker-end='url(#arr1)'/><text x='465' y='165' text-anchor='middle' font-family='serif' font-style='italic' font-size='16' font-weight='bold' fill='#111827'>F</text><line x1='418' y1='200' x2='352' y2='200' stroke='#374151' stroke-width='1.8' stroke-dasharray='4,3' marker-end='url(#arr2)'/><text x='385' y='218' text-anchor='middle' font-family='serif' font-style='italic' font-size='15' fill='#111827'>Δr'</text><line x1='70' y1='135' x2='70' y2='158' stroke='#9ca3af' stroke-width='1.2' stroke-dasharray='3,3'/><line x1='245' y1='135' x2='245' y2='172' stroke='#9ca3af' stroke-width='1.2' stroke-dasharray='3,3'/><line x1='70' y1='142' x2='245' y2='142' stroke='#374151' stroke-width='1.4' marker-start='url(#arr2)' marker-end='url(#arr2)'/><text x='158' y='132' text-anchor='middle' font-family='serif' font-style='italic' font-size='16' font-weight='bold' fill='#111827'>r</text><line x1='70' y1='88' x2='70' y2='135' stroke='#9ca3af' stroke-width='1.2' stroke-dasharray='3,3'/><line x1='420' y1='88' x2='420' y2='145' stroke='#9ca3af' stroke-width='1.2' stroke-dasharray='3,3'/><line x1='70' y1='96' x2='420' y2='96' stroke='#374151' stroke-width='1.4' marker-start='url(#arr2)' marker-end='url(#arr2)'/><text x='245' y='86' text-anchor='middle' font-family='serif' font-style='italic' font-size='16' font-weight='bold' fill='#111827'>r'</text><text x='555' y='185' text-anchor='middle' font-family='serif' font-size='20' fill='#111827'>∞</text></svg>",
+              "required_labels_drawn": [
+                "O",
+                "+Q",
+                "P",
+                "P'",
+                "r",
+                "r'",
+                "Δr'",
+                "+1 C",
+                "F",
+                "∞"
+              ]
+            },
+            {
+              "diagram_id": "$DERIV_01_D2$",
+              "placement": "$step_4$",
+              "caption": "Comparative variation of electrostatic potential V (∝ 1/r) and electric field E (∝ 1/r²) with distance r",
+              "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 340' role='img' aria-label='Graph of V and E versus r for a point charge'><defs><marker id='ax1' viewBox='0 0 10 10' refX='8' refY='5' markerWidth='6' markerHeight='6' orient='auto'><path d='M 0 1 L 9 5 L 0 9 z' fill='#111827'/></marker></defs><rect width='600' height='340' fill='#ffffff'/><line x1='90' y1='280' x2='530' y2='280' stroke='#111827' stroke-width='2' marker-end='url(#ax1)'/><line x1='90' y1='280' x2='90' y2='35' stroke='#111827' stroke-width='2' marker-end='url(#ax1)'/><text x='75' y='298' text-anchor='middle' font-family='serif' font-size='15' font-weight='bold' fill='#111827'>O</text><text x='542' y='285' font-family='serif' font-style='italic' font-size='16' font-weight='bold' fill='#111827'>r</text><text x='52' y='55' font-family='serif' font-style='italic' font-size='15' font-weight='bold' fill='#111827'>V, E</text><path d='M 120 65 Q 155 180 210 190 T 500 252' fill='none' stroke='#111827' stroke-width='2.4'/><path d='M 145 45 Q 175 182 210 190 T 500 274' fill='none' stroke='#6b7280' stroke-width='2.2' stroke-dasharray='6,4'/><circle cx='210' cy='190' r='4' fill='#111827'/><line x1='210' y1='190' x2='210' y2='280' stroke='#9ca3af' stroke-width='1.4' stroke-dasharray='4,4'/><text x='210' y='300' text-anchor='middle' font-family='serif' font-size='14' fill='#111827'>1</text><text x='145' y='168' font-family='serif' font-style='italic' font-size='16' font-weight='bold' fill='#111827'>V</text><text x='182' y='110' font-family='serif' font-style='italic' font-size='16' font-weight='bold' fill='#374151'>E</text><text x='365' y='222' font-family='serif' font-style='italic' font-size='15' fill='#111827'>1/r</text><text x='365' y='265' font-family='serif' font-style='italic' font-size='15' fill='#374151'>1/r²</text></svg>",
+              "required_labels_drawn": [
+                "V",
+                "E",
+                "r",
+                "1/r",
+                "1/r²",
+                "O",
+                "1"
+              ]
+            }
+          ],
+          "steps": [
+            {
+              "step_no": 1,
+              "text": "At intermediate point $P'$, the outward electrostatic force $\\vec{F}$ on the Unit Positive Test Charge is:",
+              "equations": [
+                "\\vec{F} = \\dfrac{1}{4\\pi\\epsilon_{0}} \\dfrac{Q \\times 1}{r'^{2}} \\hat{r}'",
+                "F = \\dfrac{Q}{4\\pi\\epsilon_{0} r'^{2}}"
+              ]
+            },
+            {
+              "step_no": 2,
+              "text": "External work $dW$ done against $\\vec{F}$ over infinitesimal radial displacement $dr'$ ($dr' < 0$) is:",
+              "equations": [
+                "dW = \\vec{F}_{\\text{ext}} \\cdot d\\vec{r}' = -\\vec{F} \\cdot d\\vec{r}'",
+                "dW = -\\dfrac{Q}{4\\pi\\epsilon_{0} r'^{2}} dr'"
+              ]
+            },
+            {
+              "step_no": 3,
+              "text": "Evaluating the Radial Line Integral of $dW$ from $r' = \\infty$ to $r' = r$ gives total work $W$:",
+              "equations": [
+                "W = \\int_{\\infty}^{r} dW = -\\int_{\\infty}^{r} \\dfrac{Q}{4\\pi\\epsilon_{0} r'^{2}} dr'",
+                "W = -\\dfrac{Q}{4\\pi\\epsilon_{0}} \\int_{\\infty}^{r} r'^{-2} dr'",
+                "W = -\\dfrac{Q}{4\\pi\\epsilon_{0}} \\left[ -\\dfrac{1}{r'} \\right]_{\\infty}^{r}",
+                "W = \\dfrac{Q}{4\\pi\\epsilon_{0}} \\left( \\dfrac{1}{r} - \\dfrac{1}{\\infty} \\right) = \\dfrac{Q}{4\\pi\\epsilon_{0} r}"
+              ]
+            },
+            {
+              "step_no": 4,
+              "text": "Taking Zero Reference at Infinity ($V(\\infty) = 0$), electrostatic potential $V(r)$ at point $P$ is:",
+              "equations": [
+                "V(r) = \\dfrac{W}{1} = \\dfrac{1}{4\\pi\\epsilon_{0}} \\dfrac{Q}{r}"
+              ]
+            }
+          ],
+          "final_result": {
+            "latex": "\\boxed{V(r) = \\dfrac{1}{4\\pi\\epsilon_{0}} \\dfrac{Q}{r}}",
+            "condition": "$V(\\infty) = 0$"
+          }
+        },
+        "accepted_alternate_methods": [
+          "Using the line integral of electric field $V(r) = -\\int_{\\infty}^{r} \\vec{E} \\cdot d\\vec{r}'$ with $\\vec{E} = \\dfrac{Q}{4\\pi\\epsilon_{0}r'^{2}}\\hat{r}'$."
+        ],
+        "common_mistakes": [
+          {
+            "mistake": "Placing the test charge directly at target distance r instead of intermediate variable distance r' inside the integral.",
+            "marks_lost_at": "step 1",
+            "correct_practice": "Always define intermediate point P' at variable distance r' and integrate with respect to $dr'$ from $\\infty$ to r."
+          },
+          {
+            "mistake": "Omitting the negative sign in $dW = -(Q / 4\\pi\\epsilon_{0}r'^{2}) dr'$ or attaching unit vector $\\hat{r}$ to final potential V(r).",
+            "marks_lost_at": "step 2",
+            "correct_practice": "Include the minus sign in $dW$ so it cancels with $\\int r'^{-2}dr' = -1/r'$, and keep V(r) strictly scalar."
+          }
+        ],
+        "exam_extras": {
+          "linked_questions": [
+            {
+              "question": "Does the work done in bringing a charge $q$ from infinity to point $P$ depend on the path along which the charge is brought? Why?",
+              "answer": "No, the work done is completely independent of the path because the electrostatic field is a conservative field."
+            },
+            {
+              "question": "Why does the graph of $E$ versus $r$ fall more steeply than the graph of $V$ versus $r$ for $r > 1\\text{ m}$?",
+              "answer": "Because electric field varies inversely as the square of distance ($E \\propto 1/r^{2}$), whereas potential varies inversely as distance ($V \\propto 1/r$)."
+            }
+          ],
+          "numerical_trap": {
+            "pattern": "Evaluating electrostatic potential V(r) when source charge Q is negative $(Q < 0)$.",
+            "key_step": "Retain the negative algebraic sign of Q inside $V = Q / (4\\pi\\epsilon_{0}r)$, unlike electric field magnitude calculations."
+          }
+        },
+        "verification": {
+          "svg_labels_complete": true,
+          "latex_balanced": true,
+          "marks_sum_ok": true,
+          "keywords_used": true,
+          "notes": null
+        }
+      },
+      {
+        "derivation_id": "$DERIV_02$",
+        "chapter_id": "$CH_02$",
+        "chapter": "Electrostatic Potential and Capacitance",
+        "title": "Electrostatic Potential Due to an Electric Dipole (General, Axial & Equatorial)",
+        "total_marks": 3,
+        "priority": "$MUST_DO_PARETO$",
+        "student_tier": "Tier 1: Weak",
+        "section": "C",
+        "system_links": {
+          "topic_ids": [
+            "$TOPIC_03$"
+          ],
+          "formula_ids": [
+            "$FORM_03_01$"
+          ],
+          "linked_graph_ids": [
+            "$GRAPH_03$"
+          ],
+          "linked_arch_qids": [
+            "$ARCH_Q03$"
+          ],
+          "linked_question_ids": [
+            "$Q_05$",
+            "$Q_12$",
+            "$Q_22$"
+          ]
+        },
+        "pyq_citations": [
+          "CBSE 2024 (55/2/1 Q31)",
+          "CBSE 2024 (55/1/1)",
+          "CBSE 2023 (55/2/1 Q1, 55/3/1)",
+          "CBSE 2025 (55/1/1)"
+        ],
+        "how_asked": [
+          {
+            "question": "Obtain an expression for the electric potential due to a small electric dipole of dipole moment $\\vec{p}$, at a point $\\vec{r}$ far away from the dipole ($r \\gg$ a).",
+            "type": "obtain",
+            "source": "report"
+          },
+          {
+            "question": "Derive an expression for the electric potential at any point due to an electric dipole, and rewrite this expression if the point of observation lies on the (i) axial line, and (ii) equatorial plane.",
+            "type": "derive",
+            "source": "report"
+          }
+        ],
+        "trigger_keywords": [
+          "Superposition Principle",
+          "Geometric Projection",
+          "Short Dipole Approximation",
+          "Electric Dipole Moment"
+        ],
+        "memory_anchor": {
+          "start_with": "Superposition of point-charge potentials due to +q (at $r_1$) and -q (at $r_2$).",
+          "key_trick": "Drop perpendiculars onto OP so $r_1 \\approx r - a\\cos\\theta$ and $r_2 \\approx r + a\\cos\\theta$ (or apply Cosine Rule + Binomial theorem).",
+          "land_at": "Substitute $p = 2qa$ and $p\\cos\\theta = \\vec{p}\\cdot\\hat{r}$ with $r \\gg$ a."
+        },
+        "marking_scheme": [
+          {
+            "checkpoint": "Labelled dipole geometry diagram and superposition setup $V = V_1 + V_2$",
+            "marks": 1,
+            "at_steps": [
+              1
+            ]
+          },
+          {
+            "checkpoint": "Establishing distance approximations $r_1 \\approx r - a\\cos\\theta$ and $r_2 \\approx r + a\\cos\\theta$",
+            "marks": 1,
+            "at_steps": [
+              2,
+              3
+            ]
+          },
+          {
+            "checkpoint": "Substituting $p = 2qa$, applying $r \\gg$ a limit, and writing axial/equatorial special cases",
+            "marks": 1,
+            "at_steps": [
+              4,
+              5,
+              6
+            ]
+          }
+        ],
+        "answer": {
+          "setup": [
+            "Let an electric dipole $AB$ consist of point charges $-q$ at $A$ and $+q$ at $B$ separated by distance $2a$ with midpoint at origin $O$ and Electric Dipole Moment $\\vec{p}$ ($p = 2qa$) directed from $-q$ to $+q$.",
+            "Let $P(r, \\theta)$ be an observation point at distance $r$ from $O$ such that $\\vec{OP}$ makes angle $\\theta$ with $\\vec{p}$, with distances $BP = r_{1}$ and $AP = r_{2}$."
+          ],
+          "diagrams": [
+            {
+              "diagram_id": "$DERIV_02_D1$",
+              "placement": "start",
+              "caption": "Electric dipole AB and general observation point P(r, θ)",
+              "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 340' role='img' aria-label='Electric dipole potential geometry with perpendicular projections'><defs><marker id='d2a1' viewBox='0 0 10 10' refX='8' refY='5' markerWidth='6' markerHeight='6' orient='auto-start-reverse'><path d='M 0 1 L 9 5 L 0 9 z' fill='#111827'/></marker><marker id='d2a2' viewBox='0 0 10 10' refX='8' refY='5' markerWidth='6' markerHeight='6' orient='auto-start-reverse'><path d='M 0 1 L 9 5 L 0 9 z' fill='#374151'/></marker></defs><rect width='600' height='340' fill='#ffffff'/><line x1='95' y1='295' x2='175' y2='242' stroke='#9ca3af' stroke-width='1.5' stroke-dasharray='5,4'/><line x1='175' y1='242' x2='515' y2='32' stroke='#111827' stroke-width='2'/><line x1='175' y1='132' x2='175' y2='282' stroke='#111827' stroke-width='2.4'/><circle cx='175' cy='132' r='6' fill='#f3f4f6' stroke='#111827' stroke-width='2'/><circle cx='175' cy='282' r='6' fill='#f3f4f6' stroke='#111827' stroke-width='2'/><circle cx='175' cy='207' r='4' fill='#111827'/><circle cx='515' cy='32' r='4.5' fill='#111827'/><line x1='175' y1='132' x2='515' y2='32' stroke='#374151' stroke-width='1.6' stroke-dasharray='7,4'/><line x1='175' y1='282' x2='515' y2='32' stroke='#374151' stroke-width='1.6' stroke-dasharray='7,4'/><line x1='175' y1='207' x2='515' y2='32' stroke='#111827' stroke-width='2'/><line x1='175' y1='132' x2='210' y2='189' stroke='#6b7280' stroke-width='1.6' stroke-dasharray='4,3'/><circle cx='210' cy='189' r='3' fill='#111827'/><line x1='175' y1='282' x2='140' y2='225' stroke='#6b7280' stroke-width='1.6' stroke-dasharray='4,3'/><circle cx='140' cy='225' r='3' fill='#111827'/><line x1='140' y1='225' x2='175' y2='207' stroke='#6b7280' stroke-width='1.6' stroke-dasharray='4,4'/><line x1='142' y1='235' x2='142' y2='175' stroke='#111827' stroke-width='2.2' marker-end='url(#d2a1)'/><text x='126' y='210' font-family='serif' font-style='italic' font-size='16' font-weight='bold' fill='#111827'>p</text><path d='M 175 175 A 32 32 0 0 1 203 192' fill='none' stroke='#111827' stroke-width='1.5'/><text x='192' y='172' font-family='serif' font-style='italic' font-size='15' font-weight='bold' fill='#111827'>θ</text><text x='155' y='136' text-anchor='end' font-family='serif' font-size='16' font-weight='bold' fill='#111827'>B</text><text x='186' y='125' font-family='serif' font-size='15' font-weight='bold' fill='#111827'>+q</text><text x='155' y='288' text-anchor='end' font-family='serif' font-size='16' font-weight='bold' fill='#111827'>A</text><text x='188' y='298' font-family='serif' font-size='15' font-weight='bold' fill='#111827'>-q</text><text x='160' y='212' text-anchor='end' font-family='serif' font-size='16' font-weight='bold' fill='#111827'>O</text><text x='532' y='36' font-family='serif' font-size='16' font-weight='bold' fill='#111827'>P</text><text x='220' y='204' font-family='serif' font-size='14' font-weight='bold' fill='#111827'>C</text><text x='124' y='234' font-family='serif' font-size='14' font-weight='bold' fill='#111827'>D</text><text x='164' y='172' text-anchor='end' font-family='serif' font-style='italic' font-size='15' fill='#111827'>a</text><text x='164' y='252' text-anchor='end' font-family='serif' font-style='italic' font-size='15' fill='#111827'>a</text><text x='330' y='74' font-family='serif' font-style='italic' font-size='16' font-weight='bold' fill='#111827'>r_1</text><text x='345' y='136' font-family='serif' font-style='italic' font-size='16' font-weight='bold' fill='#111827'>r</text><text x='365' y='182' font-family='serif' font-style='italic' font-size='16' font-weight='bold' fill='#111827'>r_2</text></svg>",
+              "required_labels_drawn": [
+                "O",
+                "A",
+                "B",
+                "P",
+                "-q",
+                "+q",
+                "r",
+                "$r_1$",
+                "$r_2$",
+                "a",
+                "θ",
+                "C",
+                "D",
+                "p"
+              ]
+            },
+            {
+              "diagram_id": "$DERIV_02_D2$",
+              "placement": "$step_5$",
+              "caption": "Special cases of dipole potential: Axial line $(θ = 0°, 180°)$ and Equatorial plane $(θ = 90°, V = 0)$",
+              "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 340' role='img' aria-label='Axial and equatorial plane special positions of an electric dipole'><defs><marker id='d2b1' viewBox='0 0 10 10' refX='8' refY='5' markerWidth='6' markerHeight='6' orient='auto'><path d='M 0 1 L 9 5 L 0 9 z' fill='#111827'/></marker></defs><rect width='600' height='340' fill='#ffffff'/><line x1='50' y1='190' x2='550' y2='190' stroke='#6b7280' stroke-width='1.6' stroke-dasharray='6,4'/><line x1='300' y1='30' x2='300' y2='310' stroke='#6b7280' stroke-width='1.6' stroke-dasharray='6,4'/><line x1='220' y1='190' x2='380' y2='190' stroke='#111827' stroke-width='2.6'/><circle cx='220' cy='190' r='7' fill='#f3f4f6' stroke='#111827' stroke-width='2'/><circle cx='380' cy='190' r='7' fill='#f3f4f6' stroke='#111827' stroke-width='2'/><circle cx='300' cy='190' r='4' fill='#111827'/><line x1='265' y1='172' x2='335' y2='172' stroke='#111827' stroke-width='2' marker-end='url(#d2b1)'/><text x='300' y='162' text-anchor='middle' font-family='serif' font-style='italic' font-size='16' font-weight='bold' fill='#111827'>p</text><text x='220' y='216' text-anchor='middle' font-family='serif' font-size='15' font-weight='bold' fill='#111827'>-q</text><text x='380' y='216' text-anchor='middle' font-family='serif' font-size='15' font-weight='bold' fill='#111827'>+q</text><text x='288' y='212' font-family='serif' font-size='15' font-weight='bold' fill='#111827'>O</text><circle cx='510' cy='190' r='4.5' fill='#111827'/><text x='510' y='172' text-anchor='middle' font-family='serif' font-size='14' font-weight='bold' fill='#111827'>Axial (θ = 0°)</text><circle cx='90' cy='190' r='4.5' fill='#111827'/><text x='95' y='172' text-anchor='middle' font-family='serif' font-size='14' font-weight='bold' fill='#111827'>Axial (θ = 180°)</text><circle cx='300' cy='65' r='4.5' fill='#111827'/><line x1='220' y1='190' x2='300' y2='65' stroke='#9ca3af' stroke-width='1.4' stroke-dasharray='4,3'/><line x1='380' y1='190' x2='300' y2='65' stroke='#9ca3af' stroke-width='1.4' stroke-dasharray='4,3'/><text x='395' y='68' font-family='serif' font-size='14' font-weight='bold' fill='#111827'>Equatorial (θ = 90°)</text><text x='395' y='88' font-family='serif' font-style='italic' font-size='14' fill='#374151'>V_eq = 0</text></svg>",
+              "required_labels_drawn": [
+                "O",
+                "-q",
+                "+q",
+                "p",
+                "Axial $(θ = 0°)$",
+                "Axial $(θ = 180°)$",
+                "Equatorial $(θ = 90°)$",
+                "$V_eq = 0$"
+              ]
+            }
+          ],
+          "steps": [
+            {
+              "step_no": 1,
+              "text": "By the Superposition Principle, net electrostatic potential $V$ at point $P$ is:",
+              "equations": [
+                "V_{1} = \\dfrac{1}{4\\pi\\epsilon_{0}} \\dfrac{q}{r_{1}}, \\quad V_{2} = -\\dfrac{1}{4\\pi\\epsilon_{0}} \\dfrac{q}{r_{2}}",
+                "V = V_{1} + V_{2} = \\dfrac{q}{4\\pi\\epsilon_{0}} \\left( \\dfrac{1}{r_{1}} - \\dfrac{1}{r_{2}} \\right)"
+              ]
+            },
+            {
+              "step_no": 2,
+              "text": "Drawing perpendiculars $BC \\perp OP$ and $AD \\perp PO$ (extended), Geometric Projection for $r \\gg a$ gives:",
+              "equations": [
+                "OC = OD = a \\cos\\theta",
+                "r_{1} = BP \\approx CP = r - a \\cos\\theta",
+                "r_{2} = AP \\approx DP = r + a \\cos\\theta"
+              ]
+            },
+            {
+              "step_no": 3,
+              "text": "Substituting $r_{1}$ and $r_{2}$ into the net potential expression and taking a common denominator:",
+              "equations": [
+                "V = \\dfrac{q}{4\\pi\\epsilon_{0}} \\left[ \\dfrac{1}{r - a \\cos\\theta} - \\dfrac{1}{r + a \\cos\\theta} \\right]",
+                "V = \\dfrac{q}{4\\pi\\epsilon_{0}} \\left[ \\dfrac{(r + a \\cos\\theta) - (r - a \\cos\\theta)}{r^{2} - a^{2} \\cos^{2}\\theta} \\right]",
+                "V = \\dfrac{q(2a \\cos\\theta)}{4\\pi\\epsilon_{0} (r^{2} - a^{2} \\cos^{2}\\theta)}"
+              ]
+            },
+            {
+              "step_no": 4,
+              "text": "Substituting Electric Dipole Moment $p = 2qa$ and applying the Short Dipole Approximation ($r \\gg a$, so $r^{2} - a^{2}\\cos^{2}\\theta \\approx r^{2}$):",
+              "equations": [
+                "V = \\dfrac{1}{4\\pi\\epsilon_{0}} \\dfrac{p \\cos\\theta}{r^{2} - a^{2} \\cos^{2}\\theta}",
+                "V = \\dfrac{1}{4\\pi\\epsilon_{0}} \\dfrac{p \\cos\\theta}{r^{2}} = \\dfrac{1}{4\\pi\\epsilon_{0}} \\dfrac{\\vec{p} \\cdot \\hat{r}}{r^{2}}"
+              ]
+            },
+            {
+              "step_no": 5,
+              "text": "Special Case I — On the axial line ($\\theta = 0^{\\circ}$ or $180^{\\circ}$, $\\cos\\theta = \\pm 1$):",
+              "equations": [
+                "V_{\\text{axial}} = \\pm \\dfrac{1}{4\\pi\\epsilon_{0}} \\dfrac{p}{r^{2}}"
+              ]
+            },
+            {
+              "step_no": 6,
+              "text": "Special Case II — On the equatorial plane ($\\theta = 90^{\\circ}$, $\\cos 90^{\\circ} = 0$):",
+              "equations": [
+                "V_{\\text{eq}} = 0"
+              ]
+            }
+          ],
+          "final_result": {
+            "latex": "\\boxed{V = \\dfrac{1}{4\\pi\\epsilon_{0}} \\dfrac{p \\cos\\theta}{r^{2}} = \\dfrac{1}{4\\pi\\epsilon_{0}} \\dfrac{\\vec{p} \\cdot \\hat{r}}{r^{2}}}",
+            "condition": "$r \\gg$ a"
+          }
+        },
+        "accepted_alternate_methods": [
+          "Applying the Law of $Cosines r_{1,2}^{2} = r^{2} + a^{2} \\mp 2ar\\cos\\theta$ and first-order Binomial expansion ($1 \\mp 2a\\cos\\theta/r)^{-1/2} \\approx 1 \\pm (a\\cos\\theta)/r$."
+        ],
+        "common_mistakes": [
+          {
+            "mistake": "Writing full position vector $\\vec{r}$ instead of unit vector $\\hat{r}$ in $V = (\\vec{p}\\cdot\\hat{r})/(4\\pi\\epsilon_{0}r^{2})$.",
+            "marks_lost_at": "step 4",
+            "correct_practice": "Use unit vector $\\hat{r}$ with denominator $r^{2}$, or full vector $\\vec{r}$ with denominator $r^{3}$."
+          },
+          {
+            "mistake": "Interchanging distance approximations $r - a\\cos\\theta$ and $r + a\\cos\\theta$ for +q and -q.",
+            "marks_lost_at": "step 2",
+            "correct_practice": "For acute angle $\\theta, +q$ is closer to $P (r_1 = r - a\\cos\\theta)$ and -q is farther $(r_2 = r + a\\cos\\theta)$."
+          }
+        ],
+        "exam_extras": {
+          "linked_questions": [
+            {
+              "question": "State two contrasting features between the electric potential of a dipole and that of a single point charge.",
+              "answer": "(i) Dipole potential depends on both distance $r$ and angle $\\theta$ ($V \\propto \\cos\\theta$), whereas point-charge potential depends only on $r$. (ii) For $r \\gg a$, dipole potential falls off as $1/r^{2}$, whereas point-charge potential falls off as $1/r$."
+            },
+            {
+              "question": "How much work is done in moving a test charge $q_{0}$ between two points on the equatorial plane of a dipole?",
+              "answer": "Zero ($W = q_{0}\\Delta V = 0$), because the entire equatorial plane is an equipotential surface with $V = 0$."
+            }
+          ],
+          "numerical_trap": {
+            "pattern": "Calculating axial dipole potential when observation distance r is comparable to half-length a $(e.g., r = 3a)$.",
+            "key_step": "Do not use $r^{2}$ in the denominator; use the exact denominator $V = p / [4\\pi\\epsilon_{0}(r^{2} - a^{2})]$."
+          }
+        },
+        "verification": {
+          "svg_labels_complete": true,
+          "latex_balanced": true,
+          "marks_sum_ok": true,
+          "keywords_used": true,
+          "notes": null
+        }
+      },
+      {
+        "derivation_id": "$DERIV_03$",
+        "chapter_id": "$CH_02$",
+        "chapter": "Electrostatic Potential and Capacitance",
+        "title": "Potential Due to a System of Point Charges and Charged Spherical Shell",
+        "total_marks": 3,
+        "priority": "LOW",
+        "student_tier": "Tier 2: Moderate",
+        "section": "C",
+        "system_links": {
+          "topic_ids": [
+            "$TOPIC_04$"
+          ],
+          "formula_ids": [
+            "$FORM_04_01$",
+            "$FORM_04_02$"
+          ],
+          "linked_graph_ids": [
+            "$GRAPH_04$"
+          ],
+          "linked_arch_qids": [
+            "$ARCH_Q04$"
+          ],
+          "linked_question_ids": [
+            "$Q_06$",
+            "$Q_07$",
+            "$Q_14$",
+            "$Q_23$"
+          ]
+        },
+        "pyq_citations": [
+          "CBSE 2024 (55/S/2 Q3)",
+          "CBSE 2026 (55/2/1 Q6)",
+          "CBSE 2023 (55/2/1)"
+        ],
+        "how_asked": [
+          {
+            "question": "Use the principle of superposition to obtain an expression for the electrostatic potential at a point due to a system of n point charges $q_1, q_2, \\dots, q_n$ having position vectors $\\vec{r}_1, \\vec{r}_2, \\dots, \\vec{r}_n$.",
+            "type": "obtain",
+            "source": "report"
+          },
+          {
+            "question": "Deduce the expression for the electrostatic potential due to a uniformly charged thin spherical shell of radius R and total charge q at a point (i) outside the shell $(r > R), (ii)$ on the surface of the shell $(r = R)$, and (iii) inside the shell $(r < R)$.",
+            "type": "deduce",
+            "source": "report"
+          },
+          {
+            "question": "A conducting sphere of radius R is given a charge Q. Compare the electric potentials at the centre, at distance R/2 from the centre, and on the surface of the sphere, justify your answer mathematically, and plot V versus r.",
+            "type": "justify",
+            "source": "report"
+          }
+        ],
+        "trigger_keywords": [
+          "Algebraic Superposition",
+          "Spherical Shell",
+          "Zero Internal Field",
+          "Equipotential Volume"
+        ],
+        "memory_anchor": {
+          "start_with": "Write individual scalar potentials $V_i = q_i / (4\\pi\\epsilon_{0}r_{iP})$ for discrete charges and recall $E_{\\text{in}} = 0$ inside a charged shell.",
+          "key_trick": "Sum $V = \\sum V_i$ algebraically; for the shell interior $(r < R)$, equate work $-\\int_{R}^{r} \\vec{E}_{in}\\cdot d\\vec{r} = 0$ to prove $V_{\\text{in}} = V_{surface}$.",
+          "land_at": "Land at $V_{\\text{in}} = V_{surface} = q / (4\\pi\\epsilon_{0}R)$ for $r \\le R$ and $V_{out} = q / (4\\pi\\epsilon_{0}r)$ for $r \\ge R$."
+        },
+        "marking_scheme": [
+          {
+            "checkpoint": "Diagram and Algebraic Superposition summation for n discrete point charges",
+            "marks": 1,
+            "at_steps": [
+              1,
+              2
+            ]
+          },
+          {
+            "checkpoint": "Exterior and surface potential expressions for uniformly charged spherical shell $(r \\ge R)$",
+            "marks": 1,
+            "at_steps": [
+              3
+            ]
+          },
+          {
+            "checkpoint": "Proving constant interior potential $V_{\\text{in}} = q / (4\\pi\\epsilon_{0}R)$ for $r < R$ using $E_{\\text{in}} = 0$",
+            "marks": 1,
+            "at_steps": [
+              4,
+              5
+            ]
+          }
+        ],
+        "answer": {
+          "setup": [
+            "Consider a discrete system of $n$ point charges $q_{1}, q_{2}, \\dots, q_{n}$ located at scalar distances $r_{1P}, r_{2P}, \\dots, r_{nP}$ from an observation point $P$.",
+            "Next, consider a uniformly charged thin Spherical Shell of radius $R$ and total charge $q$ centred at origin $O$."
+          ],
+          "diagrams": [
+            {
+              "diagram_id": "$DERIV_03_D1$",
+              "placement": "start",
+              "caption": "System of n discrete point charges (left) and uniformly charged thin spherical shell of radius R (right)",
+              "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 340' role='img' aria-label='System of point charges and uniformly charged spherical shell'><rect width='600' height='340' fill='#ffffff'/><circle cx='70' cy='210' r='5' fill='#111827'/><text x='50' y='215' font-family='serif' font-size='16' font-weight='bold' fill='#111827'>P</text><circle cx='95' cy='85' r='5' fill='#374151'/><text x='95' y='70' text-anchor='middle' font-family='serif' font-style='italic' font-size='15' font-weight='bold' fill='#111827'>q_1</text><line x1='70' y1='210' x2='95' y2='85' stroke='#374151' stroke-width='1.6'/><text x='66' y='145' font-family='serif' font-style='italic' font-size='14' fill='#111827'>r_{1P}</text><circle cx='185' cy='65' r='5' fill='#374151'/><text x='195' y='55' font-family='serif' font-style='italic' font-size='15' font-weight='bold' fill='#111827'>q_2</text><line x1='70' y1='210' x2='185' y2='65' stroke='#374151' stroke-width='1.6'/><text x='115' y='125' font-family='serif' font-style='italic' font-size='14' fill='#111827'>r_{2P}</text><circle cx='245' cy='140' r='5' fill='#374151'/><text x='262' y='142' font-family='serif' font-style='italic' font-size='15' font-weight='bold' fill='#111827'>q_3</text><line x1='70' y1='210' x2='245' y2='140' stroke='#374151' stroke-width='1.6'/><text x='158' y='162' font-family='serif' font-style='italic' font-size='14' fill='#111827'>r_{3P}</text><circle cx='230' cy='255' r='5' fill='#374151'/><text x='248' y='260' font-family='serif' font-style='italic' font-size='15' font-weight='bold' fill='#111827'>q_n</text><line x1='70' y1='210' x2='230' y2='255' stroke='#374151' stroke-width='1.6'/><text x='150' y='252' font-family='serif' font-style='italic' font-size='14' fill='#111827'>r_{nP}</text><line x1='305' y1='30' x2='305' y2='310' stroke='#e5e7eb' stroke-width='2'/><circle cx='455' cy='175' r='82' fill='#f3f4f6' stroke='#111827' stroke-width='2.2'/><circle cx='455' cy='175' r='3.5' fill='#111827'/><text x='442' y='192' font-family='serif' font-size='15' font-weight='bold' fill='#111827'>O</text><line x1='455' y1='175' x2='520' y2='125' stroke='#111827' stroke-width='1.8'/><text x='482' y='142' font-family='serif' font-style='italic' font-size='15' font-weight='bold' fill='#111827'>R</text><text x='455' y='78' text-anchor='middle' font-family='serif' font-size='15' font-weight='bold' fill='#111827'>+q</text><text x='455' y='220' text-anchor='middle' font-family='serif' font-style='italic' font-size='14' font-weight='bold' fill='#374151'>E_{in} = 0</text><text x='455' y='108' text-anchor='middle' font-family='serif' font-size='13' fill='#374151'>+   +   +</text><text x='455' y='252' text-anchor='middle' font-family='serif' font-size='13' fill='#374151'>+   +   +</text></svg>",
+              "required_labels_drawn": [
+                "P",
+                "$q_1$",
+                "$q_2$",
+                "$q_3$",
+                "$q_n$",
+                "$r_{1P}$",
+                "$r_{2P}$",
+                "$r_{3P}$",
+                "$r_{nP}$",
+                "O",
+                "R",
+                "+q",
+                "$E_{\\text{in}} = 0$"
+              ]
+            },
+            {
+              "diagram_id": "$DERIV_03_D2$",
+              "placement": "$step_5$",
+              "caption": "Variation of electrostatic potential V with distance r from the centre of a uniformly charged thin spherical shell",
+              "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 340' role='img' aria-label='Graph of potential V versus r for a charged spherical shell'><defs><marker id='d3a1' viewBox='0 0 10 10' refX='8' refY='5' markerWidth='6' markerHeight='6' orient='auto'><path d='M 0 1 L 9 5 L 0 9 z' fill='#111827'/></marker></defs><rect width='600' height='340' fill='#ffffff'/><line x1='100' y1='275' x2='530' y2='275' stroke='#111827' stroke-width='2' marker-end='url(#d3a1)'/><line x1='100' y1='275' x2='100' y2='40' stroke='#111827' stroke-width='2' marker-end='url(#d3a1)'/><text x='85' y='295' font-family='serif' font-size='15' font-weight='bold' fill='#111827'>O</text><text x='542' y='280' font-family='serif' font-style='italic' font-size='16' font-weight='bold' fill='#111827'>r</text><text x='75' y='52' font-family='serif' font-style='italic' font-size='16' font-weight='bold' fill='#111827'>V</text><line x1='100' y1='110' x2='240' y2='110' stroke='#111827' stroke-width='2.6'/><path d='M 240 110 Q 300 215 500 255' fill='none' stroke='#111827' stroke-width='2.6'/><line x1='240' y1='110' x2='240' y2='275' stroke='#6b7280' stroke-width='1.5' stroke-dasharray='5,4'/><circle cx='240' cy='110' r='4' fill='#111827'/><text x='240' y='296' text-anchor='middle' font-family='serif' font-style='italic' font-size='16' font-weight='bold' fill='#111827'>R</text><text x='88' y='115' text-anchor='end' font-family='serif' font-style='italic' font-size='14' font-weight='bold' fill='#111827'>V_surface</text><text x='170' y='96' text-anchor='middle' font-family='serif' font-size='14' fill='#374151'>Constant</text><text x='365' y='198' font-family='serif' font-style='italic' font-size='15' fill='#111827'>1/r</text></svg>",
+              "required_labels_drawn": [
+                "V",
+                "r",
+                "O",
+                "R",
+                "$V_surface$",
+                "1/r",
+                "Constant"
+              ]
+            }
+          ],
+          "steps": [
+            {
+              "step_no": 1,
+              "text": "Potentials at point $P$ due to individual point charges $q_{1}, q_{2}, \\dots, q_{n}$ are:",
+              "equations": [
+                "V_{1} = \\dfrac{1}{4\\pi\\epsilon_{0}} \\dfrac{q_{1}}{r_{1P}}, \\quad V_{2} = \\dfrac{1}{4\\pi\\epsilon_{0}} \\dfrac{q_{2}}{r_{2P}}, \\quad \\dots, \\quad V_{n} = \\dfrac{1}{4\\pi\\epsilon_{0}} \\dfrac{q_{n}}{r_{nP}}"
+              ]
+            },
+            {
+              "step_no": 2,
+              "text": "By Algebraic Superposition, net potential $V$ at $P$ is the scalar sum of individual potentials:",
+              "equations": [
+                "V = V_{1} + V_{2} + \\dots + V_{n}",
+                "V = \\dfrac{1}{4\\pi\\epsilon_{0}} \\left( \\dfrac{q_{1}}{r_{1P}} + \\dfrac{q_{2}}{r_{2P}} + \\dots + \\dfrac{q_{n}}{r_{nP}} \\right)",
+                "V = \\dfrac{1}{4\\pi\\epsilon_{0}} \\sum_{i=1}^{n} \\dfrac{q_{i}}{r_{iP}}"
+              ]
+            },
+            {
+              "step_no": 3,
+              "text": "For a Spherical Shell at exterior ($r > R$) and surface ($r = R$) points, charge $q$ acts concentrated at $O$:",
+              "equations": [
+                "V_{\\text{out}}(r) = \\dfrac{1}{4\\pi\\epsilon_{0}} \\dfrac{q}{r} \\quad (r > R)",
+                "V_{\\text{surface}} = \\dfrac{1}{4\\pi\\epsilon_{0}} \\dfrac{q}{R} \\quad (r = R)"
+              ]
+            },
+            {
+              "step_no": 4,
+              "text": "Inside the shell ($r < R$), Zero Internal Field ($\\vec{E}_{\\text{in}} = 0$) requires zero work to move a test charge:",
+              "equations": [
+                "\\vec{E}_{\\text{in}} = 0 \\quad (r < R)",
+                "V_{\\text{in}} - V_{\\text{surface}} = -\\int_{R}^{r} \\vec{E}_{\\text{in}} \\cdot d\\vec{r} = 0"
+              ]
+            },
+            {
+              "step_no": 5,
+              "text": "Hence, the interior forms an Equipotential Volume with constant potential equal to the surface potential:",
+              "equations": [
+                "V_{\\text{in}} = V_{\\text{surface}} = \\dfrac{1}{4\\pi\\epsilon_{0}} \\dfrac{q}{R} \\quad (r \\le R)"
+              ]
+            }
+          ],
+          "final_result": {
+            "latex": "\\boxed{V = \\dfrac{1}{4\\pi\\epsilon_{0}} \\sum_{i=1}^{n} \\dfrac{q_{i}}{r_{iP}}, \\quad V_{\\text{in}} = V_{\\text{surface}} = \\dfrac{1}{4\\pi\\epsilon_{0}} \\dfrac{q}{R} \\; (r \\le R), \\quad V_{\\text{out}} = \\dfrac{1}{4\\pi\\epsilon_{0}} \\dfrac{q}{r} \\; (r \\ge R)}",
+            "condition": "$V(\\infty) = 0$"
+          }
+        },
+        "accepted_alternate_methods": [
+          "Using $dV = -E_{r} dr = 0$ for $r < R$ to directly conclude $V(r) = \\text{constant} = V(R) = \\dfrac{q}{4\\pi\\epsilon_{0}R}$."
+        ],
+        "common_mistakes": [
+          {
+            "mistake": "Writing $V_{\\text{in}} = 0$ inside a hollow charged spherical shell because $E_{\\text{in}} = 0$.",
+            "marks_lost_at": "step 4",
+            "correct_practice": "Remember that $E = -dV/dr = 0$ implies V is constant throughout the interior and equals the surface potential $q / (4\\pi\\epsilon_{0}R)$."
+          },
+          {
+            "mistake": "Resolving scalar potentials into $\\cos\\theta$ and $\\sin\\theta$ components at the centre of a polygon.",
+            "marks_lost_at": "step 2",
+            "correct_practice": "Add individual potentials directly as algebraic scalars retaining only the + or - signs of the charges."
+          }
+        ],
+        "exam_extras": {
+          "linked_questions": [
+            {
+              "question": "A hollow conducting sphere of radius $R$ is given a charge $+Q$. What is the work done in moving a test charge $q_{0}$ from its centre to a point at distance $R/2$?",
+              "answer": "Zero ($W = q_{0}(V_{R/2} - V_{\\text{centre}}) = 0$), because the electrostatic potential is constant ($V = \\dfrac{Q}{4\\pi\\epsilon_{0}R}$) throughout the interior of the sphere."
+            },
+            {
+              "question": "Is electrostatic potential continuous or discontinuous across the surface ($r = R$) of a charged spherical shell?",
+              "answer": "Electrostatic potential $V$ is continuous across the surface ($V_{\\text{in}}(R) = V_{\\text{out}}(R) = \\dfrac{q}{4\\pi\\epsilon_{0}R}$), whereas electric field $E$ is discontinuous across the surface."
+            }
+          ],
+          "numerical_trap": {
+            "pattern": "Finding potential on the inner shell (radius $R_1$, charge $q_1$) of two concentric spherical shells (outer shell radius $R_2$, charge $q_2$).",
+            "key_step": "Use $V_1 = [1/(4\\pi\\epsilon_{0})](q_1/R_1 + q_2/R_2)$ because the inner shell lies inside the constant-potential cavity of the outer shell."
+          }
+        },
+        "verification": {
+          "svg_labels_complete": true,
+          "latex_balanced": true,
+          "marks_sum_ok": true,
+          "keywords_used": true,
+          "notes": null
+        }
+      }
+    ]
+  },
+  {
+    "batch": {
+      "batch_number": 2,
+      "derivation_ids": [
+        "$DERIV_04$",
+        "$DERIV_05$",
+        "$DERIV_06$"
+      ],
+      "is_final_batch": false,
+      "next_derivation_id": "$DERIV_07$"
+    },
+    "derivations": [
+      {
+        "derivation_id": "$DERIV_04$",
+        "chapter_id": "$CH_02$",
+        "chapter": "Electrostatic Potential and Capacitance",
+        "title": "Deduction of Zero-Potential Null Points on the Line Joining Two Point Charges",
+        "total_marks": 3,
+        "priority": "LOW",
+        "student_tier": "Tier 2: Moderate",
+        "section": "C",
+        "system_links": {
+          "topic_ids": [
+            "$TOPIC_04$"
+          ],
+          "formula_ids": [
+            "$FORM_04_01$"
+          ],
+          "linked_graph_ids": [
+            "$GRAPH_05$"
+          ],
+          "linked_arch_qids": [
+            "$ARCH_Q04$"
+          ],
+          "linked_question_ids": [
+            "$Q_13$"
+          ]
+        },
+        "pyq_citations": [
+          "CBSE 2023 (55/1/2)",
+          "CBSE 2026 (55/5/3 Q20)"
+        ],
+        "how_asked": [
+          {
+            "question": "Two charges $q_1$ (positive) and $-q_2$ (negative, with $|q_1| > |q_2|$) are located a distance d apart. Obtain the positions of the point(s) on the line joining the two charges where the electric potential is zero, taking the potential at infinity to be zero.",
+            "type": "obtain",
+            "source": "report"
+          },
+          {
+            "question": "Two charges $3 \\times 10^{-8}\\text{ C}$ and $-2 \\times 10^{-8}\\text{ C}$ (or $5 \\times 10^{-8}\\text{ C}$ and $-3 \\times 10^{-8}\\text{ C}$) are located 15\\text{ cm} (or 16\\text{ cm}) apart. At what point(s) on the line joining the two charges is the electric potential zero?",
+            "type": "deduce",
+            "source": "report"
+          }
+        ],
+        "trigger_keywords": [
+          "Algebraic Superposition",
+          "Internal Null Point",
+          "External Null Point",
+          "Smaller Magnitude Charge"
+        ],
+        "memory_anchor": {
+          "start_with": "Place larger charge $+q_1$ at origin $O (x = 0)$ and smaller opposite charge $-q_2$ at point A $(x = d)$ along the x-axis.",
+          "key_trick": "Solve $V_1 + V_2 = 0$ for two scalar-distance regions: internal segment ($0 < x_1 < d$, distance $d - x_1$) and extended segment ($x_2 > d$, distance $x_2 - d$).",
+          "land_at": "Land at internal position $x_1 = q_1 d / (q_1 + q_2)$ and external position $x_2 = q_1 d / (q_1 - q_2)$, both closer to $-q_2$."
+        },
+        "marking_scheme": [
+          {
+            "checkpoint": "Collinear coordinate diagram showing $+q_1$ at $O, -q_2$ at A, internal point $P_1$, and external point $P_2$",
+            "marks": 0.5,
+            "at_steps": [
+              1
+            ]
+          },
+          {
+            "checkpoint": "Internal null point setup $(0 < x_1 < d)$ and algebraic deduction of $x_1 = q_1 d / (q_1 + q_2)$",
+            "marks": 1,
+            "at_steps": [
+              2
+            ]
+          },
+          {
+            "checkpoint": "External null point setup $(x_2 > d)$ and algebraic deduction of $x_2 = q_1 d / (q_1 - q_2)$",
+            "marks": 1,
+            "at_steps": [
+              3
+            ]
+          },
+          {
+            "checkpoint": "NCERT numerical verification $(x_1 = 9 cm, x_2 = 45 cm)$ and physical conclusion",
+            "marks": 0.5,
+            "at_steps": [
+              4
+            ]
+          }
+        ],
+        "answer": {
+          "setup": [
+            "Let a positive point charge $+q_{1}$ be fixed at origin $O$ ($x = 0$) and an opposite Smaller Magnitude Charge $-q_{2}$ ($|q_{1}| > |q_{2}|$) be placed at point $A$ ($x = d$) along the positive $x$-axis.",
+            "Taking potential at infinity as zero ($V(\\infty) = 0$), net potential vanishes at an Internal Null Point $P_{1}$ ($0 < x_{1} < d$) and an External Null Point $P_{2}$ ($x_{2} > d$)."
+          ],
+          "diagrams": [
+            {
+              "diagram_id": "$DERIV_04_D1$",
+              "placement": "start",
+              "caption": "Positions of internal null point $P_1 (0 < x_1 < d)$ and external null point $P_2 (x_2 > d)$ on the line joining $+q_1$ and $-q_2$",
+              "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 340' role='img' aria-label='Collinear zero-potential null points P1 and P2 for two opposite charges'><defs><marker id='d4a1' viewBox='0 0 10 10' refX='8' refY='5' markerWidth='6' markerHeight='6' orient='auto-start-reverse'><path d='M 0 1 L 9 5 L 0 9 z' fill='#111827'/></marker><marker id='d4a2' viewBox='0 0 10 10' refX='8' refY='5' markerWidth='6' markerHeight='6' orient='auto-start-reverse'><path d='M 0 1 L 9 5 L 0 9 z' fill='#374151'/></marker></defs><rect width='600' height='340' fill='#ffffff'/><line x1='35' y1='175' x2='565' y2='175' stroke='#111827' stroke-width='2.2' marker-end='url(#d4a1)'/><text x='575' y='180' font-family='serif' font-style='italic' font-size='16' font-weight='bold' fill='#111827'>x</text><circle cx='80' cy='175' r='14' fill='#f3f4f6' stroke='#111827' stroke-width='2'/><text x='80' y='180' text-anchor='middle' font-family='serif' font-size='14' font-weight='bold' fill='#111827'>+</text><text x='80' y='145' text-anchor='middle' font-family='serif' font-style='italic' font-size='16' font-weight='bold' fill='#111827'>+q_1</text><text x='80' y='208' text-anchor='middle' font-family='serif' font-size='16' font-weight='bold' fill='#111827'>O</text><circle cx='340' cy='175' r='12' fill='#f3f4f6' stroke='#111827' stroke-width='2'/><text x='340' y='180' text-anchor='middle' font-family='serif' font-size='15' font-weight='bold' fill='#111827'>-</text><text x='340' y='145' text-anchor='middle' font-family='serif' font-style='italic' font-size='16' font-weight='bold' fill='#111827'>-q_2</text><text x='340' y='208' text-anchor='middle' font-family='serif' font-size='16' font-weight='bold' fill='#111827'>A</text><circle cx='236' cy='175' r='5' fill='#111827'/><text x='236' y='158' text-anchor='middle' font-family='serif' font-size='15' font-weight='bold' fill='#111827'>P_1</text><circle cx='490' cy='175' r='5' fill='#111827'/><text x='490' y='158' text-anchor='middle' font-family='serif' font-size='15' font-weight='bold' fill='#111827'>P_2</text><line x1='80' y1='98' x2='80' y2='130' stroke='#9ca3af' stroke-width='1.2' stroke-dasharray='3,3'/><line x1='340' y1='98' x2='340' y2='130' stroke='#9ca3af' stroke-width='1.2' stroke-dasharray='3,3'/><line x1='80' y1='105' x2='340' y2='105' stroke='#374151' stroke-width='1.5' marker-start='url(#d4a2)' marker-end='url(#d4a2)'/><text x='210' y='95' text-anchor='middle' font-family='serif' font-style='italic' font-size='16' font-weight='bold' fill='#111827'>d</text><line x1='80' y1='215' x2='80' y2='248' stroke='#9ca3af' stroke-width='1.2' stroke-dasharray='3,3'/><line x1='236' y1='182' x2='236' y2='248' stroke='#9ca3af' stroke-width='1.2' stroke-dasharray='3,3'/><line x1='340' y1='215' x2='340' y2='248' stroke='#9ca3af' stroke-width='1.2' stroke-dasharray='3,3'/><line x1='80' y1='240' x2='236' y2='240' stroke='#374151' stroke-width='1.4' marker-start='url(#d4a2)' marker-end='url(#d4a2)'/><text x='158' y='232' text-anchor='middle' font-family='serif' font-style='italic' font-size='15' font-weight='bold' fill='#111827'>x_1</text><line x1='236' y1='240' x2='340' y2='240' stroke='#6b7280' stroke-width='1.4' stroke-dasharray='4,3' marker-start='url(#d4a2)' marker-end='url(#d4a2)'/><text x='288' y='232' text-anchor='middle' font-family='serif' font-style='italic' font-size='14' fill='#111827'>d - x_1</text><line x1='80' y1='248' x2='80' y2='302' stroke='#9ca3af' stroke-width='1.2' stroke-dasharray='3,3'/><line x1='340' y1='248' x2='340' y2='302' stroke='#9ca3af' stroke-width='1.2' stroke-dasharray='3,3'/><line x1='490' y1='182' x2='490' y2='302' stroke='#9ca3af' stroke-width='1.2' stroke-dasharray='3,3'/><line x1='80' y1='294' x2='340' y2='294' stroke='#374151' stroke-width='1.4' marker-start='url(#d4a2)'/><line x1='340' y1='294' x2='490' y2='294' stroke='#374151' stroke-width='1.4' marker-end='url(#d4a2)'/><text x='255' y='285' text-anchor='middle' font-family='serif' font-style='italic' font-size='15' font-weight='bold' fill='#111827'>x_2</text><line x1='340' y1='268' x2='490' y2='268' stroke='#6b7280' stroke-width='1.4' stroke-dasharray='4,3' marker-start='url(#d4a2)' marker-end='url(#d4a2)'/><text x='415' y='260' text-anchor='middle' font-family='serif' font-style='italic' font-size='14' fill='#111827'>x_2 - d</text></svg>",
+              "required_labels_drawn": [
+                "O",
+                "A",
+                "$+q_1$",
+                "$-q_2$",
+                "$P_1$",
+                "$P_2$",
+                "d",
+                "$x_1$",
+                "$d - x_1$",
+                "$x_2$",
+                "$x_2 - d$",
+                "x"
+              ]
+            },
+            {
+              "diagram_id": "$DERIV_04_D2$",
+              "placement": "$step_3$",
+              "caption": "Variation of electrostatic potential V(x) along the x-axis showing zero crossings at $P_1$ and $P_2$",
+              "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 340' role='img' aria-label='Potential profile V(x) showing two zero crossings at P1 and P2'><defs><marker id='d4b1' viewBox='0 0 10 10' refX='8' refY='5' markerWidth='6' markerHeight='6' orient='auto'><path d='M 0 1 L 9 5 L 0 9 z' fill='#111827'/></marker></defs><rect width='600' height='340' fill='#ffffff'/><line x1='40' y1='175' x2='555' y2='175' stroke='#111827' stroke-width='2' marker-end='url(#d4b1)'/><line x1='110' y1='310' x2='110' y2='30' stroke='#111827' stroke-width='2' marker-end='url(#d4b1)'/><line x1='330' y1='40' x2='330' y2='310' stroke='#9ca3af' stroke-width='1.4' stroke-dasharray='5,4'/><text x='568' y='180' font-family='serif' font-style='italic' font-size='16' font-weight='bold' fill='#111827'>x</text><text x='92' y='42' font-family='serif' font-style='italic' font-size='16' font-weight='bold' fill='#111827'>V(x)</text><text x='96' y='194' font-family='serif' font-size='15' font-weight='bold' fill='#111827'>O</text><text x='132' y='194' font-family='serif' font-style='italic' font-size='14' font-weight='bold' fill='#111827'>+q_1</text><text x='314' y='166' font-family='serif' font-size='15' font-weight='bold' fill='#111827'>A</text><text x='352' y='166' font-family='serif' font-style='italic' font-size='14' font-weight='bold' fill='#111827'>-q_2</text><path d='M 125 45 Q 165 135 245 175 Q 295 200 318 300' fill='none' stroke='#111827' stroke-width='2.4'/><path d='M 342 300 Q 385 192 455 175 Q 505 162 545 168' fill='none' stroke='#111827' stroke-width='2.4'/><circle cx='245' cy='175' r='4.5' fill='#111827'/><text x='245' y='160' text-anchor='middle' font-family='serif' font-size='14' font-weight='bold' fill='#111827'>P_1 (x_1)</text><circle cx='455' cy='175' r='4.5' fill='#111827'/><text x='455' y='202' text-anchor='middle' font-family='serif' font-size='14' font-weight='bold' fill='#111827'>P_2 (x_2)</text><text x='485' y='148' font-family='serif' font-style='italic' font-size='14' fill='#374151'>V = 0</text></svg>",
+              "required_labels_drawn": [
+                "V(x)",
+                "x",
+                "O",
+                "A",
+                "$+q_1$",
+                "$-q_2$",
+                "$P_1 (x_1)$",
+                "$P_2 (x_2)$",
+                "$V = 0$"
+              ]
+            }
+          ],
+          "steps": [
+            {
+              "step_no": 1,
+              "text": "By Algebraic Superposition, net electrostatic potential $V(x)$ at distances $r_{1}$ from $+q_{1}$ and $r_{2}$ from $-q_{2}$ vanishes when:",
+              "equations": [
+                "V(x) = V_{1} + V_{2} = \\dfrac{1}{4\\pi\\epsilon_{0}} \\left( \\dfrac{q_{1}}{r_{1}} - \\dfrac{q_{2}}{r_{2}} \\right) = 0",
+                "\\dfrac{q_{1}}{r_{1}} = \\dfrac{q_{2}}{r_{2}}"
+              ]
+            },
+            {
+              "step_no": 2,
+              "text": "Case I — For the Internal Null Point $P_{1}$ between $O$ and $A$ ($0 < x_{1} < d$, $r_{2} = d - x_{1}$):",
+              "equations": [
+                "\\dfrac{1}{4\\pi\\epsilon_{0}} \\left[ \\dfrac{q_{1}}{x_{1}} - \\dfrac{q_{2}}{d - x_{1}} \\right] = 0",
+                "\\dfrac{q_{1}}{x_{1}} = \\dfrac{q_{2}}{d - x_{1}}",
+                "q_{1}(d - x_{1}) = q_{2} x_{1}",
+                "q_{1} d = (q_{1} + q_{2}) x_{1}",
+                "x_{1} = \\dfrac{q_{1} d}{q_{1} + q_{2}}"
+              ]
+            },
+            {
+              "step_no": 3,
+              "text": "Case II — For the External Null Point $P_{2}$ beyond $A$ ($x_{2} > d$, $r_{2} = x_{2} - d$):",
+              "equations": [
+                "\\dfrac{1}{4\\pi\\epsilon_{0}} \\left[ \\dfrac{q_{1}}{x_{2}} - \\dfrac{q_{2}}{x_{2} - d} \\right] = 0",
+                "\\dfrac{q_{1}}{x_{2}} = \\dfrac{q_{2}}{x_{2} - d}",
+                "q_{1}(x_{2} - d) = q_{2} x_{2}",
+                "(q_{1} - q_{2}) x_{2} = q_{1} d",
+                "x_{2} = \\dfrac{q_{1} d}{q_{1} - q_{2}}"
+              ]
+            },
+            {
+              "step_no": 4,
+              "text": "Substituting NCERT values ($q_{1} = 3 \\times 10^{-8}\\text{ C}$, $q_{2} = 2 \\times 10^{-8}\\text{ C}$, $d = 15\\text{ cm}$) near the Smaller Magnitude Charge:",
+              "equations": [
+                "x_{1} = \\dfrac{3 \\times 15}{3 + 2} = \\dfrac{45}{5} = 9\\text{ cm}",
+                "x_{2} = \\dfrac{3 \\times 15}{3 - 2} = \\dfrac{45}{1} = 45\\text{ cm}"
+              ]
+            }
+          ],
+          "final_result": {
+            "latex": "\\boxed{x_{1} = \\dfrac{q_{1} d}{q_{1} + q_{2}} \\; (0 < x_{1} < d), \\quad x_{2} = \\dfrac{q_{1} d}{q_{1} - q_{2}} \\; (x_{2} > d)}",
+            "condition": "$|q_{1}| > |q_{2}|,\\; V(\\infty) = 0$"
+          }
+        },
+        "accepted_alternate_methods": [
+          "Measuring distances $y_1$ and $y_2$ from the smaller charge $-q_2$ to obtain $y_1 = \\dfrac{q_2 d}{q_1 + q_2}$ (internal) and $y_2 = \\dfrac{q_2 d}{q_1 - q_2}$ (external)."
+        ],
+        "common_mistakes": [
+          {
+            "mistake": "Finding only the internal point $x_1$ between the charges and omitting the external null point $x_2$ on the extended line.",
+            "marks_lost_at": "step 3",
+            "correct_practice": "Always solve both Case $I (0 < x_1 < d)$ and Case $II (x_2 > d)$ whenever two opposite charges have unequal magnitudes."
+          },
+          {
+            "mistake": "Writing $(d - x_2)$ instead of $(x_2 - d)$ as the distance from $-q_2$ for the external point $x_2 > d$.",
+            "marks_lost_at": "step 3",
+            "correct_practice": "Since potential depends on positive scalar distance |x - d|, always write $(x_2 - d)$ when $x_2 > d$."
+          }
+        ],
+        "exam_extras": {
+          "linked_questions": [
+            {
+              "question": "Why can there be no point with zero electrostatic potential to the left of the larger charge $+q_{1}$ ($x < 0$)?",
+              "answer": "Because every point with $x < 0$ is simultaneously closer to the larger-magnitude charge $+q_{1}$ and farther from the smaller-magnitude charge $-q_{2}$, so $|V_{1}| > |V_{2}|$ everywhere for $x < 0$."
+            },
+            {
+              "question": "Can two like point charges ($q_{1}q_{2} > 0$) ever produce a zero-potential null point at a finite distance?",
+              "answer": "No, because scalar potentials of like charges have the same algebraic sign and cannot cancel at any finite point, although the vector electric field $\\vec{E}$ does have a null point between them."
+            }
+          ],
+          "numerical_trap": {
+            "pattern": "Confusing zero-potential null points $(V = 0)$ with zero-electric-field null points $(E = 0)$ for two opposite charges.",
+            "key_step": "Remember $V = 0$ occurs at TWO points (one internal, one external), whereas vector $E = 0$ occurs ONLY at ONE external point beyond the smaller-magnitude charge."
+          }
+        },
+        "verification": {
+          "svg_labels_complete": true,
+          "latex_balanced": true,
+          "marks_sum_ok": true,
+          "keywords_used": true,
+          "notes": null
+        }
+      },
+      {
+        "derivation_id": "$DERIV_05$",
+        "chapter_id": "$CH_02$",
+        "chapter": "Electrostatic Potential and Capacitance",
+        "title": "Relation Between Electric Field and Potential Gradient & Orthogonality Proof",
+        "total_marks": 2,
+        "priority": "HIGH",
+        "student_tier": "Tier 1: Weak",
+        "section": "B",
+        "system_links": {
+          "topic_ids": [
+            "$TOPIC_05$"
+          ],
+          "formula_ids": [
+            "$FORM_05_01$",
+            "$FORM_05_02$"
+          ],
+          "linked_graph_ids": [
+            "$GRAPH_06$"
+          ],
+          "linked_arch_qids": [
+            "$ARCH_Q05$"
+          ],
+          "linked_question_ids": [
+            "$Q_08$",
+            "$Q_15$",
+            "$Q_16$",
+            "$Q_17$",
+            "$Q_24$"
+          ]
+        },
+        "pyq_citations": [
+          "CBSE 2026 (55/1/1 Q1, 55/1/2 Q3, 55/5/1 Q14)",
+          "CBSE 2024 (55(B)/S Q29)",
+          "CBSE 2025 (55/1/2 Q1)"
+        ],
+        "how_asked": [
+          {
+            "question": "Two closely spaced equipotential surfaces A and B with potentials V and $V + \\delta V$ (where $\\delta V$ is the change in V in the direction of electric field $\\vec{E}$) are kept $\\delta l$ distance apart. Deduce the relation between the electric field and the potential gradient between them, and write the two important conclusions concerning the relation between electric field and potential.",
+            "type": "deduce",
+            "source": "report"
+          },
+          {
+            "question": "Define an equipotential surface and prove that the electric field at every point is normal to the equipotential surface passing through that point.",
+            "type": "prove",
+            "source": "report"
+          },
+          {
+            "question": "Why can two equipotential surfaces never intersect each other? Show mathematically that the electric field is in the direction in which the potential decreases steepest.",
+            "type": "show",
+            "source": "report"
+          }
+        ],
+        "trigger_keywords": [
+          "Equipotential Surface",
+          "Potential Gradient",
+          "Steepest Decrease",
+          "Proof by Contradiction"
+        ],
+        "memory_anchor": {
+          "start_with": "Draw adjacent equipotential surfaces A (at V) and B (at $V + \\delta V$, with $\\delta V < 0$ along $\\vec{E}$) separated by normal distance $\\delta l$.",
+          "key_trick": "Equate external work $|\\vec{E}| \\delta l$ in moving +1 C from B to A against $\\vec{E}$ to potential difference $V_A - V_B = -\\delta V$.",
+          "land_at": "Divide by $\\delta l$ to get $|\\vec{E}| = -\\delta V / \\delta l = +|\\delta V| / \\delta l$ and prove $\\vec{E} \\perp$ surface via zero tangential work."
+        },
+        "marking_scheme": [
+          {
+            "checkpoint": "Diagram of adjacent equipotential surfaces A (V) and $B (V + \\delta V)$ with normal displacement $\\delta l$",
+            "marks": 0.5,
+            "at_steps": [
+              1
+            ]
+          },
+          {
+            "checkpoint": "Equating unit-charge work $|\\vec{E}|\\delta l$ to $V_A - V_B = -\\delta V$ and deducing $|\\vec{E}| = -\\delta V/\\delta l$",
+            "marks": 0.5,
+            "at_steps": [
+              2
+            ]
+          },
+          {
+            "checkpoint": "Stating the two NCERT conclusions on steepest potential decrease and normal magnitude",
+            "marks": 0.5,
+            "at_steps": [
+              3
+            ]
+          },
+          {
+            "checkpoint": "Proof by contradiction that electric field $\\vec{E}$ is normal to an equipotential surface at every point",
+            "marks": 0.5,
+            "at_steps": [
+              4
+            ]
+          }
+        ],
+        "answer": {
+          "setup": [
+            "Consider two closely spaced Equipotential Surface sheets $A$ and $B$ having potentials $V$ and $V + \\delta V$ (where $\\delta V < 0$ is the change in $V$ along electric field $\\vec{E}$), separated by perpendicular distance $\\delta l$.",
+            "Let a unit positive test charge ($+1\\text{ C}$) be moved along the perpendicular $\\delta l$ from point $P$ on surface $B$ to surface $A$ against $\\vec{E}$."
+          ],
+          "diagrams": [
+            {
+              "diagram_id": "$DERIV_05_D1$",
+              "placement": "start",
+              "caption": "Two closely spaced equipotential surfaces A (potential V) and B (potential V + δV) separated by normal distance δl",
+              "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 340' role='img' aria-label='Adjacent equipotential surfaces A and B and normal electric field E'><defs><marker id='d5a1' viewBox='0 0 10 10' refX='8' refY='5' markerWidth='6' markerHeight='6' orient='auto-start-reverse'><path d='M 0 1 L 9 5 L 0 9 z' fill='#111827'/></marker><marker id='d5a2' viewBox='0 0 10 10' refX='8' refY='5' markerWidth='6' markerHeight='6' orient='auto-start-reverse'><path d='M 0 1 L 9 5 L 0 9 z' fill='#374151'/></marker></defs><rect width='600' height='340' fill='#ffffff'/><path d='M 105 265 Q 255 235 425 260 L 495 190 Q 325 165 175 195 Z' fill='#f3f4f6' stroke='#111827' stroke-width='2'/><path d='M 95 180 Q 245 150 415 175 L 485 105 Q 315 80 165 110 Z' fill='#e5e7eb' fill-opacity='0.75' stroke='#111827' stroke-width='2'/><circle cx='285' cy='218' r='4.5' fill='#111827'/><text x='268' y='224' text-anchor='end' font-family='serif' font-size='15' font-weight='bold' fill='#111827'>A</text><circle cx='285' cy='132' r='4.5' fill='#111827'/><text x='268' y='128' text-anchor='end' font-family='serif' font-size='15' font-weight='bold' fill='#111827'>P</text><line x1='285' y1='218' x2='285' y2='132' stroke='#374151' stroke-width='2' stroke-dasharray='5,3' marker-start='url(#d5a2)' marker-end='url(#d5a2)'/><text x='302' y='182' font-family='serif' font-style='italic' font-size='16' font-weight='bold' fill='#111827'>δl</text><line x1='285' y1='132' x2='285' y2='38' stroke='#111827' stroke-width='2.4' marker-end='url(#d5a1)'/><text x='304' y='52' font-family='serif' font-style='italic' font-size='17' font-weight='bold' fill='#111827'>E</text><text x='155' y='158' font-family='serif' font-size='15' font-weight='bold' fill='#111827'>Surface B</text><text x='155' y='245' font-family='serif' font-size='15' font-weight='bold' fill='#111827'>Surface A</text><text x='498' y='118' font-family='serif' font-style='italic' font-size='16' font-weight='bold' fill='#111827'>V + δV</text><text x='508' y='204' font-family='serif' font-style='italic' font-size='16' font-weight='bold' fill='#111827'>V</text><text x='355' y='298' text-anchor='middle' font-family='serif' font-size='14' fill='#374151'>Equipotentials (δV &lt; 0 along E)</text></svg>",
+              "required_labels_drawn": [
+                "Surface A",
+                "Surface B",
+                "A",
+                "P",
+                "V",
+                "V + δV",
+                "δl",
+                "E",
+                "Equipotentials ($δV < 0$ along E)"
+              ]
+            },
+            {
+              "diagram_id": "$DERIV_05_D2$",
+              "placement": "$step_4$",
+              "caption": "Proof by contradiction: any non-normal electric field E at angle θ ≠ 90° creates a non-zero tangential component E cos θ",
+              "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 340' role='img' aria-label='Proof by contradiction that electric field is normal to an equipotential surface'><defs><marker id='d5b1' viewBox='0 0 10 10' refX='8' refY='5' markerWidth='6' markerHeight='6' orient='auto'><path d='M 0 1 L 9 5 L 0 9 z' fill='#111827'/></marker><marker id='d5b2' viewBox='0 0 10 10' refX='8' refY='5' markerWidth='6' markerHeight='6' orient='auto'><path d='M 0 1 L 9 5 L 0 9 z' fill='#374151'/></marker></defs><rect width='600' height='340' fill='#ffffff'/><line x1='80' y1='235' x2='520' y2='235' stroke='#111827' stroke-width='2.6'/><text x='300' y='275' text-anchor='middle' font-family='serif' font-size='15' font-weight='bold' fill='#111827'>Equipotential Surface (ΔV = 0)</text><rect x='220' y='219' width='16' height='16' fill='none' stroke='#6b7280' stroke-width='1.4'/><circle cx='220' cy='235' r='4.5' fill='#111827'/><text x='205' y='255' font-family='serif' font-size='15' font-weight='bold' fill='#111827'>P</text><line x1='220' y1='235' x2='220' y2='65' stroke='#111827' stroke-width='2.4' marker-end='url(#d5b1)'/><text x='205' y='60' text-anchor='end' font-family='serif' font-style='italic' font-size='16' font-weight='bold' fill='#111827'>E_n (θ = 90°)</text><line x1='220' y1='235' x2='365' y2='105' stroke='#374151' stroke-width='2' stroke-dasharray='6,4' marker-end='url(#d5b2)'/><text x='378' y='102' font-family='serif' font-style='italic' font-size='15' font-weight='bold' fill='#374151'>E (hypothetical)</text><line x1='220' y1='235' x2='365' y2='235' stroke='#374151' stroke-width='2.2' marker-end='url(#d5b2)'/><text x='305' y='220' text-anchor='middle' font-family='serif' font-style='italic' font-size='15' font-weight='bold' fill='#111827'>E cos θ = 0</text><path d='M 265 235 A 45 45 0 0 0 253 205' fill='none' stroke='#111827' stroke-width='1.5'/><text x='276' y='215' font-family='serif' font-style='italic' font-size='15' font-weight='bold' fill='#111827'>θ</text><text x='435' y='255' font-family='serif' font-style='italic' font-size='15' fill='#111827'>dl</text></svg>",
+              "required_labels_drawn": [
+                "Equipotential Surface $(ΔV = 0)$",
+                "P",
+                "$E_n (θ = 90°)$",
+                "E (hypothetical)",
+                "$E cos θ = 0$",
+                "θ",
+                "$dl$"
+              ]
+            }
+          ],
+          "steps": [
+            {
+              "step_no": 1,
+              "text": "External work $W_{BA}$ done in moving $+1\\text{ C}$ from Equipotential Surface $B$ to $A$ over normal distance $\\delta l$ is:",
+              "equations": [
+                "W_{BA} = |\\vec{E}| \\, \\delta l",
+                "V_{A} - V_{B} = V - (V + \\delta V) = -\\delta V"
+              ]
+            },
+            {
+              "step_no": 2,
+              "text": "Equating work $W_{BA}$ to potential difference $V_{A} - V_{B}$ yields the Potential Gradient relation:",
+              "equations": [
+                "|\\vec{E}| \\, \\delta l = V - (V + \\delta V) = -\\delta V",
+                "|\\vec{E}| = -\\dfrac{\\delta V}{\\delta l} = +\\dfrac{|\\delta V|}{\\delta l}",
+                "E_{r} = -\\dfrac{dV}{dr}"
+              ]
+            },
+            {
+              "step_no": 3,
+              "text": "This establishes two fundamental conclusions regarding electric field magnitude and direction of Steepest Decrease:",
+              "equations": [
+                "\\vec{E} \\text{ is in the direction in which potential } V \\text{ decreases steepest } (\\delta V < 0)",
+                "|\\vec{E}| = \\dfrac{|\\delta V|}{\\delta l} \\; (\\text{change in magnitude of } V \\text{ per unit normal displacement})"
+              ]
+            },
+            {
+              "step_no": 4,
+              "text": "By Proof by Contradiction, any tangential component $E \\cos\\theta$ would require non-zero work along an Equipotential Surface:",
+              "equations": [
+                "dW = q_{0} (E \\cos\\theta) \\, dl = q_{0} \\, \\Delta V = 0",
+                "E \\cos\\theta = 0 \\implies \\theta = 90^{\\circ} \\implies \\vec{E} \\perp \\text{Equipotential Surface}"
+              ]
+            }
+          ],
+          "final_result": {
+            "latex": "\\boxed{|\\vec{E}| = -\\dfrac{\\delta V}{\\delta l} = +\\dfrac{|\\delta V|}{\\delta l} \\quad \\left(E_{r} = -\\dfrac{dV}{dr}\\right)}",
+            "condition": "$\\delta V < 0 \\text{ along } \\vec{E}$"
+          }
+        },
+        "accepted_alternate_methods": [
+          "Using differential line integral $dV = -\\vec{E} \\cdot d\\vec{r} = -E_{r} dr \\implies E_{r} = -\\dfrac{dV}{dr}$."
+        ],
+        "common_mistakes": [
+          {
+            "mistake": "Omitting the negative sign in $E_x = -dV/dx$ when differentiating V(x) (e.g., getting -50 N/C instead of +50 N/C for $V = 10 - 50x$).",
+            "marks_lost_at": "step 2",
+            "correct_practice": "Always write the explicit minus sign in $E_x = -dV/dx$ before taking the derivative of V(x)."
+          },
+          {
+            "mistake": "Stating the angle between $\\vec{E}$ and the outward normal to an equipotential surface is $90^\\circ$.",
+            "marks_lost_at": "step 4",
+            "correct_practice": "Electric field $\\vec{E}$ is at $90^\\circ$ to the equipotential surface itself, so it is at $0^\\circ$ (or $180^\\circ$) to the normal to that surface."
+          }
+        ],
+        "exam_extras": {
+          "linked_questions": [
+            {
+              "question": "Why can two equipotential surfaces never intersect each other?",
+              "answer": "If two equipotential surfaces intersected, there would be two different values of electric potential $V$ (and two distinct normal directions of $\\vec{E}$) at the single point of intersection, which is physically impossible."
+            },
+            {
+              "question": "Why are equipotential surfaces closely spaced in regions of strong electric field and widely spaced in regions of weak electric field?",
+              "answer": "Because for a constant potential difference $\\delta V$ between adjacent surfaces, normal spacing satisfies $\\delta l = \\dfrac{|\\delta V|}{|\\vec{E}|} \\propto \\dfrac{1}{|\\vec{E}|}$."
+            }
+          ],
+          "numerical_trap": {
+            "pattern": "Finding 3D electric field vector $\\vec{E}$ when potential is given in Cartesian coordinates $V(x, y, z) = ax^2 - by^2$.",
+            "key_step": "Apply partial differentiation with negative signs along each axis: $\\vec{E} = -(\\partial V/\\partial x)\\hat{i} - (\\partial V/\\partial y)\\hat{j} - (\\partial V/\\partial z)\\hat{k}$."
+          }
+        },
+        "verification": {
+          "svg_labels_complete": true,
+          "latex_balanced": true,
+          "marks_sum_ok": true,
+          "keywords_used": true,
+          "notes": null
+        }
+      },
+      {
+        "derivation_id": "$DERIV_06$",
+        "chapter_id": "$CH_02$",
+        "chapter": "Electrostatic Potential and Capacitance",
+        "title": "Electrostatic Potential Energy of a System of Two, Three, and Four Point Charges",
+        "total_marks": 3,
+        "priority": "HIGH",
+        "student_tier": "Tier 1: Weak",
+        "section": "C",
+        "system_links": {
+          "topic_ids": [
+            "$TOPIC_06$"
+          ],
+          "formula_ids": [
+            "$FORM_06_01$"
+          ],
+          "linked_graph_ids": [
+            "$GRAPH_07$"
+          ],
+          "linked_arch_qids": [
+            "$ARCH_Q06$"
+          ],
+          "linked_question_ids": [
+            "$Q_09$",
+            "$Q_18$",
+            "$Q_19$",
+            "$Q_25$"
+          ]
+        },
+        "pyq_citations": [
+          "CBSE 2023 (55/2/1 Q23)",
+          "CBSE 2024 (55(B)/S Q1)",
+          "CBSE 2026 (55/2/1 Q5, 55/2/2 Q7)"
+        ],
+        "how_asked": [
+          {
+            "question": "Define electrostatic potential energy of a system of point charges and deduce the expression for the electrostatic potential energy of a system of (i) two point charges $q_1$ and $q_2$, and (ii) three point charges $q_1, q_2$ and $q_3$ located at positions $\\vec{r}_1, \\vec{r}_2$ and $\\vec{r}_3$ respectively.",
+            "type": "deduce",
+            "source": "report"
+          },
+          {
+            "question": "State the significance of a negative value of electrostatic potential energy of a system of charges. Three charges are placed at the corners of an equilateral triangle ABC of side a. Obtain and calculate the electric potential energy of the system of three charges.",
+            "type": "obtain",
+            "source": "report"
+          },
+          {
+            "question": "Four charges +q, -q, +q, -q are arranged at the corners of a square ABCD of side d. (a) Find the work required to put together this arrangement. (b) A charge $q_0$ is brought to the centre E of the square, the four charges being held fixed at its corners. How much extra work is needed to do this?",
+            "type": "derive",
+            "source": "report"
+          }
+        ],
+        "trigger_keywords": [
+          "Assembly Work",
+          "Zero External Field",
+          "Conservative Force",
+          "Configuration State"
+        ],
+        "memory_anchor": {
+          "start_with": "Start with all charges at infinity in zero external field; bringing first charge $q_1$ to $\\vec{r}_1$ requires zero work $(W_1 = 0)$.",
+          "key_trick": "Bring each subsequent charge against the potential of already-placed charges: $W_2 = q_2 V_1$ and $W_3 = q_3 V_{1,2}$.",
+          "land_at": "Sum $W = \\sum W_i$ over all N(N-1)/2 unique pairs (3 terms for triangle, 6 terms for square ABCD)."
+        },
+        "marking_scheme": [
+          {
+            "checkpoint": "Diagram of 3-charge triangle and 4-charge square with zero work $W_1 = 0$ for the first charge",
+            "marks": 0.5,
+            "at_steps": [
+              1
+            ]
+          },
+          {
+            "checkpoint": "Deduction of two-charge assembly work $W_2$ and potential energy $U_{12} = q_1 q_2 / (4\\pi\\epsilon_{0}r_{12})$",
+            "marks": 0.5,
+            "at_steps": [
+              2
+            ]
+          },
+          {
+            "checkpoint": "Deduction of three-charge work $W_3$ and total 3-pair potential energy $U = W_1 + W_2 + W_3$",
+            "marks": 1,
+            "at_steps": [
+              3,
+              4
+            ]
+          },
+          {
+            "checkpoint": "4-charge square ABCD assembly energy $U_{square}$ and zero extra work for $q_0$ at centre E",
+            "marks": 1,
+            "at_steps": [
+              5
+            ]
+          }
+        ],
+        "answer": {
+          "setup": [
+            "Consider point charges $q_{1}, q_{2}, q_{3}$ initially at infinity in a region of Zero External Field, to be assembled at positions $\\vec{r}_{1}, \\vec{r}_{2}, \\vec{r}_{3}$ with mutual separations $r_{12}, r_{13}, r_{23}$.",
+            "Because electrostatic force is a Conservative Force, the total Assembly Work depends only on the final Configuration State."
+          ],
+          "diagrams": [
+            {
+              "diagram_id": "$DERIV_06_D1$",
+              "placement": "start",
+              "caption": "Three-charge system $(q_1, q_2, q_3)$ with mutual distances $r_{12}, r_{13}, r_{23}$ (left) and four-charge square ABCD of side d (right)",
+              "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 340' role='img' aria-label='Three-charge triangle and four-charge square ABCD configurations'><rect width='600' height='340' fill='#ffffff'/><polygon points='60,115 265,95 155,255' fill='#f3f4f6' fill-opacity='0.6' stroke='#111827' stroke-width='2'/><circle cx='155' cy='255' r='6.5' fill='#111827'/><text x='155' y='282' text-anchor='middle' font-family='serif' font-style='italic' font-size='16' font-weight='bold' fill='#111827'>q_1</text><circle cx='265' cy='95' r='6.5' fill='#111827'/><text x='278' y='92' font-family='serif' font-style='italic' font-size='16' font-weight='bold' fill='#111827'>q_2</text><circle cx='60' cy='115' r='6.5' fill='#111827'/><text x='36' y='115' font-family='serif' font-style='italic' font-size='16' font-weight='bold' fill='#111827'>q_3</text><text x='228' y='188' font-family='serif' font-style='italic' font-size='15' font-weight='bold' fill='#111827'>r_{12}</text><text x='86' y='198' font-family='serif' font-style='italic' font-size='15' font-weight='bold' fill='#111827'>r_{13}</text><text x='162' y='92' text-anchor='middle' font-family='serif' font-style='italic' font-size='15' font-weight='bold' fill='#111827'>r_{23}</text><line x1='305' y1='30' x2='305' y2='310' stroke='#e5e7eb' stroke-width='2'/><rect x='365' y='85' width='170' height='170' fill='#f3f4f6' fill-opacity='0.5' stroke='#111827' stroke-width='2'/><line x1='365' y1='85' x2='535' y2='255' stroke='#6b7280' stroke-width='1.5' stroke-dasharray='5,4'/><line x1='535' y1='85' x2='365' y2='255' stroke='#6b7280' stroke-width='1.5' stroke-dasharray='5,4'/><circle cx='365' cy='85' r='7' fill='#ffffff' stroke='#111827' stroke-width='2'/><text x='345' y='82' font-family='serif' font-size='15' font-weight='bold' fill='#111827'>A</text><text x='365' y='68' text-anchor='middle' font-family='serif' font-style='italic' font-size='15' font-weight='bold' fill='#111827'>+q</text><circle cx='535' cy='85' r='7' fill='#ffffff' stroke='#111827' stroke-width='2'/><text x='550' y='82' font-family='serif' font-size='15' font-weight='bold' fill='#111827'>B</text><text x='535' y='68' text-anchor='middle' font-family='serif' font-style='italic' font-size='15' font-weight='bold' fill='#111827'>-q</text><circle cx='535' cy='255' r='7' fill='#ffffff' stroke='#111827' stroke-width='2'/><text x='550' y='262' font-family='serif' font-size='15' font-weight='bold' fill='#111827'>C</text><text x='535' y='280' text-anchor='middle' font-family='serif' font-style='italic' font-size='15' font-weight='bold' fill='#111827'>+q</text><circle cx='365' cy='255' r='7' fill='#ffffff' stroke='#111827' stroke-width='2'/><text x='345' y='262' font-family='serif' font-size='15' font-weight='bold' fill='#111827'>D</text><text x='365' y='280' text-anchor='middle' font-family='serif' font-style='italic' font-size='15' font-weight='bold' fill='#111827'>-q</text><circle cx='450' cy='170' r='4.5' fill='#111827'/><text x='450' y='194' text-anchor='middle' font-family='serif' font-size='15' font-weight='bold' fill='#111827'>E</text><text x='450' y='154' text-anchor='middle' font-family='serif' font-style='italic' font-size='14' font-weight='bold' fill='#111827'>q_0</text><text x='552' y='175' font-family='serif' font-style='italic' font-size='16' font-weight='bold' fill='#111827'>d</text><text x='415' y='125' font-family='serif' font-style='italic' font-size='14' fill='#374151'>d√2</text></svg>",
+              "required_labels_drawn": [
+                "$q_1$",
+                "$q_2$",
+                "$q_3$",
+                "$r_{12}$",
+                "$r_{13}$",
+                "$r_{23}$",
+                "A",
+                "B",
+                "C",
+                "D",
+                "E",
+                "+q",
+                "-q",
+                "$q_0$",
+                "d",
+                "d√2"
+              ]
+            },
+            {
+              "diagram_id": "$DERIV_06_D2$",
+              "placement": "$step_3$",
+              "caption": "Step-by-step assembly of three point charges from infinity showing pairwise interaction bonds",
+              "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 340' role='img' aria-label='Progressive three-step assembly of point charges q1, q2, q3'><rect width='600' height='340' fill='#ffffff'/><rect x='25' y='45' width='165' height='245' rx='8' fill='#f3f4f6' stroke='#9ca3af' stroke-width='1.5'/><text x='107' y='75' text-anchor='middle' font-family='serif' font-size='15' font-weight='bold' fill='#111827'>Step 1: W_1 = 0</text><circle cx='107' cy='215' r='6.5' fill='#111827'/><text x='107' y='242' text-anchor='middle' font-family='serif' font-style='italic' font-size='15' font-weight='bold' fill='#111827'>q_1</text><circle cx='107' cy='215' r='36' fill='none' stroke='#6b7280' stroke-width='1.2' stroke-dasharray='4,4'/><text x='107' y='165' text-anchor='middle' font-family='serif' font-style='italic' font-size='14' fill='#374151'>V_1</text><rect x='217' y='45' width='165' height='245' rx='8' fill='#f3f4f6' stroke='#9ca3af' stroke-width='1.5'/><text x='300' y='75' text-anchor='middle' font-family='serif' font-size='15' font-weight='bold' fill='#111827'>Step 2: W_2 = q_2 V_1</text><line x1='265' y1='225' x2='345' y2='130' stroke='#111827' stroke-width='2.2'/><circle cx='265' cy='225' r='6.5' fill='#111827'/><text x='265' y='250' text-anchor='middle' font-family='serif' font-style='italic' font-size='15' font-weight='bold' fill='#111827'>q_1</text><circle cx='345' cy='130' r='6.5' fill='#111827'/><text x='345' y='114' text-anchor='middle' font-family='serif' font-style='italic' font-size='15' font-weight='bold' fill='#111827'>q_2</text><text x='322' y='188' font-family='serif' font-style='italic' font-size='14' font-weight='bold' fill='#111827'>r_{12}</text><rect x='410' y='45' width='165' height='245' rx='8' fill='#f3f4f6' stroke='#9ca3af' stroke-width='1.5'/><text x='492' y='75' text-anchor='middle' font-family='serif' font-size='15' font-weight='bold' fill='#111827'>Step 3: W_3 = q_3 V_{1,2}</text><polygon points='438,140 545,125 490,225' fill='none' stroke='#111827' stroke-width='2.2'/><circle cx='490' cy='225' r='6.5' fill='#111827'/><text x='490' y='250' text-anchor='middle' font-family='serif' font-style='italic' font-size='15' font-weight='bold' fill='#111827'>q_1</text><circle cx='545' cy='125' r='6.5' fill='#111827'/><text x='555' y='114' text-anchor='middle' font-family='serif' font-style='italic' font-size='15' font-weight='bold' fill='#111827'>q_2</text><circle cx='438' cy='140' r='6.5' fill='#111827'/><text x='432' y='124' text-anchor='middle' font-family='serif' font-style='italic' font-size='15' font-weight='bold' fill='#111827'>q_3</text><text x='492' y='122' text-anchor='middle' font-family='serif' font-style='italic' font-size='13' fill='#111827'>r_{23}</text><text x='448' y='195' font-family='serif' font-style='italic' font-size='13' fill='#111827'>r_{13}</text><text x='532' y='190' font-family='serif' font-style='italic' font-size='13' fill='#111827'>r_{12}</text></svg>",
+              "required_labels_drawn": [
+                "Step $1: W_1 = 0$",
+                "Step $2: W_2 = q_2 V_1$",
+                "Step $3: W_3 = q_3 V_{1,2}$",
+                "$q_1$",
+                "$q_2$",
+                "$q_3$",
+                "$V_1$",
+                "$r_{12}$",
+                "$r_{13}$",
+                "$r_{23}$"
+              ]
+            }
+          ],
+          "steps": [
+            {
+              "step_no": 1,
+              "text": "Bringing first charge $q_{1}$ from infinity to $\\vec{r}_{1}$ in Zero External Field requires zero work and establishes potential $V_{1}$:",
+              "equations": [
+                "W_{1} = 0",
+                "V_{1}(\\vec{r}_{P}) = \\dfrac{1}{4\\pi\\epsilon_{0}} \\dfrac{q_{1}}{r_{1P}}"
+              ]
+            },
+            {
+              "step_no": 2,
+              "text": "Bringing second charge $q_{2}$ from infinity to $\\vec{r}_{2}$ against $V_{1}$ gives two-charge potential energy $U_{12}$:",
+              "equations": [
+                "W_{2} = q_{2} V_{1}(\\vec{r}_{2}) = \\dfrac{1}{4\\pi\\epsilon_{0}} \\dfrac{q_{1} q_{2}}{r_{12}}",
+                "U_{12} = W_{1} + W_{2} = \\dfrac{1}{4\\pi\\epsilon_{0}} \\dfrac{q_{1} q_{2}}{r_{12}}"
+              ]
+            },
+            {
+              "step_no": 3,
+              "text": "Bringing third charge $q_{3}$ from infinity to $\\vec{r}_{3}$ against combined potential $V_{1,2}$ requires work $W_{3}$:",
+              "equations": [
+                "V_{1,2}(\\vec{r}_{3}) = \\dfrac{1}{4\\pi\\epsilon_{0}} \\left( \\dfrac{q_{1}}{r_{13}} + \\dfrac{q_{2}}{r_{23}} \\right)",
+                "W_{3} = q_{3} V_{1,2}(\\vec{r}_{3}) = \\dfrac{1}{4\\pi\\epsilon_{0}} \\left( \\dfrac{q_{1} q_{3}}{r_{13}} + \\dfrac{q_{2} q_{3}}{r_{23}} \\right)"
+              ]
+            },
+            {
+              "step_no": 4,
+              "text": "For a Conservative Force, total Assembly Work $U = W_{1} + W_{2} + W_{3}$ stored in the Configuration State is:",
+              "equations": [
+                "U = W_{1} + W_{2} + W_{3}",
+                "U = \\dfrac{1}{4\\pi\\epsilon_{0}} \\left( \\dfrac{q_{1} q_{2}}{r_{12}} + \\dfrac{q_{1} q_{3}}{r_{13}} + \\dfrac{q_{2} q_{3}}{r_{23}} \\right)"
+              ]
+            },
+            {
+              "step_no": 5,
+              "text": "For alternating charges $+q, -q, +q, -q$ on square $ABCD$ of side $d$, total energy and extra work at $E$ are:",
+              "equations": [
+                "W_{A} = 0, \\quad W_{B} = -\\dfrac{q^{2}}{4\\pi\\epsilon_{0} d}, \\quad W_{C} = -\\dfrac{q^{2}}{4\\pi\\epsilon_{0} d}\\left(1 - \\dfrac{1}{\\sqrt{2}}\\right), \\quad W_{D} = -\\dfrac{q^{2}}{4\\pi\\epsilon_{0} d}\\left(2 - \\dfrac{1}{\\sqrt{2}}\\right)",
+                "U_{\\text{square}} = W_{A} + W_{B} + W_{C} + W_{D} = -\\dfrac{q^{2}}{4\\pi\\epsilon_{0} d}\\left(4 - \\sqrt{2}\\right)",
+                "W_{\\text{extra}} = q_{0} V_{E} = q_{0}(0) = 0"
+              ]
+            }
+          ],
+          "final_result": {
+            "latex": "\\boxed{U = \\dfrac{1}{4\\pi\\epsilon_{0}} \\left( \\dfrac{q_{1} q_{2}}{r_{12}} + \\dfrac{q_{1} q_{3}}{r_{13}} + \\dfrac{q_{2} q_{3}}{r_{23}} \\right) = \\dfrac{1}{4\\pi\\epsilon_{0}} \\sum_{i < j} \\dfrac{q_{i} q_{j}}{r_{ij}}}",
+            "condition": "$U(\\infty) = 0,\\; \\vec{E}_{\\text{ext}} = 0$"
+          }
+        },
+        "accepted_alternate_methods": [
+          "Summing over all 6 unique pairs (4 sides of length d and 2 diagonals of length $d\\sqrt{2}$) directly for square ABCD: $U = \\dfrac{1}{4\\pi\\epsilon_{0}}\\left[4\\dfrac{(+q)(-q)}{d} + 2\\dfrac{q^{2}}{d\\sqrt{2}}\\right] = -\\dfrac{q^{2}}{4\\pi\\epsilon_{0}d}(4 - \\sqrt{2})$."
+        ],
+        "common_mistakes": [
+          {
+            "mistake": "Writing $r_{ij}^{2}$ instead of $r_{ij}$ in the denominator of electrostatic potential energy U.",
+            "marks_lost_at": "step 2",
+            "correct_practice": "Potential V and potential energy U vary inversely as distance (1/r), whereas only force F and field E have $r^{2}$ in the denominator."
+          },
+          {
+            "mistake": "Double-counting interaction pairs by summing over all i and j without restricting to $i < j$.",
+            "marks_lost_at": "step 4",
+            "correct_practice": "Count only N(N-1)/2 unique pairs: 1 pair for 2 charges, 3 pairs for 3 charges, and 6 pairs (4 sides + 2 diagonals) for 4 charges."
+          }
+        ],
+        "exam_extras": {
+          "linked_questions": [
+            {
+              "question": "What is the physical significance of (i) a positive value ($U > 0$) and (ii) a negative value ($U < 0$) of electrostatic potential energy?",
+              "answer": "(i) $U > 0$ means the net electrostatic force is repulsive and positive external work was required to bring the charges together from infinity. (ii) $U < 0$ means the net electrostatic force is attractive, the system is bound, and positive external work ($W_{\\text{sep}} = -U > 0$) is required to separate the charges to infinity."
+            },
+            {
+              "question": "Does the electrostatic potential energy of a configuration of charges depend on the order in which the charges are assembled?",
+              "answer": "No, because the electrostatic force is conservative and work done is path-independent, so $U$ depends only on the final configuration state."
+            }
+          ],
+          "numerical_trap": {
+            "pattern": "Finding unknown charge Q at the third vertex of an equilateral triangle (with +q and +2q at the other two vertices) when net system potential energy $U = 0$.",
+            "key_step": "Equate the sum of all three charge products to zero: $q(2q) + qQ + 2qQ = 0 \\implies 3qQ = -2q^2 \\implies Q = -(2/3)q$."
+          }
+        },
+        "verification": {
+          "svg_labels_complete": true,
+          "latex_balanced": true,
+          "marks_sum_ok": true,
+          "keywords_used": true,
+          "notes": null
+        }
+      }
+    ]
+  },
+  {
+    "batch": {
+      "batch_number": 3,
+      "derivation_ids": [
+        "$DERIV_07$",
+        "$DERIV_08$",
+        "$DERIV_09$"
+      ],
+      "is_final_batch": false,
+      "next_derivation_id": "$DERIV_10$"
+    },
+    "derivations": [
+      {
+        "derivation_id": "$DERIV_07$",
+        "chapter_id": "$CH_02$",
+        "chapter": "Electrostatic Potential and Capacitance",
+        "title": "Potential Energy of a System of Two Point Charges in an External Electric Field",
+        "total_marks": 3,
+        "priority": "$MUST_DO_PARETO$",
+        "student_tier": "Tier 2: Moderate",
+        "section": "C",
+        "system_links": {
+          "topic_ids": [
+            "$TOPIC_07$"
+          ],
+          "formula_ids": [
+            "$FORM_07_01$"
+          ],
+          "linked_graph_ids": [],
+          "linked_arch_qids": [
+            "$ARCH_Q07$"
+          ],
+          "linked_question_ids": [
+            "$Q_34$",
+            "$Q_50$"
+          ]
+        },
+        "pyq_citations": [
+          "CBSE 2024 (55/S/1 Q23)",
+          "CBSE 2024 (55/S/2 Q25)",
+          "CBSE 2024 (55/S/3 Q23)",
+          "CBSE 2023 (55/4/1)"
+        ],
+        "how_asked": [
+          {
+            "question": "Obtain an expression for the electrostatic potential energy of a system of two point charges $q_1$ and $q_2$ located at positions $\\vec{r}_1$ and $\\vec{r}_2$ respectively in the presence of an external electric field $\\vec{E}$.",
+            "type": "obtain",
+            "source": "report"
+          },
+          {
+            "question": "Two point charges of $10\\text{ }\\mu\\text{C}$ and $20\\text{ }\\mu\\text{C}$ (or $7\\text{ }\\mu\\text{C}$ and $-2\\text{ }\\mu\\text{C}$) are located at points (-4\\text{ cm}, 0, 0) and (5\\text{ cm}, 0, 0) (or (-9\\text{ cm}, 0, 0) and (9\\text{ cm}, 0, 0)) respectively, in a region with an external electric field $E = \\dfrac{A}{r^{2}}$. Deduce and calculate the electrostatic potential energy of the system.",
+            "type": "deduce",
+            "source": "report"
+          }
+        ],
+        "trigger_keywords": [
+          "External Electric Field",
+          "External Potential",
+          "Superposition Principle",
+          "Mutual Interaction Energy"
+        ],
+        "memory_anchor": {
+          "start_with": "Bring first charge $q_1$ from $\\infty$ to $\\vec{r}_1$ against external potential $V(\\vec{r}_1)$, requiring non-zero work $W_1 = q_1 V(\\vec{r}_1)$.",
+          "key_trick": "Bring second charge $q_2$ to $\\vec{r}_2$ against both external potential $V(\\vec{r}_2)$ and the Coulomb potential of $q_1$.",
+          "land_at": "Sum $W_1 + W_2$ to land at the 3-term energy $U = q_1 V(\\vec{r}_1) + q_2 V(\\vec{r}_2) + q_1 q_2 / (4\\pi\\epsilon_{0}r_{12})$."
+        },
+        "marking_scheme": [
+          {
+            "checkpoint": "Diagram of charges $q_1, q_2$ in external field $\\vec{E}$ and work $W_1 = q_1 V(\\vec{r}_1)$ on first charge",
+            "marks": 0.5,
+            "at_steps": [
+              1
+            ]
+          },
+          {
+            "checkpoint": "Work $W_2$ on second charge $q_2$ against both external field and Coulomb field of $q_1$",
+            "marks": 1,
+            "at_steps": [
+              2
+            ]
+          },
+          {
+            "checkpoint": "Superposition of total work $U = W_1 + W_2$ yielding the 3-term potential energy expression",
+            "marks": 1,
+            "at_steps": [
+              3
+            ]
+          },
+          {
+            "checkpoint": "Deduction for radially varying external field $E = A/r^2$ giving $V(r) = A/r$",
+            "marks": 0.5,
+            "at_steps": [
+              4
+            ]
+          }
+        ],
+        "answer": {
+          "setup": [
+            "Consider two point charges $q_{1}$ and $q_{2}$ to be assembled at position vectors $\\vec{r}_{1}$ and $\\vec{r}_{2}$ (with mutual separation $r_{12}$) in the presence of an External Electric Field $\\vec{E}$.",
+            "Let $V(\\vec{r}_{1})$ and $V(\\vec{r}_{2})$ denote the External Potential at $\\vec{r}_{1}$ and $\\vec{r}_{2}$ produced by unspecified external sources, taking $V(\\infty) = 0$."
+          ],
+          "diagrams": [
+            {
+              "diagram_id": "$DERIV_07_D1$",
+              "placement": "start",
+              "caption": "System of two point charges $q_1$ and $q_2$ at positions $r_1$ and $r_2$ in an external electric field E",
+              "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 340' role='img' aria-label='Two point charges q1 and q2 in an external electric field E'><defs><marker id='d7a1' viewBox='0 0 10 10' refX='8' refY='5' markerWidth='6' markerHeight='6' orient='auto'><path d='M 0 1 L 9 5 L 0 9 z' fill='#111827'/></marker><marker id='d7a2' viewBox='0 0 10 10' refX='8' refY='5' markerWidth='6' markerHeight='6' orient='auto'><path d='M 0 1 L 9 5 L 0 9 z' fill='#6b7280'/></marker></defs><rect width='600' height='340' fill='#ffffff'/><line x1='55' y1='65' x2='545' y2='65' stroke='#9ca3af' stroke-width='1.5' stroke-dasharray='8,5' marker-end='url(#d7a2)'/><line x1='55' y1='135' x2='545' y2='135' stroke='#9ca3af' stroke-width='1.5' stroke-dasharray='8,5' marker-end='url(#d7a2)'/><line x1='55' y1='205' x2='545' y2='205' stroke='#9ca3af' stroke-width='1.5' stroke-dasharray='8,5' marker-end='url(#d7a2)'/><line x1='55' y1='275' x2='545' y2='275' stroke='#9ca3af' stroke-width='1.5' stroke-dasharray='8,5' marker-end='url(#d7a2)'/><text x='525' y='52' font-family='serif' font-style='italic' font-size='17' font-weight='bold' fill='#111827'>E</text><circle cx='120' cy='285' r='4.5' fill='#111827'/><text x='102' y='302' font-family='serif' font-size='16' font-weight='bold' fill='#111827'>O</text><line x1='120' y1='285' x2='215' y2='115' stroke='#374151' stroke-width='2' marker-end='url(#d7a1)'/><line x1='120' y1='285' x2='425' y2='185' stroke='#374151' stroke-width='2' marker-end='url(#d7a1)'/><line x1='220' y1='110' x2='430' y2='182' stroke='#111827' stroke-width='2.2'/><circle cx='220' cy='110' r='8' fill='#f3f4f6' stroke='#111827' stroke-width='2'/><text x='220' y='88' text-anchor='middle' font-family='serif' font-style='italic' font-size='16' font-weight='bold' fill='#111827'>q_1</text><text x='220' y='152' text-anchor='middle' font-family='serif' font-style='italic' font-size='14' fill='#374151'>V(r_1)</text><circle cx='430' cy='182' r='8' fill='#f3f4f6' stroke='#111827' stroke-width='2'/><text x='430' y='160' text-anchor='middle' font-family='serif' font-style='italic' font-size='16' font-weight='bold' fill='#111827'>q_2</text><text x='430' y='224' text-anchor='middle' font-family='serif' font-style='italic' font-size='14' fill='#374151'>V(r_2)</text><text x='150' y='192' font-family='serif' font-style='italic' font-size='16' font-weight='bold' fill='#111827'>r_1</text><text x='285' y='252' font-family='serif' font-style='italic' font-size='16' font-weight='bold' fill='#111827'>r_2</text><text x='332' y='132' text-anchor='middle' font-family='serif' font-style='italic' font-size='16' font-weight='bold' fill='#111827'>r_{12}</text></svg>",
+              "required_labels_drawn": [
+                "O",
+                "$q_1$",
+                "$q_2$",
+                "$r_1$",
+                "$r_2$",
+                "$r_{12}$",
+                "E",
+                "$V(r_1)$",
+                "$V(r_2)$"
+              ]
+            },
+            {
+              "diagram_id": "$DERIV_07_D2$",
+              "placement": "$step_2$",
+              "caption": "Progressive assembly of $q_1$ and $q_2$ in an external field: Step 1 against $V(r_1)$ and Step 2 against both $V(r_2)$ and $q_1$",
+              "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 340' role='img' aria-label='Two-step assembly of charges q1 and q2 in an external field'><defs><marker id='d7b1' viewBox='0 0 10 10' refX='8' refY='5' markerWidth='6' markerHeight='6' orient='auto'><path d='M 0 1 L 9 5 L 0 9 z' fill='#6b7280'/></marker></defs><rect width='600' height='340' fill='#ffffff'/><rect x='25' y='40' width='260' height='260' rx='8' fill='#f3f4f6' stroke='#9ca3af' stroke-width='1.5'/><text x='155' y='68' text-anchor='middle' font-family='serif' font-size='15' font-weight='bold' fill='#111827'>Step 1: W_1 = q_1 V(r_1)</text><line x1='45' y1='125' x2='265' y2='125' stroke='#9ca3af' stroke-width='1.4' stroke-dasharray='6,4' marker-end='url(#d7b1)'/><line x1='45' y1='215' x2='265' y2='215' stroke='#9ca3af' stroke-width='1.4' stroke-dasharray='6,4' marker-end='url(#d7b1)'/><text x='252' y='112' font-family='serif' font-style='italic' font-size='15' font-weight='bold' fill='#111827'>E</text><circle cx='125' cy='165' r='7.5' fill='#111827'/><text x='125' y='145' text-anchor='middle' font-family='serif' font-style='italic' font-size='15' font-weight='bold' fill='#111827'>q_1</text><text x='125' y='198' text-anchor='middle' font-family='serif' font-style='italic' font-size='14' fill='#374151'>V(r_1)</text><rect x='315' y='40' width='260' height='260' rx='8' fill='#f3f4f6' stroke='#9ca3af' stroke-width='1.5'/><text x='445' y='68' text-anchor='middle' font-family='serif' font-size='15' font-weight='bold' fill='#111827'>Step 2: W_2 = q_2 V(r_2) + U_{12}</text><line x1='335' y1='125' x2='555' y2='125' stroke='#9ca3af' stroke-width='1.4' stroke-dasharray='6,4' marker-end='url(#d7b1)'/><line x1='335' y1='215' x2='555' y2='215' stroke='#9ca3af' stroke-width='1.4' stroke-dasharray='6,4' marker-end='url(#d7b1)'/><line x1='385' y1='155' x2='505' y2='195' stroke='#111827' stroke-width='2.2'/><circle cx='385' cy='155' r='7.5' fill='#111827'/><text x='385' y='138' text-anchor='middle' font-family='serif' font-style='italic' font-size='15' font-weight='bold' fill='#111827'>q_1</text><circle cx='505' cy='195' r='7.5' fill='#111827'/><text x='505' y='178' text-anchor='middle' font-family='serif' font-style='italic' font-size='15' font-weight='bold' fill='#111827'>q_2</text><text x='505' y='238' text-anchor='middle' font-family='serif' font-style='italic' font-size='14' fill='#374151'>V(r_2)</text><text x='452' y='162' text-anchor='middle' font-family='serif' font-style='italic' font-size='14' font-weight='bold' fill='#111827'>r_{12}</text></svg>",
+              "required_labels_drawn": [
+                "Step $1: W_1 = q_1 V(r_1)$",
+                "Step $2: W_2 = q_2 V(r_2) + U_{12}$",
+                "$q_1$",
+                "$q_2$",
+                "$V(r_1)$",
+                "$V(r_2)$",
+                "$r_{12}$",
+                "E"
+              ]
+            }
+          ],
+          "steps": [
+            {
+              "step_no": 1,
+              "text": "Work $W_{1}$ done in bringing first charge $q_{1}$ from infinity to $\\vec{r}_{1}$ against External Potential $V(\\vec{r}_{1})$ is:",
+              "equations": [
+                "W_{1} = q_{1} V(\\vec{r}_{1})"
+              ]
+            },
+            {
+              "step_no": 2,
+              "text": "By the Superposition Principle, work $W_{2}$ done in bringing $q_{2}$ to $\\vec{r}_{2}$ against $\\vec{E}$ and $q_{1}$ is:",
+              "equations": [
+                "W_{2,\\text{ext}} = q_{2} V(\\vec{r}_{2})",
+                "W_{2,1} = \\dfrac{1}{4\\pi\\epsilon_{0}} \\dfrac{q_{1} q_{2}}{r_{12}}",
+                "W_{2} = W_{2,\\text{ext}} + W_{2,1} = q_{2} V(\\vec{r}_{2}) + \\dfrac{1}{4\\pi\\epsilon_{0}} \\dfrac{q_{1} q_{2}}{r_{12}}"
+              ]
+            },
+            {
+              "step_no": 3,
+              "text": "Adding $W_{1}$ and $W_{2}$ gives total potential energy $U$ including Mutual Interaction Energy:",
+              "equations": [
+                "U = W_{1} + W_{2}",
+                "U = q_{1} V(\\vec{r}_{1}) + q_{2} V(\\vec{r}_{2}) + \\dfrac{1}{4\\pi\\epsilon_{0}} \\dfrac{q_{1} q_{2}}{r_{12}}"
+              ]
+            },
+            {
+              "step_no": 4,
+              "text": "For a radially varying External Electric Field $E = \\dfrac{A}{r^{2}}$, integrating $E = -\\dfrac{dV}{dr}$ yields:",
+              "equations": [
+                "V(r) = -\\int_{\\infty}^{r} \\dfrac{A}{r'^{2}} dr' = \\dfrac{A}{r}",
+                "U = \\dfrac{A q_{1}}{r_{1}} + \\dfrac{A q_{2}}{r_{2}} + \\dfrac{1}{4\\pi\\epsilon_{0}} \\dfrac{q_{1} q_{2}}{r_{12}}"
+              ]
+            }
+          ],
+          "final_result": {
+            "latex": "\\boxed{U = q_{1} V(\\vec{r}_{1}) + q_{2} V(\\vec{r}_{2}) + \\dfrac{1}{4\\pi\\epsilon_{0}} \\dfrac{q_{1} q_{2}}{r_{12}}}",
+            "condition": "$V(\\infty) = 0$"
+          }
+        },
+        "accepted_alternate_methods": [
+          "Bringing charge $q_2$ first $(W_1 = q_2 V(\\vec{r}_2))$ and charge $q_1$ second $(W_2 = q_1 V(\\vec{r}_1) + \\dfrac{q_1 q_2}{4\\pi\\epsilon_{0}r_{12}})$, since electrostatic work is path-independent."
+        ],
+        "common_mistakes": [
+          {
+            "mistake": "Substituting a negative $x-coordinate (e.g., x = -4 cm)$ as a negative radial distance $r_1 = -0.04 m$ into $V(r_1) = A/r_1$.",
+            "marks_lost_at": "step 4",
+            "correct_practice": "Always take $r_i = |\\vec{r}_i| = \\sqrt{x_i^2 + y_i^2 + z_i^2} > 0$ as a positive scalar distance; only charges $q_1$ and $q_2$ carry algebraic signs."
+          },
+          {
+            "mistake": "Calculating only the external field terms $q_1 V(\\vec{r}_1) + q_2 V(\\vec{r}_2)$ and omitting the mutual Coulomb term $q_1 q_2 / (4\\pi\\epsilon_{0}r_{12})$.",
+            "marks_lost_at": "step 2",
+            "correct_practice": "Always include all three terms: two external-field interaction terms plus one mutual Coulomb interaction term."
+          }
+        ],
+        "exam_extras": {
+          "linked_questions": [
+            {
+              "question": "Why is the work done in bringing the first charge $q_{1}$ from infinity to $\\vec{r}_{1}$ non-zero here, unlike in empty space?",
+              "answer": "Because a pre-existing external electric field $\\vec{E}$ (with potential $V(\\vec{r}_{1}) \\neq 0$) is already present in space, so work $W_{1} = q_{1}V(\\vec{r}_{1})$ must be done against the external field."
+            },
+            {
+              "question": "Define $1\\text{ electron-volt (eV)}$ in the context of a single charge moved in an external field and state its value in joules.",
+              "answer": "$1\\text{ eV}$ is the kinetic or potential energy gained by an electron ($q = e = 1.6 \\times 10^{-19}\\text{ C}$) when accelerated through a potential difference of $\\Delta V = 1\\text{ V}$, equal to $1.6 \\times 10^{-19}\\text{ J}$."
+            }
+          ],
+          "numerical_trap": {
+            "pattern": "Evaluating U for $q_1 = 10 \\mu C$ at (-4 cm, 0, 0) and $q_2 = 20 \\mu C$ at (5 cm, 0, 0) in $E = A/r^2$ with A $= 2 \\times 10^6 N C^{-1} m^2$.",
+            "key_step": "Use positive radial distances $r_1 = 0.04 m, r_2 = 0.05 m$, and mutual separation $r_{12} = 0.04 + 0.05 = 0.09 m$ to get $U = 500 + 800 + 20 = 1320 J$."
+          }
+        },
+        "verification": {
+          "svg_labels_complete": true,
+          "latex_balanced": true,
+          "marks_sum_ok": true,
+          "keywords_used": true,
+          "notes": null
+        }
+      },
+      {
+        "derivation_id": "$DERIV_08$",
+        "chapter_id": "$CH_02$",
+        "chapter": "Electrostatic Potential and Capacitance",
+        "title": "Potential Energy of an Electric Dipole in a Uniform External Electric Field",
+        "total_marks": 3,
+        "priority": "$MUST_DO_PARETO$",
+        "student_tier": "Tier 1: Weak",
+        "section": "C",
+        "system_links": {
+          "topic_ids": [
+            "$TOPIC_07$"
+          ],
+          "formula_ids": [
+            "$FORM_07_02$"
+          ],
+          "linked_graph_ids": [
+            "$GRAPH_08$"
+          ],
+          "linked_arch_qids": [
+            "$ARCH_Q08$"
+          ],
+          "linked_question_ids": [
+            "$Q_26$",
+            "$Q_35$",
+            "$Q_36$",
+            "$Q_44$"
+          ]
+        },
+        "pyq_citations": [
+          "CBSE 2024 (55/1/1 Q31a)",
+          "CBSE 2024 (55/1/2)",
+          "CBSE 2024 (55/1/3)",
+          "CBSE 2026 (55/4/1)",
+          "CBSE 2023 (55/5/1)"
+        ],
+        "how_asked": [
+          {
+            "question": "Derive the expression for the potential energy of an electric dipole of dipole moment $\\vec{p}$ placed in a uniform external electric field $\\vec{E}$. When is the potential energy of the dipole (1) maximum, and (2) minimum?",
+            "type": "derive",
+            "source": "report"
+          },
+          {
+            "question": "An electric dipole is held at an angle $\\theta$ in a uniform external electric field $\\vec{E}$. Obtain the expression for the work done in rotating the dipole from an initial orientation $\\theta_0$ to a final orientation $\\theta_1$, and hence deduce its electrostatic potential energy.",
+            "type": "obtain",
+            "source": "report"
+          },
+          {
+            "question": "Explain why the reference angle for zero potential energy of a dipole in a uniform electric field is chosen as $\\theta_0 = \\pi/2$, and also deduce the potential energy of the dipole using the general formula for a system of two charges +q and -q in an external field.",
+            "type": "deduce",
+            "source": "report"
+          }
+        ],
+        "trigger_keywords": [
+          "Restoring Torque",
+          "Zero Net Force",
+          "Rotational Work",
+          "Stable Equilibrium"
+        ],
+        "memory_anchor": {
+          "start_with": "In uniform field $\\vec{E}$, dipole experiences zero net force but restoring torque $\\vec{\\tau} = \\vec{p} \\times \\vec{E}$ of magnitude $pE\\sin\\theta$.",
+          "key_trick": "Apply opposing external torque $\\tau_{\\text{ext}} = pE\\sin\\theta$ without angular acceleration and integrate $W = \\int_{\\theta_0}^{\\theta_1} pE\\sin\\theta d\\theta$.",
+          "land_at": "Evaluate $W = pE(\\cos\\theta_0 - \\cos\\theta_1)$ and set zero-energy reference $\\theta_0 = \\pi/2$ to land at $U(\\theta) = -\\vec{p}\\cdot\\vec{E}$."
+        },
+        "marking_scheme": [
+          {
+            "checkpoint": "Labelled diagram of dipole in uniform field $\\vec{E}$ and restoring torque expression $\\tau = pE\\sin\\theta$",
+            "marks": 1,
+            "at_steps": [
+              1
+            ]
+          },
+          {
+            "checkpoint": "Rotational work integral $W = \\int_{\\theta_0}^{\\theta_1} pE\\sin\\theta d\\theta = pE(\\cos\\theta_0 - \\cos\\theta_1)$",
+            "marks": 1,
+            "at_steps": [
+              2
+            ]
+          },
+          {
+            "checkpoint": "Applying reference angle $\\theta_0 = \\pi/2$ to obtain $U(\\theta) = -\\vec{p}\\cdot\\vec{E}$ and equilibrium cases",
+            "marks": 1,
+            "at_steps": [
+              3,
+              4,
+              5
+            ]
+          }
+        ],
+        "answer": {
+          "setup": [
+            "Consider an electric dipole with charges $+q$ and $-q$ separated by distance $2a$ (dipole moment $\\vec{p}$) inclined at angle $\\theta$ in a uniform external electric field $\\vec{E}$.",
+            "In a uniform field, the dipole experiences Zero Net Force ($\\vec{F}_{\\text{net}} = 0$) but experiences a Restoring Torque $\\vec{\\tau} = \\vec{p} \\times \\vec{E}$ tending to align $\\vec{p}$ with $\\vec{E}$."
+          ],
+          "diagrams": [
+            {
+              "diagram_id": "$DERIV_08_D1$",
+              "placement": "start",
+              "caption": "Electric dipole of length 2a and dipole moment p inclined at angle θ in a uniform external electric field E",
+              "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 340' role='img' aria-label='Electric dipole inclined at angle theta in uniform electric field E'><defs><marker id='d8a1' viewBox='0 0 10 10' refX='8' refY='5' markerWidth='6' markerHeight='6' orient='auto-start-reverse'><path d='M 0 1 L 9 5 L 0 9 z' fill='#111827'/></marker><marker id='d8a2' viewBox='0 0 10 10' refX='8' refY='5' markerWidth='6' markerHeight='6' orient='auto-start-reverse'><path d='M 0 1 L 9 5 L 0 9 z' fill='#6b7280'/></marker></defs><rect width='600' height='340' fill='#ffffff'/><line x1='50' y1='65' x2='550' y2='65' stroke='#9ca3af' stroke-width='1.5' marker-end='url(#d8a2)'/><line x1='50' y1='175' x2='555' y2='175' stroke='#6b7280' stroke-width='1.5' stroke-dasharray='5,4' marker-end='url(#d8a2)'/><line x1='50' y1='285' x2='550' y2='285' stroke='#9ca3af' stroke-width='1.5' marker-end='url(#d8a2)'/><line x1='290' y1='35' x2='290' y2='315' stroke='#9ca3af' stroke-width='1.4' stroke-dasharray='4,4'/><text x='566' y='180' font-family='serif' font-style='italic' font-size='16' font-weight='bold' fill='#111827'>x</text><text x='485' y='52' font-family='serif' font-style='italic' font-size='17' font-weight='bold' fill='#111827'>E</text><line x1='170' y1='245' x2='410' y2='105' stroke='#111827' stroke-width='2.6'/><line x1='245' y1='201' x2='345' y2='143' stroke='#111827' stroke-width='2.6' marker-end='url(#d8a1)'/><text x='275' y='215' font-family='serif' font-style='italic' font-size='16' font-weight='bold' fill='#111827'>p</text><circle cx='410' cy='105' r='8.5' fill='#f3f4f6' stroke='#111827' stroke-width='2'/><text x='410' y='84' text-anchor='middle' font-family='serif' font-style='italic' font-size='16' font-weight='bold' fill='#111827'>+q</text><line x1='419' y1='105' x2='495' y2='105' stroke='#111827' stroke-width='2.2' marker-end='url(#d8a1)'/><text x='518' y='110' font-family='serif' font-style='italic' font-size='15' font-weight='bold' fill='#111827'>+qE</text><circle cx='170' cy='245' r='8.5' fill='#f3f4f6' stroke='#111827' stroke-width='2'/><text x='170' y='272' text-anchor='middle' font-family='serif' font-style='italic' font-size='16' font-weight='bold' fill='#111827'>-q</text><line x1='161' y1='245' x2='85' y2='245' stroke='#111827' stroke-width='2.2' marker-end='url(#d8a1)'/><text x='58' y='250' font-family='serif' font-style='italic' font-size='15' font-weight='bold' fill='#111827'>-qE</text><line x1='410' y1='114' x2='410' y2='175' stroke='#6b7280' stroke-width='1.4' stroke-dasharray='4,3'/><line x1='170' y1='175' x2='170' y2='236' stroke='#6b7280' stroke-width='1.4' stroke-dasharray='4,3'/><text x='362' y='194' text-anchor='middle' font-family='serif' font-style='italic' font-size='14' fill='#111827'>a cos θ</text><text x='218' y='164' text-anchor='middle' font-family='serif' font-style='italic' font-size='14' fill='#111827'>-a cos θ</text><path d='M 332 175 A 42 42 0 0 0 326 154' fill='none' stroke='#111827' stroke-width='1.6'/><text x='344' y='166' font-family='serif' font-style='italic' font-size='15' font-weight='bold' fill='#111827'>θ</text><line x1='195' y1='268' x2='435' y2='128' stroke='#6b7280' stroke-width='1.4' stroke-dasharray='4,3' marker-start='url(#d8a2)' marker-end='url(#d8a2)'/><text x='330' y='215' font-family='serif' font-style='italic' font-size='15' font-weight='bold' fill='#111827'>2a</text></svg>",
+              "required_labels_drawn": [
+                "E",
+                "+q",
+                "-q",
+                "+qE",
+                "-qE",
+                "p",
+                "θ",
+                "2a",
+                "a cos θ",
+                "-a cos θ",
+                "x"
+              ]
+            },
+            {
+              "diagram_id": "$DERIV_08_D2$",
+              "placement": "$step_4$",
+              "caption": "Three key orientations of a dipole in uniform field E: Stable Equilibrium $(θ = 0°)$, Zero Reference $(θ = 90°)$, and Unstable Equilibrium $(θ = 180°)$",
+              "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 340' role='img' aria-label='Stable, reference, and unstable equilibrium orientations of an electric dipole'><defs><marker id='d8b1' viewBox='0 0 10 10' refX='8' refY='5' markerWidth='6' markerHeight='6' orient='auto'><path d='M 0 1 L 9 5 L 0 9 z' fill='#111827'/></marker><marker id='d8b2' viewBox='0 0 10 10' refX='8' refY='5' markerWidth='6' markerHeight='6' orient='auto'><path d='M 0 1 L 9 5 L 0 9 z' fill='#6b7280'/></marker></defs><rect width='600' height='340' fill='#ffffff'/><rect x='20' y='45' width='175' height='250' rx='8' fill='#f3f4f6' stroke='#9ca3af' stroke-width='1.5'/><text x='107' y='72' text-anchor='middle' font-family='serif' font-size='14' font-weight='bold' fill='#111827'>Stable (θ = 0°)</text><line x1='35' y1='135' x2='175' y2='135' stroke='#6b7280' stroke-width='1.4' stroke-dasharray='5,3' marker-end='url(#d8b2)'/><line x1='35' y1='215' x2='175' y2='215' stroke='#6b7280' stroke-width='1.4' stroke-dasharray='5,3' marker-end='url(#d8b2)'/><text x='168' y='125' font-family='serif' font-style='italic' font-size='14' font-weight='bold' fill='#111827'>E</text><line x1='55' y1='175' x2='155' y2='175' stroke='#111827' stroke-width='2.6' marker-end='url(#d8b1)'/><circle cx='55' cy='175' r='5' fill='#111827'/><text x='105' y='162' text-anchor='middle' font-family='serif' font-style='italic' font-size='15' font-weight='bold' fill='#111827'>p</text><text x='107' y='265' text-anchor='middle' font-family='serif' font-style='italic' font-size='15' font-weight='bold' fill='#111827'>U_min = -pE</text><rect x='212' y='45' width='175' height='250' rx='8' fill='#f3f4f6' stroke='#9ca3af' stroke-width='1.5'/><text x='300' y='72' text-anchor='middle' font-family='serif' font-size='14' font-weight='bold' fill='#111827'>Reference (θ = 90°)</text><line x1='228' y1='135' x2='368' y2='135' stroke='#6b7280' stroke-width='1.4' stroke-dasharray='5,3' marker-end='url(#d8b2)'/><line x1='228' y1='215' x2='368' y2='215' stroke='#6b7280' stroke-width='1.4' stroke-dasharray='5,3' marker-end='url(#d8b2)'/><line x1='300' y1='225' x2='300' y2='120' stroke='#111827' stroke-width='2.6' marker-end='url(#d8b1)'/><circle cx='300' cy='225' r='5' fill='#111827'/><text x='316' y='178' font-family='serif' font-style='italic' font-size='15' font-weight='bold' fill='#111827'>p</text><text x='300' y='265' text-anchor='middle' font-family='serif' font-style='italic' font-size='15' font-weight='bold' fill='#111827'>U = 0</text><rect x='405' y='45' width='175' height='250' rx='8' fill='#f3f4f6' stroke='#9ca3af' stroke-width='1.5'/><text x='492' y='72' text-anchor='middle' font-family='serif' font-size='14' font-weight='bold' fill='#111827'>Unstable (θ = 180°)</text><line x1='420' y1='135' x2='560' y2='135' stroke='#6b7280' stroke-width='1.4' stroke-dasharray='5,3' marker-end='url(#d8b2)'/><line x1='420' y1='215' x2='560' y2='215' stroke='#6b7280' stroke-width='1.4' stroke-dasharray='5,3' marker-end='url(#d8b2)'/><line x1='540' y1='175' x2='440' y2='175' stroke='#111827' stroke-width='2.6' marker-end='url(#d8b1)'/><circle cx='540' cy='175' r='5' fill='#111827'/><text x='492' y='162' text-anchor='middle' font-family='serif' font-style='italic' font-size='15' font-weight='bold' fill='#111827'>p</text><text x='492' y='265' text-anchor='middle' font-family='serif' font-style='italic' font-size='15' font-weight='bold' fill='#111827'>U_max = +pE</text></svg>",
+              "required_labels_drawn": [
+                "Stable $(θ = 0°)$",
+                "$U_min = -pE$",
+                "Reference $(θ = 90°)$",
+                "$U = 0$",
+                "Unstable $(θ = 180°)$",
+                "$U_max = +pE$",
+                "p",
+                "E"
+              ]
+            }
+          ],
+          "steps": [
+            {
+              "step_no": 1,
+              "text": "To neutralize Restoring Torque $\\tau = pE \\sin\\theta$ without angular acceleration, applied external torque $\\tau_{\\text{ext}}$ is:",
+              "equations": [
+                "\\vec{\\tau} = \\vec{p} \\times \\vec{E}",
+                "\\tau_{\\text{ext}} = |\\vec{\\tau}| = pE \\sin\\theta"
+              ]
+            },
+            {
+              "step_no": 2,
+              "text": "Integrating Rotational Work done by $\\tau_{\\text{ext}}$ in rotating the dipole from $\\theta_{0}$ to $\\theta_{1}$ gives:",
+              "equations": [
+                "W = \\int_{\\theta_{0}}^{\\theta_{1}} \\tau_{\\text{ext}}(\\theta) \\, d\\theta = \\int_{\\theta_{0}}^{\\theta_{1}} pE \\sin\\theta \\, d\\theta",
+                "W = pE \\Big[ -\\cos\\theta \\Big]_{\\theta_{0}}^{\\theta_{1}}",
+                "W = pE (\\cos\\theta_{0} - \\cos\\theta_{1})"
+              ]
+            },
+            {
+              "step_no": 3,
+              "text": "Choosing reference angle $\\theta_{0} = \\dfrac{\\pi}{2}$ (where $U = 0$) and setting $\\theta_{1} = \\theta$ yields:",
+              "equations": [
+                "U(\\theta) = pE \\left( \\cos\\dfrac{\\pi}{2} - \\cos\\theta \\right)",
+                "U(\\theta) = -pE \\cos\\theta = -\\vec{p} \\cdot \\vec{E}"
+              ]
+            },
+            {
+              "step_no": 4,
+              "text": "Special Case I — Minimum potential energy (Stable Equilibrium) occurs when $\\vec{p}$ is parallel to $\\vec{E}$ ($\\theta = 0^{\\circ}$):",
+              "equations": [
+                "U_{\\text{min}} = -pE \\cos 0^{\\circ} = -pE"
+              ]
+            },
+            {
+              "step_no": 5,
+              "text": "Special Case II — Maximum potential energy (unstable equilibrium) occurs when $\\vec{p}$ is antiparallel to $\\vec{E}$ ($\\theta = 180^{\\circ}$):",
+              "equations": [
+                "U_{\\text{max}} = -pE \\cos 180^{\\circ} = +pE"
+              ]
+            }
+          ],
+          "final_result": {
+            "latex": "\\boxed{U(\\theta) = -pE \\cos\\theta = -\\vec{p} \\cdot \\vec{E}}",
+            "condition": "$U(\\pi/2) = 0$"
+          }
+        },
+        "accepted_alternate_methods": [
+          "Using two-charge external field energy $U'(\\theta) = q[V(\\vec{r}_1) - V(\\vec{r}_2)] - \\dfrac{q^2}{4\\pi\\epsilon_{0}(2a)}$ with $V(\\vec{r}_1) - V(\\vec{r}_2) = -E(2a\\cos\\theta)$ and dropping the constant self-energy term."
+        ],
+        "common_mistakes": [
+          {
+            "mistake": "Integrating $\\int \\sin\\theta d\\theta$ as $+\\cos\\theta$ instead of $-\\cos\\theta$ and writing $W = pE(\\cos\\theta_1 - \\cos\\theta_0)$.",
+            "marks_lost_at": "step 2",
+            "correct_practice": "Since $d(\\cos\\theta)/d\\theta = -\\sin\\theta$, always write $[-\\cos\\theta]_{\\theta_0}^{\\theta_1} = \\cos\\theta_0 - \\cos\\theta_1$."
+          },
+          {
+            "mistake": "Taking $\\theta_0 = 0^\\circ$ as the zero-potential-energy reference angle to obtain $U = pE(1 - \\cos\\theta)$.",
+            "marks_lost_at": "step 3",
+            "correct_practice": "Always state the canonical NCERT zero-energy reference angle $\\theta_0 = \\pi/2$ so that $U(\\theta) = -pE\\cos\\theta = -\\vec{p}\\cdot\\vec{E}$."
+          }
+        ],
+        "exam_extras": {
+          "linked_questions": [
+            {
+              "question": "Why is $\\theta_{0} = \\pi/2$ chosen as the natural reference angle for zero electrostatic potential energy of a dipole?",
+              "answer": "At $\\theta_{0} = \\pi/2$, $+q$ and $-q$ lie on the same equipotential plane ($V(\\vec{r}_{1}) = V(\\vec{r}_{2})$), so the external work done in bringing $+q$ and $-q$ from infinity against $\\vec{E}$ are equal and opposite and cancel out ($q[V(\\vec{r}_{1}) - V(\\vec{r}_{2})] = 0$)."
+            },
+            {
+              "question": "How much external work is required to rotate an electric dipole from stable equilibrium ($\\theta_{0} = 0^{\\circ}$) to unstable equilibrium ($\\theta_{1} = 180^{\\circ}$)?",
+              "answer": "$W = pE(\\cos 0^{\\circ} - \\cos 180^{\\circ}) = pE(1 - (-1)) = +2pE$."
+            }
+          ],
+          "numerical_trap": {
+            "pattern": "Calculating heat released by 1 mole ($6 \\times 10^{23}$ molecules) of a polarised substance when the field E changes direction by $60^\\circ$.",
+            "key_step": "Compute total dipole moment $P_{total} = N \\times p$, find $\\Delta U = U(60^\\circ) - U(0^\\circ) = -0.5 P_{total}E - (-P_{total}E) = +0.5 P_{total}E$, which equals the heat released upon re-alignment."
+          }
+        },
+        "verification": {
+          "svg_labels_complete": true,
+          "latex_balanced": true,
+          "marks_sum_ok": true,
+          "keywords_used": true,
+          "notes": null
+        }
+      },
+      {
+        "derivation_id": "$DERIV_09$",
+        "chapter_id": "$CH_02$",
+        "chapter": "Electrostatic Potential and Capacitance",
+        "title": "Electric Field at Conductor Surface & Capacitance of Isolated Spherical Conductor",
+        "total_marks": 2,
+        "priority": "LOW",
+        "student_tier": "Tier 3: Strong",
+        "section": "B",
+        "system_links": {
+          "topic_ids": [
+            "$TOPIC_08$"
+          ],
+          "formula_ids": [
+            "$FORM_08_01$",
+            "$FORM_08_02$"
+          ],
+          "linked_graph_ids": [
+            "$GRAPH_04$",
+            "$GRAPH_09$"
+          ],
+          "linked_arch_qids": [
+            "$ARCH_Q09$",
+            "$ARCH_Q10$"
+          ],
+          "linked_question_ids": [
+            "$Q_27$",
+            "$Q_28$",
+            "$Q_29$",
+            "$Q_37$",
+            "$Q_46$",
+            "$Q_47$",
+            "$Q_48$"
+          ]
+        },
+        "pyq_citations": [
+          "CBSE 2026 (55/1/1 Q2)",
+          "CBSE 2026 (55/2/1 Q6)",
+          "CBSE 2023 (55/2/1)"
+        ],
+        "how_asked": [
+          {
+            "question": "Using $Gauss's$ law, prove that the electric field at the surface of a charged conductor of surface charge density $\\sigma$ is given by $\\vec{E} = \\dfrac{\\sigma}{\\epsilon_{0}}\\hat{n}$, where $\\hat{n}$ is the unit vector normal to the surface in the outward direction.",
+            "type": "prove",
+            "source": "report"
+          },
+          {
+            "question": "Show that the capacitance of an isolated spherical conductor of radius R is $4\\pi\\epsilon_{0} R (i.e., 4\\pi\\epsilon_{0}$ times the radius of the spherical conductor).",
+            "type": "show",
+            "source": "report"
+          }
+        ],
+        "trigger_keywords": [
+          "Gaussian Pill Box",
+          "Surface Charge Density",
+          "Zero Internal Field",
+          "Isolated Spherical Conductor"
+        ],
+        "memory_anchor": {
+          "start_with": "Straddle conductor surface with a Gaussian pill box of $cross-section \\delta S$; for a sphere of radius R, place charge +Q on its surface.",
+          "key_trick": "Since $E_{\\text{in}} = 0$ inside the conductor, flux exits only the outer cap $(\\Phi_E = E\\delta S = \\sigma\\delta S / \\epsilon_{0})$; for the sphere, write $V = Q / (4\\pi\\epsilon_{0}R)$.",
+          "land_at": "Cancel $\\delta S$ to land at $\\vec{E} = (\\sigma/\\epsilon_{0})\\hat{n}$, and divide $C = Q/V$ to land at $C = 4\\pi\\epsilon_{0}R$."
+        },
+        "marking_scheme": [
+          {
+            "checkpoint": "Gaussian pill box diagram straddling conductor boundary with $E_{\\text{in}} = 0$ and outward flux $E\\delta S$",
+            "marks": 0.5,
+            "at_steps": [
+              1
+            ]
+          },
+          {
+            "checkpoint": "Applying $Gauss's$ law $E\\delta S = \\sigma\\delta S/\\epsilon_{0}$ to obtain $\\vec{E} = (\\sigma/\\epsilon_{0})\\hat{n}$",
+            "marks": 0.5,
+            "at_steps": [
+              2
+            ]
+          },
+          {
+            "checkpoint": "Surface potential $V = Q/(4\\pi\\epsilon_{0}R)$ of isolated spherical conductor of radius R",
+            "marks": 0.5,
+            "at_steps": [
+              3
+            ]
+          },
+          {
+            "checkpoint": "Applying $C = Q/V$ to deduce spherical capacitance $C = 4\\pi\\epsilon_{0}R$",
+            "marks": 0.5,
+            "at_steps": [
+              4
+            ]
+          }
+        ],
+        "answer": {
+          "setup": [
+            "Consider a charged conductor with Surface Charge Density $\\sigma$ straddled by a short cylindrical Gaussian Pill Box of cross-sectional area $\\delta S$ and negligible height.",
+            "Next, consider an Isolated Spherical Conductor of radius $R$ in vacuum carrying uniform charge $+Q$ with its second reference conductor at infinity ($V_{\\infty} = 0$)."
+          ],
+          "diagrams": [
+            {
+              "diagram_id": "$DERIV_09_D1$",
+              "placement": "start",
+              "caption": "Gaussian pill box of cross-section δS on a conductor surface (left) and isolated spherical conductor of radius R (right)",
+              "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 340' role='img' aria-label='Gaussian pill box on conductor surface and isolated spherical conductor'><defs><marker id='d9a1' viewBox='0 0 10 10' refX='8' refY='5' markerWidth='6' markerHeight='6' orient='auto'><path d='M 0 1 L 9 5 L 0 9 z' fill='#111827'/></marker></defs><rect width='600' height='340' fill='#ffffff'/><path d='M 30 220 Q 55 135 160 130 Q 260 125 275 215 Q 285 285 165 295 Q 45 300 30 220 Z' fill='#f3f4f6' stroke='#111827' stroke-width='2'/><ellipse cx='155' cy='142' rx='42' ry='14' fill='#ffffff' stroke='#111827' stroke-width='1.8'/><path d='M 113 142 L 113 185 A 42 14 0 0 0 197 185 L 197 142' fill='none' stroke='#6b7280' stroke-width='1.5' stroke-dasharray='4,3'/><ellipse cx='155' cy='185' rx='42' ry='14' fill='none' stroke='#6b7280' stroke-width='1.4' stroke-dasharray='4,3'/><line x1='155' y1='142' x2='155' y2='55' stroke='#111827' stroke-width='2.4' marker-end='url(#d9a1)'/><text x='172' y='68' font-family='serif' font-style='italic' font-size='17' font-weight='bold' fill='#111827'>E</text><text x='92' y='152' font-family='serif' font-style='italic' font-size='15' font-weight='bold' fill='#111827'>δS</text><text x='155' y='168' text-anchor='middle' font-family='serif' font-size='13' font-weight='bold' fill='#111827'>+ + + +</text><text x='215' y='168' font-family='serif' font-style='italic' font-size='16' font-weight='bold' fill='#111827'>σ</text><text x='155' y='225' text-anchor='middle' font-family='serif' font-style='italic' font-size='14' font-weight='bold' fill='#374151'>E_{in} = 0</text><text x='155' y='268' text-anchor='middle' font-family='serif' font-size='14' font-weight='bold' fill='#111827'>Surface of Conductor</text><line x1='305' y1='30' x2='305' y2='310' stroke='#e5e7eb' stroke-width='2'/><circle cx='455' cy='175' r='70' fill='#f3f4f6' stroke='#111827' stroke-width='2.2'/><circle cx='455' cy='175' r='4' fill='#111827'/><text x='440' y='192' font-family='serif' font-size='15' font-weight='bold' fill='#111827'>O</text><line x1='455' y1='175' x2='512' y2='134' stroke='#111827' stroke-width='1.8'/><text x='478' y='148' font-family='serif' font-style='italic' font-size='15' font-weight='bold' fill='#111827'>R</text><line x1='455' y1='105' x2='455' y2='55' stroke='#374151' stroke-width='1.6' marker-end='url(#d9a1)'/><line x1='525' y1='175' x2='575' y2='175' stroke='#374151' stroke-width='1.6' marker-end='url(#d9a1)'/><line x1='385' y1='175' x2='335' y2='175' stroke='#374151' stroke-width='1.6' marker-end='url(#d9a1)'/><text x='485' y='92' font-family='serif' font-size='15' font-weight='bold' fill='#111827'>+Q</text><text x='455' y='278' text-anchor='middle' font-family='serif' font-style='italic' font-size='15' font-weight='bold' fill='#111827'>V = Q/(4πε_0 R)</text></svg>",
+              "required_labels_drawn": [
+                "δS",
+                "σ",
+                "E",
+                "$E_{\\text{in}} = 0$",
+                "Surface of Conductor",
+                "O",
+                "R",
+                "+Q",
+                "$V = Q/(4πε_0 R)$"
+              ]
+            },
+            {
+              "diagram_id": "$DERIV_09_D2$",
+              "placement": "$step_4$",
+              "caption": "Two conducting spheres of radii $r_1$ and $r_2$ connected by a thin wire attaining common potential $V_1 = V_2$ and field ratio $E_1/E_2 = r_2/r_1$",
+              "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 340' role='img' aria-label='Two connected conducting spheres of radii r1 and r2 at equal potential'><rect width='600' height='340' fill='#ffffff'/><line x1='205' y1='175' x2='365' y2='175' stroke='#111827' stroke-width='2.4'/><text x='285' y='160' text-anchor='middle' font-family='serif' font-size='14' font-weight='bold' fill='#374151'>Conducting Wire</text><circle cx='155' cy='175' r='50' fill='#f3f4f6' stroke='#111827' stroke-width='2.2'/><circle cx='155' cy='175' r='3.5' fill='#111827'/><line x1='155' y1='175' x2='190' y2='140' stroke='#111827' stroke-width='1.8'/><text x='164' y='152' font-family='serif' font-style='italic' font-size='15' font-weight='bold' fill='#111827'>r_1</text><text x='155' y='110' text-anchor='middle' font-family='serif' font-style='italic' font-size='16' font-weight='bold' fill='#111827'>Q_1</text><circle cx='445' cy='175' r='80' fill='#f3f4f6' stroke='#111827' stroke-width='2.2'/><circle cx='445' cy='175' r='3.5' fill='#111827'/><line x1='445' y1='175' x2='502' y2='118' stroke='#111827' stroke-width='1.8'/><text x='465' y='140' font-family='serif' font-style='italic' font-size='15' font-weight='bold' fill='#111827'>r_2</text><text x='445' y='80' text-anchor='middle' font-family='serif' font-style='italic' font-size='16' font-weight='bold' fill='#111827'>Q_2</text><text x='285' y='215' text-anchor='middle' font-family='serif' font-style='italic' font-size='16' font-weight='bold' fill='#111827'>V_1 = V_2</text><text x='285' y='285' text-anchor='middle' font-family='serif' font-style='italic' font-size='16' font-weight='bold' fill='#111827'>E_1 / E_2 = r_2 / r_1</text></svg>",
+              "required_labels_drawn": [
+                "$r_1$",
+                "$r_2$",
+                "$Q_1$",
+                "$Q_2$",
+                "$V_1 = V_2$",
+                "$E_1 / E_2 = r_2 / r_1$",
+                "Conducting Wire"
+              ]
+            }
+          ],
+          "steps": [
+            {
+              "step_no": 1,
+              "text": "Because of Zero Internal Field ($E_{\\text{in}} = 0$), electric flux through the Gaussian Pill Box exits only the outer cap:",
+              "equations": [
+                "E_{\\text{in}} = 0",
+                "\\Phi_{E} = E \\, \\delta S, \\quad q_{\\text{enc}} = |\\sigma| \\, \\delta S"
+              ]
+            },
+            {
+              "step_no": 2,
+              "text": "Applying $Gauss's$ law $\\Phi_{E} = \\dfrac{q_{\\text{enc}}}{\\epsilon_{0}}$ gives the normal electric field at the conductor surface:",
+              "equations": [
+                "E \\, \\delta S = \\dfrac{|\\sigma| \\, \\delta S}{\\epsilon_{0}}",
+                "E = \\dfrac{|\\sigma|}{\\epsilon_{0}}",
+                "\\vec{E} = \\dfrac{\\sigma}{\\epsilon_{0}} \\hat{n}"
+              ]
+            },
+            {
+              "step_no": 3,
+              "text": "For an Isolated Spherical Conductor of radius $R$ and charge $+Q$, surface electrostatic potential $V$ is:",
+              "equations": [
+                "V = \\dfrac{1}{4\\pi\\epsilon_{0}} \\dfrac{Q}{R}"
+              ]
+            },
+            {
+              "step_no": 4,
+              "text": "Substituting $V$ into the capacitance definition $C = \\dfrac{Q}{V}$ yields the spherical capacitance:",
+              "equations": [
+                "C = \\dfrac{Q}{V} = \\dfrac{Q}{\\left( \\dfrac{1}{4\\pi\\epsilon_{0}} \\dfrac{Q}{R} \\right)}",
+                "C = 4\\pi\\epsilon_{0} R"
+              ]
+            }
+          ],
+          "final_result": {
+            "latex": "\\boxed{\\vec{E} = \\dfrac{\\sigma}{\\epsilon_{0}} \\hat{n}, \\quad C = 4\\pi\\epsilon_{0} R}",
+            "condition": "$E_{\\text{in}} = 0,\\; V(\\infty) = 0$"
+          }
+        },
+        "accepted_alternate_methods": [
+          "Evaluating spherical conductor surface potential via radial line integration $V = -\\int_{\\infty}^{R} \\dfrac{Q}{4\\pi\\epsilon_{0}r^{2}} dr = \\dfrac{Q}{4\\pi\\epsilon_{0}R}$ before dividing $C = Q/V$."
+        ],
+        "common_mistakes": [
+          {
+            "mistake": "Writing $E = \\sigma / (2\\epsilon_{0})$ for the electric field just outside a charged conductor surface.",
+            "marks_lost_at": "step 2",
+            "correct_practice": "Unlike an thin non-conducting sheet where flux exits both faces, $E_{\\text{in}} = 0$ inside a conductor so flux exits only one face, yielding $E = \\sigma / \\epsilon_{0}$."
+          },
+          {
+            "mistake": "Inverting the surface electric field ratio as $E_1 / E_2 = r_1 / r_2$ for two spheres connected by a wire.",
+            "marks_lost_at": "step 4",
+            "correct_practice": "Connected spheres share equal potential $V = E_1 r_1 = E_2 r_2$, so surface electric field varies inversely with radius: $E_1 / E_2 = r_2 / r_1$."
+          }
+        ],
+        "exam_extras": {
+          "linked_questions": [
+            {
+              "question": "A hollow metallic sphere and a solid metallic sphere of the same radius $R$ are charged to the same potential $V$. Which one holds more charge and has higher capacitance?",
+              "answer": "Both have the exact same capacitance $C = 4\\pi\\epsilon_{0}R$ and hold the exact same charge $Q = CV$, because all excess charge on a conductor resides strictly on its outer surface in the static state."
+            },
+            {
+              "question": "Two conducting spheres of radii $r_{1}$ and $r_{2}$ are connected by a thin wire. What is the ratio of their charges and surface electric fields?",
+              "answer": "At common potential $V_{1} = V_{2}$, charges divide in the ratio of capacitances $\\dfrac{Q_{1}}{Q_{2}} = \\dfrac{C_{1}}{C_{2}} = \\dfrac{r_{1}}{r_{2}}$, while surface electric fields divide inversely as radii $\\dfrac{E_{1}}{E_{2}} = \\dfrac{\\sigma_{1}}{\\sigma_{2}} = \\dfrac{r_{2}}{r_{1}}$."
+            }
+          ],
+          "numerical_trap": {
+            "pattern": "Finding the radius R of an isolated spherical conductor required to achieve a capacitance of $C = 1 F$ in air.",
+            "key_step": "Compute $R = C / (4\\pi\\epsilon_{0}) = 1 \\times 9 \\times 10^9 = 9 \\times 10^9 m$ (about 1400 times the radius of the Earth), proving 1 F is enormously large."
+          }
+        },
+        "verification": {
+          "svg_labels_complete": true,
+          "latex_balanced": true,
+          "marks_sum_ok": true,
+          "keywords_used": true,
+          "notes": null
+        }
+      }
+    ]
+  }
+]

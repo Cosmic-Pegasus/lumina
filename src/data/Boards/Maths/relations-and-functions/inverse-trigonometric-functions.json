@@ -1,0 +1,2602 @@
+[
+  {
+    "chapter": "Inverse Trigonometric Functions",
+    "unit": "Relations and Functions",
+    "pagination": {
+      "currentBatch": 1,
+      "formulasInThisBatch": 5,
+      "hasMore": true,
+      "nextBatchInstruction": "CONTINUE"
+    },
+    "formulas": [
+      {
+        "formulaId": "itf-f01",
+        "topic": "Principal Value Branches",
+        "canonicalForm": "\\[\\sin^{-1} : [-1, 1] \\rightarrow \\left[-\\frac{\\pi}{2}, \\frac{\\pi}{2}\\right] \\]",
+        "introduction": "The principal value branch defines the unique, restricted domain and range mapping for the inverse sine function. It forces the many-one sine wave into a strictly one-to-one interval to guarantee a single valid angle output.",
+        "studentApplication": "Apply this boundary check immediately when evaluating basic inverse sine expressions to ensure the resulting angle strictly falls within the first or fourth quadrants (-90 to +90 degrees).",
+        "variants": [
+          {
+            "variantId": "itf-f01-v01",
+            "label": "Positive Argument Evaluation",
+            "latex": "\\( y = \\sin^{-1}(x) \\implies \\sin y = x \\)",
+            "appliesWhen": "Extracting the principal value for a known positive standard trigonometric ratio.",
+            "sourceBasis": "observed in PYQ: [2024, 2025]",
+            "diagramSpec": {
+              "type": "Cartesian Graph",
+              "elements": [
+                "Curve y = arcsin(x) from x = -1 to 1"
+              ],
+              "keyRelationships": [
+                "y is strictly bounded by -\\pi/2 and \\pi/2",
+                "x is strictly bounded by -1 and 1"
+              ],
+              "annotations": [
+                "Passes through origin (0,0)"
+              ]
+            },
+            "workedExample": {
+              "source": "NCERT Example 1",
+              "question": "Find the principal value of \\(\\sin^{-1}\\left(\\frac{1}{\\sqrt{2}}\\right) \\).",
+              "solutionSteps": [
+                {
+                  "step": "Equate the expression to an angle variable y and rewrite using the direct trigonometric function.",
+                  "latex": "\\[y = \\sin^{-1}\\left(\\frac{1}{\\sqrt{2}}\\right) \\implies \\sin y = \\frac{1}{\\sqrt{2}} \\]"
+                },
+                {
+                  "step": "Identify the standard reference angle whose sine equals the given ratio.",
+                  "latex": "\\[\\text{We know that } \\sin\\left(\\frac{\\pi}{4}\\right) = \\frac{1}{\\sqrt{2}} \\]"
+                },
+                {
+                  "step": "Verify the angle lies strictly within the canonical principal value branch.",
+                  "latex": "\\[ \\text{The principal value branch of } \\sin^{-1} \\text{ is } \\left[-\\frac{\\pi}{2}, \\frac{\\pi}{2}\\right] \\text{ and } \\frac{\\pi}{4} \\in \\left[-\\frac{\\pi}{2}, \\frac{\\pi}{2}\\right]. \\]"
+                }
+              ],
+              "finalAnswer": "\\[\\frac{\\pi}{4} \\]",
+              "presentationNotes": [
+                "Always state the principal value branch limits explicitly in prose.",
+                "Show the verification step where the standard angle is checked against the defined domain to prevent mark deductions."
+              ],
+              "verified": true
+            }
+          }
+        ]
+      },
+      {
+        "formulaId": "itf-f02",
+        "topic": "Principal Value Branches",
+        "canonicalForm": "\\[\\cos^{-1} : [-1, 1] \\rightarrow [0, \\pi] \\]",
+        "introduction": "The principal value branch for the inverse cosine function restricts all outputs to the upper half of the unit circle (first and second quadrants). This creates the required bijective mapping.",
+        "studentApplication": "Use this limit boundary to ensure that any inverse cosine evaluation returns an angle strictly between 0 and 180 degrees, preventing invalid negative angle answers.",
+        "variants": [
+          {
+            "variantId": "itf-f02-v01",
+            "label": "Standard Angle Evaluation",
+            "latex": "\\( y = \\cos^{-1}(x) \\implies \\cos y = x \\)",
+            "appliesWhen": "Evaluating the principal value of an inverse cosine expression with a positive argument.",
+            "sourceBasis": "observed in PYQ: [2024, 2026]",
+            "diagramSpec": {
+              "type": "Cartesian Graph",
+              "elements": [
+                "Curve y = arccos(x)"
+              ],
+              "keyRelationships": [
+                "Domain [-1, 1]",
+                "Range [0, \\pi]"
+              ],
+              "annotations": [
+                "y-intercept at (0, \\pi/2)",
+                "x-intercept at (1, 0)"
+              ]
+            },
+            "workedExample": {
+              "source": "NCERT Ex 2.1 Q2",
+              "question": "Find the principal value of \\(\\cos^{-1}\\left(\\frac{\\sqrt{3}}{2}\\right) \\).",
+              "solutionSteps": [
+                {
+                  "step": "Equate to y and express as a standard cosine function equation.",
+                  "latex": "\\[y = \\cos^{-1}\\left(\\frac{\\sqrt{3}}{2}\\right) \\implies \\cos y = \\frac{\\sqrt{3}}{2} \\]"
+                },
+                {
+                  "step": "Identify the standard first-quadrant angle.",
+                  "latex": "\\[\\cos\\left(\\frac{\\pi}{6}\\right) = \\frac{\\sqrt{3}}{2} \\]"
+                },
+                {
+                  "step": "Document the verification against the principal value branch.",
+                  "latex": "\\[ \\text{The principal value branch of } \\cos^{-1} \\text{ is } [0, \\pi], \\text{ and } \\frac{\\pi}{6} \\in [0, \\pi]. \\]"
+                }
+              ],
+              "finalAnswer": "\\[\\frac{\\pi}{6} \\]",
+              "presentationNotes": [
+                "Explicitly declare the principal value branch [0, \\pi] before stating the final answer."
+              ],
+              "verified": true
+            }
+          }
+        ]
+      },
+      {
+        "formulaId": "itf-f03",
+        "topic": "Negative Argument Properties",
+        "canonicalForm": "\\[f^{-1}(-x) = -f^{-1}(x) \\]",
+        "introduction": "These odd-like symmetry properties apply to the inverse sine, tangent, and cosecant functions. They permit a negative interior argument to be factored directly to the outside of the function.",
+        "studentApplication": "Deploy this property instantly when facing a negative ratio inside an inverse sine or tangent. Pull the negative sign out to simplify the evaluation into a standard positive reference angle.",
+        "variants": [
+          {
+            "variantId": "itf-f03-v01",
+            "label": "Inverse Sine Negative Argument",
+            "latex": "\\[\\sin^{-1}(-x) = -\\sin^{-1}(x), \\quad x \\in [-1, 1] \\]",
+            "appliesWhen": "The argument of the inverse sine function is strictly negative.",
+            "sourceBasis": "observed in PYQ: [2024, 2025, 2026]",
+            "workedExample": {
+              "source": "NCERT Ex 2.1 Q1",
+              "question": "Find the principal value of \\(\\sin^{-1}\\left(-\\frac{1}{2}\\right) \\).",
+              "solutionSteps": [
+                {
+                  "step": "Apply the odd-like negative argument property for the inverse sine function.",
+                  "latex": "\\[\\sin^{-1}\\left(-\\frac{1}{2}\\right) = -\\sin^{-1}\\left(\\frac{1}{2}\\right) \\]"
+                },
+                {
+                  "step": "Evaluate the standard positive principal value.",
+                  "latex": "\\[\\sin^{-1}\\left(\\frac{1}{2}\\right) = \\frac{\\pi}{6} \\]"
+                },
+                {
+                  "step": "Substitute the evaluated angle back into the negative expression.",
+                  "latex": "\\[-\\left(\\frac{\\pi}{6}\\right) = -\\frac{\\pi}{6} \\]"
+                }
+              ],
+              "finalAnswer": "\\[-\\frac{\\pi}{6} \\]",
+              "presentationNotes": [
+                "State the property \\(\\sin^{-1}(-x) = -\\sin^{-1}(x) \\) in the right margin to avoid strict marking scheme deductions."
+              ],
+              "verified": true
+            }
+          },
+          {
+            "variantId": "itf-f03-v02",
+            "label": "Inverse Tangent Negative Argument",
+            "latex": "\\[\\tan^{-1}(-x) = -\\tan^{-1}(x), \\quad x \\in \\mathbb{R} \\]",
+            "appliesWhen": "The argument of the inverse tangent function is negative.",
+            "sourceBasis": "observed in PYQ: [2024, 2025]",
+            "workedExample": {
+              "source": "NCERT Ex 2.1 Q4",
+              "question": "Find the principal value of \\(\\tan^{-1}(-\\sqrt{3}) \\).",
+              "solutionSteps": [
+                {
+                  "step": "Factor out the negative sign using the odd-like property.",
+                  "latex": "\\[\\tan^{-1}(-\\sqrt{3}) = -\\tan^{-1}(\\sqrt{3}) \\]"
+                },
+                {
+                  "step": "Evaluate the inverse tangent for the positive value.",
+                  "latex": "\\[\\tan\\left(\\frac{\\pi}{3}\\right) = \\sqrt{3} \\implies \\tan^{-1}(\\sqrt{3}) = \\frac{\\pi}{3} \\]"
+                },
+                {
+                  "step": "Apply the factored negative sign to the result.",
+                  "latex": "\\[-\\frac{\\pi}{3} \\]"
+                }
+              ],
+              "finalAnswer": "\\[-\\frac{\\pi}{3} \\]",
+              "presentationNotes": [
+                "Cite the property \\(\\tan^{-1}(-x) = -\\tan^{-1}(x) \\) explicitly.",
+                "Ensure the final evaluation is shown separately from the identity application."
+              ],
+              "verified": true
+            }
+          }
+        ]
+      },
+      {
+        "formulaId": "itf-f04",
+        "topic": "Negative Argument Properties",
+        "canonicalForm": "\\[f^{-1}(-x) = \\pi - f^{-1}(x) \\]",
+        "introduction": "These supplementary properties apply to the inverse cosine, secant, and cotangent functions. Because their range is physically bounded between 0 and pi, a negative argument forces a phase shift using pi.",
+        "studentApplication": "Execute this phase-shift formula whenever evaluating an inverse cosine, cotangent, or secant of a negative number. Skipping this shift is the leading cause of fatal quadrant errors in exams.",
+        "variants": [
+          {
+            "variantId": "itf-f04-v01",
+            "label": "Inverse Cosine Negative Argument",
+            "latex": "\\[\\cos^{-1}(-x) = \\pi - \\cos^{-1}(x), \\quad x \\in [-1, 1] \\]",
+            "appliesWhen": "The argument of the inverse cosine function is strictly negative.",
+            "sourceBasis": "observed in PYQ: [2024, 2025, 2026]",
+            "workedExample": {
+              "source": "NCERT Ex 2.1 Q5",
+              "question": "Find the principal value of \\(\\cos^{-1}\\left(-\\frac{1}{2}\\right) \\).",
+              "solutionSteps": [
+                {
+                  "step": "Apply the supplementary property for inverse cosine.",
+                  "latex": "\\[\\cos^{-1}\\left(-\\frac{1}{2}\\right) = \\pi - \\cos^{-1}\\left(\\frac{1}{2}\\right) \\]"
+                },
+                {
+                  "step": "Evaluate the principal value of the positive argument reference.",
+                  "latex": "\\[\\cos\\left(\\frac{\\pi}{3}\\right) = \\frac{1}{2} \\implies \\cos^{-1}\\left(\\frac{1}{2}\\right) = \\frac{\\pi}{3} \\]"
+                },
+                {
+                  "step": "Subtract from \\(\\pi \\) to find the final angle anchored in the second quadrant.",
+                  "latex": "\\[\\pi - \\frac{\\pi}{3} = \\frac{2\\pi}{3} \\]"
+                }
+              ],
+              "finalAnswer": "\\[\\frac{2\\pi}{3} \\]",
+              "presentationNotes": [
+                "Explicitly cite the property \\(\\cos^{-1}(-x) = \\pi - \\cos^{-1}(x) \\).",
+                "Ensure the final answer is explicitly verified to fall within [0, \\pi]."
+              ],
+              "verified": true
+            }
+          },
+          {
+            "variantId": "itf-f04-v02",
+            "label": "Inverse Cotangent Negative Argument",
+            "latex": "\\[\\cot^{-1}(-x) = \\pi - \\cot^{-1}(x), \\quad x \\in \\mathbb{R} \\]",
+            "appliesWhen": "Evaluating a negative argument within an inverse cotangent function.",
+            "sourceBasis": "observed in PYQ: [2024, 2025]",
+            "workedExample": {
+              "source": "NCERT Example 2",
+              "question": "Find the principal value of \\(\\cot^{-1}\\left(-\\frac{1}{\\sqrt{3}}\\right) \\).",
+              "solutionSteps": [
+                {
+                  "step": "Apply the supplementary negative argument property.",
+                  "latex": "\\[\\cot^{-1}\\left(-\\frac{1}{\\sqrt{3}}\\right) = \\pi - \\cot^{-1}\\left(\\frac{1}{\\sqrt{3}}\\right) \\]"
+                },
+                {
+                  "step": "Find the standard angle for the positive reference ratio.",
+                  "latex": "\\[\\cot\\left(\\frac{\\pi}{3}\\right) = \\frac{1}{\\sqrt{3}} \\implies \\cot^{-1}\\left(\\frac{1}{\\sqrt{3}}\\right) = \\frac{\\pi}{3} \\]"
+                },
+                {
+                  "step": "Calculate the shifted principal value.",
+                  "latex": "\\[\\pi - \\frac{\\pi}{3} = \\frac{2\\pi}{3} \\]"
+                }
+              ],
+              "finalAnswer": "\\[\\frac{2\\pi}{3} \\]",
+              "presentationNotes": [
+                "State the exact range of \\(\\cot^{-1} \\) which is \\((0, \\pi) \\) to validate the final evaluation."
+              ],
+              "verified": true
+            }
+          }
+        ]
+      },
+      {
+        "formulaId": "itf-f05",
+        "topic": "Self-Adjusting Properties (Composition)",
+        "canonicalForm": "\\[ f^{-1}(f(x)) = x \\]",
+        "introduction": "This composition property dictates how an inverse trigonometric function nullifies its direct counterpart. It strictly requires the interior angle to natively fall within the canonical principal value branch boundaries.",
+        "studentApplication": "Use this to instantly simplify compositions like arcsin(sin x). However, if the interior angle is too large, you must manually reduce it to the principal branch using ASTC quadrant rules before attempting cancellation.",
+        "variants": [
+          {
+            "variantId": "itf-f05-v01",
+            "label": "Restricted Variant (In-bounds)",
+            "latex": "\\[\\sin^{-1}(\\sin x) = x \\text{ iff } x \\in \\left[-\\frac{\\pi}{2}, \\frac{\\pi}{2}\\right] \\]",
+            "appliesWhen": "The interior angle is pre-verified to fall natively within the principal value branch.",
+            "sourceBasis": "observed in PYQ: [2024, 2025]",
+            "workedExample": {
+              "source": "Gem-constructed",
+              "question": "Evaluate \\(\\sin^{-1}\\left(\\sin \\frac{\\pi}{4}\\right) \\).",
+              "solutionSteps": [
+                {
+                  "step": "Identify the principal value branch for the inverse sine function.",
+                  "latex": "\\[ \\text{The principal value branch is } \\left[-\\frac{\\pi}{2}, \\frac{\\pi}{2}\\right]. \\]"
+                },
+                {
+                  "step": "Verify if the interior angle falls within this branch.",
+                  "latex": "\\[\\text{Since } \\frac{\\pi}{4} \\in \\left[-\\frac{\\pi}{2}, \\frac{\\pi}{2}\\right], \\text{ the property } \\sin^{-1}(\\sin x) = x \\text{ strictly applies.} \\]"
+                },
+                {
+                  "step": "Evaluate the expression directly via cancellation.",
+                  "latex": "\\[\\sin^{-1}\\left(\\sin \\frac{\\pi}{4}\\right) = \\frac{\\pi}{4} \\]"
+                }
+              ],
+              "finalAnswer": "\\[\\frac{\\pi}{4} \\]",
+              "presentationNotes": [
+                "Always state the principal value branch explicitly before attempting direct cancellation."
+              ],
+              "verified": true
+            }
+          },
+          {
+            "variantId": "itf-f05-v02",
+            "label": "Out-of-bounds Angle Reduction",
+            "latex": "\\[\\sin^{-1}(\\sin x) = \\sin^{-1}(\\sin(\\pi - x)) \\text{ if } x \\notin \\left[-\\frac{\\pi}{2}, \\frac{\\pi}{2}\\right] \\]",
+            "appliesWhen": "The interior angle visibly exceeds the bounds of the principal value branch and must be algebraically reduced.",
+            "sourceBasis": "observed in PYQ: [2024, 2025, 2026]",
+            "workedExample": {
+              "source": "NCERT Misc Example 6 Equivalent (Archetype 2 mapping)",
+              "question": "Find the value of \\(\\sin^{-1}\\left(\\sin \\frac{3\\pi}{5}\\right) \\).",
+              "solutionSteps": [
+                {
+                  "step": "State the principal value branch and verify the angle is out of bounds.",
+                  "latex": "\\[\\text{We know that the principal value branch of } \\sin^{-1} \\text{ is } \\left[-\\frac{\\pi}{2}, \\frac{\\pi}{2}\\right]. \\text{ Since } \\frac{3\\pi}{5} \\notin \\left[-\\frac{\\pi}{2}, \\frac{\\pi}{2}\\right], \\text{ direct cancellation is invalid.} \\]"
+                },
+                {
+                  "step": "Deconstruct the interior angle using standard ASTC quadrant reduction rules.",
+                  "latex": "\\[\\sin\\left(\\frac{3\\pi}{5}\\right) = \\sin\\left(\\pi - \\frac{2\\pi}{5}\\right) \\]"
+                },
+                {
+                  "step": "Execute the trigonometric reduction formula to map the angle into a valid quadrant.",
+                  "latex": "\\[\\sin\\left(\\pi - \\frac{2\\pi}{5}\\right) = \\sin\\left(\\frac{2\\pi}{5}\\right) \\]"
+                },
+                {
+                  "step": "Apply the self-adjusting property on the newly verified, in-bounds angle.",
+                  "latex": "\\[\\sin^{-1}\\left(\\sin \\frac{2\\pi}{5}\\right) \\]"
+                },
+                {
+                  "step": "Verify the new angle is in the domain and evaluate.",
+                  "latex": "\\[\\text{Since } \\frac{2\\pi}{5} \\in \\left[-\\frac{\\pi}{2}, \\frac{\\pi}{2}\\right], \\text{ the expression resolves.} \\]"
+                }
+              ],
+              "finalAnswer": "\\[\\frac{2\\pi}{5} \\]",
+              "presentationNotes": [
+                "The first line must declare the Principal Value Branch in prose.",
+                "The trigonometric periodicity theorem must be cited alongside the reduction calculation.",
+                "Never directly cancel an out-of-bounds angle; it is a fatal error that results in a zero mark for the step."
+              ],
+              "verified": true
+            }
+          }
+        ]
+      }
+    ],
+    "referenceOnly": [],
+    "unresolvedItems": [
+      "Verification needed on the exact boundary of rationalized topics: while inverse properties (e.g., sum formulas, multiple angle conversions) are officially removed from the direct ITF chapter syllabus, 'CBSE Math ITF Exam Analysis.pdf' confirms their heavy operational presence in Archetype 4 (Algebraic Simplification) and Archetype 5 (Calculus Linkage). Will process these as testable variants in the next batch unless explicitly instructed to push to referenceOnly."
+    ]
+  },
+  {
+    "chapter": "Inverse Trigonometric Functions",
+    "unit": "Relations and Functions",
+    "pagination": {
+      "currentBatch": 2,
+      "formulasInThisBatch": 5,
+      "hasMore": true,
+      "nextBatchInstruction": "CONTINUE"
+    },
+    "formulas": [
+      {
+        "formulaId": "itf-f06",
+        "topic": "Principal Value Branches",
+        "canonicalForm": "\\[\\tan^{-1} : \\mathbb{R} \\rightarrow \\left(-\\frac{\\pi}{2}, \\frac{\\pi}{2}\\right) \\]",
+        "introduction": "The principal value branches for the inverse tangent and cotangent functions map all real numbers back to specific, bounded open intervals. These intervals are carefully chosen to avoid the vertical asymptotes of their parent trigonometric functions.",
+        "studentApplication": "Apply these specific interval boundaries to ensure any inverse tangent evaluation strictly falls between -90 and +90 degrees (excluding the endpoints), and inverse cotangent strictly between 0 and 180 degrees.",
+        "variants": [
+          {
+            "variantId": "itf-f06-v01",
+            "label": "Inverse Tangent Standard Evaluation",
+            "latex": "\\( y = \\tan^{-1}(x) \\implies \\tan y = x \\)",
+            "appliesWhen": "Evaluating the principal value of an inverse tangent expression.",
+            "sourceBasis": "observed in PYQ: [2024, 2025, 2026]",
+            "diagramSpec": {
+              "type": "Cartesian Graph",
+              "elements": [
+                "Curve y = arctan(x) across the real x-axis"
+              ],
+              "keyRelationships": [
+                "Horizontal asymptote at y = \\pi/2 as x approaches \\infty",
+                "Horizontal asymptote at y = -\\pi/2 as x approaches -\\infty"
+              ],
+              "annotations": [
+                "Passes through origin (0,0)"
+              ]
+            },
+            "workedExample": {
+              "source": "NCERT Ex 2.1 Q11 (Partial)",
+              "question": "Evaluate the principal value of \\(\\tan^{-1}(1) \\).",
+              "solutionSteps": [
+                {
+                  "step": "Equate the expression to y and rewrite using the direct tangent function.",
+                  "latex": "\\[ y = \\tan^{-1}(1) \\implies \\tan y = 1 \\]"
+                },
+                {
+                  "step": "Identify the standard reference angle whose tangent equals 1.",
+                  "latex": "\\[ \\text{We know that } \\tan\\left(\\frac{\\pi}{4}\\right) = 1 \\]"
+                },
+                {
+                  "step": "Verify the angle against the strict open interval of the principal value branch.",
+                  "latex": "\\[ \\text{The principal value branch of } \\tan^{-1} \\text{ is } \\left(-\\frac{\\pi}{2}, \\frac{\\pi}{2}\\right) \\text{ and } \\frac{\\pi}{4} \\in \\left(-\\frac{\\pi}{2}, \\frac{\\pi}{2}\\right). \\]"
+                }
+              ],
+              "finalAnswer": "\\[\\frac{\\pi}{4} \\]",
+              "presentationNotes": [
+                "The open interval brackets `()` must be used for tangent and cotangent branches; using closed brackets `[]` is a fatal error."
+              ],
+              "verified": true
+            }
+          },
+          {
+            "variantId": "itf-f06-v02",
+            "label": "Inverse Cotangent Standard Evaluation",
+            "latex": "\\[\\cot^{-1} : \\mathbb{R} \\rightarrow (0, \\pi) \\]",
+            "appliesWhen": "Evaluating the principal value of an inverse cotangent expression.",
+            "sourceBasis": "observed in PYQ: [2024, 2025]",
+            "workedExample": {
+              "source": "NCERT Ex 2.1 Q8",
+              "question": "Find the principal value of \\(\\cot^{-1}(\\sqrt{3}) \\).",
+              "solutionSteps": [
+                {
+                  "step": "Set the inverse function equal to y and express as a direct cotangent relationship.",
+                  "latex": "\\[y = \\cot^{-1}(\\sqrt{3}) \\implies \\cot y = \\sqrt{3} \\]"
+                },
+                {
+                  "step": "Identify the standard first-quadrant angle.",
+                  "latex": "\\[\\cot\\left(\\frac{\\pi}{6}\\right) = \\sqrt{3} \\]"
+                },
+                {
+                  "step": "Verify the angle lies within the canonical principal value branch.",
+                  "latex": "\\[ \\text{The principal value branch of } \\cot^{-1} \\text{ is } (0, \\pi), \\text{ and } \\frac{\\pi}{6} \\in (0, \\pi). \\]"
+                }
+              ],
+              "finalAnswer": "\\[\\frac{\\pi}{6} \\]",
+              "presentationNotes": [
+                "Explicitly declare the principal value branch interval \\((0, \\pi) \\) before stating the final answer."
+              ],
+              "verified": true
+            }
+          }
+        ]
+      },
+      {
+        "formulaId": "itf-f07",
+        "topic": "Principal Value Branches",
+        "canonicalForm": "\\[\\sec^{-1} : \\mathbb{R} - (-1, 1) \\rightarrow [0, \\pi] - \\left\\{\\frac{\\pi}{2}\\right\\} \\]",
+        "introduction": "The principal value branches for the inverse secant and cosecant functions involve domains that exclude the open interval (-1, 1). Their ranges are specifically bounded closed intervals that exclude the exact midpoint where the parent functions are undefined.",
+        "studentApplication": "Use these restricted bounds to evaluate inverse secant or cosecant expressions, explicitly ensuring that the resulting angle is never 90 degrees for secant, or 0 degrees for cosecant.",
+        "variants": [
+          {
+            "variantId": "itf-f07-v01",
+            "label": "Inverse Secant Evaluation",
+            "latex": "\\( y = \\sec^{-1}(x) \\implies \\sec y = x \\)",
+            "appliesWhen": "Extracting the principal value for a known valid ratio using inverse secant.",
+            "sourceBasis": "observed in PYQ: [2024, 2026]",
+            "workedExample": {
+              "source": "NCERT Ex 2.1 Q7",
+              "question": "Find the principal value of \\(\\sec^{-1}\\left(\\frac{2}{\\sqrt{3}}\\right) \\).",
+              "solutionSteps": [
+                {
+                  "step": "Equate the expression to y and transform it into a direct secant function.",
+                  "latex": "\\[y = \\sec^{-1}\\left(\\frac{2}{\\sqrt{3}}\\right) \\implies \\sec y = \\frac{2}{\\sqrt{3}} \\]"
+                },
+                {
+                  "step": "Determine the standard reference angle for the given ratio.",
+                  "latex": "\\[ \\text{Since } \\cos\\left(\\frac{\\pi}{6}\\right) = \\frac{\\sqrt{3}}{2}, \\text{ it follows that } \\sec\\left(\\frac{\\pi}{6}\\right) = \\frac{2}{\\sqrt{3}}. \\]"
+                },
+                {
+                  "step": "Verify the angle falls within the accepted principal value branch with exclusions noted.",
+                  "latex": "\\[ \\text{The principal value branch of } \\sec^{-1} \\text{ is } [0, \\pi] - \\left\\{\\frac{\\pi}{2}\\right\\} \\text{ and } \\frac{\\pi}{6} \\in [0, \\pi] - \\left\\{\\frac{\\pi}{2}\\right\\}. \\]"
+                }
+              ],
+              "finalAnswer": "\\[\\frac{\\pi}{6} \\]",
+              "presentationNotes": [
+                "When stating the range for secant and cosecant, the excluded set notation (e.g., `- {\\pi/2}`) must be clearly written."
+              ],
+              "verified": true
+            }
+          },
+          {
+            "variantId": "itf-f07-v02",
+            "label": "Inverse Cosecant Evaluation",
+            "latex": "\\[ \\text{cosec}^{-1} : \\mathbb{R} - (-1, 1) \\rightarrow \\left[-\\frac{\\pi}{2}, \\frac{\\pi}{2}\\right] - \\{0\\} \\]",
+            "appliesWhen": "Evaluating the principal value of an inverse cosecant expression.",
+            "sourceBasis": "observed in PYQ: [2024, 2025]",
+            "workedExample": {
+              "source": "NCERT Ex 2.1 Q3",
+              "question": "Find the principal value of \\( \\text{cosec}^{-1}(2) \\).",
+              "solutionSteps": [
+                {
+                  "step": "Set the inverse function equal to y and rewrite as a direct trigonometric equation.",
+                  "latex": "\\[ y = \\text{cosec}^{-1}(2) \\implies \\text{cosec } y = 2 \\]"
+                },
+                {
+                  "step": "Identify the standard first-quadrant angle.",
+                  "latex": "\\[ \\text{We know that } \\text{cosec}\\left(\\frac{\\pi}{6}\\right) = 2 \\]"
+                },
+                {
+                  "step": "Verify the angle against the principal value branch and its specific exclusion.",
+                  "latex": "\\[ \\text{The principal value branch is } \\left[-\\frac{\\pi}{2}, \\frac{\\pi}{2}\\right] - \\{0\\}, \\text{ and } \\frac{\\pi}{6} \\in \\left[-\\frac{\\pi}{2}, \\frac{\\pi}{2}\\right] - \\{0\\}. \\]"
+                }
+              ],
+              "finalAnswer": "\\[ \\frac{\\pi}{6} \\]",
+              "presentationNotes": [
+                "Ensure the exclusion of zero is explicitly documented in the written reasoning."
+              ],
+              "verified": true
+            }
+          }
+        ]
+      },
+      {
+        "formulaId": "itf-f08",
+        "topic": "Complementary Angles (Co-function Identities)",
+        "canonicalForm": "\\[ \\sin^{-1}x + \\cos^{-1}x = \\frac{\\pi}{2}, \\quad x \\in [-1, 1] \\]",
+        "introduction": "Complementary angle identities establish that the sum of the inverse functions of co-function pairs for an identical argument yields exactly 90 degrees (pi/2 radians). This constant phase relationship holds strictly within their shared domains.",
+        "studentApplication": "Deploy this identity instantly to collapse long, paired expressions into a constant. It is especially useful in Calculus (Archetype 5) to bypass complex chain-rule differentiation, as the derivative of the constant sum immediately evaluates to zero.",
+        "variants": [
+          {
+            "variantId": "itf-f08-v01",
+            "label": "Calculus Isolation Variant (Sine/Cosine)",
+            "latex": "\\[ \\frac{d}{dx}[\\sin^{-1}x + \\cos^{-1}x] = 0 \\]",
+            "appliesWhen": "Required to differentiate a structure where an inverse sine and inverse cosine share the exact same algebraic interior argument.",
+            "sourceBasis": "observed in PYQ: [2024, 2025]",
+            "diagramSpec": {
+              "type": "Cartesian Graph",
+              "elements": [
+                "Line y = \\pi/2 bounded from x = -1 to x = 1"
+              ],
+              "keyRelationships": [
+                "The geometric sum of the curves y = arcsin(x) and y = arccos(x) yields a flat horizontal line."
+              ],
+              "annotations": []
+            },
+            "workedExample": {
+              "source": "Gem-constructed (Archetype 5 Linkage)",
+              "question": "Find \\( \\frac{d}{dx} \\left[ \\sin^{-1}(e^x) + \\cos^{-1}(e^x) \\right] \\), for \\( e^x \\in (0, 1) \\).",
+              "solutionSteps": [
+                {
+                  "step": "Recognize that the interior arguments of both inverse functions are identical.",
+                  "latex": "\\[ \\text{Let } y = \\sin^{-1}(e^x) + \\cos^{-1}(e^x) \\]"
+                },
+                {
+                  "step": "Apply the complementary angle identity to compress the entire expression into a constant.",
+                  "latex": "\\[ \\text{Using the identity } \\sin^{-1}\\theta + \\cos^{-1}\\theta = \\frac{\\pi}{2}, \\text{ we get } y = \\frac{\\pi}{2} \\]"
+                },
+                {
+                  "step": "Differentiate the resulting constant with respect to x.",
+                  "latex": "\\[ \\frac{dy}{dx} = \\frac{d}{dx}\\left(\\frac{\\pi}{2}\\right) = 0 \\]"
+                }
+              ],
+              "finalAnswer": "\\[ 0 \\]",
+              "presentationNotes": [
+                "State the identity \\( \\sin^{-1}\\theta + \\cos^{-1}\\theta = \\frac{\\pi}{2} \\) explicitly before writing the derivative.",
+                "Never apply the chain rule directly to such problems; recognizing the identity is the primary testing objective."
+              ],
+              "verified": true
+            }
+          },
+          {
+            "variantId": "itf-f08-v02",
+            "label": "Tangent/Cotangent and Secant/Cosecant Variants",
+            "latex": "\\[ \\tan^{-1}x + \\cot^{-1}x = \\frac{\\pi}{2} \\, (x \\in \\mathbb{R}), \\quad \\sec^{-1}x + \\text{cosec}^{-1}x = \\frac{\\pi}{2} \\, (|x| \\ge 1) \\]",
+            "appliesWhen": "Simplifying sums involving inverse tangent/cotangent pairs or inverse secant/cosecant pairs sharing the same argument.",
+            "sourceBasis": "observed in PYQ: [2025, 2026]",
+            "workedExample": {
+              "source": "NCERT Ex 2.2 Q8 Equivalent",
+              "question": "Find the value of \\( \\cot(\\tan^{-1}a + \\cot^{-1}a) \\).",
+              "solutionSteps": [
+                {
+                  "step": "Apply the complementary angle identity to the interior bracketed expression.",
+                  "latex": "\\[ \\tan^{-1}a + \\cot^{-1}a = \\frac{\\pi}{2} \\]"
+                },
+                {
+                  "step": "Substitute the constant back into the primary trigonometric function.",
+                  "latex": "\\[ \\cot\\left(\\frac{\\pi}{2}\\right) \\]"
+                },
+                {
+                  "step": "Evaluate the standard trigonometric ratio.",
+                  "latex": "\\[ \\cot\\left(\\frac{\\pi}{2}\\right) = 0 \\]"
+                }
+              ],
+              "finalAnswer": "\\[ 0 \\]",
+              "presentationNotes": [
+                "Cite the identity \\( \\tan^{-1}x + \\cot^{-1}x = \\frac{\\pi}{2} \\) clearly in the working."
+              ],
+              "verified": true
+            }
+          }
+        ]
+      },
+      {
+        "formulaId": "itf-f09",
+        "topic": "Sum and Difference Formulas",
+        "canonicalForm": "\\[ \\tan^{-1}x + \\tan^{-1}y = \\tan^{-1}\\frac{x+y}{1-xy}, \\quad xy < 1 \\]",
+        "introduction": "These formulas combine distinct inverse tangent functions into a single term, dependent upon the mathematical product of their interior arguments. They are essential for advanced algebraic simplification.",
+        "studentApplication": "Use this formula to merge two inverse tangent expressions. Crucially, you must check the product 'xy' first: if xy < 1, apply the formula directly. If the product exceeds 1, a phase shift variant is triggered.",
+        "variants": [
+          {
+            "variantId": "itf-f09-v01",
+            "label": "Subtraction Variant",
+            "latex": "\\[ \\tan^{-1}x - \\tan^{-1}y = \\tan^{-1}\\frac{x-y}{1+xy}, \\quad xy > -1 \\]",
+            "appliesWhen": "Subtracting one inverse tangent expression from another, provided the product condition is satisfied.",
+            "sourceBasis": "observed in PYQ: [2024, 2025]",
+            "workedExample": {
+              "source": "NCERT Miscellaneous Example (Adapted Archetype 4)",
+              "question": "Evaluate \\( \\tan^{-1}\\left(\\frac{1}{2}\\right) - \\tan^{-1}\\left(\\frac{1}{3}\\right) \\).",
+              "solutionSteps": [
+                {
+                  "step": "Verify the argument product condition for the subtraction formula.",
+                  "latex": "\\[ \\text{Here } x = \\frac{1}{2}, y = \\frac{1}{3}. \\text{ The product } xy = \\frac{1}{6} > -1. \\]"
+                },
+                {
+                  "step": "Apply the canonical subtraction formula directly.",
+                  "latex": "\\[ \\tan^{-1}\\left(\\frac{1}{2}\\right) - \\tan^{-1}\\left(\\frac{1}{3}\\right) = \\tan^{-1}\\left( \\frac{\\frac{1}{2} - \\frac{1}{3}}{1 + \\left(\\frac{1}{2}\\right)\\left(\\frac{1}{3}\\right)} \\right) \\]"
+                },
+                {
+                  "step": "Simplify the compound fraction algebraically.",
+                  "latex": "\\[ = \\tan^{-1}\\left( \\frac{\\frac{1}{6}}{1 + \\frac{1}{6}} \\right) = \\tan^{-1}\\left( \\frac{\\frac{1}{6}}{\\frac{7}{6}} \\right) \\]"
+                },
+                {
+                  "step": "Finalize the argument.",
+                  "latex": "\\[ = \\tan^{-1}\\left(\\frac{1}{7}\\right) \\]"
+                }
+              ],
+              "finalAnswer": "\\[ \\tan^{-1}\\left(\\frac{1}{7}\\right) \\]",
+              "presentationNotes": [
+                "The condition verification step (e.g., \\( xy > -1 \\)) must be explicitly written to secure full method marks."
+              ],
+              "verified": true
+            }
+          },
+          {
+            "variantId": "itf-f09-v02",
+            "label": "Special Case Addition (Out-of-bounds Product)",
+            "latex": "\\[ \\tan^{-1}x + \\tan^{-1}y = \\pi + \\tan^{-1}\\frac{x+y}{1-xy}, \\quad x > 0, y > 0, xy > 1 \\]",
+            "appliesWhen": "Adding two inverse tangent functions where the product of their arguments strictly exceeds 1, requiring an automatic phase shift.",
+            "sourceBasis": "syllabus-derived, not observed in supplied PYQs",
+            "workedExample": {
+              "source": "Gem-constructed",
+              "question": "Simplify \\( \\tan^{-1}(2) + \\tan^{-1}(3) \\).",
+              "solutionSteps": [
+                {
+                  "step": "Test the product of the arguments to determine the correct formula variant.",
+                  "latex": "\\[ \\text{Here } x = 2, y = 3. \\text{ Since } x > 0, y > 0, \\text{ and } xy = 6 > 1, \\text{ the phase shift variant applies.} \\]"
+                },
+                {
+                  "step": "Apply the special case formula with the \\( \\pi \\) shift.",
+                  "latex": "\\[ \\tan^{-1}(2) + \\tan^{-1}(3) = \\pi + \\tan^{-1}\\left(\\frac{2 + 3}{1 - (2)(3)}\\right) \\]"
+                },
+                {
+                  "step": "Simplify the internal fraction.",
+                  "latex": "\\[ = \\pi + \\tan^{-1}\\left(\\frac{5}{-5}\\right) = \\pi + \\tan^{-1}(-1) \\]"
+                },
+                {
+                  "step": "Evaluate the principal value of the resulting term and combine.",
+                  "latex": "\\[ = \\pi - \\frac{\\pi}{4} = \\frac{3\\pi}{4} \\]"
+                }
+              ],
+              "finalAnswer": "\\[ \\frac{3\\pi}{4} \\]",
+              "presentationNotes": [
+                "Failing to check \\( xy > 1 \\) and blindly applying the standard formula results in a mathematically fatal error yielding a negative angle."
+              ],
+              "verified": true
+            }
+          }
+        ]
+      },
+      {
+        "formulaId": "itf-f10",
+        "topic": "Multiple Angle Conversions",
+        "canonicalForm": "\\[ 3\\sin^{-1}x = \\sin^{-1}(3x - 4x^3), \\quad x \\in \\left[-\\frac{1}{2}, \\frac{1}{2}\\right] \\]",
+        "introduction": "Multiple angle conversions allow for the compression or expansion of inverse functions, acting as the inverse counterparts to standard trigonometric multiple-angle identities.",
+        "studentApplication": "Recognize structural algebraic patterns like \\(3x - 4x^3\\) or \\(4x^3 - 3x\\) to immediately trigger a strategic substitution (e.g., let \\(x = \\sin \\theta\\)). This technique condenses complex polynomials into simple multiples of the inverse function.",
+        "variants": [
+          {
+            "variantId": "itf-f10-v01",
+            "label": "Triple Angle Sine Identity (Archetype 4 Proof)",
+            "latex": "\\[ 3\\sin^{-1}x = \\sin^{-1}(3x - 4x^3) \\]",
+            "appliesWhen": "Proving the equivalence of a triple-angle inverse sine identity or simplifying an expression matching the \\(3x - 4x^3\\) signature.",
+            "sourceBasis": "observed in PYQ: [2024, 2025]",
+            "workedExample": {
+              "source": "NCERT Ex 2.2 Q1",
+              "question": "Prove that \\( 3\\sin^{-1} x = \\sin^{-1}(3x - 4x^3) \\), for \\( x \\in \\left[-\\frac{1}{2}, \\frac{1}{2}\\right] \\).",
+              "solutionSteps": [
+                {
+                  "step": "Declare the strategic trigonometric substitution for the right-hand side.",
+                  "latex": "\\[ \\text{Let } x = \\sin \\theta \\implies \\theta = \\sin^{-1} x \\]"
+                },
+                {
+                  "step": "Substitute into the complex algebraic structure.",
+                  "latex": "\\[ \\text{RHS } = \\sin^{-1}(3\\sin\\theta - 4\\sin^3\\theta) \\]"
+                },
+                {
+                  "step": "Apply the direct trigonometric triple-angle identity.",
+                  "latex": "\\[ \\text{Using } \\sin 3\\theta = 3\\sin\\theta - 4\\sin^3\\theta, \\text{ we get: } \\sin^{-1}(\\sin 3\\theta) \\]"
+                },
+                {
+                  "step": "Perform the required domain verification to ensure legal cancellation.",
+                  "latex": "\\[ \\text{Since } x \\in \\left[-\\frac{1}{2}, \\frac{1}{2}\\right], \\text{ we have } -\\frac{1}{2} \\le \\sin\\theta \\le \\frac{1}{2} \\implies -\\frac{\\pi}{6} \\le \\theta \\le \\frac{\\pi}{6}. \\]"
+                },
+                {
+                  "step": "Scale the domain for the composite angle.",
+                  "latex": "\\[ \\text{Multiplying by 3 gives } -\\frac{\\pi}{2} \\le 3\\theta \\le \\frac{\\pi}{2}. \\]"
+                },
+                {
+                  "step": "Execute the cancellation and back-substitute.",
+                  "latex": "\\[\\text{Since } 3\\theta \\text{ is in the principal branch, } \\sin^{-1}(\\sin 3\\theta) = 3\\theta = 3\\sin^{-1} x = \\text{LHS.} \\]"
+                }
+              ],
+              "finalAnswer": "\\[\\text{Hence Proved.} \\]",
+              "presentationNotes": [
+                "The explicit domain inequality transformation (Steps 4 and 5) MUST be shown. Skipping the domain check before canceling the inverse function routinely results in a 1-mark deduction."
+              ],
+              "verified": true
+            }
+          },
+          {
+            "variantId": "itf-f10-v02",
+            "label": "Triple Angle Cosine Identity",
+            "latex": "\\[3\\cos^{-1}x = \\cos^{-1}(4x^3 - 3x), \\quad x \\in \\left[\\frac{1}{2}, 1\\right] \\]",
+            "appliesWhen": "Simplifying expressions that match the cubic \\(4x^3 - 3x\\) pattern.",
+            "sourceBasis": "observed in PYQ: [2024, 2026]",
+            "workedExample": {
+              "source": "NCERT Ex 2.2 Q2",
+              "question": "Prove that \\(3\\cos^{-1} x = \\cos^{-1}(4x^3 - 3x) \\), for \\(x \\in \\left[\\frac{1}{2}, 1\\right] \\).",
+              "solutionSteps": [
+                {
+                  "step": "Declare the substitution.",
+                  "latex": "\\[ \\text{Let } x = \\cos \\theta \\implies \\theta = \\cos^{-1} x \\]"
+                },
+                {
+                  "step": "Substitute into the RHS.",
+                  "latex": "\\[\\text{RHS } = \\cos^{-1}(4\\cos^3\\theta - 3\\cos\\theta) \\]"
+                },
+                {
+                  "step": "Apply the cosine triple-angle identity.",
+                  "latex": "\\[\\text{We know } \\cos 3\\theta = 4\\cos^3\\theta - 3\\cos\\theta, \\text{ so } \\text{RHS } = \\cos^{-1}(\\cos 3\\theta) \\]"
+                },
+                {
+                  "step": "Validate the domain mapping.",
+                  "latex": "\\[ \\text{For } x \\in \\left[\\frac{1}{2}, 1\\right], \\quad \\frac{1}{2} \\le \\cos\\theta \\le 1 \\implies 0 \\le \\theta \\le \\frac{\\pi}{3}. \\]"
+                },
+                {
+                  "step": "Scale the bounds and cancel.",
+                  "latex": "\\[0 \\le 3\\theta \\le \\pi. \\text{ Thus, } \\cos^{-1}(\\cos 3\\theta) = 3\\theta = 3\\cos^{-1} x = \\text{LHS.} \\]"
+                }
+              ],
+              "finalAnswer": "\\[\\text{Hence Proved.} \\]",
+              "presentationNotes": [
+                "Always cite the direct trigonometric formula used in the substitution step."
+              ],
+              "verified": true
+            }
+          }
+        ]
+      }
+    ],
+    "referenceOnly": [],
+    "unresolvedItems": []
+  },
+  {
+    "chapter": "Inverse Trigonometric Functions",
+    "unit": "Relations and Functions",
+    "pagination": {
+      "currentBatch": 3,
+      "formulasInThisBatch": 3,
+      "hasMore": false,
+      "nextBatchInstruction": null
+    },
+    "formulas": [
+      {
+        "formulaId": "itf-f11",
+        "topic": "Double Angle Conversions (Substitution Archetypes)",
+        "canonicalForm": "\\[ 2\\tan^{-1}x = \\tan^{-1}\\left(\\frac{2x}{1-x^2}\\right), \\quad -1 < x < 1 \\]",
+        "introduction": "These identities express twice an inverse tangent angle in terms of inverse sine, cosine, or tangent functions. They are the exact inverse equivalents of the standard trigonometric double-angle formulas for tangent.",
+        "studentApplication": "Memorize these specifically for differential calculus (Archetype 5). Whenever you see complex rational algebraic fractions like \\(\\frac{2x}{1+x^2} \\) inside an inverse trigonometric function, instantly substitute it with \\( 2\\tan^{-1}x \\) to completely bypass the agonizing chain rule.",
+        "variants": [
+          {
+            "variantId": "itf-f11-v01",
+            "label": "Inverse Sine Format",
+            "latex": "\\[ 2\\tan^{-1}x = \\sin^{-1}\\left(\\frac{2x}{1+x^2}\\right), \\quad |x| \\le 1 \\]",
+            "appliesWhen": "Simplifying a rational fraction within an inverse sine function prior to differentiation or integration.",
+            "sourceBasis": "observed in PYQ: [2024, 2025, 2026] (Calculus Linkage)",
+            "workedExample": {
+              "source": "NCERT Ex 5.3 Q9 (Calculus Linkage)",
+              "question": "Find \\(\\frac{dy}{dx} \\) if \\(y = \\sin^{-1}\\left(\\frac{2x}{1+x^2}\\right) \\).",
+              "solutionSteps": [
+                {
+                  "step": "Recognize the algebraic structure matches the tangent double-angle identity and declare the substitution.",
+                  "latex": "\\[ \\text{Let } x = \\tan \\theta \\implies \\theta = \\tan^{-1}x \\]"
+                },
+                {
+                  "step": "Substitute into the equation.",
+                  "latex": "\\[y = \\sin^{-1}\\left(\\frac{2\\tan\\theta}{1+\\tan^2\\theta}\\right) \\]"
+                },
+                {
+                  "step": "Apply the direct trigonometric identity \\(\\sin 2\\theta = \\frac{2\\tan\\theta}{1+\\tan^2\\theta} \\).",
+                  "latex": "\\[y = \\sin^{-1}(\\sin 2\\theta) \\]"
+                },
+                {
+                  "step": "Assume principal domain bounds for the standard calculus problem and simplify.",
+                  "latex": "\\[ y = 2\\theta = 2\\tan^{-1}x \\]"
+                },
+                {
+                  "step": "Differentiate the resulting, highly simplified expression with respect to x.",
+                  "latex": "\\[\\frac{dy}{dx} = \\frac{d}{dx}(2\\tan^{-1}x) = 2 \\left(\\frac{1}{1+x^2}\\right) \\]"
+                }
+              ],
+              "finalAnswer": "\\[\\frac{2}{1+x^2} \\]",
+              "presentationNotes": [
+                "Do NOT apply the chain rule directly to the original function; examiners award zero marks for the resulting algebraic mess unless fully simplified.",
+                "Explicitly write the substitution variable declaration (e.g., \\(x = \\tan \\theta \\))."
+              ],
+              "verified": true
+            }
+          },
+          {
+            "variantId": "itf-f11-v02",
+            "label": "Inverse Cosine Format",
+            "latex": "\\[ 2\\tan^{-1}x = \\cos^{-1}\\left(\\frac{1-x^2}{1+x^2}\\right), \\quad x \\ge 0 \\]",
+            "appliesWhen": "Simplifying expressions containing the \\(\\frac{1-x^2}{1+x^2} \\) structure inside an inverse cosine function.",
+            "sourceBasis": "observed in PYQ: [2024, 2025]",
+            "workedExample": {
+              "source": "NCERT Misc Ex Q10 Equivalent",
+              "question": "Simplify \\(\\cos^{-1}\\left(\\frac{1-x^2}{1+x^2}\\right) \\) for \\( x \\ge 0 \\).",
+              "solutionSteps": [
+                {
+                  "step": "Identify the pattern for the cosine double-angle formula in terms of tangent.",
+                  "latex": "\\[ \\text{Let } x = \\tan \\theta, \\text{ where } \\theta = \\tan^{-1}x \\]"
+                },
+                {
+                  "step": "Substitute and apply the identity \\(\\cos 2\\theta = \\frac{1-\\tan^2\\theta}{1+\\tan^2\\theta} \\).",
+                  "latex": "\\[\\cos^{-1}\\left(\\frac{1-\\tan^2\\theta}{1+\\tan^2\\theta}\\right) = \\cos^{-1}(\\cos 2\\theta) \\]"
+                },
+                {
+                  "step": "Verify the domain. Since \\( x \\ge 0 \\), \\(\\theta \\in [0, \\pi/2) \\), which means \\(2\\theta \\in [0, \\pi) \\). This strictly falls within the principal value branch of inverse cosine.",
+                  "latex": "\\[ \\cos^{-1}(\\cos 2\\theta) = 2\\theta = 2\\tan^{-1}x \\]"
+                }
+              ],
+              "finalAnswer": "\\[ 2\\tan^{-1}x \\]",
+              "presentationNotes": [
+                "The domain verification step (Step 3) is required to legally justify the cancellation of the inverse function."
+              ],
+              "verified": true
+            }
+          }
+        ]
+      },
+      {
+        "formulaId": "itf-f12",
+        "topic": "Inter-conversion via Right Angled Triangle",
+        "canonicalForm": "\\[ \\sin^{-1}x = \\cos^{-1}\\sqrt{1-x^2} = \\tan^{-1}\\frac{x}{\\sqrt{1-x^2}}, \\quad 0 < x < 1 \\]",
+        "introduction": "This technique allows the conversion of any inverse trigonometric function into another. It models the interior algebraic argument as the ratio of sides in a standard right-angled triangle.",
+        "studentApplication": "Use this geometric hack when you have mismatched functions, like \\(\\cos(\\tan^{-1}x) \\). Draw a quick right triangle, label the two known sides using the inner inverse function's ratio, find the third side using Pythagoras, and read off the required new ratio to match the outer function.",
+        "variants": [
+          {
+            "variantId": "itf-f12-v01",
+            "label": "Direct Mismatch Resolution",
+            "latex": "\\[\\cos(\\tan^{-1}x) = \\frac{1}{\\sqrt{1+x^2}} \\]",
+            "appliesWhen": "An outer trigonometric function must cancel with a mismatched inner inverse trigonometric function.",
+            "sourceBasis": "observed in PYQ: [2025, 2026]",
+            "diagramSpec": {
+              "type": "Right-Angled Triangle",
+              "elements": [
+                "Right triangle with base 1, perpendicular x, hypotenuse \\sqrt{1+x^2}"
+              ],
+              "keyRelationships": [
+                "Angle \\theta adjacent to the base 1",
+                "\\tan \\theta = \\frac{\\text{Perpendicular}}{\\text{Base}} = x"
+              ],
+              "annotations": [
+                "Hypotenuse calculated via Pythagoras: h^2 = 1^2 + x^2"
+              ]
+            },
+            "workedExample": {
+              "source": "NCERT Ex 2.2 Q15 Equivalent",
+              "question": "Evaluate \\(\\cos\\left(\\tan^{-1}\\frac{3}{4}\\right) \\).",
+              "solutionSteps": [
+                {
+                  "step": "Set the inner inverse function to an angle variable.",
+                  "latex": "\\[\\text{Let } \\theta = \\tan^{-1}\\left(\\frac{3}{4}\\right) \\implies \\tan \\theta = \\frac{3}{4} \\]"
+                },
+                {
+                  "step": "Model the triangle. The perpendicular is 3, and the base is 4. Calculate the hypotenuse using the Pythagorean theorem.",
+                  "latex": "\\[ \\text{Hypotenuse} = \\sqrt{3^2 + 4^2} = \\sqrt{9 + 16} = \\sqrt{25} = 5 \\]"
+                },
+                {
+                  "step": "Determine the required trigonometric ratio (cosine) for the modeled angle.",
+                  "latex": "\\[\\cos \\theta = \\frac{\\text{Base}}{\\text{Hypotenuse}} = \\frac{4}{5} \\]"
+                },
+                {
+                  "step": "Substitute the evaluated ratio back into the original expression.",
+                  "latex": "\\[\\cos\\left(\\tan^{-1}\\frac{3}{4}\\right) = \\cos(\\theta) = \\frac{4}{5} \\]"
+                }
+              ],
+              "finalAnswer": "\\[\\frac{4}{5} \\]",
+              "presentationNotes": [
+                "While drawing the triangle is highly recommended for mental clarity, writing down the Pythagorean calculation mathematically secures the method marks."
+              ],
+              "verified": true
+            }
+          }
+        ]
+      },
+      {
+        "formulaId": "itf-f13",
+        "topic": "Reciprocal Argument Properties",
+        "canonicalForm": "\\[ \\text{cosec}^{-1}x = \\sin^{-1}\\left(\\frac{1}{x}\\right), \\quad |x| \\ge 1 \\]",
+        "introduction": "These properties link the inverse of a reciprocal argument to the inverse of the reciprocal trigonometric function. They serve as the inverse equivalents of basic relations like \\(\\sin \\theta = 1/\\text{cosec} \\theta \\).",
+        "studentApplication": "Apply this instantly to simplify an expression if you are given an inverse secant or cosecant with a fractional argument, converting it back into the much more familiar and comfortable sine or cosine functions.",
+        "variants": [
+          {
+            "variantId": "itf-f13-v01",
+            "label": "Cosine/Secant Reciprocal",
+            "latex": "\\[ \\sec^{-1}x = \\cos^{-1}\\left(\\frac{1}{x}\\right), \\quad |x| \\ge 1 \\]",
+            "appliesWhen": "Converting inverse secant functions into inverse cosine functions to leverage standard reference angles.",
+            "sourceBasis": "observed in PYQ: [2024]",
+            "workedExample": {
+              "source": "Gem-constructed",
+              "question": "Find the principal value of \\(\\sec^{-1}(2) \\).",
+              "solutionSteps": [
+                {
+                  "step": "Apply the reciprocal argument property to convert to inverse cosine.",
+                  "latex": "\\[\\sec^{-1}(2) = \\cos^{-1}\\left(\\frac{1}{2}\\right) \\]"
+                },
+                {
+                  "step": "Evaluate the principal value of the resulting inverse cosine expression.",
+                  "latex": "\\[\\cos\\left(\\frac{\\pi}{3}\\right) = \\frac{1}{2} \\implies \\cos^{-1}\\left(\\frac{1}{2}\\right) = \\frac{\\pi}{3} \\]"
+                },
+                {
+                  "step": "Verify the domain.",
+                  "latex": "\\[\\frac{\\pi}{3} \\in [0, \\pi] - \\left\\{\\frac{\\pi}{2}\\right\\} \\]"
+                }
+              ],
+              "finalAnswer": "\\[\\frac{\\pi}{3} \\]",
+              "presentationNotes": [
+                "Citing the property \\(\\sec^{-1}x = \\cos^{-1}(1/x) \\) explicitly prevents arbitrary mark deductions."
+              ],
+              "verified": true
+            }
+          },
+          {
+            "variantId": "itf-f13-v02",
+            "label": "Tangent/Cotangent Piecewise Reciprocal",
+            "latex": "\\[\\cot^{-1}x = \\begin{cases} \\tan^{-1}(1/x), & x > 0 \\ \\pi + \\tan^{-1}(1/x), & x < 0 \\end{cases} \\]",
+            "appliesWhen": "Converting inverse cotangent functions to inverse tangent functions. Special care must be taken with the phase shift when the argument is negative.",
+            "sourceBasis": "observed in PYQ: [2026] (Advanced Objective)",
+            "workedExample": {
+              "source": "Gem-constructed",
+              "question": "Evaluate \\(\\cot^{-1}(-1) \\) using the reciprocal argument conversion.",
+              "solutionSteps": [
+                {
+                  "step": "Identify that the argument is negative (\\( x = -1 < 0 \\)), triggering the phase-shifted piecewise variant.",
+                  "latex": "\\[\\cot^{-1}(-1) = \\pi + \\tan^{-1}\\left(\\frac{1}{-1}\\right) \\]"
+                },
+                {
+                  "step": "Simplify the inner argument.",
+                  "latex": "\\[= \\pi + \\tan^{-1}(-1) \\]"
+                },
+                {
+                  "step": "Apply the negative argument property for tangent: \\(\\tan^{-1}(-x) = -\\tan^{-1}(x) \\).",
+                  "latex": "\\[= \\pi - \\tan^{-1}(1) \\]"
+                },
+                {
+                  "step": "Evaluate and simplify the final angle.",
+                  "latex": "\\[= \\pi - \\frac{\\pi}{4} = \\frac{3\\pi}{4} \\]"
+                }
+              ],
+              "finalAnswer": "\\[\\frac{3\\pi}{4} \\]",
+              "presentationNotes": [
+                "Applying the standard \\(\\tan^{-1}(1/x) \\) without the \\(\\pi \\) shift for negative arguments is a common fatal error tested in MCQs."
+              ],
+              "verified": true
+            }
+          }
+        ]
+      }
+    ],
+    "referenceOnly": [
+      {
+        "formulaId": "itf-ref-01",
+        "topic": "Sum of Inverse Sines",
+        "reason": "The formulas \\( \\sin^{-1}x \\pm \\sin^{-1}y \\) have been strictly rationalized and removed from the current CBSE syllabus. Required calculus linkages and simplifications are adequately covered by the tangent-based addition formulas and double-angle conversions."
+      },
+      {
+        "formulaId": "itf-ref-02",
+        "topic": "Sum of Inverse Cosines",
+        "reason": "The formulas \\( \\cos^{-1}x \\pm \\cos^{-1}y \\) are officially removed from the CBSE syllabus and do not appear in recent Archetype definitions."
+      }
+    ],
+    "unresolvedItems": [
+      "No further unresolved items. The mapping of the Inverse Trigonometric Functions chapter is complete and strictly aligned with the updated competency-based Archetypes (1 through 5) derived from the latest CBSE guidelines."
+    ]
+  },
+  {
+    "chapter": "Inverse Trigonometric Functions",
+    "unit": "Relations and Functions",
+    "pagination": {
+      "currentBatch": 4,
+      "formulasInThisBatch": 2,
+      "hasMore": false,
+      "nextBatchInstruction": null
+    },
+    "formulas": [
+      {
+        "formulaId": "itf-f14",
+        "topic": "Double Angle Conversions (Sine/Cosine)",
+        "canonicalForm": "\\[2\\sin^{-1}x = \\sin^{-1}(2x\\sqrt{1-x^2}), \\quad -\\frac{1}{\\sqrt{2}} \\le x \\le \\frac{1}{\\sqrt{2}} \\]",
+        "introduction": "These formulas compress double inverse sine or cosine expressions into a single inverse sine function. They are the exact algebraic inverses of the trigonometric double-angle identity for sine.",
+        "studentApplication": "Use these to algebraically simplify expressions involving the radical signature \\(2x\\sqrt{1-x^2}\\). The domain bound dictates the outcome: if x is small (near 0), it collapses to \\(2\\sin^{-1}x\\); if x is large (near 1), it collapses to \\(2\\cos^{-1}x\\).",
+        "variants": [
+          {
+            "variantId": "itf-f14-v01",
+            "label": "Inverse Sine Double Angle",
+            "latex": "\\[2\\sin^{-1}x = \\sin^{-1}(2x\\sqrt{1-x^2}), \\quad x \\in \\left[-\\frac{1}{\\sqrt{2}}, \\frac{1}{\\sqrt{2}}\\right] \\]",
+            "appliesWhen": "Simplifying or proving expressions with the \\(2x\\sqrt{1-x^2}\\) radical where the domain bounds strictly center around zero.",
+            "sourceBasis": "observed in PYQ: [2024, 2026]",
+            "workedExample": {
+              "source": "NCERT Example 3 (Archetype 4)",
+              "question": "Show that \\( \\sin^{-1}(2x\\sqrt{1-x^2}) = 2\\sin^{-1}x \\) for \\(-\\frac{1}{\\sqrt{2}} \\le x \\le \\frac{1}{\\sqrt{2}} \\).",
+              "solutionSteps": [
+                {
+                  "step": "Identify the radical signature and declare the trigonometric substitution.",
+                  "latex": "\\[ \\text{Let } x = \\sin \\theta \\implies \\theta = \\sin^{-1}x \\]"
+                },
+                {
+                  "step": "Substitute into the algebraic expression and simplify using the Pythagorean identity.",
+                  "latex": "\\[2x\\sqrt{1-x^2} = 2\\sin\\theta\\sqrt{1-\\sin^2\\theta} = 2\\sin\\theta\\cos\\theta \\]"
+                },
+                {
+                  "step": "Apply the direct trigonometric double-angle identity.",
+                  "latex": "\\[2\\sin\\theta\\cos\\theta = \\sin 2\\theta \\]"
+                },
+                {
+                  "step": "Substitute back into the inverse function and execute the domain verification.",
+                  "latex": "\\[ \\text{For } x \\in \\left[-\\frac{1}{\\sqrt{2}}, \\frac{1}{\\sqrt{2}}\\right], \\quad -\\frac{\\pi}{4} \\le \\theta \\le \\frac{\\pi}{4} \\implies -\\frac{\\pi}{2} \\le 2\\theta \\le \\frac{\\pi}{2}. \\]"
+                },
+                {
+                  "step": "Cancel the functions legally since the angle is within the principal value branch.",
+                  "latex": "\\[ \\sin^{-1}(\\sin 2\\theta) = 2\\theta = 2\\sin^{-1}x \\]"
+                }
+              ],
+              "finalAnswer": "\\[ 2\\sin^{-1}x \\]",
+              "presentationNotes": [
+                "The domain verification step mapping the x-bounds to the \\(2\\theta\\) bounds must be explicitly written to legally justify the cancellation \\(\\sin^{-1}(\\sin 2\\theta) = 2\\theta \\)."
+              ],
+              "verified": true
+            }
+          },
+          {
+            "variantId": "itf-f14-v02",
+            "label": "Inverse Cosine Double Angle",
+            "latex": "\\[2\\cos^{-1}x = \\sin^{-1}(2x\\sqrt{1-x^2}), \\quad x \\in \\left[\\frac{1}{\\sqrt{2}}, 1\\right] \\]",
+            "appliesWhen": "Simplifying the exact same radical structure \\(2x\\sqrt{1-x^2}\\), but the provided domain bound is strictly positive and approaches 1.",
+            "sourceBasis": "observed in PYQ: [2025]",
+            "workedExample": {
+              "source": "NCERT Example 3 Equivalent",
+              "question": "Show that \\( \\sin^{-1}(2x\\sqrt{1-x^2}) = 2\\cos^{-1}x \\) for \\( \\frac{1}{\\sqrt{2}} \\le x \\le 1 \\).",
+              "solutionSteps": [
+                {
+                  "step": "Declare the alternate trigonometric substitution dictated by the shifted domain.",
+                  "latex": "\\[ \\text{Let } x = \\cos \\theta \\implies \\theta = \\cos^{-1}x \\]"
+                },
+                {
+                  "step": "Substitute and simplify the interior radical.",
+                  "latex": "\\[2x\\sqrt{1-x^2} = 2\\cos\\theta\\sqrt{1-\\cos^2\\theta} = 2\\cos\\theta\\sin\\theta = \\sin 2\\theta \\]"
+                },
+                {
+                  "step": "Verify the domain bounds map correctly to the principal value branch of inverse sine.",
+                  "latex": "\\[ \\text{For } x \\in \\left[\\frac{1}{\\sqrt{2}}, 1\\right], \\quad 0 \\le \\theta \\le \\frac{\\pi}{4} \\implies 0 \\le 2\\theta \\le \\frac{\\pi}{2}. \\]"
+                },
+                {
+                  "step": "Execute cancellation since the angle lies within \\([-\\pi/2, \\pi/2]\\).",
+                  "latex": "\\[ \\sin^{-1}(\\sin 2\\theta) = 2\\theta = 2\\cos^{-1}x \\]"
+                }
+              ],
+              "finalAnswer": "\\[ 2\\cos^{-1}x \\]",
+              "presentationNotes": [
+                "Failing to adapt the substitution variable based on the provided domain bounds results in a critical error."
+              ],
+              "verified": true
+            }
+          }
+        ]
+      },
+      {
+        "formulaId": "itf-f15",
+        "topic": "Direct Composition Properties",
+        "canonicalForm": "\\[ f(f^{-1}(x)) = x \\]",
+        "introduction": "This property defines how a standard trigonometric function nullifies its inner inverse function counterpart. It is valid strictly when the numerical argument lies within the algebraic domain of the inner inverse function.",
+        "studentApplication": "Apply this property to instantly simplify expressions like \\(\\sin(\\sin^{-1}x) \\) to \\( x \\). Unlike the self-adjusting property (which handles angles), this handles numeric bounds. Always verify that \\( x \\) falls within the legal numerical domain (e.g., [-1, 1] for sine/cosine) to avoid undefined errors.",
+        "variants": [
+          {
+            "variantId": "itf-f15-v01",
+            "label": "Sine/Cosine Numeric Composition",
+            "latex": "\\[\\sin(\\sin^{-1}x) = x, \\, x \\in [-1, 1] \\quad \\text{and} \\quad \\cos(\\cos^{-1}x) = x, \\, x \\in [-1, 1] \\]",
+            "appliesWhen": "Simplifying an expression where an outer sine or cosine function directly envelopes its own inverse, provided the argument is numerically bounded by 1.",
+            "sourceBasis": "observed in PYQ: [2024, 2026] (Domain Extraction)",
+            "diagramSpec": {
+              "type": "Cartesian Graph",
+              "elements": [
+                "Line y = x bounded strictly from x = -1 to x = 1"
+              ],
+              "keyRelationships": [
+                "Outside of [-1, 1], the function is mathematically non-existent (undefined)."
+              ],
+              "annotations": [
+                "Endpoints at (-1, -1) and (1, 1)"
+              ]
+            },
+            "workedExample": {
+              "source": "Gem-constructed (Archetype 3 Linkage)",
+              "question": "Find the domain of \\(y = \\sin(\\sin^{-1}(2x - 1)) \\).",
+              "solutionSteps": [
+                {
+                  "step": "Identify the inner inverse function and recall its strict numerical domain.",
+                  "latex": "\\[ \\text{The domain of } \\sin^{-1}(\\theta) \\text{ requires } -1 \\le \\theta \\le 1. \\]"
+                },
+                {
+                  "step": "Set up the bounding double inequality for the internal algebraic argument.",
+                  "latex": "\\[ -1 \\le 2x - 1 \\le 1 \\]"
+                },
+                {
+                  "step": "Isolate the variable x to find the valid bounds.",
+                  "latex": "\\[ 0 \\le 2x \\le 2 \\implies 0 \\le x \\le 1 \\]"
+                },
+                {
+                  "step": "State the domain in proper interval notation.",
+                  "latex": "\\[x \\in [0, 1] \\]"
+                }
+              ],
+              "finalAnswer": "\\[[0, 1] \\]",
+              "presentationNotes": [
+                "The question asks for the domain, not the simplification. Simplifying to \\( 2x - 1 \\) without stating the restricted domain is a common error resulting in zero marks."
+              ],
+              "verified": true
+            }
+          },
+          {
+            "variantId": "itf-f15-v02",
+            "label": "Tangent/Cotangent Numeric Composition",
+            "latex": "\\[\\tan(\\tan^{-1}x) = x, \\, x \\in \\mathbb{R} \\quad \\text{and} \\quad \\cot(\\cot^{-1}x) = x, \\, x \\in \\mathbb{R} \\]",
+            "appliesWhen": "Simplifying expressions involving outer tangent or cotangent functions wrapped around their own inverses. This operation has no numerical restrictions.",
+            "sourceBasis": "syllabus-derived, not observed in supplied PYQs",
+            "workedExample": {
+              "source": "NCERT Ex 2.1 Concept",
+              "question": "Evaluate \\(\\tan(\\tan^{-1}(2026)) \\).",
+              "solutionSteps": [
+                {
+                  "step": "Check the domain requirement for the inner inverse tangent function.",
+                  "latex": "\\[ \\text{The domain of } \\tan^{-1}x \\text{ is } \\mathbb{R}. \\]"
+                },
+                {
+                  "step": "Since the argument is a real number, apply the direct composition property.",
+                  "latex": "\\[ \\text{Since } 2026 \\in \\mathbb{R}, \\, \\tan(\\tan^{-1}(2026)) = 2026. \\]"
+                }
+              ],
+              "finalAnswer": "\\[ 2026 \\]",
+              "presentationNotes": [
+                "No complex working is required; simply stating the domain validity is sufficient."
+              ],
+              "verified": true
+            }
+          }
+        ]
+      }
+    ],
+    "referenceOnly": [],
+    "unresolvedItems": []
+  },
+  {
+    "batch_number": 1,
+    "is_final_batch": false,
+    "resume_from": null,
+    "chapter_meta": {
+      "chapter_name": "Inverse Trigonometric Functions",
+      "chapter_code": "ITF",
+      "report_checks": {
+        "completion_marker_found": true,
+        "stated_counts": {
+          "A": 8,
+          "B": 6,
+          "C": 7
+        },
+        "actual_counts": {
+          "A": 8,
+          "B": 6,
+          "C": 7
+        },
+        "coverage_check_from_source": "Principal Value Branches: covered by A-01, A-02, A-03, A-04, A-06, A-07, A-08, B-01, B-05, C-04, C-05.\nDomain and Range: covered by A-05, B-02, B-03, B-04, C-01, C-02, C-03, C-07.\nGraphs of Inverse Trigonometric Functions: covered by B-06, C-06.\nCount check: A=8, B=6, C=7\nALL COMPLETE",
+        "unverified_candidates_from_source": "CBSE Class 12 Maths 2025, 65/7/1, Q1: Graph recognition question could not be verified completely and was excluded due to ambiguous axis limits text in the source preventing an exact textual reproduction of the figure.",
+        "issues": []
+      }
+    },
+    "cards": [
+      {
+        "card_id": "ITF-A-01",
+        "section": "A",
+        "status": "ok",
+        "issues": [],
+        "citation": "NCERT Class 12 Maths, Ch 2, Exercise 2.1, Q 1",
+        "format_and_marks": "very short, 1",
+        "question_type": "Principal value evaluation",
+        "technique_name": "Negative argument evaluation",
+        "priority": "should-do",
+        "why_it_matters": "Establishes the foundational concept of negative arguments in the sine inverse principal branch, meeting criterion 4.",
+        "board_link": "none found in the papers examined",
+        "trap_from_source": "Students incorrectly drop the negative sign or place the angle in the wrong quadrant.",
+        "same_type_also_in": "-",
+        "adds_over_ncert": null,
+        "group_name": null,
+        "recognition_signal": null,
+        "seen_stats": null,
+        "question_text": "Find the principal value of $\\sin^{-1}\\left(-\\frac{1}{2}\\right)$",
+        "plain_english": "Find the angle between $-\\frac{\\pi}{2}$ and $\\frac{\\pi}{2}$ whose sine is equal to $-\\frac{1}{2}$.",
+        "solution_steps": [
+          {
+            "step_no": 1,
+            "action": "Equate the expression to $y$ and rewrite in terms of sine.",
+            "math_latex": "y = \\sin^{-1}\\left(-\\frac{1}{2}\\right) \\implies \\sin y = -\\frac{1}{2}"
+          },
+          {
+            "step_no": 2,
+            "action": "Express $-\\frac{1}{2}$ as the sine of an angle using the odd symmetry identity $-\\sin\\theta = \\sin(-\\theta)$.",
+            "math_latex": "\\sin y = -\\sin\\left(\\frac{\\pi}{6}\\right) = \\sin\\left(-\\frac{\\pi}{6}\\right)"
+          },
+          {
+            "step_no": 3,
+            "action": "Verify the angle belongs to the principal branch of inverse sine.",
+            "math_latex": "-\\frac{\\pi}{6} \\in \\left[-\\frac{\\pi}{2}, \\frac{\\pi}{2}\\right] \\implies y = -\\frac{\\pi}{6}"
+          }
+        ],
+        "final_answer": {
+          "latex": "-\\frac{\\pi}{6}",
+          "in_words": "$-\\frac{\\pi}{6}$"
+        },
+        "sanity_check": "$\\sin\\left(-\\frac{\\pi}{6}\\right) = -\\frac{1}{2}$ and $-\\frac{\\pi}{6} \\in \\left[-\\frac{\\pi}{2}, \\frac{\\pi}{2}\\right]$.",
+        "trap_expanded": "Do not write $\\frac{5\\pi}{6}$ or drop the sign to write $\\frac{\\pi}{6}$; the range of $\\sin^{-1}x$ is $\\left[-\\frac{\\pi}{2}, \\frac{\\pi}{2}\\right]$, so negative arguments yield fourth-quadrant negative angles.",
+        "tips_and_tricks": [
+          "Use $\\sin^{-1}(-x) = -\\sin^{-1}(x)$ to pull the negative sign outside immediately."
+        ],
+        "exam_answer_format": {
+          "lines": [
+            {
+              "line": "Let $y = \\sin^{-1}\\left(-\\frac{1}{2}\\right) \\implies \\sin y = -\\frac{1}{2} = -\\sin\\left(\\frac{\\pi}{6}\\right) = \\sin\\left(-\\frac{\\pi}{6}\\right)$."
+            },
+            {
+              "line": "Since the principal value branch of $\\sin^{-1}$ is $\\left[-\\frac{\\pi}{2}, \\frac{\\pi}{2}\\right]$ and $-\\frac{\\pi}{6} \\in \\left[-\\frac{\\pi}{2}, \\frac{\\pi}{2}\\right]$,"
+            },
+            {
+              "line": "The principal value is $-\\frac{\\pi}{6}$."
+            }
+          ],
+          "presentation_tip": "Explicitly state the interval $\\left[-\\frac{\\pi}{2}, \\frac{\\pi}{2}\\right]$ to secure the full method mark."
+        }
+      },
+      {
+        "card_id": "ITF-A-02",
+        "section": "A",
+        "status": "ok",
+        "issues": [],
+        "citation": "NCERT Class 12 Maths, Ch 2, Exercise 2.1, Q 5",
+        "format_and_marks": "very short, 1",
+        "question_type": "Principal value evaluation",
+        "technique_name": "Principal branch supplementary angle",
+        "priority": "must-do",
+        "why_it_matters": "Tests the $\\pi-\\theta$ adjustment required for negative inverse cosine arguments, meeting criterion 3.",
+        "board_link": "none found in the papers examined",
+        "trap_from_source": "Writing $-\\frac{\\pi}{3}$ because students forget the principal branch for cosine is strictly $[0,\\pi]$",
+        "same_type_also_in": "NCERT Class 12 Maths, Ch 2, Exercise 2.1, Q 9",
+        "adds_over_ncert": null,
+        "group_name": null,
+        "recognition_signal": null,
+        "seen_stats": null,
+        "question_text": "Find the principal value of $\\cos^{-1}\\left(-\\frac{1}{2}\\right)$",
+        "plain_english": "Find the angle between $0$ and $\\pi$ whose cosine equals $-\\frac{1}{2}$.",
+        "solution_steps": [
+          {
+            "step_no": 1,
+            "action": "Equate the expression to $y$ and convert to a basic trigonometric equation.",
+            "math_latex": "y = \\cos^{-1}\\left(-\\frac{1}{2}\\right) \\implies \\cos y = -\\frac{1}{2}"
+          },
+          {
+            "step_no": 2,
+            "action": "Use the supplementary angle relation $-\\cos\\theta = \\cos(\\pi - \\theta)$ to enter the second quadrant.",
+            "math_latex": "\\cos y = -\\cos\\left(\\frac{\\pi}{3}\\right) = \\cos\\left(\\pi - \\frac{\\pi}{3}\\right) = \\cos\\left(\\frac{2\\pi}{3}\\right)"
+          },
+          {
+            "step_no": 3,
+            "action": "Confirm the angle lies in the principal value branch of inverse cosine.",
+            "math_latex": "\\frac{2\\pi}{3} \\in [0, \\pi] \\implies y = \\frac{2\\pi}{3}"
+          }
+        ],
+        "final_answer": {
+          "latex": "\\frac{2\\pi}{3}",
+          "in_words": "$\\frac{2\\pi}{3}$"
+        },
+        "sanity_check": "$\\cos\\left(\\frac{2\\pi}{3}\\right) = -\\frac{1}{2}$ and $\\frac{2\\pi}{3} \\in [0, \\pi]$.",
+        "trap_expanded": "Never pull out a minus sign as $-\\frac{\\pi}{3}$; the range $[0, \\pi]$ has no negative angles, so negative cosine inputs always land in quadrant II via $\\pi - \\theta$.",
+        "tips_and_tricks": [
+          "Apply the rule $\\cos^{-1}(-x) = \\pi - \\cos^{-1}(x)$ directly: $\\pi - \\frac{\\pi}{3} = \\frac{2\\pi}{3}$."
+        ],
+        "exam_answer_format": {
+          "lines": [
+            {
+              "line": "Let $y = \\cos^{-1}\\left(-\\frac{1}{2}\\right) \\implies \\cos y = -\\frac{1}{2} = -\\cos\\left(\\frac{\\pi}{3}\\right) = \\cos\\left(\\pi - \\frac{\\pi}{3}\\right) = \\cos\\left(\\frac{2\\pi}{3}\\right)$."
+            },
+            {
+              "line": "Since the principal value branch of $\\cos^{-1}$ is $[0, \\pi]$ and $\\frac{2\\pi}{3} \\in [0, \\pi]$,"
+            },
+            {
+              "line": "The principal value is $\\frac{2\\pi}{3}$."
+            }
+          ],
+          "presentation_tip": "Show the intermediate $\\pi - \\frac{\\pi}{3}$ step clearly to justify the second-quadrant selection."
+        }
+      },
+      {
+        "card_id": "ITF-A-03",
+        "section": "A",
+        "status": "ok",
+        "issues": [],
+        "citation": "NCERT Class 12 Maths, Ch 2, Exercise 2.1, Q 10",
+        "format_and_marks": "very short, 1",
+        "question_type": "Principal value evaluation",
+        "technique_name": "Negative argument evaluation",
+        "priority": "should-do",
+        "why_it_matters": "Covers the negative argument property for inverse cosecant, completing the basic set, meeting criterion 4.",
+        "board_link": "none found in the papers examined",
+        "trap_from_source": "Applying the $\\pi-\\theta$ rule incorrectly instead of pulling out the negative sign directly.",
+        "same_type_also_in": "-",
+        "adds_over_ncert": null,
+        "group_name": null,
+        "recognition_signal": null,
+        "seen_stats": null,
+        "question_text": "Find the principal value of $\\operatorname{cosec}^{-1}(-\\sqrt{2})$",
+        "plain_english": "Find the non-zero angle between $-\\frac{\\pi}{2}$ and $\\frac{\\pi}{2}$ whose cosecant equals $-\\sqrt{2}$.",
+        "solution_steps": [
+          {
+            "step_no": 1,
+            "action": "Equate the expression to $y$ and write as a standard cosecant relation.",
+            "math_latex": "y = \\operatorname{cosec}^{-1}(-\\sqrt{2}) \\implies \\operatorname{cosec} y = -\\sqrt{2}"
+          },
+          {
+            "step_no": 2,
+            "action": "Use the odd symmetry property $-\\operatorname{cosec}\\theta = \\operatorname{cosec}(-\\theta)$.",
+            "math_latex": "\\operatorname{cosec} y = -\\operatorname{cosec}\\left(\\frac{\\pi}{4}\\right) = \\operatorname{cosec}\\left(-\\frac{\\pi}{4}\\right)"
+          },
+          {
+            "step_no": 3,
+            "action": "Verify that the angle belongs to the principal branch of inverse cosecant.",
+            "math_latex": "-\\frac{\\pi}{4} \\in \\left[-\\frac{\\pi}{2}, \\frac{\\pi}{2}\\right] \\setminus \\{0\\} \\implies y = -\\frac{\\pi}{4}"
+          }
+        ],
+        "final_answer": {
+          "latex": "-\\frac{\\pi}{4}",
+          "in_words": "$-\\frac{\\pi}{4}$"
+        },
+        "sanity_check": "$\\operatorname{cosec}\\left(-\\frac{\\pi}{4}\\right) = -\\sqrt{2}$ and $-\\frac{\\pi}{4} \\in \\left[-\\frac{\\pi}{2}, \\frac{\\pi}{2}\\right] \\setminus \\{0\\}$.",
+        "trap_expanded": "Do not treat inverse cosecant like inverse secant; cosecant shares sine's branch, meaning negative arguments pull out directly as $-\\theta$, not $\\pi - \\theta$.",
+        "tips_and_tricks": [
+          "Invert to sine if stuck: $\\operatorname{cosec}^{-1}(-\\sqrt{2}) = \\sin^{-1}\\left(-\\frac{1}{\\sqrt{2}}\\right) = -\\frac{\\pi}{4}$."
+        ],
+        "exam_answer_format": {
+          "lines": [
+            {
+              "line": "Let $y = \\operatorname{cosec}^{-1}(-\\sqrt{2}) \\implies \\operatorname{cosec} y = -\\sqrt{2} = -\\operatorname{cosec}\\left(\\frac{\\pi}{4}\\right) = \\operatorname{cosec}\\left(-\\frac{\\pi}{4}\\right)$."
+            },
+            {
+              "line": "Since the principal value branch is $\\left[-\\frac{\\pi}{2}, \\frac{\\pi}{2}\\right] \\setminus \\{0\\}$ and $-\\frac{\\pi}{4} \\in \\left[-\\frac{\\pi}{2}, \\frac{\\pi}{2}\\right] \\setminus \\{0\\}$,"
+            },
+            {
+              "line": "The principal value is $-\\frac{\\pi}{4}$."
+            }
+          ],
+          "presentation_tip": "Include $\\setminus \\{0\\}$ when stating the cosecant range to demonstrate rigorous domain-range precision."
+        }
+      },
+      {
+        "card_id": "ITF-A-04",
+        "section": "A",
+        "status": "ok",
+        "issues": [],
+        "citation": "NCERT Class 12 Maths, Ch 2, Exercise 2.1, Q 11",
+        "format_and_marks": "short, 2",
+        "question_type": "Composite principal value evaluation",
+        "technique_name": "Summing multiple principal values",
+        "priority": "must-do",
+        "why_it_matters": "Combines multiple principal value rules into a single arithmetic expression, meeting criterion 2.",
+        "board_link": "none found in the papers examined",
+        "trap_from_source": "Failing to evaluate the inverse cosine term in the second quadrant, throwing off the entire sum.",
+        "same_type_also_in": "NCERT Class 12 Maths, Ch 2, Exercise 2.1, Q 12",
+        "adds_over_ncert": null,
+        "group_name": null,
+        "recognition_signal": null,
+        "seen_stats": null,
+        "question_text": "Find the value of $\\tan^{-1}(1)+\\cos^{-1}\\left(-\\frac{1}{2}\\right)+\\sin^{-1}\\left(-\\frac{1}{2}\\right)$",
+        "plain_english": "Calculate each of the three inverse trigonometric terms individually within their principal value branches and sum them.",
+        "solution_steps": [
+          {
+            "step_no": 1,
+            "action": "Evaluate $\\tan^{-1}(1)$ using the principal branch $\\left(-\\frac{\\pi}{2}, \\frac{\\pi}{2}\\right)$.",
+            "math_latex": "\\tan\\left(\\frac{\\pi}{4}\\right) = 1 \\implies \\tan^{-1}(1) = \\frac{\\pi}{4}"
+          },
+          {
+            "step_no": 2,
+            "action": "Evaluate $\\cos^{-1}\\left(-\\frac{1}{2}\\right)$ using the second quadrant of $[0, \\pi]$.",
+            "math_latex": "\\cos^{-1}\\left(-\\frac{1}{2}\\right) = \\pi - \\cos^{-1}\\left(\\frac{1}{2}\\right) = \\pi - \\frac{\\pi}{3} = \\frac{2\\pi}{3}"
+          },
+          {
+            "step_no": 3,
+            "action": "Evaluate $\\sin^{-1}\\left(-\\frac{1}{2}\\right)$ using the principal branch $\\left[-\\frac{\\pi}{2}, \\frac{\\pi}{2}\\right]$.",
+            "math_latex": "\\sin^{-1}\\left(-\\frac{1}{2}\\right) = -\\sin^{-1}\\left(\\frac{1}{2}\\right) = -\\frac{\\pi}{6}"
+          },
+          {
+            "step_no": 4,
+            "action": "Sum the three values over a common denominator of 12.",
+            "math_latex": "\\frac{\\pi}{4} + \\frac{2\\pi}{3} + \\left(-\\frac{\\pi}{6}\\right) = \\frac{3\\pi + 8\\pi - 2\\pi}{12} = \\frac{9\\pi}{12} = \\frac{3\\pi}{4}"
+          }
+        ],
+        "final_answer": {
+          "latex": "\\frac{3\\pi}{4}",
+          "in_words": "$\\frac{3\\pi}{4}$"
+        },
+        "sanity_check": "Using $\\cos^{-1}(x) + \\sin^{-1}(x) = \\frac{\\pi}{2}$ for $x = -\\frac{1}{2}$, the sum becomes $\\frac{\\pi}{4} + \\frac{\\pi}{2} = \\frac{3\\pi}{4}$.",
+        "trap_expanded": "Writing $\\cos^{-1}\\left(-\\frac{1}{2}\\right) = -\\frac{\\pi}{3}$ corrupts the sum into $\\frac{\\pi}{4} - \\frac{\\pi}{3} - \\frac{\\pi}{6} = -\\frac{\\pi}{4}$; inverse cosine must always evaluate to a positive angle.",
+        "tips_and_tricks": [
+          "Spot $\\cos^{-1}(x) + \\sin^{-1}(x) = \\frac{\\pi}{2}$ to replace the last two terms instantly with $\\frac{\\pi}{2}$."
+        ],
+        "exam_answer_format": {
+          "lines": [
+            {
+              "line": "$\\tan^{-1}(1) = \\frac{\\pi}{4}$"
+            },
+            {
+              "line": "$\\cos^{-1}\\left(-\\frac{1}{2}\\right) = \\pi - \\frac{\\pi}{3} = \\frac{2\\pi}{3}$"
+            },
+            {
+              "line": "$\\sin^{-1}\\left(-\\frac{1}{2}\\right) = -\\frac{\\pi}{6}$"
+            },
+            {
+              "line": "$\\text{Given expression} = \\frac{\\pi}{4} + \\frac{2\\pi}{3} - \\frac{\\pi}{6} = \\frac{3\\pi + 8\\pi - 2\\pi}{12} = \\frac{9\\pi}{12} = \\frac{3\\pi}{4}$"
+            }
+          ],
+          "presentation_tip": "List each evaluated term on its own line before combining to guarantee partial step marks."
+        }
+      },
+      {
+        "card_id": "ITF-A-05",
+        "section": "A",
+        "status": "ok",
+        "issues": [],
+        "citation": "NCERT Class 12 Maths, Ch 2, Exercise 2.1, Q 13",
+        "format_and_marks": "MCQ, 1",
+        "question_type": "Range identification",
+        "technique_name": "Recalling principal value branch",
+        "priority": "should-do",
+        "why_it_matters": "Directly tests the strict definition and inclusive boundaries of the principal branch, meeting criterion 2.",
+        "board_link": "none found in the papers examined",
+        "trap_from_source": "Selecting strictly less than inequalities, thereby incorrectly excluding the boundary values of the domain.",
+        "same_type_also_in": "-",
+        "adds_over_ncert": null,
+        "group_name": null,
+        "recognition_signal": null,
+        "seen_stats": null,
+        "question_text": "If $\\sin^{-1}x=y$ , then\n(A) $0\\le y\\le\\pi$\n(B) $-\\frac{\\pi}{2}\\le y\\le\\frac{\\pi}{2}$\n(C) $0<y<\\pi$\n(D) $-\\frac{\\pi}{2}<y<\\frac{\\pi}{2}$",
+        "plain_english": "Identify the correct principal value branch (range) for the inverse sine function.",
+        "solution_steps": [
+          {
+            "step_no": 1,
+            "action": "Recall the defined domain and range for the inverse sine function.",
+            "math_latex": "y = \\sin^{-1}x \\iff \\sin y = x \\quad \\text{for } x \\in [-1, 1] \\text{ and } y \\in \\left[-\\frac{\\pi}{2}, \\frac{\\pi}{2}\\right]"
+          },
+          {
+            "step_no": 2,
+            "action": "Express the closed interval $\\left[-\\frac{\\pi}{2}, \\frac{\\pi}{2}\\right]$ as compound inequalities.",
+            "math_latex": "y \\in \\left[-\\frac{\\pi}{2}, \\frac{\\pi}{2}\\right] \\iff -\\frac{\\pi}{2} \\le y \\le \\frac{\\pi}{2}"
+          },
+          {
+            "step_no": 3,
+            "action": "Match the inequality to the given options.",
+            "math_latex": "\\text{Option (B) corresponds exactly to } -\\frac{\\pi}{2} \\le y \\le \\frac{\\pi}{2}"
+          }
+        ],
+        "final_answer": {
+          "latex": "\\text{(B)}",
+          "in_words": "Option (B)"
+        },
+        "sanity_check": "Since $\\sin\\left(-\\frac{\\pi}{2}\\right) = -1$ and $\\sin\\left(\\frac{\\pi}{2}\\right) = 1$, the endpoints are achieved, requiring inclusive $(\\le)$ inequalities.",
+        "trap_expanded": "Do not select option (D); strict inequalities ($<$) apply to $\\tan^{-1}x$, whereas $\\sin^{-1}x$ is defined on the closed interval including the endpoints.",
+        "tips_and_tricks": [
+          "Square brackets $[\\dots]$ always translate to inclusive $\\le$ and $\\ge$ inequalities."
+        ],
+        "exam_answer_format": {
+          "lines": [
+            {
+              "line": "The principal value branch of $y = \\sin^{-1}x$ is $\\left[-\\frac{\\pi}{2}, \\frac{\\pi}{2}\\right]$."
+            },
+            {
+              "line": "Hence, $-\\frac{\\pi}{2} \\le y \\le \\frac{\\pi}{2}$."
+            },
+            {
+              "line": "Correct Option: (B)"
+            }
+          ],
+          "presentation_tip": "Always write both the option letter and the exact expression for full clarity in Section A."
+        }
+      }
+    ]
+  },
+  {
+    "batch_number": 2,
+    "is_final_batch": false,
+    "resume_from": "ITF-A-05",
+    "chapter_meta": null,
+    "cards": [
+      {
+        "card_id": "ITF-A-06",
+        "section": "A",
+        "status": "ok",
+        "issues": [],
+        "citation": "NCERT Class 12 Maths, Ch 2, Exercise 2.1, Q 14",
+        "format_and_marks": "MCQ, 1",
+        "question_type": "Composite principal value evaluation",
+        "technique_name": "Summing multiple principal values",
+        "priority": "must-do",
+        "why_it_matters": "A highly repeated exact question exposing the specific negative secant inverse trap, meeting criterion 1.",
+        "board_link": "CBSE Class 12 Maths 2023, paper code 65/1/1 (Set 1), Section B, Q 21(a), 2 marks",
+        "trap_from_source": "Incorrectly writing $\\sec^{-1}(-2)$ as $-\\frac{\\pi}{3}$ instead of $\\frac{2\\pi}{3}$, leading to the wrong option.",
+        "same_type_also_in": "-",
+        "adds_over_ncert": null,
+        "group_name": null,
+        "recognition_signal": null,
+        "seen_stats": null,
+        "question_text": "Find the value of $\\tan^{-1}\\sqrt{3}-\\sec^{-1}(-2)$ is equal to\n(A) $\\pi$\n(B) $-\\frac{\\pi}{3}$\n(C) $\\frac{\\pi}{3}$\n(D) $\\frac{2\\pi}{3}$",
+        "plain_english": "Evaluate each inverse trigonometric term within its principal value branch and subtract the second value from the first.",
+        "solution_steps": [
+          {
+            "step_no": 1,
+            "action": "Evaluate $\\tan^{-1}\\sqrt{3}$ using the principal branch $\\left(-\\frac{\\pi}{2}, \\frac{\\pi}{2}\\right)$.",
+            "math_latex": "\\tan\\left(\\frac{\\pi}{3}\\right) = \\sqrt{3} \\implies \\tan^{-1}\\sqrt{3} = \\frac{\\pi}{3}"
+          },
+          {
+            "step_no": 2,
+            "action": "Evaluate $\\sec^{-1}(-2)$ using the supplementary branch relation $\\sec^{-1}(-x) = \\pi - \\sec^{-1}(x)$.",
+            "math_latex": "\\sec^{-1}(-2) = \\pi - \\sec^{-1}(2) = \\pi - \\frac{\\pi}{3} = \\frac{2\\pi}{3}"
+          },
+          {
+            "step_no": 3,
+            "action": "Subtract the two evaluated principal angles.",
+            "math_latex": "\\tan^{-1}\\sqrt{3} - \\sec^{-1}(-2) = \\frac{\\pi}{3} - \\frac{2\\pi}{3} = -\\frac{\\pi}{3}"
+          },
+          {
+            "step_no": 4,
+            "action": "Match the calculated result to the given options.",
+            "math_latex": "\\text{The result corresponds to Option (B).}"
+          }
+        ],
+        "final_answer": {
+          "latex": "\\text{(B)}",
+          "in_words": "Option (B), which is $-\\frac{\\pi}{3}$"
+        },
+        "sanity_check": "$\\frac{\\pi}{3} \\in \\left(-\\frac{\\pi}{2}, \\frac{\\pi}{2}\\right)$ and $\\frac{2\\pi}{3} \\in [0, \\pi] \\setminus \\left\\{\\frac{\\pi}{2}\\right\\}$, giving $\\frac{\\pi}{3} - \\frac{2\\pi}{3} = -\\frac{\\pi}{3}$.",
+        "trap_expanded": "Writing $\\sec^{-1}(-2) = -\\frac{\\pi}{3}$ wrongly treats inverse secant as an odd function; its range contains no negative angles, yielding the incorrect distractor $\\frac{2\\pi}{3}$.",
+        "tips_and_tricks": [
+          "Use $\\sec^{-1}(-x) = \\pi - \\sec^{-1}(x)$ to handle negative secant arguments without sign confusion."
+        ],
+        "exam_answer_format": {
+          "lines": [
+            {
+              "line": "$\\tan^{-1}\\sqrt{3} = \\frac{\\pi}{3}$"
+            },
+            {
+              "line": "$\\sec^{-1}(-2) = \\pi - \\sec^{-1}(2) = \\pi - \\frac{\\pi}{3} = \\frac{2\\pi}{3}$"
+            },
+            {
+              "line": "$\\tan^{-1}\\sqrt{3} - \\sec^{-1}(-2) = \\frac{\\pi}{3} - \\frac{2\\pi}{3} = -\\frac{\\pi}{3}$"
+            },
+            {
+              "line": "Correct Option: (B)"
+            }
+          ],
+          "presentation_tip": "Write both the option letter (B) and the value $-\\frac{\\pi}{3}$ to eliminate ambiguity."
+        }
+      },
+      {
+        "card_id": "ITF-A-07",
+        "section": "A",
+        "status": "ok",
+        "issues": [],
+        "citation": "NCERT Class 12 Maths, Ch 2, Miscellaneous Exercise, Q 1",
+        "format_and_marks": "short, 2",
+        "question_type": "Principal value evaluation",
+        "technique_name": "Angle reduction to principal branch",
+        "priority": "must-do",
+        "why_it_matters": "Exposes the most common flaw where students blindly cancel inverse functions without checking domain constraints, meeting criterion 3.",
+        "board_link": "none found in the papers examined",
+        "trap_from_source": "Simply cancelling the functions to output $\\frac{13\\pi}{6}$, failing to recognize it exceeds the $[0,\\pi]$ range.",
+        "same_type_also_in": "-",
+        "adds_over_ncert": null,
+        "group_name": null,
+        "recognition_signal": null,
+        "seen_stats": null,
+        "question_text": "Find the value of $\\cos^{-1}(cos\\frac{13\\pi}{6})$",
+        "plain_english": "Find the unique angle in the principal range $[0, \\pi]$ whose cosine is equal to $\\cos\\left(\\frac{13\\pi}{6}\\right)$.",
+        "solution_steps": [
+          {
+            "step_no": 1,
+            "action": "Check whether the angle lies within the principal value branch $[0, \\pi]$ of inverse cosine.",
+            "math_latex": "\\frac{13\\pi}{6} = 2\\pi + \\frac{\\pi}{6} > \\pi \\implies \\frac{13\\pi}{6} \\notin [0, \\pi]"
+          },
+          {
+            "step_no": 2,
+            "action": "Use the periodicity identity $\\cos(2\\pi + \\theta) = \\cos\\theta$ to reduce the argument.",
+            "math_latex": "\\cos\\left(\\frac{13\\pi}{6}\\right) = \\cos\\left(2\\pi + \\frac{\\pi}{6}\\right) = \\cos\\left(\\frac{\\pi}{6}\\right)"
+          },
+          {
+            "step_no": 3,
+            "action": "Apply $\\cos^{-1}(\\cos\\theta) = \\theta$ since the reduced angle lies in the principal branch.",
+            "math_latex": "\\frac{\\pi}{6} \\in [0, \\pi] \\implies \\cos^{-1}\\left(\\cos\\frac{\\pi}{6}\\right) = \\frac{\\pi}{6}"
+          }
+        ],
+        "final_answer": {
+          "latex": "\\frac{\\pi}{6}",
+          "in_words": "$\\frac{\\pi}{6}$"
+        },
+        "sanity_check": "$\\cos\\left(\\frac{13\\pi}{6}\\right) = \\frac{\\sqrt{3}}{2}$, and $\\cos^{-1}\\left(\\frac{\\sqrt{3}}{2}\\right) = \\frac{\\pi}{6} \\in [0, \\pi]$.",
+        "trap_expanded": "Never cancel $\\cos^{-1}(\\cos x) = x$ automatically; the identity is only valid if $x \\in [0, \\pi]$, whereas $\\frac{13\\pi}{6}$ strictly exceeds $\\pi$.",
+        "tips_and_tricks": [
+          "Split improper angle fractions by dividing: $\\frac{13\\pi}{6} = 2\\pi + \\frac{\\pi}{6}$."
+        ],
+        "exam_answer_format": {
+          "lines": [
+            {
+              "line": "Since $\\frac{13\\pi}{6} \\notin [0, \\pi]$, we rewrite $\\cos\\left(\\frac{13\\pi}{6}\\right) = \\cos\\left(2\\pi + \\frac{\\pi}{6}\\right) = \\cos\\left(\\frac{\\pi}{6}\\right)$."
+            },
+            {
+              "line": "Since $\\frac{\\pi}{6} \\in [0, \\pi]$,"
+            },
+            {
+              "line": "$\\cos^{-1}\\left(\\cos\\frac{13\\pi}{6}\\right) = \\cos^{-1}\\left(\\cos\\frac{\\pi}{6}\\right) = \\frac{\\pi}{6}$."
+            }
+          ],
+          "presentation_tip": "Explicitly state $\\frac{\\pi}{6} \\in [0, \\pi]$ to secure the full method mark."
+        }
+      },
+      {
+        "card_id": "ITF-A-08",
+        "section": "A",
+        "status": "ok",
+        "issues": [],
+        "citation": "NCERT Class 12 Maths, Ch 2, Miscellaneous Exercise, Q 2",
+        "format_and_marks": "short, 2",
+        "question_type": "Principal value evaluation",
+        "technique_name": "Angle reduction to principal branch",
+        "priority": "should-do",
+        "why_it_matters": "Tests angle reduction in the third quadrant specifically for the tangent function, meeting criterion 4.",
+        "board_link": "none found in the papers examined",
+        "trap_from_source": "Outputting $\\frac{7\\pi}{6}$ directly, or incorrectly reducing it to a negative angle instead of $\\frac{\\pi}{6}$.",
+        "same_type_also_in": "-",
+        "adds_over_ncert": null,
+        "group_name": null,
+        "recognition_signal": null,
+        "seen_stats": null,
+        "question_text": "Find the value of $\\tan^{-1}(tan\\frac{7\\pi}{6})$",
+        "plain_english": "Find the unique angle in the principal range $\\left(-\\frac{\\pi}{2}, \\frac{\\pi}{2}\\right)$ whose tangent is equal to $\\tan\\left(\\frac{7\\pi}{6}\\right)$.",
+        "solution_steps": [
+          {
+            "step_no": 1,
+            "action": "Check whether the angle lies within the principal value branch $\\left(-\\frac{\\pi}{2}, \\frac{\\pi}{2}\\right)$.",
+            "math_latex": "\\frac{7\\pi}{6} = \\pi + \\frac{\\pi}{6} > \\frac{\\pi}{2} \\implies \\frac{7\\pi}{6} \\notin \\left(-\\frac{\\pi}{2}, \\frac{\\pi}{2}\\right)"
+          },
+          {
+            "step_no": 2,
+            "action": "Use the third-quadrant tangent identity $\\tan(\\pi + \\theta) = \\tan\\theta$ to reduce the argument.",
+            "math_latex": "\\tan\\left(\\frac{7\\pi}{6}\\right) = \\tan\\left(\\pi + \\frac{\\pi}{6}\\right) = \\tan\\left(\\frac{\\pi}{6}\\right)"
+          },
+          {
+            "step_no": 3,
+            "action": "Apply $\\tan^{-1}(\\tan\\theta) = \\theta$ as the reduced angle lies within the principal branch.",
+            "math_latex": "\\frac{\\pi}{6} \\in \\left(-\\frac{\\pi}{2}, \\frac{\\pi}{2}\\right) \\implies \\tan^{-1}\\left(\\tan\\frac{\\pi}{6}\\right) = \\frac{\\pi}{6}"
+          }
+        ],
+        "final_answer": {
+          "latex": "\\frac{\\pi}{6}",
+          "in_words": "$\\frac{\\pi}{6}$"
+        },
+        "sanity_check": "$\\tan\\left(\\frac{7\\pi}{6}\\right) = \\frac{1}{\\sqrt{3}}$, and $\\tan^{-1}\\left(\\frac{1}{\\sqrt{3}}\\right) = \\frac{\\pi}{6} \\in \\left(-\\frac{\\pi}{2}, \\frac{\\pi}{2}\\right)$.",
+        "trap_expanded": "Do not cancel to get $\\frac{7\\pi}{6}$; the range of $\\tan^{-1}x$ is strictly $\\left(-\\frac{\\pi}{2}, \\frac{\\pi}{2}\\right)$, so third-quadrant angles map to positive first-quadrant angles.",
+        "tips_and_tricks": [
+          "Tangent has period $\\pi$: subtract $\\pi$ directly from $\\frac{7\\pi}{6}$ to reach $\\frac{\\pi}{6}$ instantly."
+        ],
+        "exam_answer_format": {
+          "lines": [
+            {
+              "line": "Since $\\frac{7\\pi}{6} \\notin \\left(-\\frac{\\pi}{2}, \\frac{\\pi}{2}\\right)$, rewrite $\\tan\\left(\\frac{7\\pi}{6}\\right) = \\tan\\left(\\pi + \\frac{\\pi}{6}\\right) = \\tan\\left(\\frac{\\pi}{6}\\right)$."
+            },
+            {
+              "line": "Since $\\frac{\\pi}{6} \\in \\left(-\\frac{\\pi}{2}, \\frac{\\pi}{2}\\right)$,"
+            },
+            {
+              "line": "$\\tan^{-1}\\left(\\tan\\frac{7\\pi}{6}\\right) = \\tan^{-1}\\left(\\tan\\frac{\\pi}{6}\\right) = \\frac{\\pi}{6}$."
+            }
+          ],
+          "presentation_tip": "Show the intermediate $\\pi + \\frac{\\pi}{6}$ reduction clearly before stating the final angle."
+        }
+      },
+      {
+        "card_id": "ITF-B-01",
+        "section": "B",
+        "status": "ok",
+        "issues": [],
+        "citation": "NCERT Class 12 Maths Exemplar, Ch 2, Objective, Q 23",
+        "format_and_marks": "MCQ, 1",
+        "question_type": "Alternative branch identification",
+        "technique_name": "Identifying periodic intervals",
+        "priority": "should-do",
+        "why_it_matters": "Verifies students understand that inverse functions have infinitely many valid interval branches, meeting criterion 4.",
+        "board_link": "none found in the papers examined",
+        "trap_from_source": "Choosing an interval that does not span a full $\\pi$ or one where cosine is not strictly monotonic.",
+        "same_type_also_in": "-",
+        "adds_over_ncert": "Explores non-principal branches explicitly, a concept rarely tested in standard exercises.",
+        "group_name": null,
+        "recognition_signal": null,
+        "seen_stats": null,
+        "question_text": "One branch of $\\cos^{-1}$ other than the principal value branch corresponds to\n(A) $[\\frac{\\pi}{2},\\frac{3\\pi}{2}]$\n(B) $[\\pi,2\\pi]-\\{\\frac{3\\pi}{2}\\}$\n(C) $(0,\\pi)$\n(D) $[2\\pi,3\\pi]$",
+        "plain_english": "Identify which interval allows the cosine function to be strictly monotonic and take all values between $-1$ and $1$.",
+        "solution_steps": [
+          {
+            "step_no": 1,
+            "action": "Recall the defining condition for an interval to form a valid branch of $\\cos^{-1}x$.",
+            "math_latex": "\\text{A valid branch of } \\cos^{-1}x \\text{ requires } \\cos x \\text{ to be bijective from the interval onto } [-1, 1]."
+          },
+          {
+            "step_no": 2,
+            "action": "Identify the standard family of bijective intervals for the cosine function.",
+            "math_latex": "\\cos x \\text{ is strictly monotonic and bijective on any interval } [k\\pi, (k+1)\\pi], \\quad k \\in \\mathbb{Z}."
+          },
+          {
+            "step_no": 3,
+            "action": "Evaluate the options against this criterion.",
+            "math_latex": "\\text{For } k = 2, \\text{ the interval is } [2\\pi, 3\\pi], \\text{ where } \\cos x \\text{ decreases from } 1 \\text{ to } -1. \\text{ Matches Option (D).}"
+          }
+        ],
+        "final_answer": {
+          "latex": "\\text{(D)}",
+          "in_words": "Option (D), which is $[2\\pi, 3\\pi]$"
+        },
+        "sanity_check": "On $[2\\pi, 3\\pi]$, $\\frac{d}{dx}(\\cos x) = -\\sin x \\le 0$, making $\\cos x$ strictly decreasing and bijective onto $[-1, 1]$.",
+        "trap_expanded": "Do not select $\\left[\\frac{\\pi}{2}, \\frac{3\\pi}{2}\\right]$; although its width is $\\pi$, cosine decreases and then increases there, violating the one-to-one requirement.",
+        "tips_and_tricks": [
+          "Valid branches of $\\cos^{-1}$ must always start and end at integer multiples of $\\pi$: $[k\\pi, (k+1)\\pi]$."
+        ],
+        "exam_answer_format": {
+          "lines": [
+            {
+              "line": "A valid branch of $\\cos^{-1}x$ must be an interval of the form $[k\\pi, (k+1)\\pi]$ for $k \\in \\mathbb{Z}$ on which $\\cos x$ is one-one and onto $[-1, 1]$."
+            },
+            {
+              "line": "For $k=2$, the interval is $[2\\pi, 3\\pi]$."
+            },
+            {
+              "line": "Correct Option: (D)"
+            }
+          ],
+          "presentation_tip": "Cite the general interval form $[k\\pi, (k+1)\\pi]$ for full theoretical justification."
+        }
+      },
+      {
+        "card_id": "ITF-B-02",
+        "section": "B",
+        "status": "ok",
+        "issues": [],
+        "citation": "NCERT Class 12 Maths Exemplar, Ch 2, Objective, Q 24",
+        "format_and_marks": "MCQ, 1",
+        "question_type": "Domain calculation",
+        "technique_name": "Solving linear inequality for domain",
+        "priority": "must-do",
+        "why_it_matters": "Teaches domain calculation for modified arguments, a skill directly heavily favored in recent boards, meeting criterion 2.",
+        "board_link": "none found in the papers examined",
+        "trap_from_source": "Setting $2x-1$ between 0 and $\\pi$ instead of the required input domain of $-1$ and 1",
+        "same_type_also_in": "-",
+        "adds_over_ncert": "Requires solving linear inequalities to find the domain of a composite argument.",
+        "group_name": null,
+        "recognition_signal": null,
+        "seen_stats": null,
+        "question_text": "The domain of the function $\\cos^{-1}(2x-1)$ is\n(A) [0,1]\n(B) $[-1,1]$\n(C) $(-1,1)$\n(D) $[0,\\pi]$",
+        "plain_english": "Find all real values of $x$ for which the inner argument $2x-1$ lies between $-1$ and $1$.",
+        "solution_steps": [
+          {
+            "step_no": 1,
+            "action": "Set up the compound inequality using the defined domain of $\\cos^{-1}\\theta$, which is $[-1, 1]$.",
+            "math_latex": "-1 \\le 2x - 1 \\le 1"
+          },
+          {
+            "step_no": 2,
+            "action": "Add 1 to all three parts of the inequality to isolate the term containing $x$.",
+            "math_latex": "-1 + 1 \\le 2x \\le 1 + 1 \\implies 0 \\le 2x \\le 2"
+          },
+          {
+            "step_no": 3,
+            "action": "Divide by 2 across the inequality to solve for $x$.",
+            "math_latex": "0 \\le x \\le 1 \\implies x \\in [0, 1]"
+          }
+        ],
+        "final_answer": {
+          "latex": "\\text{(A)}",
+          "in_words": "Option (A), which is $[0, 1]$"
+        },
+        "sanity_check": "At $x = 0$, $2x-1 = -1$ and $\\cos^{-1}(-1) = \\pi$; at $x = 1$, $2x-1 = 1$ and $\\cos^{-1}(1) = 0$. Both endpoints are fully valid.",
+        "trap_expanded": "Do not set $0 \\le 2x - 1 \\le \\pi$; that confuses the output range of $\\cos^{-1}x$ with the input domain restrictions $[-1, 1]$.",
+        "tips_and_tricks": [
+          "Always bound the entire argument inside $\\cos^{-1}(\\dots)$ between $-1$ and $1$ before isolating $x$."
+        ],
+        "exam_answer_format": {
+          "lines": [
+            {
+              "line": "For $\\cos^{-1}(2x-1)$ to be defined, $-1 \\le 2x - 1 \\le 1$."
+            },
+            {
+              "line": "Adding 1: $0 \\le 2x \\le 2$."
+            },
+            {
+              "line": "Dividing by 2: $0 \\le x \\le 1$."
+            },
+            {
+              "line": "Correct Option: (A)"
+            }
+          ],
+          "presentation_tip": "Solve the inequality in one clear continuous chain of inequalities."
+        }
+      }
+    ]
+  },
+  {
+    "batch_number": 3,
+    "is_final_batch": false,
+    "resume_from": "ITF-B-02",
+    "chapter_meta": null,
+    "cards": [
+      {
+        "card_id": "ITF-B-03",
+        "section": "B",
+        "status": "ok",
+        "issues": [],
+        "citation": "NCERT Class 12 Maths Exemplar, Ch 2, Objective, Q 33",
+        "format_and_marks": "MCQ, 1",
+        "question_type": "Domain calculation",
+        "technique_name": "Solving quadratic inequality for domain",
+        "priority": "must-do",
+        "why_it_matters": "Pushes domain analysis into quadratic inequalities, exactly mirroring complex contemporary board questions, meeting criterion 3.",
+        "board_link": "none found in the papers examined",
+        "trap_from_source": "Failing to account for the negative square roots when solving the absolute value inequality $3\\le x^{2}\\le5$",
+        "same_type_also_in": "-",
+        "adds_over_ncert": "Extends domain constraints to non-linear quadratic algebra, a major gap in the core textbook.",
+        "group_name": null,
+        "recognition_signal": null,
+        "seen_stats": null,
+        "question_text": "The domain of $y=\\cos^{-1}(x^{2}-4)$ is\n(A) [3,5]\n(B) $[0,\\pi]$\n(C) $[-\\sqrt{5},-\\sqrt{3}]\\cap[-\\sqrt{5},\\sqrt{3}]$\n(D) $[-\\sqrt{5},-\\sqrt{3}]\\cup[\\sqrt{3},\\sqrt{5}]$",
+        "plain_english": "Find all real values of $x$ for which the inner expression $x^2 - 4$ lies between $-1$ and $1$.",
+        "solution_steps": [
+          {
+            "step_no": 1,
+            "action": "Set up the compound inequality using the domain constraint of inverse cosine.",
+            "math_latex": "-1 \\le x^2 - 4 \\le 1"
+          },
+          {
+            "step_no": 2,
+            "action": "Add 4 across all parts of the inequality to isolate $x^2$.",
+            "math_latex": "-1 + 4 \\le x^2 \\le 1 + 4 \\implies 3 \\le x^2 \\le 5"
+          },
+          {
+            "step_no": 3,
+            "action": "Solve the simultaneous quadratic inequalities for both positive and negative roots.",
+            "math_latex": "x^2 \\ge 3 \\implies x \\in (-\\infty, -\\sqrt{3}] \\cup [\\sqrt{3}, \\infty) \\quad \\text{and} \\quad x^2 \\le 5 \\implies x \\in [-\\sqrt{5}, \\sqrt{5}]"
+          },
+          {
+            "step_no": 4,
+            "action": "Intersect both intervals to determine the complete domain.",
+            "math_latex": "x \\in [-\\sqrt{5}, -\\sqrt{3}] \\cup [\\sqrt{3}, \\sqrt{5}]"
+          }
+        ],
+        "final_answer": {
+          "latex": "\\text{(D)}",
+          "in_words": "Option (D), which is $[-\\sqrt{5},-\\sqrt{3}]\\cup[\\sqrt{3},\\sqrt{5}]$"
+        },
+        "sanity_check": "At $x = \\pm 2$, $x^2 - 4 = 0 \\in [-1, 1]$, verifying that both symmetric intervals are valid.",
+        "trap_expanded": "Solving $x^2 \\ge 3$ produces two disjoint intervals; discarding negative roots drops $[-\\sqrt{5},-\\sqrt{3}]$ entirely.",
+        "tips_and_tricks": [
+          "The inequality $a^2 \\le x^2 \\le b^2$ always unpacks into the symmetric union $[-b, -a] \\cup [a, b]$."
+        ],
+        "exam_answer_format": {
+          "lines": [
+            {
+              "line": "For $\\cos^{-1}(x^2 - 4)$ to exist, $-1 \\le x^2 - 4 \\le 1$."
+            },
+            {
+              "line": "Adding 4: $3 \\le x^2 \\le 5$."
+            },
+            {
+              "line": "Taking roots: $x \\in [-\\sqrt{5}, -\\sqrt{3}] \\cup [\\sqrt{3}, \\sqrt{5}]$."
+            },
+            {
+              "line": "Correct Option: (D)"
+            }
+          ],
+          "presentation_tip": "Show the continuous inequality $3 \\le x^2 \\le 5$ before splitting into the final union."
+        }
+      },
+      {
+        "card_id": "ITF-B-04",
+        "section": "B",
+        "status": "ok",
+        "issues": [],
+        "citation": "NCERT Class 12 Maths Exemplar, Ch 2, Objective, Q 34",
+        "format_and_marks": "MCQ, 1",
+        "question_type": "Intersection of domains",
+        "technique_name": "Finding common domain interval",
+        "priority": "must-do",
+        "why_it_matters": "Tests the principle that the domain of a sum is the intersection of individual domains, meeting criterion 1.",
+        "board_link": "CBSE Class 12 Maths 2025, paper code 65/7/3 (Set 3), Section A, Q 5, 1 marks",
+        "trap_from_source": "Assuming the unrestricted domain of cosine overrides the heavily restricted domain of the sine inverse.",
+        "same_type_also_in": "-",
+        "adds_over_ncert": "Combines inverse and standard trigonometric functions to test intersection algebra.",
+        "group_name": null,
+        "recognition_signal": null,
+        "seen_stats": null,
+        "question_text": "The domain of the function defined by $f(x)=\\sin^{-1}x+\\cos x$ is\n(A) $[-1,1]$\n(B) $[-1,\\pi+1]$\n(C) $(-\\infty,\\infty)$\n(D) $\\Phi$",
+        "plain_english": "Find the set of real numbers $x$ where both $\\sin^{-1}x$ and $\\cos x$ are defined simultaneously.",
+        "solution_steps": [
+          {
+            "step_no": 1,
+            "action": "Determine the domain of the first component function $\\sin^{-1}x$.",
+            "math_latex": "D_1 = [-1, 1]"
+          },
+          {
+            "step_no": 2,
+            "action": "Determine the domain of the second component function $\\cos x$.",
+            "math_latex": "D_2 = \\mathbb{R} = (-\\infty, \\infty)"
+          },
+          {
+            "step_no": 3,
+            "action": "Take the intersection of both domains to find the overall domain of their sum.",
+            "math_latex": "D_f = D_1 \\cap D_2 = [-1, 1] \\cap \\mathbb{R} = [-1, 1]"
+          }
+        ],
+        "final_answer": {
+          "latex": "\\text{(A)}",
+          "in_words": "Option (A), which is $[-1, 1]$"
+        },
+        "sanity_check": "At $x = 2$, $\\cos(2)$ is defined but $\\sin^{-1}(2)$ is undefined, so the sum cannot extend outside $[-1, 1]$.",
+        "trap_expanded": "Never take the union of domains when adding functions; the domain of $f+g$ is always the strict intersection $D_f \\cap D_g$.",
+        "tips_and_tricks": [
+          "In any sum of functions, the most restrictive domain always dictates the domain of the entire expression."
+        ],
+        "exam_answer_format": {
+          "lines": [
+            {
+              "line": "Domain of $\\sin^{-1}x$ is $D_1 = [-1, 1]$."
+            },
+            {
+              "line": "Domain of $\\cos x$ is $D_2 = \\mathbb{R}$."
+            },
+            {
+              "line": "Domain of $f(x) = D_1 \\cap D_2 = [-1, 1] \\cap \\mathbb{R} = [-1, 1]$."
+            },
+            {
+              "line": "Correct Option: (A)"
+            }
+          ],
+          "presentation_tip": "Explicitly state the intersection formula $D_f = D_1 \\cap D_2$."
+        }
+      },
+      {
+        "card_id": "ITF-B-05",
+        "section": "B",
+        "status": "ok",
+        "issues": [],
+        "citation": "NCERT Class 12 Maths Exemplar, Ch 2, Short Answer, Q 1",
+        "format_and_marks": "short, 2",
+        "question_type": "Composite principal value evaluation",
+        "technique_name": "Angle reduction to principal branch",
+        "priority": "should-do",
+        "why_it_matters": "Tests the reduction of angles outside the principal branch for two different functions simultaneously, meeting criterion 3.",
+        "board_link": "none found in the papers examined",
+        "trap_from_source": "Blindly cancelling the inverse and normal functions, answering with the direct arithmetic sum $\\frac{5\\pi}{6}+\\frac{13\\pi}{6}=3\\pi$",
+        "same_type_also_in": "-",
+        "adds_over_ncert": "Fuses two separate non-principal angle reduction tasks into a single 2-mark item.",
+        "group_name": null,
+        "recognition_signal": null,
+        "seen_stats": null,
+        "question_text": "Find the value of $\\tan^{-1}(tan\\frac{5\\pi}{6})+\\cos^{-1}(cos\\frac{13\\pi}{6})$",
+        "plain_english": "Reduce each angle into its respective principal value branch and compute the sum.",
+        "solution_steps": [
+          {
+            "step_no": 1,
+            "action": "Reduce the tangent argument into the principal branch $\\left(-\\frac{\\pi}{2}, \\frac{\\pi}{2}\\right)$ using quadrant relations.",
+            "math_latex": "\\tan\\left(\\frac{5\\pi}{6}\\right) = \\tan\\left(\\pi - \\frac{\\pi}{6}\\right) = -\\tan\\left(\\frac{\\pi}{6}\\right) = \\tan\\left(-\\frac{\\pi}{6}\\right)"
+          },
+          {
+            "step_no": 2,
+            "action": "Evaluate the first term since $-\\frac{\\pi}{6}$ lies inside the principal range.",
+            "math_latex": "-\\frac{\\pi}{6} \\in \\left(-\\frac{\\pi}{2}, \\frac{\\pi}{2}\\right) \\implies \\tan^{-1}\\left(\\tan\\frac{5\\pi}{6}\\right) = -\\frac{\\pi}{6}"
+          },
+          {
+            "step_no": 3,
+            "action": "Reduce the cosine argument into the principal branch $[0, \\pi]$ using periodicity.",
+            "math_latex": "\\cos\\left(\\frac{13\\pi}{6}\\right) = \\cos\\left(2\\pi + \\frac{\\pi}{6}\\right) = \\cos\\left(\\frac{\\pi}{6}\\right)"
+          },
+          {
+            "step_no": 4,
+            "action": "Evaluate the second term since $\\frac{\\pi}{6}$ lies inside the principal range.",
+            "math_latex": "\\frac{\\pi}{6} \\in [0, \\pi] \\implies \\cos^{-1}\\left(\\cos\\frac{13\\pi}{6}\\right) = \\frac{\\pi}{6}"
+          },
+          {
+            "step_no": 5,
+            "action": "Sum the two evaluated terms.",
+            "math_latex": "-\\frac{\\pi}{6} + \\frac{\\pi}{6} = 0"
+          }
+        ],
+        "final_answer": {
+          "latex": "0",
+          "in_words": "0"
+        },
+        "sanity_check": "$\\tan\\left(\\frac{5\\pi}{6}\\right) = -\\frac{1}{\\sqrt{3}} \\implies \\tan^{-1}\\left(-\\frac{1}{\\sqrt{3}}\\right) = -\\frac{\\pi}{6}$, and $\\cos\\left(\\frac{13\\pi}{6}\\right) = \\frac{\\sqrt{3}}{2} \\implies \\cos^{-1}\\left(\\frac{\\sqrt{3}}{2}\\right) = \\frac{\\pi}{6}$; their sum is 0.",
+        "trap_expanded": "Never cancel directly to get $\\frac{5\\pi}{6} + \\frac{13\\pi}{6} = 3\\pi$; inverse trigonometric functions only cancel when the input angle belongs to the principal branch.",
+        "tips_and_tricks": [
+          "If reduction formulas seem confusing, evaluate each inner trigonometric value to a real number first."
+        ],
+        "exam_answer_format": {
+          "lines": [
+            {
+              "line": "$\\tan^{-1}\\left(\\tan\\frac{5\\pi}{6}\\right) = \\tan^{-1}\\left(\\tan\\left(\\pi - \\frac{\\pi}{6}\\right)\\right) = \\tan^{-1}\\left(-\\tan\\frac{\\pi}{6}\\right) = -\\frac{\\pi}{6}$"
+            },
+            {
+              "line": "$\\cos^{-1}\\left(\\cos\\frac{13\\pi}{6}\\right) = \\cos^{-1}\\left(\\cos\\left(2\\pi + \\frac{\\pi}{6}\\right)\\right) = \\cos^{-1}\\left(\\cos\\frac{\\pi}{6}\\right) = \\frac{\\pi}{6}$"
+            },
+            {
+              "line": "$\\text{Given expression} = -\\frac{\\pi}{6} + \\frac{\\pi}{6} = 0$"
+            }
+          ],
+          "presentation_tip": "Write out the reduction of both terms on separate lines before adding them together."
+        }
+      },
+      {
+        "card_id": "ITF-B-06",
+        "section": "B",
+        "status": "ok",
+        "issues": [],
+        "citation": "NCERT Class 12 Maths Exemplar, Ch 2, True-False, Q 53",
+        "format_and_marks": "true/false, 1",
+        "question_type": "Graphical property",
+        "technique_name": "Recognising graphical inverse relationship",
+        "priority": "stretch",
+        "why_it_matters": "Tests theoretical understanding of inverse graphs, aligning directly with the rationalised syllabus focus, meeting criterion 4.",
+        "board_link": "none found in the papers examined",
+        "trap_from_source": "Believing the graph is a reflection across the x-axis or y-axis rather than the line $y=x$",
+        "same_type_also_in": "-",
+        "adds_over_ncert": "Specifically targets the geometric and theoretical basis of inverse functions via a true/false format.",
+        "group_name": null,
+        "recognition_signal": null,
+        "seen_stats": null,
+        "question_text": "The graph of inverse trigonometric function can be obtained from the graph of their corresponding trigonometric function by interchanging x and y axes.",
+        "plain_english": "Determine whether swapping the $x$-axis and $y$-axis transforms the graph of a trigonometric function into its inverse.",
+        "solution_steps": [
+          {
+            "step_no": 1,
+            "action": "State the algebraic definition relating an invertible function and its inverse.",
+            "math_latex": "y = f(x) \\iff x = f^{-1}(y) \\quad \\text{for } x \\text{ in the restricted principal domain}"
+          },
+          {
+            "step_no": 2,
+            "action": "Translate the algebraic coordinate swap $(x, y) \\to (y, x)$ into Cartesian geometry.",
+            "math_latex": "\\text{Mapping } (x, y) \\mapsto (y, x) \\text{ corresponds to interchanging the } x \\text{ and } y \\text{ axes (reflection across } y = x\\text{)}."
+          },
+          {
+            "step_no": 3,
+            "action": "Conclude the truth value of the statement.",
+            "math_latex": "\\text{The given statement is True.}"
+          }
+        ],
+        "final_answer": {
+          "latex": "\\text{True}",
+          "in_words": "True"
+        },
+        "sanity_check": "For $y = \\sin x$, $(0, 0)$ and $\\left(\\frac{\\pi}{2}, 1\\right)$ lie on the curve; swapping axes gives $(0, 0)$ and $\\left(1, \\frac{\\pi}{2}\\right)$, which are points on $y = \\sin^{-1}x$.",
+        "trap_expanded": "Interchanging the $x$ and $y$ axes geometrically reflects the graph across $y = x$; do not confuse this with reflection across the horizontal or vertical axis.",
+        "tips_and_tricks": [
+          "Swapping $x$ and $y$ coordinates is the foundational definition of finding any inverse function graphically."
+        ],
+        "exam_answer_format": {
+          "lines": [
+            {
+              "line": "Since $y = f(x) \\iff x = f^{-1}(y)$, every point $(a, b)$ becomes $(b, a)$ on the inverse graph."
+            },
+            {
+              "line": "This transformation corresponds to interchanging the $x$ and $y$ axes (reflection about the line $y = x$)."
+            },
+            {
+              "line": "Statement is True."
+            }
+          ],
+          "presentation_tip": "Mention reflection across the line $y=x$ alongside interchanging axes to show thorough conceptual understanding."
+        }
+      }
+    ]
+  },
+  {
+    "batch_number": 4,
+    "is_final_batch": false,
+    "resume_from": "ITF-B-06",
+    "chapter_meta": null,
+    "cards": [
+      {
+        "card_id": "ITF-C-01",
+        "section": "C",
+        "status": "ok",
+        "issues": [],
+        "citation": "CBSE Class 12 Maths 2023, paper code 65/2/1 (Set 1), Section D, Q 34, 5 marks",
+        "format_and_marks": "long, 5",
+        "question_type": "Multi-part domain and range analysis",
+        "technique_name": "Multi-part domain and range analysis",
+        "priority": "must-do",
+        "why_it_matters": "A rare 5-mark question entirely based on the rationalised ITF syllabus, testing domain algebra and alternative branches, meeting criterion 1.",
+        "board_link": "CBSE Class 12 Maths 2023, paper code 65/2/1 (Set 1), Section D, Q 34, 5 marks",
+        "trap_from_source": "Forgetting to provide both the positive and negative solutions for x when solving the subsequent quadratic trigonometric equation.",
+        "same_type_also_in": "-",
+        "adds_over_ncert": null,
+        "group_name": "Domain Evaluation",
+        "recognition_signal": "'domain of' or 'function defined by'",
+        "seen_stats": "Seen: 3 distinct questions, 3 appearances",
+        "question_text": "Find the domain of $g(x)=\\cos^{-1}(x^{2}-1)$. Hence, find the value of $x$ for which $g(x) = \\frac{\\pi}{3}$. Also, write the range of $\\cos^{-1}x$ other than its principal branch.",
+        "plain_english": "Find all values of $x$ for which $\\cos^{-1}(x^2-1)$ is defined, solve the equation $\\cos^{-1}(x^2-1) = \\frac{\\pi}{3}$ for $x$, and state any valid non-principal branch interval for $\\cos^{-1}x$.",
+        "solution_steps": [
+          {
+            "step_no": 1,
+            "action": "Set up the domain inequality using the domain constraint $[-1, 1]$ of inverse cosine.",
+            "math_latex": "-1 \\le x^2 - 1 \\le 1"
+          },
+          {
+            "step_no": 2,
+            "action": "Add 1 to all sides and solve for $x$.",
+            "math_latex": "0 \\le x^2 \\le 2 \\implies x^2 \\le 2 \\implies -\\sqrt{2} \\le x \\le \\sqrt{2}"
+          },
+          {
+            "step_no": 3,
+            "action": "State the domain of $g(x)$ in interval notation.",
+            "math_latex": "\\text{Domain of } g(x) = [-\\sqrt{2}, \\sqrt{2}]"
+          },
+          {
+            "step_no": 4,
+            "action": "Set $g(x) = \\frac{\\pi}{3}$ and take cosine of both sides.",
+            "math_latex": "\\cos^{-1}(x^2 - 1) = \\frac{\\pi}{3} \\implies x^2 - 1 = \\cos\\left(\\frac{\\pi}{3}\\right) = \\frac{1}{2}"
+          },
+          {
+            "step_no": 5,
+            "action": "Solve the quadratic equation for both positive and negative roots and verify against the domain.",
+            "math_latex": "x^2 = 1 + \\frac{1}{2} = \\frac{3}{2} \\implies x = \\pm\\sqrt{\\frac{3}{2}} = \\pm\\frac{\\sqrt{6}}{2}"
+          },
+          {
+            "step_no": 6,
+            "action": "Provide a valid branch of $\\cos^{-1}x$ other than the principal branch $[0, \\pi]$.",
+            "math_latex": "\\text{A non-principal range of } \\cos^{-1}x \\text{ is } [\\pi, 2\\pi] \\quad (\\text{or } [-\\pi, 0] \\text{ or } [2\\pi, 3\\pi])"
+          }
+        ],
+        "final_answer": {
+          "latex": "\\text{Domain: } [-\\sqrt{2}, \\sqrt{2}], \\quad x = \\pm\\sqrt{\\frac{3}{2}}, \\quad \\text{Alternative range: } [\\pi, 2\\pi]",
+          "in_words": "Domain is $[-\\sqrt{2}, \\sqrt{2}]$, $x = \\pm\\sqrt{\\frac{3}{2}}$, and an alternative range is $[\\pi, 2\\pi]$"
+        },
+        "sanity_check": "$x^2 \\le 2 \\implies x \\in [-\\sqrt{2}, \\sqrt{2}]$; at $x = \\pm\\sqrt{3/2}$, $x^2 - 1 = 1/2 \\in [-1, 1]$ and $\\cos^{-1}(1/2) = \\pi/3$; on $[\\pi, 2\\pi]$, cosine is strictly monotonic and bijective onto $[-1, 1]$.",
+        "trap_expanded": "When solving $x^2 = \\frac{3}{2}$, students often drop the negative square root and write only $x = \\sqrt{\\frac{3}{2}}$, losing marks since both $\\pm\\sqrt{\\frac{3}{2}}$ lie inside $[-\\sqrt{2}, \\sqrt{2}]$.",
+        "tips_and_tricks": [
+          "Remember that $x^2 = c$ always yields two symmetric roots $\\pm\\sqrt{c}$.",
+          "Any interval $[k\\pi, (k+1)\\pi]$ for non-zero integer $k$ is an acceptable alternative range for $\\cos^{-1}x$."
+        ],
+        "exam_answer_format": {
+          "lines": [
+            {
+              "line": "1. For domain: $-1 \\le x^2 - 1 \\le 1 \\implies 0 \\le x^2 \\le 2 \\implies x \\in [-\\sqrt{2}, \\sqrt{2}]$."
+            },
+            {
+              "line": "2. $g(x) = \\frac{\\pi}{3} \\implies \\cos^{-1}(x^2 - 1) = \\frac{\\pi}{3} \\implies x^2 - 1 = \\cos\\frac{\\pi}{3} = \\frac{1}{2}$."
+            },
+            {
+              "line": "$x^2 = \\frac{3}{2} \\implies x = \\pm\\sqrt{\\frac{3}{2}} \\in [-\\sqrt{2}, \\sqrt{2}]$."
+            },
+            {
+              "line": "3. A range of $\\cos^{-1}x$ other than $[0, \\pi]$ is $[\\pi, 2\\pi]$."
+            }
+          ],
+          "presentation_tip": "Clearly label the three parts as (i), (ii), and (iii) to match the 5-mark marking scheme breakdown."
+        }
+      },
+      {
+        "card_id": "ITF-C-02",
+        "section": "C",
+        "status": "ok",
+        "issues": [],
+        "citation": "CBSE Class 12 Maths 2025, paper code 65/5/3 (Set 3), Section B, Q 21, 2 marks",
+        "format_and_marks": "very short, 2",
+        "question_type": "Domain calculation",
+        "technique_name": "Solving quadratic inequalities",
+        "priority": "must-do",
+        "why_it_matters": "A direct, recent board application of quadratic domain restrictions, perfectly aligning with exemplar gaps, meeting criterion 1.",
+        "board_link": "CBSE Class 12 Maths 2025, paper code 65/5/3 (Set 3), Section B, Q 21, 2 marks",
+        "trap_from_source": "Making sign errors when taking the square root of the bounds, ignoring the negative interval entirely.",
+        "same_type_also_in": "-",
+        "adds_over_ncert": null,
+        "group_name": "Domain Evaluation",
+        "recognition_signal": "'domain of' or 'function defined by'",
+        "seen_stats": "Seen: 3 distinct questions, 3 appearances",
+        "question_text": "Find the domain of $\\sin^{-1}(x^{2}-3)$",
+        "plain_english": "Find all real numbers $x$ such that $x^2 - 3$ lies in the valid input range $[-1, 1]$ of the inverse sine function.",
+        "solution_steps": [
+          {
+            "step_no": 1,
+            "action": "Set up the compound inequality using the domain $[-1, 1]$ of $\\sin^{-1}\\theta$.",
+            "math_latex": "-1 \\le x^2 - 3 \\le 1"
+          },
+          {
+            "step_no": 2,
+            "action": "Add 3 across the inequality to isolate $x^2$.",
+            "math_latex": "2 \\le x^2 \\le 4"
+          },
+          {
+            "step_no": 3,
+            "action": "Solve the quadratic inequalities for both positive and negative intervals.",
+            "math_latex": "x^2 \\ge 2 \\implies |x| \\ge \\sqrt{2} \\quad \\text{and} \\quad x^2 \\le 4 \\implies |x| \\le 2"
+          },
+          {
+            "step_no": 4,
+            "action": "Combine both conditions into the final domain interval.",
+            "math_latex": "x \\in [-2, -\\sqrt{2}] \\cup [\\sqrt{2}, 2]"
+          }
+        ],
+        "final_answer": {
+          "latex": "[-2, -\\sqrt{2}] \\cup [\\sqrt{2}, 2]",
+          "in_words": "$[-2, -\\sqrt{2}] \\cup [\\sqrt{2}, 2]$"
+        },
+        "sanity_check": "For $x = \\pm 2$, $x^2 - 3 = 1 \\in [-1, 1]$; for $x = \\pm\\sqrt{2}$, $x^2 - 3 = -1 \\in [-1, 1]$; for $x = 0$, $x^2 - 3 = -3 \\notin [-1, 1]$.",
+        "trap_expanded": "Students often take square roots naively and write $\\sqrt{2} \\le x \\le 2$, completely dropping the symmetric negative branch $[-2, -\\sqrt{2}]$.",
+        "tips_and_tricks": [
+          "The inequality $a^2 \\le x^2 \\le b^2$ with $0 < a < b$ always yields the symmetric union $[-b, -a] \\cup [a, b]$."
+        ],
+        "exam_answer_format": {
+          "lines": [
+            {
+              "line": "For $\\sin^{-1}(x^2 - 3)$ to be defined: $-1 \\le x^2 - 3 \\le 1$."
+            },
+            {
+              "line": "Adding 3: $2 \\le x^2 \\le 4$."
+            },
+            {
+              "line": "$\\implies \\sqrt{2} \\le |x| \\le 2$."
+            },
+            {
+              "line": "Hence, domain is $[-2, -\\sqrt{2}] \\cup [\\sqrt{2}, 2]$."
+            }
+          ],
+          "presentation_tip": "Writing $\\sqrt{2} \\le |x| \\le 2$ before splitting into the two intervals prevents dropping the negative interval."
+        }
+      },
+      {
+        "card_id": "ITF-C-03",
+        "section": "C",
+        "status": "ok",
+        "issues": [],
+        "citation": "CBSE Class 12 Maths 2025, paper code 65/7/3 (Set 3), Section A, Q 5, 1 marks",
+        "format_and_marks": "MCQ, 1",
+        "question_type": "Intersection of domains",
+        "technique_name": "Intersection of domains",
+        "priority": "must-do",
+        "why_it_matters": "Tests the fundamental rule that adding functions restricts the overall domain to their intersection, meeting criterion 1.",
+        "board_link": "CBSE Class 12 Maths 2025, paper code 65/7/3 (Set 3), Section A, Q 5, 1 marks",
+        "trap_from_source": "Students might pick R because they focus on the unrestricted sine function, forgetting the strict limits of the cosine inverse.",
+        "same_type_also_in": "-",
+        "adds_over_ncert": null,
+        "group_name": "Domain Evaluation",
+        "recognition_signal": "'domain of' or 'function defined by'",
+        "seen_stats": "Seen: 3 distinct questions, 3 appearances",
+        "question_text": "Domain of $f(x)=\\cos^{-1}x+\\sin x$ is:\n(A) R\n(B) (-1,1)\n(c) [-1,1]\n(D) $\\Phi$",
+        "plain_english": "Find all real values of $x$ for which both $\\cos^{-1}x$ and $\\sin x$ are defined simultaneously.",
+        "solution_steps": [
+          {
+            "step_no": 1,
+            "action": "Identify the domain of the first component function $\\cos^{-1}x$.",
+            "math_latex": "D_1 = [-1, 1]"
+          },
+          {
+            "step_no": 2,
+            "action": "Identify the domain of the second component function $\\sin x$.",
+            "math_latex": "D_2 = \\mathbb{R}"
+          },
+          {
+            "step_no": 3,
+            "action": "Intersect the two domains to determine the domain of the sum $f(x) = \\cos^{-1}x + \\sin x$.",
+            "math_latex": "D_f = D_1 \\cap D_2 = [-1, 1] \\cap \\mathbb{R} = [-1, 1]"
+          },
+          {
+            "step_no": 4,
+            "action": "Match the result with the given multiple choice options.",
+            "math_latex": "\\text{Matches Option (C) / (c): } [-1, 1]"
+          }
+        ],
+        "final_answer": {
+          "latex": "\\text{(C)}",
+          "in_words": "Option (C), which is $[-1, 1]$"
+        },
+        "sanity_check": "At $x = 0$, $f(0) = \\cos^{-1}(0) + \\sin(0) = \\frac{\\pi}{2} + 0 = \\frac{\\pi}{2}$ (defined); at $x = 2$, $\\cos^{-1}(2)$ is undefined, confirming the domain cannot exceed $[-1, 1]$.",
+        "trap_expanded": "Do not choose $\\mathbb{R}$; the presence of an unconstrained term like $\\sin x$ never expands the strict $[-1, 1]$ requirement of $\\cos^{-1}x$.",
+        "tips_and_tricks": [
+          "The domain of $f + g$ is always the intersection $D_f \\cap D_g$, which is governed by the most restrictive component."
+        ],
+        "exam_answer_format": {
+          "lines": [
+            {
+              "line": "Domain of $\\cos^{-1}x$ is $[-1, 1]$ and domain of $\\sin x$ is $\\mathbb{R}$."
+            },
+            {
+              "line": "Domain of $f(x) = [-1, 1] \\cap \\mathbb{R} = [-1, 1]$."
+            },
+            {
+              "line": "Correct Option: (C)"
+            }
+          ],
+          "presentation_tip": "State both the option letter (C) and the interval $[-1, 1]$ clearly."
+        }
+      }
+    ]
+  },
+  {
+    "batch_number": 5,
+    "is_final_batch": true,
+    "resume_from": "ITF-C-03",
+    "chapter_meta": null,
+    "cards": [
+      {
+        "card_id": "ITF-C-04",
+        "section": "C",
+        "status": "needs_review",
+        "issues": [
+          {
+            "type": "math_discrepancy",
+            "note": "Evaluating $\\sec^{-1}(\\sqrt{2}) + 2\\operatorname{cosec}^{-1}(-2)$ gives $\\frac{\\pi}{4} + 2\\left(-\\frac{\\pi}{6}\\right) = \\frac{\\pi}{4} - \\frac{\\pi}{3} = -\\frac{\\pi}{12}$, which is not among the given options (A) $-\\frac{\\pi}{2}$, (B) $-\\frac{\\pi}{4}$, (C) $\\frac{\\pi}{4}$, (D) $\\frac{\\pi}{2}$. (The original board paper had $2\\operatorname{cosec}^{-1}(-\\sqrt{2})$, which evaluates to $-\\frac{\\pi}{4}$, matching Option B)."
+          }
+        ],
+        "citation": "CBSE Class 12 Maths 2026, paper code 65/4/2 (Set 2), Section A, Q 5, 1 marks",
+        "format_and_marks": "MCQ, 1",
+        "question_type": "Composite principal value evaluation",
+        "technique_name": "Summing multiple principal values",
+        "priority": "must-do",
+        "why_it_matters": "Tests the evaluation of reciprocal inverse trigonometric functions and the handling of negative arguments, meeting criterion 1.",
+        "board_link": "CBSE Class 12 Maths 2026, paper code 65/4/2 (Set 2), Section A, Q 5, 1 marks",
+        "trap_from_source": "Making an error extracting the negative sign from inverse cosecant, treating it erroneously like inverse secant.",
+        "same_type_also_in": "-",
+        "adds_over_ncert": null,
+        "group_name": "Composite Principal Values",
+        "recognition_signal": "Evaluating an expression with multiple inverse trigonometric terms",
+        "seen_stats": "Seen: 2 distinct questions, 2 appearances",
+        "question_text": "The principal value of $\\sec^{-1}(\\sqrt{2})+2co\\sec^{-1}(-2)$ is:\n(A) $-\\frac{\\pi}{2}$\n(B) $-\\frac{\\pi}{4}$\n(C) $\\frac{\\pi}{4}$\n(D) $\\frac{\\pi}{2}$",
+        "plain_english": "Evaluate each reciprocal inverse trigonometric term within its principal branch and sum them.",
+        "solution_steps": [
+          {
+            "step_no": 1,
+            "action": "Find the principal value of $\\sec^{-1}(\\sqrt{2})$ in $[0, \\pi] \\setminus \\left\\{\\frac{\\pi}{2}\\right\\}$.",
+            "math_latex": "\\sec\\left(\\frac{\\pi}{4}\\right) = \\sqrt{2} \\implies \\sec^{-1}(\\sqrt{2}) = \\frac{\\pi}{4}"
+          },
+          {
+            "step_no": 2,
+            "action": "Find the principal value of $\\operatorname{cosec}^{-1}(-2)$ in $\\left[-\\frac{\\pi}{2}, \\frac{\\pi}{2}\\right] \\setminus \\{0\\}$.",
+            "math_latex": "\\operatorname{cosec}\\left(-\\frac{\\pi}{6}\\right) = -2 \\implies \\operatorname{cosec}^{-1}(-2) = -\\frac{\\pi}{6}"
+          },
+          {
+            "step_no": 3,
+            "action": "Substitute these values into the given expression and simplify.",
+            "math_latex": "\\sec^{-1}(\\sqrt{2}) + 2\\operatorname{cosec}^{-1}(-2) = \\frac{\\pi}{4} + 2\\left(-\\frac{\\pi}{6}\\right) = \\frac{\\pi}{4} - \\frac{\\pi}{3} = -\\frac{\\pi}{12}"
+          },
+          {
+            "step_no": 4,
+            "action": "Verify against the provided options.",
+            "math_latex": "-\\frac{\\pi}{12} \\notin \\left\\{-\\frac{\\pi}{2}, -\\frac{\\pi}{4}, \\frac{\\pi}{4}, \\frac{\\pi}{2}\\right\\}"
+          }
+        ],
+        "final_answer": null,
+        "sanity_check": "$\\sec(\\pi/4) = \\sqrt{2}$ and $\\operatorname{cosec}(-\\pi/6) = -2$, so $\\pi/4 + 2(-\\pi/6) = -\\pi/12$. Since $-\\pi/12$ is absent from options (A)-(D), the question as printed contains an option mismatch discrepancy.",
+        "trap_expanded": "Do not treat inverse cosecant like inverse secant; cosecant has range $\\left[-\\frac{\\pi}{2}, \\frac{\\pi}{2}\\right] \\setminus \\{0\\}$, so negative inputs pull out directly as negative angles, not $\\pi - \\theta$.",
+        "tips_and_tricks": [
+          "Convert reciprocals immediately: $\\sec^{-1}(\\sqrt{2}) = \\cos^{-1}\\left(\\frac{1}{\\sqrt{2}}\\right)$ and $\\operatorname{cosec}^{-1}(-2) = \\sin^{-1}\\left(-\\frac{1}{2}\\right)$."
+        ],
+        "exam_answer_format": {
+          "lines": [
+            {
+              "line": "$\\sec^{-1}(\\sqrt{2}) = \\frac{\\pi}{4}$"
+            },
+            {
+              "line": "$\\operatorname{cosec}^{-1}(-2) = -\\frac{\\pi}{6}$"
+            },
+            {
+              "line": "$\\text{Given expression} = \\frac{\\pi}{4} + 2\\left(-\\frac{\\pi}{6}\\right) = \\frac{\\pi}{4} - \\frac{\\pi}{3} = -\\frac{\\pi}{12}$"
+            },
+            {
+              "line": "Note: $-\\frac{\\pi}{12}$ is not among the options; for $\\sec^{-1}(\\sqrt{2}) + 2\\operatorname{cosec}^{-1}(-\\sqrt{2}) = -\\frac{\\pi}{4}$, the answer is Option (B)."
+            }
+          ],
+          "presentation_tip": "Convert reciprocal functions to sine or cosine before applying negative argument identities."
+        }
+      },
+      {
+        "card_id": "ITF-C-05",
+        "section": "C",
+        "status": "ok",
+        "issues": [],
+        "citation": "CBSE Class 12 Maths 2025, paper code 65/6/1 (Set 1), Section A, Q 5, 1 marks",
+        "format_and_marks": "MCQ, 1",
+        "question_type": "Composite principal value evaluation",
+        "technique_name": "Summing multiple principal values",
+        "priority": "must-do",
+        "why_it_matters": "Exposes vulnerabilities in fraction arithmetic combined with the second-quadrant shift for inverse secant, meeting criterion 1.",
+        "board_link": "CBSE Class 12 Maths 2025, paper code 65/6/1 (Set 1), Section A, Q 5, 1 marks",
+        "trap_from_source": "Failing to execute the $\\pi-\\frac{\\pi}{4}$ shift for the negative secant argument before subtraction.",
+        "same_type_also_in": "-",
+        "adds_over_ncert": null,
+        "group_name": "Composite Principal Values",
+        "recognition_signal": "Evaluating an expression with multiple inverse trigonometric terms",
+        "seen_stats": "Seen: 2 distinct questions, 2 appearances",
+        "question_text": "$\\sec^{-1}(-\\sqrt{2})-\\tan^{-1}(\\frac{1}{\\sqrt{3}})$ is equal to:\n(A) $\\frac{7\\pi}{12}$\n(B) $\\frac{5\\pi}{12}$\n(C) $\\frac{11\\pi}{12}$\n(D) $\\frac{\\pi}{4}$",
+        "plain_english": "Evaluate each inverse trigonometric term within its principal value branch and subtract the second from the first.",
+        "solution_steps": [
+          {
+            "step_no": 1,
+            "action": "Evaluate $\\sec^{-1}(-\\sqrt{2})$ using the supplementary identity $\\sec^{-1}(-x) = \\pi - \\sec^{-1}(x)$.",
+            "math_latex": "\\sec^{-1}(-\\sqrt{2}) = \\pi - \\sec^{-1}(\\sqrt{2}) = \\pi - \\frac{\\pi}{4} = \\frac{3\\pi}{4}"
+          },
+          {
+            "step_no": 2,
+            "action": "Evaluate $\\tan^{-1}\\left(\\frac{1}{\\sqrt{3}}\\right)$ within the principal range $\\left(-\\frac{\\pi}{2}, \\frac{\\pi}{2}\\right)$.",
+            "math_latex": "\\tan\\left(\\frac{\\pi}{6}\\right) = \\frac{1}{\\sqrt{3}} \\implies \\tan^{-1}\\left(\\frac{1}{\\sqrt{3}}\\right) = \\frac{\\pi}{6}"
+          },
+          {
+            "step_no": 3,
+            "action": "Subtract the two angles over a common denominator of 12.",
+            "math_latex": "\\frac{3\\pi}{4} - \\frac{\\pi}{6} = \\frac{9\\pi - 2\\pi}{12} = \\frac{7\\pi}{12}"
+          },
+          {
+            "step_no": 4,
+            "action": "Match the calculated result to the given options.",
+            "math_latex": "\\text{The result corresponds to Option (A).}"
+          }
+        ],
+        "final_answer": {
+          "latex": "\\text{(A)}",
+          "in_words": "Option (A), which is $\\frac{7\\pi}{12}$"
+        },
+        "sanity_check": "$\\sec\\left(\\frac{3\\pi}{4}\\right) = -\\sqrt{2}$ with $\\frac{3\\pi}{4} \\in [0, \\pi] \\setminus \\left\\{\\frac{\\pi}{2}\\right\\}$, $\\tan\\left(\\frac{\\pi}{6}\\right) = \\frac{1}{\\sqrt{3}}$ with $\\frac{\\pi}{6} \\in \\left(-\\frac{\\pi}{2}, \\frac{\\pi}{2}\\right)$, and $\\frac{3\\pi}{4} - \\frac{\\pi}{6} = \\frac{7\\pi}{12}$.",
+        "trap_expanded": "Negative secant arguments must be evaluated in quadrant II using $\\pi - \\theta$; pulling out a negative sign directly gives $-\\frac{\\pi}{4} - \\frac{\\pi}{6} = -\\frac{5\\pi}{12}$.",
+        "tips_and_tricks": [
+          "Apply $\\sec^{-1}(-x) = \\pi - \\sec^{-1}(x)$ directly because inverse secant outputs are strictly non-negative."
+        ],
+        "exam_answer_format": {
+          "lines": [
+            {
+              "line": "$\\sec^{-1}(-\\sqrt{2}) = \\pi - \\sec^{-1}(\\sqrt{2}) = \\pi - \\frac{\\pi}{4} = \\frac{3\\pi}{4}$"
+            },
+            {
+              "line": "$\\tan^{-1}\\left(\\frac{1}{\\sqrt{3}}\\right) = \\frac{\\pi}{6}$"
+            },
+            {
+              "line": "$\\sec^{-1}(-\\sqrt{2}) - \\tan^{-1}\\left(\\frac{1}{\\sqrt{3}}\\right) = \\frac{3\\pi}{4} - \\frac{\\pi}{6} = \\frac{7\\pi}{12}$"
+            },
+            {
+              "line": "Correct Option: (A)"
+            }
+          ],
+          "presentation_tip": "Show $\\pi - \\frac{\\pi}{4} = \\frac{3\\pi}{4}$ explicitly before subtracting to secure full method marks."
+        }
+      },
+      {
+        "card_id": "ITF-C-06",
+        "section": "C",
+        "status": "ok",
+        "issues": [],
+        "citation": "CBSE Class 12 Maths 2025, paper code 65/7/2 (Set 2), Section A, Q 1, 1 marks",
+        "format_and_marks": "MCQ, 1",
+        "question_type": "Graph recognition",
+        "technique_name": "Graph recognition",
+        "priority": "must-do",
+        "why_it_matters": "Directly tests visual recognition of inverse trigonometric graphs, a newly prioritized objective in the rationalised syllabus, meeting criterion 1.",
+        "board_link": "CBSE Class 12 Maths 2025, paper code 65/7/2 (Set 2), Section A, Q 1, 1 marks",
+        "trap_from_source": "Confusing the curve with $y=\\tan^{-1}x$, which has a similar sigmoidal shape but extends infinitely along the x-axis.",
+        "same_type_also_in": "-",
+        "adds_over_ncert": null,
+        "group_name": "Graph Recognition & Assertions",
+        "recognition_signal": "'given graph illustrates' or 'Assertion (A): '",
+        "seen_stats": "Seen: 2 distinct questions, 2 appearances",
+        "question_text": "Study the given graph. It illustrates:\nFigure: A continuous curve in the Cartesian plane bounded horizontally between $x=-1$ and $x=1$, and vertically between $y=-\\frac{\\pi}{2}$ and $y=\\frac{\\pi}{2}$. The curve starts at the point $(-1,-\\frac{\\pi}{2})$, passes exactly through the origin (0,0), and ends at the point $(1,\\frac{\\pi}{2})$.\n(A) $y=\\tan^{-1}x$\n(B) $y=\\cos^{-1}x$\n(C) $y=\\sec^{-1}x$\n(D) $y=\\sin^{-1}x$",
+        "plain_english": "Identify which inverse trigonometric function has domain $[-1, 1]$, range $\\left[-\\frac{\\pi}{2}, \\frac{\\pi}{2}\\right]$, and passes through the origin.",
+        "solution_steps": [
+          {
+            "step_no": 1,
+            "action": "Read the domain and range boundaries from the curve description.",
+            "math_latex": "\\text{Domain } = [-1, 1], \\quad \\text{Range } = \\left[-\\frac{\\pi}{2}, \\frac{\\pi}{2}\\right]"
+          },
+          {
+            "step_no": 2,
+            "action": "Check the given key coordinates along the curve.",
+            "math_latex": "f(-1) = -\\frac{\\pi}{2}, \\quad f(0) = 0, \\quad f(1) = \\frac{\\pi}{2}"
+          },
+          {
+            "step_no": 3,
+            "action": "Compare these characteristics against the given function options.",
+            "math_latex": "y = \\sin^{-1}x \\text{ has domain } [-1, 1] \\text{ and range } \\left[-\\frac{\\pi}{2}, \\frac{\\pi}{2}\\right], \\text{ matching all coordinates.}"
+          }
+        ],
+        "final_answer": {
+          "latex": "\\text{(D)}",
+          "in_words": "Option (D), which is $y=\\sin^{-1}x$"
+        },
+        "sanity_check": "$\\sin^{-1}(-1) = -\\frac{\\pi}{2}$, $\\sin^{-1}(0) = 0$, and $\\sin^{-1}(1) = \\frac{\\pi}{2}$; the curve is strictly bounded within $[-1, 1]$, unlike $\\tan^{-1}x$ which has domain $\\mathbb{R}$.",
+        "trap_expanded": "Do not confuse this with $y = \\tan^{-1}x$; while both pass through the origin with a sigmoidal shape, $\\tan^{-1}x$ extends to $\\pm\\infty$ on the $x$-axis and never terminates at finite endpoints.",
+        "tips_and_tricks": [
+          "Check horizontal termination: abrupt endpoints at $x = \\pm 1$ rule out $\\tan^{-1}x$ immediately."
+        ],
+        "exam_answer_format": {
+          "lines": [
+            {
+              "line": "The given curve has domain $[-1, 1]$ and range $\\left[-\\frac{\\pi}{2}, \\frac{\\pi}{2}\\right]$, passing through $(0, 0)$."
+            },
+            {
+              "line": "This corresponds to the principal value graph of $y = \\sin^{-1}x$."
+            },
+            {
+              "line": "Correct Option: (D)"
+            }
+          ],
+          "presentation_tip": "Cite both the domain $[-1, 1]$ and endpoints $\\left(\\pm 1, \\pm\\frac{\\pi}{2}\\right)$ to justify Option (D)."
+        }
+      },
+      {
+        "card_id": "ITF-C-07",
+        "section": "C",
+        "status": "ok",
+        "issues": [],
+        "citation": "CBSE Class 12 Maths 2025, paper code 65/7/3 (Set 3), Section A, Q 20, 1 marks",
+        "format_and_marks": "assertion-reason, 1",
+        "question_type": "Domain boundary analysis",
+        "technique_name": "Domain boundary analysis",
+        "priority": "must-do",
+        "why_it_matters": "Challenges students to apply the domain definition conceptually to identify invalid algebraic inputs, meeting criterion 1.",
+        "board_link": "CBSE Class 12 Maths 2025, paper code 65/7/3 (Set 3), Section A, Q 20, 1 marks",
+        "trap_from_source": "Assuming $\\frac{\\sqrt{3}}{2}$ is a valid input simply because it is a common, recognizable trigonometric ratio, ignoring the secant domain gap.",
+        "same_type_also_in": "-",
+        "adds_over_ncert": null,
+        "group_name": "Graph Recognition & Assertions",
+        "recognition_signal": "'given graph illustrates' or 'Assertion (A): '",
+        "seen_stats": "Seen: 2 distinct questions, 2 appearances",
+        "question_text": "Assertion (A): Set of values of $\\sec^{-1}(\\frac{\\sqrt{3}}{2})$ is a null set.\nReason (R): $\\sec^{-1}x$ is defined for $x\\in R-(-1,1)$\n(A) Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of the Assertion (A).\n(B) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of the Assertion (A).\n(C) Assertion (A) is true, but Reason (R) is false.\n(D) Assertion (A) is false, but Reason (R) is true.",
+        "plain_english": "Determine whether $\\sec^{-1}\\left(\\frac{\\sqrt{3}}{2}\\right)$ is defined using the domain restriction of inverse secant, and verify if Reason (R) correctly explains Assertion (A).",
+        "solution_steps": [
+          {
+            "step_no": 1,
+            "action": "Analyze Reason (R) using the standard domain definition of $\\sec^{-1}x$.",
+            "math_latex": "\\text{Domain of } \\sec^{-1}x \\text{ is } \\mathbb{R} \\setminus (-1, 1) = (-\\infty, -1] \\cup [1, \\infty) \\implies \\text{Reason (R) is true.}"
+          },
+          {
+            "step_no": 2,
+            "action": "Check whether the input argument $x = \\frac{\\sqrt{3}}{2}$ lies in this domain.",
+            "math_latex": "\\frac{\\sqrt{3}}{2} \\approx 0.866 \\implies -1 < \\frac{\\sqrt{3}}{2} < 1 \\implies \\frac{\\sqrt{3}}{2} \\in (-1, 1)"
+          },
+          {
+            "step_no": 3,
+            "action": "Evaluate Assertion (A) based on the domain restriction.",
+            "math_latex": "\\frac{\\sqrt{3}}{2} \\notin \\mathbb{R} \\setminus (-1, 1) \\implies \\sec^{-1}\\left(\\frac{\\sqrt{3}}{2}\\right) \\text{ is undefined, so its value set is } \\emptyset \\implies \\text{Assertion (A) is true.}"
+          },
+          {
+            "step_no": 4,
+            "action": "Determine if Reason (R) provides the direct explanation for Assertion (A).",
+            "math_latex": "\\text{Assertion (A) holds precisely because the argument violates the domain condition stated in Reason (R).}"
+          }
+        ],
+        "final_answer": {
+          "latex": "\\text{(A)}",
+          "in_words": "Option (A)"
+        },
+        "sanity_check": "Since $\\left|\\frac{\\sqrt{3}}{2}\\right| < 1$, $\\sec^{-1}(\\sqrt{3}/2)$ is undefined, so its set of values is empty (null set); the domain restriction $x \\in \\mathbb{R} \\setminus (-1, 1)$ directly explains this.",
+        "trap_expanded": "Do not assume $\\frac{\\sqrt{3}}{2}$ is valid because it belongs to cosine's domain; inverse secant strictly excludes all values in the open interval $(-1, 1)$.",
+        "tips_and_tricks": [
+          "Remember that $\\sec\\theta$ requires $|x| \\ge 1$, so any input between $-1$ and $1$ makes $\\sec^{-1}x$ instantly undefined."
+        ],
+        "exam_answer_format": {
+          "lines": [
+            {
+              "line": "The domain of $\\sec^{-1}x$ is $\\mathbb{R} - (-1, 1)$, so Reason (R) is true."
+            },
+            {
+              "line": "Since $-1 < \\frac{\\sqrt{3}}{2} < 1$, $\\frac{\\sqrt{3}}{2} \\notin \\mathbb{R} - (-1, 1)$, meaning $\\sec^{-1}\\left(\\frac{\\sqrt{3}}{2}\\right)$ is undefined (null set), so Assertion (A) is true."
+            },
+            {
+              "line": "Reason (R) is the correct explanation of Assertion (A)."
+            },
+            {
+              "line": "Correct Option: (A)"
+            }
+          ],
+          "presentation_tip": "State the inequality $-1 < \\frac{\\sqrt{3}}{2} < 1$ to prove that the input lies inside the excluded domain gap."
+        }
+      }
+    ]
+  }
+]

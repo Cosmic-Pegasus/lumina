@@ -1,0 +1,239 @@
+=== Block 3: Alcohol Oxidation & Dehydrogenation ===
+  [1] SUB: R-CH_2OH ($1^{\circ}$ Alcohol)
+      RGN: PCC or Anhydrous $CrO_3$
+      PRD: R-CHO (Aldehyde)
+      NTE: Halts at aldehyde stage.
+  [2] SUB: R-CH(OH)-R' ($2^{\circ}$ Alcohol)
+      RGN: $K_2Cr_2O_7 / H^+$
+      PRD: R-CO-R' (Ketone)
+      NTE: Safe from over-oxidation.
+  [3] SUB: $1^{\circ}$ or $2^{\circ}$ Alcohol vapors
+      RGN: Cu catalyst, 573 K
+      PRD: Aldehyde or Ketone + $H_2$
+      NTE: Catalytic dehydrogenation pathway.
+=== Block 4: Ozonolysis & Alkyne Hydration ===
+  [1] SUB: Alkene
+      RGN: 1. $O_3$ 
+ 2. $Zn / H_2O$
+      PRD: Aldehydes and/or Ketones
+      NTE: Zinc prevents over-oxidation.
+  [2] SUB: HC\equiv CH (Ethyne)
+      RGN: $dil. H_2SO_4$, $HgSO_4$, 333 K
+      PRD: ethanal
+      NTE: Markovnikov addition of water.
+  [3] SUB: R-C\equiv CH (Terminal Alkyne)
+      RGN: $dil. H_2SO_4$, $HgSO_4$, 333 K
+      PRD: R-CO-CH_3 (Ketone)
+      NTE: Markovnikov addition of water.
+=== Block 5: Aldehyde-Specific Reductions ===
+  [1] SUB: R-COCl (Acyl chloride)
+      RGN: $H_2$ gas, $Pd/BaSO_4$
+      PRD: R-CHO
+      NTE: Rosenmund reduction.
+  [2] SUB: R-CN (Nitrile)
+      RGN: 1. $SnCl_2, HCl$ 
+ 2. $H_3O^+$
+      PRD: R-CHO
+      NTE: Stephen reaction.
+  [3] SUB: R-CN or R-COOR'
+      RGN: 1. DIBAL-H 
+ 2. $H_2O$
+      PRD: R-CHO
+      NTE: Ignores C=C double bonds.
+=== Block 6: Aromatic Aldehyde Formylation ===
+  [1] SUB: Toluene ($C_6H_5CH_3$)
+      RGN: 1. $CrO_2Cl_2, CS_2$ 
+ 2. $H_3O^+$
+      PRD: benzaldehyde
+      NTE: Etard reaction.
+  [2] SUB: Benzene ($C_6H_6$)
+      RGN: $CO + HCl, anhyd. AlCl_3/CuCl$
+      PRD: benzaldehyde
+      NTE: Gattermann-Koch formylation.
+=== Block 9: Addition of HCN (Cyanohydrins) ===
+  [1] SUB: Aldehyde or unhindered Ketone
+      RGN: $HCN$ with base catalyst (e.g., $OH^-$)
+      PRD: Cyanohydrin ($>C(OH)CN$)
+      NTE: Bulky ketones fail due to sterics.
+=== Block 10: Sodium Bisulfite Addition ===
+  [1] SUB: Aldehyde or unhindered Ketone
+      RGN: Saturated aqueous $NaHSO_3$
+      PRD: Bisulfite addition compound ($>C(OH)SO_3^-Na^+$)
+      NTE: Fails for aromatic or bulky ketones.
+=== Block 11: Addition of Grignard Reagents ===
+  [1] SUB: Aldehyde or Ketone
+      RGN: 1. $RMgX$ / dry ether, 2. $H_3O^+$
+      PRD: Alcohol ($>C(OH)R$)
+      NTE: Trace moisture yields useless alkane.
+=== Block 12: Addition of Alcohols ===
+  [1] SUB: Aldehyde
+      RGN: 1 eq $ROH$ / dry $HCl$ gas
+      PRD: Hemiacetal ($>C(OH)OR$)
+      NTE: None
+  [2] SUB: Aldehyde
+      RGN: Excess $ROH$ / dry $HCl$ gas
+      PRD: Acetal ($>C(OR)_2$)
+      NTE: Reversible equilibrium process.
+=== Block 14: Reduction to Alcohols ===
+  [1] SUB: Aldehyde or Ketone
+      RGN: $NaBH_4$, Protic solvent (ethanol/water)
+      PRD: Alcohol ($1^{\circ}$ or $2^{\circ}$)
+      NTE: Ignores esters and acids.
+  [2] SUB: Aldehyde, Ketone, Ester, or Acid
+      RGN: 1. $LiAlH_4$ / dry ether 2. $H_3O^+$
+      PRD: Alcohol ($1^{\circ}$ or $2^{\circ}$)
+      NTE: Cleaves esters into two alcohols.
+  [3] SUB: Aldehyde or Ketone
+      RGN: $H_2$ / Pt, Pd, or Ni
+      PRD: Alcohol ($1^{\circ}$ or $2^{\circ}$)
+      NTE: May reduce $C=C$ bonds.
+=== Block 15: Reduction to Hydrocarbons ===
+  [1] SUB: Aldehyde or Ketone
+      RGN: $Zn(Hg)$ and concentrated $HCl$
+      PRD: Alkane ($>CH_2$)
+      NTE: Clemmensen; avoid acid-sensitive groups.
+  [2] SUB: Aldehyde or Ketone
+      RGN: 1. $NH_2NH_2$ 2. $KOH$, heat
+      PRD: Alkane ($>CH_2$)
+      NTE: Wolff-Kishner; avoid base-sensitive groups.
+=== Block 16: Distinguishing Oxidation Tests ===
+  [1] SUB: All Aldehydes (Aliphatic & Aromatic)
+      RGN: Ammoniacal $AgNO_3$ (Tollens')
+      PRD: Silver mirror + Carboxylate
+      NTE: Negative for all ketones.
+  [2] SUB: Aliphatic Aldehydes ONLY
+      RGN: Alkaline $CuSO_4$/Tartrate (Fehling's)
+      PRD: $Cu_2O$ red ppt + Carboxylate
+      NTE: Fails for aromatic aldehydes.
+  [3] SUB: Methyl Ketones & Ethanal
+      RGN: $NaOI$ or $I_2/NaOH$ (Iodoform)
+      PRD: $CHI_3$ yellow ppt + Carboxylate
+      NTE: Highly specific to methyl carbonyls.
+=== Block 17: Aldol Condensation ===
+  [1] SUB: 2x Aldehyde/Ketone (with $\alpha$-H)
+      RGN: Dilute alkali (e.g., $NaOH$, $Ba(OH)_2$)
+      PRD: $\beta$-hydroxy carbonyl (Aldol)
+      NTE: Nucleophilic addition phase.
+  [2] SUB: $\beta$-hydroxy carbonyl (Aldol)
+      RGN: Heat ($\Delta$)
+      PRD: $\alpha,\beta$-unsaturated carbonyl + $H_2O$
+      NTE: Dehydration phase.
+=== Block 18: Cannizzaro Reaction ===
+  [1] SUB: 2x Aldehyde (NO $\alpha$-H)
+      RGN: Concentrated alkali (e.g., 50% $NaOH$), Heat
+      PRD: $1^{\circ}$ Alcohol + Carboxylate salt
+      NTE: Self-redox reaction.
+=== Block 21: Oxidation of Alcohols and Aldehydes ===
+  [1] SUB: $1^{\circ}$ Alcohol or Aldehyde
+      RGN: 1. Alk. $KMnO_4$ 2. $H_3O^+$
+      PRD: R-COOH
+      NTE: Yields carboxylate salt before acid step.
+  [2] SUB: $1^{\circ}$ Alcohol
+      RGN: $CrO_3, H_2SO_4$ (Jones Reagent)
+      PRD: R-COOH
+      NTE: Direct acidic oxidation.
+=== Block 22: Oxidation of Alkylbenzenes ===
+  [1] SUB: Alkylbenzene (with benzylic H)
+      RGN: 1. $KMnO_4, KOH, \Delta$ 2. $H_3O^+$
+      PRD: benzoic acid
+      NTE: Tert-butylbenzene fails to react.
+=== Block 23: Hydrolysis of Nitriles, Amides, Esters ===
+  [1] SUB: R-CN (Nitrile)
+      RGN: $H^+$ or $OH^-, H_2O, \Delta$
+      PRD: R-COOH
+      NTE: Mild conditions stop at amide.
+  [2] SUB: R-CONH_2 (Amide)
+      RGN: $H_3O^+, \Delta$
+      PRD: R-COOH + $NH_3$
+      NTE: None
+  [3] SUB: R-COOR' (Ester)
+      RGN: 1. $NaOH (aq), \Delta$ 2. $H_3O^+$
+      PRD: R-COOH + R'OH
+      NTE: None
+=== Block 24: Carbonation of Grignard Reagents ===
+  [1] SUB: R-MgX
+      RGN: 1. Solid $CO_2$, dry ether 2. $H_3O^+$
+      PRD: R-COOH
+      NTE: Yields magnesium complex intermediate.
+=== Block 26: Fischer Esterification Equilibrium ===
+  [1] SUB: RCOOH + R'OH
+      RGN: Conc. $H_2SO_4$ or dry HCl gas, Heat
+      PRD: RCOOR' + $H_2O$
+      NTE: Reversible nucleophilic acyl substitution.
+=== Block 27: Acid Chlorides and Anhydrides ===
+  [1] SUB: RCOOH
+      RGN: $SOCl_2$
+      PRD: RCOCl + $SO_2$ + HCl
+      NTE: Best method for acid chlorides.
+  [2] SUB: 2x RCOOH
+      RGN: $P_2O_5$ or conc. $H_2SO_4$, $\Delta$
+      PRD: (RCO)_2O + $H_2O$
+      NTE: Symmetrical anhydrides only.
+  [3] SUB: RCOCl + R'COONa
+      RGN: Heat
+      PRD: RCO-O-COR' + NaCl
+      NTE: For unsymmetrical anhydrides.
+=== Block 28: Amide Synthesis via Thermal Dehydration ===
+  [1] SUB: RCOOH + $NH_3$
+      RGN: Room Temperature
+      PRD: RCOO^-NH_4^+ (Ammonium salt)
+      NTE: Acid-base neutralization.
+  [2] SUB: RCOO^-NH_4^+
+      RGN: Strong Heat ($\Delta$)
+      PRD: RCONH_2 + $H_2O$
+      NTE: Thermal dehydration phase.
+=== Block 29: Carboxylic Acid Reduction ===
+  [1] SUB: RCOOH
+      RGN: 1. $LiAlH_4$/ether 2. $H_3O^+$
+      PRD: RCH_2OH
+      NTE: Aggressive reduction pathway.
+  [2] SUB: RCOOH
+      RGN: $B_2H_6$
+      PRD: RCH_2OH
+      NTE: Chemoselective electrophilic reduction.
+=== Block 30: Decarboxylation Step-Down ===
+  [1] SUB: R-COONa
+      RGN: Soda lime (NaOH/CaO), Heat
+      PRD: R-H + $Na_2CO_3$
+      NTE: Permanent excision of carboxyl group.
+=== Block 31: Ketone-Specific Preparations ===
+  [1] SUB: $2R-Mg-X + CdCl_2$
+      RGN: Dry ether
+      PRD: $R_2Cd + 2Mg(X)Cl$
+      NTE: Dialkylcadmium synthesis.
+  [2] SUB: $R_2Cd + 2R'-COCl$
+      RGN: Dry ether
+      PRD: $2R'-CO-R + CdCl_2$
+      NTE: Halts cleanly at ketone.
+  [3] SUB: Benzene + $R-COCl$
+      RGN: Anhydrous $AlCl_3$
+      PRD: $C_6H_5-CO-R + HCl$
+      NTE: Friedel-Crafts acylation.
+=== Block 33: Addition of Ammonia Derivatives ===
+  [1] SUB: Aldehyde/Ketone + $H_2N-Z$
+      RGN: Acid catalyst, pH ~3.5
+      PRD: $>C=N-Z + H_2O$
+      NTE: Condensation eliminating water.
+  [2] SUB: Aldehyde/Ketone + 2,4-DNP
+      RGN: Acid catalyst, pH ~3.5
+      PRD: 2,4-DNP-hydrazone
+      NTE: Bright yellow/orange/red crystals.
+=== Block 34: Hell-Volhard-Zelinsky (HVZ) Reaction ===
+  [1] SUB: $R-CH_2-COOH$
+      RGN: 1. $X_2 / Red P$, 2. $H_2O$
+      PRD: $R-CH(X)-COOH$
+      NTE: X = Cl, Br.
+=== Block 35: Carboxylic Acid Distinguishing Test ===
+  [1] SUB: $R-COOH + NaHCO_3$
+      RGN: Room Temperature
+      PRD: $R-COONa + CO_2 + H_2O$
+      NTE: Visible brisk effervescence.
+=== Block 36: Step-Down Conversions (Hoffmann) ===
+  [1] SUB: $R-COOH + NH_3$
+      RGN: Strong Heat ($\Delta$)
+      PRD: $R-CONH_2 + H_2O$
+      NTE: Thermal dehydration.
+  [2] SUB: $R-CONH_2 + Br_2 + 4NaOH$
+      RGN: Heat
+      PRD: $R-NH_2 + Na_2CO_3 + 2NaBr + 2H_2O$
+      NTE: Hoffmann Bromamide degradation.

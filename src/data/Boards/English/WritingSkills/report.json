@@ -1,0 +1,549 @@
+[{
+  "schema_version": "writing-1.0",
+  "unit_id": "LUMINA-ENG12-WRITING-07",
+  "batch": {
+    "number": 1,
+    "total": 2,
+    "level": "weak_and_moderate",
+    "is_final": false
+  },
+  "meta": {
+    "unit_title": "Report Writing (Newspaper & School Magazine)",
+    "board_question_slot": "Q6",
+    "marks_total": 5,
+    "word_limit": "120-150 words",
+    "box_required": "no",
+    "syllabus_cycle": "2026-27",
+    "rubric": [
+      {
+        "part": "Format",
+        "marks": 1
+      },
+      {
+        "part": "Organisation of Ideas",
+        "marks": 1
+      },
+      {
+        "part": "Content",
+        "marks": 2
+      },
+      {
+        "part": "Spelling and Grammar",
+        "marks": 1
+      }
+    ],
+    "format_marking_rule": "Missing 1 format part drops Format to 0.5 mark; missing 2 or more parts drops Format to 0 marks."
+  },
+  "level_1_weak": {
+    "goal": "Learn the exact format and basic rules so you never lose easy marks.",
+    "quick_overview": "A report is a short, factual account of an event or incident that already happened. To score full marks, stick to past tense, cover Who, What, When, Where, Why, and How, and match either the Newspaper or School Magazine layout.",
+    "format_layouts": [
+      {
+        "sub_type": "Newspaper Report",
+        "in_box": false,
+        "blocks": [
+          {
+            "label": "Headline",
+            "align": "left",
+            "style": "bold",
+            "text": "[Short, Clear Catchy Headline Describing What Happened]"
+          },
+          {
+            "label": "By-line",
+            "align": "left",
+            "style": "normal",
+            "text": "By [Reporter Name], [Designation], [Newspaper Name]"
+          },
+          {
+            "label": "Paragraph 1 (Place, Date and Main Facts)",
+            "align": "left",
+            "style": "normal",
+            "text": "[City], [12 August 2026]: [Answer Who, What, When, Where, and Why in 2-3 clear sentences.]"
+          },
+          {
+            "label": "Paragraph 2 (Details and Quote)",
+            "align": "left",
+            "style": "normal",
+            "text": "[Explain how the event or incident unfolded, who took part, and add 1 short quote from an eyewitness, visitor, or participant.]"
+          },
+          {
+            "label": "Paragraph 3 (Result or Action Taken)",
+            "align": "left",
+            "style": "normal",
+            "text": "[End with the outcome, public impact, or official action taken by authorities or organisers.]"
+          }
+        ],
+        "table": null
+      },
+      {
+        "sub_type": "School Magazine Report",
+        "in_box": false,
+        "blocks": [
+          {
+            "label": "Title",
+            "align": "center",
+            "style": "bold",
+            "text": "[Short Event Title for School Magazine or Newsletter]"
+          },
+          {
+            "label": "By-line",
+            "align": "center",
+            "style": "normal",
+            "text": "By [Student Name], Class XII ([Student Reporter / Student Editor])"
+          },
+          {
+            "label": "Paragraph 1 (Event Opening)",
+            "align": "left",
+            "style": "normal",
+            "text": "[School Name] held [Event Name] on [12 August 2026] at [Venue]. State the purpose and how many students took part."
+          },
+          {
+            "label": "Paragraph 2 (Chief Guest and Highlights)",
+            "align": "left",
+            "style": "normal",
+            "text": "[Name the Chief Guest, key message, and main activities or competitions in order.]"
+          },
+          {
+            "label": "Paragraph 3 (Closing and Impact)",
+            "align": "left",
+            "style": "normal",
+            "text": "[Mention prize distribution, vote of thanks, and how the event helped the school community.]"
+          }
+        ],
+        "table": null
+      }
+    ],
+    "ready_templates": [
+      {
+        "sub_type": "Newspaper Report",
+        "in_box": false,
+        "when_to_use": "Use when the question asks for a report in a local daily, national daily, or neighbourhood newspaper.",
+        "blocks": [
+          {
+            "align": "left",
+            "style": "bold",
+            "text": "[Event or Incident Name] Held at [Place] / Draws Huge Crowd"
+          },
+          {
+            "align": "left",
+            "style": "normal",
+            "text": "By [Name], Staff Reporter, [Newspaper Name]"
+          },
+          {
+            "align": "left",
+            "style": "normal",
+            "text": "[City], [12 August 2026]: [Organiser / Incident] took place at [Venue] on [Day] to [Purpose] / around [Time]. Over [Number] people were present at the spot."
+          },
+          {
+            "align": "left",
+            "style": "normal",
+            "text": "The main highlights included [Activity 1], [Activity 2], and [Activity 3]. '[Insert one short quote from a participant or eyewitness],' said [Name], a [visitor / local resident]."
+          },
+          {
+            "align": "left",
+            "style": "normal",
+            "text": "The [event / rescue] concluded smoothly with [result / action taken by authorities]. Local residents praised the timely effort and hoped for more such steps."
+          }
+        ],
+        "table": null
+      },
+      {
+        "sub_type": "School Magazine Report",
+        "in_box": false,
+        "when_to_use": "Use when the question asks for a report in a school magazine, school weekly, or school newsletter.",
+        "blocks": [
+          {
+            "align": "center",
+            "style": "bold",
+            "text": "[Event Name]: A Memorable Day at [School Name]"
+          },
+          {
+            "align": "center",
+            "style": "normal",
+            "text": "By [Name], Class XII (Student Reporter)"
+          },
+          {
+            "align": "left",
+            "style": "normal",
+            "text": "[School Name] organised [Event Name] on [12 August 2026] in the [school auditorium / playground]. The event aimed to [Purpose]. Around [Number] students from Classes [Range] took part actively."
+          },
+          {
+            "align": "left",
+            "style": "normal",
+            "text": "[Chief Guest Name], [Designation], graced the occasion and inspired students with a short address. Key highlights included [Activity 1], [Activity 2], and [Activity 3], which won loud applause."
+          },
+          {
+            "align": "left",
+            "style": "normal",
+            "text": "The programme ended with prize distribution and a warm vote of thanks by the Principal. The event left a lasting positive impact on the entire school community."
+          }
+        ],
+        "table": null
+      }
+    ],
+    "must_follow_rules": [
+      "Keep the report body strictly between 120 and 150 words across 3 clean paragraphs.",
+      "Always write in past tense and third person; never use 'I', 'me', or personal diary opinions.",
+      "Do NOT draw a box around a report; boxes are only for notices, formal cards, and bio-data.",
+      "Add Place and Date (example: New Delhi, 12 August 2026:) at the start of Paragraph 1 ONLY in a Newspaper Report, not in a School Magazine Report.",
+      "Answer all 6 questions clearly: Who, What, When, Where, Why, and How."
+    ],
+    "level_1_checklist": [
+      "Did I check whether the question asks for a Newspaper Report or a School Magazine Report?",
+      "Did I include a Headline or Title, a By-line, and Place & Date (only for Newspaper)?",
+      "Is every sentence in past tense without using 'I' or putting a box around the answer?"
+    ]
+  },
+  "level_2_moderate": {
+    "goal": "Handle every board question type cleanly and score 90% or more.",
+    "question_types": [
+      {
+        "type_name": "School Event Report",
+        "what_changes": "Cover Annual Day, Science Exhibition, Theme Week, or Campus Inauguration in chronological order. Always include the Chief Guest, key activities, student participation, vote of thanks, and overall school impact.",
+        "example_line": "The programme opened with a welcome address and ended with a warm vote of thanks by the Principal."
+      },
+      {
+        "type_name": "School Match or Contest",
+        "what_changes": "Used for inter-school cricket or football finals, debates, quizzes, and folk dance contests. You must state the participating teams or houses, close scores or standout performers, winners, and prize distribution.",
+        "example_line": "Ratan Public School edged out Wali Public School by 14 runs in a thrilling final over."
+      },
+      {
+        "type_name": "Newspaper Event Report",
+        "what_changes": "Used for public festivals, street theatre, RWA clean-up drives, or NGO camps. Start Paragraph 1 with City and Date, keep the tone crisp and neutral, and add one short quote from a visitor or organiser.",
+        "example_line": "'Selling directly here gave us fair prices and doubled our weekend income,' said Ramesh Verma, a local farmer."
+      },
+      {
+        "type_name": "Newspaper Incident Report",
+        "what_changes": "Used for accidents, fires, or rescue situations. Put the main fact and casualties in the very first sentence, then cover the suspected cause, an eyewitness quote, and the exact action taken by police or officials.",
+        "example_line": "Five fire engines reached the spot within ten minutes, and police sealed the damaged wing for a safety check."
+      }
+    ],
+    "model_answers": [
+      {
+        "model_id": "M1",
+        "sub_type": "School Magazine Report",
+        "source": "pyq",
+        "pyq_ref": "CBSE 2026 Q6(b) Sets 1/1/1-3",
+        "question_prompt": "Your school organised a 'Tastes of India' Week to educate students on the diversity of Indian cuisine. Write a comprehensive report in 120-150 words detailing the activities conducted during the week. Describe the events, participation details, chief guest, and the overall impact of the programme on the school. You are Arti/Aryan, a student of Class XII and the Secretary of the School Magazine Editorial Board. You may organise your report on the basis of Who - What - When - Where - Why - How.",
+        "in_box": false,
+        "body_word_count": 138,
+        "blocks": [
+          {
+            "align": "center",
+            "style": "bold",
+            "text": "A Feast of Cultures: Tastes of India Week"
+          },
+          {
+            "align": "center",
+            "style": "normal",
+            "text": "By Arti, Class XII (Secretary, School Magazine Editorial Board)"
+          },
+          {
+            "align": "left",
+            "style": "normal",
+            "text": "Greenfield Public School held a colourful 'Tastes of India' Week from 10 August 2026 to 14 August 2026 in the school auditorium. The programme aimed to teach students about the rich variety of Indian regional food. Over 400 students from Classes VI to XII took part actively."
+          },
+          {
+            "align": "left",
+            "style": "normal",
+            "text": "Noted chef Ranveer Brar attended the opening day as Chief Guest. In his address, he urged students to value local grains and simple home meals. Each day focused on a different Indian region through food stalls, fireless cooking contests, and recipe quizzes. Students also displayed colourful charts explaining regional spices and the health value of traditional dishes."
+          },
+          {
+            "align": "left",
+            "style": "normal",
+            "text": "The week ended with prize distribution and a warm vote of thanks by the Principal. The event built pride in India's food heritage and inspired students to pick healthy local meals over packaged snacks."
+          }
+        ],
+        "table": null,
+        "marks_earned": [
+          {
+            "part": "Format",
+            "marks": 1,
+            "why": "Includes a centered title and complete student by-line with no newspaper dateline and no box."
+          },
+          {
+            "part": "Organisation of Ideas",
+            "marks": 1,
+            "why": "Flows cleanly across 3 paragraphs from opening details to activities and final closing."
+          },
+          {
+            "part": "Content",
+            "marks": 2,
+            "why": "Covers every prompt cue: 5W1H, participation count, Chief Guest, weekly events, vote of thanks, and impact."
+          },
+          {
+            "part": "Spelling and Grammar",
+            "marks": 1,
+            "why": "Uses accurate past tense, clear third-person tone, and zero spelling or grammar errors."
+          }
+        ]
+      },
+      {
+        "model_id": "M2",
+        "sub_type": "Newspaper Report",
+        "source": "pyq",
+        "pyq_ref": "CBSE 2025 Q6(b) Set 1/2/1",
+        "question_prompt": "You are Suraj, reporter of The Times of India. You are sent to cover the Mango Festival organized at the farmer's market. Write a comprehensive report in 120-150 words detailing the activities at the festival. Include descriptions of the events, participation details, and the overall impact of these activities on the local community. You may organize your report by following Who - What - When - Where - Why - How.",
+        "in_box": false,
+        "body_word_count": 138,
+        "blocks": [
+          {
+            "align": "left",
+            "style": "bold",
+            "text": "Annual Mango Festival Draws Thousands at City Farmer's Market"
+          },
+          {
+            "align": "left",
+            "style": "normal",
+            "text": "By Suraj, Staff Reporter, The Times of India"
+          },
+          {
+            "align": "left",
+            "style": "normal",
+            "text": "Lucknow, 14 June 2026: Over 3,000 visitors crowded the City Farmer's Market yesterday for the annual Mango Festival organised by the Local Growers Association. Held from 9 a.m. to 6 p.m., the festival aimed to promote regional mango varieties and help local farmers sell directly to buyers."
+          },
+          {
+            "align": "left",
+            "style": "normal",
+            "text": "More than 60 orchard owners set up stalls displaying over 40 mango types, including Dasheri, Langra, and Alphonso. Families enjoyed mango tasting counters, a children's painting contest, and live workshops on making mango pickles and juices. A quick mango eating contest drew loud cheers from the crowd. 'Selling directly here gave us fair prices and doubled our weekend income,' said Ramesh Verma, a local farmer."
+          },
+          {
+            "align": "left",
+            "style": "normal",
+            "text": "The festival boosted small farm earnings and created strong ties between city residents and nearby growers. Organisers announced plans to hold a bigger festival next summer."
+          }
+        ],
+        "table": null,
+        "marks_earned": [
+          {
+            "part": "Format",
+            "marks": 1,
+            "why": "Includes a sharp newspaper headline, reporter by-line with newspaper name, and Place and Date dateline."
+          },
+          {
+            "part": "Organisation of Ideas",
+            "marks": 1,
+            "why": "Follows newspaper style cleanly: lead facts first, event details and quote second, community impact last."
+          },
+          {
+            "part": "Content",
+            "marks": 2,
+            "why": "Covers 5W1H, farmer and visitor numbers, specific activities, a realistic quote, and local economic impact."
+          },
+          {
+            "part": "Spelling and Grammar",
+            "marks": 1,
+            "why": "Maintains crisp past tense and objective reporting throughout with zero grammar or spelling slips."
+          }
+        ]
+      },
+      {
+        "model_id": "M3",
+        "sub_type": "Newspaper Report (Incident)",
+        "source": "board_style",
+        "pyq_ref": null,
+        "question_prompt": "A fire broke out in a multi-storey shopping complex in Sector 14, Gurugram, causing heavy damage to three shops before firefighters brought it under control. As Neha Verma, Staff Correspondent of The Daily Chronicle, write a newspaper report in 120-150 words covering the cause, rescue efforts, eyewitness account, and official action taken.",
+        "in_box": false,
+        "body_word_count": 142,
+        "blocks": [
+          {
+            "align": "left",
+            "style": "bold",
+            "text": "Fire Guts Three Shops in Sector 14 Complex; No Casualties"
+          },
+          {
+            "align": "left",
+            "style": "normal",
+            "text": "By Neha Verma, Staff Correspondent, The Daily Chronicle"
+          },
+          {
+            "align": "left",
+            "style": "normal",
+            "text": "Gurugram, 18 November 2026: A major fire broke out at the City Plaza shopping complex in Sector 14 around 11:30 a.m. yesterday, destroying three ground floor shops. Quick rescue work ensured that all shoppers and staff escaped safely with no loss of life."
+          },
+          {
+            "align": "left",
+            "style": "normal",
+            "text": "Initial reports suggest a short circuit in an electrical panel sparked the flames. Five fire engines reached the spot within ten minutes and took nearly two hours to put out the fire. Two shopkeepers received first aid for mild smoke inhalation. 'Thick black smoke filled the corridor within seconds, and security guards guided everyone to the back exit,' said Rohit Kapoor, a visitor who witnessed the blaze."
+          },
+          {
+            "align": "left",
+            "style": "normal",
+            "text": "Local police sealed the damaged wing and stopped entry to the building. The Fire Department has ordered a full safety check of all wiring and fire exits in the market by Friday."
+          }
+        ],
+        "table": null,
+        "marks_earned": [
+          {
+            "part": "Format",
+            "marks": 1,
+            "why": "Includes headline, correspondent by-line with newspaper name, and accurate Place and Date dateline."
+          },
+          {
+            "part": "Organisation of Ideas",
+            "marks": 1,
+            "why": "Places the most urgent facts first, followed by cause, rescue, eyewitness quote, and final official action."
+          },
+          {
+            "part": "Content",
+            "marks": 2,
+            "why": "Covers 5W1H, suspected cause, firefighting response, eyewitness quote, and action taken by authorities."
+          },
+          {
+            "part": "Spelling and Grammar",
+            "marks": 1,
+            "why": "Clear, concise factual sentences in past tense with zero spelling or grammatical errors."
+          }
+        ]
+      }
+    ],
+    "bad_vs_good_example": {
+      "mistake_title": "Missing Format and Diary Tone",
+      "what_went_wrong": "The student skipped the newspaper headline and dateline, wrote in one mixed-up paragraph, used personal opinions like 'I loved it', and mixed up tenses and spellings.",
+      "bad_answer_text": "Report - By Suraj. Yesterday Mango festivel is held in the market and I really loved it. Many peoples comes there and buyed mangoes because they were very tasty. The organisers were happy at the end. In the morning stalls opened and I think everyone should come next year because mangoes are my favourite fruit.",
+      "marks_lost": [
+        "-1 Format: Missing proper newspaper headline and Place and Date dateline.",
+        "-0.5 Organisation of Ideas: Written as one mixed-up paragraph that puts the ending before the morning start.",
+        "-1 Content: Uses personal diary opinions ('I really loved it', 'my favourite fruit') and skips exact date, time, activities, and community impact.",
+        "-0.5 Spelling and Grammar: Mixes present and past tense ('is held', 'comes') and has spelling and grammar errors ('festivel', 'peoples', 'buyed')."
+      ],
+      "score_given": "2/5",
+      "how_to_fix": "Add a bold headline, reporter by-line, and 'City, Date:' dateline, split the facts into 3 ordered paragraphs in past tense, remove 'I', and include real event details plus one short quote."
+    },
+    "common_mistakes": [
+      {
+        "trap_id": "T1",
+        "dont_write": "Writing a report like an article full of advice ('People must save trees to protect our future').",
+        "write_instead": "Report what actually happened at the event ('Over 200 students planted saplings across the campus during Environment Week')."
+      },
+      {
+        "trap_id": "T2",
+        "dont_write": "Using present or future tense ('The Chief Guest arrives at 10 a.m. and will give prizes').",
+        "write_instead": "Use past tense throughout ('The Chief Guest arrived at 10 a.m. and distributed prizes to the winners')."
+      },
+      {
+        "trap_id": "T3",
+        "dont_write": "Forgetting Place and Date in a Newspaper Report, or adding a newspaper dateline to a School Magazine Report.",
+        "write_instead": "Start Paragraph 1 with 'City, 12 August 2026:' only in Newspaper Reports; start directly with the school name in School Magazine Reports."
+      },
+      {
+        "trap_id": "T4",
+        "dont_write": "Using first-person pronouns ('I attended the camp and we had great fun').",
+        "write_instead": "Stick to third-person reporting ('Students attended the camp with great enthusiasm')."
+      },
+      {
+        "trap_id": "T5",
+        "dont_write": "Drawing a box around the report or skipping the reporter's name and role from the question.",
+        "write_instead": "Leave the report unboxed and copy the exact name, role, and newspaper or school name given in the prompt."
+      }
+    ],
+    "level_2_checklist": [
+      "Did I match the exact type asked (School Event, Match/Contest, Newspaper Event, or Incident)?",
+      "Did I include specific numbers, activities, and either a Chief Guest or a short quote?",
+      "Is my report strictly 3 clean paragraphs inside 120-150 words with zero personal 'I' lines?"
+    ]
+  }
+},
+{
+  "schema_version": "writing-1.0",
+  "unit_id": "LUMINA-ENG12-WRITING-07",
+  "batch": {
+    "number": 2,
+    "total": 2,
+    "level": "topper",
+    "is_final": true
+  },
+  "level_3_topper": {
+    "goal": "Polish your flow, use every question hint, and score full marks.",
+    "paragraph_plan": [
+      {
+        "step": "Paragraph 1 (Main Facts and 5W1H)",
+        "what_to_write": "Answer Who, What, When, Where, and Why right away. In a Newspaper Report, start this paragraph with 'City, Date:' (example: New Delhi, 12 August 2026:); in a School Magazine Report, start directly with the school name.",
+        "target_words": "40-45 words"
+      },
+      {
+        "step": "Paragraph 2 (How It Happened and Highlights)",
+        "what_to_write": "Describe the main events, competitions, or rescue steps in clear time order. Add concrete numbers, the Chief Guest's key message for school events, or 1 short quote from a participant or eyewitness for newspaper reports.",
+        "target_words": "55-65 words"
+      },
+      {
+        "step": "Paragraph 3 (Result, Closing, and Impact)",
+        "what_to_write": "Close cleanly with prize distribution and a vote of thanks for a School Magazine Report, or official action taken and public response for a Newspaper Report. Always end by stating the overall impact on students or the community.",
+        "target_words": "25-40 words"
+      }
+    ],
+    "better_lines": [
+      {
+        "basic_line": "Our school did a science exhibition yesterday and many students came.",
+        "better_line": "Greenfield Public School hosted an Inter-School Science Exhibition on 14 October 2026, drawing over 350 students from 12 schools.",
+        "where_to_use": "School Report Opening"
+      },
+      {
+        "basic_line": "The Chief Guest gave a very nice speech to all the students.",
+        "better_line": "Chief Guest Dr. Meera Nair praised the young innovators and urged them to use science to solve everyday local problems.",
+        "where_to_use": "Chief Guest Line"
+      },
+      {
+        "basic_line": "Everyone liked the event and said it was very good.",
+        "better_line": "'The hands-on stalls made complex ideas easy to grasp,' said Rohan Mehta, a Class XI visitor.",
+        "where_to_use": "Participant Quote"
+      },
+      {
+        "basic_line": "The police came and did their job after the fire.",
+        "better_line": "Local police sealed the damaged wing and ordered a full fire-safety check across the market by Friday.",
+        "where_to_use": "Newspaper Action Line"
+      },
+      {
+        "basic_line": "In the end prizes were given and everybody went home happy.",
+        "better_line": "The programme concluded with prize distribution and a warm vote of thanks, leaving students inspired to adopt eco-friendly habits.",
+        "where_to_use": "School Report Closing"
+      }
+    ],
+    "using_question_hints": {
+      "rule": "Most recent CBSE report prompts (2025-2026) explicitly list 'Who - What - When - Where - Why - How' along with cues like participation details, feedback, and overall impact. Tick off every single cue in pencil as you weave it into your 3 paragraphs so the examiner cannot cut a single Content mark.",
+      "quick_example": "Prompt cue (CBSE 2026 Q6b): 'pop-up literature cafe - poetry, flash fiction, themed table discussions - student response - promoting reading culture' -> In your report: 'Students shared original poetry, read flash fiction aloud, and joined lively themed table discussions. Positive student feedback showed that the cafe turned quiet reading into a fun social habit across the school.'"
+    },
+    "which_question_to_pick": {
+      "applicable": true,
+      "paired_option": "Article Writing vs Report Writing",
+      "when_to_pick_this": "Pick Report Writing when you want a safe, structured 5-mark answer without having to build arguments from scratch. If the prompt gives clear event details or 5W1H cues, reporting past facts in 3 neat paragraphs is faster and more predictable than writing an essay-style article.",
+      "when_to_skip_this": "Skip Report Writing if the event or match requires details you feel blank about, while the paired Article Writing topic is a familiar issue (like social media, water crisis, or mental health) with plenty of ready cues."
+    },
+    "level_3_checklist": [
+      "Did I use every single prompt cue, including participation numbers, feedback, and overall impact?",
+      "Did I include at least one concrete detail (a realistic quote, score, or Chief Guest takeaway) instead of vague praise?",
+      "Is my report strictly factual in past tense without slipping into article-style preaching?"
+    ]
+  },
+  "quick_revision": {
+    "format_order": [
+      "1. Headline or Title (left-aligned bold for Newspaper; centered bold for School Magazine)",
+      "2. By-line (By Name, Designation, Newspaper Name OR By Name, Class XII, Student Reporter)",
+      "3. Place and Date at start of Paragraph 1 (ONLY for Newspaper Report, e.g., New Delhi, 12 August 2026:)",
+      "4. Paragraph 1: Main event or incident answering Who, What, When, Where, and Why",
+      "5. Paragraph 2: Event flow, participation count, Chief Guest or main highlights, and 1 short quote",
+      "6. Paragraph 3: Prize distribution and vote of thanks (School) OR action taken and impact (Newspaper)"
+    ],
+    "final_check_before_submitting": [
+      "Did I avoid drawing a box around the report?",
+      "Did I include the Headline or Title and exact By-line name and role from the question?",
+      "Did I add 'City, Date:' ONLY if it is a Newspaper Report (and skip it for School Magazine)?",
+      "Is the entire report written in past tense and third person with zero 'I' or 'my'?",
+      "Is the body strictly inside 120-150 words across 3 clean paragraphs covering all 5W1H cues?"
+    ],
+    "top_3_reminders": [
+      "Report = past facts (what happened); Article = present opinions (what should happen). Never mix the two.",
+      "No box, no 'I' or 'we', and no present tense outside direct quotes.",
+      "Always include one realistic number (students, visitors, or teams) plus a clear ending on impact or official action."
+    ]
+  },
+  "qa_audit": {
+    "qa_status": "verified",
+    "rubric_marks_match_total": true,
+    "all_model_word_counts_checked": true,
+    "all_board_types_covered": true,
+    "simple_language_and_headings_verified": true,
+    "bad_example_deductions_accurate": true,
+    "audit_notes": "Verified against uploaded 2022-2026 CBSE Class 12 Section B PYQ files (including 2025-2026 5W1H report prompts). Rubric matches official 2026-27 5-mark split (Format 1, Organisation of Ideas 1, Content 2, Spelling and Grammar 1). Model answer body word counts verified manually: M1 (School Magazine, 2026 PYQ) = 138 words, M2 (Newspaper Event, 2025 PYQ) = 138 words, M3 (Newspaper Incident, board style) = 142 words. Covers both Newspaper and School Magazine layouts, matches 2026-27 date style, uses plain headings and simple everyday English throughout, and applies accurate rubric deductions in the bad example."
+  }
+}]

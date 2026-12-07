@@ -1,0 +1,88 @@
+/* ==========================================================================
+   GRAPH LAB EXTENSIONS — Scoped under .dv
+   Uses exact tokens from ../derivations/derivations.css
+   ========================================================================== */
+
+/* Subtle coordinate grid on graph figure canvas */
+.dv .gl-canvas-grid {
+  background-image:
+    linear-gradient(to right, rgba(20, 24, 28, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(20, 24, 28, 0.04) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.dv .dv-figure.is-ink .gl-canvas-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* Interactive tab pill bar with horizontal scroll on mobile */
+.dv .gl-pillbar {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 4px;
+  border-radius: 14px;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.dv .gl-pillbar::-webkit-scrollbar {
+  display: none;
+}
+
+.dv .gl-pilltab {
+  position: relative;
+  z-index: 1;
+  height: 36px;
+  padding: 0 0.95rem;
+  border-radius: 10px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--ink-3);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color 0.2s var(--ease);
+  flex-shrink: 0;
+}
+.dv .gl-pilltab:hover {
+  color: var(--ink-2);
+}
+.dv .gl-pilltab[aria-selected='true'] {
+  color: var(--ink);
+}
+
+/* Sketch recall blur on graph canvas */
+.dv .gl-plot-covered svg,
+.dv .gl-plot-covered img {
+  filter: blur(16px) opacity(0.22) !important;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* Axis comparison cards */
+.dv .gl-axis-badge {
+  min-width: 44px;
+  height: 44px;
+  padding: 0 0.75rem;
+  border-radius: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-line);
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
+.dv .gl-axis-badge.is-sky {
+  background: var(--sky-soft);
+  border-color: var(--sky-line);
+  color: var(--sky);
+}
