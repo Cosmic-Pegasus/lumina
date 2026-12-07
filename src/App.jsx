@@ -29,6 +29,7 @@ import { ThemeProvider } from './context/ThemeContext';
 import ScrollToTop from './components/ScrollToTop';
 import SearchModal from './components/SearchModal';
 import Navbar from './components/Navbar';
+import PageTransition from './components/PageTransition';
 
 function App() {
   // Smooth scrolling via Lenis
@@ -56,6 +57,7 @@ function App() {
         <ScrollToTop />
         <SearchModal />
         <Navbar />
+        <PageTransition>
         <Routes>
           <Route path="/" element={<LandingPage />} />
           {/* Direct Lumina Physics Adaptive Progression System (Chapter 2: CH_02) */}
@@ -95,6 +97,7 @@ function App() {
           {/* Creator Profile */}
           <Route path="/creator" element={<CreatorPage />} />
         </Routes>
+        </PageTransition>
       </Router>
     </ThemeProvider>
   );

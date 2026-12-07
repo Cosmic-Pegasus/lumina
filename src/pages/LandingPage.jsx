@@ -12,12 +12,14 @@ import {
   FlaskConical,
   Sigma,
   Activity,
-  CheckCircle2,
   ChevronRight,
-  Layers,
 } from 'lucide-react';
 import { chapters } from '../data/mockData';
 import { ALL_WRITING_UNITS } from '../components/WritingV2/writingV2Utils';
+import Heatwave from '../components/Heatwave';
+import WarpText from '../components/WarpText';
+import RotatingText from '../components/RotatingText';
+import LaserFlow from '../components/LaserFlow';
 
 const QUICK_CHIPS = [
   { label: 'Notice Writing', to: '/subjects/english/writing/notice' },
@@ -84,205 +86,13 @@ const UPCOMING_SUBJECTS = [
   },
 ];
 
-const HeroPreviewWidget = () => {
-  const [tab, setTab] = useState('writing');
-
-  return (
-    <div
-      data-ui="true"
-      className="bg-[#1a1815] border border-[#2c2720] rounded-2xl p-5 sm:p-6"
-    >
-      {/* Interactive Mode Switcher */}
-      <div className="flex items-center justify-between gap-2 pb-4 mb-4 border-b border-[#24201b]">
-        <div className="flex items-center gap-1 bg-[#131210] border border-[#26221c] rounded-lg p-1">
-          {[
-            { id: 'writing', label: 'Writing Box' },
-            { id: 'levels', label: '3-Level Path' },
-            { id: 'practice', label: 'PYQ Drills' },
-          ].map((item) => (
-            <button
-              key={item.id}
-              type="button"
-              onClick={() => setTab(item.id)}
-              className={`px-2.5 py-1 rounded-md text-xs font-medium transition-colors cursor-pointer ${
-                tab === item.id
-                  ? 'bg-[#26221d] text-[#dfa44d] border border-[#dfa44d]/30'
-                  : 'text-[#a69e90] hover:text-[#ece7dd] border border-transparent'
-              }`}
-            >
-              {item.label}
-            </button>
-          ))}
-        </div>
-
-        <span className="text-[11px] font-mono text-[#928b7f] hidden sm:inline">
-          Preview
-        </span>
-      </div>
-
-      {/* Live Preview Panel */}
-      <AnimatePresence mode="wait">
-        {tab === 'writing' && (
-          <motion.div
-            key="writing"
-            initial={{ opacity: 0, y: 6 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -6 }}
-            transition={{ duration: 0.18 }}
-          >
-            <div className="flex items-center justify-between text-xs mb-2.5">
-              <span className="text-[#dfa44d] font-medium">Notice Writing · Q3</span>
-              <span className="font-mono text-[#5ec293]">52 words · 4/4 Model</span>
-            </div>
-            <div className="bg-[#faf7f0] text-[#1c1917] rounded-xl p-3 border border-[#d6cfc2]">
-              <div
-                className="border-2 border-[#2b2722] p-3.5 text-xs space-y-1.5"
-                style={{ fontFamily: "'Lora', Georgia, serif" }}
-              >
-                <div className="text-center font-bold uppercase tracking-wider">
-                  MYSTIC FALLS HIGH SCHOOL
-                </div>
-                <div className="text-center font-bold tracking-widest">NOTICE</div>
-                <div className="text-left text-[11px] text-[#57524b]">10 August 2026</div>
-                <div className="text-center font-semibold">
-                  Workshop on Financial Literacy
-                </div>
-                <p className="text-[11.5px] leading-relaxed pt-1">
-                  Students of Classes XI and XII are informed that the school is organising a workshop on 18 August 2026 in the Auditorium...
-                </p>
-              </div>
-            </div>
-            <div className="mt-3.5 flex items-center justify-between text-xs">
-              <span className="text-[#a69e90]">Live template fill & box anatomy</span>
-              <Link
-                to="/subjects/english/writing/notice"
-                className="inline-flex items-center gap-1 font-medium text-[#dfa44d] hover:underline"
-              >
-                <span>Open Format</span>
-                <ArrowRight size={12} />
-              </Link>
-            </div>
-          </motion.div>
-        )}
-
-        {tab === 'levels' && (
-          <motion.div
-            key="levels"
-            initial={{ opacity: 0, y: 6 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -6 }}
-            transition={{ duration: 0.18 }}
-            className="space-y-2.5"
-          >
-            {[
-              {
-                lvl: 'Level 1 · Starter',
-                scope: 'Format, core story & must-know rules',
-                status: 'Unlocked',
-                accent: true,
-              },
-              {
-                lvl: 'Level 2 · Standard',
-                scope: 'Includes L1 + PYQ models & score clinic',
-                status: 'Unlocks next',
-                accent: false,
-              },
-              {
-                lvl: 'Level 3 · Topper',
-                scope: 'Complete path + phrasing & topper checks',
-                status: 'Mastery tier',
-                accent: false,
-              },
-            ].map((row) => (
-              <div
-                key={row.lvl}
-                className={`p-3 rounded-xl border ${
-                  row.accent
-                    ? 'bg-[#221e17] border-[#dfa44d]/35'
-                    : 'bg-[#131210] border-[#26221c]'
-                } flex items-center justify-between gap-3`}
-              >
-                <div>
-                  <div className="text-sm font-medium text-[#ece7dd]">{row.lvl}</div>
-                  <div className="text-xs text-[#a69e90] mt-0.5">{row.scope}</div>
-                </div>
-                <span
-                  className={`text-[11px] font-mono px-2 py-0.5 rounded-md ${
-                    row.accent
-                      ? 'bg-[#dfa44d]/15 text-[#dfa44d]'
-                      : 'bg-[#1b1917] text-[#928b7f]'
-                  }`}
-                >
-                  {row.status}
-                </span>
-              </div>
-            ))}
-            <div className="pt-1 flex items-center justify-between text-xs">
-              <span className="text-[#a69e90]">Focus on one step at a time</span>
-              <Link
-                to="/subjects/english/literature"
-                className="inline-flex items-center gap-1 font-medium text-[#dfa44d] hover:underline"
-              >
-                <span>Open Literature</span>
-                <ArrowRight size={12} />
-              </Link>
-            </div>
-          </motion.div>
-        )}
-
-        {tab === 'practice' && (
-          <motion.div
-            key="practice"
-            initial={{ opacity: 0, y: 6 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -6 }}
-            transition={{ duration: 0.18 }}
-            className="space-y-3"
-          >
-            <div className="p-3.5 rounded-xl bg-[#131210] border border-[#26221c]">
-              <div className="flex items-center justify-between text-xs mb-1.5">
-                <span className="font-mono text-[#dfa44d]">CBSE 2026–27 Sets</span>
-                <span className="text-[#5ec293] font-medium">Instant Feedback</span>
-              </div>
-              <p className="text-sm text-[#ece7dd]">
-                Practice format MCQs, spot real mark-losing mistakes, draft within word limits, and compare with 4/4 & 5/5 answers.
-              </p>
-            </div>
-            <div className="grid grid-cols-2 gap-2.5 text-xs">
-              <div className="p-3 rounded-xl bg-[#131210] border border-[#26221c]">
-                <CheckCircle2 size={14} className="text-[#5ec293] mb-1.5" />
-                <div className="font-medium text-[#ece7dd]">Spot the Slip</div>
-                <div className="text-[#a69e90] mt-0.5">Catch -0.5 deductions</div>
-              </div>
-              <div className="p-3 rounded-xl bg-[#131210] border border-[#26221c]">
-                <Layers size={14} className="text-[#dfa44d] mb-1.5" />
-                <div className="font-medium text-[#ece7dd]">Rubric Check</div>
-                <div className="text-[#a69e90] mt-0.5">Verify Format & Content</div>
-              </div>
-            </div>
-            <div className="pt-0.5 flex items-center justify-between text-xs">
-              <span className="text-[#a69e90]">Available across Writing & Chapters</span>
-              <Link
-                to="/subjects/english/writing/notice/practice"
-                className="inline-flex items-center gap-1 font-medium text-[#dfa44d] hover:underline"
-              >
-                <span>Try Notice Practice</span>
-                <ArrowRight size={12} />
-              </Link>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </div>
-  );
-};
-
 export default function LandingPage() {
   const navigate = useNavigate();
   const [heroQuery, setHeroQuery] = useState('');
   const [searchFocused, setSearchFocused] = useState(false);
   const [lockedNoteId, setLockedNoteId] = useState(null);
   const searchWrapRef = useRef(null);
+  const roadmapSurfaceRef = useRef(null);
 
   useEffect(() => {
     const handleClickOutside = (e) => {
@@ -366,176 +176,216 @@ export default function LandingPage() {
 
   return (
     <div className="min-h-screen bg-[#131210] text-[#ece7dd] font-sans">
-      {/* ─── Hero Section ─── */}
-      <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-14 sm:pt-14 sm:pb-16 border-b border-[#24201b]">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-          {/* Left: Core Message + Search Bar */}
-          <div className="lg:col-span-7">
-            <motion.div
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+      {/* ─── Centered Hero Section with Subtle Warm Heatwave Backdrop ─── */}
+      <section className="relative overflow-hidden border-b border-[#24201b]">
+        <div className="absolute inset-0 pointer-events-none" aria-hidden="true">
+          <Heatwave
+            colors={['#1f1a13', '#523a1d', '#9c6a26', '#dfa44d', '#f5dca8']}
+            backgroundColor="transparent"
+            source="bottom"
+            spacing={0.95}
+            spread={1.45}
+            stretch={1.15}
+            sharpness={1.05}
+            heat={1.05}
+            fill={0.22}
+            haze={0.28}
+            shimmer={0.18}
+            speed={0.65}
+            grain={0.14}
+            fade={0.48}
+            opacity={0.56}
+            mouseInteraction={true}
+            mouseStrength={0.9}
+            clickWave={true}
+          />
+          <div className="absolute inset-0 bg-[#131210]/30" />
+        </div>
+
+        <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-20 pb-14 sm:pt-16 sm:pb-16 text-center">
+          <span className="inline-flex items-center gap-2 text-xs font-medium text-[#dfa44d] bg-[#dfa44d]/10 border border-[#dfa44d]/25 px-3 py-1 rounded-md mb-2">
+            CBSE Class 12 · English Core (301) Now Live
+          </span>
+
+          {/* Centered Glass-Warp Main Hero Heading */}
+          <h1
+            aria-label="Master Class 12th English"
+            className="max-w-3xl mx-auto mb-2"
+          >
+            <WarpText
+              text={'Master Class\n12th English'}
+              color="#ece7dd"
+              fontFamily="'Lora', Georgia, serif"
+              fontSize="clamp(2.4rem, 5.8vw, 4.5rem)"
+              fontWeight={600}
+              letterSpacing="-0.025em"
+              lineHeight={1.06}
+              warpStrength={0.055}
+              warpScale={1.6}
+              speed={0.5}
+              lens="bulge"
+              pointerInfluence={0.42}
+              pointerStrength={0.34}
+              refraction={0.014}
+              chromatic={0.22}
+              idleDrift={0.22}
+              ripple
+              clickRipple
+              intro
+              style={{ minHeight: '116px', height: 'clamp(116px, 15vw, 176px)' }}
+            />
+          </h1>
+
+          <motion.div
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+          >
+            <div
+              className="text-xl sm:text-2xl lg:text-[28px] font-normal text-[#ece7dd] tracking-tight leading-[1.2] mb-5 flex justify-center"
+              style={{ fontFamily: "'Lora', Georgia, serif" }}
             >
-              <span className="inline-flex items-center gap-2 text-xs font-medium text-[#dfa44d] bg-[#dfa44d]/10 border border-[#dfa44d]/25 px-3 py-1 rounded-md mb-5">
-                CBSE Class 12 · English Core (301) Now Live
-              </span>
+              <RotatingText
+                texts={['with calm clarity', 'Writing Skills', 'Literature', 'Reading & PYQs']}
+                effect="slide"
+                direction="up"
+                highlight={true}
+                highlightColor="#dfa44d"
+                staggerFrom="last"
+                staggerDuration={0.02}
+                splitLevelClassName="overflow-hidden pb-0.5"
+                rotationInterval={2400}
+                mainClassName="font-medium rounded-lg"
+              />
+            </div>
 
-              <h1
-                className="text-4xl sm:text-5xl lg:text-[52px] font-normal text-[#ece7dd] tracking-tight leading-[1.12] mb-4"
-                style={{ fontFamily: "'Lora', Georgia, serif" }}
+           
+          </motion.div>
+
+          {/* Centered Hero Search Bar */}
+          <div ref={searchWrapRef} className="relative max-w-xl mx-auto mb-5 text-left">
+            <form
+              onSubmit={handleHeroSearchSubmit}
+              className={`flex items-center gap-3 h-12 sm:h-13 px-4 rounded-xl bg-[#1a1815] border transition-colors ${
+                searchFocused ? 'border-[#dfa44d]' : 'border-[#2e2922] hover:border-[#3f382e]'
+              }`}
+            >
+              <Search size={18} className="text-[#dfa44d] shrink-0" />
+              <input
+                type="text"
+                value={heroQuery}
+                onFocus={() => setSearchFocused(true)}
+                onChange={(e) => {
+                  setHeroQuery(e.target.value);
+                  setSearchFocused(true);
+                }}
+                placeholder="Search Notice Writing, Invitations, Keeping Quiet..."
+                aria-label="Search English chapters and writing formats"
+                className="flex-1 min-w-0 bg-transparent border-none outline-none text-sm sm:text-[15px] text-[#ece7dd] placeholder:text-[#7f786d]"
+              />
+              <button
+                type="submit"
+                className="h-8 px-3 rounded-lg bg-[#26221d] hover:bg-[#302b24] border border-[#363028] text-xs font-medium text-[#ece7dd] transition-colors shrink-0 cursor-pointer"
               >
-                Master Class 12 English, with calm clarity.
-              </h1>
+                Search
+              </button>
+            </form>
 
-              <p className="text-base sm:text-lg text-[#a69e90] leading-relaxed max-w-xl mb-7">
-                Three progressive levels, interactive CBSE writing boxes, and solved board PYQs—built for focused revision on desktop and phone.
-              </p>
-            </motion.div>
-
-            {/* Hero Search Bar */}
-            <div ref={searchWrapRef} className="relative max-w-xl mb-5">
-              <form
-                onSubmit={handleHeroSearchSubmit}
-                className={`flex items-center gap-3 h-12 sm:h-13 px-4 rounded-xl bg-[#1a1815] border transition-colors ${
-                  searchFocused ? 'border-[#dfa44d]' : 'border-[#2e2922] hover:border-[#3f382e]'
-                }`}
-              >
-                <Search size={18} className="text-[#dfa44d] shrink-0" />
-                <input
-                  type="text"
-                  value={heroQuery}
-                  onFocus={() => setSearchFocused(true)}
-                  onChange={(e) => {
-                    setHeroQuery(e.target.value);
-                    setSearchFocused(true);
-                  }}
-                  placeholder="Search Notice Writing, Invitations, Keeping Quiet..."
-                  aria-label="Search English chapters and writing formats"
-                  className="flex-1 min-w-0 bg-transparent border-none outline-none text-sm sm:text-[15px] text-[#ece7dd] placeholder:text-[#7f786d]"
-                />
-                <button
-                  type="submit"
-                  className="h-8 px-3 rounded-lg bg-[#26221d] hover:bg-[#302b24] border border-[#363028] text-xs font-medium text-[#ece7dd] transition-colors shrink-0 cursor-pointer"
+            {/* Live Search Results Dropdown */}
+            <AnimatePresence>
+              {searchFocused && heroQuery.trim() && (
+                <motion.div
+                  initial={{ opacity: 0, y: 6 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: 4 }}
+                  transition={{ duration: 0.14 }}
+                  className="absolute left-0 right-0 top-[calc(100%+8px)] z-40 rounded-xl bg-[#1a1815] border border-[#2e2922] shadow-2xl overflow-hidden p-1.5"
                 >
-                  Search
-                </button>
-              </form>
-
-              {/* Live Search Results Dropdown */}
-              <AnimatePresence>
-                {searchFocused && heroQuery.trim() && (
-                  <motion.div
-                    initial={{ opacity: 0, y: 6 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: 4 }}
-                    transition={{ duration: 0.14 }}
-                    className="absolute left-0 right-0 top-[calc(100%+8px)] z-40 rounded-xl bg-[#1a1815] border border-[#2e2922] shadow-2xl overflow-hidden p-1.5"
-                  >
-                    {matches.length > 0 ? (
-                      matches.map((item) =>
-                        item.locked ? (
-                          <div
-                            key={item.id}
-                            className="flex items-center justify-between px-3 py-2.5 rounded-lg opacity-65 text-left"
-                          >
-                            <div>
-                              <div className="text-sm font-medium text-[#ece7dd]">{item.title}</div>
-                              <div className="text-xs text-[#928b7f]">{item.meta}</div>
-                            </div>
-                            <span className="text-[11px] font-medium px-2 py-0.5 rounded bg-[#131210] border border-[#2a2620] text-[#968f83]">
-                              Coming Soon
-                            </span>
+                  {matches.length > 0 ? (
+                    matches.map((item) =>
+                      item.locked ? (
+                        <div
+                          key={item.id}
+                          className="flex items-center justify-between px-3 py-2.5 rounded-lg opacity-65 text-left"
+                        >
+                          <div>
+                            <div className="text-sm font-medium text-[#ece7dd]">{item.title}</div>
+                            <div className="text-xs text-[#928b7f]">{item.meta}</div>
                           </div>
-                        ) : (
-                          <Link
-                            key={item.id}
-                            to={item.to}
-                            onClick={() => setSearchFocused(false)}
-                            className="flex items-center justify-between px-3 py-2.5 rounded-lg hover:bg-[#24201b] transition-colors"
-                          >
-                            <div className="min-w-0">
-                              <div className="text-sm font-medium text-[#ece7dd] truncate">{item.title}</div>
-                              <div className="text-xs text-[#a69e90] truncate">{item.meta}</div>
-                            </div>
-                            <ChevronRight size={15} className="text-[#dfa44d] shrink-0" />
-                          </Link>
-                        )
+                          <span className="text-[11px] font-medium px-2 py-0.5 rounded bg-[#131210] border border-[#2a2620] text-[#968f83]">
+                            Coming Soon
+                          </span>
+                        </div>
+                      ) : (
+                        <Link
+                          key={item.id}
+                          to={item.to}
+                          onClick={() => setSearchFocused(false)}
+                          className="flex items-center justify-between px-3 py-2.5 rounded-lg hover:bg-[#24201b] transition-colors"
+                        >
+                          <div className="min-w-0">
+                            <div className="text-sm font-medium text-[#ece7dd] truncate">{item.title}</div>
+                            <div className="text-xs text-[#a69e90] truncate">{item.meta}</div>
+                          </div>
+                          <ChevronRight size={15} className="text-[#dfa44d] shrink-0" />
+                        </Link>
                       )
-                    ) : (
-                      <div className="px-3 py-4 text-sm text-[#928b7f] text-center">
-                        No English chapters or formats matched "{heroQuery}"
-                      </div>
-                    )}
-                  </motion.div>
-                )}
-              </AnimatePresence>
-            </div>
-
-            {/* Quick Jump Chips */}
-            <div className="flex flex-wrap items-center gap-2 mb-7">
-              <span className="text-xs text-[#928b7f]">Quick open:</span>
-              {QUICK_CHIPS.map((chip) => (
-                <Link
-                  key={chip.to}
-                  to={chip.to}
-                  className="text-xs px-2.5 py-1 rounded-md bg-[#1a1815] hover:bg-[#221f1b] border border-[#2a2620] hover:border-[#dfa44d]/40 text-[#b8b0a3] hover:text-[#ece7dd] transition-colors"
-                >
-                  {chip.label}
-                </Link>
-              ))}
-            </div>
-
-            {/* Primary CTAs */}
-            <div className="flex flex-wrap items-center gap-3">
-              <Link
-                to="/subjects/english/dashboard"
-                className="inline-flex items-center gap-2 h-11 px-5 rounded-xl bg-[#dfa44d] hover:bg-[#e7b261] text-[#17120b] text-sm font-semibold transition-colors"
-              >
-                <span>Open English Hub</span>
-                <ArrowRight size={16} />
-              </Link>
-
-              <Link
-                to="/subjects/english/writing"
-                className="inline-flex items-center gap-2 h-11 px-5 rounded-xl bg-[#1a1815] hover:bg-[#221f1b] border border-[#2c2720] text-sm font-medium text-[#ece7dd] transition-colors"
-              >
-                <PenTool size={15} className="text-[#dfa44d]" />
-                <span>Writing Skills</span>
-              </Link>
-            </div>
+                    )
+                  ) : (
+                    <div className="px-3 py-4 text-sm text-[#928b7f] text-center">
+                      No English chapters or formats matched "{heroQuery}"
+                    </div>
+                  )}
+                </motion.div>
+              )}
+            </AnimatePresence>
           </div>
 
-          {/* Right: Interactive Preview Widget */}
-          <motion.div
-            initial={{ opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.4, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
-            className="lg:col-span-5"
-          >
-            <HeroPreviewWidget />
-          </motion.div>
+          {/* Centered Quick Jump Chips */}
+          <div className="flex flex-wrap items-center justify-center gap-2 mb-7">
+            <span className="text-xs text-[#928b7f]">Quick open:</span>
+            {QUICK_CHIPS.map((chip) => (
+              <Link
+                key={chip.to}
+                to={chip.to}
+                className="text-xs px-2.5 py-1 rounded-md bg-[#1a1815] hover:bg-[#221f1b] border border-[#2a2620] hover:border-[#dfa44d]/40 text-[#b8b0a3] hover:text-[#ece7dd] transition-colors"
+              >
+                {chip.label}
+              </Link>
+            ))}
+          </div>
+
+          {/* Centered Primary CTAs */}
+          <div className="flex flex-wrap items-center justify-center gap-3">
+            <Link
+              to="/subjects/english/dashboard"
+              className="inline-flex items-center gap-2 h-11 px-5 rounded-xl bg-[#dfa44d] hover:bg-[#e7b261] text-[#17120b] text-sm font-semibold transition-colors"
+            >
+              <span>Open English Hub</span>
+              <ArrowRight size={16} />
+            </Link>
+
+            <Link
+              to="/subjects/english/writing"
+              className="inline-flex items-center gap-2 h-11 px-5 rounded-xl bg-[#1a1815] hover:bg-[#221f1b] border border-[#2c2720] text-sm font-medium text-[#ece7dd] transition-colors"
+            >
+              <PenTool size={15} className="text-[#dfa44d]" />
+              <span>Writing Skills</span>
+            </Link>
+          </div>
         </div>
       </section>
 
       {/* ─── Band 2: Inside the English Section ─── */}
       <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-14 border-b border-[#24201b]">
-        <div className="flex items-end justify-between gap-4 mb-6 flex-wrap">
-          <div>
-            <p className="text-xs font-medium text-[#dfa44d] mb-1">Included in English</p>
-            <h2
-              className="text-2xl sm:text-3xl font-normal text-[#ece7dd] tracking-tight"
-              style={{ fontFamily: "'Lora', Georgia, serif" }}
-            >
-              Three focused sections, built for 80/80
-            </h2>
-          </div>
-          <Link
-            to="/subjects/english/dashboard"
-            className="inline-flex items-center gap-1.5 text-sm font-medium text-[#a69e90] hover:text-[#dfa44d] transition-colors"
+        <div className="text-center max-w-2xl mx-auto mb-8">
+          <p className="text-xs font-medium text-[#dfa44d] mb-1">Included in English</p>
+          <h2
+            className="text-2xl sm:text-3xl font-normal text-[#ece7dd] tracking-tight"
+            style={{ fontFamily: "'Lora', Georgia, serif" }}
           >
-            <span>All English Modules</span>
-            <ArrowRight size={14} />
-          </Link>
+            Three focused sections, built for 80/80
+          </h2>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -568,79 +418,107 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* ─── Band 3: Subject Status (English Active + 4 Coming Soon) ─── */}
-      <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-14">
-        <div className="mb-6">
-          <p className="text-xs font-medium text-[#a69e90] mb-1">Subject Roadmap</p>
-          <h2
-            className="text-2xl font-normal text-[#ece7dd] tracking-tight"
-            style={{ fontFamily: "'Lora', Georgia, serif" }}
-          >
-            Active & upcoming subjects
-          </h2>
+      {/* ─── Band 3: Subject Status with LaserFlow Backdrop ─── */}
+      <section className="relative overflow-hidden">
+        <div className="absolute inset-0 pointer-events-none" aria-hidden="true">
+          <LaserFlow
+            surfaceRef={roadmapSurfaceRef}
+            beamPosition={0.5}
+            color="#dfa44d"
+            intensity={1.05}
+            beamWidth={1.15}
+            flare={1.1}
+            spread={1.5}
+            spill={0.65}
+            fog={0.14}
+            dust={0.9}
+            streaks={0.95}
+            dots={0.5}
+            pulse={0.9}
+            speed={0.8}
+            mouseInteraction={true}
+            intro={false}
+          />
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5">
-          {/* Active Subject */}
-          <Link
-            to="/subjects/english/dashboard"
-            className="bg-[#1b1917] hover:bg-[#211e1a] border border-[#dfa44d]/45 rounded-xl p-4 flex flex-col justify-between gap-4 transition-colors"
+        <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-32 pb-14 sm:pt-40 sm:pb-16">
+          <div
+            ref={roadmapSurfaceRef}
+            className="rounded-2xl bg-[#161412]/95 border border-[#2c2720] p-6 sm:p-8"
           >
-            <div className="flex items-center justify-between">
-              <div className="w-9 h-9 rounded-lg bg-[#dfa44d]/15 border border-[#dfa44d]/30 flex items-center justify-center text-[#dfa44d]">
-                <BookOpen size={17} />
-              </div>
-              <span className="text-[11px] font-medium px-2 py-0.5 rounded bg-[#dfa44d]/15 text-[#dfa44d]">
-                Active
-              </span>
-            </div>
-            <div>
-              <div className="text-base font-medium text-[#ece7dd]">English</div>
-              <div className="text-xs text-[#a69e90] mt-0.5">Full notes & PYQs live</div>
-            </div>
-          </Link>
-
-          {/* 4 Locked Coming Soon Subjects */}
-          {UPCOMING_SUBJECTS.map((subj) => {
-            const Icon = subj.icon;
-            const isClicked = lockedNoteId === subj.id;
-            return (
-              <motion.button
-                key={subj.id}
-                type="button"
-                aria-disabled="true"
-                onClick={() => {
-                  setLockedNoteId(subj.id);
-                  setTimeout(() => setLockedNoteId((curr) => (curr === subj.id ? null : curr)), 1600);
-                }}
-                animate={isClicked ? { x: [0, -4, 4, -2, 0] } : { x: 0 }}
-                transition={{ duration: 0.28 }}
-                className="text-left bg-[#161412] border border-[#24201b] rounded-xl p-4 flex flex-col justify-between gap-4 opacity-75 cursor-not-allowed"
+            <div className="text-center max-w-2xl mx-auto mb-8">
+              <p className="text-xs font-medium text-[#dfa44d] mb-1">Subject Roadmap</p>
+              <h2
+                className="text-2xl sm:text-3xl font-normal text-[#ece7dd] tracking-tight"
+                style={{ fontFamily: "'Lora', Georgia, serif" }}
               >
-                <div className="flex items-center justify-between w-full">
-                  <div className="w-9 h-9 rounded-lg bg-[#1d1b18] border border-[#2a2620] flex items-center justify-center text-[#928b7f]">
-                    <Icon size={17} />
+                Active & upcoming subjects
+              </h2>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5">
+              {/* Active Subject */}
+              <Link
+                to="/subjects/english/dashboard"
+                className="bg-[#1b1917] hover:bg-[#211e1a] border border-[#dfa44d]/45 rounded-xl p-4 flex flex-col justify-between gap-4 transition-colors"
+              >
+                <div className="flex items-center justify-between">
+                  <div className="w-9 h-9 rounded-lg bg-[#dfa44d]/15 border border-[#dfa44d]/30 flex items-center justify-center text-[#dfa44d]">
+                    <BookOpen size={17} />
                   </div>
-                  <span className="inline-flex items-center gap-1 text-[11px] font-medium px-2 py-0.5 rounded bg-[#1d1b18] border border-[#2a2620] text-[#928b7f]">
-                    <Lock size={10} />
-                    <span>Coming Soon</span>
+                  <span className="text-[11px] font-medium px-2 py-0.5 rounded bg-[#dfa44d]/15 text-[#dfa44d]">
+                    Active
                   </span>
                 </div>
                 <div>
-                  <div className="text-base font-medium text-[#ece7dd]">{subj.name}</div>
-                  <div className="text-xs text-[#928b7f] mt-0.5">
-                    {isClicked ? 'Locked · In preparation' : subj.note}
-                  </div>
+                  <div className="text-base font-medium text-[#ece7dd]">English</div>
+                  <div className="text-xs text-[#a69e90] mt-0.5">Full notes & PYQs live</div>
                 </div>
-              </motion.button>
-            );
-          })}
+              </Link>
+
+              {/* 4 Locked Coming Soon Subjects */}
+              {UPCOMING_SUBJECTS.map((subj) => {
+                const Icon = subj.icon;
+                const isClicked = lockedNoteId === subj.id;
+                return (
+                  <motion.button
+                    key={subj.id}
+                    type="button"
+                    aria-disabled="true"
+                    onClick={() => {
+                      setLockedNoteId(subj.id);
+                      setTimeout(() => setLockedNoteId((curr) => (curr === subj.id ? null : curr)), 1600);
+                    }}
+                    animate={isClicked ? { x: [0, -4, 4, -2, 0] } : { x: 0 }}
+                    transition={{ duration: 0.28 }}
+                    className="text-left bg-[#131210] border border-[#24201b] rounded-xl p-4 flex flex-col justify-between gap-4 opacity-75 cursor-not-allowed"
+                  >
+                    <div className="flex items-center justify-between w-full">
+                      <div className="w-9 h-9 rounded-lg bg-[#1d1b18] border border-[#2a2620] flex items-center justify-center text-[#928b7f]">
+                        <Icon size={17} />
+                      </div>
+                      <span className="inline-flex items-center gap-1 text-[11px] font-medium px-2 py-0.5 rounded bg-[#1d1b18] border border-[#2a2620] text-[#928b7f]">
+                        <Lock size={10} />
+                        <span>Coming Soon</span>
+                      </span>
+                    </div>
+                    <div>
+                      <div className="text-base font-medium text-[#ece7dd]">{subj.name}</div>
+                      <div className="text-xs text-[#928b7f] mt-0.5">
+                        {isClicked ? 'Locked · In preparation' : subj.note}
+                      </div>
+                    </div>
+                  </motion.button>
+                );
+              })}
+            </div>
+          </div>
         </div>
       </section>
 
       {/* ─── Compact Footer ─── */}
       <footer className="border-t border-[#24201b]">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-[#928b7f]">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#928b7f]">
           <div className="flex items-center gap-2">
             <span className="font-medium text-[#ece7dd]">Lumina</span>
             <span>·</span>

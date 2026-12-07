@@ -2,6 +2,7 @@ import React from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, BookOpen, Feather, FileText, PenTool } from 'lucide-react';
 import EnglishMobileNav from '../components/EnglishV2/components/EnglishMobileNav';
+import ColorBends from '../components/ColorBends';
 
 const EnglishDashboard = () => {
   const navigate = useNavigate();
@@ -48,8 +49,27 @@ const EnglishDashboard = () => {
   ];
 
   return (
-    <div className="min-h-screen bg-[#131210] text-[#ece7dd] font-sans pb-24 md:pb-16">
-      <div className="max-w-5xl mx-auto px-4 sm:px-8 pt-6">
+    <div className="min-h-screen relative overflow-hidden bg-[#131210] text-[#ece7dd] font-sans pb-24 md:pb-16">
+      {/* Subtle ColorBends Backdrop */}
+      <div className="fixed inset-0 pointer-events-none z-0 bg-[#131210]" aria-hidden="true">
+        <ColorBends
+          colors={['#dfa44d', '#8c5e24', '#3d3020']}
+          rotation={90}
+          speed={0.18}
+          scale={1.1}
+          frequency={1}
+          warpStrength={1}
+          mouseInfluence={0.8}
+          noise={0.08}
+          parallax={0.4}
+          iterations={1}
+          intensity={0.38}
+          bandWidth={5}
+          transparent
+        />
+      </div>
+
+      <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-8 pt-6">
         {/* Quiet top bar */}
         <header className="flex items-center justify-between gap-4 pb-6 border-b border-[#24201b]">
           <Link
@@ -101,7 +121,7 @@ const EnglishDashboard = () => {
                 navigate(`/subjects/${subjectId}/literature`);
               }
             }}
-            className="w-full text-left bg-[#1a1815] hover:bg-[#1f1c18] border border-[#2a2620] hover:border-[#dfa44d]/40 rounded-xl p-6 sm:p-8 transition-colors cursor-pointer"
+            className="w-full text-left bg-[#1a1815]/90 hover:bg-[#1f1c18]/95 border border-[#2a2620] hover:border-[#dfa44d]/40 rounded-xl p-6 sm:p-8 transition-colors cursor-pointer"
           >
             <div className="flex items-start justify-between gap-4 mb-5">
               <div className="flex items-center gap-3">
@@ -161,7 +181,7 @@ const EnglishDashboard = () => {
                   key={mod.id}
                   type="button"
                   onClick={() => navigate(mod.path)}
-                  className="text-left bg-[#1a1815] hover:bg-[#1f1c18] border border-[#2a2620] hover:border-[#dfa44d]/40 rounded-xl p-6 transition-colors flex flex-col justify-between gap-5 cursor-pointer"
+                  className="text-left bg-[#1a1815]/90 hover:bg-[#1f1c18]/95 border border-[#2a2620] hover:border-[#dfa44d]/40 rounded-xl p-6 transition-colors flex flex-col justify-between gap-5 cursor-pointer"
                 >
                   <div className="flex items-start justify-between gap-4 w-full">
                     <div className="w-10 h-10 rounded-lg bg-[#221f1b] border border-[#2e2922] flex items-center justify-center text-[#a69e90]">

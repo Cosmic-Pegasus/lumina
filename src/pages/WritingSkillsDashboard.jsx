@@ -13,6 +13,7 @@ import {
   Send,
 } from 'lucide-react';
 import EnglishMobileNav from '../components/EnglishV2/components/EnglishMobileNav';
+import Prism from '../components/Prism';
 
 const WritingSkillsDashboard = () => {
   const navigate = useNavigate();
@@ -88,7 +89,7 @@ const WritingSkillsDashboard = () => {
       <button
         type="button"
         onClick={() => navigate(`${base}/${skill.id}`)}
-        className="text-left bg-[#1a1815] hover:bg-[#1f1c18] border border-[#2a2620] hover:border-[#dfa44d]/40 rounded-xl p-5 transition-colors flex flex-col justify-between gap-4 cursor-pointer"
+        className="text-left bg-[#1a1815]/90 hover:bg-[#1f1c18]/95 border border-[#2a2620] hover:border-[#dfa44d]/40 rounded-xl p-5 transition-colors flex flex-col justify-between gap-4 cursor-pointer"
       >
         <div className="flex items-start justify-between gap-3 w-full">
           <div className="w-10 h-10 rounded-lg bg-[#221f1b] border border-[#2e2922] flex items-center justify-center text-[#dfa44d]">
@@ -113,8 +114,27 @@ const WritingSkillsDashboard = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#131210] text-[#ece7dd] font-sans pb-24 md:pb-16">
-      <div className="max-w-5xl mx-auto px-4 sm:px-8 pt-6">
+    <div className="min-h-screen relative overflow-hidden bg-[#131210] text-[#ece7dd] font-sans pb-24 md:pb-16">
+      {/* Subtle Prism Backdrop */}
+      <div className="fixed inset-0 pointer-events-none z-0 bg-[#131210]" aria-hidden="true">
+        <Prism
+          animationType="rotate"
+          colors={['#dfa44d', '#b87d32', '#6b4f26', '#ece7dd']}
+          timeScale={0.28}
+          height={3.6}
+          baseWidth={5.2}
+          scale={3.4}
+          colorFrequency={1}
+          glow={0.42}
+          saturation={1.15}
+          noise={0.04}
+          hoverStrength={1.5}
+          resolution={0.5}
+          intro={false}
+        />
+      </div>
+
+      <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-8 pt-6">
         {/* Top bar */}
         <header className="flex items-center justify-between gap-4 pb-5 border-b border-[#24201b]">
           <Link
@@ -128,7 +148,7 @@ const WritingSkillsDashboard = () => {
           <button
             type="button"
             onClick={() => navigate(`${base}/instructions`)}
-            className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[#1a1815] hover:bg-[#221f1b] border border-[#2a2620] text-xs font-medium text-[#ece7dd] transition-colors"
+            className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[#1a1815]/90 hover:bg-[#221f1b] border border-[#2a2620] text-xs font-medium text-[#ece7dd] transition-colors"
           >
             <BookOpen size={14} strokeWidth={1.6} className="text-[#dfa44d]" />
             <span>Format Blueprint</span>

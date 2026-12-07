@@ -9,6 +9,8 @@ import {
     Info 
 } from 'lucide-react';
 import EnglishMobileNav from '../components/EnglishV2/components/EnglishMobileNav';
+import GradualBlur from '../components/GradualBlur';
+import Prism from '../components/Prism';
 import { subjects, chapters } from '../data/mockData';
 import { chapterFileMap, loadChapterContent } from '../utils/contentLoader';
 
@@ -176,6 +178,27 @@ function ChapterSelectionPage() {
 
     return (
         <div className={`min-h-screen relative overflow-hidden font-sans ${isEnglish ? 'bg-[#131210] text-[#ece7dd] pb-24 md:pb-16' : 'bg-[#090807] text-stone-200 selection:bg-rose-500/30'}`}>
+            {/* Subtle Prism Backdrop (English view) */}
+            {isEnglish && (
+                <div className="fixed inset-0 pointer-events-none z-0 bg-[#131210]" aria-hidden="true">
+                    <Prism
+                        animationType="rotate"
+                        colors={['#dfa44d', '#b87d32', '#6b4f26', '#ece7dd']}
+                        timeScale={0.28}
+                        height={3.6}
+                        baseWidth={5.2}
+                        scale={3.4}
+                        colorFrequency={1}
+                        glow={0.42}
+                        saturation={1.15}
+                        noise={0.04}
+                        hoverStrength={1.5}
+                        resolution={0.5}
+                        intro={false}
+                    />
+                </div>
+            )}
+
             {/* Ambient Background Glows (non-English only) */}
             {!isEnglish && (
                 <div className="absolute inset-0 pointer-events-none">
@@ -266,7 +289,7 @@ function ChapterSelectionPage() {
             {/* English Filter Controls Section */}
             {isEnglish && (
                 <section className="relative z-10 container-app max-w-5xl mx-auto mb-6">
-                    <div className="bg-[#1a1815] border border-[#2a2620] rounded-xl p-4 sm:p-5 space-y-4">
+                    <div className="bg-[#1a1815]/90 border border-[#2a2620] rounded-xl p-4 sm:p-5 space-y-4">
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 items-start">
                             {/* Filter Group 1: Book Selection */}
                             <div className="space-y-2">
@@ -415,7 +438,7 @@ function ChapterSelectionPage() {
                                     <Link
                                         key={chapter.id}
                                         to={`/subjects/english/chapters/${chapter.id}/notes`}
-                                        className="group block bg-[#1a1815] hover:bg-[#1f1c18] border border-[#2a2620] hover:border-[#dfa44d]/40 rounded-xl px-4 py-4 sm:px-5 sm:py-4 transition-colors"
+                                        className="group block bg-[#1a1815]/90 hover:bg-[#1f1c18]/95 border border-[#2a2620] hover:border-[#dfa44d]/40 rounded-xl px-4 py-4 sm:px-5 sm:py-4 transition-colors"
                                     >
                                         <div className="flex items-center justify-between gap-4">
                                             <div className="flex items-center gap-3.5 flex-1 min-w-0">
@@ -549,6 +572,20 @@ function ChapterSelectionPage() {
                     </div>
                 )}
             </main>
+            {isEnglish && !loading && filteredChapters.length > 0 && (
+                <GradualBlur
+                    target="page"
+                    position="bottom"
+                    height="6.5rem"
+                    strength={1.75}
+                    layers={6}
+                    curve="bezier"
+                    exponential
+                    tint="rgba(19, 18, 16, 0.85)"
+                    autoHide
+                    zIndex={30}
+                />
+            )}
             {isEnglish && <EnglishMobileNav />}
         </div>
     );
