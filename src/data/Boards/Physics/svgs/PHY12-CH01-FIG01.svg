@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="100%" role="img" aria-label="Coulomb&#39;s law in vector form showing outward repulsion for like charges and inward attraction for unlike charges along the line joining them">
+  <defs>
+    <style>
+      .bg { fill: var(--lumina-svg-bg, #1B1917); }
+      .divider { stroke: var(--lumina-svg-border, #2A2622); stroke-width: 1; fill: none; }
+      .ink { stroke: var(--lumina-svg-ink, #ECE7DD); fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+      .vec-hat { stroke: var(--lumina-svg-ink, #ECE7DD); fill: none; stroke-width: 1.15; stroke-linecap: round; stroke-linejoin: round; }
+      .field { stroke: var(--lumina-svg-field, #D6A65C); fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+      .force { stroke: var(--lumina-svg-force, #5EC293); fill: none; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+      .guide { stroke: var(--lumina-svg-guide, #968F83); fill: none; stroke-width: 1.2; stroke-dasharray: 5 4; stroke-linecap: round; }
+      .gauss { stroke: var(--lumina-svg-gauss, #C9974C); fill: none; stroke-width: 1.5; stroke-dasharray: 6 4; stroke-linecap: round; }
+      .ray { stroke: var(--lumina-svg-field, #D6A65C); fill: none; stroke-width: 1.7; stroke-linecap: round; }
+      .virtual { stroke: var(--lumina-svg-field, #D6A65C); fill: none; stroke-width: 1.4; stroke-dasharray: 5 4; stroke-linecap: round; }
+      .pos { fill: var(--lumina-svg-pos, #D9777F); }
+      .neg { fill: var(--lumina-svg-neg, #6B9EC9); }
+      .metal { fill: var(--lumina-svg-metal, #24211E); stroke: var(--lumina-svg-guide, #968F83); stroke-width: 1.5; }
+      .pill { fill: var(--lumina-svg-bg, #1B1917); }
+      .title { fill: var(--lumina-svg-ink, #ECE7DD); font-family: 'Lora', Georgia, serif; font-size: 17px; font-weight: 600; }
+      .subhead { fill: var(--lumina-svg-ink, #ECE7DD); font-family: 'Plus Jakarta Sans', system-ui, sans-serif; font-size: 13px; font-weight: 600; }
+      .label { fill: var(--lumina-svg-ink, #ECE7DD); font-family: 'Plus Jakarta Sans', system-ui, sans-serif; font-size: 12.5px; font-weight: 500; }
+      .math { fill: var(--lumina-svg-ink, #ECE7DD); font-family: 'Lora', Georgia, serif; font-size: 14px; font-style: italic; font-weight: 600; }
+      .sub { font-size: 10px; font-style: normal; }
+      .muted { fill: var(--lumina-svg-muted, #968F83); font-family: 'Plus Jakarta Sans', system-ui, sans-serif; font-size: 11.5px; font-weight: 500; }
+      .charge-txt { fill: #FFFFFF; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; font-size: 13px; font-weight: 700; text-anchor: middle; dominant-baseline: central; }
+    </style>
+    <marker id="ch01-fig01-arr-field" viewBox="0 0 8 8" refX="6.5" refY="4" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 1 1.5 L 6.5 4 L 1 6.5" fill="none" stroke="var(--lumina-svg-field, #D6A65C)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+    </marker>
+    <marker id="ch01-fig01-arr-force" viewBox="0 0 8 8" refX="6.5" refY="4" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 1 1.5 L 6.5 4 L 1 6.5" fill="none" stroke="var(--lumina-svg-force, #5EC293)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+    </marker>
+  </defs>
+
+  <rect class="bg" x="0" y="0" width="640" height="360" rx="10" />
+
+  
+  <text class="title" x="28" y="34">Coulomb’s Law in Vector Form</text>
+
+  
+  <text class="subhead" x="40" y="70">Like Charges (q<tspan dy="3" class="sub">1</tspan><tspan dy="-3">q</tspan><tspan dy="3" class="sub">2</tspan><tspan dy="-3"> &gt; 0)</tspan></text>
+  <text class="muted" x="600" y="70" text-anchor="end">Repulsion · F<tspan dy="3" class="sub">12</tspan><tspan dy="-3"> = −F</tspan><tspan dy="3" class="sub">21</tspan></text>
+
+  
+  <line class="guide" x1="193" y1="128" x2="447" y2="128" />
+
+  
+  <line class="field" x1="285" y1="108" x2="355" y2="108" marker-end="url(#ch01-fig01-arr-field)" />
+  <text class="math" x="320" y="94" text-anchor="middle">r̂<tspan dy="4" class="sub">21</tspan></text>
+
+  
+  <text class="math" x="320" y="148" text-anchor="middle">r</text>
+
+  
+  <line class="force" x1="167" y1="128" x2="77" y2="128" marker-end="url(#ch01-fig01-arr-force)" />
+  <path class="vec-hat" d="M 113 96 L 123 96 M 120.5 94 L 123.5 96 L 120.5 98" />
+  <text class="math" x="112" y="110">F<tspan dy="4" class="sub">12</tspan></text>
+
+  
+  <line class="force" x1="473" y1="128" x2="563" y2="128" marker-end="url(#ch01-fig01-arr-force)" />
+  <path class="vec-hat" d="M 509 96 L 519 96 M 516.5 94 L 519.5 96 L 516.5 98" />
+  <text class="math" x="508" y="110">F<tspan dy="4" class="sub">21</tspan></text>
+
+  
+  <circle class="pos" cx="180" cy="128" r="13" />
+  <text class="charge-txt" x="180" y="128">+</text>
+  <text class="math" x="180" y="162" text-anchor="middle">q<tspan dy="4" class="sub">1</tspan></text>
+
+  <circle class="pos" cx="460" cy="128" r="13" />
+  <text class="charge-txt" x="460" y="128">+</text>
+  <text class="math" x="460" y="162" text-anchor="middle">q<tspan dy="4" class="sub">2</tspan></text>
+
+  
+  <line class="divider" x1="36" y1="196" x2="604" y2="196" />
+
+  
+  <text class="subhead" x="40" y="224">Unlike Charges (q<tspan dy="3" class="sub">1</tspan><tspan dy="-3">q</tspan><tspan dy="3" class="sub">2</tspan><tspan dy="-3"> &lt; 0)</tspan></text>
+  <text class="muted" x="600" y="224" text-anchor="end">Attraction · F<tspan dy="3" class="sub">12</tspan><tspan dy="-3"> = −F</tspan><tspan dy="3" class="sub">21</tspan></text>
+
+  
+  <line class="guide" x1="193" y1="282" x2="447" y2="282" />
+
+  
+  <line class="field" x1="285" y1="260" x2="355" y2="260" marker-end="url(#ch01-fig01-arr-field)" />
+  <text class="math" x="320" y="246" text-anchor="middle">r̂<tspan dy="4" class="sub">21</tspan></text>
+
+  
+  <text class="math" x="320" y="302" text-anchor="middle">r</text>
+
+  
+  <line class="force" x1="193" y1="282" x2="283" y2="282" marker-end="url(#ch01-fig01-arr-force)" />
+  <path class="vec-hat" d="M 229 250 L 239 250 M 236.5 248 L 239.5 250 L 236.5 252" />
+  <text class="math" x="228" y="264">F<tspan dy="4" class="sub">12</tspan></text>
+
+  
+  <line class="force" x1="447" y1="282" x2="357" y2="282" marker-end="url(#ch01-fig01-arr-force)" />
+  <path class="vec-hat" d="M 393 250 L 403 250 M 400.5 248 L 403.5 250 L 400.5 252" />
+  <text class="math" x="392" y="264">F<tspan dy="4" class="sub">21</tspan></text>
+
+  
+  <circle class="pos" cx="180" cy="282" r="13" />
+  <text class="charge-txt" x="180" y="282">+</text>
+  <text class="math" x="180" y="316" text-anchor="middle">q<tspan dy="4" class="sub">1</tspan></text>
+
+  <circle class="neg" cx="460" cy="282" r="13" />
+  <text class="charge-txt" x="460" y="282">−</text>
+  <text class="math" x="460" y="316" text-anchor="middle">q<tspan dy="4" class="sub">2</tspan></text>
+</svg>

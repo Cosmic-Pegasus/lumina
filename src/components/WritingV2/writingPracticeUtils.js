@@ -154,6 +154,8 @@ export function loadPracticeState(key) {
       completed: Array.isArray(p.completed) ? p.completed : [],
       mcqAnswers: p.mcqAnswers || {},
       activeIndex: typeof p.activeIndex === 'number' ? p.activeIndex : 0,
+      tier: ['weak', 'moderate', 'topper'].includes(p.tier) ? p.tier : null,
+      revealed: p.revealed && typeof p.revealed === 'object' ? p.revealed : {},
     };
   } catch {
     return { completed: [], mcqAnswers: {}, activeIndex: 0 };

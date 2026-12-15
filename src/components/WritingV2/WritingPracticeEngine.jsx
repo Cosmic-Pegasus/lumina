@@ -1,102 +1,84 @@
-import React, { useState, useEffect, useMemo } from 'react';
+import React, { useState, useEffect, useMemo, useRef, useCallback } from 'react';
 import { Link, useParams, useNavigate } from 'react-router-dom';
-import {
-  ArrowLeft,
-  BookOpen,
-  Check,
-  ChevronDown,
-  ChevronLeft,
-  ChevronRight,
-  ListChecks,
-  Moon,
-  PenTool,
-  Sun,
-  X,
-} from 'lucide-react';
-import {
-  loadWritingPracticeUnit,
-  buildPracticeQueue,
-  loadPracticeState,
-  savePracticeState,
-} from './writingPracticeUtils';
+import { ArrowLeft, BookOpen, PenTool, Sun, Moon } from 'lucide-react';
+import { loadWritingPracticeUnit, buildPracticeQueue, loadPracticeState, savePracticeState } from './writingPracticeUtils';
 import { recordLastActivity } from '../../utils/resumeActivity';
-import LevelUnlockOverlay from '../EnglishV2/components/LevelUnlockOverlay';
+import CalmShell from '../EnglishV2/calm/CalmShell';
+import CalmLevelPicker from '../EnglishV2/calm/CalmLevelPicker';
+import { StepTransition, CalmStepHeader, CalmActionBar } from '../EnglishV2/calm/CalmStep';
+import { stripLevelPrefix, formatMinutes, pickCheer } from '../EnglishV2/calmPath';
 import McqDrillCard from './practice/McqDrillCard';
 import MistakeSpotCard from './practice/MistakeSpotCard';
 import PyqPracticeCard from './practice/PyqPracticeCard';
+import '../EnglishV2/englishV2.css';
+import '../EnglishV2/calmPath.css';
+import '../EnglishV2/calmPractice.css';
 import './writingV2.css';
+import './writingCalm.css';
 
-function PracticeTaskList({ groups, tasks, activeIndex, completedSet, onSelect, onAfterSelect }) {
-  const [openGroups, setOpenGroups] = useState(() =>
-    groups.reduce((acc, g) => ({ ...acc, [g.title]: true }), {})
-  );
+const TIER_ORDER = ['weak', 'moderate', 'topper'];
+const TIER_COPY = {
+  weak: { name: 'Foundation', promise: 'Quick format checks, then past-paper questions with a plan to lean on.' },
+  moderate: { name: 'Board-Ready', promise: 'Spot the mistake, then real board questions on your own.' },
+  topper: { name: 'Topper', promise: 'Tricky past-paper twists, with the traps and topper tips.' },
+};
 
-  useEffect(() => {
-    setOpenGroups((prev) => {
-      const next = { ...prev };
-      groups.forEach((g) => {
-        if (next[g.title] === undefined) next[g.title] = true;
-      });
-      return next;
+const STAGE_NAME = {
+  'mcq-1': 'Quick checks',
+  'pyq-1': 'Guided past papers',
+  'mistake-2': 'Spot the mistake',
+  'pyq-2': 'Board past papers',
+  'pyq-3': 'Topper challenge',
+};
+
+function taskMinutes(t) {
+  if (t.kind === 'mcq') return 1;
+  if (t.kind === 'mistake') return 2;
+  return t.level === 1 ? 6 : t.level === 2 ? 7 : 8;
+}
+
+function taskCopy(t) {
+  if (t.kind === 'mcq') return { title: 'Quick check', sub: 'Pick one. You will see why straight away.', unit: 'Question' };
+  if (t.kind === 'mistake') return { title: 'Spot the mistake', sub: 'Read it like an examiner. Then see what went wrong.', unit: 'Snippet' };
+  if (t.variant === 'guided')
+    return { title: t.item?.sub_type || 'Past-paper question', sub: 'Plan it, write it, then compare with a full-mark answer.', unit: 'Question' };
+  if (t.variant === 'topper')
+    return { title: t.item?.sub_type || 'Topper question', sub: 'There is a twist in this one. Read the question twice.', unit: 'Question' };
+  return { title: t.item?.sub_type || 'Board question', sub: 'Write it on your own, then mark yourself honestly.', unit: 'Question' };
+}
+
+/** Builds the calm path (stages + tasks) for one tier: Level 1, 1–2 or 1–3. */
+function buildCalmPracticePath(queue, tierLevel) {
+  const tasks = queue.tasks
+    .map((t, i) => ({ ...t, index: i }))
+    .filter((t) => t.level <= tierLevel)
+    .map((t) => {
+      const sid = `${t.kind}-${t.level}`;
+      return {
+        ...t,
+        levelNum: t.level,
+        stageId: sid,
+        stageLabel: `Level ${t.level} · ${STAGE_NAME[sid] || 'Practice'}`,
+        shortTitle: t.kind === 'mcq' ? t.label : t.item?.sub_type || t.label,
+      };
     });
-  }, [groups]);
-
-  return (
-    <div className="wr2-stage-list">
-      {groups.map((grp) => {
-        const isOpen = !!openGroups[grp.title];
-        const doneCount = grp.taskIndices.filter((i) => completedSet.has(tasks[i]?.id)).length;
-        return (
-          <div key={grp.title} className="wr2-stage-group">
-            <button
-              type="button"
-              className="wr2-stage-head"
-              onClick={() => setOpenGroups((p) => ({ ...p, [grp.title]: !p[grp.title] }))}
-            >
-              <span className="wr2-stage-chevron">
-                {isOpen ? <ChevronDown size={14} /> : <ChevronRight size={14} />}
-              </span>
-              <span className="wr2-stage-name">{grp.title}</span>
-              <span className="wr2-stage-ratio wr2-mono">
-                {doneCount}/{grp.taskIndices.length}
-              </span>
-            </button>
-
-            {isOpen && (
-              <div className="wr2-stage-items">
-                {grp.taskIndices.map((idx) => {
-                  const t = tasks[idx];
-                  const active = idx === activeIndex;
-                  const done = completedSet.has(t.id);
-                  return (
-                    <button
-                      key={t.id}
-                      type="button"
-                      className={`wr2-step-link ${active ? 'is-active' : ''} ${done ? 'is-done' : ''}`}
-                      onClick={() => {
-                        onSelect(idx);
-                        if (onAfterSelect) onAfterSelect();
-                      }}
-                    >
-                      <span className="wr2-step-dot">
-                        {done ? <Check size={11} strokeWidth={2.5} /> : <span className="wr2-mono">{idx + 1}</span>}
-                      </span>
-                      <span className="wr2-step-name">{t.label}</span>
-                    </button>
-                  );
-                })}
-              </div>
-            )}
-          </div>
-        );
-      })}
-    </div>
-  );
+  const stages = [];
+  const map = new Map();
+  tasks.forEach((t) => {
+    if (!map.has(t.stageId)) {
+      const s = { id: t.stageId, levelNum: t.levelNum, label: t.stageLabel, tasks: [] };
+      map.set(t.stageId, s);
+      stages.push(s);
+    }
+    map.get(t.stageId).tasks.push(t);
+  });
+  return { tasks, stages };
 }
 
 export default function WritingPracticeEngine() {
   const { skillId } = useParams();
   const navigate = useNavigate();
+  const studyUrl = `/subjects/english/writing/${skillId}`;
 
   const [loadState, setLoadState] = useState({ loading: true, status: 'loading', data: null });
   const [theme, setTheme] = useState(() => {
@@ -107,93 +89,52 @@ export default function WritingPracticeEngine() {
     }
   });
   const [practiceState, setPracticeState] = useState(() => loadPracticeState(skillId));
-  const [levelFilter, setLevelFilter] = useState('all'); // 'all' | 1 | 2 | 3
-  const [mobileSheetOpen, setMobileSheetOpen] = useState(false);
+  const [stepsOpen, setStepsOpen] = useState(false);
   const [unlockEvent, setUnlockEvent] = useState(null);
+  const [toast, setToast] = useState(null);
+  const welcomedRef = useRef(false);
 
   useEffect(() => {
     let cancelled = false;
     setLoadState({ loading: true, status: 'loading', data: null });
-    setLevelFilter('all');
     setPracticeState(loadPracticeState(skillId));
-
+    welcomedRef.current = false;
     loadWritingPracticeUnit(skillId).then((res) => {
-      if (cancelled) return;
-      setLoadState({ loading: false, status: res.status, data: res.data });
+      if (!cancelled) setLoadState({ loading: false, status: res.status, data: res.data });
     });
-
     return () => {
       cancelled = true;
     };
   }, [skillId]);
 
   const queue = useMemo(() => buildPracticeQueue(loadState.data), [loadState.data]);
-
-  const filteredIndices = useMemo(() => {
-    if (levelFilter === 'all') return queue.tasks.map((_, i) => i);
-    return queue.tasks
-      .map((t, i) => (t.level === levelFilter ? i : -1))
-      .filter((i) => i !== -1);
-  }, [queue.tasks, levelFilter]);
-
-  const safeIndex = useMemo(() => {
-    if (!queue.tasks.length) return 0;
-    const raw = practiceState.activeIndex || 0;
-    if (filteredIndices.includes(raw)) return raw;
-    return filteredIndices[0] ?? 0;
-  }, [queue.tasks.length, practiceState.activeIndex, filteredIndices]);
-
-  const currentTask = queue.tasks[safeIndex];
-  const studyUrl = `/subjects/english/writing/${skillId}`;
+  const tier = practiceState.tier;
+  const tierLevel = tier ? TIER_ORDER.indexOf(tier) + 1 : 1;
+  const path = useMemo(() => buildCalmPracticePath(queue, tierLevel), [queue, tierLevel]);
+  const posRaw = path.tasks.findIndex((t) => t.index === (practiceState.activeIndex || 0));
+  const pos = posRaw >= 0 ? posRaw : 0;
+  const currentTask = path.tasks[pos];
+  const completed = practiceState.completed || [];
+  const revealedMap = practiceState.revealed || {};
 
   useEffect(() => {
-    if (!loadState.data?.meta?.unit_title || queue.tasks.length === 0) return;
+    if (!loadState.data?.meta?.unit_title || !path.tasks.length) return;
     recordLastActivity({
       path: `/subjects/english/writing/${skillId}/practice`,
       title: loadState.data.meta.unit_title,
       section: 'Writing Practice',
-      detail: `Task ${Math.max(1, filteredIndices.indexOf(safeIndex) + 1)} of ${filteredIndices.length}`,
+      detail: tier ? `Level ${tierLevel} · Task ${pos + 1} of ${path.tasks.length}` : 'Writing Practice',
     });
-  }, [loadState.data, skillId, queue.tasks.length, filteredIndices, safeIndex]);
+  }, [loadState.data, skillId, tier, tierLevel, pos, path.tasks.length]);
 
-  const maybeCelebrateLevelUnlock = (prevCompletedList, nextCompletedList) => {
-    const prevSet = new Set(prevCompletedList || []);
-    const nextSet = new Set(nextCompletedList || []);
-    const checkTier = (lvl, nextLvl, tierLabel, subtitle) => {
-      if (!queue.availableLevels.includes(nextLvl)) return false;
-      const lvlTasks = queue.tasks.filter((t) => t.level === lvl);
-      if (!lvlTasks.length) return false;
-      const wasDone = lvlTasks.every((t) => prevSet.has(t.id));
-      const nowDone = lvlTasks.every((t) => nextSet.has(t.id));
-      if (!wasDone && nowDone) {
-        setUnlockEvent({
-          id: Date.now(),
-          levelNum: nextLvl,
-          title: `Level ${nextLvl} Unlocked`,
-          tierLabel,
-          subtitle,
-          mode: 'practice',
-        });
-        return true;
-      }
-      return false;
-    };
-    if (
-      !checkTier(
-        1,
-        2,
-        'Level 2 · Standard Practice',
-        'All Level 1 drills completed — board PYQ & format analysis tasks are now ready.'
-      )
-    ) {
-      checkTier(
-        2,
-        3,
-        'Level 3 · Topper Practice',
-        'All Level 2 drills completed — full topper exam simulation tasks are now ready.'
-      );
-    }
-  };
+  useEffect(() => {
+    if (welcomedRef.current || !tier || !currentTask || completed.length === 0) return;
+    welcomedRef.current = true;
+    setToast({ id: 'welcome', kind: 'welcome', title: 'Welcome back', detail: 'Picking up where you left off.', duration: 2800 });
+  }, [tier, currentTask, completed.length]);
+
+  const dismissToast = useCallback(() => setToast(null), []);
+  const dismissUnlock = useCallback(() => setUnlockEvent(null), []);
 
   const updatePracticeState = (updater) => {
     setPracticeState((prev) => {
@@ -215,85 +156,37 @@ export default function WritingPracticeEngine() {
     });
   };
 
-  const handleMarkDone = (taskId, forceDone = false) => {
-    updatePracticeState((prev) => {
-      const prevList = prev.completed || [];
-      const set = new Set(prevList);
-      if (forceDone) set.add(taskId);
-      else if (set.has(taskId)) set.delete(taskId);
-      else set.add(taskId);
-      const nextList = Array.from(set);
-      maybeCelebrateLevelUnlock(prevList, nextList);
-      return { ...prev, completed: nextList };
-    });
-  };
-
-  const handleSelectMcqChoice = (taskId, choiceKey) => {
-    updatePracticeState((prev) => {
-      const prevList = prev.completed || [];
-      const nextAnswers = { ...(prev.mcqAnswers || {}) };
-      const set = new Set(prevList);
-      if (choiceKey == null) {
-        delete nextAnswers[taskId];
-      } else {
-        nextAnswers[taskId] = choiceKey;
-        set.add(taskId);
-      }
-      const nextList = Array.from(set);
-      maybeCelebrateLevelUnlock(prevList, nextList);
-      return { ...prev, mcqAnswers: nextAnswers, completed: nextList };
-    });
-  };
-
-  const handleSelectIndex = (idx) => {
-    updatePracticeState((prev) => ({ ...prev, activeIndex: idx }));
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
-
-  const currentFilteredPos = filteredIndices.indexOf(safeIndex);
-  const hasPrev = currentFilteredPos > 0;
-  const hasNext = currentFilteredPos >= 0 && currentFilteredPos < filteredIndices.length - 1;
-
-  const handlePrev = () => {
-    if (hasPrev) handleSelectIndex(filteredIndices[currentFilteredPos - 1]);
-  };
-
-  const handleNext = () => {
-    if (hasNext) handleSelectIndex(filteredIndices[currentFilteredPos + 1]);
-  };
-
   const isPaper = theme === 'paper';
-  const rootClass = `wr2-root ${isPaper ? 'is-paper' : ''}`;
+  const scrollTop = () => window.scrollTo({ top: 0, behavior: 'smooth' });
 
+  /* ── Loading / not added yet ──────────────────────────────────────── */
   if (loadState.loading) {
     return (
-      <div className={`${rootClass} is-onboard`} style={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-        <div style={{ color: 'var(--muted)', fontSize: 14 }}>Loading practice questions…</div>
+      <div className={`ev2-root ev2-calm is-zen ${isPaper ? 'is-paper' : ''}`} style={{ display: 'block' }}>
+        <div className="ev2-prac-empty">
+          <p>Getting your practice ready…</p>
+        </div>
       </div>
     );
   }
 
   if (loadState.status !== 'ready' || !loadState.data || queue.tasks.length === 0) {
     return (
-      <div className={`${rootClass} is-onboard`}>
-        <div className="wr2-onboard-wrap">
-          <header className="wr2-onboard-top">
-            <Link to={studyUrl} className="wr2-back-link">
-              <ArrowLeft size={15} />
-              <span>Back to Study Guide</span>
+      <div className={`ev2-root ev2-calm is-zen ${isPaper ? 'is-paper' : ''}`} style={{ display: 'block' }}>
+        <div className="ev2-onboard-wrap ev2-onboard-calm">
+          <div className="ev2-onboard-top">
+            <Link to={studyUrl} className="ev2-back">
+              <ArrowLeft size={14} />
+              <span>Study guide</span>
             </Link>
-          </header>
-          <div className="wr2-card" style={{ marginTop: 40, textAlign: 'center', padding: 36 }}>
-            <PenTool size={24} style={{ color: 'var(--accent)', margin: '0 auto 12px' }} />
-            <h1 className="wr2-step-title" style={{ marginBottom: 8 }}>
-              Practice Set Coming Soon
-            </h1>
-            <p className="wr2-helper-line" style={{ maxWidth: 460, margin: '0 auto 20px' }}>
-              Practice drills and PYQs for this writing unit have not been added yet. Review the step-by-step study format while we prepare them.
-            </p>
-            <button type="button" className="wr2-primary-btn" onClick={() => navigate(studyUrl)}>
-              <BookOpen size={15} />
-              <span>Open Study Guide</span>
+          </div>
+          <div className="ev2-prac-empty">
+            <PenTool size={26} style={{ color: 'var(--accent)' }} />
+            <h1>Practice is on its way</h1>
+            <p>Questions for this writing skill haven’t been added yet. The study guide already has the format, a ready template and full-mark answers, which is everything you need for now.</p>
+            <button type="button" className="ev2-practice-btn" onClick={() => navigate(studyUrl)}>
+              <BookOpen size={14} />
+              <span>Open the study guide</span>
             </button>
           </div>
         </div>
@@ -302,254 +195,234 @@ export default function WritingPracticeEngine() {
   }
 
   const { meta } = loadState.data;
-  const completedSet = new Set(practiceState.completed || []);
-  const doneCount = queue.tasks.filter((t) => completedSet.has(t.id)).length;
-  const pct = Math.round((doneCount / queue.tasks.length) * 100);
+
+  const setTier = (tid) => {
+    updatePracticeState((prev) => {
+      const lvl = TIER_ORDER.indexOf(tid) + 1;
+      const p = buildCalmPracticePath(queue, lvl);
+      const stillIn = p.tasks.some((t) => t.index === prev.activeIndex);
+      const firstOpen = p.tasks.find((t) => !(prev.completed || []).includes(t.id));
+      return { ...prev, tier: tid, activeIndex: stillIn && prev.tier ? prev.activeIndex : (firstOpen || p.tasks[0])?.index ?? 0 };
+    });
+    welcomedRef.current = true;
+    scrollTop();
+  };
+
+  /* ── Level picker ─────────────────────────────────────────────────── */
+  if (!tier) {
+    const levels = TIER_ORDER.map((tid, i) => {
+      const lvl = i + 1;
+      const levelTasks = queue.tasks.filter((t) => t.level === lvl);
+      const done = levelTasks.filter((t) => completed.includes(t.id)).length;
+      const mins = levelTasks.reduce((n, t) => n + taskMinutes(t), 0);
+      return {
+        id: tid,
+        levelNum: lvl,
+        name: TIER_COPY[tid].name,
+        promise: TIER_COPY[tid].promise,
+        timeLabel: levelTasks.length ? `${levelTasks.length} tasks · about ${formatMinutes(mins)}` : null,
+        started: done > 0,
+        finished: levelTasks.length > 0 && done === levelTasks.length,
+        pct: levelTasks.length ? Math.round((done / levelTasks.length) * 100) : 0,
+        unavailable: !queue.availableLevels.includes(lvl) || levelTasks.length === 0,
+      };
+    });
+    return (
+      <CalmLevelPicker
+        paperTheme={isPaper}
+        backTo={studyUrl}
+        backLabel="Study guide"
+        topActions={
+          <button type="button" className="ev2-icon-btn" onClick={toggleTheme} aria-label="Switch reading theme">
+            {isPaper ? <Moon size={15} /> : <Sun size={15} />}
+          </button>
+        }
+        eyebrow={[meta.board_question_slot || 'Section B', 'Practice', `${meta.marks_total || 4} marks`].join(' · ')}
+        title={meta.unit_title}
+        hook={<p className="ev2-onboard-hook">Real past-paper questions, one at a time. Write, compare, mark yourself. No timer.</p>}
+        heading="Choose where to practise"
+        intro="Each level includes the ones before it. Start where you feel ready today."
+        levels={levels}
+        onSelect={setTier}
+        note="The model answers are full-mark answers, so use them to compare your format line by line."
+      />
+    );
+  }
+
+  /* ── Practice ─────────────────────────────────────────────────────── */
+  if (!currentTask) return null;
+
+  const goTo = (p) => {
+    const t = path.tasks[Math.min(Math.max(0, p), path.tasks.length - 1)];
+    if (!t) return;
+    updatePracticeState((prev) => ({ ...prev, activeIndex: t.index }));
+    scrollTop();
+  };
+
+  const markDone = (task) => {
+    if (!task || completed.includes(task.id)) return null;
+    const next = [...completed, task.id];
+    updatePracticeState((prev) => ({ ...prev, completed: Array.from(new Set([...(prev.completed || []), task.id])) }));
+    return next;
+  };
+
+  const isLast = pos === path.tasks.length - 1;
+  const unfinishedPrior = path.tasks.slice(0, -1).filter((t) => !completed.includes(t.id));
+  const nextLevel = tierLevel < 3 && queue.availableLevels.includes(tierLevel + 1) ? tierLevel + 1 : null;
+
+  const completeAndNext = () => {
+    const next = markDone(currentTask);
+    if (next) {
+      const stage = path.stages.find((s) => s.id === currentTask.stageId);
+      const stageDone = stage && stage.tasks.every((t) => next.includes(t.id));
+      setToast(
+        stageDone && stage.tasks.length > 1
+          ? { id: Date.now(), kind: 'milestone', title: `${stripLevelPrefix(stage.label)} done`, detail: 'Steady work. Keep this pace.', duration: 2400 }
+          : { id: Date.now(), kind: 'check', title: pickCheer(next.length), duration: 1300 }
+      );
+    }
+    if (!isLast) goTo(pos + 1);
+  };
+
+  const levelUp = () => {
+    markDone(currentTask);
+    const tid = TIER_ORDER[nextLevel - 1];
+    const p = buildCalmPracticePath(queue, nextLevel);
+    const first = p.tasks.find((t) => t.level === nextLevel);
+    updatePracticeState((prev) => ({ ...prev, tier: tid, activeIndex: first ? first.index : prev.activeIndex }));
+    setUnlockEvent({
+      id: Date.now(),
+      levelNum: nextLevel,
+      title: `Level ${nextLevel} unlocked`,
+      tierLabel: `Level ${nextLevel} · ${TIER_COPY[tid].name}`,
+      subtitle:
+        nextLevel === 2
+          ? 'Spot-the-mistake drills and real board questions are ready.'
+          : 'Topper questions with twists, traps and tips are ready.',
+      mode: 'practice',
+    });
+    scrollTop();
+  };
+
+  const reveal = () => {
+    updatePracticeState((prev) => ({ ...prev, revealed: { ...(prev.revealed || {}), [currentTask.id]: true } }));
+  };
+
+  const isRevealed = Boolean(revealedMap[currentTask.id]);
+  const answered = Boolean(practiceState.mcqAnswers?.[currentTask.id]);
+
+  let primary;
+  if (currentTask.kind === 'mcq' && !answered) {
+    primary = { tone: 'quiet', long: 'Skip for now', short: 'Skip', onClick: () => (isLast ? completeAndNext() : goTo(pos + 1)) };
+  } else if (currentTask.kind === 'mistake' && !isRevealed) {
+    primary = { tone: 'reveal', long: 'Show what’s wrong', short: 'Show', onClick: reveal };
+  } else if (currentTask.kind === 'pyq' && !isRevealed) {
+    primary = { tone: 'reveal', long: 'See full-mark answer', short: 'Model answer', onClick: reveal };
+  } else if (!isLast) {
+    primary = { tone: 'next', long: 'Next task', short: 'Next', onClick: completeAndNext };
+  } else if (unfinishedPrior.length > 0) {
+    primary = {
+      tone: 'finish',
+      long: `${unfinishedPrior.length} left to finish`,
+      short: `${unfinishedPrior.length} left`,
+      onClick: () => {
+        markDone(currentTask);
+        goTo(path.tasks.indexOf(unfinishedPrior[0]));
+      },
+    };
+  } else if (nextLevel) {
+    primary = { tone: 'finish', long: `Start Level ${nextLevel}`, short: `Level ${nextLevel}`, onClick: levelUp };
+  } else if (!completed.includes(currentTask.id)) {
+    primary = {
+      tone: 'finish',
+      long: 'Finish practice',
+      short: 'Finish',
+      onClick: () => {
+        markDone(currentTask);
+        setToast({ id: Date.now(), kind: 'milestone', title: 'Practice complete', detail: 'You have written every type of this question. Lovely work.', duration: 3200 });
+      },
+    };
+  } else {
+    primary = { tone: 'finish', long: 'Back to study guide', short: 'Done', onClick: () => navigate(studyUrl) };
+  }
+
+  const stage = path.stages.find((s) => s.id === currentTask.stageId);
+  const posInStage = stage ? stage.tasks.findIndex((t) => t.id === currentTask.id) + 1 : 1;
+  const stageTotal = stage ? stage.tasks.length : 1;
+  const stageName = stripLevelPrefix(currentTask.stageLabel);
+  const copy = taskCopy(currentTask);
+  const doneInTier = path.tasks.filter((t) => completed.includes(t.id)).length;
+  const minutesLeft = path.tasks.filter((t) => !completed.includes(t.id)).reduce((n, t) => n + taskMinutes(t), 0);
 
   return (
-    <div className={rootClass}>
-      {/* Desktop Left Practice Rail */}
-      <aside className="wr2-sidebar" aria-label="Practice task navigation">
-        <div className="wr2-sb-head">
-          <div className="wr2-sb-kicker">
-            <span>{meta.board_question_slot || 'Section B'}</span>
-            <span>·</span>
-            <span>Practice</span>
-            <span>·</span>
-            <span>{meta.marks_total || 4} Marks</span>
-          </div>
-          <h2 className="wr2-sb-title">{meta.unit_title}</h2>
-
-          <div className="wr2-progress-wrap" style={{ marginTop: 10 }}>
-            <div className="wr2-progress-track">
-              <div className="wr2-progress-fill" style={{ width: `${pct}%` }} />
-            </div>
-            <span className="wr2-progress-label wr2-mono">
-              {doneCount}/{queue.tasks.length} practiced
-            </span>
-          </div>
-
-          <Link
-            to={studyUrl}
-            className="wr2-ctrl-btn"
-            style={{ width: '100%', justifyContent: 'center', marginTop: 4, textDecoration: 'none' }}
-          >
-            <BookOpen size={14} />
-            <span>Back to Study Notes</span>
-          </Link>
+    <CalmShell
+      paperTheme={isPaper}
+      onToggleTheme={toggleTheme}
+      backTo={studyUrl}
+      backLabel="Study guide"
+      eyebrow={`${meta.board_question_slot || 'Section B'} · Practice`}
+      title={meta.unit_title}
+      subtitle={meta.word_limit}
+      levelLabel={`Practice · Level ${tierLevel} ${TIER_COPY[tier].name}`}
+      stages={path.stages}
+      itemsKey="tasks"
+      completedIds={completed}
+      currentItemId={currentTask.id}
+      currentItemIndex={currentTask.index}
+      currentStageId={currentTask.stageId}
+      currentLevelNum={currentTask.levelNum}
+      maxUnlockedLevelNum={tierLevel}
+      onSelectIndex={(idx) => {
+        updatePracticeState((prev) => ({ ...prev, activeIndex: idx }));
+        scrollTop();
+      }}
+      onChangeLevel={() => updatePracticeState((prev) => ({ ...prev, tier: null }))}
+      onReset={() => updatePracticeState((prev) => ({ ...prev, completed: [], mcqAnswers: {}, revealed: {}, activeIndex: path.tasks[0]?.index ?? 0 }))}
+      progressDone={doneInTier}
+      progressTotal={path.tasks.length}
+      minutesLeft={minutesLeft}
+      actions={[{ key: 'study', label: 'Study guide', icon: BookOpen, to: studyUrl }]}
+      stepsOpen={stepsOpen}
+      onStepsOpenChange={setStepsOpen}
+      sheetTitle={`Practice · Level ${tierLevel}`}
+      toast={toast}
+      onToastDone={dismissToast}
+      unlockEvent={unlockEvent}
+      onUnlockDismiss={dismissUnlock}
+      canvasStyle={{ maxWidth: 820 }}
+    >
+      <StepTransition stepKey={currentTask.id} index={pos}>
+        <CalmStepHeader
+          where={stageName}
+          position={`${copy.unit} ${posInStage} of ${stageTotal}`}
+          minutes={taskMinutes(currentTask)}
+          isDone={completed.includes(currentTask.id)}
+          title={copy.title}
+          subtitle={copy.sub}
+        />
+        <div className={`wr2-root wr2-embed ${isPaper ? 'is-paper' : ''}`}>
+          {currentTask.kind === 'mcq' && (
+            <McqDrillCard
+              task={currentTask}
+              savedChoice={practiceState.mcqAnswers?.[currentTask.id]}
+              onSelectChoice={(taskId, key) =>
+                updatePracticeState((prev) => ({ ...prev, mcqAnswers: { ...(prev.mcqAnswers || {}), [taskId]: key } }))
+              }
+            />
+          )}
+          {currentTask.kind === 'mistake' && <MistakeSpotCard task={currentTask} revealed={isRevealed} />}
+          {currentTask.kind === 'pyq' && <PyqPracticeCard task={currentTask} meta={meta} revealed={isRevealed} />}
         </div>
+      </StepTransition>
 
-        <div className="wr2-sb-scroll">
-          <PracticeTaskList
-            groups={queue.groups}
-            tasks={queue.tasks}
-            activeIndex={safeIndex}
-            completedSet={completedSet}
-            onSelect={handleSelectIndex}
-          />
-        </div>
-      </aside>
-
-      {/* Main Column */}
-      <div className="wr2-main-col">
-        <header className="wr2-topbar">
-          <div className="wr2-topbar-left">
-            <Link to={studyUrl} className="wr2-back-link">
-              <ArrowLeft size={15} />
-              <span className="wr2-hide-xs">Study Guide</span>
-            </Link>
-            <span className="wr2-topbar-sep wr2-hide-xs">/</span>
-            <span className="wr2-topbar-unit">{meta.unit_title} · Practice</span>
-          </div>
-
-          <div className="wr2-topbar-right">
-            <button
-              type="button"
-              className="wr2-ctrl-btn"
-              onClick={toggleTheme}
-              aria-label={isPaper ? 'Switch to dark mode' : 'Switch to paper mode'}
-              title={isPaper ? 'Night mode' : 'Paper mode'}
-            >
-              {isPaper ? <Moon size={14} /> : <Sun size={14} />}
-            </button>
-          </div>
-        </header>
-
-        <main className="wr2-canvas">
-          <div className="wr2-step-container">
-            {/* Level Filter Chips (only when multiple levels are present) */}
-            {queue.availableLevels.length > 1 && (
-              <div className="wr2-tab-strip" style={{ marginBottom: 18 }}>
-                <button
-                  type="button"
-                  className={`wr2-tab-pill ${levelFilter === 'all' ? 'is-active' : ''}`}
-                  onClick={() => setLevelFilter('all')}
-                >
-                  All ({queue.tasks.length})
-                </button>
-                {queue.availableLevels.map((lvl) => {
-                  const count = queue.tasks.filter((t) => t.level === lvl).length;
-                  const lbl = lvl === 1 ? 'L1 Starter' : lvl === 2 ? 'L2 Standard' : 'L3 Topper';
-                  return (
-                    <button
-                      key={lvl}
-                      type="button"
-                      className={`wr2-tab-pill ${levelFilter === lvl ? 'is-active' : ''}`}
-                      onClick={() => setLevelFilter(lvl)}
-                    >
-                      {lbl} ({count})
-                    </button>
-                  );
-                })}
-              </div>
-            )}
-
-            {/* Focused Question Header */}
-            {currentTask && (
-              <>
-                <div className="wr2-step-header">
-                  <div className="wr2-step-meta">
-                    <span className="wr2-pill is-accent wr2-mono">
-                      Task {currentFilteredPos + 1} of {filteredIndices.length}
-                    </span>
-                    <span className="wr2-step-stage">{currentTask.stageTitle}</span>
-                  </div>
-
-                  <div className="wr2-step-title-row">
-                    <h1 className="wr2-step-title">{currentTask.label}</h1>
-                    <button
-                      type="button"
-                      className={`wr2-done-toggle ${completedSet.has(currentTask.id) ? 'is-done' : ''}`}
-                      onClick={() => handleMarkDone(currentTask.id)}
-                    >
-                      <Check size={14} />
-                      <span>{completedSet.has(currentTask.id) ? 'Practiced' : 'Mark Done'}</span>
-                    </button>
-                  </div>
-                </div>
-
-                {/* Task Body */}
-                {currentTask.kind === 'mcq' && (
-                  <McqDrillCard
-                    task={currentTask}
-                    savedChoice={practiceState.mcqAnswers?.[currentTask.id]}
-                    onSelectChoice={handleSelectMcqChoice}
-                  />
-                )}
-
-                {currentTask.kind === 'mistake' && (
-                  <MistakeSpotCard task={currentTask} onMarkDone={handleMarkDone} />
-                )}
-
-                {currentTask.kind === 'pyq' && (
-                  <PyqPracticeCard task={currentTask} meta={meta} onMarkDone={handleMarkDone} />
-                )}
-
-                {/* Desktop Prev / Next Footer */}
-                <div className="wr2-desktop-footer">
-                  <button
-                    type="button"
-                    className="wr2-ctrl-btn"
-                    disabled={!hasPrev}
-                    onClick={handlePrev}
-                  >
-                    Prev Task
-                  </button>
-                  <span className="wr2-mono wr2-footer-pos">
-                    {currentFilteredPos + 1} / {filteredIndices.length}
-                  </span>
-                  <button
-                    type="button"
-                    className="wr2-primary-btn"
-                    disabled={!hasNext}
-                    onClick={handleNext}
-                  >
-                    <span>Next Task</span>
-                    <ChevronRight size={15} />
-                  </button>
-                </div>
-              </>
-            )}
-          </div>
-        </main>
-      </div>
-
-      {/* Single Mobile Bottom Bar */}
-      <nav className="wr2-mobile-bar" aria-label="Writing practice navigation">
-        <button
-          type="button"
-          className="wr2-mob-btn"
-          disabled={!hasPrev}
-          onClick={handlePrev}
-        >
-          <ChevronLeft size={16} />
-          <span>Prev</span>
-        </button>
-
-        <button
-          type="button"
-          className="wr2-mob-btn"
-          onClick={() => setMobileSheetOpen(true)}
-        >
-          <ListChecks size={16} />
-          <span>
-            Tasks ({currentFilteredPos + 1}/{filteredIndices.length})
-          </span>
-        </button>
-
-        <Link to={studyUrl} className="wr2-mob-btn" style={{ textDecoration: 'none' }}>
-          <BookOpen size={16} />
-          <span>Study</span>
-        </Link>
-
-        <button
-          type="button"
-          className="wr2-mob-btn is-next"
-          disabled={!hasNext}
-          onClick={handleNext}
-        >
-          <span>Next</span>
-          <ChevronRight size={16} />
-        </button>
-      </nav>
-
-      {/* Mobile Slide-Up Task Sheet */}
-      <LevelUnlockOverlay unlockEvent={unlockEvent} onDismiss={() => setUnlockEvent(null)} />
-      {mobileSheetOpen && (
-        <div className="wr2-sheet-backdrop" role="dialog" aria-modal="true" aria-label="Practice task selector">
-          <div className="wr2-sheet-overlay" onClick={() => setMobileSheetOpen(false)} />
-          <div className="wr2-sheet-panel">
-            <div className="wr2-sheet-handle" />
-            <div className="wr2-sheet-header">
-              <div>
-                <div className="wr2-sheet-sub">
-                  {doneCount}/{queue.tasks.length} practiced
-                </div>
-                <h3 className="wr2-sheet-title">{meta.unit_title} · Tasks</h3>
-              </div>
-              <button
-                type="button"
-                className="wr2-icon-close"
-                onClick={() => setMobileSheetOpen(false)}
-                aria-label="Close tasks"
-              >
-                <X size={18} />
-              </button>
-            </div>
-            <div className="wr2-sheet-body">
-              <PracticeTaskList
-                groups={queue.groups}
-                tasks={queue.tasks}
-                activeIndex={safeIndex}
-                completedSet={completedSet}
-                onSelect={handleSelectIndex}
-                onAfterSelect={() => setMobileSheetOpen(false)}
-              />
-            </div>
-          </div>
-        </div>
-      )}
-    </div>
+      <CalmActionBar
+        canBack={pos > 0}
+        onBack={() => goTo(pos - 1)}
+        where={`${stageName} · ${posInStage}/${stageTotal}`}
+        hint={`${doneInTier} of ${path.tasks.length} done`}
+        onOpenSteps={() => setStepsOpen(true)}
+        primary={primary}
+      />
+    </CalmShell>
   );
 }
-

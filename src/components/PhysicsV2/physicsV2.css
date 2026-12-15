@@ -1,0 +1,681 @@
+/* ==========================================================================
+   Lumina Physics V2 Guided Studio
+   Warm Gaslight Night (#131210) & Archival Paper (#f8f5ef) themes.
+   Single brass accent (#dfa44d), focused one-card-at-a-time progression.
+   ========================================================================== */
+
+.pv2-root {
+  --ground: #131210;
+  --surface: #1a1815;
+  --raised: #221f1b;
+  --active: #2a2620;
+  --border: #2a2622;
+  --rule: #221f1c;
+  --control: #3a342c;
+
+  --ink: #ece7dd;
+  --muted: #b8b0a3;
+  --faint: #8f887c;
+
+  --accent: #dfa44d;
+  --accent-ink: #17120b;
+  --accent-soft: rgba(223, 164, 77, 0.11);
+  --accent-line: rgba(223, 164, 77, 0.34);
+
+  --positive: #5ec293;
+  --positive-bg: rgba(94, 194, 147, 0.11);
+  --positive-line: rgba(94, 194, 147, 0.28);
+  --negative: #e37981;
+  --negative-bg: rgba(227, 121, 129, 0.11);
+  --negative-line: rgba(227, 121, 129, 0.30);
+
+  --font-serif: 'Lora', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  min-height: 100vh;
+  background: var(--ground);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.65;
+  transition: background-color 200ms ease, color 200ms ease;
+}
+
+.pv2-root.is-paper {
+  --ground: #f8f5ef;
+  --surface: #ffffff;
+  --raised: #f2eee5;
+  --active: #eae4d8;
+  --border: #e3dcd0;
+  --rule: #ede8de;
+  --control: #cdc4b5;
+
+  --ink: #221f1b;
+  --muted: #585249;
+  --faint: #706a5f;
+
+  --accent: #9a6416;
+  --accent-ink: #ffffff;
+  --accent-soft: rgba(154, 100, 22, 0.09);
+  --accent-line: rgba(154, 100, 22, 0.30);
+
+  --positive: #1f6f4a;
+  --positive-bg: #e3f5eb;
+  --positive-line: #a7dfc0;
+  --negative: #a9323a;
+  --negative-bg: #fbeaea;
+  --negative-line: #f1c0c4;
+}
+
+.pv2-mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.pv2-serif {
+  font-family: var(--font-serif);
+}
+
+/* Shell Layout */
+.pv2-shell {
+  display: grid;
+  grid-template-columns: 276px minmax(0, 1fr);
+  min-height: 100vh;
+}
+
+.pv2-shell.is-zen {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+@media (max-width: 959px) {
+  .pv2-shell {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Desktop Sidebar */
+.pv2-rail {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  background: var(--surface);
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+@media (max-width: 959px) {
+  .pv2-rail {
+    display: none;
+  }
+}
+
+.pv2-rail-head {
+  padding: 18px 18px 14px;
+  border-bottom: 1px solid var(--rule);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.pv2-back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--muted);
+  text-decoration: none;
+  transition: color 150ms ease;
+}
+
+.pv2-back-link:hover {
+  color: var(--ink);
+}
+
+.pv2-rail-title {
+  font-family: var(--font-serif);
+  font-size: 18px;
+  font-weight: 500;
+  color: var(--ink);
+  line-height: 1.25;
+}
+
+.pv2-rail-scroll {
+  flex: 1;
+  overflow-y: auto;
+  padding: 14px 12px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+/* Tier Stepper (Spatial Anchor) */
+.pv2-tier-trail {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+
+.pv2-tier-chip {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  height: 30px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--ground);
+  color: var(--muted);
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 150ms ease, background-color 150ms ease, color 150ms ease;
+}
+
+.pv2-tier-chip:hover:not(:disabled) {
+  border-color: var(--accent-line);
+  color: var(--ink);
+}
+
+.pv2-tier-chip.is-active {
+  background: var(--accent-soft);
+  border-color: var(--accent-line);
+  color: var(--accent);
+}
+
+.pv2-tier-chip.is-locked {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* Module Buttons in Sidebar / Mobile Sheet */
+.pv2-mod-btn {
+  width: 100%;
+  text-align: left;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  cursor: pointer;
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+}
+
+.pv2-mod-btn:hover {
+  background: var(--raised);
+  color: var(--ink);
+}
+
+.pv2-mod-btn.is-current {
+  background: var(--raised);
+  border-color: var(--accent-line);
+  color: var(--ink);
+}
+
+.pv2-mod-substeps {
+  padding: 4px 0 6px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  border-left: 1px solid var(--border);
+  margin-left: 16px;
+}
+
+.pv2-substep-btn {
+  width: 100%;
+  text-align: left;
+  padding: 6px 10px;
+  border-radius: 8px;
+  border: none;
+  background: transparent;
+  color: var(--faint);
+  font-size: 12.5px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.pv2-substep-btn:hover {
+  color: var(--ink);
+  background: var(--ground);
+}
+
+.pv2-substep-btn.is-active {
+  color: var(--accent);
+  background: var(--accent-soft);
+  font-weight: 500;
+}
+
+/* Sticky Top Orientation Header */
+.pv2-main-col {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.pv2-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: var(--ground);
+  border-bottom: 1px solid var(--rule);
+  padding: 10px 16px;
+}
+
+@media (min-width: 768px) {
+  .pv2-topbar {
+    padding: 12px 28px;
+  }
+}
+
+.pv2-topbar-inner {
+  max-width: 780px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.pv2-topbar-meta {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.pv2-breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.pv2-where-line {
+  font-size: 13px;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.pv2-controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  shrink: 0;
+}
+
+.pv2-ctrl-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 11px;
+  border-radius: 9px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: border-color 150ms ease, color 150ms ease, background-color 150ms ease;
+}
+
+.pv2-ctrl-btn:hover:not(:disabled) {
+  border-color: var(--accent-line);
+  color: var(--ink);
+  background: var(--raised);
+}
+
+.pv2-ctrl-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+@media (max-width: 767px) {
+  .pv2-hide-mobile {
+    display: none !important;
+  }
+}
+
+.pv2-practice-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 12px;
+  border-radius: 9px;
+  border: 1px solid var(--accent-line);
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 12.5px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+/* Segmented Calm Progress Strip */
+.pv2-progress-bar-wrap {
+  max-width: 780px;
+  margin: 8px auto 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.pv2-progress-track {
+  flex: 1;
+  height: 4px;
+  border-radius: 999px;
+  background: var(--raised);
+  overflow: hidden;
+}
+
+.pv2-progress-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--accent);
+}
+
+/* Main Focus Workspace */
+.pv2-workspace {
+  flex: 1;
+  width: 100%;
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 24px 16px 110px;
+}
+
+@media (min-width: 768px) {
+  .pv2-workspace {
+    padding: 34px 28px 64px;
+  }
+}
+
+.pv2-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 22px 18px;
+}
+
+@media (min-width: 640px) {
+  .pv2-card {
+    padding: 28px 28px;
+  }
+}
+
+.pv2-well {
+  background: var(--raised);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px;
+}
+
+.pv2-math-box {
+  background: var(--ground);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 14px 16px;
+  overflow-x: auto;
+  max-width: 100%;
+}
+
+.pv2-formula-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--accent-line);
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 600;
+  font-family: var(--font-mono);
+  cursor: pointer;
+}
+
+.pv2-formula-chip:hover {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+.pv2-primary-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 42px;
+  padding: 0 18px;
+  border-radius: 11px;
+  border: none;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  transition: opacity 150ms ease, transform 150ms ease;
+}
+
+.pv2-primary-btn:hover {
+  opacity: 0.92;
+}
+
+.pv2-primary-btn:active {
+  transform: scale(0.98);
+}
+
+.pv2-secondary-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  height: 42px;
+  padding: 0 16px;
+  border-radius: 11px;
+  border: 1px solid var(--border);
+  background: var(--raised);
+  color: var(--ink);
+  font-size: 13.5px;
+  font-weight: 500;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.pv2-secondary-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* Desktop Card Footer */
+.pv2-footer {
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px solid var(--rule);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+@media (max-width: 767px) {
+  .pv2-footer {
+    display: none;
+  }
+}
+
+/* Mobile Thumb Dock */
+.pv2-mobile-dock {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  .pv2-mobile-dock {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 40;
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    padding: 8px 12px calc(8px + env(safe-area-inset-bottom));
+    display: grid;
+    grid-template-columns: 1fr 1.2fr 1.3fr;
+    gap: 8px;
+  }
+}
+
+.pv2-dock-btn {
+  height: 42px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--raised);
+  color: var(--ink);
+  font-size: 12.5px;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  cursor: pointer;
+}
+
+.pv2-dock-btn:disabled {
+  opacity: 0.4;
+}
+
+.pv2-dock-btn.is-primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 600;
+}
+
+/* Graph SVG styling */
+.pv2-graph-wrap {
+  background: var(--ground);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 14px;
+}
+
+.pv2-graph-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.pv2-graph-meta {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--rule);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.pv2-graph-axes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.pv2-graph-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.pv2-legend-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 8px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  font-size: 12px;
+  color: var(--ink);
+}
+
+.pv2-legend-swatch {
+  width: 10px;
+  height: 3px;
+  border-radius: 2px;
+}
+
+/* KaTeX Overflow Guard on 390px Phones */
+.pv2-root .katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 4px 0;
+  margin: 0;
+  max-width: 100%;
+}
+
+/* ==========================================================================
+   Dual-Theme Inline Physics Visual Assets (.svg CSS Variables + Raster Images)
+   Matches Lumina Warm Gaslight Night (:root) and Archival Paper (.is-paper)
+   ========================================================================== */
+:root {
+  --lumina-svg-bg: #1B1917;
+  --lumina-svg-border: #2A2622;
+  --lumina-svg-ink: #ECE7DD;
+  --lumina-svg-muted: #968F83;
+  --lumina-svg-guide: #968F83;
+  --lumina-svg-field: #D6A65C;
+  --lumina-svg-gauss: #C9974C;
+  --lumina-svg-force: #5EC293;
+  --lumina-svg-pos: #D9777F;
+  --lumina-svg-neg: #6B9EC9;
+  --lumina-svg-metal: #24211E;
+}
+
+.is-paper,
+.pv2-root.is-paper {
+  --lumina-svg-bg: #f8f5ef;
+  --lumina-svg-border: #e5dfd2;
+  --lumina-svg-ink: #221f1b;
+  --lumina-svg-muted: #6b655b;
+  --lumina-svg-guide: #8c8478;
+  --lumina-svg-field: #9a6416;
+  --lumina-svg-gauss: #b07822;
+  --lumina-svg-force: #2b8a62;
+  --lumina-svg-pos: #c9525c;
+  --lumina-svg-neg: #3b7ab5;
+  --lumina-svg-metal: #efeae0;
+}
+
+.lumina-physics-svg,
+.lumina-physics-img {
+  width: 100%;
+  max-width: 680px;
+  border-radius: 10px;
+  border: 1px solid var(--lumina-svg-border);
+  overflow: hidden;
+}
+
+.lumina-physics-svg svg,
+.lumina-physics-img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+

@@ -1,0 +1,211 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="100%" role="img" aria-label="Four-panel electric field line diagram showing radially outward lines from an isolated positive charge, radially inward lines into an isolated negative charge, repelling lines with a central null zone between two positive charges, and symmetric curves from positive to negative in an electric dipole">
+  <defs>
+    <style>
+      .bg { fill: var(--lumina-svg-bg, #1B1917); }
+      .divider { stroke: var(--lumina-svg-border, #2A2622); stroke-width: 1; fill: none; }
+      .ink { stroke: var(--lumina-svg-ink, #ECE7DD); fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+      .field { stroke: var(--lumina-svg-field, #D6A65C); fill: none; stroke-width: 1.55; stroke-linecap: round; stroke-linejoin: round; }
+      .force { stroke: var(--lumina-svg-force, #5EC293); fill: none; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+      .guide { stroke: var(--lumina-svg-guide, #968F83); fill: none; stroke-width: 1.2; stroke-dasharray: 5 4; stroke-linecap: round; }
+      .gauss { stroke: var(--lumina-svg-gauss, #C9974C); fill: none; stroke-width: 1.5; stroke-dasharray: 6 4; stroke-linecap: round; }
+      .ray { stroke: var(--lumina-svg-field, #D6A65C); fill: none; stroke-width: 1.7; stroke-linecap: round; }
+      .virtual { stroke: var(--lumina-svg-field, #D6A65C); fill: none; stroke-width: 1.4; stroke-dasharray: 5 4; stroke-linecap: round; }
+      .pos { fill: var(--lumina-svg-pos, #D9777F); }
+      .neg { fill: var(--lumina-svg-neg, #6B9EC9); }
+      .metal { fill: var(--lumina-svg-metal, #24211E); stroke: var(--lumina-svg-guide, #968F83); stroke-width: 1.5; }
+      .pill { fill: var(--lumina-svg-bg, #1B1917); }
+      .null-dot { fill: var(--lumina-svg-muted, #968F83); }
+      .title { fill: var(--lumina-svg-ink, #ECE7DD); font-family: 'Lora', Georgia, serif; font-size: 17px; font-weight: 600; }
+      .subhead { fill: var(--lumina-svg-ink, #ECE7DD); font-family: 'Plus Jakarta Sans', system-ui, sans-serif; font-size: 12.5px; font-weight: 600; }
+      .label { fill: var(--lumina-svg-ink, #ECE7DD); font-family: 'Plus Jakarta Sans', system-ui, sans-serif; font-size: 12.5px; font-weight: 500; }
+      .math { fill: var(--lumina-svg-ink, #ECE7DD); font-family: 'Lora', Georgia, serif; font-size: 14px; font-style: italic; font-weight: 600; }
+      .sub { font-size: 10px; font-style: normal; }
+      .muted { fill: var(--lumina-svg-muted, #968F83); font-family: 'Plus Jakarta Sans', system-ui, sans-serif; font-size: 11px; font-weight: 500; }
+      .charge-txt { fill: #FFFFFF; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; font-size: 11.5px; font-weight: 700; text-anchor: middle; dominant-baseline: central; }
+    </style>
+    <marker id="ch01-fig02-arr-field" viewBox="0 0 8 8" refX="6.5" refY="4" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 1 1.5 L 6.5 4 L 1 6.5" fill="none" stroke="var(--lumina-svg-field, #D6A65C)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+    </marker>
+  </defs>
+
+  <rect class="bg" x="0" y="0" width="640" height="360" rx="10" />
+
+  
+  <text class="title" x="28" y="34">Electric Field Lines of Basic Charge Configurations</text>
+
+  
+  <line class="divider" x1="36" y1="192" x2="604" y2="192" />
+  <line class="divider" x1="320" y1="50" x2="320" y2="332" />
+
+  
+  <text class="subhead" x="40" y="64">(a) Isolated +q</text>
+  <text class="muted" x="306" y="64" text-anchor="end">Radially outward</text>
+
+  
+  <line class="field" x1="187" y1="128" x2="209" y2="128" marker-end="url(#ch01-fig02-arr-field)" />
+  <line class="field" x1="209" y1="128" x2="226" y2="128" />
+
+  <line class="field" x1="183.2" y1="137.2" x2="198.7" y2="152.7" marker-end="url(#ch01-fig02-arr-field)" />
+  <line class="field" x1="198.7" y1="152.7" x2="210.8" y2="164.8" />
+
+  <line class="field" x1="174" y1="141" x2="174" y2="163" marker-end="url(#ch01-fig02-arr-field)" />
+  <line class="field" x1="174" y1="163" x2="174" y2="180" />
+
+  <line class="field" x1="164.8" y1="137.2" x2="149.3" y2="152.7" marker-end="url(#ch01-fig02-arr-field)" />
+  <line class="field" x1="149.3" y1="152.7" x2="137.2" y2="164.8" />
+
+  <line class="field" x1="161" y1="128" x2="139" y2="128" marker-end="url(#ch01-fig02-arr-field)" />
+  <line class="field" x1="139" y1="128" x2="122" y2="128" />
+
+  <line class="field" x1="164.8" y1="118.8" x2="149.3" y2="103.3" marker-end="url(#ch01-fig02-arr-field)" />
+  <line class="field" x1="149.3" y1="103.3" x2="137.2" y2="91.2" />
+
+  <line class="field" x1="174" y1="115" x2="174" y2="93" marker-end="url(#ch01-fig02-arr-field)" />
+  <line class="field" x1="174" y1="93" x2="174" y2="76" />
+
+  <line class="field" x1="183.2" y1="118.8" x2="198.7" y2="103.3" marker-end="url(#ch01-fig02-arr-field)" />
+  <line class="field" x1="198.7" y1="103.3" x2="210.8" y2="91.2" />
+
+  <circle class="pos" cx="174" cy="128" r="13" />
+  <text class="charge-txt" x="174" y="128">+q</text>
+
+  
+  <text class="subhead" x="336" y="64">(b) Isolated −q</text>
+  <text class="muted" x="600" y="64" text-anchor="end">Radially inward</text>
+
+  
+  <line class="field" x1="518" y1="128" x2="496" y2="128" marker-end="url(#ch01-fig02-arr-field)" />
+  <line class="field" x1="496" y1="128" x2="479" y2="128" />
+
+  <line class="field" x1="502.8" y1="164.8" x2="487.2" y2="149.2" marker-end="url(#ch01-fig02-arr-field)" />
+  <line class="field" x1="487.2" y1="149.2" x2="475.2" y2="137.2" />
+
+  <line class="field" x1="466" y1="180" x2="466" y2="158" marker-end="url(#ch01-fig02-arr-field)" />
+  <line class="field" x1="466" y1="158" x2="466" y2="141" />
+
+  <line class="field" x1="429.2" y1="164.8" x2="444.8" y2="149.2" marker-end="url(#ch01-fig02-arr-field)" />
+  <line class="field" x1="444.8" y1="149.2" x2="456.8" y2="137.2" />
+
+  <line class="field" x1="414" y1="128" x2="436" y2="128" marker-end="url(#ch01-fig02-arr-field)" />
+  <line class="field" x1="436" y1="128" x2="453" y2="128" />
+
+  <line class="field" x1="429.2" y1="91.2" x2="444.8" y2="106.8" marker-end="url(#ch01-fig02-arr-field)" />
+  <line class="field" x1="444.8" y1="106.8" x2="456.8" y2="118.8" />
+
+  <line class="field" x1="466" y1="76" x2="466" y2="98" marker-end="url(#ch01-fig02-arr-field)" />
+  <line class="field" x1="466" y1="98" x2="466" y2="115" />
+
+  <line class="field" x1="502.8" y1="91.2" x2="487.2" y2="106.8" marker-end="url(#ch01-fig02-arr-field)" />
+  <line class="field" x1="487.2" y1="106.8" x2="475.2" y2="118.8" />
+
+  <circle class="neg" cx="466" cy="128" r="13" />
+  <text class="charge-txt" x="466" y="128">−q</text>
+
+  
+  <text class="subhead" x="40" y="212">(c) Like Pair (+q, +q)</text>
+  <text class="muted" x="306" y="212" text-anchor="end">Central null zone</text>
+
+  
+  <line class="field" x1="105" y1="276" x2="78" y2="276" marker-end="url(#ch01-fig02-arr-field)" />
+  <line class="field" x1="78" y1="276" x2="54" y2="276" />
+
+  <path class="field" d="M 110 266 Q 100 256 89 247" marker-end="url(#ch01-fig02-arr-field)" />
+  <path class="field" d="M 89 247 Q 78 238 66 230" />
+
+  <path class="field" d="M 110 286 Q 100 296 89 305" marker-end="url(#ch01-fig02-arr-field)" />
+  <path class="field" d="M 89 305 Q 78 314 66 322" />
+
+  <path class="field" d="M 121 263 Q 122 253.5 120.75 244.25" marker-end="url(#ch01-fig02-arr-field)" />
+  <path class="field" d="M 120.75 244.25 Q 119.5 235 116 226" />
+
+  <path class="field" d="M 121 289 Q 122 298.5 120.75 307.75" marker-end="url(#ch01-fig02-arr-field)" />
+  <path class="field" d="M 120.75 307.75 Q 119.5 317 116 326" />
+
+  <path class="field" d="M 130 270 Q 143 268 150 257" marker-end="url(#ch01-fig02-arr-field)" />
+  <path class="field" d="M 150 257 Q 157 246 158 226" />
+
+  <path class="field" d="M 130 282 Q 143 284 150 295" marker-end="url(#ch01-fig02-arr-field)" />
+  <path class="field" d="M 150 295 Q 157 306 158 326" />
+
+  
+  <line class="field" x1="243" y1="276" x2="270" y2="276" marker-end="url(#ch01-fig02-arr-field)" />
+  <line class="field" x1="270" y1="276" x2="294" y2="276" />
+
+  <path class="field" d="M 238 266 Q 248 256 259 247" marker-end="url(#ch01-fig02-arr-field)" />
+  <path class="field" d="M 259 247 Q 270 238 282 230" />
+
+  <path class="field" d="M 238 286 Q 248 296 259 305" marker-end="url(#ch01-fig02-arr-field)" />
+  <path class="field" d="M 259 305 Q 270 314 282 322" />
+
+  <path class="field" d="M 227 263 Q 226 253.5 227.25 244.25" marker-end="url(#ch01-fig02-arr-field)" />
+  <path class="field" d="M 227.25 244.25 Q 228.5 235 232 226" />
+
+  <path class="field" d="M 227 289 Q 226 298.5 227.25 307.75" marker-end="url(#ch01-fig02-arr-field)" />
+  <path class="field" d="M 227.25 307.75 Q 228.5 317 232 326" />
+
+  <path class="field" d="M 218 270 Q 205 268 198 257" marker-end="url(#ch01-fig02-arr-field)" />
+  <path class="field" d="M 198 257 Q 191 246 190 226" />
+
+  <path class="field" d="M 218 282 Q 205 284 198 295" marker-end="url(#ch01-fig02-arr-field)" />
+  <path class="field" d="M 198 295 Q 191 306 190 326" />
+
+  
+  <circle class="null-dot" cx="174" cy="276" r="2.5" />
+  <text class="muted" x="174" y="264" text-anchor="middle">N</text>
+
+  
+  <circle class="pos" cx="118" cy="276" r="13" />
+  <text class="charge-txt" x="118" y="276">+q</text>
+
+  <circle class="pos" cx="230" cy="276" r="13" />
+  <text class="charge-txt" x="230" y="276">+q</text>
+
+  
+  <text class="subhead" x="336" y="212">(d) Electric Dipole (+q, −q)</text>
+  <text class="muted" x="600" y="212" text-anchor="end">Leaves +q, enters −q</text>
+
+  
+  <line class="field" x1="423" y1="276" x2="468" y2="276" marker-end="url(#ch01-fig02-arr-field)" />
+  <line class="field" x1="468" y1="276" x2="509" y2="276" />
+
+  
+  <path class="field" d="M 420 268 Q 443 254 466 254" marker-end="url(#ch01-fig02-arr-field)" />
+  <path class="field" d="M 466 254 Q 489 254 512 268" />
+
+  <path class="field" d="M 420 284 Q 443 298 466 298" marker-end="url(#ch01-fig02-arr-field)" />
+  <path class="field" d="M 466 298 Q 489 298 512 284" />
+
+  
+  <path class="field" d="M 412 263 Q 439 230.5 466 230.5" marker-end="url(#ch01-fig02-arr-field)" />
+  <path class="field" d="M 466 230.5 Q 493 230.5 520 263" />
+
+  <path class="field" d="M 412 289 Q 439 321.5 466 321.5" marker-end="url(#ch01-fig02-arr-field)" />
+  <path class="field" d="M 466 321.5 Q 493 321.5 520 289" />
+
+  
+  <line class="field" x1="397" y1="276" x2="370" y2="276" marker-end="url(#ch01-fig02-arr-field)" />
+  <line class="field" x1="370" y1="276" x2="348" y2="276" />
+
+  <path class="field" d="M 401 267 Q 392.5 256.5 383.25 247.75" marker-end="url(#ch01-fig02-arr-field)" />
+  <path class="field" d="M 383.25 247.75 Q 374 239 364 232" />
+
+  <path class="field" d="M 401 285 Q 392.5 295.5 383.25 304.25" marker-end="url(#ch01-fig02-arr-field)" />
+  <path class="field" d="M 383.25 304.25 Q 374 313 364 320" />
+
+  
+  <line class="field" x1="584" y1="276" x2="559" y2="276" marker-end="url(#ch01-fig02-arr-field)" />
+  <line class="field" x1="559" y1="276" x2="535" y2="276" />
+
+  <path class="field" d="M 568 232 Q 558 239 548.75 247.75" marker-end="url(#ch01-fig02-arr-field)" />
+  <path class="field" d="M 548.75 247.75 Q 539.5 256.5 531 267" />
+
+  <path class="field" d="M 568 320 Q 558 313 548.75 304.25" marker-end="url(#ch01-fig02-arr-field)" />
+  <path class="field" d="M 548.75 304.25 Q 539.5 295.5 531 285" />
+
+  
+  <circle class="pos" cx="410" cy="276" r="13" />
+  <text class="charge-txt" x="410" y="276">+q</text>
+
+  <circle class="neg" cx="522" cy="276" r="13" />
+  <text class="charge-txt" x="522" y="276">−q</text>
+</svg>

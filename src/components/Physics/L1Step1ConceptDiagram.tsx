@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { ChapterTopic } from '../../utils/normalizeChapterData';
-import { CHAPTER_1_SVGS } from '../../data/Boards/Physics/svgs/chapter1svgs';
+import PhysicsVisual, { hasPhysicsVisual } from '../PhysicsV2/PhysicsVisual';
 import RichMathText from './RichMathText';
 import {
   Lightbulb,
@@ -26,7 +26,7 @@ export const L1Step1ConceptDiagram: React.FC<L1Step1ConceptDiagramProps> = ({ to
 
   const l1 = topic.level_1_pass_guarantee;
   const guide = l1.diagram_guide;
-  const svgContent = guide ? CHAPTER_1_SVGS[guide.diagram_id] : null;
+  const hasSvg = guide ? hasPhysicsVisual(guide.diagram_id) : false;
 
   return (
     <div className="space-y-6 animate-fade-in max-w-5xl mx-auto">
@@ -60,7 +60,7 @@ export const L1Step1ConceptDiagram: React.FC<L1Step1ConceptDiagramProps> = ({ to
         </div>
 
         {/* Minimized SVG Diagram Trigger Card */}
-        {guide && svgContent && (
+        {guide && hasSvg && (
           <div className="rounded-xl border border-amber-500/20 bg-amber-500/[0.04] p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div className="flex items-center gap-3.5 min-w-0">
               <div className="h-12 w-12 rounded-xl bg-[#0B0D13] border border-white/10 flex items-center justify-center text-amber-400 flex-shrink-0">
@@ -181,7 +181,7 @@ export const L1Step1ConceptDiagram: React.FC<L1Step1ConceptDiagramProps> = ({ to
       </div>
 
       {/* Fullscreen / High-Res Diagram Modal */}
-      {isModalOpen && guide && svgContent && (
+      {isModalOpen && guide && hasSvg && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 animate-fade-in">
           <div
             onClick={() => setIsModalOpen(false)}
@@ -210,10 +210,9 @@ export const L1Step1ConceptDiagram: React.FC<L1Step1ConceptDiagramProps> = ({ to
 
             {/* Modal SVG Body */}
             <div className="flex-1 overflow-auto py-6 flex items-center justify-center bg-[#07090E] rounded-2xl my-4 p-4 border border-white/5">
-              <div
-                className="w-full flex items-center justify-center max-w-2xl text-center"
-                dangerouslySetInnerHTML={{ __html: svgContent }}
-              />
+              <div className="w-full flex items-center justify-center max-w-2xl text-center">
+                <PhysicsVisual id={guide.diagram_id} alt={guide.diagram_title} />
+              </div>
             </div>
 
             {/* Modal Footer Check Tips */}

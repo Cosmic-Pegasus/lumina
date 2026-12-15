@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { CHAPTER_1_SVGS } from '../../data/Boards/Physics/svgs/chapter1svgs';
+import PhysicsVisual, { hasPhysicsVisual } from '../PhysicsV2/PhysicsVisual';
 import { DiagramGuide } from '../../utils/normalizeChapterData';
 import RichPhysicsText from './RichPhysicsText';
 import {
@@ -24,7 +24,7 @@ export const TopicDiagramViewer: React.FC<TopicDiagramViewerProps> = ({
 
   if (!diagramGuide) return null;
 
-  const svgContent = CHAPTER_1_SVGS[diagramGuide.diagram_id];
+  const hasVisual = hasPhysicsVisual(diagramGuide.diagram_id);
 
   return (
     <div className="my-6 rounded-2xl border border-white/10 bg-[#111827] p-4 sm:p-6 shadow-xl transition-all">
@@ -48,7 +48,7 @@ export const TopicDiagramViewer: React.FC<TopicDiagramViewerProps> = ({
           </div>
         </div>
 
-        {svgContent && (
+        {hasVisual && (
           <button
             onClick={() => setIsFullscreen(!isFullscreen)}
             className="flex items-center gap-1.5 rounded-lg border border-white/10 bg-slate-900/80 px-2.5 py-1 text-xs font-mono text-slate-300 hover:border-white/25 hover:text-white transition-colors"
@@ -71,11 +71,10 @@ export const TopicDiagramViewer: React.FC<TopicDiagramViewerProps> = ({
 
       {/* SVG Container */}
       <div className="relative overflow-hidden rounded-xl border border-white/10 bg-[#0F172A] p-2 sm:p-4">
-        {svgContent ? (
-          <div
-            className="w-full flex items-center justify-center [&>svg]:w-full [&>svg]:h-auto [&>svg]:max-h-[440px] [&>svg]:rounded-lg"
-            dangerouslySetInnerHTML={{ __html: svgContent }}
-          />
+        {hasVisual ? (
+          <div className="w-full flex items-center justify-center">
+            <PhysicsVisual id={diagramGuide.diagram_id} alt={diagramGuide.diagram_title} />
+          </div>
         ) : (
           <div className="flex flex-col items-center justify-center py-12 text-slate-500">
             <ImageIcon className="h-10 w-10 text-slate-600 mb-2" />

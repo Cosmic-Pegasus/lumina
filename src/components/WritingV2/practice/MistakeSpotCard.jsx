@@ -1,88 +1,53 @@
-import React, { useState, useEffect } from 'react';
-import { Eye, CheckCircle2, AlertTriangle } from 'lucide-react';
+import React from 'react';
+import { AlertTriangle, CheckCircle2 } from 'lucide-react';
+import { Reveal } from '../../EnglishV2/calm/CalmPractice';
 
-export default function MistakeSpotCard({ task, onMarkDone }) {
-  const q = task.item;
-  const [revealed, setRevealed] = useState(false);
-
-  useEffect(() => {
-    setRevealed(false);
-  }, [task.id]);
-
-  const handleReveal = () => {
-    setRevealed((r) => !r);
-    if (!revealed && onMarkDone) {
-      onMarkDone(task.id, true);
-    }
-  };
-
+function Lines({ text, className }) {
   return (
-    <div className="wr2-stack">
-      <div className="wr2-card">
-        <div className="wr2-prompt-top">
-          <span className="wr2-pill is-accent wr2-mono">Spot the Mistake · {q.q_id}</span>
-          {revealed && q.marks_lost && (
-            <span className="wr2-score-chip is-bad wr2-mono">{q.marks_lost}</span>
-          )}
-        </div>
-
-        <h2 className="wr2-prac-question">{q.question || q.title}</h2>
-
-        {/* Flawed snippet on tinted diagnostic sheet */}
-        <div className="wr2-bad-paper" style={{ borderRadius: 12, marginTop: 14 }}>
-          <div className="wr2-bad-paper-head">
-            <span>{q.title || 'Flawed Snippet'}</span>
-            <span>Find the slip</span>
+    <div className={className}>
+      {String(text || '')
+        .split('\n')
+        .map((line, idx) => (
+          <div key={idx} className="wr2-bad-line">
+            {line}
           </div>
-          <div className="wr2-bad-paper-body">
-            {String(q.flawed_snippet || '')
-              .split('\n')
-              .map((line, idx) => (
-                <div key={idx} className="wr2-bad-line">
-                  {line}
-                </div>
-              ))}
-          </div>
-        </div>
-
-        <div style={{ marginTop: 16 }}>
-          <button type="button" className="wr2-primary-btn" onClick={handleReveal}>
-            <Eye size={15} />
-            <span>{revealed ? 'Hide Answer' : 'Check What Is Wrong & Fix'}</span>
-          </button>
-        </div>
-      </div>
-
-      {revealed && (
-        <div className="wr2-stack-tight">
-          <div className="wr2-card wr2-loss-card">
-            <div className="wr2-fix-head" style={{ color: 'var(--negative)' }}>
-              <AlertTriangle size={16} />
-              <h3 style={{ color: 'var(--negative)', fontSize: 15, fontWeight: 600, margin: 0 }}>
-                What Went Wrong ({q.marks_lost})
-              </h3>
-            </div>
-            <p style={{ margin: '6px 0 0', fontSize: 14.5, color: 'var(--ink)' }}>{q.whats_wrong}</p>
-          </div>
-
-          <div className="wr2-card wr2-fix-card">
-            <div className="wr2-fix-head">
-              <CheckCircle2 size={16} />
-              <h4>Corrected Version</h4>
-            </div>
-            <div className="wr2-fixed-snippet">
-              {String(q.fixed_snippet || '')
-                .split('\n')
-                .map((line, idx) => (
-                  <div key={idx} className="wr2-bad-line">
-                    {line}
-                  </div>
-                ))}
-            </div>
-          </div>
-        </div>
-      )}
+        ))}
     </div>
   );
 }
 
+/** Read the snippet, find the slip yourself, then reveal (from the bottom bar). */
+export default function MistakeSpotCard({ task, revealed }) {
+  const q = task.item;
+  return (
+    <div className="ev2-prac-card">
+      <h2 className="ev2-prac-question">{q.question || q.title}</h2>
+
+      <div className="wr2-bad-paper wr2-calm-bad">
+        <div className="wr2-bad-paper-head">
+          <span>{q.title || 'Student snippet'}</span>
+          <span>Find the slip</span>
+        </div>
+        <Lines text={q.flawed_snippet} className="wr2-bad-paper-body" />
+      </div>
+
+      {!revealed && <p className="wr2-helper-line">Take a moment. What would an examiner circle here?</p>}
+
+      <Reveal show={revealed} className="ev2-prac-card">
+        <div className="ev2-prac-hint is-warn">
+          <div style={{ display: 'flex', alignItems: 'center', gap: 6, fontWeight: 600, marginBottom: 4, color: 'var(--negative)' }}>
+            <AlertTriangle size={14} /> What went wrong {q.marks_lost ? `· ${q.marks_lost}` : ''}
+          </div>
+          {q.whats_wrong}
+        </div>
+        <div className="wr2-fix-card wr2-calm-fix">
+          <div className="wr2-fix-head">
+            <CheckCircle2 size={16} />
+            <h4>Corrected version</h4>
+          </div>
+          <Lines text={q.fixed_snippet} className="wr2-fixed-snippet" />
+        </div>
+      </Reveal>
+    </div>
+  );
+}

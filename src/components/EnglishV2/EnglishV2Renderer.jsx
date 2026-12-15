@@ -1,28 +1,18 @@
-import React, { useState, useEffect, useMemo } from 'react';
+import React, { useState, useEffect, useMemo, useRef, useCallback } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import {
-  ArrowLeft,
-  Zap,
-  Sun,
-  Moon,
-  Maximize2,
-  Minimize2,
-  ChevronLeft,
-  ChevronRight,
-  SlidersHorizontal,
-  ListChecks,
-  PenTool,
-} from 'lucide-react';
+import { ArrowLeft, Zap, PenTool } from 'lucide-react';
+import { useReducedMotion } from 'framer-motion';
 import './englishV2.css';
+import './calmPath.css';
 import { hasEnglishPracticeAvailable } from '../../utils/contentLoader';
 import { recordLastActivity } from '../../utils/resumeActivity';
 import { normalizeEnglishV2 } from './normalizeEnglishV2';
 import { buildGuidedPath, TIER_PROFILES } from './guidedCurriculum';
+import { estimatePathMinutes, friendlyStepTitle, locateStep, pickCheer, stripLevelPrefix } from './calmPath';
 import GuidedOnboarding from './views/GuidedOnboarding';
 import GuidedPlayerView from './views/GuidedPlayerView';
 import RapidRevisionView from './views/RapidRevisionView';
-import JourneySidebar, { MobileJourneySheet } from './components/JourneySidebar';
-import LevelUnlockOverlay from './components/LevelUnlockOverlay';
+import CalmShell from './calm/CalmShell';
 
 function loadSavedState(storageKey) {
   try {
@@ -40,6 +30,7 @@ export default function EnglishV2Renderer({ content }) {
   const data = useMemo(() => normalizeEnglishV2(content), [content]);
   const storageKey = data ? `lumina-ev3-${data.unitId}` : 'lumina-ev3-default';
   const saved = useMemo(() => loadSavedState(storageKey), [storageKey]);
+  const reduceMotion = useReducedMotion();
 
   // Primary mode: 'guided' (step-by-step path) | 'revision' (1-Min Recap)
   const [mode, setMode] = useState(saved.mode === 'revision' ? 'revision' : 'guided');
@@ -49,18 +40,15 @@ export default function EnglishV2Renderer({ content }) {
 
   // Theme & focus
   const [paperTheme, setPaperTheme] = useState(Boolean(saved.paperTheme));
-  const [zenMode, setZenMode] = useState(false);
   const [mobileStepsOpen, setMobileStepsOpen] = useState(false);
   const [unlockEvent, setUnlockEvent] = useState(null);
+  const [toast, setToast] = useState(null);
 
   // Saved state helpers
   const [completedScenes, setCompletedScenes] = useState(Array.isArray(saved.completedScenes) ? saved.completedScenes : []);
   const [checkedCriteria, setCheckedCriteria] = useState(Array.isArray(saved.checkedCriteria) ? saved.checkedCriteria : []);
 
-  const guidedPath = useMemo(
-    () => buildGuidedPath(data, guidedTier || 'weak'),
-    [data, guidedTier]
-  );
+  const guidedPath = useMemo(() => buildGuidedPath(data, guidedTier || 'weak'), [data, guidedTier]);
 
   const currentStepIndex = guidedTier ? stepByTier[guidedTier] || 0 : 0;
 
@@ -100,26 +88,31 @@ export default function EnglishV2Renderer({ content }) {
     });
   }, [data, chapterId, guidedTier, currentStepIndex, guidedPath.steps.length, mode]);
 
-  // Global keyboard shortcuts
+  // "Welcome back" when a student returns mid-level, so they instantly know where they are
+  const welcomedRef = useRef(false);
   useEffect(() => {
-    const onKeyDown = (e) => {
-      const tag = e.target?.tagName;
-      const inInput = tag === 'INPUT' || tag === 'TEXTAREA' || e.target?.isContentEditable;
-      if (inInput) return;
+    if (welcomedRef.current || !data) return;
+    welcomedRef.current = true;
+    if (mode !== 'guided' || !guidedTier || completedSteps.length === 0) return;
+    const step = guidedPath.steps[currentStepIndex];
+    if (!step) return;
+    setToast({
+      id: 'welcome',
+      kind: 'welcome',
+      title: 'Welcome back',
+      detail: `Picking up at “${friendlyStepTitle(step)}”`,
+      duration: 3200,
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [data]);
 
-      if (e.key === 'Escape') {
-        if (mobileStepsOpen) setMobileStepsOpen(false);
-        else if (zenMode) setZenMode(false);
-      }
-    };
-
-    window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
-  }, [mobileStepsOpen, zenMode]);
+  const dismissToast = useCallback(() => setToast(null), []);
+  const dismissUnlock = useCallback(() => setUnlockEvent(null), []);
 
   if (!data) return null;
 
   const { meta } = data;
+  const backTo = `/subjects/english/literature?book=${meta.book || 'Vistas'}`;
 
   // Guided handlers
   const handleSelectTier = (tierId) => {
@@ -132,13 +125,36 @@ export default function EnglishV2Renderer({ content }) {
     if (!guidedTier) return;
     const clamped = Math.min(Math.max(0, nextIdx), Math.max(0, guidedPath.steps.length - 1));
     setStepByTier((prev) => ({ ...prev, [guidedTier]: clamped }));
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
   };
 
   const handleCompleteAndNext = () => {
     const activeStep = guidedPath.steps[currentStepIndex];
-    if (activeStep && !completedSteps.includes(activeStep.id)) {
-      setCompletedSteps((prev) => [...prev, activeStep.id]);
+    const wasDone = activeStep && completedSteps.includes(activeStep.id);
+    if (activeStep && !wasDone) {
+      const nextCompleted = [...completedSteps, activeStep.id];
+      setCompletedSteps(nextCompleted);
+
+      // Gentle acknowledgement: stage milestone, or a quick "done · n to go"
+      const { stage } = locateStep(guidedPath, activeStep);
+      const stageDone = stage && stage.steps.every((s) => nextCompleted.includes(s.id));
+      const remaining = guidedPath.steps.filter((s) => !nextCompleted.includes(s.id)).length;
+      setToast(
+        stageDone && stage.steps.length > 1
+          ? {
+              id: Date.now(),
+              kind: 'milestone',
+              title: `${stripLevelPrefix(stage.label)} complete`,
+              detail: remaining > 1 ? `Lovely. ${remaining} steps to go in this level.` : 'Almost there. One last check.',
+              duration: 2600,
+            }
+          : {
+              id: Date.now(),
+              kind: 'check',
+              title: pickCheer(nextCompleted.length),
+              detail: remaining > 0 ? `${remaining} step${remaining === 1 ? '' : 's'} to go` : 'Level complete',
+            }
+      );
     }
     if (activeStep?.scene?.scene_id && !completedScenes.includes(activeStep.scene.scene_id)) {
       setCompletedScenes((prev) => [...prev, activeStep.scene.scene_id]);
@@ -181,311 +197,123 @@ export default function EnglishV2Renderer({ content }) {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
+  const changeLevel = () => {
+    setMode('guided');
+    setGuidedTier(null);
+  };
+
   const toggleCriterion = (id) => {
-    setCheckedCriteria((prev) =>
-      prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]
-    );
+    setCheckedCriteria((prev) => (prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]));
   };
 
   // Onboarding Screen when in guided mode and no tier chosen yet
   if (mode === 'guided' && !guidedTier) {
     return (
-      <div className={`ev2-root is-zen ${paperTheme ? 'is-paper' : ''}`} style={{ display: 'block' }}>
-        <GuidedOnboarding
-          data={data}
-          practiceUrl={practiceUrl}
-          onSelectTier={handleSelectTier}
-          onOpenLibrary={openRecap}
-        />
-      </div>
+      <GuidedOnboarding
+        data={data}
+        practiceUrl={practiceUrl}
+        completedSteps={completedSteps}
+        paperTheme={paperTheme}
+        onSelectTier={handleSelectTier}
+        onOpenLibrary={openRecap}
+      />
     );
   }
 
   const activeTierProfile = TIER_PROFILES[guidedTier || 'weak'];
   const currentStep = guidedPath.steps[currentStepIndex];
   const guidedDoneInTier = guidedPath.steps.filter((s) => completedSteps.includes(s.id)).length;
-  const guidedPct = guidedPath.steps.length
-    ? Math.round((guidedDoneInTier / guidedPath.steps.length) * 100)
-    : 0;
+  const guidedPct = guidedPath.steps.length ? Math.round((guidedDoneInTier / guidedPath.steps.length) * 100) : 0;
+  const minutesLeft = estimatePathMinutes(guidedPath.steps, data, completedSteps);
+  const levelLabel = mode === 'revision' ? '1-Min Recap' : activeTierProfile.name;
 
-  const topbarTitle = mode === 'revision' ? '1-Min Exam Recap' : activeTierProfile.name;
-  const topbarSub =
+  const shellActions = [
     mode === 'revision'
-      ? `${meta.chapter_title} · Rapid Revision`
-      : `Step ${currentStepIndex + 1} of ${guidedPath.steps.length} · ${currentStep?.stageLabel || ''}`;
+      ? { key: 'back', label: 'Back to path', icon: ArrowLeft, onClick: () => setMode('guided') }
+      : { key: 'recap', label: '1-Min Recap', icon: Zap, onClick: openRecap },
+    practiceUrl && { key: 'practice', label: 'Practice', icon: PenTool, to: `${practiceUrl}?level=${guidedTier || 'weak'}`, emphasis: true },
+  ].filter(Boolean);
 
   return (
-    <div className={`ev2-root ${paperTheme ? 'is-paper' : ''} ${zenMode ? 'is-zen' : ''}`}>
-      {/* Left Navigation Rail */}
-      {!zenMode && (
-        <JourneySidebar
-          backTo={`/subjects/english/literature?book=${meta.book || 'Vistas'}`}
-          backLabel={meta.book || 'Literature'}
-          eyebrow={`${meta.book} · ${meta.genre ? meta.genre.charAt(0).toUpperCase() + meta.genre.slice(1) : 'Prose'}`}
-          title={meta.chapter_title}
-          subtitle={meta.author_or_poet}
-          maxUnlockedLevelNum={activeTierProfile.levelNum}
-          currentLevelNum={currentStep?.levelNum || activeTierProfile.levelNum}
-          currentStageId={currentStep?.stageId}
-          currentItemIndex={currentStepIndex}
-          stages={guidedPath.stages}
-          itemsKey="steps"
-          completedIds={completedSteps}
-          onSelectIndex={(idx) => {
-            setMode('guided');
-            setStepForCurrentTier(idx);
-          }}
-          onChangeLevel={() => {
-            setMode('guided');
-            setGuidedTier(null);
-          }}
-          progressDone={guidedDoneInTier}
-          progressTotal={guidedPath.steps.length}
-          progressPct={guidedPct}
-        />
-      )}
+    <>
+      <CalmShell
+        paperTheme={paperTheme}
+        onToggleTheme={() => setPaperTheme((p) => !p)}
+        backTo={backTo}
+        backLabel={meta.book || 'Literature'}
+        eyebrow={`${meta.book} · ${meta.genre ? meta.genre.charAt(0).toUpperCase() + meta.genre.slice(1) : 'Prose'}`}
+        title={meta.chapter_title}
+        subtitle={meta.author_or_poet}
+        levelLabel={levelLabel}
+        stages={guidedPath.stages}
+        itemsKey="steps"
+        completedIds={completedSteps}
+        currentItemId={currentStep?.id}
+        currentItemIndex={mode === 'guided' ? currentStepIndex : -1}
+        currentStageId={mode === 'guided' ? currentStep?.stageId : null}
+        currentLevelNum={currentStep?.levelNum || activeTierProfile.levelNum}
+        maxUnlockedLevelNum={activeTierProfile.levelNum}
+        onSelectIndex={(idx) => {
+          setMode('guided');
+          setStepForCurrentTier(idx);
+        }}
+        onChangeLevel={changeLevel}
+        progressDone={guidedDoneInTier}
+        progressTotal={guidedPath.steps.length}
+        minutesLeft={minutesLeft}
+        showPath={mode === 'guided'}
+        actions={shellActions}
+        stepsOpen={mobileStepsOpen}
+        onStepsOpenChange={setMobileStepsOpen}
+        sheetTitle={activeTierProfile.name}
+        toast={toast}
+        onToastDone={dismissToast}
+        unlockEvent={unlockEvent}
+        onUnlockDismiss={dismissUnlock}
+      >
+        {mode === 'revision' ? (
+          <RapidRevisionView
+            data={data}
+            checkedCriteria={checkedCriteria}
+            onToggleCriterion={toggleCriterion}
+            onResetChecklist={() => setCheckedCriteria([])}
+          />
+        ) : (
+          <GuidedPlayerView
+            data={data}
+            path={guidedPath}
+            practiceUrl={practiceUrl}
+            stepIndex={currentStepIndex}
+            completedSteps={completedSteps}
+            checkedCriteria={checkedCriteria}
+            onPrevStep={() => setStepForCurrentTier(currentStepIndex - 1)}
+            onJumpToStep={setStepForCurrentTier}
+            onCompleteAndNext={handleCompleteAndNext}
+            onLevelUp={handleLevelUp}
+            onToggleCriterion={toggleCriterion}
+            onOpenLibrary={openRecap}
+            onOpenSteps={() => setMobileStepsOpen(true)}
+          />
+        )}
+      </CalmShell>
 
-      {/* Main Content Shell */}
-      <div className="ev2-main">
-        <header className="ev2-topbar">
-          <div className="ev2-topbar-left">
-            <Link
-              to={`/subjects/english/literature?book=${meta.book || 'Vistas'}`}
-              className="ev2-ctrl-btn ev2-mobile-only"
-              style={{ width: 32, padding: 0, justifyContent: 'center' }}
-              aria-label={`Back to ${meta.book || 'Literature'}`}
-            >
-              <ArrowLeft size={15} />
-            </Link>
-            {zenMode && (
-              <button
-                type="button"
-                className="ev2-ctrl-btn"
-                onClick={() => setZenMode(false)}
-                title="Show sidebar"
-              >
-                <Minimize2 size={14} />
-                <span>Show Sidebar</span>
-              </button>
-            )}
-            <span className="ev2-topbar-crumb">{topbarTitle}</span>
-            <span className="ev2-topbar-sub">· {topbarSub}</span>
-          </div>
-
-          <div className="ev2-topbar-actions">
-            {mode === 'revision' && (
-              <button
-                type="button"
-                className="ev2-ctrl-btn"
-                onClick={() => setMode('guided')}
-              >
-                <ArrowLeft size={13} />
-                <span>Step-by-Step</span>
-              </button>
-            )}
-
-            {mode === 'guided' && (
-              <button
-                type="button"
-                className="ev2-ctrl-btn ev2-mobile-only"
-                onClick={() => setGuidedTier(null)}
-                title="Switch level"
-              >
-                <SlidersHorizontal size={13} />
-                <span>{activeTierProfile.shortName}</span>
-              </button>
-            )}
-
-            {mode === 'guided' && (
-              <button
-                type="button"
-                className="ev2-ctrl-btn hidden sm:inline-flex"
-                onClick={openRecap}
-                title="1-Minute Exam Recap"
-              >
-                <Zap size={14} />
-                <span>1-Min Recap</span>
-              </button>
-            )}
-
-            {practiceUrl && (
-              <Link
-                to={`${practiceUrl}?level=${guidedTier || 'weak'}`}
-                className="ev2-practice-btn"
-                title="Practice questions for this level"
-              >
-                <PenTool size={14} />
-                <span>Practice</span>
-              </Link>
-            )}
-
-            <button
-              type="button"
-              className="ev2-ctrl-btn"
-              onClick={() => setPaperTheme((p) => !p)}
-              title={paperTheme ? 'Switch to Night reading' : 'Switch to Day reading'}
-            >
-              {paperTheme ? <Moon size={14} /> : <Sun size={14} />}
-              <span className="hidden sm:inline">{paperTheme ? 'Night' : 'Day'}</span>
-            </button>
-
-            <button
-              type="button"
-              className={`ev2-ctrl-btn ${zenMode ? 'is-active' : ''}`}
-              onClick={() => setZenMode((z) => !z)}
-              title="Hide sidebar for distraction-free reading"
-            >
-              {zenMode ? <Minimize2 size={14} /> : <Maximize2 size={14} />}
-              <span className="hidden sm:inline">{zenMode ? 'Exit Full' : 'Focus'}</span>
-            </button>
-          </div>
-        </header>
-
-        <main className="ev2-canvas">
-          {mode === 'revision' ? (
-            <RapidRevisionView
-              data={data}
-              checkedCriteria={checkedCriteria}
-              onToggleCriterion={toggleCriterion}
-              onResetChecklist={() => setCheckedCriteria([])}
-            />
-          ) : (
-            <GuidedPlayerView
-              data={data}
-              path={guidedPath}
-              practiceUrl={practiceUrl}
-              stepIndex={currentStepIndex}
-              completedSteps={completedSteps}
-              checkedCriteria={checkedCriteria}
-              onPrevStep={() => setStepForCurrentTier(currentStepIndex - 1)}
-              onJumpToStep={setStepForCurrentTier}
-              onCompleteAndNext={handleCompleteAndNext}
-              onLevelUp={handleLevelUp}
-              onToggleCriterion={toggleCriterion}
-              onOpenLibrary={openRecap}
-            />
-          )}
-        </main>
-      </div>
-
-      {/* Mobile Bottom Navigation */}
-      {!zenMode && (
-        mode === 'revision' ? (
-          <nav className="ev2-mobile-bar" style={{ gridTemplateColumns: 'repeat(2, 1fr)' }} aria-label="Mobile recap controls">
-            <button
-              type="button"
-              className="ev2-mobile-tab is-active"
-              onClick={() => setMode('guided')}
-            >
+      {/* Phone bar while in the recap */}
+      {mode === 'revision' && (
+        <div className={`ev2-root ${paperTheme ? 'is-paper' : ''}`} style={{ minHeight: 0, display: 'contents' }}>
+          <nav className="ev2-mobile-bar" style={{ gridTemplateColumns: practiceUrl ? 'repeat(2, 1fr)' : '1fr' }} aria-label="Recap controls">
+            <button type="button" className="ev2-mobile-tab is-active" onClick={() => setMode('guided')}>
               <ArrowLeft size={18} />
-              <span>Back to Study</span>
+              <span>Back to path</span>
             </button>
             {practiceUrl && (
-              <Link
-                to={`${practiceUrl}?level=${guidedTier || 'weak'}`}
-                className="ev2-mobile-tab"
-                style={{ textDecoration: 'none' }}
-              >
+              <Link to={`${practiceUrl}?level=${guidedTier || 'weak'}`} className="ev2-mobile-tab" style={{ textDecoration: 'none' }}>
                 <PenTool size={18} />
                 <span>Practice</span>
               </Link>
             )}
           </nav>
-        ) : (
-          <nav className="ev2-mobile-bar" style={{ gridTemplateColumns: 'repeat(3, 1fr)' }} aria-label="Mobile guided controls">
-            <button
-              type="button"
-              className="ev2-mobile-tab"
-              disabled={currentStepIndex === 0}
-              onClick={() => setStepForCurrentTier(currentStepIndex - 1)}
-            >
-              <ChevronLeft size={18} />
-              <span>Prev</span>
-            </button>
-
-            <button
-              type="button"
-              className="ev2-mobile-tab"
-              onClick={() => setMobileStepsOpen(true)}
-            >
-              <ListChecks size={18} />
-              <span>Steps ({currentStepIndex + 1}/{guidedPath.steps.length})</span>
-            </button>
-
-            {currentStepIndex < guidedPath.steps.length - 1 ? (
-              <button
-                type="button"
-                className="ev2-mobile-tab is-active"
-                onClick={handleCompleteAndNext}
-              >
-                <ChevronRight size={18} />
-                <span>Next</span>
-              </button>
-            ) : activeTierProfile.nextTier ? (
-              (() => {
-                const unfinished = guidedPath.steps
-                  .slice(0, Math.max(0, guidedPath.steps.length - 1))
-                  .filter((s) => !completedSteps.includes(s.id));
-                return unfinished.length === 0 ? (
-                  <button
-                    type="button"
-                    className="ev2-mobile-tab is-active"
-                    onClick={() => handleLevelUp(activeTierProfile.nextTier)}
-                  >
-                    <ChevronRight size={18} />
-                    <span>Level Up</span>
-                  </button>
-                ) : (
-                  <button
-                    type="button"
-                    className="ev2-mobile-tab is-active"
-                    onClick={() => setStepForCurrentTier(unfinished[0].index)}
-                  >
-                    <ChevronRight size={18} />
-                    <span>{unfinished.length} Left</span>
-                  </button>
-                );
-              })()
-            ) : (
-              <button
-                type="button"
-                className="ev2-mobile-tab is-active"
-                onClick={openRecap}
-              >
-                <Zap size={18} />
-                <span>Morning Card</span>
-              </button>
-            )}
-          </nav>
-        )
+        </div>
       )}
-
-      {/* Mobile Guided Steps Sheet */}
-      <MobileJourneySheet
-        isOpen={mobileStepsOpen}
-        onClose={() => setMobileStepsOpen(false)}
-        title={activeTierProfile.name}
-        maxUnlockedLevelNum={activeTierProfile.levelNum}
-        currentLevelNum={currentStep?.levelNum || activeTierProfile.levelNum}
-        currentStageId={currentStep?.stageId}
-        currentItemIndex={currentStepIndex}
-        stages={guidedPath.stages}
-        itemsKey="steps"
-        completedIds={completedSteps}
-        onSelectIndex={(idx) => {
-          setMode('guided');
-          setStepForCurrentTier(idx);
-        }}
-        onChangeLevel={() => {
-          setMode('guided');
-          setGuidedTier(null);
-        }}
-        progressDone={guidedDoneInTier}
-        progressTotal={guidedPath.steps.length}
-        progressPct={guidedPct}
-      />
-
-      <LevelUnlockOverlay unlockEvent={unlockEvent} onDismiss={() => setUnlockEvent(null)} />
-    </div>
+    </>
   );
 }

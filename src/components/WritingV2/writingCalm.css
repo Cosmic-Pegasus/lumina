@@ -1,0 +1,320 @@
+/* ══════════════════════════════════════════════════════════════════
+   Writing Skills inside the calm English frame
+   The wr2 tokens share names with ev2, so content styles carry over.
+   ══════════════════════════════════════════════════════════════════ */
+
+.wr2-root.wr2-embed {
+  display: block;
+  min-height: 0;
+  background: transparent;
+  grid-template-columns: none;
+  font-size: inherit;
+  line-height: inherit;
+}
+
+.wr2-embed .wr2-stack,
+.wr2-embed .wr2-stack-tight {
+  gap: 14px;
+}
+
+.wr2-embed .wr2-lead-prose {
+  font-family: var(--font-serif);
+  font-size: 17px;
+  line-height: 1.75;
+}
+
+.wr2-embed .wr2-helper-line {
+  font-size: 13.5px;
+}
+
+/* ── Marks split (overview) ── */
+.wr2-calm-marks {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 10px;
+}
+
+.wr2-calm-mark {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 14px 14px 12px;
+  border-radius: 12px;
+  background: var(--raised);
+  border: 1px solid var(--border);
+}
+
+.wr2-calm-mark-num {
+  font-size: 26px;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--accent);
+}
+
+.wr2-calm-mark-part {
+  font-size: 13.5px;
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.wr2-calm-mark-bar {
+  height: 4px;
+  border-radius: 99px;
+  background: var(--rule);
+  overflow: hidden;
+}
+
+.wr2-calm-mark-bar > span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--accent);
+}
+
+/* ── Pill tabs with a sliding highlight ── */
+.wr2-calm-tabs {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 12px;
+  background: var(--raised);
+  border: 1px solid var(--border);
+  overflow-x: auto;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.wr2-calm-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.wr2-calm-tab {
+  position: relative;
+  flex: 0 0 auto;
+  border: 0;
+  background: transparent;
+  padding: 7px 13px;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--muted);
+  white-space: nowrap;
+  transition: color 0.2s ease;
+}
+
+.wr2-calm-tab.is-active {
+  color: var(--ink);
+}
+
+.wr2-calm-tab-bg {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--surface);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.18), inset 0 0 0 1px var(--border);
+}
+
+.wr2-calm-tab-text {
+  position: relative;
+}
+
+/* ── Checklist with a meter ── */
+.wr2-calm-check {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.wr2-calm-check-meter {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.wr2-calm-check-track {
+  flex: 1;
+  height: 4px;
+  border-radius: 99px;
+  background: var(--rule);
+  overflow: hidden;
+}
+
+.wr2-calm-check-track > span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--positive);
+}
+
+.wr2-embed .wr2-check-row {
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.wr2-embed .wr2-check-row.is-checked {
+  border-color: var(--positive-line);
+  background: var(--positive-bg);
+}
+
+.wr2-calm-check-done {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13.5px;
+  color: var(--positive);
+  font-weight: 500;
+}
+
+/* ── Swipeable question-type card ── */
+.wr2-calm-deck-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.wr2-calm-deck-nav {
+  display: flex;
+  gap: 6px;
+}
+
+.wr2-calm-typecard {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 20px;
+  border-radius: 14px;
+  background: var(--raised);
+  border: 1px solid var(--border);
+  touch-action: pan-y;
+  cursor: grab;
+}
+
+.wr2-calm-typecard:active {
+  cursor: grabbing;
+}
+
+.wr2-calm-typecard-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 19px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.wr2-calm-pips {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+}
+
+/* ── Clinic ── */
+.wr2-calm-bad {
+  border: 1px solid var(--negative-line);
+  border-radius: 12px;
+}
+
+.wr2-calm-fix {
+  border: 1px solid var(--positive-line);
+  border-radius: 12px;
+  padding: 16px;
+}
+
+.wr2-calm-fix p {
+  margin: 6px 0 0;
+  font-size: 14.5px;
+  line-height: 1.65;
+}
+
+/* ── Line upgrades ── */
+.wr2-calm-upgrade {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px;
+  border-radius: 12px;
+  background: var(--raised);
+  border: 1px solid var(--border);
+}
+
+.wr2-calm-upgrade-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.wr2-calm-upgrade .wr2-upgrade-basic p,
+.wr2-calm-upgrade .wr2-upgrade-better p {
+  margin: 4px 0 0;
+  font-size: 14.5px;
+  line-height: 1.6;
+}
+
+.wr2-calm-upgrade .wr2-upgrade-basic p {
+  color: var(--muted);
+  text-decoration: line-through;
+  text-decoration-color: var(--negative-line);
+}
+
+.wr2-calm-upgrade .wr2-upgrade-better {
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: var(--accent-bg, rgba(214, 170, 92, 0.08));
+  border: 1px solid var(--accent-line);
+}
+
+.wr2-calm-upgrade .wr2-reveal-btn {
+  width: 100%;
+  transition: background 0.2s ease;
+}
+
+.wr2-calm-upgrade .wr2-reveal-btn:hover {
+  background: var(--accent-bg, rgba(214, 170, 92, 0.08));
+}
+
+/* ── Level picker rubric strip ── */
+.ev2-calm-rubric {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.ev2-calm-rubric-cell {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+
+.ev2-calm-rubric-marks {
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.ev2-calm-rubric-part {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+@media (max-width: 960px) {
+  .wr2-embed .wr2-trap-row {
+    grid-template-columns: 1fr;
+  }
+
+  .wr2-calm-typecard {
+    padding: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wr2-calm-tab {
+    transition: none;
+  }
+}

@@ -64,12 +64,6 @@ const ENGLISH_PILLARS = [
 
 const UPCOMING_SUBJECTS = [
   {
-    id: 'physics',
-    name: 'Physics',
-    note: 'Derivations, graphs & numericals',
-    icon: Atom,
-  },
-  {
     id: 'chemistry',
     name: 'Chemistry',
     note: 'Organic reactions & solutions',
@@ -141,6 +135,18 @@ export default function LandingPage() {
         title: 'Writing Skills Studio',
         meta: 'Section B · 18 Marks · 7 Units',
         to: '/subjects/english/writing',
+      },
+      {
+        id: 'phy-hub',
+        title: 'Physics (Class 12)',
+        meta: 'Weak · Moderate · Topper Guided Studio',
+        to: '/subjects/physics/chapters',
+      },
+      {
+        id: 'phy-ch1',
+        title: 'Electric Charges and Fields',
+        meta: 'Physics Ch 1 · 3-Level Study & Practice',
+        to: '/subjects/physics/chapters/electric-charges/notes',
       },
     ];
 
@@ -475,7 +481,7 @@ export default function LandingPage() {
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5">
-              {/* Active Subject */}
+              {/* Active Subjects */}
               <Link
                 to="/subjects/english/dashboard"
                 className="bg-[#1b1917] hover:bg-[#211e1a] border border-[#dfa44d]/45 rounded-xl p-4 flex flex-col justify-between gap-4 transition-colors"
@@ -494,7 +500,25 @@ export default function LandingPage() {
                 </div>
               </Link>
 
-              {/* 4 Locked Coming Soon Subjects */}
+              <Link
+                to="/subjects/physics/chapters"
+                className="bg-[#1b1917] hover:bg-[#211e1a] border border-[#dfa44d]/45 rounded-xl p-4 flex flex-col justify-between gap-4 transition-colors"
+              >
+                <div className="flex items-center justify-between">
+                  <div className="w-9 h-9 rounded-lg bg-[#dfa44d]/15 border border-[#dfa44d]/30 flex items-center justify-center text-[#dfa44d]">
+                    <Atom size={17} />
+                  </div>
+                  <span className="text-[11px] font-medium px-2 py-0.5 rounded bg-[#dfa44d]/15 text-[#dfa44d]">
+                    New · Live
+                  </span>
+                </div>
+                <div>
+                  <div className="text-base font-medium text-[#ece7dd]">Physics</div>
+                  <div className="text-xs text-[#a69e90] mt-0.5">3-level guided path live</div>
+                </div>
+              </Link>
+
+              {/* 3 Locked Coming Soon Subjects */}
               {UPCOMING_SUBJECTS.map((subj) => {
                 const Icon = subj.icon;
                 const isClicked = lockedNoteId === subj.id;

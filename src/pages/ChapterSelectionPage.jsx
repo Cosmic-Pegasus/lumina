@@ -20,6 +20,8 @@ function ChapterSelectionPage() {
 
     const subject = subjects.find(s => s.id === subjectId);
     const isEnglish = subjectId === 'english';
+    const isPhysics = subjectId === 'physics';
+    const isDarkThemed = isEnglish || isPhysics;
 
     const [subjectChapters, setSubjectChapters] = useState([]);
     const [loading, setLoading] = useState(true);
@@ -177,9 +179,9 @@ function ChapterSelectionPage() {
     };
 
     return (
-        <div className={`min-h-screen relative overflow-hidden font-sans ${isEnglish ? 'bg-[#131210] text-[#ece7dd] pb-24 md:pb-16' : 'bg-[#090807] text-stone-200 selection:bg-rose-500/30'}`}>
-            {/* Subtle Prism Backdrop (English view) */}
-            {isEnglish && (
+        <div className={`min-h-screen relative overflow-hidden font-sans ${isDarkThemed ? 'bg-[#131210] text-[#ece7dd] pb-24 md:pb-16' : 'bg-[#090807] text-stone-200 selection:bg-rose-500/30'}`}>
+            {/* Subtle Prism Backdrop (English & Physics view) */}
+            {isDarkThemed && (
                 <div className="fixed inset-0 pointer-events-none z-0 bg-[#131210]" aria-hidden="true">
                     <Prism
                         animationType="rotate"
@@ -199,8 +201,8 @@ function ChapterSelectionPage() {
                 </div>
             )}
 
-            {/* Ambient Background Glows (non-English only) */}
-            {!isEnglish && (
+            {/* Ambient Background Glows (legacy subjects only) */}
+            {!isDarkThemed && (
                 <div className="absolute inset-0 pointer-events-none">
                     <div className={`absolute top-0 left-1/4 w-[600px] h-[600px] bg-gradient-to-br ${gradient.light} rounded-full blur-3xl opacity-30`}></div>
                     <div className="absolute top-1/3 right-1/4 w-[450px] h-[450px] bg-amber-500/5 rounded-full blur-3xl"></div>
@@ -209,7 +211,7 @@ function ChapterSelectionPage() {
             )}
 
             {/* Navigation */}
-            <nav className={`relative z-10 container-app pt-6 ${isEnglish ? 'max-w-5xl mx-auto pr-14 md:pr-16 border-b border-[#24201b] pb-5' : ''}`}>
+            <nav className={`relative z-10 container-app pt-6 ${isDarkThemed ? 'max-w-5xl mx-auto pr-14 md:pr-16 border-b border-[#24201b] pb-5' : ''}`}>
                 <div className="flex items-center justify-between">
                     <div className="flex items-center gap-3">
                         {isEnglish ? (
@@ -224,6 +226,18 @@ function ChapterSelectionPage() {
                                 <span className="text-[#4a4339]">/</span>
                                 <span className="text-sm text-[#a69e90] hidden sm:inline">Literature</span>
                             </>
+                        ) : isPhysics ? (
+                            <>
+                                <Link
+                                    to="/subjects"
+                                    className="flex items-center gap-2 text-[#a69e90] hover:text-[#ece7dd] transition-colors text-sm"
+                                >
+                                    <ArrowLeft size={16} strokeWidth={1.6} />
+                                    <span>All Subjects</span>
+                                </Link>
+                                <span className="text-[#4a4339]">/</span>
+                                <span className="text-sm text-[#a69e90] hidden sm:inline">Class 12 Physics</span>
+                            </>
                         ) : (
                             <Link to="/subjects" className="flex items-center gap-2 text-white/50 hover:text-white transition-colors">
                                 <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -235,9 +249,9 @@ function ChapterSelectionPage() {
                     </div>
 
                     <div className="flex items-center gap-4">
-                        {isEnglish ? (
+                        {isDarkThemed ? (
                             <span className="text-xs font-mono tabular-nums text-[#a69e90] hidden sm:inline">
-                                {subjectChapters.length} texts · CBSE Class 12
+                                {subjectChapters.length} {isEnglish ? 'texts' : 'chapters'} · CBSE Class 12
                             </span>
                         ) : (
                             <Link to="/" className="flex items-center gap-2">
@@ -249,7 +263,7 @@ function ChapterSelectionPage() {
             </nav>
 
             {/* Header */}
-            <header className={`relative z-10 container-app ${isEnglish ? 'max-w-5xl mx-auto pt-8 pb-6' : 'pt-10 pb-6'}`}>
+            <header className={`relative z-10 container-app ${isDarkThemed ? 'max-w-5xl mx-auto pt-8 pb-6' : 'pt-10 pb-6'}`}>
                 {isEnglish ? (
                     <div className="max-w-3xl">
                         <p className="text-xs font-medium text-[#dfa44d] mb-2">
@@ -264,6 +278,22 @@ function ChapterSelectionPage() {
                         </h1>
                         <p className="text-[#a69e90] text-sm sm:text-base leading-relaxed">
                             Select a text to open step-by-step guided study notes and practice questions
+                        </p>
+                    </div>
+                ) : isPhysics ? (
+                    <div className="max-w-3xl">
+                        <p className="text-xs font-medium text-[#dfa44d] mb-2">
+                            CBSE Class 12 · Code 042
+                        </p>
+
+                        <h1
+                            className="text-3xl sm:text-4xl font-normal text-[#ece7dd] tracking-tight mb-2.5"
+                            style={{ fontFamily: "'Lora', Georgia, serif" }}
+                        >
+                            Physics Chapters
+                        </h1>
+                        <p className="text-[#a69e90] text-sm sm:text-base leading-relaxed">
+                            Chapter 1 launches our calm 3-Level Guided Studio (Foundation → Board-Ready → Topper). Pick a chapter to study or jump straight to practice.
                         </p>
                     </div>
                 ) : (
@@ -380,7 +410,7 @@ function ChapterSelectionPage() {
             )}
 
             {/* Chapters List */}
-            <main className={`relative z-10 container-app ${isEnglish ? 'max-w-5xl mx-auto pb-8' : 'pb-16'}`}>
+            <main className={`relative z-10 container-app ${isDarkThemed ? 'max-w-5xl mx-auto pb-8' : 'pb-16'}`}>
                 {loading ? (
                     <div className="flex justify-center items-center py-20">
                         <div className="w-7 h-7 border-2 border-[#2a2620] border-t-[#dfa44d] rounded-full animate-spin"></div>
@@ -489,6 +519,83 @@ function ChapterSelectionPage() {
                             })
                         )}
                     </div>
+                ) : isPhysics ? (
+                    <div className="space-y-3">
+                        {subjectChapters.map((chapter, index) => {
+                            const isGuidedLive = chapter.id === 'electric-charges';
+                            const notesTo = isGuidedLive
+                                ? `/subjects/physics/chapters/${chapter.id}/notes`
+                                : `/subjects/physics/chapters/${chapter.id}`;
+
+                            return (
+                                <div
+                                    key={chapter.id}
+                                    className={`group rounded-2xl border p-5 sm:p-6 transition-colors flex flex-col sm:flex-row sm:items-center justify-between gap-4 ${
+                                        isGuidedLive
+                                            ? 'bg-[#1b1814]/95 border-[#dfa44d]/45 hover:border-[#dfa44d]'
+                                            : 'bg-[#1a1815]/85 border-[#2a2620] hover:border-[#3c362e]'
+                                    }`}
+                                >
+                                    <Link to={notesTo} className="flex items-start sm:items-center gap-4 flex-1 min-w-0">
+                                        <div
+                                            className={`w-11 h-11 rounded-xl border flex items-center justify-center font-mono text-sm font-semibold shrink-0 ${
+                                                isGuidedLive
+                                                    ? 'bg-[#dfa44d]/15 border-[#dfa44d]/40 text-[#dfa44d]'
+                                                    : 'bg-[#221f1b] border-[#2e2922] text-[#a69e90]'
+                                            }`}
+                                        >
+                                            {index + 1}
+                                        </div>
+
+                                        <div className="min-w-0">
+                                            <div className="flex items-center gap-2 flex-wrap mb-1">
+                                                {isGuidedLive ? (
+                                                    <span className="text-[11px] font-semibold px-2 py-0.5 rounded bg-[#dfa44d]/15 border border-[#dfa44d]/35 text-[#dfa44d]">
+                                                        3-Level Guided Studio · Live
+                                                    </span>
+                                                ) : (
+                                                    <span className="text-[11px] font-medium px-2 py-0.5 rounded bg-[#221f1b] text-[#a69e90]">
+                                                        Chapter Notes
+                                                    </span>
+                                                )}
+                                                <span className="text-[11px] font-mono text-[#a69e90]">
+                                                    {chapter.weightage}% weightage · {chapter.difficulty}
+                                                </span>
+                                            </div>
+                                            <h3
+                                                className="text-base sm:text-lg font-medium text-[#ece7dd] group-hover:text-[#dfa44d] transition-colors truncate"
+                                                style={{ fontFamily: "'Lora', Georgia, serif" }}
+                                            >
+                                                {chapter.name}
+                                            </h3>
+                                        </div>
+                                    </Link>
+
+                                    <div className="flex items-center gap-2.5 shrink-0 self-end sm:self-center">
+                                        {isGuidedLive && (
+                                            <Link
+                                                to={`/subjects/physics/chapters/${chapter.id}/practice`}
+                                                className="px-3.5 py-2 rounded-xl bg-[#221f1b] hover:bg-[#2a2620] border border-[#2e2922] text-xs font-semibold text-[#ece7dd] transition-colors"
+                                            >
+                                                Practice Drills
+                                            </Link>
+                                        )}
+                                        <Link
+                                            to={notesTo}
+                                            className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold transition-colors ${
+                                                isGuidedLive
+                                                    ? 'bg-[#dfa44d] text-[#17120b] hover:bg-[#e7b261]'
+                                                    : 'bg-[#221f1b] text-[#ece7dd] border border-[#2e2922] hover:border-[#dfa44d]/40'
+                                            }`}
+                                        >
+                                            <span>{isGuidedLive ? 'Open Guided Studio' : 'Open Chapter'}</span>
+                                            <ArrowRight size={14} />
+                                        </Link>
+                                    </div>
+                                </div>
+                            );
+                        })}
+                    </div>
                 ) : (
                     // Default layout for other subjects (Physics, Chemistry, Maths, PE, Biology)
                     <div className="space-y-3">
@@ -554,8 +661,8 @@ function ChapterSelectionPage() {
                     </div>
                 )}
 
-                {/* Legend (For non-English or general view) */}
-                {!isEnglish && (
+                {/* Legend (For non-themed subjects) */}
+                {!isDarkThemed && (
                     <div className="mt-12 flex flex-wrap items-center justify-center gap-6 text-sm text-white/40">
                         <div className="flex items-center gap-2">
                             <span className={`w-2.5 h-2.5 rounded-full ${difficultyConfig.easy.bg}`}></span>
@@ -572,7 +679,7 @@ function ChapterSelectionPage() {
                     </div>
                 )}
             </main>
-            {isEnglish && !loading && filteredChapters.length > 0 && (
+            {isDarkThemed && !loading && (
                 <GradualBlur
                     target="page"
                     position="bottom"

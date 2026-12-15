@@ -379,10 +379,10 @@ export function buildGuidedPath(data, maxUnlockedTier = 'weak') {
     type: 'checkpoint',
     title:
       tier === 'weak'
-        ? 'Complete Level 1 to Move to Level 2'
+        ? 'A Quick Check Before Level 2'
         : tier === 'moderate'
-        ? 'Complete Levels 1–2 to Move to Level 3'
-        : 'Topper Mastery Check',
+        ? 'A Quick Check Before Level 3'
+        : 'Final Mastery Check',
     shortTitle: tier === 'topper' ? 'Mastery Check' : `Move to Level ${tierMeta.levelNum + 1}`,
     subtitle:
       tierMeta.nextTier

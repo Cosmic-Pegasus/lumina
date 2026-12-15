@@ -5,12 +5,6 @@ import EnglishMobileNav from '../components/EnglishV2/components/EnglishMobileNa
 
 const COMING_SOON_SUBJECTS = [
   {
-    id: 'physics',
-    name: 'Physics',
-    desc: 'Derivations, graphs, numericals, and board PYQs',
-    icon: Atom,
-  },
-  {
     id: 'chemistry',
     name: 'Chemistry',
     desc: 'Organic mechanisms, electrochemistry, and NCERT reactions',
@@ -45,45 +39,76 @@ export default function SubjectSelectionPage() {
             Subjects
           </h1>
           <p className="text-sm sm:text-base text-[#a69e90] max-w-2xl">
-            English Core (301) is live with full study guides and PYQ practice. Four more subjects are currently locked while in preparation.
+            English Core (301) and Physics (042) are live with calm, guided 3-level study studios and board practice. Three more subjects are currently locked while in preparation.
           </p>
         </header>
 
-        {/* Live Subject: English */}
+        {/* Live Subjects: English & Physics */}
         <section className="py-8">
           <div className="flex items-center justify-between mb-4">
             <h2 className="text-sm font-medium text-[#a69e90]">Available Now</h2>
-            <span className="text-xs font-mono text-[#dfa44d]">1 subject active</span>
+            <span className="text-xs font-mono text-[#dfa44d]">2 subjects active</span>
           </div>
 
-          <Link
-            to="/subjects/english/dashboard"
-            className="group block bg-[#1a1815] hover:bg-[#1f1c18] border border-[#dfa44d]/35 hover:border-[#dfa44d] rounded-2xl p-6 sm:p-7 transition-colors"
-          >
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-6">
-              <div className="flex items-start gap-4">
-                <div className="w-12 h-12 rounded-xl bg-[#221f1b] border border-[#dfa44d]/30 flex items-center justify-center text-[#dfa44d] shrink-0">
-                  <BookOpen size={22} strokeWidth={1.6} />
-                </div>
-                <div>
-                  <div className="flex items-center gap-2.5 flex-wrap mb-1.5">
-                    <h3 className="text-xl font-medium text-[#ece7dd]">English Core (301)</h3>
-                    <span className="text-[11px] font-medium px-2 py-0.5 rounded-md bg-[#dfa44d]/15 border border-[#dfa44d]/30 text-[#dfa44d]">
-                      Active · 80 Marks
-                    </span>
+          <div className="space-y-4">
+            <Link
+              to="/subjects/english/dashboard"
+              className="group block bg-[#1a1815] hover:bg-[#1f1c18] border border-[#dfa44d]/35 hover:border-[#dfa44d] rounded-2xl p-6 sm:p-7 transition-colors"
+            >
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+                <div className="flex items-start gap-4">
+                  <div className="w-12 h-12 rounded-xl bg-[#221f1b] border border-[#dfa44d]/30 flex items-center justify-center text-[#dfa44d] shrink-0">
+                    <BookOpen size={22} strokeWidth={1.6} />
                   </div>
-                  <p className="text-sm text-[#a69e90] leading-relaxed max-w-xl">
-                    Progressive 3-level Literature notes, interactive Writing Skills formats with live word counters, Reading Comprehension, and chapter-wise PYQ drills.
-                  </p>
+                  <div>
+                    <div className="flex items-center gap-2.5 flex-wrap mb-1.5">
+                      <h3 className="text-xl font-medium text-[#ece7dd]">English Core (301)</h3>
+                      <span className="text-[11px] font-medium px-2 py-0.5 rounded-md bg-[#dfa44d]/15 border border-[#dfa44d]/30 text-[#dfa44d]">
+                        Active · 80 Marks
+                      </span>
+                    </div>
+                    <p className="text-sm text-[#a69e90] leading-relaxed max-w-xl">
+                      Progressive 3-level Literature notes, interactive Writing Skills formats with live word counters, Reading Comprehension, and chapter-wise PYQ drills.
+                    </p>
+                  </div>
                 </div>
-              </div>
 
-              <span className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#dfa44d] text-[#17120b] text-sm font-semibold shrink-0 self-start sm:self-center">
-                <span>Open English</span>
-                <ArrowRight size={15} className="group-hover:translate-x-0.5 transition-transform" />
-              </span>
-            </div>
-          </Link>
+                <span className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#dfa44d] text-[#17120b] text-sm font-semibold shrink-0 self-start sm:self-center">
+                  <span>Open English</span>
+                  <ArrowRight size={15} className="group-hover:translate-x-0.5 transition-transform" />
+                </span>
+              </div>
+            </Link>
+
+            <Link
+              to="/subjects/physics/chapters"
+              className="group block bg-[#1a1815] hover:bg-[#1f1c18] border border-[#dfa44d]/35 hover:border-[#dfa44d] rounded-2xl p-6 sm:p-7 transition-colors"
+            >
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+                <div className="flex items-start gap-4">
+                  <div className="w-12 h-12 rounded-xl bg-[#221f1b] border border-[#dfa44d]/30 flex items-center justify-center text-[#dfa44d] shrink-0">
+                    <Atom size={22} strokeWidth={1.6} />
+                  </div>
+                  <div>
+                    <div className="flex items-center gap-2.5 flex-wrap mb-1.5">
+                      <h3 className="text-xl font-medium text-[#ece7dd]">Physics (042)</h3>
+                      <span className="text-[11px] font-medium px-2 py-0.5 rounded-md bg-[#dfa44d]/15 border border-[#dfa44d]/30 text-[#dfa44d]">
+                        Active · Weak → Moderate → Topper
+                      </span>
+                    </div>
+                    <p className="text-sm text-[#a69e90] leading-relaxed max-w-xl">
+                      Calm one-card-at-a-time derivations, vector graphs, unit rescues, formula decks, and 8-type CBSE board drills without wall-of-text overwhelm.
+                    </p>
+                  </div>
+                </div>
+
+                <span className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#dfa44d] text-[#17120b] text-sm font-semibold shrink-0 self-start sm:self-center">
+                  <span>Open Physics</span>
+                  <ArrowRight size={15} className="group-hover:translate-x-0.5 transition-transform" />
+                </span>
+              </div>
+            </Link>
+          </div>
         </section>
 
         {/* Locked / Coming Soon Subjects */}

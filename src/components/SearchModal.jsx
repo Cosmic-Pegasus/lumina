@@ -1,12 +1,11 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Search, ChevronRight, Lock, BookOpen, PenTool, FileText } from 'lucide-react';
+import { Search, ChevronRight, Lock, BookOpen, PenTool, FileText, Atom } from 'lucide-react';
 import { chapters } from '../data/mockData';
 import { ALL_WRITING_UNITS } from './WritingV2/writingV2Utils';
 
 const LOCKED_SUBJECTS = [
-  { id: 'physics', title: 'Physics', subtitle: 'Locked · Coming Soon' },
   { id: 'chemistry', title: 'Chemistry', subtitle: 'Locked · Coming Soon' },
   { id: 'mathematics', title: 'Mathematics', subtitle: 'Locked · Coming Soon' },
   { id: 'physical-education', title: 'Physical Education', subtitle: 'Locked · Coming Soon' },
@@ -75,6 +74,30 @@ const SearchModal = () => {
         title: 'Writing Skills Studio',
         subtitle: 'Section B · 18 Marks · Notice, Invitations, Replies, Letters, Articles, Reports',
         path: '/subjects/english/writing',
+        kindIcon: PenTool,
+      },
+      {
+        type: 'hub',
+        id: 'physics-hub',
+        title: 'Physics Hub (Class 12)',
+        subtitle: '3-Level Guided Study (Weak -> Moderate -> Topper) · Electric Charges & Fields Live',
+        path: '/subjects/physics/chapters',
+        kindIcon: Atom,
+      },
+      {
+        type: 'chapter',
+        id: 'physics-electric-charges-notes',
+        title: 'Electric Charges and Fields · Study Guide',
+        subtitle: 'Physics Ch 1 · Weak, Board-Ready & Topper Guided Studio',
+        path: '/subjects/physics/chapters/electric-charges/notes',
+        kindIcon: Atom,
+      },
+      {
+        type: 'chapter',
+        id: 'physics-electric-charges-practice',
+        title: 'Electric Charges and Fields · Practice Drills',
+        subtitle: 'Physics Ch 1 · MCQs, Numericals, Derivations & Case Studies',
+        path: '/subjects/physics/chapters/electric-charges/practice',
         kindIcon: PenTool,
       },
     ];

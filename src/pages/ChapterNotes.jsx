@@ -20,6 +20,8 @@ import MathsRenderer from '../components/Maths/MathsRenderer';
 import MathImmersiveViewer from '../components/MathsV2/MathImmersiveViewer';
 import MathChapterShell from '../components/MathsV2/MathChapterShell';
 import PhysicsRenderer from '../components/Physics/PhysicsRenderer';
+import PhysicsCalmStudio from '../components/PhysicsV2/calm/PhysicsCalmStudio';
+import { isPhysicsV2Data } from '../components/PhysicsV2/normalizePhysicsV2';
 
 function ChapterNotes() {
     const { subjectId, chapterId } = useParams();
@@ -56,7 +58,8 @@ function ChapterNotes() {
     // Detect the older new format (just formula batches with variants, no archetypes or cards)
     const isNewMathFormat = isMathematics && !hasMathCheckpoints && (Array.isArray(chapterContent) ? chapterContent[0]?.formulas?.[0]?.variants : chapterContent?.formulas?.[0]?.variants);
     const isPhysics = subjectId === 'physics';
-    const isLuminaPhysics = isPhysics && isArrayContent && (chapterContent[0]?.chapter_gameplan || chapterContent[0]?.batch_number);
+    const isPhysicsV2 = isPhysics && isPhysicsV2Data(chapterContent);
+    const isLuminaPhysics = !isPhysicsV2 && isPhysics && isArrayContent && (chapterContent[0]?.chapter_gameplan || chapterContent[0]?.batch_number);
     const isEnglishV2 = isEnglish && (
         (isArrayContent && chapterContent.some(b => ['3.0', '3.1', '3.2', '2.1'].includes(b?.schema_version) || b?.level_1_weak || b?.text_blocks)) ||
         (!isArrayContent && (['3.0', '3.1', '3.2', '2.1'].includes(chapterContent?.schema_version) || chapterContent?.level_1_weak || chapterContent?.text_blocks))
@@ -218,9 +221,9 @@ function ChapterNotes() {
 
 
     return (
-        <div className="min-h-screen bg-stone-950 relative overflow-hidden">
+        <div className={`min-h-screen bg-stone-950 relative ${isEnglishV2 || isPhysicsV2 ? 'overflow-x-clip' : 'overflow-hidden'}`}>{/* clip (not hidden) keeps sticky headers working in the English reader */}
             {/* Background Elements */}
-            {!isMathematics && !isLuminaPhysics && !isEnglishV2 && (
+            {!isMathematics && !isLuminaPhysics && !isPhysicsV2 && !isEnglishV2 && (
                 <div className="absolute inset-0">
                     <div className={`absolute top-0 left-1/4 w-[600px] h-[600px] bg-gradient-to-br ${gradient} opacity-10 rounded-full blur-3xl`}></div>
                     <div className="absolute bottom-1/4 right-1/4 w-[400px] h-[400px] bg-purple-500/10 rounded-full blur-3xl"></div>
@@ -228,7 +231,7 @@ function ChapterNotes() {
             )}
 
             {/* Navigation */}
-            {!isMathematics && !isNewPEFormat && !isLuminaPhysics && !isEnglishV2 && !(isEnglish && isArrayContent && (chapterContent[0]?.foundation || chapterContent[0]?.batch_number)) && (
+            {!isMathematics && !isNewPEFormat && !isLuminaPhysics && !isPhysicsV2 && !isEnglishV2 && !(isEnglish && isArrayContent && (chapterContent[0]?.foundation || chapterContent[0]?.batch_number)) && (
                 <nav className="relative z-10 container-app pt-6">
                     <div className="flex items-center justify-between">
                         <Link
@@ -251,7 +254,7 @@ function ChapterNotes() {
             )}
 
             {/* Header */}
-            {!isEnglish && !isChemistry && !isMathematics && !isNewPEFormat && !isLuminaPhysics && (
+            {!isEnglish && !isChemistry && !isMathematics && !isNewPEFormat && !isLuminaPhysics && !isPhysicsV2 && (
                 <header className="relative z-10 container-app pt-12 pb-8">
                     <div className="max-w-3xl mx-auto">
                         {/* Badge */}
@@ -353,6 +356,10 @@ function ChapterNotes() {
                             ) : (
                                 <EnglishRenderer content={chapterContent} />
                             )
+                        ) : isPhysicsV2 ? (
+                            <div className="w-full">
+                                <PhysicsCalmStudio content={chapterContent} chapterId={chapterId} />
+                            </div>
                         ) : isLuminaPhysics ? (
                             <div className="w-full">
                                 <PhysicsRenderer topics={chapterContent} />
@@ -402,7 +409,7 @@ function ChapterNotes() {
             </main>
 
             {/* PDF Download Button - Floating & Dismissible */}
-            {activeSection !== 'pyqs' && !isLuminaPhysics && !isEnglishV2 && chapterContent && (
+            {activeSection !== 'pyqs' && !isLuminaPhysics && !isPhysicsV2 && !isEnglishV2 && chapterContent && (
                 <PDFDownloadButton
                     contentRef={contentRef}
                     filename={activeSection}
