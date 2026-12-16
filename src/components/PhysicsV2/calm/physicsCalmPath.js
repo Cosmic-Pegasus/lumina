@@ -6,6 +6,7 @@
 
 import { tidyPhysics } from './PhysicsBits';
 import { isPhysicsSchemaData, mergePhysicsBatches } from '../physicsSchema';
+import { plainLabel } from '../mathText';
 
 export const PHYSICS_TIER_ORDER = ['weak', 'moderate', 'topper'];
 
@@ -55,11 +56,17 @@ function joinTitles(titles) {
 }
 
 export function shorten(str, n = 40) {
-  const s = String(str || '').replace(/\s+/g, ' ').trim();
+  const s = plainLabel(str);
   if (s.length <= n) return s;
-  const cut = s.slice(0, n);
+  let cut = s.slice(0, n);
   const sp = cut.lastIndexOf(' ');
-  return `${(sp > n * 0.6 ? cut.slice(0, sp) : cut).replace(/[\s,;:(–-]+$/, '')}…`;
+  cut = sp > n * 0.6 ? cut.slice(0, sp) : cut;
+  // Never end inside a $…$ formula: either finish it or drop it
+  if ((cut.match(/\$/g) || []).length % 2 === 1) {
+    const close = s.indexOf('$', cut.length);
+    cut = close >= 0 && close < n + 30 ? s.slice(0, close + 1) : cut.slice(0, cut.lastIndexOf('$'));
+  }
+  return `${cut.replace(/[\s,;:(–-]+$/, '')}…`;
 }
 
 /** Splits a list into near-equal groups of at most `max` items. */

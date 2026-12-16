@@ -1634,3 +1634,96 @@
   display: block;
   white-space: nowrap;
 }
+
+/* ── Readable maths in prose: stacked fractions need room, data values get a soft highlight ── */
+.ph-prose,
+.ph-mathprose {
+  line-height: 1.85;
+}
+
+.ph-im .katex {
+  font-size: 1.08em;
+}
+
+.ph-im {
+  display: inline-block;
+  vertical-align: middle;
+  margin: 2px 1px;
+  line-height: 1.2;
+}
+
+.ph-qty {
+  padding: 1px 6px;
+  border-radius: 6px;
+  background: var(--accent-soft);
+  box-shadow: inset 0 0 0 1px var(--accent-line);
+}
+
+.ph-qty .katex {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.ph-prose-blocks {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ph-prose-blocks .ph-prose-p {
+  margin: 0;
+}
+
+/* Each equation on its own line, with breathing room */
+.ph-math {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ph-math .ph-mathprose {
+  margin: 0;
+}
+
+.ph-eqline {
+  padding: 6px 0;
+  line-height: 1.4;
+}
+
+.ph-eqline .katex {
+  font-size: 1.3em;
+}
+
+@media (max-width: 640px) {
+  .ph-eqline .katex {
+    font-size: 1.18em;
+  }
+}
+
+.ph-eqline.is-aligned .katex {
+  white-space: nowrap;
+}
+
+.ph-eqgroup {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.ph-prose-blocks .ph-eqgroup,
+.ph-work-math .ph-eqgroup,
+.ph-nstep .ph-eqgroup {
+  padding: 8px 14px;
+  border-left: 2px solid var(--accent-line);
+  background: color-mix(in srgb, var(--accent-soft) 45%, transparent);
+  border-radius: 0 8px 8px 0;
+}
+
+.ph-prose-blocks .ph-eqline,
+.ph-work-math .ph-eqline,
+.ph-nstep .ph-eqline {
+  text-align: left;
+  padding: 4px 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}

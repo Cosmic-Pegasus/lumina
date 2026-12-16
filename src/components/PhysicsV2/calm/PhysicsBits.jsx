@@ -5,6 +5,7 @@ import { SafeInlineMath } from '../../LatexText';
 import PhysicsVisual, { hasPhysicsVisual, isDiagramId } from '../PhysicsVisual';
 import PhysicsGraphPlot from '../PhysicsGraphPlot';
 import { boardForms } from '../physicsSchema';
+import { toSegments, proseBlocks, layoutLatex, splitDisplay, readableInline } from '../mathText';
 
 /* ── Math helpers ─────────────────────────────────────────────────────── */
 
@@ -52,29 +53,66 @@ export function latexToMixed(latex) {
   return { mixed: out.replace(/\s{2,}/g, ' ').trim(), textChars };
 }
 
-/** One line of board working: block maths, or wrapped prose-with-maths when it's mostly words. */
+/** Display maths for one equation line (aligned chains stack at "="). */
+export function EqLine({ latex, aligned = false }) {
+  if (!latex) return null;
+  return (
+    <div className={`ph-eqline${aligned ? ' is-aligned' : ''}`}>
+      <SafeInlineMath math={`\\displaystyle ${latex}`} />
+    </div>
+  );
+}
+
+/** Consecutive equations share one panel, so a chain of working reads as one block. */
+function groupBlocks(blocks) {
+  const out = [];
+  blocks.forEach((b) => {
+    const last = out[out.length - 1];
+    if (b.type === 'eq' && last && last.type === 'eqs') last.lines.push(b);
+    else out.push(b.type === 'eq' ? { type: 'eqs', lines: [b] } : b);
+  });
+  return out;
+}
+
+function EqGroup({ lines }) {
+  return (
+    <div className="ph-eqgroup">
+      {lines.map((l, i) => (
+        <EqLine key={i} latex={l.latex} aligned={l.aligned} />
+      ))}
+    </div>
+  );
+}
+
+/**
+ * One line of board working, laid out for reading: words become prose, and every
+ * equation sits on its own line (chains "a = b = c" stack, "⇒" starts a new line).
+ */
 export function MathLine({ latex, className = '', wrap = false }) {
   if (!latex) return null;
   const str = String(latex);
-  if (wrap || str.includes('\\text{')) {
-    const { mixed, textChars } = latexToMixed(str);
-    if (wrap || textChars >= 22) {
-      return (
-        <p className={`ph-mathprose ${className}`}>
-          <PhysicsText text={mixed} />
-        </p>
-      );
-    }
+  // Some *_latex fields are really sentences with $…$ maths: lay those out as prose
+  if (/\$/.test(str)) return <Prose text={str} className={className} />;
+  const blocks = str.includes('\\text{') ? layoutLatex(str) : splitDisplay(str).map((l) => ({ type: 'eq', ...l }));
+  if (!blocks.length) return null;
+  if (wrap && blocks.every((b) => b.type === 'text')) {
+    return (
+      <p className={`ph-mathprose ${className}`}>
+        <PhysicsText text={blocks.map((b) => b.text).join(' ')} />
+      </p>
+    );
   }
-  // Chains like "a = b,\quad c = d" become stacked lines; each line can wrap at = on a phone.
-  const parts = splitEquationChain(str);
   return (
     <div className={`ph-math ${className}`}>
-      {parts.map((p, i) => (
-        <div key={i} className="ph-eqline">
-          <SafeInlineMath math={`\\displaystyle ${p}`} />
-        </div>
-      ))}
+      {groupBlocks(blocks).map((b, i) =>
+        b.type === 'text' ? (
+          <p key={i} className="ph-mathprose">
+            <PhysicsText text={b.text} />
+          </p>
+        ) : (
+          <EqGroup key={i} lines={b.lines} />
+        )
+      )}
     </div>
   );
 }
@@ -138,44 +176,53 @@ export function tidyPhysics(raw) {
   return t;
 }
 
-const MATH_SPLIT = /(\$\$[\s\S]+?\$\$|\$[^$]+?\$)/g;
-const SUBSCRIPT_SPLIT = /(\b[A-Za-z]_\{?[A-Za-z0-9]{1,6}\}?(?![A-Za-z0-9_]))/g;
-
-function subscriptToLatex(token) {
-  return token.replace(/_\{?([A-Za-z0-9]+)\}?/, (_, sub) => (/[a-z]{2,}/.test(sub) ? `_{\\text{${sub}}}` : `_{${sub}}`));
+/** One inline maths run; data values (12 cm, 1.6 × 10⁻¹⁹ C) get a soft highlight so they are easy to pick out. */
+function MathRun({ seg }) {
+  const math = <SafeInlineMath math={readableInline(seg.value)} />;
+  return <span className={seg.qty ? 'ph-im ph-qty' : 'ph-im'}>{math}</span>;
 }
 
-/** Plain-language text with optional $…$ maths. Never guesses maths inside ordinary words like “Gauss's”. */
+/**
+ * Plain-language text. Real $…$ maths and plain-text maths ("sigma/(2 e0)", "1.6 x 10^-19 C",
+ * "q_enc") both render as typeset maths: fractions stacked, powers raised, subscripts lowered.
+ */
 export function PhysicsText({ text }) {
   if (text === null || text === undefined || text === '') return null;
-  const parts = String(text).split(MATH_SPLIT);
+  const segs = toSegments(text);
   return (
     <>
-      {parts.map((part, i) => {
-        if (!part) return null;
-        if (i % 2 === 1) return <SafeInlineMath key={i} math={part.replace(/^\$\$?|\$?\$$/g, '')} />;
-        // Short ASCII subscripts (m_e, q_enc, E_axial) read best as tiny maths
-        return tidyPhysics(part)
-          .split(SUBSCRIPT_SPLIT)
-          .map((bit, k) =>
-            k % 2 === 1 ? (
-              <SafeInlineMath key={`${i}-${k}`} math={subscriptToLatex(bit)} />
-            ) : (
-              <React.Fragment key={`${i}-${k}`}>{bit}</React.Fragment>
-            )
-          );
-      })}
+      {segs.map((seg, i) =>
+        seg.type === 'math' ? <MathRun key={i} seg={seg} /> : <React.Fragment key={i}>{seg.value}</React.Fragment>
+      )}
     </>
   );
 }
 
-/** Readable physics prose: handles $…$, 10^-19, e0, sigma, deg and friends. */
+/** Readable physics prose. A long equation written mid-sentence moves onto its own line. */
 export function Prose({ text, className = '', as: Tag = 'p' }) {
-  if (!text) return null;
+  if (text === null || text === undefined || text === '') return null;
+  const blocks = proseBlocks(text);
+  if (!blocks.some((b) => b.type === 'eq')) {
+    return (
+      <Tag className={`ph-prose ${className}`}>
+        <PhysicsText text={text} />
+      </Tag>
+    );
+  }
   return (
-    <Tag className={`ph-prose ${className}`}>
-      <PhysicsText text={text} />
-    </Tag>
+    <div className={`ph-prose ph-prose-blocks ${className}`}>
+      {groupBlocks(blocks).map((b, i) =>
+        b.type === 'eqs' ? (
+          <EqGroup key={i} lines={b.lines} />
+        ) : (
+          <p key={i} className="ph-prose-p">
+            {b.segments.map((seg, k) =>
+              seg.type === 'math' ? <MathRun key={k} seg={seg} /> : <React.Fragment key={k}>{seg.value}</React.Fragment>
+            )}
+          </p>
+        )
+      )}
+    </div>
   );
 }
 
@@ -196,7 +243,7 @@ export function Callout({ tone = 'accent', title, children, icon }) {
     <div className={`ph-callout is-${tone}`}>
       <div className="ph-callout-head">
         <Icon size={15} />
-        {title && <span>{title}</span>}
+        {title && <span><PhysicsText text={title} /></span>}
       </div>
       <div className="ph-callout-body">{children}</div>
     </div>
@@ -303,7 +350,7 @@ export function FormulaCard({ formula, compact = false }) {
   return (
     <div className={`ph-formula ${compact ? 'is-compact' : ''}`}>
       <div className="ph-formula-top">
-        <span className="ph-formula-title">{formula.title}</span>
+        <span className="ph-formula-title"><PhysicsText text={formula.title} /></span>
         <span className="ph-formula-tags">
           {formula.scalar_vector && <Chip>{formula.scalar_vector}</Chip>}
           {String(formula.priority).toUpperCase() === 'HIGH' && <Chip tone="accent">Often asked</Chip>}
@@ -318,7 +365,7 @@ export function FormulaCard({ formula, compact = false }) {
           <span className="ph-label">{forms.length > 1 ? 'Full board forms' : 'Write it in full like this'}</span>
           {forms.map((form, i) => (
             <div key={i} className="ph-boardform">
-              {form.label && <span className="ph-boardform-label">{form.label}</span>}
+              {form.label && <span className="ph-boardform-label"><PhysicsText text={form.label} /></span>}
               <MathLine latex={form.formula_latex} />
               {!compact && form.when_required && <Prose text={form.when_required} className="ph-muted" />}
             </div>
@@ -334,7 +381,7 @@ export function FormulaCard({ formula, compact = false }) {
               </dt>
               <dd>
                 <PhysicsText text={row.means} />
-                {row.unit && row.unit !== 'dimensionless' && <span className="ph-symbol-unit">{row.unit}</span>}
+                {row.unit && row.unit !== 'dimensionless' && <span className="ph-symbol-unit"><PhysicsText text={row.unit} /></span>}
               </dd>
             </div>
           ))}
@@ -441,7 +488,7 @@ export function Visual({ id, graphMap = {} }) {
         <div className="ph-graph">
           <PhysicsGraphPlot graph={g} compact />
         </div>
-        {g.title && <figcaption>{g.title}</figcaption>}
+        {g.title && <figcaption><PhysicsText text={g.title} /></figcaption>}
       </figure>
     );
   }

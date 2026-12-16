@@ -109,8 +109,13 @@ export function diagramMaxStep(id) {
  * grows with the working. A figure is only shown again when it actually changes.
  * Returns an array aligned with `steps`: the visual id to show at that step, or null.
  */
-export function derivationStepVisuals(steps, startId) {
-  const list = Array.isArray(steps) ? steps : [];
+export const isGraphId = (id) => /[-_]GRF\d+/i.test(String(id || ''));
+
+export function derivationStepVisuals(steps, startId, { allowGraphs = false } = {}) {
+  // Graphs stay out of derivations unless the question itself asks for one
+  const list = (Array.isArray(steps) ? steps : []).map((st) =>
+    st && !allowGraphs && isGraphId(st.step_visual_ref) ? { ...st, step_visual_ref: null } : st
+  );
   const counts = {};
   list.forEach((s) => {
     const id = s?.step_visual_ref;

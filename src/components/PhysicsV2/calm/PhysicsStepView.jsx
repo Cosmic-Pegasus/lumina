@@ -103,7 +103,7 @@ function buildBeats(step, data) {
                 <div key={i} className="ph-row">
                   <span className="ph-row-key">
                     <PhysicsText text={row.symbol || row.prefix} />
-                    {row.name && <span className="ph-row-sub">{row.name}</span>}
+                    {row.name && <span className="ph-row-sub"><PhysicsText text={row.name} /></span>}
                   </span>
                   <span className="ph-row-val ph-mono">
                     {row.multiplier_latex ? (
@@ -138,7 +138,7 @@ function buildBeats(step, data) {
                   <span className="ph-constant-val ph-mono">
                     {row.value_latex ? <SafeInlineMath math={row.value_latex} /> : <PhysicsText text={row.value} />}
                   </span>
-                  <span className="ph-constant-mean">{row.name || row.meaning}</span>
+                  <span className="ph-constant-mean"><PhysicsText text={row.name || row.meaning} /></span>
                 </div>
               ))}
             </Stagger>
@@ -255,7 +255,8 @@ function buildBeats(step, data) {
       // A figure that the working builds up starts from its bare setup, not the finished drawing
       const buildsUp = baseVis && diagramMaxStep(baseVis) > 0 && steps.some((s) => s.step_visual_ref === baseVis);
       const startVis = buildsUp ? `${baseVis}@0` : baseVis;
-      const stepVis = derivationStepVisuals(steps, startVis);
+      const asksForGraph = /\b(graph|plot|sketch|variation)\b/i.test(`${d.board_question_asked || ''} ${d.title || ''}`);
+      const stepVis = derivationStepVisuals(steps, startVis, { allowGraphs: asksForGraph });
       const beats = [
         {
           key: 'start',
@@ -857,7 +858,7 @@ function buildBeats(step, data) {
                 return (
                   <div key={id || i} className="ph-recap-card">
                     <span className="ph-recap-n">{String(i + 1).padStart(2, '0')}</span>
-                    {name && <h4 className="ph-recap-title">{name}</h4>}
+                    {name && <h4 className="ph-recap-title"><PhysicsText text={name} /></h4>}
                     <MathLine latex={it.latex || it.formula_latex} />
                     {cue && <Prose text={cue} className="ph-muted" />}
                   </div>
@@ -879,7 +880,7 @@ function buildBeats(step, data) {
                 <div key={it.id || it.derivation_id || i} className="ph-recap-card">
                   <span className="ph-recap-n">{String(i + 1).padStart(2, '0')}</span>
                   <h4 className="ph-recap-title">
-                    {it.title} <MarksChip marks={it.marks} label=" marks" />
+                    <PhysicsText text={it.title} /> <MarksChip marks={it.marks} label=" marks" />
                   </h4>
                   <Prose text={it.first_move || it.first_move_anchor} className="ph-muted" />
                 </div>

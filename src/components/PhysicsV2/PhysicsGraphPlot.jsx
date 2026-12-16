@@ -1,6 +1,25 @@
 import React, { useMemo, useState, useRef } from 'react';
 import LatexText, { SafeInlineMath } from '../LatexText';
 import { normalizeGraphSpec } from './physicsSchema';
+import { svgRuns } from './mathText';
+import { PhysicsText } from './calm/PhysicsBits';
+
+/** SVG text with real subscripts/superscripts: "0.25 E0" → 0.25 E₀ (lowered 0), "1/r^2" → 1/r² (raised 2). */
+function SvgLabel({ text }) {
+  const runs = svgRuns(text);
+  return runs.map((r, i) => {
+    if (!r.shift) return <tspan key={i}>{r.text}</tspan>;
+    const dy = r.shift === 'sub' ? '0.32em' : '-0.42em';
+    // move back to the baseline after the shifted run
+    const back = r.shift === 'sub' ? '-0.32em' : '0.42em';
+    return (
+      <React.Fragment key={i}>
+        <tspan dy={dy} fontSize="0.72em">{r.text}</tspan>
+        <tspan dy={back}>{'\u200b'}</tspan>
+      </React.Fragment>
+    );
+  });
+}
 
 /**
  * Safe recursive-descent math expression evaluator (supports x, Math.PI, Math.sin/cos/tan/abs/sqrt/pow, + - * /).
@@ -384,7 +403,7 @@ export default function PhysicsGraphPlot({ graph: rawGraph, compact = false }) {
       {/* Y-Axis Header & Interactive Readout */}
       <div className="flex flex-wrap items-center justify-between gap-2 px-1 pb-2 text-xs">
         <span className="font-medium text-[var(--muted)]">
-          ↑ {formatAxisCaption(graph.y_axis, 'y')}
+          ↑ <PhysicsText text={formatAxisCaption(graph.y_axis, 'y')} />
         </span>
         {hoverX !== null && hoverReadouts.length > 0 ? (
           <div className="pv2-mono flex flex-wrap items-center gap-3 text-[11px] text-[var(--ink)] bg-[var(--surface)] border border-[var(--border)] px-2.5 py-0.5 rounded-md">
@@ -461,7 +480,7 @@ export default function PhysicsGraphPlot({ graph: rawGraph, compact = false }) {
                 fontSize="11"
                 fontFamily="var(--font-mono)"
               >
-                {t.label}
+                <SvgLabel text={t.label} />
               </text>
             </g>
           );
@@ -500,7 +519,7 @@ export default function PhysicsGraphPlot({ graph: rawGraph, compact = false }) {
                 fontSize="11"
                 fontFamily="var(--font-mono)"
               >
-                {t.label}
+                <SvgLabel text={t.label} />
               </text>
             </g>
           );
@@ -596,7 +615,7 @@ export default function PhysicsGraphPlot({ graph: rawGraph, compact = false }) {
                 fontFamily="var(--font-sans)"
                 fontWeight="500"
               >
-                {m.label}
+                <SvgLabel text={m.label} />
               </text>
             </g>
           ) : null
@@ -611,7 +630,7 @@ export default function PhysicsGraphPlot({ graph: rawGraph, compact = false }) {
           fontSize="11.5"
           fontFamily="var(--font-sans)"
         >
-          {formatAxisCaption(graph.x_axis, 'x')} →
+          <SvgLabel text={formatAxisCaption(graph.x_axis, 'x')} /> →
         </text>
       </svg>
 
@@ -636,7 +655,7 @@ export default function PhysicsGraphPlot({ graph: rawGraph, compact = false }) {
                       strokeDasharray={dash}
                     />
                   </svg>
-                  <span className="text-[var(--muted)]">{c.label}:</span>
+                  <span className="text-[var(--muted)]"><PhysicsText text={c.label} />:</span>
                   {c.equation_latex && (
                     <span className="pv2-legend-eq">
                       <SafeInlineMath math={c.equation_latex} />

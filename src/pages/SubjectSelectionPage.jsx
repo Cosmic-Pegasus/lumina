@@ -2,6 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, BookOpen, Lock, Atom, FlaskConical, Sigma, Activity } from 'lucide-react';
 import EnglishMobileNav from '../components/EnglishV2/components/EnglishMobileNav';
+import Plasma from '../components/Plasma';
 
 const COMING_SOON_SUBJECTS = [
   {
@@ -26,8 +27,30 @@ const COMING_SOON_SUBJECTS = [
 
 export default function SubjectSelectionPage() {
   return (
-    <div className="min-h-screen bg-[#131210] text-[#ece7dd] font-sans pb-24 md:pb-16">
-      <div className="max-w-5xl mx-auto px-4 sm:px-8 pt-10 sm:pt-14">
+    <div className="min-h-screen relative overflow-hidden bg-[#131210] text-[#ece7dd] font-sans pb-24 md:pb-16">
+      {/* Subtle Plasma Backdrop */}
+      <div className="fixed inset-0 pointer-events-none z-0 bg-[#131210]" aria-hidden="true">
+        <Plasma
+          color="#c98e3a"
+          speed={0.65}
+          direction="forward"
+          scale={1.05}
+          twist={0.85}
+          wave={0.9}
+          softness={0.6}
+          shine={0.75}
+          brightness={0.65}
+          grain={0.04}
+          quality={0.75}
+          opacity={0.72}
+          fade={0.3}
+          intro={false}
+          mouseInteractive
+        />
+        <div className="absolute inset-0 bg-[#131210]/40" />
+      </div>
+
+      <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-8 pt-10 sm:pt-14">
         <header className="pb-8 border-b border-[#24201b]">
           <p className="text-xs font-medium text-[#dfa44d] mb-2">
             CBSE Class 12 · 2026–27

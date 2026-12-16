@@ -11,6 +11,7 @@ import {
 import EnglishMobileNav from '../components/EnglishV2/components/EnglishMobileNav';
 import GradualBlur from '../components/GradualBlur';
 import Prism from '../components/Prism';
+import Silk from '../components/Silk';
 import { subjects, chapters } from '../data/mockData';
 import { chapterFileMap, loadChapterContent } from '../utils/contentLoader';
 
@@ -180,24 +181,47 @@ function ChapterSelectionPage() {
 
     return (
         <div className={`min-h-screen relative overflow-hidden font-sans ${isDarkThemed ? 'bg-[#131210] text-[#ece7dd] pb-24 md:pb-16' : 'bg-[#090807] text-stone-200 selection:bg-rose-500/30'}`}>
-            {/* Subtle Prism Backdrop (English & Physics view) */}
+            {/* Subtle Backdrop (Prism for English, Silk for Physics) */}
             {isDarkThemed && (
                 <div className="fixed inset-0 pointer-events-none z-0 bg-[#131210]" aria-hidden="true">
-                    <Prism
-                        animationType="rotate"
-                        colors={['#dfa44d', '#b87d32', '#6b4f26', '#ece7dd']}
-                        timeScale={0.28}
-                        height={3.6}
-                        baseWidth={5.2}
-                        scale={3.4}
-                        colorFrequency={1}
-                        glow={0.42}
-                        saturation={1.15}
-                        noise={0.04}
-                        hoverStrength={1.5}
-                        resolution={0.5}
-                        intro={false}
-                    />
+                    {isPhysics ? (
+                        <>
+                            <Silk
+                                color="#78511e"
+                                sheenColor="#dfa44d"
+                                speed={3.2}
+                                scale={1.15}
+                                rotation={0.18}
+                                sheen={0.38}
+                                depth={0.6}
+                                glow={0.22}
+                                noiseIntensity={1.1}
+                                wave={0.9}
+                                ripple={0.85}
+                                mouseInteraction
+                                clickRipple
+                                intro={false}
+                                fade={0.3}
+                            />
+                            <div className="absolute inset-0 bg-[#131210]/35" />
+                        </>
+                    ) : (
+                        <Prism
+                            animationType="rotate"
+                            colors={['#dfa44d', '#b87d32', '#6b4f26', '#ece7dd']}
+                            timeScale={0.28}
+                            height={3.6}
+                            baseWidth={5.2}
+                            scale={3.4}
+                            colorFrequency={1}
+                            glow={0.42}
+                            saturation={1.15}
+                            noise={0.04}
+                            hoverStrength={1.5}
+                            resolution={0.5}
+                            intro={false}
+                        />
+                    )}
                 </div>
             )}
 

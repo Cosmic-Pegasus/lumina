@@ -7,6 +7,7 @@ import CalmLevelPicker from '../../EnglishV2/calm/CalmLevelPicker';
 import { StepTransition, CalmStepHeader, CalmActionBar } from '../../EnglishV2/calm/CalmStep';
 import { stripLevelPrefix, formatMinutes, pickCheer } from '../../EnglishV2/calmPath';
 import { normalizePhysicsPractice } from '../normalizePhysicsPractice';
+import { plainLabel } from '../mathText';
 import { normalizePhysicsCalm, PHYSICS_TIER_ORDER, shorten } from './physicsCalmPath';
 import { McqTask, AssertionTask, StagedTask, MissingStepTask, SpotMistakeTask, CaseStudyTask } from './PhysicsPracticeTasks';
 import '../../EnglishV2/calmPractice.css';
@@ -54,11 +55,7 @@ const COPY = {
 
 const STAGED = new Set(['pen_paper_numerical', 'board_pyq_subjective', 'graph_diagram_twist']);
 
-const plainText = (s) =>
-  String(s || '')
-    .replace(/\$([^$]*)\$/g, (_, m) => m.replace(/\\[a-zA-Z]+/g, '').replace(/[{}^_\\]/g, '').replace(/\s+/g, ' '))
-    .replace(/\s+/g, ' ')
-    .trim();
+const plainText = (s) => plainLabel(s);
 
 function taskPreview(item) {
   return (
