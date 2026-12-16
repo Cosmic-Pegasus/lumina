@@ -5,13 +5,14 @@
  */
 
 import { tidyPhysics } from './PhysicsBits';
+import { isPhysicsSchemaData, mergePhysicsBatches } from '../physicsSchema';
 
 export const PHYSICS_TIER_ORDER = ['weak', 'moderate', 'topper'];
 
 export const PHYSICS_TIER_COPY = {
   weak: {
     name: 'Foundation',
-    promise: 'The core ideas, the must-know formulas, five derivations and the key graphs. Enough for a safe pass.',
+    promise: 'Must-know definitions, the core formulas, five derivations and the key graphs. Enough for a safe pass.',
   },
   moderate: {
     name: 'Board-Ready',
@@ -28,6 +29,7 @@ const FREQ = { HIGH: 'asked almost every year', MEDIUM: 'asked often', LOW: 'ask
 const MINUTES = {
   strip: 2,
   decoder: 3,
+  definitions: 3,
   concept: 2,
   formulas: 3,
   derivation: 5,
@@ -79,26 +81,16 @@ export function evenChunks(list, max = 3) {
 }
 
 export function isPhysicsCalmData(content) {
-  return (
-    Array.isArray(content) &&
-    content.some((b) => Boolean(b?.level_1_weak || b?.level_2_moderate || b?.level_3_topper))
-  );
+  return isPhysicsSchemaData(content);
 }
 
 export function normalizePhysicsCalm(rawContent, chapterId) {
-  if (!isPhysicsCalmData(rawContent)) return null;
-  let meta = { chapter_id: chapterId, chapter_title: 'Physics chapter', syllabus_year: '' };
-  let l1 = null;
-  let l2 = null;
-  let l3 = null;
-  let qr = null;
-  rawContent.forEach((b) => {
-    if (b?.meta?.chapter_title) meta = { ...meta, ...b.meta };
-    if (b?.level_1_weak) l1 = b.level_1_weak;
-    if (b?.level_2_moderate) l2 = b.level_2_moderate;
-    if (b?.level_3_topper) l3 = b.level_3_topper;
-    if (b?.quick_revision) qr = b.quick_revision;
-  });
+  const merged = mergePhysicsBatches(rawContent, chapterId);
+  if (!merged) return null;
+  const { meta, levels, quickRevision: qr, microSvgs } = merged;
+  const l1 = levels[1];
+  const l2 = levels[2];
+  const l3 = levels[3];
 
   const formulaMap = {};
   [l1?.survival_formula_card, l2?.formula_cards, l3?.formula_cards].forEach((list, i) =>
@@ -107,19 +99,15 @@ export function normalizePhysicsCalm(rawContent, chapterId) {
     })
   );
   const exampleMap = {};
-  [l1?.worked_examples, l2?.worked_examples, l3?.worked_examples].forEach((list) =>
-    (list || []).forEach((ex) => {
-      if (ex?.id) exampleMap[ex.id] = ex;
-    })
-  );
   const derivationMap = {};
-  [l1?.derivations, l2?.derivations, l3?.derivations].forEach((list) =>
-    (list || []).forEach((d) => {
-      if (d?.id) derivationMap[d.id] = d;
-    })
-  );
+  const graphMap = {};
+  [l1, l2, l3].forEach((l) => {
+    (l?.worked_examples || []).forEach((ex) => ex?.id && (exampleMap[ex.id] = ex));
+    (l?.derivations || []).forEach((d) => d?.id && (derivationMap[d.id] = d));
+    (l?.graphs || []).forEach((g) => g?.id && (graphMap[g.id] = g));
+  });
 
-  return { chapterId, meta, l1, l2, l3, qr, formulaMap, exampleMap, derivationMap };
+  return { chapterId, meta, l1, l2, l3, qr, microSvgs, formulaMap, exampleMap, derivationMap, graphMap };
 }
 
 function levelHasContent(data, lvl) {
@@ -234,16 +222,28 @@ function stepsForLevel(data, lvl) {
         payload: { strip: l1.unit_math_survival_strip },
       });
     }
-    if ((l1.question_decoder || []).length) {
-      add('Warm-up', {
-        id: 'L1-decoder',
+    evenChunks(l1.must_know_definitions, 3).forEach((group, gi, all) =>
+      add('Definitions', {
+        id: `L1-defs-${gi + 1}`,
+        kind: 'definitions',
+        friendlyTitle: all.length > 1 ? `Must-know definitions, part ${gi + 1}` : 'Must-know definitions',
+        shortTitle: shorten(group.map((d) => d.term).join(', '), 34),
+        subtitle: 'One-mark lines. Learn them word for word, then check one number.',
+        payload: { definitions: group },
+      })
+    );
+    const cues = l1.question_decoder || [];
+    const cueGroups = evenChunks(cues, 3);
+    cueGroups.forEach((group, gi) =>
+      add('Decode the question', {
+        id: cueGroups.length > 1 ? `L1-decoder-${gi + 1}` : 'L1-decoder',
         kind: 'decoder',
-        friendlyTitle: 'Decode the question',
-        shortTitle: 'Decode the question',
-        subtitle: 'Spot the cue in the question and you already know your first move.',
-        payload: { cues: l1.question_decoder },
-      });
-    }
+        friendlyTitle: cueGroups.length > 1 ? `Decode the question, part ${gi + 1}` : 'Decode the question',
+        shortTitle: shorten(group[0]?.when_question_says, 34),
+        subtitle: 'Spot the cue in the question and you already know your first moves.',
+        payload: { cues: group },
+      })
+    );
     concepts(l1.concepts, 'Core ideas');
     formulaSets(l1.survival_formula_card, 'Formulas');
     derivations(l1.derivations, 'Derivations');
@@ -334,7 +334,7 @@ function stepsForLevel(data, lvl) {
         payload: { conversion: gc },
       })
     );
-    formulaSets(l3.formula_cards, 'Topper derivations');
+    formulaSets(l3.formula_cards, 'Topper formulas');
     derivations(l3.derivations, 'Topper derivations');
     graphs(l3.graphs, 'Graphs & diagrams');
     diagramSets(l3.diagram_refs, 'Graphs & diagrams');

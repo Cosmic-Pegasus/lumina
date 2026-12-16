@@ -1,0 +1,48 @@
+{
+  "id": "PHY12-CH01-M10",
+  "title": "Closed Gaussian Surface with Internal vs External Charge Field Lines",
+  "alt": "A dashed closed surface S encloses charges q1 and q2, which count in q_enc. An outside charge q_out sends field lines that enter S on the left and leave on the right: inflow equals outflow, so its net flux is zero, even though E is not zero on S.",
+  "size": [640, 380],
+  "world": {"x": [-5.2, 5.2], "y": [-3, 3]},
+  "elements": [
+    {"type": "charge", "id": "qo", "at": [-4.1, 0.2], "q": 1, "label": "q_{out}", "label_dir": -90},
+    {
+      "type": "field_lines",
+      "sources": ["qo"],
+      "bounds": [-5.2, -2.3, 5.2, 2.5],
+      "lines_per_unit": 14,
+      "phase": 0,
+      "arrow_distance": 300
+    },
+    {
+      "type": "curve",
+      "x": "1.0 + 2.5*cos(360*t)*(1 + 0.1*sin(1080*t))",
+      "y": "0.1 + 1.75*sin(360*t)*(1 + 0.1*sin(1080*t))",
+      "t": [0, 1],
+      "closed": true,
+      "style": "gauss",
+      "fill": "gauss",
+      "fill_opacity": 0.06
+    },
+    {"type": "text", "at": [2.6, 2.15], "text": "S", "font": "math", "size": 16, "role": "gauss"},
+    {"type": "charge", "id": "q1", "at": [0.3, 0.55], "q": 1, "label": "q_1", "label_dir": 90, "radius": 11},
+    {"type": "charge", "id": "q2", "at": [1.9, -0.4], "q": 1, "label": "q_2", "label_dir": -90, "radius": 11},
+    {
+      "type": "text",
+      "at": [-5.1, -2.55],
+      "text": "q_{out}: lines in = lines out → net Φ = 0 (but E ≠ 0 on S)",
+      "font": "ui",
+      "size": 12,
+      "anchor": "start",
+      "role": "muted"
+    },
+    {
+      "type": "text",
+      "at": [-5.1, -2.9],
+      "text": "Only charges inside count:  Φ = (q_1 + q_2)/ε_0",
+      "font": "ui",
+      "size": 12,
+      "anchor": "start"
+    }
+  ]
+}

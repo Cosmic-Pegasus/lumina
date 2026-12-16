@@ -1,0 +1,99 @@
+{
+  "id": "PHY12-CH01-FIG13",
+  "title": "Charged Particle Tracks Between Parallel Charged Plates",
+  "alt": "Upper plate positive, lower plate negative, uniform field E pointing down between them. A horizontal beam enters from the left. Tracks 1 and 2 (negative particles) curve upward toward the positive plate, track 1 more sharply because its |q|/m is larger. Track 3 (positive) curves downward. Each track is an exact parabola.",
+  "size": [640, 340],
+  "params": {"y0": 1.8, "x0": 1, "xe": 8},
+  "world": {"x": [-0.2, 10.4], "y": [-0.3, 4.1]},
+  "elements": [
+    {
+      "type": "plate",
+      "from": ["x0", 3.35],
+      "to": ["xe", 3.35],
+      "sign": "+",
+      "thickness": 7,
+      "sign_side": "left",
+      "label": "+ plate",
+      "font": "ui",
+      "label_dir": 0
+    },
+    {
+      "type": "plate",
+      "from": ["x0", 0.25],
+      "to": ["xe", 0.25],
+      "sign": "-",
+      "thickness": 7,
+      "sign_side": "right",
+      "label": "− plate",
+      "font": "ui",
+      "label_dir": 0
+    },
+    {
+      "type": "uniform_field",
+      "region": ["x0 + 0.4", 0.55, "xe - 0.4", 3.05],
+      "dir": -90,
+      "count": 7,
+      "style": "faint",
+      "arrow_mid": true
+    },
+    {
+      "type": "text",
+      "at": [0.55, 2.75],
+      "text": "\\vec{E}",
+      "font": "math",
+      "role": "field",
+      "anchor": "start"
+    },
+    {"type": "segment", "from": [-0.1, "y0"], "to": ["xe + 1.2", "y0"], "style": "faint"},
+    {
+      "type": "vector",
+      "from": [-0.1, "y0"],
+      "dir": 0,
+      "length": 0.9,
+      "style": "ink",
+      "label": "v",
+      "label_dir": 90
+    },
+    {
+      "type": "trajectory",
+      "from": ["x0", "y0"],
+      "v": [1, 0],
+      "a": [0, 0.044],
+      "t_max": 7,
+      "until_x": "xe",
+      "style": "force",
+      "label": "1 (−)",
+      "label_dir": 0
+    },
+    {
+      "type": "trajectory",
+      "from": ["x0", "y0"],
+      "v": [1, 0],
+      "a": [0, 0.02],
+      "t_max": 7,
+      "until_x": "xe",
+      "style": "force",
+      "label": "2 (−)",
+      "label_dir": 0
+    },
+    {
+      "type": "trajectory",
+      "from": ["x0", "y0"],
+      "v": [1, 0],
+      "a": [0, -0.028],
+      "t_max": 7,
+      "until_x": "xe",
+      "style": "field",
+      "label": "3 (+)",
+      "label_dir": 0
+    },
+    {
+      "type": "text",
+      "at": [4.5, -0.15],
+      "text": "y = ½(|q|E/m)t² — a parabola. Track 1 has the largest |q|/m, so it bends most.",
+      "font": "ui",
+      "size": 11.5,
+      "role": "muted"
+    }
+  ]
+}

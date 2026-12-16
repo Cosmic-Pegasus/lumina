@@ -1,0 +1,48 @@
+{
+  "id": "PHY12-CH01-M11",
+  "title": "Symmetry-Cube Flux Partitioning (Centre, Face, Edge, Corner)",
+  "alt": "Four cubes in a row. Charge at the cube centre: each of 6 faces gets q/(6 epsilon_0). Charge at a face centre: it is shared by 2 cubes, so one cube gets q/(2 epsilon_0). At an edge midpoint: 4 cubes, q/(4 epsilon_0). At a corner: 8 cubes, q/(8 epsilon_0). Dashed cubes are the imaginary neighbours.",
+  "size": [640, 250],
+  "params": {"s": 1.25, "dx": "s*0.5*cos(35)", "dy": "s*0.5*sin(35)", "y0": 0.95},
+  "world": {"x": [0, 16], "y": [0, 4.6]},
+  "padding": 8,
+  "elements": [
+    {"type": "rect", "region": [0.05, 0.05, 3.95, 4.55]},
+    {"type": "rect", "region": [4.05, 0.05, 7.95, 4.55]},
+    {"type": "rect", "region": [8.05, 0.05, 11.95, 4.55]},
+    {"type": "rect", "region": [12.05, 0.05, 15.95, 4.55]},
+    {"type": "text", "at": [2, 4.2], "text": "Centre", "font": "ui", "size": 12.5, "role": "muted"},
+    {"type": "text", "at": [6, 4.2], "text": "Face centre", "font": "ui", "size": 12.5, "role": "muted"},
+    {"type": "text", "at": [10, 4.2], "text": "Edge middle", "font": "ui", "size": 12.5, "role": "muted"},
+    {"type": "text", "at": [14, 4.2], "text": "Corner", "font": "ui", "size": 12.5, "role": "muted"},
+    {"type": "box", "origin": [1.1, "y0"], "size": ["s", "s", "s"], "style": "ink"},
+    {
+      "type": "charge",
+      "id": "c1",
+      "at": ["1.1 + s/2 + dx/2", "y0 + s/2 + dy/2"],
+      "q": 1,
+      "label": false,
+      "radius": 8
+    },
+    {"type": "text", "at": [2, 0.4], "text": "each face: q/6ε_0", "font": "math", "size": 13},
+    {"type": "box", "origin": [4.4, "y0"], "size": ["s", "s", "s"], "style": "ink"},
+    {"type": "box", "origin": ["4.4 + s", "y0"], "size": ["s", "s", "s"], "style": "guide"},
+    {
+      "type": "charge",
+      "id": "c2",
+      "at": ["4.4 + s + dx/2", "y0 + s/2 + dy/2"],
+      "q": 1,
+      "label": false,
+      "radius": 8
+    },
+    {"type": "text", "at": [6, 0.4], "text": "2 cubes: q/2ε_0", "font": "math", "size": 13},
+    {"type": "box", "origin": [8.4, "y0"], "size": ["s", "s", "s"], "style": "ink"},
+    {"type": "box", "origin": ["8.4 + s", "y0"], "size": ["s", "s", "s"], "style": "guide"},
+    {"type": "charge", "id": "c3", "at": ["8.4 + s", "y0 + s/2"], "q": 1, "label": false, "radius": 8},
+    {"type": "text", "at": [10, 0.4], "text": "4 cubes: q/4ε_0", "font": "math", "size": 13},
+    {"type": "box", "origin": [12.4, "y0"], "size": ["s", "s", "s"], "style": "ink"},
+    {"type": "box", "origin": ["12.4 + s", "y0"], "size": ["s", "s", "s"], "style": "guide"},
+    {"type": "charge", "id": "c4", "at": ["12.4 + s", "y0 + s"], "q": 1, "label": false, "radius": 8},
+    {"type": "text", "at": [14, 0.4], "text": "8 cubes: q/8ε_0", "font": "math", "size": 13}
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "id": "PHY12-CH01-M03",
+  "title": "Symmetry Cube One-Face Flux Partitioning",
+  "alt": "A square face of side a with charge +q at height a/2 above its centre. A dashed imaginary cube of edge a is completed around the charge, so q sits at the cube centre. The six faces share the flux equally, so the flux through the square is q/(6 epsilon_0).",
+  "size": [640, 340],
+  "params": {"s": 2.4, "ox": -1.9, "oy": -1.6, "dx": "s*0.5*cos(35)", "dy": "s*0.5*sin(35)"},
+  "world": {"x": [-3.2, 5.6], "y": [-2.3, 2.6]},
+  "elements": [
+    {
+      "type": "polygon",
+      "points": [["ox", "oy"], ["ox + s", "oy"], ["ox + s + dx", "oy + dy"], ["ox + dx", "oy + dy"]],
+      "style": "field",
+      "fill": "field",
+      "fill_opacity": 0.28
+    },
+    {"type": "box", "origin": ["ox", "oy"], "size": ["s", "s", "s"], "style": "guide"},
+    {
+      "type": "charge",
+      "id": "q",
+      "at": ["ox + s/2 + dx/2", "oy + s/2 + dy/2"],
+      "q": 1,
+      "label": "+q",
+      "label_dir": 0
+    },
+    {"type": "point", "id": "F", "at": ["ox + s/2 + dx/2", "oy + dy/2"], "dot": true},
+    {"type": "dimension", "from": "F", "to": "q", "offset": 0.55, "label": "a/2"},
+    {"type": "dimension", "from": ["ox", "oy"], "to": ["ox + s", "oy"], "offset": -0.35, "label": "a"},
+    {
+      "type": "text",
+      "at": [4.1, 1.2],
+      "text": "Imagine the full cube:",
+      "font": "ui",
+      "size": 12,
+      "role": "muted"
+    },
+    {
+      "type": "text",
+      "at": [4.1, 0.7],
+      "text": "q is at its centre",
+      "font": "ui",
+      "size": 12,
+      "role": "muted"
+    },
+    {"type": "text", "at": [4.1, -0.1], "text": "6 equal faces", "font": "ui", "size": 12.5},
+    {
+      "type": "text",
+      "at": [4.1, -0.65],
+      "text": "Φ_{face} = q/6ε_0",
+      "font": "math",
+      "size": 16,
+      "role": "field"
+    }
+  ]
+}

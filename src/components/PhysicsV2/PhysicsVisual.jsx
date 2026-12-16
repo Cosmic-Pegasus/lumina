@@ -1,4 +1,6 @@
 import React from 'react';
+import PhysicsDiagram from './diagram/PhysicsDiagram';
+import { getDiagramSpec, parseVisualId } from './diagram/registry';
 
 // Eagerly index SVG sources as raw markup so CSS variables respond live to .is-paper / dark toggles
 const RAW_SVGS = import.meta.glob('../../data/Boards/Physics/svgs/**/*.svg', {
@@ -46,14 +48,14 @@ Object.entries(RASTER_IMAGES).forEach(([filePath, url]) => {
 });
 
 /**
- * Returns true if ID belongs to a diagram/illustration (-FIG or -EX),
+ * Returns true if ID belongs to a diagram/illustration (-FIG, -EX, -WE worked-example or -M mini visual),
  * excluding mathematical plots (-GRF) handled by PhysicsGraphPlot.
  */
 export function isDiagramId(id) {
   if (typeof id !== 'string') return false;
   const upper = id.toUpperCase();
   if (/[-_]GRF\d*/.test(upper)) return false;
-  return /[-_](FIG|EX)\d*/.test(upper);
+  return /[-_](FIG|EX|WE|M)\d+/.test(upper);
 }
 
 /**
@@ -61,13 +63,23 @@ export function isDiagramId(id) {
  */
 export function hasPhysicsVisual(id) {
   if (!id) return false;
-  return ASSET_REGISTRY.has(id) || ASSET_REGISTRY.has(canonicalKey(id));
+  if (getDiagramSpec(id)) return true;
+  const { baseId } = parseVisualId(id);
+  return ASSET_REGISTRY.has(baseId) || ASSET_REGISTRY.has(canonicalKey(baseId));
 }
 
-export default function PhysicsVisual({ id, alt, className = '' }) {
+export default function PhysicsVisual({ id, alt, className = '', step: stepProp }) {
   if (!id) return null;
 
-  const asset = ASSET_REGISTRY.get(id) || ASSET_REGISTRY.get(canonicalKey(id));
+  // 1) Computed scene spec (exact geometry) wins over hand-drawn files.
+  const spec = getDiagramSpec(id);
+  const { baseId, step: idStep } = parseVisualId(id);
+  if (spec) {
+    return <PhysicsDiagram spec={spec} step={stepProp ?? idStep} alt={alt} className={className} />;
+  }
+
+  // 2) Legacy hand-made .svg / raster files.
+  const asset = ASSET_REGISTRY.get(baseId) || ASSET_REGISTRY.get(canonicalKey(baseId));
 
   if (!asset) {
     if (import.meta.env.DEV) {

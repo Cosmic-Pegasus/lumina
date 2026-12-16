@@ -1,0 +1,88 @@
+{
+  "id": "PHY12-CH01-FIG01",
+  "title": "Coulomb's Law Vector Form (Like & Unlike Pairs)",
+  "alt": "Top: like charges q1 and q2 separated by r repel; F21 on q2 points away from q1 and F12 on q1 points away from q2. Bottom: unlike charges attract; forces point toward each other. Unit vector r21 points from q1 to q2. F12 = -F21.",
+  "size": [640, 380],
+  "params": {"d": 1.7},
+  "world": {"x": [-4.3, 4.3], "y": [-2.6, 2.6]},
+  "elements": [
+    {
+      "type": "text",
+      "at": [-4.2, 2.35],
+      "text": "q_1q_2 > 0  →  repulsion",
+      "font": "ui",
+      "anchor": "start",
+      "size": 12.5,
+      "role": "muted"
+    },
+    {"type": "segment", "from": ["-d", 1.2], "to": ["d", 1.2], "style": "faint"},
+    {"type": "charge", "id": "a1", "at": ["-d", 1.2], "q": 1, "label": "q_1", "label_dir": -90},
+    {"type": "charge", "id": "a2", "at": ["d", 1.2], "q": 1, "label": "q_2", "label_dir": -90},
+    {
+      "type": "vector",
+      "from": "a2",
+      "dir": {"coulomb_on": "a2", "by": ["a1"]},
+      "length": 1.4,
+      "style": "force",
+      "label": "\\vec{F}_{21}",
+      "label_dir": 90
+    },
+    {
+      "type": "vector",
+      "from": "a1",
+      "dir": {"coulomb_on": "a1", "by": ["a2"]},
+      "length": 1.4,
+      "style": "force",
+      "label": "\\vec{F}_{12}",
+      "label_dir": 90
+    },
+    {
+      "type": "vector",
+      "from": [-0.4, 1.62],
+      "dir": {"along": ["a1", "a2"]},
+      "length": 0.8,
+      "style": "ink",
+      "label": "\\hat{r}_{21}",
+      "label_dir": 90
+    },
+    {"type": "dimension", "from": "a1", "to": "a2", "offset": -0.7, "label": "r"},
+    {
+      "type": "text",
+      "at": [-4.2, -0.35],
+      "text": "q_1q_2 < 0  →  attraction",
+      "font": "ui",
+      "anchor": "start",
+      "size": 12.5,
+      "role": "muted"
+    },
+    {"type": "segment", "from": ["-d", -1.4], "to": ["d", -1.4], "style": "faint"},
+    {"type": "charge", "id": "b1", "at": ["-d", -1.4], "q": 1, "label": "q_1", "label_dir": -90},
+    {"type": "charge", "id": "b2", "at": ["d", -1.4], "q": -1, "label": "q_2", "label_dir": -90},
+    {
+      "type": "vector",
+      "from": "b2",
+      "dir": {"coulomb_on": "b2", "by": ["b1"]},
+      "length": 1.1,
+      "style": "force",
+      "label": "\\vec{F}_{21}",
+      "label_dir": 90
+    },
+    {
+      "type": "vector",
+      "from": "b1",
+      "dir": {"coulomb_on": "b1", "by": ["b2"]},
+      "length": 1.1,
+      "style": "force",
+      "label": "\\vec{F}_{12}",
+      "label_dir": 90
+    },
+    {
+      "type": "text",
+      "at": [0, -2.4],
+      "text": "\\vec{F}_{12} = -\\vec{F}_{21}",
+      "font": "math",
+      "size": 14,
+      "role": "ink"
+    }
+  ]
+}

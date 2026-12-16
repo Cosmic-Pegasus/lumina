@@ -1,0 +1,100 @@
+{
+  "id": "PHY12-CH01-M07",
+  "title": "Electric vs Gravitational Force Ratio & Bulk Sign Cancellation",
+  "alt": "Left: an electron and a proton attract with a huge electric force F_e and a tiny gravitational force F_G; F_e/F_G is about 2.4 x 10^39. Right: two neutral big bodies contain equal plus and minus charges so the net electric force is zero, while gravity always attracts and adds up.",
+  "size": [640, 290],
+  "world": {"x": [0, 12], "y": [0, 4.6]},
+  "padding": 10,
+  "elements": [
+    {"type": "rect", "region": [0.05, 0.05, 5.95, 4.55]},
+    {"type": "rect", "region": [6.05, 0.05, 11.95, 4.55]},
+    {
+      "type": "text",
+      "at": [3, 4.2],
+      "text": "(a) One electron + one proton",
+      "font": "ui",
+      "size": 12.5,
+      "role": "muted"
+    },
+    {
+      "type": "text",
+      "at": [9, 4.2],
+      "text": "(b) Two neutral big bodies",
+      "font": "ui",
+      "size": 12.5,
+      "role": "muted"
+    },
+    {"type": "charge", "id": "e", "at": [1.2, 2.5], "q": -1, "label": "e^-", "label_dir": -90},
+    {"type": "charge", "id": "p", "at": [4.8, 2.5], "q": 1, "label": "p^+", "label_dir": -90},
+    {
+      "type": "vector",
+      "from": "e",
+      "dir": {"coulomb_on": "e", "by": ["p"]},
+      "length": 1.45,
+      "style": "force",
+      "label": "F_e",
+      "label_dir": 90
+    },
+    {
+      "type": "vector",
+      "from": "p",
+      "dir": {"coulomb_on": "p", "by": ["e"]},
+      "length": 1.45,
+      "style": "force",
+      "label": "F_e",
+      "label_dir": 90
+    },
+    {
+      "type": "vector",
+      "from": [1.35, 1.7],
+      "dir": 0,
+      "length": 0.3,
+      "style": "velocity",
+      "label": "F_G",
+      "label_dir": -90
+    },
+    {
+      "type": "vector",
+      "from": [4.65, 1.7],
+      "dir": 180,
+      "length": 0.3,
+      "style": "velocity",
+      "label": "F_G",
+      "label_dir": -90
+    },
+    {"type": "text", "at": [3, 0.45], "text": "F_e / F_G ≈ 2.4 × 10^{39}", "font": "math", "size": 14},
+    {"type": "circle", "center": [7.4, 2.4], "r": 0.95, "style": "metal"},
+    {"type": "circle", "center": [10.6, 2.4], "r": 0.95, "style": "metal"},
+    {"type": "signs", "from": [6.9, 2.7], "to": [7.9, 2.7], "count": 3, "sign": "+", "size": 3.8},
+    {"type": "signs", "from": [6.9, 2.1], "to": [7.9, 2.1], "count": 3, "sign": "-", "size": 3.8},
+    {"type": "signs", "from": [10.1, 2.7], "to": [11.1, 2.7], "count": 3, "sign": "+", "size": 3.8},
+    {"type": "signs", "from": [10.1, 2.1], "to": [11.1, 2.1], "count": 3, "sign": "-", "size": 3.8},
+    {
+      "type": "vector",
+      "from": [8.35, 2.4],
+      "dir": 0,
+      "length": 0.5,
+      "style": "velocity",
+      "label": "F_G",
+      "label_dir": 90
+    },
+    {
+      "type": "vector",
+      "from": [9.65, 2.4],
+      "dir": 180,
+      "length": 0.5,
+      "style": "velocity",
+      "label": "F_G",
+      "label_dir": -90
+    },
+    {"type": "text", "at": [9, 0.85], "text": "+ and − cancel → net F_e = 0", "font": "ui", "size": 12},
+    {
+      "type": "text",
+      "at": [9, 0.4],
+      "text": "gravity only attracts → it adds up",
+      "font": "ui",
+      "size": 12,
+      "role": "muted"
+    }
+  ]
+}

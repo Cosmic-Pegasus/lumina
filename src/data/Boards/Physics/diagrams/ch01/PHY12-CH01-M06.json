@@ -1,0 +1,42 @@
+{
+  "id": "PHY12-CH01-M06",
+  "title": "Continuous Charge Densities (1D Linear, 2D Surface, 3D Volume)",
+  "alt": "Three panels: a wire piece of length delta l with plus signs, lambda = delta Q / delta l in C/m; a flat patch of area delta S, sigma = delta Q / delta S in C/m^2; a small cube of volume delta V, rho = delta Q / delta V in C/m^3.",
+  "size": [640, 250],
+  "world": {"x": [0, 12], "y": [0, 4]},
+  "padding": 10,
+  "elements": [
+    {"type": "rect", "region": [0.05, 0.05, 3.95, 3.95]},
+    {"type": "rect", "region": [4.05, 0.05, 7.95, 3.95]},
+    {"type": "rect", "region": [8.05, 0.05, 11.95, 3.95]},
+    {"type": "text", "at": [2, 3.6], "text": "Line (1D)", "font": "ui", "size": 12.5, "role": "muted"},
+    {"type": "text", "at": [6, 3.6], "text": "Surface (2D)", "font": "ui", "size": 12.5, "role": "muted"},
+    {"type": "text", "at": [10, 3.6], "text": "Volume (3D)", "font": "ui", "size": 12.5, "role": "muted"},
+    {"type": "plate", "from": [0.6, 2.1], "to": [3.4, 2.1], "thickness": 4, "sign": "+", "signs": 6},
+    {"type": "dimension", "from": [0.6, 2.1], "to": [3.4, 2.1], "offset": -0.55, "label": "Δl"},
+    {"type": "text", "at": [2, 0.65], "text": "λ = ΔQ/Δl  (C/m)", "font": "math", "size": 14},
+    {
+      "type": "polygon",
+      "points": [[4.6, 1.35], [6.7, 1.35], [7.4, 2.75], [5.3, 2.75]],
+      "style": "ink",
+      "fill": "pos",
+      "fill_opacity": 0.15
+    },
+    {"type": "signs", "from": [5.1, 1.75], "to": [6.6, 1.75], "count": 4, "sign": "+", "size": 4},
+    {"type": "signs", "from": [5.4, 2.35], "to": [6.9, 2.35], "count": 4, "sign": "+", "size": 4},
+    {"type": "text", "at": [7.45, 1.4], "text": "ΔS", "font": "math", "anchor": "start"},
+    {"type": "text", "at": [6, 0.65], "text": "σ = ΔQ/ΔS  (C/m²)", "font": "math", "size": 14},
+    {
+      "type": "box",
+      "origin": [9.1, 1.2],
+      "size": [1.5, 1.5, 1.5],
+      "style": "ink",
+      "fill": "pos",
+      "fill_opacity": 0.15
+    },
+    {"type": "signs", "from": [9.25, 1.65], "to": [10.45, 1.65], "count": 3, "sign": "+", "size": 4},
+    {"type": "signs", "from": [9.25, 2.25], "to": [10.45, 2.25], "count": 3, "sign": "+", "size": 4},
+    {"type": "text", "at": [11.25, 1.35], "text": "ΔV", "font": "math"},
+    {"type": "text", "at": [10, 0.65], "text": "ρ = ΔQ/ΔV  (C/m³)", "font": "math", "size": 14}
+  ]
+}

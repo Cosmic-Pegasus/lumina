@@ -1,0 +1,131 @@
+{
+  "id": "PHY12-CH01-FIG07",
+  "title": "Dipole in Non-Uniform Electric Field",
+  "alt": "Two panels. Field lines spread out from a charge +Q, so the field is stronger near Q. (a) Dipole with p along E: the force on -q (nearer Q) is larger, so the net force pulls the dipole toward the stronger field. (b) Dipole with p opposite to E: the force on +q (nearer Q) is larger, so the net force pushes it toward the weaker field.",
+  "size": [640, 520],
+  "world": {"x": [0, 10], "y": [0, 8.1]},
+  "padding": 10,
+  "scale_groups": {"Fa": {"max_length": 1.25}, "Fb": {"max_length": 1}},
+  "elements": [
+    {"type": "rect", "region": [0.05, 4.1, 9.95, 8.05]},
+    {"type": "rect", "region": [0.05, 0.05, 9.95, 4]},
+    {
+      "type": "text",
+      "at": [0.3, 7.7],
+      "text": "(a) p along E → pulled towards stronger field",
+      "font": "ui",
+      "size": 12.5,
+      "role": "muted",
+      "anchor": "start"
+    },
+    {
+      "type": "text",
+      "at": [0.3, 3.65],
+      "text": "(b) p opposite to E → pushed towards weaker field",
+      "font": "ui",
+      "size": 12.5,
+      "role": "muted",
+      "anchor": "start"
+    },
+    {"type": "charge", "id": "Qa", "at": [1.1, 5.9], "q": 1, "label": "+Q", "label_dir": -90},
+    {
+      "type": "field_lines",
+      "sources": ["Qa"],
+      "bounds": [0.15, 4.2, 9.85, 7.35],
+      "lines_per_unit": 18,
+      "phase": 0
+    },
+    {"type": "charge", "id": "an", "at": [4.6, 5.9], "q": -1, "label": "-q", "label_dir": -90},
+    {"type": "charge", "id": "ap", "at": [6.9, 5.9], "q": 1, "label": "+q", "label_dir": -90},
+    {"type": "segment", "from": "an", "to": "ap", "style": "ink"},
+    {
+      "type": "vector",
+      "role": "dipole_moment",
+      "from": {"offset": ["an", 0, 0.62]},
+      "dir": {"along": ["an", "ap"]},
+      "length": 1.4,
+      "style": "dipole",
+      "label": "\\vec{p}",
+      "label_dir": 90
+    },
+    {
+      "type": "vector",
+      "id": "Fan",
+      "from": "an",
+      "dir": {"coulomb_on": "an", "by": ["Qa"]},
+      "scale_group": "Fa",
+      "style": "force",
+      "label": "F_{-q}",
+      "label_dir": 90
+    },
+    {
+      "type": "vector",
+      "id": "Fap",
+      "from": "ap",
+      "dir": {"coulomb_on": "ap", "by": ["Qa"]},
+      "scale_group": "Fa",
+      "style": "force",
+      "label": "F_{+q}",
+      "label_dir": 90
+    },
+    {
+      "type": "vector",
+      "from": [5.7, 4.75],
+      "dir": {"sum": ["Fan", "Fap"]},
+      "scale_group": "Fa",
+      "style": "force",
+      "label": "F_{net}",
+      "label_dir": 180
+    },
+    {"type": "charge", "id": "Qb", "at": [1.1, 1.85], "q": 1, "label": "+Q", "label_dir": -90},
+    {
+      "type": "field_lines",
+      "sources": ["Qb"],
+      "bounds": [0.15, 0.15, 9.85, 3.3],
+      "lines_per_unit": 18,
+      "phase": 0
+    },
+    {"type": "charge", "id": "bp", "at": [4.6, 1.85], "q": 1, "label": "+q", "label_dir": -90},
+    {"type": "charge", "id": "bn", "at": [6.9, 1.85], "q": -1, "label": "-q", "label_dir": -90},
+    {"type": "segment", "from": "bp", "to": "bn", "style": "ink"},
+    {
+      "type": "vector",
+      "role": "dipole_moment",
+      "from": {"offset": ["bn", 0, 0.62]},
+      "dir": {"along": ["bn", "bp"]},
+      "length": 1.4,
+      "style": "dipole",
+      "label": "\\vec{p}",
+      "label_dir": 90
+    },
+    {
+      "type": "vector",
+      "id": "Fbp",
+      "from": "bp",
+      "dir": {"coulomb_on": "bp", "by": ["Qb"]},
+      "scale_group": "Fb",
+      "style": "force",
+      "label": "F_{+q}",
+      "label_dir": 90
+    },
+    {
+      "type": "vector",
+      "id": "Fbn",
+      "from": "bn",
+      "dir": {"coulomb_on": "bn", "by": ["Qb"]},
+      "scale_group": "Fb",
+      "style": "force",
+      "label": "F_{-q}",
+      "label_dir": 90
+    },
+    {
+      "type": "vector",
+      "from": [5.7, 0.7],
+      "dir": {"sum": ["Fbp", "Fbn"]},
+      "scale_group": "Fb",
+      "style": "force",
+      "label": "F_{net}",
+      "label_dir": 0
+    }
+  ]
+}

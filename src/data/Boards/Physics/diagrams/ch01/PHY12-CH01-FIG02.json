@@ -1,0 +1,67 @@
+{
+  "id": "PHY12-CH01-FIG02",
+  "title": "Electric Field Lines of Basic Charge Configurations",
+  "alt": "Four panels of numerically traced field lines: isolated +q (lines radiate outward), isolated -q (lines point inward), two equal positive charges (lines repel, null point at the middle), and a dipole (lines leave +q and end on -q).",
+  "size": [640, 600],
+  "world": {"x": [0, 8], "y": [0, 7.5]},
+  "padding": 10,
+  "elements": [
+    {"type": "rect", "region": [0.05, 3.8, 3.95, 7.45]},
+    {"type": "rect", "region": [4.05, 3.8, 7.95, 7.45]},
+    {"type": "rect", "region": [0.05, 0.05, 3.95, 3.7]},
+    {"type": "rect", "region": [4.05, 0.05, 7.95, 3.7]},
+    {
+      "type": "text",
+      "at": [2, 7.15],
+      "text": "(a) Isolated +q — lines leave",
+      "font": "ui",
+      "size": 12.5,
+      "role": "muted"
+    },
+    {
+      "type": "text",
+      "at": [6, 7.15],
+      "text": "(b) Isolated −q — lines enter",
+      "font": "ui",
+      "size": 12.5,
+      "role": "muted"
+    },
+    {
+      "type": "text",
+      "at": [2, 3.4],
+      "text": "(c) +q, +q — null point N",
+      "font": "ui",
+      "size": 12.5,
+      "role": "muted"
+    },
+    {
+      "type": "text",
+      "at": [6, 3.4],
+      "text": "(d) Dipole +q, −q",
+      "font": "ui",
+      "size": 12.5,
+      "role": "muted"
+    },
+    {"type": "charge", "id": "a1", "at": [2, 5.4], "q": 1, "label": false},
+    {"type": "field_lines", "sources": ["a1"], "bounds": [0.15, 3.9, 3.85, 6.85], "lines_per_unit": 12},
+    {"type": "charge", "id": "b1", "at": [6, 5.4], "q": -1, "label": false},
+    {"type": "field_lines", "sources": ["b1"], "bounds": [4.15, 3.9, 7.85, 6.85], "lines_per_unit": 12},
+    {"type": "charge", "id": "c1", "at": [1.25, 1.65], "q": 1, "label": false},
+    {"type": "charge", "id": "c2", "at": [2.75, 1.65], "q": 1, "label": false},
+    {
+      "type": "field_lines",
+      "sources": ["c1", "c2"],
+      "bounds": [0.15, 0.15, 3.85, 3.1],
+      "lines_per_unit": 10
+    },
+    {"type": "point", "id": "N", "at": [2, 1.65], "label": "N", "label_dir": 90},
+    {"type": "charge", "id": "d1", "at": [5.3, 1.65], "q": 1, "label": false},
+    {"type": "charge", "id": "d2", "at": [6.7, 1.65], "q": -1, "label": false},
+    {
+      "type": "field_lines",
+      "sources": ["d1", "d2"],
+      "bounds": [4.15, 0.15, 7.85, 3.1],
+      "lines_per_unit": 10
+    }
+  ]
+}

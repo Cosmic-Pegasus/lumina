@@ -1,0 +1,123 @@
+{
+  "id": "PHY12-CH01-FIG15",
+  "title": "Concentric Hollow Conducting Sphere and Shell Cavity",
+  "alt": "Central charge +2q inside a thin hollow sphere of radius r1 carrying Q = +4 microcoulomb, all inside a thick conducting shell with inner radius r2 and outer radius r3 carrying net -3q. A dashed Gaussian sphere inside the metal wall gives E = 0, so -6 microcoulomb is induced on the inner wall and +3 microcoulomb sits on the outer surface. A dashed Gaussian sphere outside encloses +3 microcoulomb.",
+  "size": [640, 560],
+  "params": {"r1": 0.85, "r2": 1.75, "r3": 2.55, "rg": 2.15, "ro": 3.05},
+  "world": {"x": [-5.2, 5.2], "y": [-4.6, 3.4]},
+  "elements": [
+    {"type": "circle", "center": [0, 0], "r": "r3", "style": "metal"},
+    {"type": "circle", "center": [0, 0], "r": "r2", "style": "ink", "fill": "bg", "fill_opacity": 1},
+    {"type": "circle", "center": [0, 0], "r": "r1", "style": "ink"},
+    {"type": "ring_signs", "center": [0, 0], "r": "r1", "count": 10, "sign": "+", "size": 3.2},
+    {"type": "charge", "id": "c", "at": [0, 0], "q": 2, "label": "+2q", "label_dir": -90},
+    {"type": "segment", "from": [0, 0], "to": {"polar": ["r1", 130]}, "style": "guide", "label": "r_1"},
+    {"type": "segment", "from": [0, 0], "to": {"polar": ["r2", 200]}, "style": "guide", "label": "r_2"},
+    {"type": "segment", "from": [0, 0], "to": {"polar": ["r3", 250]}, "style": "guide", "label": "r_3"},
+    {
+      "type": "text",
+      "at": [-5.1, 3.1],
+      "text": "Inner sphere (r₁): Q = +4 μC",
+      "font": "ui",
+      "size": 12,
+      "anchor": "start"
+    },
+    {
+      "type": "text",
+      "at": [-5.1, 2.7],
+      "text": "Outer shell (r₂ → r₃): net −3q = −3 μC",
+      "font": "ui",
+      "size": 12,
+      "anchor": "start"
+    },
+    {"step": 1, "type": "circle", "center": [0, 0], "r": "rg", "style": "gauss"},
+    {
+      "step": 1,
+      "type": "ring_signs",
+      "center": [0, 0],
+      "r": "r2 + 0.13",
+      "count": 16,
+      "sign": "-",
+      "size": 3.4
+    },
+    {
+      "step": 1,
+      "type": "text",
+      "at": [-5.1, -3.55],
+      "text": "Gaussian surface inside metal: E = 0 → q_{enc} = 0",
+      "font": "ui",
+      "size": 12,
+      "anchor": "start"
+    },
+    {
+      "step": 1,
+      "type": "text",
+      "at": [-5.1, -3.95],
+      "text": "Inner wall r₂: 2 + 4 + q_{in} = 0 → q_{in} = −6 μC",
+      "font": "ui",
+      "size": 12,
+      "anchor": "start",
+      "role": "neg"
+    },
+    {
+      "step": 2,
+      "type": "ring_signs",
+      "center": [0, 0],
+      "r": "r3 - 0.13",
+      "count": 10,
+      "sign": "+",
+      "size": 3.4
+    },
+    {
+      "step": 2,
+      "type": "text",
+      "at": [-5.1, -4.35],
+      "text": "Outer wall r₃: −3 − (−6) = +3 μC",
+      "font": "ui",
+      "size": 12,
+      "anchor": "start",
+      "role": "pos"
+    },
+    {"step": 3, "type": "circle", "center": [0, 0], "r": "ro", "style": "gauss"},
+    {"step": 3, "type": "point", "id": "X", "at": {"polar": ["ro", -40]}, "label": "x > r_3"},
+    {
+      "step": 3,
+      "type": "vector",
+      "from": "X",
+      "dir": -40,
+      "length": 0.9,
+      "style": "field",
+      "label": "\\vec{E}"
+    },
+    {
+      "step": 3,
+      "type": "text",
+      "at": [5.1, 3.1],
+      "text": "Outside: q_{enc} = 2 + 4 − 3 = +3 μC",
+      "font": "ui",
+      "size": 12,
+      "anchor": "end"
+    },
+    {
+      "step": 3,
+      "type": "text",
+      "at": [5.1, 2.7],
+      "text": "E = k(3 μC)/x²",
+      "font": "ui",
+      "size": 12,
+      "anchor": "end"
+    }
+  ],
+  "steps": [
+    {
+      "caption": "Set-up: +2q at the centre, thin sphere r₁ with Q = +4 μC, thick conducting shell (r₂ to r₃) with net −3 μC."
+    },
+    {
+      "caption": "Take a Gaussian sphere inside the metal. E = 0 there, so the total enclosed charge is 0: the inner wall must hold −(2 + 4) = −6 μC."
+    },
+    {"caption": "Charge is conserved on the shell: outer surface = −3 − (−6) = +3 μC."},
+    {
+      "caption": "Outside everything, q_enc = +3 μC, so E = k(3 μC)/x² at distance x from the centre."
+    }
+  ]
+}

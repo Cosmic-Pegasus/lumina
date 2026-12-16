@@ -1,0 +1,69 @@
+{
+  "id": "PHY12-CH01-FIG11",
+  "title": "Spherical Gaussian Surfaces for Thin Shell (r > R, r < R)",
+  "alt": "Two panels. (a) Charged thin shell of radius R inside a larger dashed Gaussian sphere of radius r; field at P points radially outward and E = kq/r^2. (b) Dashed Gaussian sphere of radius r smaller than R inside the shell encloses no charge, so E = 0.",
+  "size": [640, 360],
+  "world": {"x": [0, 12], "y": [0, 6.6]},
+  "padding": 12,
+  "elements": [
+    {"type": "rect", "region": [0.05, 0.05, 5.95, 6.55]},
+    {"type": "rect", "region": [6.05, 0.05, 11.95, 6.55]},
+    {
+      "type": "text",
+      "at": [3, 6.15],
+      "text": "(a) Outside: r > R",
+      "font": "ui",
+      "size": 12.5,
+      "role": "muted"
+    },
+    {
+      "type": "text",
+      "at": [9, 6.15],
+      "text": "(b) Inside: r < R",
+      "font": "ui",
+      "size": 12.5,
+      "role": "muted"
+    },
+    {"type": "point", "id": "Ca", "at": [2.6, 2.9], "dot": true},
+    {"type": "circle", "center": "Ca", "r": 1.15, "style": "ink"},
+    {"type": "ring_signs", "center": "Ca", "r": 1.15, "count": 12, "size": 3.2},
+    {"type": "sphere", "center": "Ca", "r": 2.2},
+    {
+      "type": "segment",
+      "from": "Ca",
+      "to": {"polar": [1.15, 210], "from": "Ca"},
+      "style": "guide",
+      "label": "R"
+    },
+    {"type": "point", "id": "Pa", "at": {"polar": [2.2, 30], "from": "Ca"}, "label": "P", "label_dir": 120},
+    {"type": "segment", "from": "Ca", "to": "Pa", "style": "guide", "label": "r"},
+    {
+      "type": "vector",
+      "from": "Pa",
+      "dir": {"away": "Ca"},
+      "length": 0.9,
+      "style": "field",
+      "label": "\\vec{E}"
+    },
+    {"type": "text", "at": [3, 0.35], "text": "q_{enc} = q  →  E = kq/r²", "font": "ui", "size": 12.5},
+    {"type": "point", "id": "Cb", "at": [9, 3.05], "dot": true},
+    {"type": "circle", "center": "Cb", "r": 2.2, "style": "ink"},
+    {"type": "ring_signs", "center": "Cb", "r": 2.2, "count": 18, "size": 3.2},
+    {
+      "type": "segment",
+      "from": "Cb",
+      "to": {"polar": [2.2, 30], "from": "Cb"},
+      "style": "guide",
+      "label": "R"
+    },
+    {"type": "sphere", "center": "Cb", "r": 1.1},
+    {
+      "type": "segment",
+      "from": "Cb",
+      "to": {"polar": [1.1, 210], "from": "Cb"},
+      "style": "guide",
+      "label": "r"
+    },
+    {"type": "text", "at": [9, 0.35], "text": "q_{enc} = 0  →  E = 0", "font": "ui", "size": 12.5}
+  ]
+}

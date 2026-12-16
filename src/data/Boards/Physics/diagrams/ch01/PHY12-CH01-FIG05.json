@@ -1,0 +1,95 @@
+{
+  "id": "PHY12-CH01-FIG05",
+  "title": "Dipole Equatorial Field Vector Resolution",
+  "alt": "Dipole -q and +q separated by 2a with midpoint O. Point P on the perpendicular bisector at distance r. Equal fields E+q (away from +q) and E-q (toward -q) at P; vertical E sin theta parts cancel, horizontal E cos theta parts add to give net E antiparallel to p.",
+  "size": [640, 420],
+  "params": {"a": 1.6, "r": 2.7},
+  "world": {"x": [-4.4, 4.4], "y": [-1.3, 4.7]},
+  "scale_groups": {"E": {"max_length": 1.75}},
+  "elements": [
+    {"type": "segment", "from": ["-a-1.6", 0], "to": ["a+1.6", 0], "style": "faint"},
+    {"type": "charge", "id": "qn", "at": ["-a", 0], "q": -1, "label": "-q", "label_dir": -90},
+    {"type": "charge", "id": "qp", "at": ["a", 0], "q": 1, "label": "+q", "label_dir": -90},
+    {"type": "point", "id": "O", "at": [0, 0], "label": "O", "label_dir": -60},
+    {
+      "type": "vector",
+      "id": "p",
+      "from": ["-0.55", -0.55],
+      "to": ["0.55", -0.55],
+      "style": "dipole",
+      "label": "\\vec{p}",
+      "label_dir": -90
+    },
+    {"type": "dimension", "from": "qn", "to": "qp", "offset": -1.05, "label": "2a"},
+    {"type": "point", "id": "P", "at": [0, "r"], "label": "P", "label_dir": 90},
+    {"type": "segment", "from": "O", "to": "P", "style": "guide", "label": "r", "label_role": "ink"},
+    {"step": 1, "type": "segment", "from": "qn", "to": "P", "style": "guide"},
+    {"step": 1, "type": "segment", "from": "qp", "to": "P", "style": "guide", "label": "√(r²+a²)"},
+    {
+      "step": 1,
+      "type": "vector",
+      "id": "Ep",
+      "from": "P",
+      "dir": {"field": ["qp"]},
+      "scale_group": "E",
+      "label": "\\vec{E}_{+q}"
+    },
+    {
+      "step": 1,
+      "type": "vector",
+      "id": "En",
+      "from": "P",
+      "dir": {"field": ["qn"]},
+      "scale_group": "E",
+      "label": "\\vec{E}_{-q}"
+    },
+    {"step": 2, "type": "angle", "vertex": "qp", "from": "O", "to": "P", "radius": 34, "label": "θ"},
+    {"step": 2, "type": "components", "vector": "Ep", "labels": ["E cosθ", "E sinθ"]},
+    {"step": 2, "type": "components", "vector": "En", "labels": ["", "E sinθ"]},
+    {
+      "step": 2,
+      "type": "text",
+      "at": [-4.3, 4.45],
+      "text": "E sinθ parts cancel (↑ and ↓)",
+      "font": "ui",
+      "role": "muted",
+      "anchor": "start",
+      "size": 12
+    },
+    {
+      "step": 2,
+      "type": "text",
+      "at": [-4.3, 4.05],
+      "text": "E cosθ parts add (← and ←)",
+      "font": "ui",
+      "role": "muted",
+      "anchor": "start",
+      "size": 12
+    },
+    {
+      "step": 3,
+      "type": "vector",
+      "id": "E",
+      "from": "P",
+      "dir": {"sum": ["Ep", "En"]},
+      "scale_group": "E",
+      "style": "force",
+      "label": "\\vec{E} = 2E\\cosθ",
+      "label_dir": 90
+    }
+  ],
+  "steps": [
+    {
+      "caption": "Set-up: −q and +q are 2a apart; P is on the perpendicular bisector at distance r from the centre O."
+    },
+    {
+      "caption": "Both charges are √(r²+a²) from P, so |E₊q| = |E₋q| = kq/(r²+a²). E₊q points away from +q, E₋q points towards −q."
+    },
+    {
+      "caption": "Resolve each field: the vertical E sinθ parts are equal and opposite, so they cancel. cosθ = a/√(r²+a²)."
+    },
+    {
+      "caption": "Net field = 2E cosθ, pointing opposite to p. For r ≫ a: E = kp/r³ and E = −p/(4πε₀r³)."
+    }
+  ]
+}

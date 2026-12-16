@@ -3,6 +3,8 @@
  * into calm, atomic guided modules where students see one crisp card at a time and never feel lost.
  */
 
+import { mergePhysicsBatches } from './physicsSchema';
+
 export const PHYSICS_TIER_PROFILES = {
   weak: {
     id: 'weak',
@@ -49,23 +51,12 @@ export function isPhysicsV2Data(content) {
 export function normalizePhysicsV2(rawContent, chapterId = 'electric-charges') {
   if (!isPhysicsV2Data(rawContent)) return null;
 
-  let meta = {
-    chapter_id: chapterId,
-    chapter_title: 'Physics Chapter',
-    syllabus_year: '2026-27',
-  };
-  let level1 = null;
-  let level2 = null;
-  let level3 = null;
-  let quickRevision = null;
-
-  for (const batch of rawContent) {
-    if (batch?.meta?.chapter_title) meta = { ...meta, ...batch.meta };
-    if (batch?.level_1_weak) level1 = batch.level_1_weak;
-    if (batch?.level_2_moderate) level2 = batch.level_2_moderate;
-    if (batch?.level_3_topper) level3 = batch.level_3_topper;
-    if (batch?.quick_revision) quickRevision = batch.quick_revision;
-  }
+  const merged = mergePhysicsBatches(rawContent, chapterId);
+  const meta = { chapter_title: 'Physics Chapter', syllabus_year: '2026-27', ...merged.meta };
+  const level1 = merged.levels[1];
+  const level2 = merged.levels[2];
+  const level3 = merged.levels[3];
+  const quickRevision = merged.quickRevision;
 
   // Global lookup registries so students can peek at any formula or diagram inline without leaving their step
   const formulaMap = {};

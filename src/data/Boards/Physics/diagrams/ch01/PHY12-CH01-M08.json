@@ -1,0 +1,106 @@
+{
+  "id": "PHY12-CH01-M08",
+  "title": "Two Parallel Infinite Charged Sheets (Regions I, II, III Superposition)",
+  "alt": "Top: sheet 1 with +sigma and sheet 2 with -sigma. In regions I and III their fields point opposite ways and cancel; in region II both point right and add to sigma/epsilon_0. Bottom: two +sigma sheets. In region II the fields cancel; in regions I and III they add to sigma/epsilon_0 pointing outward.",
+  "size": [640, 470],
+  "world": {"x": [0, 12], "y": [0, 7.6]},
+  "padding": 10,
+  "elements": [
+    {"type": "rect", "region": [0.05, 3.9, 11.95, 7.55]},
+    {"type": "rect", "region": [0.05, 0.05, 11.95, 3.75]},
+    {
+      "type": "text",
+      "at": [0.3, 7.25],
+      "text": "(a) +σ and −σ",
+      "font": "ui",
+      "size": 12.5,
+      "role": "muted",
+      "anchor": "start"
+    },
+    {
+      "type": "text",
+      "at": [0.3, 3.45],
+      "text": "(b) +σ and +σ",
+      "font": "ui",
+      "size": 12.5,
+      "role": "muted",
+      "anchor": "start"
+    },
+    {
+      "type": "plate",
+      "from": [4, 4.1],
+      "to": [4, 6.9],
+      "sign": "+",
+      "thickness": 5,
+      "label": "+σ",
+      "label_dir": 90
+    },
+    {
+      "type": "plate",
+      "from": [8, 4.1],
+      "to": [8, 6.9],
+      "sign": "-",
+      "thickness": 5,
+      "label": "-σ",
+      "label_dir": 90
+    },
+    {"type": "text", "at": [2, 6.6], "text": "I", "font": "math", "size": 15},
+    {"type": "text", "at": [6, 6.6], "text": "II", "font": "math", "size": 15},
+    {"type": "text", "at": [10, 6.6], "text": "III", "font": "math", "size": 15},
+    {
+      "type": "vector",
+      "from": [2.5, 5.9],
+      "dir": 180,
+      "length": 1,
+      "style": "field",
+      "label": "E_1",
+      "label_dir": 180
+    },
+    {
+      "type": "vector",
+      "from": [1.5, 5.3],
+      "dir": 0,
+      "length": 1,
+      "style": "force",
+      "label": "E_2",
+      "label_dir": 180
+    },
+    {"type": "vector", "from": [5.5, 5.9], "dir": 0, "length": 1, "style": "field"},
+    {"type": "vector", "from": [5.5, 5.3], "dir": 0, "length": 1, "style": "force"},
+    {"type": "vector", "from": [9.5, 5.9], "dir": 0, "length": 1, "style": "field"},
+    {"type": "vector", "from": [10.5, 5.3], "dir": 180, "length": 1, "style": "force"},
+    {"type": "text", "at": [2, 4.5], "text": "E = 0", "font": "math", "size": 14},
+    {"type": "text", "at": [6, 4.5], "text": "E = σ/ε_0  →", "font": "math", "size": 14, "role": "field"},
+    {"type": "text", "at": [10, 4.5], "text": "E = 0", "font": "math", "size": 14},
+    {
+      "type": "plate",
+      "from": [4, 0.25],
+      "to": [4, 3.05],
+      "sign": "+",
+      "thickness": 5,
+      "label": "+σ",
+      "label_dir": 90
+    },
+    {
+      "type": "plate",
+      "from": [8, 0.25],
+      "to": [8, 3.05],
+      "sign": "+",
+      "thickness": 5,
+      "label": "+σ",
+      "label_dir": 90
+    },
+    {"type": "text", "at": [2, 2.75], "text": "I", "font": "math", "size": 15},
+    {"type": "text", "at": [6, 2.75], "text": "II", "font": "math", "size": 15},
+    {"type": "text", "at": [10, 2.75], "text": "III", "font": "math", "size": 15},
+    {"type": "vector", "from": [2.5, 2.05], "dir": 180, "length": 1, "style": "field"},
+    {"type": "vector", "from": [2.5, 1.45], "dir": 180, "length": 1, "style": "force"},
+    {"type": "vector", "from": [5.5, 2.05], "dir": 0, "length": 1, "style": "field"},
+    {"type": "vector", "from": [6.5, 1.45], "dir": 180, "length": 1, "style": "force"},
+    {"type": "vector", "from": [9.5, 2.05], "dir": 0, "length": 1, "style": "field"},
+    {"type": "vector", "from": [9.5, 1.45], "dir": 0, "length": 1, "style": "force"},
+    {"type": "text", "at": [2, 0.65], "text": "←  E = σ/ε_0", "font": "math", "size": 14, "role": "field"},
+    {"type": "text", "at": [6, 0.65], "text": "E = 0", "font": "math", "size": 14},
+    {"type": "text", "at": [10, 0.65], "text": "E = σ/ε_0  →", "font": "math", "size": 14, "role": "field"}
+  ]
+}

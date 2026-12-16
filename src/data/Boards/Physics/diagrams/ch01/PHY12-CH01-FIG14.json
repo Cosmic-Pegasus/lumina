@@ -1,0 +1,54 @@
+{
+  "id": "PHY12-CH01-FIG14",
+  "title": "Point Charge +q Near Isolated Neutral Conducting Sphere",
+  "alt": "Point charge +q to the left of a neutral metal sphere. Negative charge is induced on the near side and positive charge on the far side. Field lines from +q end on the near surface and new lines leave the far surface, all meeting the surface at 90 degrees; there are no field lines inside the metal, where E = 0.",
+  "size": [640, 440],
+  "params": {"R": 1.45, "cx": 1.6, "qx": -2.3},
+  "world": {"x": [-4.6, 4.6], "y": [-3.35, 2.9]},
+  "elements": [
+    {"type": "circle", "center": ["cx", 0], "r": "R", "style": "metal"},
+    {"type": "charge", "id": "q", "at": ["qx", 0], "q": 1, "label": "+q", "label_dir": -90},
+    {"type": "charge", "id": "img", "at": ["cx - R^2/(cx - qx)", 0], "q": "-R/(cx - qx)", "hidden": true},
+    {"type": "charge", "id": "ctr", "at": ["cx", 0], "q": "R/(cx - qx)", "hidden": true},
+    {
+      "type": "field_lines",
+      "sources": ["q", "img", "ctr"],
+      "seed_from": ["q", "ctr"],
+      "fill_negative": false,
+      "exclude": [{"center": ["cx", 0], "r": "R"}],
+      "lines_per_unit": 18,
+      "phase": 0,
+      "bounds": [-4.6, -2.85, 4.6, 2.9]
+    },
+    {
+      "type": "ring_signs",
+      "center": ["cx", 0],
+      "r": "R - 0.2",
+      "from_deg": 125,
+      "to_deg": 235,
+      "count": 6,
+      "sign": "-",
+      "size": 4
+    },
+    {
+      "type": "ring_signs",
+      "center": ["cx", 0],
+      "r": "R - 0.2",
+      "from_deg": -55,
+      "to_deg": 55,
+      "count": 6,
+      "sign": "+",
+      "size": 4
+    },
+    {"type": "text", "at": ["cx", 0.15], "text": "E = 0", "font": "math", "size": 14},
+    {"type": "text", "at": ["cx", -0.35], "text": "inside metal", "font": "ui", "size": 11, "role": "muted"},
+    {
+      "type": "text",
+      "at": [0, -3.15],
+      "text": "Lines meet the conductor at 90°; −q induced near side, +q far side (net charge 0)",
+      "font": "ui",
+      "size": 11.5,
+      "role": "muted"
+    }
+  ]
+}

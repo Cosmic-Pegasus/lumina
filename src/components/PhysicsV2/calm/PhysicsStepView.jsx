@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
-import { ArrowDown, ArrowRight, Compass, PencilRuler, Quote, Ruler } from 'lucide-react';
+import { ArrowDown, ArrowRight, Calculator, Compass, PencilRuler, Quote, Ruler, Sparkles } from 'lucide-react';
 import { SafeInlineMath } from '../../LatexText';
 import PhysicsGraphPlot from '../PhysicsGraphPlot';
 import PhysicsExampleDiagram from '../PhysicsExampleDiagram';
@@ -21,7 +21,13 @@ import {
   MarksChip,
   PhysicsText,
   tidyPhysics,
+  BoardExample,
+  NumberedSteps,
+  WrongRight,
+  Visual,
+  splitEquationChain,
 } from './PhysicsBits';
+import { derivationStepVisuals, diagramMaxStep, markerNotes, splitWrongRight, visualIds } from '../physicsSchema';
 
 /** Data strings sometimes carry a literal "\n" between lines; LaTeX commands (\nabla, \neq) stay intact. */
 const lines = (text) =>
@@ -63,9 +69,25 @@ function MultiLine({ text, className = '' }) {
 
 /* ── Beats for each kind of step ──────────────────────────────────────── */
 
+const Bullets = ({ items }) => {
+  const list = (Array.isArray(items) ? items : items ? [items] : []).filter(Boolean);
+  if (!list.length) return null;
+  return (
+    <Stagger className="ph-bullets">
+      {list.map((t, i) => (
+        <div key={i} className="ph-bullet">
+          <span className="ph-bullet-dot" aria-hidden="true" />
+          <Prose text={typeof t === 'string' ? t : t?.text || t?.point_text || ''} />
+        </div>
+      ))}
+    </Stagger>
+  );
+};
+
 function buildBeats(step, data) {
   const p = step.payload || {};
-  const fm = data.formulaMap;
+  const fm = data.formulaMap || {};
+  const gm = data.graphMap || {};
 
   switch (step.kind) {
     case 'strip': {
@@ -79,12 +101,23 @@ function buildBeats(step, data) {
             <Stagger className="ph-rows">
               {prefixes.map((row, i) => (
                 <div key={i} className="ph-row">
-                  <span className="ph-row-key"><PhysicsText text={row.prefix} /></span>
+                  <span className="ph-row-key">
+                    <PhysicsText text={row.symbol || row.prefix} />
+                    {row.name && <span className="ph-row-sub">{row.name}</span>}
+                  </span>
                   <span className="ph-row-val ph-mono">
-                    <PhysicsText text={row.factor} />
+                    {row.multiplier_latex ? (
+                      splitEquationChain(row.multiplier_latex).map((part, k) => (
+                        <span key={k} className="ph-row-eq">
+                          <SafeInlineMath math={part} />
+                        </span>
+                      ))
+                    ) : (
+                      <PhysicsText text={row.factor} />
+                    )}
                   </span>
                   <span className="ph-row-note">
-                    <PhysicsText text={row.quick_use} />
+                    <PhysicsText text={row.quick_example || row.quick_use} />
                   </span>
                 </div>
               ))}
@@ -94,71 +127,87 @@ function buildBeats(step, data) {
       if (constants.length)
         beats.push({
           key: 'constants',
-          label: 'Five constants to keep handy',
+          label: `${constants.length} constants to keep handy`,
           node: (
             <Stagger className="ph-constants">
               {constants.map((row, i) => (
                 <div key={i} className="ph-constant">
                   <span className="ph-constant-sym">
-                    <PhysicsText text={row.symbol} />
+                    {/\\/.test(row.symbol || '') ? <SafeInlineMath math={row.symbol} /> : <PhysicsText text={row.symbol} />}
                   </span>
                   <span className="ph-constant-val ph-mono">
-                    <PhysicsText text={row.value} />
+                    {row.value_latex ? <SafeInlineMath math={row.value_latex} /> : <PhysicsText text={row.value} />}
                   </span>
-                  <span className="ph-constant-mean">{row.meaning}</span>
+                  <span className="ph-constant-mean">{row.name || row.meaning}</span>
                 </div>
               ))}
             </Stagger>
           ),
         });
       if (triggers.length)
-        beats.push({
-          key: 'triggers',
-          label: 'Angles and signs that trip people up',
-          node: (
-            <Stagger className="ph-bullets">
-              {triggers.map((t, i) => (
-                <div key={i} className="ph-bullet">
-                  <span className="ph-bullet-dot" aria-hidden="true" />
-                  <Prose text={t} />
-                </div>
-              ))}
-            </Stagger>
-          ),
-        });
+        beats.push({ key: 'triggers', label: 'Angles and signs that trip people up', node: <Bullets items={triggers} /> });
       return beats;
     }
 
-    case 'decoder':
-      return (p.cues || []).map((cue, i, all) => ({
-        key: cue.id || i,
-        label: `Cue ${i + 1} of ${all.length}`,
+    case 'definitions':
+      return (p.definitions || []).map((d, i, all) => ({
+        key: d.id || i,
+        label: `${d.term} · ${i + 1} of ${all.length}`,
         node: (
-          <div className="ph-decode">
-            <div className="ph-decode-when">
-              <Quote size={14} />
-              <div>
-                <span className="ph-label">When the question says</span>
-                <Prose text={cue.when_question_says} className="is-serif" />
-              </div>
+          <div className="ph-stack">
+            <div className="ph-defn">
+              <span className="ph-label is-accent">
+                <Quote size={13} /> Write it word for word
+              </span>
+              <Prose text={d.verbatim_1m_definition} className="is-serif ph-defn-text" />
             </div>
-            <div className="ph-decode-arrow" aria-hidden="true">
-              <ArrowDown size={15} />
-            </div>
-            <div className="ph-decode-do">
-              <span className="ph-label is-accent">Your first move</span>
-              <Prose text={cue.what_to_do} />
-            </div>
-            {cue.mini_example && (
-              <div className="ph-mini">
-                <span className="ph-label">Quick example</span>
-                <MultiLine text={cue.mini_example} />
-              </div>
+            <Visual id={firstVisual(visualIds(d))} graphMap={gm} />
+            {d.quick_data_check && (
+              <Callout tone="accent" title="Quick number check" icon={Calculator}>
+                <Prose text={d.quick_data_check} />
+              </Callout>
             )}
-            <FormulaLinks ids={cue.formula_ids} formulaMap={fm} />
           </div>
         ),
       }));
+
+    case 'decoder':
+      return (p.cues || []).map((cue, i, all) => {
+        const ex = cue.data_example;
+        const exObj = ex && typeof ex === 'object' ? ex : null;
+        const moves = Array.isArray(cue.steps) ? cue.steps : null;
+        return {
+          key: cue.id || i,
+          label: `Cue ${i + 1} of ${all.length}`,
+          node: (
+            <div className="ph-decode">
+              <div className="ph-decode-when">
+                <Quote size={14} />
+                <div>
+                  <span className="ph-label">When the question says</span>
+                  <Prose text={cue.when_question_says} className="is-serif" />
+                </div>
+              </div>
+              <div className="ph-decode-arrow" aria-hidden="true">
+                <ArrowDown size={15} />
+              </div>
+              <div className="ph-decode-do">
+                <span className="ph-label is-accent">{moves && moves.length > 1 ? 'Your moves, in order' : 'Your first move'}</span>
+                {moves && moves.length ? <NumberedSteps steps={moves} /> : <Prose text={cue.what_to_do} />}
+              </div>
+              <Visual id={firstVisual(visualIds(cue))} graphMap={gm} />
+              {exObj && <BoardExample example={exObj} title="See it on real numbers" prompt="Try it, then tap to check" />}
+              {!exObj && (ex || cue.mini_example) && (
+                <div className="ph-mini">
+                  <span className="ph-label">Quick example</span>
+                  <MultiLine text={ex || cue.mini_example} />
+                </div>
+              )}
+              <FormulaLinks ids={cue.formula_ids} formulaMap={fm} />
+            </div>
+          ),
+        };
+      });
 
     case 'concept': {
       const c = p.concept || {};
@@ -201,69 +250,39 @@ function buildBeats(step, data) {
     case 'derivation': {
       const d = p.derivation || {};
       const steps = d.steps || [];
-      const vis = firstVisual(d.visual_refs);
+      const refs = visualIds(d);
+      const baseVis = firstVisual(refs.filter((r) => !/GRF/i.test(r)));
+      // A figure that the working builds up starts from its bare setup, not the finished drawing
+      const buildsUp = baseVis && diagramMaxStep(baseVis) > 0 && steps.some((s) => s.step_visual_ref === baseVis);
+      const startVis = buildsUp ? `${baseVis}@0` : baseVis;
+      const stepVis = derivationStepVisuals(steps, startVis);
       const beats = [
         {
           key: 'start',
           label: 'Start here',
           node: (
             <div className="ph-stack">
+              {d.board_question_asked && (
+                <div className="ph-question">
+                  <div className="ph-question-top">
+                    <span className="ph-label">How the board asks it</span>
+                    <MarksChip marks={d.cbse_marks} label=" marks" />
+                  </div>
+                  <Prose text={d.board_question_asked} className="is-serif" />
+                </div>
+              )}
               {d.first_move_anchor && (
                 <Callout tone="accent" title="First move" icon={Compass}>
                   <Prose text={d.first_move_anchor} />
                 </Callout>
               )}
-              {vis && <Figure id={vis} />}
+              {startVis && <Figure id={startVis} />}
               {(d.assumptions || []).length > 0 && (
                 <div className="ph-assume">
                   <span className="ph-label">We assume</span>
-                  {d.assumptions.map((a, i) => (
-                    <div key={i} className="ph-bullet">
-                      <span className="ph-bullet-dot" aria-hidden="true" />
-                      <Prose text={a} />
-                    </div>
-                  ))}
+                  <Bullets items={d.assumptions} />
                 </div>
               )}
-            </div>
-          ),
-        },
-      ];
-      steps.forEach((s, i) =>
-        beats.push({
-          key: `s${s.step_no || i}`,
-          label: `Line ${i + 1} of ${steps.length}`,
-          node: (
-            <WorkingLine
-              n={s.step_no || i + 1}
-              latex={s.board_exam_step_latex}
-              why={s.why_this_step}
-              dontMiss={s.dont_miss_note}
-              marks={s.cbse_marks}
-            />
-          ),
-        })
-      );
-      if (d.final_box)
-        beats.push({
-          key: 'result',
-          label: 'The result, boxed',
-          node: (
-            <div className="ph-result">
-              <MathLine latex={d.final_box.formula_latex} />
-              <div className="ph-result-meta">
-                {d.final_box.si_unit && <Chip>SI unit · {d.final_box.si_unit}</Chip>}
-              </div>
-              {d.final_box.direction_or_condition && <Prose text={d.final_box.direction_or_condition} className="ph-muted" />}
-            </div>
-          ),
-        });
-      if ((d.diagram_checklist || []).length || d.where_marks_drop)
-        beats.push({
-          key: 'marks',
-          label: 'Keep every mark',
-          node: (
-            <div className="ph-stack">
               {(d.diagram_checklist || []).length > 0 && (
                 <div className="ph-checklist">
                   <span className="ph-label">
@@ -277,9 +296,55 @@ function buildBeats(step, data) {
                   ))}
                 </div>
               )}
-              {d.where_marks_drop && (
+            </div>
+          ),
+        },
+      ];
+      steps.forEach((s, i) =>
+        beats.push({
+          key: `s${s.step_no || i}`,
+          label: `Line ${i + 1} of ${steps.length}`,
+          node: (
+            <div className="ph-stack">
+              {stepVis[i] && <Visual id={stepVis[i]} graphMap={gm} />}
+              <WorkingLine
+                n={s.step_no || i + 1}
+                latex={s.board_exam_step_latex}
+                why={s.why_this_step}
+                dontMiss={s.dont_miss_note}
+                marks={s.cbse_marks}
+              />
+            </div>
+          ),
+        })
+      );
+      if (d.final_box)
+        beats.push({
+          key: 'result',
+          label: 'The result, boxed',
+          node: (
+            <div className="ph-result">
+              <MathLine latex={d.final_box.formula_latex} />
+              <div className="ph-result-meta">{d.final_box.si_unit && <Chip>SI unit · {d.final_box.si_unit}</Chip>}</div>
+              {d.final_box.direction_or_condition && <Prose text={d.final_box.direction_or_condition} className="ph-muted" />}
+            </div>
+          ),
+        });
+      const mistakes = [...(d.mistakes_to_avoid || []), ...(d.where_marks_drop ? [d.where_marks_drop] : [])];
+      if (mistakes.length || (d.exam_tips || []).length)
+        beats.push({
+          key: 'marks',
+          label: 'Keep every mark',
+          node: (
+            <div className="ph-stack">
+              {mistakes.length > 0 && (
                 <Callout tone="warn" title="Where marks drop">
-                  <Prose text={d.where_marks_drop} />
+                  <Bullets items={mistakes} />
+                </Callout>
+              )}
+              {(d.exam_tips || []).length > 0 && (
+                <Callout tone="good" title="Exam tip" icon={Sparkles}>
+                  <Bullets items={d.exam_tips} />
                 </Callout>
               )}
             </div>
@@ -290,6 +355,7 @@ function buildBeats(step, data) {
 
     case 'graph': {
       const g = p.graph || {};
+      const notes = markerNotes(g);
       const beats = [
         {
           key: 'shape',
@@ -299,21 +365,22 @@ function buildBeats(step, data) {
               <div className="ph-graph">
                 <PhysicsGraphPlot graph={g} />
               </div>
-              {g.curvature_note && <Prose text={g.curvature_note} className="ph-muted" />}
+              {(g.simple_shape || g.curvature_note) && <Prose text={g.simple_shape || g.curvature_note} className="ph-lead" />}
             </div>
           ),
         },
       ];
-      if (g.slope_represents || g.area_or_intercept_represents)
+      const slope = g.slope_in_simple_words || g.slope_represents;
+      if (slope || g.area_or_intercept_represents)
         beats.push({
           key: 'read',
           label: 'What it tells you',
           node: (
             <div className="ph-pairs">
-              {g.slope_represents && (
+              {slope && (
                 <div className="ph-pair">
                   <span className="ph-label is-accent">Slope</span>
-                  <Prose text={g.slope_represents} />
+                  <Prose text={slope} />
                 </div>
               )}
               {g.area_or_intercept_represents && (
@@ -325,21 +392,32 @@ function buildBeats(step, data) {
             </div>
           ),
         });
-      if ((g.exam_takeaways || []).length)
+      const points = [...(g.key_points || []), ...(g.exam_takeaways || [])];
+      if (points.length || notes.length)
         beats.push({
           key: 'exam',
-          label: 'In the exam',
+          label: 'Points to mark on your sketch',
           node: (
-            <Stagger className="ph-bullets">
-              {g.exam_takeaways.map((t, i) => (
-                <div key={i} className="ph-bullet">
-                  <span className="ph-bullet-dot" aria-hidden="true" />
-                  <Prose text={t} />
+            <div className="ph-stack">
+              <Bullets items={points} />
+              {notes.length > 0 && (
+                <div className="ph-checklist">
+                  <span className="ph-label">
+                    <PencilRuler size={13} /> Mark these on the graph
+                  </span>
+                  {notes.map((n, i) => (
+                    <div key={i} className="ph-check">
+                      <span className="ph-check-n">{i + 1}</span>
+                      <Prose text={n} />
+                    </div>
+                  ))}
                 </div>
-              ))}
-            </Stagger>
+              )}
+            </div>
           ),
         });
+      if (g.board_question_example)
+        beats.push({ key: 'board', label: 'As a board question', node: <BoardExample example={g.board_question_example} /> });
       return beats;
     }
 
@@ -366,7 +444,9 @@ function buildBeats(step, data) {
     case 'example': {
       const ex = p.example || {};
       const steps = ex.steps || [];
-      const vis = ex.visual_mode === 'blueprint_fig' ? firstVisual(ex.visual_refs) : null;
+      const spec = Array.isArray(ex.example_svg_spec) ? ex.example_svg_spec[0] : ex.example_svg_spec;
+      const specId = spec?.id || spec?.svg_id;
+      const vis = firstVisual([...(specId ? [specId] : []), ...visualIds(ex)]);
       const beats = [
         {
           key: 'q',
@@ -381,9 +461,9 @@ function buildBeats(step, data) {
                 <Prose text={ex.problem_statement_latex} className="is-serif" />
               </div>
               {vis && <Figure id={vis} />}
-              {ex.visual_mode === 'custom_svg' && ex.example_svg_spec && (
+              {!vis && spec?.elements_needed && (
                 <div className="ph-graph">
-                  <PhysicsExampleDiagram spec={ex.example_svg_spec} />
+                  <PhysicsExampleDiagram spec={spec} />
                 </div>
               )}
               {(ex.given_extracted || []).length > 0 && (
@@ -392,12 +472,13 @@ function buildBeats(step, data) {
                   <div className="ph-given-row">
                     {ex.given_extracted.map((g, i) => (
                       <span key={i} className="ph-given-chip">
-                        <SafeInlineMath math={g} />
+                        {/\\/.test(g) ? <SafeInlineMath math={g} /> : <PhysicsText text={g} />}
                       </span>
                     ))}
                   </div>
                 </div>
               )}
+              <FormulaLinks ids={ex.formula_ids} formulaMap={fm} />
               <TryFirst />
             </div>
           ),
@@ -435,8 +516,22 @@ function buildBeats(step, data) {
     case 'decision': {
       const item = p.decision || {};
       const beats = [];
-      if (item.context_intro)
-        beats.push({ key: 'why', label: 'Why this gets mixed up', node: <Prose text={item.context_intro} className="ph-lead" /> });
+      const vis = firstVisual(visualIds(item));
+      if (item.context_intro || vis)
+        beats.push({
+          key: 'why',
+          label: 'Why this gets mixed up',
+          node: (
+            <div className="ph-stack">
+              {item.context_intro ? (
+                <Prose text={item.context_intro} className="ph-lead" />
+              ) : (
+                <p className="ph-hint">These situations look alike but need different formulas. Look at the picture, then go case by case.</p>
+              )}
+              {vis && <Figure id={vis} />}
+            </div>
+          ),
+        });
       (item.branches || []).forEach((b, i) =>
         beats.push({
           key: `b${i}`,
@@ -451,9 +546,15 @@ function buildBeats(step, data) {
                 </div>
               </div>
               <div className="ph-branch-eq">
-                <MathLine latex={b.use_full_formula_latex} />
+                <MathLine latex={b.use_formula_latex || b.use_full_formula_latex} />
               </div>
               {b.why_this_one && <Prose text={b.why_this_one} className="ph-muted" />}
+              {b.data_example && (
+                <div className="ph-mini">
+                  <span className="ph-label">With numbers</span>
+                  <Prose text={b.data_example} />
+                </div>
+              )}
             </div>
           ),
         })
@@ -462,37 +563,47 @@ function buildBeats(step, data) {
     }
 
     case 'reasons':
-      return (p.pairs || []).map((pair, i) => ({
-        key: pair.id || i,
-        label: `Question ${i + 1}`,
-        node: (
-          <div className="ph-stack">
-            <Prose text={pair.question} className="ph-ask" />
-            <TapReveal prompt="Think of your answer, then tap to check">
-              <div className="ph-stack">
-                {pair.simple_why && (
-                  <div className="ph-simple">
-                    <span className="ph-label">The simple why</span>
-                    <Prose text={pair.simple_why} />
-                  </div>
-                )}
-                {(pair.board_answer_points || []).length > 0 && (
-                  <div className="ph-points">
-                    <span className="ph-label is-accent">Write this in the exam</span>
-                    {pair.board_answer_points.map((pt, k) => (
-                      <div key={k} className="ph-point">
-                        <span className="ph-point-n">{k + 1}</span>
-                        <Prose text={pt.point_text} />
-                        <MarksChip marks={pt.cbse_marks} />
-                      </div>
-                    ))}
-                  </div>
-                )}
-              </div>
-            </TapReveal>
-          </div>
-        ),
-      }));
+      return (p.pairs || []).map((pair, i) => {
+        const vis = firstVisual(visualIds(pair));
+        return {
+          key: pair.id || i,
+          label: `Question ${i + 1}`,
+          node: (
+            <div className="ph-stack">
+              <Prose text={pair.question} className="ph-ask" />
+              <TapReveal prompt="Think of your answer, then tap to check">
+                <div className="ph-stack">
+                  {pair.simple_why && (
+                    <div className="ph-simple">
+                      <span className="ph-label">The simple why</span>
+                      <Prose text={pair.simple_why} />
+                    </div>
+                  )}
+                  {vis && <Figure id={vis} />}
+                  {pair.data_proof_or_example && (
+                    <div className="ph-mini">
+                      <span className="ph-label">Proof in numbers</span>
+                      <Prose text={pair.data_proof_or_example} />
+                    </div>
+                  )}
+                  {(pair.board_answer_points || []).length > 0 && (
+                    <div className="ph-points">
+                      <span className="ph-label is-accent">Write this in the exam</span>
+                      {pair.board_answer_points.map((pt, k) => (
+                        <div key={k} className="ph-point">
+                          <span className="ph-point-n">{k + 1}</span>
+                          <Prose text={pt.point_text} />
+                          <MarksChip marks={pt.cbse_marks} />
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              </TapReveal>
+            </div>
+          ),
+        };
+      });
 
     case 'case': {
       const cs = p.caseStudy || {};
@@ -521,7 +632,9 @@ function buildBeats(step, data) {
               <Prose text={sq.question} className="ph-ask" />
               <TapReveal prompt="Try it, then tap to see the board answer">
                 <div className="ph-stack">
+                  <NumberedSteps steps={sq.steps} />
                   <div className="ph-boardline">
+                    <span className="ph-label is-accent">Board answer</span>
                     <Prose text={sq.direct_board_answer} />
                   </div>
                   {sq.simple_explanation && <Prose text={sq.simple_explanation} className="ph-muted" />}
@@ -537,34 +650,62 @@ function buildBeats(step, data) {
     case 'landmine': {
       const lm = p.landmine || {};
       const beats = [];
-      if (lm.what_students_get_wrong)
+      const parts = splitWrongRight(lm.wrong_vs_right_steps);
+      const wrong = parts.filter((x) => x.tone === 'wrong').map((x) => x.text).join(' ');
+      const right = parts.filter((x) => x.tone === 'right').map((x) => x.text).join(' ');
+      const untagged = parts.filter((x) => !x.tone).map((x) => x.text);
+      const vis = firstVisual(visualIds(lm));
+      if (wrong || right || lm.what_students_get_wrong)
         beats.push({
           key: 'trap',
           label: 'The trap',
           node: (
-            <Callout tone="warn" title="What students write">
-              <Prose text={lm.what_students_get_wrong} />
-            </Callout>
+            <div className="ph-stack">
+              {wrong || right ? (
+                <WrongRight wrong={wrong} right={right} />
+              ) : (
+                <Callout tone="warn" title="What students write">
+                  <Prose text={lm.what_students_get_wrong} />
+                </Callout>
+              )}
+              {untagged.length > 0 && <Bullets items={untagged} />}
+              {vis && <Figure id={vis} />}
+            </div>
           ),
         });
       if (lm.simple_explanation) beats.push({ key: 'why', label: 'Why it happens', node: <Prose text={lm.simple_explanation} className="ph-lead" /> });
-      if (lm.exact_exam_rule)
+      const rule = lm.exact_rule || lm.exact_exam_rule;
+      if (rule)
         beats.push({
           key: 'rule',
           label: 'The rule to follow',
           node: (
             <Callout tone="good" title="Always">
-              <Prose text={lm.exact_exam_rule} />
+              <Prose text={rule} />
             </Callout>
           ),
         });
-      if (lm.mini_example)
+      const dx = lm.data_example;
+      if (dx && typeof dx === 'object')
+        beats.push({
+          key: 'ex',
+          label: 'See it once',
+          node: (
+            <div className="ph-stack">
+              {dx.question && <Prose text={dx.question} className="ph-ask" />}
+              <TapReveal prompt="Spot the slip, then tap to compare">
+                <WrongRight wrong={dx.wrong_way} right={dx.right_way} wrongTitle="Wrong way" rightTitle="Right way" />
+              </TapReveal>
+            </div>
+          ),
+        });
+      else if (dx || lm.mini_example)
         beats.push({
           key: 'ex',
           label: 'See it once',
           node: (
             <div className="ph-mini">
-              <MultiLine text={lm.mini_example} />
+              <MultiLine text={dx || lm.mini_example} />
             </div>
           ),
         });
@@ -572,62 +713,79 @@ function buildBeats(step, data) {
     }
 
     case 'goldmine':
-      return (p.goldmines || []).map((gm, i) => ({
-        key: gm.id || i,
-        label: gm.source_location || `Line ${i + 1}`,
-        node: (
-          <div className="ph-stack">
-            <Prose text={gm.ncert_fact_in_plain_english} className="ph-lead" />
-            {gm.how_cbse_asks_it && (
-              <p className="ph-asked">
-                <span className="ph-label">How it’s asked</span>
-                <PhysicsText text={gm.how_cbse_asks_it} />
-              </p>
-            )}
-            {gm.exact_board_answer && (
-              <TapReveal prompt="Tap to see the exact board answer">
-                <div className="ph-boardline">
-                  <Prose text={gm.exact_board_answer} />
+      return (p.goldmines || []).map((gmn, i) => {
+        const vis = firstVisual(visualIds(gmn));
+        return {
+          key: gmn.id || i,
+          label: gmn.source_location || `Line ${i + 1}`,
+          node: (
+            <div className="ph-stack">
+              <Prose text={gmn.simple_meaning || gmn.ncert_fact_in_plain_english} className="ph-lead" />
+              {vis && <Figure id={vis} />}
+              {gmn.how_cbse_asks_it && (
+                <p className="ph-asked">
+                  <span className="ph-label">How it’s asked</span>
+                  <PhysicsText text={gmn.how_cbse_asks_it} />
+                </p>
+              )}
+              {gmn.data_example_or_mcq && (
+                <div className="ph-mini">
+                  <span className="ph-label">With numbers</span>
+                  <MultiLine text={gmn.data_example_or_mcq} />
                 </div>
-              </TapReveal>
-            )}
-          </div>
-        ),
-      }));
+              )}
+              {gmn.exact_board_answer && (
+                <TapReveal prompt="Tap to see the exact board answer">
+                  <div className="ph-boardline">
+                    <Prose text={gmn.exact_board_answer} />
+                  </div>
+                </TapReveal>
+              )}
+            </div>
+          ),
+        };
+      });
 
     case 'scaling':
-      return (p.twists || []).map((tw, i) => ({
-        key: tw.id || i,
-        label: `Twist ${i + 1}`,
-        node: (
-          <div className="ph-stack">
-            <Prose text={tw.twist_question} className="ph-ask" />
-            {tw.formula_latex && (
-              <div className="ph-inline-eq">
-                <span className="ph-label">Start from</span>
-                <SafeInlineMath math={tw.formula_latex} />
-              </div>
-            )}
-            <TapReveal prompt="Guess the factor, then tap to check">
-              <div className="ph-stack">
-                <div className="ph-logic">
-                  {lines(tw.step_by_step_logic).map((l, k) => (
-                    <Prose key={k} text={l.replace(/^\d+\.\s*/, '')} />
-                  ))}
+      return (p.twists || []).map((tw, i) => {
+        const vis = firstVisual(visualIds(tw));
+        const logic = Array.isArray(tw.steps) ? tw.steps : lines(tw.step_by_step_logic);
+        return {
+          key: tw.id || i,
+          label: `Twist ${i + 1}`,
+          node: (
+            <div className="ph-stack">
+              <Prose text={tw.twist_question} className="ph-ask" />
+              {vis && <Figure id={vis} />}
+              {tw.formula_latex && (
+                <div className="ph-inline-eq">
+                  <span className="ph-label">Start from</span>
+                  <SafeInlineMath math={tw.formula_latex} />
                 </div>
-                {tw.final_result_latex && (
-                  <div className="ph-result">
-                    <MathLine latex={tw.final_result_latex} />
-                  </div>
-                )}
-              </div>
-            </TapReveal>
-          </div>
-        ),
-      }));
+              )}
+              <TapReveal prompt="Guess the factor, then tap to check">
+                <div className="ph-stack">
+                  <NumberedSteps steps={logic} />
+                  {tw.final_result_latex && (
+                    <div className="ph-result">
+                      <MathLine latex={tw.final_result_latex} />
+                    </div>
+                  )}
+                  {tw.realistic_number_check && (
+                    <Callout tone="accent" title="Sanity check with real numbers" icon={Calculator}>
+                      <Prose text={tw.realistic_number_check} />
+                    </Callout>
+                  )}
+                </div>
+              </TapReveal>
+            </div>
+          ),
+        };
+      });
 
     case 'conversion': {
       const gc = p.conversion || {};
+      const hasCurve = (spec) => Boolean(spec && (spec.curves?.length || spec.math_js_expr || spec.sample_points?.length));
       const beats = [
         {
           key: 'idea',
@@ -650,27 +808,29 @@ function buildBeats(step, data) {
           ),
         },
       ];
-      if (gc.before_graph_spec?.curves?.length)
+      if (hasCurve(gc.before_graph_spec))
         beats.push({
           key: 'before',
-          label: 'Before',
+          label: gc.before_graph_spec.title || 'Before',
           node: (
             <div className="ph-graph">
               <PhysicsGraphPlot graph={gc.before_graph_spec} />
             </div>
           ),
         });
-      if (gc.after_graph_spec?.curves?.length)
+      if (hasCurve(gc.after_graph_spec))
         beats.push({
           key: 'after',
-          label: 'After',
+          label: gc.after_graph_spec.title || 'After',
           node: (
             <div className="ph-graph is-after">
               <PhysicsGraphPlot graph={gc.after_graph_spec} />
             </div>
           ),
         });
-      if (gc.exam_application)
+      if (gc.board_question_example)
+        beats.push({ key: 'board', label: 'As a board question', node: <BoardExample example={gc.board_question_example} /> });
+      else if (gc.exam_application)
         beats.push({
           key: 'exam',
           label: 'In the exam',
@@ -690,13 +850,19 @@ function buildBeats(step, data) {
           label: 'Read each, say when you’d use it',
           node: (
             <Stagger className="ph-recap">
-              {(p.items || []).map((it, i) => (
-                <div key={it.formula_id || i} className="ph-recap-card">
-                  <span className="ph-recap-n">{String(i + 1).padStart(2, '0')}</span>
-                  <MathLine latex={it.formula_latex} />
-                  <Prose text={it.trigger_cue} className="ph-muted" />
-                </div>
-              ))}
+              {(p.items || []).map((it, i) => {
+                const id = it.id || it.formula_id;
+                const name = it.name || fm[id]?.title;
+                const cue = it.trigger_cue || fm[id]?.when_to_use;
+                return (
+                  <div key={id || i} className="ph-recap-card">
+                    <span className="ph-recap-n">{String(i + 1).padStart(2, '0')}</span>
+                    {name && <h4 className="ph-recap-title">{name}</h4>}
+                    <MathLine latex={it.latex || it.formula_latex} />
+                    {cue && <Prose text={cue} className="ph-muted" />}
+                  </div>
+                );
+              })}
             </Stagger>
           ),
         },
@@ -710,10 +876,12 @@ function buildBeats(step, data) {
           node: (
             <Stagger className="ph-recap">
               {(p.items || []).map((it, i) => (
-                <div key={it.derivation_id || i} className="ph-recap-card">
+                <div key={it.id || it.derivation_id || i} className="ph-recap-card">
                   <span className="ph-recap-n">{String(i + 1).padStart(2, '0')}</span>
-                  <h4 className="ph-recap-title">{it.title}</h4>
-                  <Prose text={it.first_move_anchor} className="ph-muted" />
+                  <h4 className="ph-recap-title">
+                    {it.title} <MarksChip marks={it.marks} label=" marks" />
+                  </h4>
+                  <Prose text={it.first_move || it.first_move_anchor} className="ph-muted" />
                 </div>
               ))}
             </Stagger>
@@ -725,12 +893,14 @@ function buildBeats(step, data) {
       return [
         {
           key: 'list',
-          label: 'Five places marks get cut',
+          label: `${(p.items || []).length} places marks get cut`,
           node: (
             <Stagger className="ph-recap">
               {(p.items || []).map((it, i) => {
                 const text = typeof it === 'string' ? it : it?.trap || it?.text || '';
-                const [head, ...rest] = text.split(/:\s/);
+                const cut = /\((-\s*\d*\.?\d+\s*M)\)\s*\.?$/i.exec(text);
+                const body = cut ? text.slice(0, cut.index).trim() : text;
+                const [head, ...rest] = body.split(/:\s/);
                 return (
                   <div key={i} className="ph-recap-card is-trap">
                     <span className="ph-recap-n">{String(i + 1).padStart(2, '0')}</span>
@@ -740,8 +910,9 @@ function buildBeats(step, data) {
                         <Prose text={rest.join(': ')} className="ph-muted" />
                       </>
                     ) : (
-                      <Prose text={text} />
+                      <Prose text={body} />
                     )}
+                    {cut && <span className="ph-marks is-loss">{cut[1].replace(/\s+/g, '')}</span>}
                   </div>
                 );
               })}

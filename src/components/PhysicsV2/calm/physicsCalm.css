@@ -1484,3 +1484,153 @@
 .ph-work-math .ph-eqline {
   text-align: left;
 }
+
+/* ── Schema v3 additions: definitions, board forms, board examples, wrong vs right ── */
+
+.ph-row-sub {
+  display: block;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--faint);
+}
+
+.ph-defn {
+  display: flex;
+  flex-direction: column;
+  padding: 16px 18px;
+  border-radius: 16px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent-line);
+}
+.ph-defn-text {
+  font-size: 1.06em;
+  line-height: 1.65;
+}
+
+.ph-boardform {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 10px 0;
+  border-top: 1px solid var(--rule);
+}
+.ph-boardform:first-of-type {
+  border-top: 0;
+  padding-top: 2px;
+}
+.ph-boardform-label {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.ph-boardex {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 4px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: var(--raised);
+  border: 1px dashed var(--border);
+}
+.ph-boardex-head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  color: var(--accent);
+}
+.ph-boardex-head .ph-label {
+  margin-bottom: 0;
+}
+
+.ph-nsteps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.ph-nstep {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+.ph-nstep-n {
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  flex-shrink: 0;
+  margin-top: 2px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+.ph-nstep .ph-prose {
+  min-width: 0;
+}
+
+.ph-wr {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.ph-wr-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+}
+.ph-wr-cell.is-wrong {
+  border-color: var(--negative-line);
+  background: var(--negative-bg);
+}
+.ph-wr-cell.is-right {
+  border-color: var(--positive-line);
+  background: var(--positive-bg);
+}
+.ph-wr-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.ph-wr-cell.is-wrong .ph-wr-tag {
+  color: var(--negative);
+}
+.ph-wr-cell.is-right .ph-wr-tag {
+  color: var(--positive);
+}
+
+.ph-figure-graph .ph-graph {
+  margin: 0;
+}
+.ph-marks.is-loss {
+  align-self: flex-start;
+  color: var(--negative);
+  background: var(--negative-bg);
+}
+
+@media (max-width: 640px) {
+  .ph-wr {
+    grid-template-columns: 1fr;
+  }
+}
+
+.ph-row-eq {
+  display: block;
+  white-space: nowrap;
+}

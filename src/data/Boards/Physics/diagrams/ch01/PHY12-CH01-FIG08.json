@@ -1,0 +1,73 @@
+{
+  "id": "PHY12-CH01-FIG08",
+  "title": "Spherical Gaussian Surface Enclosing Point Charge q",
+  "alt": "Point charge +q at the centre of a dashed spherical Gaussian surface of radius r. Radial field arrows cross the surface outward. At a surface patch, the outward area vector delta S is parallel to E, so theta = 0.",
+  "size": [640, 400],
+  "params": {"R": 2.1},
+  "world": {"x": [-4.4, 4.4], "y": [-2.75, 2.75]},
+  "elements": [
+    {"type": "sphere", "center": [0, 0], "r": "R", "label": "Gaussian surface S", "label_dir": 225},
+    {"type": "charge", "id": "q", "at": [0, 0], "q": 1, "label": "+q", "label_dir": -90},
+    {"type": "radial_field", "center": "q", "r0": 0.55, "r1": 2.6, "count": 8, "phase": 22.5},
+    {"type": "segment", "from": "q", "to": {"polar": ["R", 180]}, "style": "guide", "label": "r"},
+    {
+      "step": 1,
+      "type": "polyline",
+      "points": [
+        {"polar": ["R", 36]},
+        {"polar": ["R", 40]},
+        {"polar": ["R", 45]},
+        {"polar": ["R", 50]},
+        {"polar": ["R", 54]}
+      ],
+      "style": "force"
+    },
+    {
+      "step": 1,
+      "type": "vector",
+      "from": {"polar": ["R", 45]},
+      "dir": 45,
+      "length": 1.1,
+      "style": "normal",
+      "label": "Δ\\vec{S}",
+      "label_dir": -45
+    },
+    {
+      "step": 1,
+      "type": "vector",
+      "from": {"offset": [{"polar": ["R", 45]}, "0.24*cos(135)", "0.24*sin(135)"]},
+      "dir": 45,
+      "length": 1.55,
+      "style": "field",
+      "label": "\\vec{E}",
+      "label_dir": 135
+    },
+    {
+      "step": 1,
+      "type": "text",
+      "at": [2.6, -1.9],
+      "text": "θ = 0°  →  ΔΦ = E ΔS",
+      "font": "ui",
+      "size": 12.5,
+      "anchor": "start"
+    },
+    {
+      "step": 2,
+      "type": "text",
+      "at": [2.6, -2.35],
+      "text": "Φ = E(4πr²) = q/ε₀",
+      "font": "ui",
+      "size": 12.5,
+      "anchor": "start"
+    }
+  ],
+  "steps": [
+    {
+      "caption": "Enclose +q in a sphere of radius r centred on it. By symmetry E has the same size everywhere on the sphere and points radially out."
+    },
+    {"caption": "On every patch, the outward area vector ΔS is along E (θ = 0°), so ΔΦ = E ΔS."},
+    {
+      "caption": "Add all patches: Φ = E × 4πr² = kq/r² × 4πr² = q/ε₀. The r² cancels — flux does not depend on the size of the surface."
+    }
+  ]
+}

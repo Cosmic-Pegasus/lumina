@@ -22,6 +22,7 @@ import QuestionsPage from './pages/QuestionsPage';
 import LuminaPhysicsPage from './pages/LuminaPhysicsPage';
 import LuminaCh02Shell from './components/LuminaCh02Shell';
 const ChapterStudio = lazy(() => import('./features/chapterStudio/Shell'));
+const PhysicsDiagramLab = lazy(() => import('./pages/PhysicsDiagramLab'));
 const studio = <Suspense fallback={<div style={{ position: 'fixed', inset: 0, background: '#111317' }} />}><ChapterStudio /></Suspense>;
 import './index.css';
 
@@ -96,6 +97,9 @@ function App() {
           <Route path="/mock/:id/results" element={<MockResultsPage />} />
           {/* Creator Profile */}
           <Route path="/creator" element={<CreatorPage />} />
+          {import.meta.env.DEV && (
+            <Route path="/dev/physics-diagrams" element={<Suspense fallback={null}><PhysicsDiagramLab /></Suspense>} />
+          )}
         </Routes>
         </PageTransition>
       </Router>

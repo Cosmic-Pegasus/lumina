@@ -247,7 +247,7 @@ export default function PhysicsCalmStudio({ content, chapterId = 'electric-charg
 
     const l1 = data.l1 || {};
     const stats = [
-      { n: (l1.concepts || []).length, label: 'core ideas' },
+      { n: (l1.must_know_definitions || l1.concepts || []).length, label: l1.must_know_definitions ? 'definitions' : 'core ideas' },
       { n: (l1.survival_formula_card || []).length, label: 'formulas' },
       { n: (l1.derivations || []).length, label: 'derivations' },
       { n: (l1.graphs || []).length, label: 'graphs' },

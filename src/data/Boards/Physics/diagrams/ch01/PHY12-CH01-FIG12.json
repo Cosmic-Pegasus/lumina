@@ -1,0 +1,141 @@
+{
+  "id": "PHY12-CH01-FIG12",
+  "title": "Non-Uniform E(x) Flux Cube & Symmetric Cylinder",
+  "alt": "Two panels. (a) Cube along the x axis in a field E = (Ax + B) i. Only the left and right faces carry flux: left face normal is -i with a shorter E arrow, right face normal is +i with a longer E arrow. (b) Cylinder centred on x = 0 in a field +E0 i for x > 0 and -E0 i for x < 0; both end caps have E along the outward normal, so both fluxes are positive.",
+  "size": [640, 360],
+  "params": {
+    "ox": 1.3,
+    "oy": 1.2,
+    "s": 2,
+    "dx": "s*0.5*cos(35)",
+    "dy": "s*0.5*sin(35)",
+    "cy": 2.75,
+    "L": 1.75,
+    "R": 0.75
+  },
+  "world": {"x": [0, 12], "y": [0, 6.2]},
+  "padding": 10,
+  "scale_groups": {"E": {"max_length": 1.35}},
+  "elements": [
+    {"type": "rect", "region": [0.05, 0.05, 5.95, 6.15]},
+    {"type": "rect", "region": [6.05, 0.05, 11.95, 6.15]},
+    {
+      "type": "text",
+      "at": [3, 5.8],
+      "text": "(a) Cube in E = (Ax + B) î",
+      "font": "ui",
+      "size": 12.5,
+      "role": "muted"
+    },
+    {
+      "type": "text",
+      "at": [9, 5.8],
+      "text": "(b) Cylinder, E = ±E₀ î",
+      "font": "ui",
+      "size": 12.5,
+      "role": "muted"
+    },
+    {
+      "type": "vector",
+      "from": [0.25, 0.55],
+      "dir": 0,
+      "length": 5.3,
+      "style": "dim",
+      "label": "x",
+      "label_dir": 0
+    },
+    {"type": "box", "origin": ["ox", "oy"], "size": ["s", "s", "s"], "style": "ink"},
+    {"type": "point", "id": "FL", "at": ["ox + dx/2", "oy + s/2 + dy/2"], "dot": true},
+    {"type": "point", "id": "FR", "at": ["ox + s + dx/2", "oy + s/2 + dy/2"], "dot": true},
+    {
+      "type": "vector",
+      "from": "FL",
+      "dir": 0,
+      "magnitude": 10,
+      "scale_group": "E",
+      "style": "field",
+      "label": "E_L",
+      "label_dir": -90
+    },
+    {
+      "type": "vector",
+      "from": "FR",
+      "dir": 0,
+      "magnitude": 20,
+      "scale_group": "E",
+      "style": "field",
+      "label": "E_R",
+      "label_dir": -90
+    },
+    {
+      "type": "vector",
+      "from": {"offset": ["FL", 0, 0.5]},
+      "dir": 180,
+      "length": 0.85,
+      "style": "normal",
+      "label": "\\hat{n}_L = -\\hat{i}",
+      "label_dir": 90
+    },
+    {
+      "type": "vector",
+      "from": {"offset": ["FR", 0, 0.5]},
+      "dir": 0,
+      "length": 0.85,
+      "style": "normal",
+      "label": "\\hat{n}_R = +\\hat{i}",
+      "label_dir": 90
+    },
+    {
+      "type": "text",
+      "at": [3, 0.25],
+      "text": "Φ = (E_R − E_L)A ; other 4 faces: E ⊥ n̂ → 0",
+      "font": "ui",
+      "size": 11.5
+    },
+    {"type": "segment", "from": [9, 0.9], "to": [9, 4.7], "style": "faint", "label": "x = 0"},
+    {"type": "cylinder", "from": ["9 - L", "cy"], "to": ["9 + L", "cy"], "r": "R", "tilt": 0.38},
+    {
+      "type": "vector",
+      "from": ["9 + L", "cy"],
+      "dir": 0,
+      "length": 1.1,
+      "style": "field",
+      "label": "+E_0\\hat{i}",
+      "label_dir": -90
+    },
+    {
+      "type": "vector",
+      "from": ["9 - L", "cy"],
+      "dir": 180,
+      "length": 1.1,
+      "style": "field",
+      "label": "-E_0\\hat{i}",
+      "label_dir": -90
+    },
+    {
+      "type": "vector",
+      "from": ["9 + L", "cy + 1.05"],
+      "dir": 0,
+      "length": 0.75,
+      "style": "normal",
+      "label": "\\hat{n}",
+      "label_dir": 90
+    },
+    {
+      "type": "vector",
+      "from": ["9 - L", "cy + 1.05"],
+      "dir": 180,
+      "length": 0.75,
+      "style": "normal",
+      "label": "\\hat{n}",
+      "label_dir": 90
+    },
+    {
+      "type": "text",
+      "at": [9, 0.25],
+      "text": "Both caps: E || n̂ → Φ = 2E₀A ; curved side → 0",
+      "font": "ui",
+      "size": 11.5
+    }
+  ]
+}

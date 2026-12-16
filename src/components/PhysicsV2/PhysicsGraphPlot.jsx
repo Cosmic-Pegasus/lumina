@@ -1,5 +1,6 @@
 import React, { useMemo, useState, useRef } from 'react';
 import LatexText, { SafeInlineMath } from '../LatexText';
+import { normalizeGraphSpec } from './physicsSchema';
 
 /**
  * Safe recursive-descent math expression evaluator (supports x, Math.PI, Math.sin/cos/tan/abs/sqrt/pow, + - * /).
@@ -168,11 +169,14 @@ function getStrokeDash(style) {
 function formatAxisCaption(axis, fallbackSymbol) {
   if (!axis) return fallbackSymbol;
   const label = axis.label_text || axis.label || fallbackSymbol;
-  const unit = axis.unit && axis.unit !== 'dimensionless' ? ` (${axis.unit})` : '';
+  // Skip the unit when the label already carries it, e.g. "Distance from centre (r / R)"
+  const hasUnit = axis.unit && /\(.*\)\s*$/.test(String(label)) && String(label).includes(axis.unit);
+  const unit = axis.unit && axis.unit !== 'dimensionless' && !hasUnit ? ` (${axis.unit})` : '';
   return `${label}${unit}`;
 }
 
-export default function PhysicsGraphPlot({ graph, compact = false }) {
+export default function PhysicsGraphPlot({ graph: rawGraph, compact = false }) {
+  const graph = useMemo(() => normalizeGraphSpec(rawGraph), [rawGraph]);
   const svgRef = useRef(null);
   const [hoverX, setHoverX] = useState(null);
 

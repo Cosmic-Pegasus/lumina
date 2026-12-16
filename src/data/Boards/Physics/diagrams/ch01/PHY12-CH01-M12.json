@@ -1,0 +1,67 @@
+{
+  "id": "PHY12-CH01-M12",
+  "title": "Charged Ring Centre Equilibrium and Axial SHM",
+  "alt": "A uniformly positively charged ring (+Q, radius R) has E = 0 at its centre O. Panel A, seen face-on: +q0 nudged sideways in the ring plane is pushed back toward O by the nearer part of the ring, so it is stable in the plane. Panel B, ring seen edge-on: -q0 moved a small distance x along the axis is pulled back toward O with F proportional to -x, so it oscillates (SHM).",
+  "size": [640, 330],
+  "params": {"R": 1.6},
+  "world": {"x": [0, 12], "y": [0, 5.6]},
+  "padding": 10,
+  "elements": [
+    {"type": "rect", "region": [0.05, 0.05, 5.95, 5.55]},
+    {"type": "rect", "region": [6.05, 0.05, 11.95, 5.55]},
+    {
+      "type": "text",
+      "at": [3, 5.2],
+      "text": "A · Face-on: nudge +q₀ in the plane",
+      "font": "ui",
+      "size": 12.5,
+      "role": "muted"
+    },
+    {
+      "type": "text",
+      "at": [9, 5.2],
+      "text": "B · Edge-on: move −q₀ along the axis",
+      "font": "ui",
+      "size": 12.5,
+      "role": "muted"
+    },
+    {"type": "circle", "center": [3, 2.65], "r": "R", "style": "ink"},
+    {"type": "ring_signs", "center": [3, 2.65], "r": "R", "count": 14, "size": 3.4},
+    {"type": "point", "id": "O", "at": [3, 2.65], "label": "O", "label_dir": 180},
+    {"type": "charge", "id": "qa", "at": [4.05, 2.65], "q": 1, "label": "+q_0", "label_dir": 90, "radius": 9},
+    {
+      "type": "vector",
+      "from": "qa",
+      "dir": {"toward": "O"},
+      "length": 0.55,
+      "style": "force",
+      "label": "F",
+      "label_dir": -90
+    },
+    {
+      "type": "text",
+      "at": [3, 0.4],
+      "text": "Nearer side pushes harder → back to O (stable)",
+      "font": "ui",
+      "size": 11.5
+    },
+    {"type": "text", "at": [4.95, 4.45], "text": "+Q, R", "font": "math", "size": 13},
+    {"type": "segment", "from": [6.4, 2.65], "to": [11.6, 2.65], "style": "faint"},
+    {"type": "ellipse", "center": [8.3, 2.65], "rx": 0.32, "ry": "R", "style": "ink"},
+    {"type": "signs", "from": [8.62, 4], "to": [8.62, 1.3], "count": 6, "sign": "+", "size": 3.4},
+    {"type": "point", "id": "O2", "at": [8.3, 2.65], "label": "O", "label_dir": -150},
+    {"type": "charge", "id": "qb", "at": [10.1, 2.65], "q": -1, "label": "-q_0", "label_dir": 90, "radius": 9},
+    {
+      "type": "vector",
+      "from": "qb",
+      "dir": {"toward": "O2"},
+      "length": 0.85,
+      "style": "force",
+      "label": "F = -kx",
+      "label_dir": -90
+    },
+    {"type": "dimension", "from": "O2", "to": "qb", "offset": -1.15, "label": "x ≪ R"},
+    {"type": "text", "at": [9, 0.4], "text": "Pulled back to O, F ∝ −x → SHM", "font": "ui", "size": 11.5},
+    {"type": "text", "at": [11.25, 2.95], "text": "axis", "font": "ui", "size": 11, "role": "muted"}
+  ]
+}

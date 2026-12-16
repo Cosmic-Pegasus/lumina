@@ -1,0 +1,47 @@
+{
+  "id": "PHY12-CH01-M02",
+  "title": "Identical Conducting Spheres Contact & Signed Averaging",
+  "alt": "Three panels. Before: identical spheres A with +q1 and B with -q2, apart. Touch: the spheres touch and charge flows until both are equal. After: separated again, each carries q' = (q1 + q2)/2 using signed values.",
+  "size": [640, 260],
+  "world": {"x": [0, 12], "y": [0, 4.2]},
+  "padding": 10,
+  "elements": [
+    {"type": "rect", "region": [0.05, 0.05, 3.95, 4.15]},
+    {"type": "rect", "region": [4.05, 0.05, 7.95, 4.15]},
+    {"type": "rect", "region": [8.05, 0.05, 11.95, 4.15]},
+    {"type": "text", "at": [2, 3.75], "text": "1 · Before", "font": "ui", "size": 12.5, "role": "muted"},
+    {"type": "text", "at": [6, 3.75], "text": "2 · Touch", "font": "ui", "size": 12.5, "role": "muted"},
+    {"type": "text", "at": [10, 3.75], "text": "3 · After", "font": "ui", "size": 12.5, "role": "muted"},
+    {"type": "circle", "center": [1.05, 2], "r": 0.65, "style": "metal"},
+    {"type": "circle", "center": [2.95, 2], "r": 0.65, "style": "metal"},
+    {"type": "text", "at": [1.05, 2], "text": "A", "font": "ui", "size": 13},
+    {"type": "text", "at": [2.95, 2], "text": "B", "font": "ui", "size": 13},
+    {"type": "text", "at": [1.05, 0.9], "text": "+q_1", "font": "math", "role": "pos"},
+    {"type": "text", "at": [2.95, 0.9], "text": "-q_2", "font": "math", "role": "neg"},
+    {"type": "circle", "center": [5.35, 2], "r": 0.65, "style": "metal"},
+    {"type": "circle", "center": [6.65, 2], "r": 0.65, "style": "metal"},
+    {"type": "vector", "from": [5.15, 2], "dir": 0, "length": 1.7, "style": "force"},
+    {"type": "vector", "from": [6.85, 2], "dir": 180, "length": 1.7, "style": "force"},
+    {
+      "type": "text",
+      "at": [6, 0.9],
+      "text": "charge flows till equal",
+      "font": "ui",
+      "size": 11.5,
+      "role": "muted"
+    },
+    {"type": "circle", "center": [9.05, 2], "r": 0.65, "style": "metal"},
+    {"type": "circle", "center": [10.95, 2], "r": 0.65, "style": "metal"},
+    {"type": "text", "at": [9.05, 2], "text": "q'", "font": "math"},
+    {"type": "text", "at": [10.95, 2], "text": "q'", "font": "math"},
+    {"type": "text", "at": [10, 0.9], "text": "q' = (q_1 + q_2)/2", "font": "math", "size": 14},
+    {
+      "type": "text",
+      "at": [10, 0.4],
+      "text": "keep signs: +5 and −3 → +1 each",
+      "font": "ui",
+      "size": 11,
+      "role": "muted"
+    }
+  ]
+}

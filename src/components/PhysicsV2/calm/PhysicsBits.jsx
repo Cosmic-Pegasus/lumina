@@ -1,8 +1,10 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
-import { AlertTriangle, Eye, Lightbulb, PenLine, Sparkles, CheckCircle2 } from 'lucide-react';
+import { AlertTriangle, Eye, Lightbulb, PenLine, Sparkles, CheckCircle2, XCircle, GraduationCap } from 'lucide-react';
 import { SafeInlineMath } from '../../LatexText';
 import PhysicsVisual, { hasPhysicsVisual, isDiagramId } from '../PhysicsVisual';
+import PhysicsGraphPlot from '../PhysicsGraphPlot';
+import { boardForms } from '../physicsSchema';
 
 /* ── Math helpers ─────────────────────────────────────────────────────── */
 
@@ -16,7 +18,8 @@ export function latexToMixed(latex) {
   let math = '';
   let textChars = 0;
   const flushMath = () => {
-    const m = math.trim();
+    // Spacing commands (\ , \, \;) at the edge of a maths run would show as a stray backslash
+    const m = math.replace(/^\s*(?:\\[ ,;:!]\s*)+|(?:\s*\\[ ,;:!])+\s*$/g, '').trim();
     if (m) out += ` $${m}$ `;
     math = '';
   };
@@ -294,6 +297,9 @@ export function WorkingLine({ n, latex, why, dontMiss, marks, delay = 0 }) {
 export function FormulaCard({ formula, compact = false }) {
   if (!formula) return null;
   const symbols = formula.symbols_table || [];
+  const forms = boardForms(formula);
+  const vis = !compact ? firstVisual([formula.visual_ref, ...(formula.visual_refs || [])]) : null;
+  const example = !compact ? formula.board_example : null;
   return (
     <div className={`ph-formula ${compact ? 'is-compact' : ''}`}>
       <div className="ph-formula-top">
@@ -306,10 +312,17 @@ export function FormulaCard({ formula, compact = false }) {
       <div className="ph-formula-eq">
         <MathLine latex={formula.exam_formula_latex} />
       </div>
-      {formula.formal_board_form && (
+      {vis && <Figure id={vis} />}
+      {forms.length > 0 && (
         <div className="ph-formula-board">
-          <span className="ph-label">Write it in full like this</span>
-          <MathLine latex={formula.formal_board_form} />
+          <span className="ph-label">{forms.length > 1 ? 'Full board forms' : 'Write it in full like this'}</span>
+          {forms.map((form, i) => (
+            <div key={i} className="ph-boardform">
+              {form.label && <span className="ph-boardform-label">{form.label}</span>}
+              <MathLine latex={form.formula_latex} />
+              {!compact && form.when_required && <Prose text={form.when_required} className="ph-muted" />}
+            </div>
+          ))}
         </div>
       )}
       {!compact && symbols.length > 0 && (
@@ -339,8 +352,100 @@ export function FormulaCard({ formula, compact = false }) {
           <Prose text={formula.sign_rule} />
         </div>
       )}
+      {example && (example.question_latex || example.steps) && (
+        <BoardExample example={example} prompt="Try the board question, then tap to see it solved" />
+      )}
     </div>
   );
+}
+
+/** A board-style question with its solution behind a tap: { source_tag, question_latex|question, steps, final_answer_latex|answer }. */
+export function BoardExample({ example, prompt = 'Try it, then tap to see the solution', title = 'Board question' }) {
+  if (!example) return null;
+  const question = example.question_latex || example.question;
+  const answer = example.final_answer_latex || example.answer;
+  const answerIsLatex = Boolean(example.final_answer_latex);
+  return (
+    <div className="ph-boardex">
+      <div className="ph-boardex-head">
+        <GraduationCap size={14} />
+        <span className="ph-label">{title}</span>
+        {example.source_tag && <Chip>{example.source_tag}</Chip>}
+      </div>
+      {question && <Prose text={question} className="is-serif ph-boardex-q" />}
+      {(example.steps?.length > 0 || answer) && (
+        <TapReveal prompt={prompt}>
+          <div className="ph-stack">
+            <NumberedSteps steps={example.steps} />
+            {answer && (
+              <div className="ph-result">
+                {answerIsLatex ? <MathLine latex={answer} /> : <Prose text={answer} />}
+              </div>
+            )}
+          </div>
+        </TapReveal>
+      )}
+    </div>
+  );
+}
+
+/** Plain numbered working lines (prose with $…$ maths). */
+export function NumberedSteps({ steps }) {
+  const list = (Array.isArray(steps) ? steps : steps ? [steps] : []).filter(Boolean);
+  if (!list.length) return null;
+  return (
+    <ol className="ph-nsteps">
+      {list.map((t, i) => (
+        <li key={i} className="ph-nstep">
+          <span className="ph-nstep-n">{i + 1}</span>
+          <Prose text={String(t).replace(/^\s*\d+[.)]\s*/, '')} />
+        </li>
+      ))}
+    </ol>
+  );
+}
+
+/** Wrong vs right, side by side on wide screens and stacked on phones. */
+export function WrongRight({ wrong, right, wrongTitle = 'What students write', rightTitle = 'What scores' }) {
+  if (!wrong && !right) return null;
+  return (
+    <div className="ph-wr">
+      {wrong && (
+        <div className="ph-wr-cell is-wrong">
+          <span className="ph-wr-tag">
+            <XCircle size={14} /> {wrongTitle}
+          </span>
+          <Prose text={wrong} />
+        </div>
+      )}
+      {right && (
+        <div className="ph-wr-cell is-right">
+          <span className="ph-wr-tag">
+            <CheckCircle2 size={14} /> {rightTitle}
+          </span>
+          <Prose text={right} />
+        </div>
+      )}
+    </div>
+  );
+}
+
+/** Renders a figure (FIG/M/WE, incl. "@n" build-up stages) or, for GRF ids, the graph itself. */
+export function Visual({ id, graphMap = {} }) {
+  if (!id) return null;
+  if (/[-_]GRF\d+/i.test(id)) {
+    const g = graphMap[id];
+    if (!g) return null;
+    return (
+      <figure className="ph-figure ph-figure-graph">
+        <div className="ph-graph">
+          <PhysicsGraphPlot graph={g} compact />
+        </div>
+        {g.title && <figcaption>{g.title}</figcaption>}
+      </figure>
+    );
+  }
+  return <Figure id={id} />;
 }
 
 /** Compact chips for linked formulas, each opens a small inline card. */

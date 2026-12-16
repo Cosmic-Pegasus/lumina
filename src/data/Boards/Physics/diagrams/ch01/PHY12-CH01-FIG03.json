@@ -1,0 +1,52 @@
+{
+  "id": "PHY12-CH01-FIG03",
+  "title": "Planar Area Vector ΔS and Flux Tilt θ",
+  "alt": "Uniform field E pointing right through a tilted flat patch delta S. The unit normal n is perpendicular to the patch and makes angle theta with E. Flux equals E delta S cos theta; theta is measured from the normal, not from the surface.",
+  "size": [640, 360],
+  "params": {"th": 35},
+  "world": {"x": [-4.2, 4.2], "y": [-2.4, 2.4]},
+  "elements": [
+    {
+      "type": "uniform_field",
+      "region": [-4.1, -2, 4.1, 2],
+      "dir": 0,
+      "count": 5,
+      "style": "field",
+      "arrow_mid": true,
+      "label": "\\vec{E}"
+    },
+    {"type": "point", "id": "C", "at": [0, 0], "dot": false},
+    {
+      "type": "plate",
+      "from": {"polar": [1.35, "th+90"]},
+      "to": {"polar": [1.35, "th-90"]},
+      "thickness": 7,
+      "fill": "gauss"
+    },
+    {
+      "type": "text",
+      "at": {"polar": [1.75, "th-90"]},
+      "text": "ΔS (surface, edge-on)",
+      "font": "ui",
+      "size": 12,
+      "role": "muted"
+    },
+    {
+      "type": "vector",
+      "id": "n",
+      "from": "C",
+      "dir": "th",
+      "length": 1.7,
+      "style": "dipole",
+      "label": "\\hat{n}"
+    },
+    {"type": "angle", "vertex": "C", "from": {"deg": 0}, "to": {"vector": "n"}, "radius": 52, "label": "θ"},
+    {
+      "type": "text",
+      "at": [0, -2.25],
+      "text": "ΔΦ = E ΔS cosθ   (θ is measured from the NORMAL n̂, not from the surface)",
+      "font": "ui",
+      "size": 12.5
+    }
+  ]
+}

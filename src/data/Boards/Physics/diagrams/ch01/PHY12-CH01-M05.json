@@ -1,0 +1,46 @@
+{
+  "id": "PHY12-CH01-M05",
+  "title": "Force Direction on Positive Charge (+q) vs Electron (-e) in Uniform Electric Field",
+  "alt": "Uniform field E pointing right. A positive charge +q feels force qE to the right, along E. An electron feels force eE to the left, opposite to E.",
+  "size": [640, 320],
+  "world": {"x": [-4.4, 4.4], "y": [-2, 2.45]},
+  "elements": [
+    {
+      "type": "uniform_field",
+      "region": [-4.3, -1.75, 4.3, 1.75],
+      "dir": 0,
+      "count": 6,
+      "style": "faint",
+      "label": "\\vec{E}",
+      "label_role": "field"
+    },
+    {"type": "charge", "id": "p", "at": [-1.2, 0.8], "q": 1, "label": "+q", "label_dir": 180},
+    {
+      "type": "vector",
+      "from": "p",
+      "dir": {"force_in_field": 0, "on": "p"},
+      "length": 1.8,
+      "style": "force",
+      "label": "F = +qE (along E)",
+      "label_dir": 90
+    },
+    {"type": "charge", "id": "e", "at": [1.2, -0.8], "q": -1, "label": "e^-", "label_dir": 0},
+    {
+      "type": "vector",
+      "from": "e",
+      "dir": {"force_in_field": 0, "on": "e"},
+      "length": 1.8,
+      "style": "force",
+      "label": "F = -eE (opposite to E)",
+      "label_dir": -90
+    },
+    {
+      "type": "text",
+      "at": [0, 2.2],
+      "text": "Negative charge flips the force",
+      "font": "ui",
+      "size": 12,
+      "role": "neg"
+    }
+  ]
+}
