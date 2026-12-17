@@ -37,13 +37,13 @@ Colours come from the Lumina theme variables, so Night/Paper switching just work
 
 ### Step-by-step figures in derivations
 
-Give elements a `"step": n`, and add a `"steps"` array of captions. Then reference the figure *at a step* from a derivation step:
+Give elements a `"step": n`, and add a `"steps"` array of captions. Then put the plain ID on each working line that should show the figure:
 
 ```json
-{ "step_no": 2, "step_visual_ref": "PHY12-CH01-FIG05@2", ... }
+{ "step_no": 2, "step_visual_ref": "PHY12-CH01-FIG05", ... }
 ```
 
-`FIG05@2` shows everything up to step 2 and highlights what is new in step 2. So one spec gives you a whole sequence of board-exam figures that grow with the derivation, and they always stay consistent with each other.
+The app starts from the bare set-up and draws one more stage at each mention, so a figure with 3 build-up steps should be mentioned on 3 lines. Elsewhere, `FIG05@2` shows everything up to step 2, and `FIG05@0` shows only the set-up (use it in practice questions, so the figure does not give away the answer). So one spec gives you a whole sequence of board-exam figures that grow with the derivation, and they always stay consistent with each other.
 
 ---
 
@@ -167,7 +167,7 @@ Don't use the combining arrow character (E⃗). Many fonts render it as a box. U
 > 4. Put every set of vectors that will be compared into one `scale_group`.
 > 5. If the figure supports a derivation or worked example, split it into `steps` that match the marking scheme: set-up, then the vectors, then the resolution, then the result. Write one plain-English caption per step in daily-use notation (use k, not 1/4πε₀).
 > 6. Labels use TeX-lite: `\vec{E}_{+q}`, `\hat{n}`, `θ`. Keep them short, and move long explanations into captions.
-> 7. Output only the JSON in a code block, with the file name `<ID>.json`. Then list which derivation or example steps should reference `<ID>@n`.
+> 7. Output only the JSON in a code block, with the file name `<ID>.json`. Then list which derivation lines should reference the ID, one line per build-up step.
 >
 > After I save the file and run `node scripts/physics-diagrams.mjs lint`, I will paste any issues back to you. Fix only the elements mentioned.
 

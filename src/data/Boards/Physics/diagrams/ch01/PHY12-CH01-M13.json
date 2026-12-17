@@ -1,0 +1,71 @@
+{
+  "id": "PHY12-CH01-M13",
+  "title": "Neutral Atom Model: Point Nucleus in a Uniform Negative Cloud",
+  "alt": "A point nucleus +Ze at the centre of a uniform negative cloud that fills a sphere of radius R. A dashed Gaussian sphere of radius r smaller than R encloses the nucleus and part of the cloud, and the field on it points outward. A dashed Gaussian sphere of radius r greater than R encloses zero net charge, so the field there is zero.",
+  "size": [640, 500],
+  "params": {"R": 2.2, "ri": 1.3, "ro": 2.95},
+  "world": {"x": [-5.2, 5.2], "y": [-4.5, 3.6]},
+  "elements": [
+    {"type": "circle", "center": [0, 0], "r": "R", "style": "ink", "fill": "neg", "fill_opacity": 0.1},
+    {"type": "ring_signs", "center": [0, 0], "r": "0.75", "count": 6, "sign": "-", "size": 3.2},
+    {"type": "ring_signs", "center": [0, 0], "r": "1.75", "count": 10, "sign": "-", "size": 3.2},
+    {"type": "charge", "id": "n", "at": [0, 0], "q": 1, "label": "+Ze", "label_dir": -90},
+    {"type": "segment", "from": [0, 0], "to": {"polar": ["R", 198]}, "style": "guide", "label": "R"},
+    {
+      "type": "text",
+      "at": [-5.1, 3.25],
+      "text": "Nucleus: +Ze",
+      "font": "ui",
+      "size": 12,
+      "anchor": "start",
+      "role": "pos"
+    },
+    {
+      "type": "text",
+      "at": [-5.1, 2.85],
+      "text": "Cloud: −Ze, spread evenly up to R",
+      "font": "ui",
+      "size": 12,
+      "anchor": "start",
+      "role": "neg"
+    },
+    {"step": 1, "type": "circle", "center": [0, 0], "r": "ri", "style": "gauss"},
+    {"step": 1, "type": "segment", "from": [0, 0], "to": {"polar": ["ri", 90]}, "style": "guide", "label": "r"},
+    {"step": 1, "type": "point", "id": "A", "at": {"polar": ["ri", 18]}, "dot": true},
+    {
+      "step": 2,
+      "type": "vector",
+      "from": "A",
+      "dir": 18,
+      "length": 0.8,
+      "style": "field",
+      "label": "\\vec{E}"
+    },
+    {
+      "step": 1,
+      "type": "text",
+      "at": [-5.1, -3.75],
+      "text": "Inside, r < R: the sphere holds the nucleus and part of the cloud",
+      "font": "ui",
+      "size": 12,
+      "anchor": "start"
+    },
+    {"step": 3, "type": "circle", "center": [0, 0], "r": "ro", "style": "gauss"},
+    {"step": 3, "type": "point", "id": "B", "at": {"polar": ["ro", -35]}, "label": "E = 0"},
+    {
+      "step": 3,
+      "type": "text",
+      "at": [-5.1, -4.15],
+      "text": "Outside, r ≥ R: q_{enc} = Ze − Ze = 0",
+      "font": "ui",
+      "size": 12,
+      "anchor": "start"
+    }
+  ],
+  "steps": [
+    {"caption": "Set-up: a point nucleus +Ze inside a negative cloud of radius R. The cloud holds −Ze in total, so the atom is neutral."},
+    {"caption": "Inside, take a Gaussian sphere of radius r < R. It encloses the whole nucleus but only a fraction r³/R³ of the cloud."},
+    {"caption": "The nucleus wins over the enclosed cloud, so the field points outward. It gets weaker as r grows and reaches zero at r = R."},
+    {"caption": "Outside, the Gaussian sphere encloses the whole neutral atom. The net charge inside is zero, so E = 0."}
+  ]
+}

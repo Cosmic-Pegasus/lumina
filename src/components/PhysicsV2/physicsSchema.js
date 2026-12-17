@@ -155,7 +155,7 @@ export function parseScaledValue(label) {
     const n = frac[1] === '' || frac[1] === '+' ? 1 : frac[1] === '-' ? -1 : Number(frac[1]);
     return Number.isFinite(n) ? n / Number(frac[3]) : NaN;
   }
-  const m = /^([-+]?\d*\.?\d*)\*?([A-Za-zα-ωΑ-Ωε₀][A-Za-z0-9_₀]*)$/.exec(s);
+  const m = /^([-+]?\d*\.?\d*)\*?([A-Za-zα-ωΑ-Ωε₀][A-Za-z0-9_₀]*(?:\/\d*[A-Za-zα-ωΑ-Ωε₀][A-Za-z0-9_₀]*)?)$/.exec(s);
   if (m) {
     if (m[1] === '' || m[1] === '+') return 1;
     if (m[1] === '-') return -1;

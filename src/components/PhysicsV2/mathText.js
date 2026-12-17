@@ -17,6 +17,7 @@ const GREEK = {
   theta: '\\theta', lambda: '\\lambda', mu: '\\mu', pi: '\\pi', rho: '\\rho', sigma: '\\sigma', tau: '\\tau',
   phi: '\\phi', Phi: '\\Phi', omega: '\\omega', Omega: '\\Omega',
 };
+const UNI_SUP = { '⁰': '0', '¹': '1', '²': '2', '³': '3', '⁴': '4', '⁵': '5', '⁶': '6', '⁷': '7', '⁸': '8', '⁹': '9', '⁻': '-', '⁺': '+' };
 const EPS0 = new Set(['e0', 'eps0', 'epsilon0', 'ε0', 'ε₀']);
 const FUNCS = { sin: '\\sin', cos: '\\cos', tan: '\\tan', ln: '\\ln', log: '\\log', exp: '\\exp' };
 const UNICODE_GREEK = { 'σ': '\\sigma', 'λ': '\\lambda', 'ρ': '\\rho', 'θ': '\\theta', 'φ': '\\phi', 'π': '\\pi', 'τ': '\\tau', 'ε': '\\epsilon', 'μ': '\\mu', 'Δ': '\\Delta', 'Φ': '\\Phi', 'ω': '\\omega' };
@@ -113,7 +114,7 @@ function scanFactor(s, i, ctx) {
       latex = `\\sqrt{${inner.latex}}`;
       j = inner.end + 1;
       strong = true;
-    } else if (EPS0.has(lower)) {
+    } else if (EPS0.has(word)) {
       latex = '\\epsilon_0';
       strong = true;
     } else if (GREEK[word] || GREEK[lower]) {
@@ -170,6 +171,13 @@ function finishFactor(s, j, latex, kind, strong, ctx) {
       strong = true;
       continue;
     }
+    const sup = /^[⁻⁺]?[⁰¹²³⁴⁵⁶⁷⁸⁹]+/.exec(s.slice(j, j + 6)); // r², (r² + a²)³
+    if (sup) {
+      const p = [...sup[0]].map((c) => UNI_SUP[c]).join('');
+      latex = kind === 'group' ? `{${latex}}^{${p}}` : `${latex}^{${p}}`;
+      j += sup[0].length;
+      continue;
+    }
     if (s[j] === "'" && kind === 'ident' && !isLetter(s[j + 1])) {
       latex += "'";
       j += 1;
@@ -186,6 +194,11 @@ function finishFactor(s, j, latex, kind, strong, ctx) {
       j = unit.end;
       kind = 'qty';
       if (unit.strong) strong = true;
+      const usup = /^[⁻⁺]?[⁰¹²³⁴⁵⁶⁷⁸⁹]+/.exec(s.slice(j, j + 6)); // 5 m²
+      if (usup) {
+        latex += `^{${[...usup[0]].map((c) => UNI_SUP[c]).join('')}}`;
+        j += usup[0].length;
+      }
     }
   }
   if (kind === 'num' && (s[j] === '°')) {
