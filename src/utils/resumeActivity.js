@@ -1,5 +1,8 @@
+import { chapters } from '../data/chapters';
+
+const RECENT_KEY = 'lumina-recent-activity';
 const LAST_ACTIVITY_KEY = 'lumina-last-activity';
-export const LAST_ACTIVITY_EVENT = 'lumina-last-activity-updated';
+const LAST_ACTIVITY_EVENT = 'lumina-last-activity-updated';
 
 /**
  * Persist the student's most recent study/practice location so the home screen
@@ -15,6 +18,8 @@ export function recordLastActivity(entry) {
     updatedAt: Date.now(),
   };
   try {
+    const recent = [payload, ...getRecentActivity().filter((r) => r.path !== payload.path)].slice(0, 6);
+    localStorage.setItem(RECENT_KEY, JSON.stringify(recent));
     localStorage.setItem(LAST_ACTIVITY_KEY, JSON.stringify(payload));
     window.dispatchEvent(new CustomEvent(LAST_ACTIVITY_EVENT, { detail: payload }));
   } catch {
@@ -22,7 +27,26 @@ export function recordLastActivity(entry) {
   }
 }
 
-export function getLastActivity() {
+/** False for pages that no longer exist, such as a chapter whose old notes were taken down. */
+function stillOpens({ path }) {
+  const [, area, subject, page, id] = path.split('/');
+  if (area !== 'subjects') return false;
+  return page !== 'chapters' || !id || Boolean(chapters[subject]?.some((c) => c.id === id && c.ready));
+}
+
+/** The last few chapters opened, newest first. */
+export function getRecentActivity() {
+  try {
+    const list = JSON.parse(localStorage.getItem(RECENT_KEY));
+    const known = Array.isArray(list) ? list.filter((r) => r?.path && r?.title) : [];
+    const last = known.length ? [] : [getLastActivity()].filter(Boolean);
+    return [...known, ...last].filter(stillOpens).map((r) => ({ ...r, detail: (r.detail || '').replace(/ · /g, ', ') }));
+  } catch {
+    return [];
+  }
+}
+
+function getLastActivity() {
   try {
     const raw = localStorage.getItem(LAST_ACTIVITY_KEY);
     if (!raw) return null;
@@ -31,15 +55,6 @@ export function getLastActivity() {
     return parsed;
   } catch {
     return null;
-  }
-}
-
-export function clearLastActivity() {
-  try {
-    localStorage.removeItem(LAST_ACTIVITY_KEY);
-    window.dispatchEvent(new CustomEvent(LAST_ACTIVITY_EVENT, { detail: null }));
-  } catch {
-    // Ignore
   }
 }
 

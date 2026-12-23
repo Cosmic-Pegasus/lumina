@@ -1,0 +1,96 @@
+{
+  "id": "PHY12-CH01-M04",
+  "title": "Regular Polygon Symmetry Cancellation & Missing-Corner Shortcut",
+  "alt": "Left: square with equal +q at all four corners; the four fields at the centre O cancel in pairs, E net = 0. Right: same square with the top-right corner empty; the diagonal pair still cancels and the remaining field kq/r^2 points toward the empty corner.",
+  "size": [640, 340],
+  "params": {"h": 1.35},
+  "world": {"x": [0, 12], "y": [0, 6.3]},
+  "padding": 10,
+  "scale_groups": {"A": {"max_length": 1.05}, "B": {"max_length": 1.05}},
+  "elements": [
+    {"type": "rect", "region": [0.05, 0.05, 5.95, 6.25]},
+    {"type": "rect", "region": [6.05, 0.05, 11.95, 6.25]},
+    {
+      "type": "text",
+      "at": [3, 5.9],
+      "text": "(a) All 4 corners: pairs cancel",
+      "font": "ui",
+      "size": 12.5,
+      "role": "muted"
+    },
+    {
+      "type": "text",
+      "at": [9, 5.9],
+      "text": "(b) One corner removed",
+      "font": "ui",
+      "size": 12.5,
+      "role": "muted"
+    },
+    {
+      "type": "polygon",
+      "points": [["3-h", "3-h"], ["3+h", "3-h"], ["3+h", "3+h"], ["3-h", "3+h"]],
+      "style": "faint"
+    },
+    {"type": "charge", "id": "a1", "at": ["3-h", "3+h"], "q": 1, "label": "+q", "label_dir": 135},
+    {"type": "charge", "id": "a2", "at": ["3+h", "3+h"], "q": 1, "label": "+q", "label_dir": 45},
+    {"type": "charge", "id": "a3", "at": ["3+h", "3-h"], "q": 1, "label": "+q", "label_dir": -45},
+    {"type": "charge", "id": "a4", "at": ["3-h", "3-h"], "q": 1, "label": "+q", "label_dir": -135},
+    {"type": "point", "id": "O", "at": [3, 3], "label": "O", "label_dir": 0},
+    {"type": "vector", "from": "O", "dir": {"field": ["a1"]}, "scale_group": "A", "style": "field"},
+    {"type": "vector", "from": "O", "dir": {"field": ["a2"]}, "scale_group": "A", "style": "field"},
+    {"type": "vector", "from": "O", "dir": {"field": ["a3"]}, "scale_group": "A", "style": "field"},
+    {"type": "vector", "from": "O", "dir": {"field": ["a4"]}, "scale_group": "A", "style": "field"},
+    {"type": "text", "at": [3, 0.5], "text": "E_{net} = 0", "font": "math", "size": 15},
+    {
+      "type": "polygon",
+      "points": [["9-h", "3-h"], ["9+h", "3-h"], ["9+h", "3+h"], ["9-h", "3+h"]],
+      "style": "faint"
+    },
+    {"type": "charge", "id": "b1", "at": ["9-h", "3+h"], "q": 1, "label": "+q", "label_dir": 135},
+    {"type": "circle", "center": ["9+h", "3+h"], "r": 0.2, "style": "guide"},
+    {"type": "text", "at": ["9+h", "3+h+0.5"], "text": "empty", "font": "ui", "size": 11, "role": "muted"},
+    {"type": "charge", "id": "b3", "at": ["9+h", "3-h"], "q": 1, "label": "+q", "label_dir": -45},
+    {"type": "charge", "id": "b4", "at": ["9-h", "3-h"], "q": 1, "label": "+q", "label_dir": -135},
+    {"type": "point", "id": "O2", "at": [9, 3], "label": "O", "label_dir": -90},
+    {
+      "type": "vector",
+      "id": "e1",
+      "from": "O2",
+      "dir": {"field": ["b1"]},
+      "scale_group": "B",
+      "style": "faint"
+    },
+    {
+      "type": "vector",
+      "id": "e3",
+      "from": "O2",
+      "dir": {"field": ["b3"]},
+      "scale_group": "B",
+      "style": "faint"
+    },
+    {
+      "type": "vector",
+      "id": "e4",
+      "from": "O2",
+      "dir": {"field": ["b4"]},
+      "scale_group": "B",
+      "style": "faint"
+    },
+    {
+      "type": "vector",
+      "from": "O2",
+      "dir": {"sum": ["e1", "e3", "e4"]},
+      "scale_group": "B",
+      "style": "net",
+      "label": "E = kq/r^2",
+      "label_dir": 180
+    },
+    {
+      "type": "text",
+      "at": [9, 0.5],
+      "text": "Net field points to the empty corner",
+      "font": "ui",
+      "size": 12
+    }
+  ]
+}

@@ -36,7 +36,7 @@ const ENGLISH_WORDS = new Set([
 ]);
 
 function isWordToken(token) {
-  const core = token.replace(/^[.,;:!?"'()\[\]{}]+|[.,;:!?"'()\[\]{}]+$/g, '');
+  const core = token.replace(/^[.,;:!?"'()[\]{}]+|[.,;:!?"'()[\]{}]+$/g, '');
   if (!core) return false;
   const lower = core.toLowerCase();
   if (ENGLISH_WORDS.has(lower)) return true;
@@ -67,6 +67,7 @@ export function delimitMath(sentence) {
   if (!sentence || typeof sentence !== 'string') return sentence;
 
   // Unescape excessive backslashes
+  // eslint-disable-next-line no-control-regex
   let s = sentence.replace(/\\\\+/g, '\\').replace(/\u000c/g, '\\f');
 
   // Preserve existing $...$ and $$...$$

@@ -3,21 +3,20 @@
  * Physics diagram tool
  *
  *   node scripts/physics-diagrams.mjs lint              lint every spec (physics + layout checks)
- *   node scripts/physics-diagrams.mjs coverage          visual ids used in chapter JSON vs specs/files
- *   node scripts/physics-diagrams.mjs export [paper]    write static SVGs to scratch/diagram-export/
+ *   node scripts/physics-diagrams.mjs coverage          visual ids used in chapter JSON vs specs
+ *   node scripts/physics-diagrams.mjs export [paper]    write static SVGs to diagram-export/
  *   node scripts/physics-diagrams.mjs fmt               reformat spec files compactly
  *
- * Specs live in src/data/Boards/Physics/diagrams/<chapter>/<ID>.json
+ * Specs live in src/content/physics/<chapter>/diagrams/<ID>.json
  */
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { lintSpec, compile, toSVGString } from '../src/components/PhysicsV2/diagram/engine.js';
+import { lintSpec, compile, toSVGString } from '../src/features/physics/diagram/engine.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const PHYS = path.join(ROOT, 'src/data/Boards/Physics');
-const SPEC_DIR = path.join(PHYS, 'diagrams');
-const SVG_DIR = path.join(PHYS, 'svgs');
+const PHYS = path.join(ROOT, 'src/content/physics');
+const isSpec = (file) => path.basename(path.dirname(file)) === 'diagrams';
 
 function walk(dir, ext) {
   if (!fs.existsSync(dir)) return [];
@@ -29,7 +28,7 @@ function walk(dir, ext) {
 }
 
 function loadSpecs() {
-  return walk(SPEC_DIR, ['.json']).map((file) => {
+  return walk(PHYS, ['.json']).filter(isSpec).map((file) => {
     try {
       return { file, spec: JSON.parse(fs.readFileSync(file, 'utf8')) };
     } catch (e) {
@@ -78,8 +77,7 @@ function collectRefs(node, out) {
 
 function cmdCoverage() {
   const specs = new Set(loadSpecs().filter((s) => s.spec).map((s) => s.spec.id.toUpperCase()));
-  const files = new Set(walk(SVG_DIR, ['.svg', '.png', '.webp']).map((f) => path.basename(f).replace(/\.[^.]+$/, '').toUpperCase().replace(/_/g, '-')));
-  for (const file of walk(PHYS, ['.json']).filter((f) => !f.startsWith(SPEC_DIR) && path.dirname(f) === PHYS)) {
+  for (const file of walk(PHYS, ['.json']).filter((f) => !isSpec(f))) {
     let data;
     try {
       data = JSON.parse(fs.readFileSync(file, 'utf8'));
@@ -93,16 +91,16 @@ function cmdCoverage() {
     const uniq = [...new Set(diagramIds)].sort();
     const status = uniq.map((id) => {
       const key = id.toUpperCase().replace(/_/g, '-');
-      return { id, how: specs.has(key) ? 'spec' : files.has(key) ? 'file' : 'MISSING' };
+      return { id, how: specs.has(key) ? 'spec' : 'MISSING' };
     });
     const missing = status.filter((s) => s.how === 'MISSING');
-    console.log(`\n${rel(file)}  — ${uniq.length} ids, ${status.filter((s) => s.how === 'spec').length} spec, ${status.filter((s) => s.how === 'file').length} legacy file, ${missing.length} missing`);
-    for (const s of status) console.log(`   ${s.how === 'spec' ? '✓' : s.how === 'file' ? '~' : '✗'} ${s.id}${s.how === 'file' ? '  (hand-drawn file)' : ''}`);
+    console.log(`\n${rel(file)}  — ${uniq.length} ids, ${status.filter((s) => s.how === 'spec').length} spec, ${missing.length} missing`);
+    for (const s of status) console.log(`   ${s.how === 'spec' ? '✓' : '✗'} ${s.id}`);
   }
 }
 
 function cmdExport(mode = 'dark') {
-  const outDir = path.join(ROOT, 'scratch/diagram-export');
+  const outDir = path.join(ROOT, 'diagram-export');
   fs.mkdirSync(outDir, { recursive: true });
   for (const { spec } of loadSpecs()) {
     if (!spec) continue;

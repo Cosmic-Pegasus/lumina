@@ -1,0 +1,10 @@
+.dw { display: block; width: 100%; overflow: visible; touch-action: pan-y; }
+.dw path { fill: none; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; transition: stroke 420ms ease; }
+.dw-bold { stroke: var(--line); stroke-width: 4.5; }
+.dw-fine { stroke: var(--ink); stroke-width: 1.5; opacity: 0.32; }
+.dw-dots { stroke: var(--ink); stroke-width: 13; }
+@media (max-width: 819px) {
+  .dw-bold { stroke-width: 3.6; }
+  .dw-fine { stroke-width: 1.2; }
+  .dw-dots { stroke-width: 9; }
+}

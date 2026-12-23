@@ -11,11 +11,16 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import OCL from 'openchemlib';
-import { reach, tokens } from '../src/components/ChemistryV3/organic/label.js';
+import { reach, tokens } from '../src/features/chemistry/organic/label.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const OUT = path.join(ROOT, 'src/components/ChemistryV3/organic');
-const CHAPTERS = { haloalkanes: 'src/data/Boards/Chemistry/organic/haloalkanes-haloarenese.json' };
+const CONTENT = path.join(ROOT, 'src/content/chemistry');
+const dirOf = (chapter) => path.join(CONTENT, chapter);
+/** Every chemistry chapter whose lesson lists molecules. */
+const CHAPTERS = fs.readdirSync(CONTENT).filter((chapter) => {
+  const file = path.join(dirOf(chapter), 'lesson.json');
+  return fs.existsSync(file) && /"(new_)?molecules"\s*:/.test(fs.readFileSync(file, 'utf8'));
+});
 const read = (f) => JSON.parse(fs.readFileSync(f, 'utf8'));
 
 /* ── SMILES → graph ───────────────────────────────────────────────────── */
@@ -639,8 +644,8 @@ let bad = 0;
 const fail = (where, what) => { bad += 1; console.error(`  ✗ ${where}: ${what}`); };
 const idOf = (smiles) => OCL.Molecule.fromSmiles(smiles).getIDCode();
 
-for (const [chapter, file] of Object.entries(CHAPTERS)) {
-  const batches = read(path.join(ROOT, file));
+for (const chapter of CHAPTERS) {
+  const batches = read(path.join(dirOf(chapter), 'lesson.json'));
   const mols = batches.flatMap((b) => [...(b.molecules || []), ...(b.new_molecules || [])]);
   const out = { molecules: {}, mechanisms: {} };
   console.log(`${chapter}: ${mols.length} molecules`);
@@ -678,7 +683,9 @@ for (const [chapter, file] of Object.entries(CHAPTERS)) {
   })(batches, '', '');
   refs.forEach(([w, v]) => fail(w, `points to ${v}, which does not exist`));
 
-  const extra = read(path.join(OUT, 'resonance.json'));
+  // Hand-written extras a chapter may have beside its lesson
+  const extras = path.join(dirOf(chapter), 'resonance.json');
+  const extra = fs.existsSync(extras) ? read(extras) : { molecules: {} };
   for (const [key, m] of Object.entries(extra.molecules)) {
     const d = drawMolecule(m);
     out.molecules[key] = { ...d, box: box(d), name: m.iupac_name };
@@ -699,8 +706,8 @@ for (const [chapter, file] of Object.entries(CHAPTERS)) {
   }
   console.log(`  ${mechs.length} mechanisms, ${mechs.reduce((t, [, m]) => t + m.steps.length, 0)} steps`);
   if (bad) continue;
-  fs.writeFileSync(path.join(OUT, `${chapter}.structures.json`), `${JSON.stringify(out)}\n`);
-  console.log(`  wrote ${chapter}.structures.json`);
+  fs.writeFileSync(path.join(dirOf(chapter), 'structures.json'), `${JSON.stringify(out)}\n`);
+  console.log(`  wrote ${chapter}/structures.json`);
 }
 if (bad) {
   console.error(`${bad} problem${bad > 1 ? 's' : ''}. Nothing written for the chapters above.`);

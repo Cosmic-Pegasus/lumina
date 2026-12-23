@@ -1,27 +1,26 @@
 import { useEffect, useRef, useState } from 'react';
-import { Link, useLocation } from 'react-router-dom';
-import { Menu, Search, X } from 'lucide-react';
-import { LIVE_SUBJECTS } from '../data/catalogue';
+import { Link } from 'react-router-dom';
+import { Menu, Moon, Sun, X } from 'lucide-react';
+import { LIVE_SUBJECTS, soonAt, subjectOf } from '../data/catalogue';
+import Glyph from './Glyph';
+import useSiteTheme, { usePageSubject } from './useSiteTheme';
+import './site.css';
 import './Navbar.css';
 
 // Study, practice and test screens bring their own header, so the site bar steps aside there
 const OWN_HEADER = [
-  /^\/lumina/,
-  /^\/physics\//,
-  /^\/subjects\/[^/]+\/chapters\/[^/]+\/(notes|practice|questions|graphs|derivations|revision)/,
-  /^\/subjects\/english\/unseen\/passage\//,
-  /^\/subjects\/english\/writing\/(?!instructions$)[^/]+/,
-  /^\/questions/,
-  /^\/mocks?(\/|$)/,
+  /^\/subjects\/[^/]+\/chapters\/[^/]+/,
+  /^\/subjects\/english\/writing\/[^/]+/,
 ];
 
-export default function Navbar() {
-  const { pathname } = useLocation();
+export default function Navbar({ pathname }) {
+  const [mode, toggleTheme] = useSiteTheme();
+  const homeSubject = usePageSubject();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const rootRef = useRef(null);
   const toggleRef = useRef(null);
-  const hidden = OWN_HEADER.some((r) => r.test(pathname));
+  const hidden = OWN_HEADER.some((r) => r.test(pathname)) && !soonAt(pathname);
 
   useEffect(() => setOpen(false), [pathname]);
 
@@ -55,37 +54,33 @@ export default function Navbar() {
 
   const search = () => {
     setOpen(false);
-    window.dispatchEvent(new CustomEvent('open-search-modal'));
+    window.dispatchEvent(new CustomEvent('open-search'));
   };
 
-  const current = (match) => (pathname.startsWith(match) ? 'page' : undefined);
+  const current = (id) => (subjectOf(pathname) === id ? 'page' : undefined);
 
   return (
     <>
       <header
         ref={rootRef}
-        className={`nv ${scrolled ? 'is-scrolled' : ''} ${open ? 'is-open' : ''}`}
+        data-mode={mode}
+        data-subject={(pathname === '/' ? homeSubject : subjectOf(pathname)) || undefined}
+        className={`nv sk ${pathname === '/' ? 'is-home' : ''} ${scrolled ? 'is-scrolled' : ''} ${open ? 'is-open' : ''}`}
         onBlur={(e) => {
           if (open && e.relatedTarget && !rootRef.current.contains(e.relatedTarget)) setOpen(false);
         }}
       >
         <div className="nv-bar">
           <Link to="/" className="nv-logo" aria-label="Lumina home">
-            <svg viewBox="0 0 28 24" width="26" height="22" aria-hidden="true">
-              <path d="M1 15.5 9.6 12" className="nv-ray" />
-              <path d="M14 2.5 23 20H5Z" className="nv-prism" />
-              <path d="M18 10 27 5.8" data-subject="english" />
-              <path d="M18.6 11.4 27 10" data-subject="physics" />
-              <path d="M19.2 12.9 27 14.2" data-subject="chemistry" />
-              <path d="M19.9 14.4 27 18.4" data-subject="mathematics" />
-              <path d="M20.7 16 27 22.4" data-subject="physical-education" />
+            <svg viewBox="0 0 34 20" width="34" height="20" aria-hidden="true">
+              <path d="M1 15h5C11 15 15 2 11.5 2S9 15 14 15s8-9 5.5-9-2.5 9 2.5 9 5-6 7.5-6 1.5 6 3.5 6" />
             </svg>
             Lumina
           </Link>
 
           <nav className="nv-links" aria-label="Subjects">
             {LIVE_SUBJECTS.map((s) => (
-              <Link key={s.id} to={s.to} data-subject={s.id} aria-current={current(s.match)}>
+              <Link key={s.id} to={s.to} data-subject={s.id} aria-current={current(s.id)}>
                 {s.tab || s.name}
               </Link>
             ))}
@@ -95,10 +90,17 @@ export default function Navbar() {
           </nav>
 
           <div className="nv-actions">
-            <button type="button" className="nv-search" onClick={search} aria-label="Search chapters">
-              <Search size={16} strokeWidth={1.8} />
+            <button type="button" className="nv-search" onClick={search} aria-label="Search chapters" aria-keyshortcuts="Control+K" title="Search (Ctrl K)">
               <span>Search</span>
-              <kbd>Ctrl K</kbd>
+              <svg viewBox="0 0 98 30" aria-hidden="true">
+                <path pathLength="1" d="M18.7 18.7A8 8 0 1 0 18.6 18.8C21 21.5 23 26 29 26H96" />
+              </svg>
+              <svg viewBox="0 0 30 30" aria-hidden="true">
+                <path pathLength="1" d="M18.7 18.7A8 8 0 1 0 18.6 18.8L25.5 25.5" />
+              </svg>
+            </button>
+            <button type="button" className="nv-icon" onClick={toggleTheme} aria-label={mode === 'paper' ? 'Use dark theme' : 'Use light theme'}>
+              <span key={mode}>{mode === 'paper' ? <Moon size={19} strokeWidth={1.8} /> : <Sun size={19} strokeWidth={1.8} />}</span>
             </button>
             <button
               ref={toggleRef}
@@ -117,24 +119,21 @@ export default function Navbar() {
         {open && (
           <nav id="site-menu" className="nv-menu" aria-label="Site menu" data-lenis-prevent>
             {LIVE_SUBJECTS.map((s) => (
-              <Link key={s.id} to={s.to} className="nv-big" data-subject={s.id} aria-current={current(s.match)}>
+              <Link key={s.id} to={s.to} className="nv-big" data-subject={s.id} aria-current={current(s.id)}>
                 {s.name}
-                <span>{s.short}</span>
+                <Glyph subject={s.id} />
               </Link>
             ))}
             <div className="nv-small">
               <Link to="/">Home</Link>
               <Link to="/subjects">All subjects</Link>
-              <Link to="/subjects/english/literature">Literature</Link>
-              <Link to="/subjects/english/writing">Writing skills</Link>
               <Link to="/creator">About the creator</Link>
             </div>
           </nav>
         )}
       </header>
 
-      {/* The homepage draws its light right up to the top edge; every other page starts below the bar */}
-      {pathname !== '/' && <div className={`nv-space ${pathname === '/creator' ? 'is-black' : ''}`} aria-hidden="true" />}
+      <div className="nv-space" aria-hidden="true" />
     </>
   );
 }
