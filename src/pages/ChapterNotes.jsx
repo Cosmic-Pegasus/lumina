@@ -16,6 +16,8 @@ import { exportChapterToPDF } from '../utils/pdfExport';
 import { deduplicateFormulas } from '../utils/formulaUtils';
 import { subjects } from '../data/mockData';
 import ChemistryRenderer from '../components/Chemistry/ChemistryRenderer';
+import ChemStudio from '../components/ChemistryV3/ChemStudio';
+import { isChemistryV3Data } from '../components/ChemistryV3/chemPath';
 import MathsRenderer from '../components/Maths/MathsRenderer';
 import MathImmersiveViewer from '../components/MathsV2/MathImmersiveViewer';
 import MathChapterShell from '../components/MathsV2/MathChapterShell';
@@ -49,6 +51,8 @@ function ChapterNotes() {
     // Detect new study-card JSON format (array with study_card_id on first element)
     const isNewPEFormat = isPhysicalEducation && isArrayContent && chapterContent[0]?.study_card_id;
     const isChemistry = subjectId === 'chemistry';
+    // Chapters in the new chemistry schema open in the guided studio; older chapters keep the old renderer
+    const isChemistryV3 = isChemistry && isChemistryV3Data(chapterContent);
     const isMathematics = subjectId === 'mathematics';
     // Detect math chapters with questions/checkpoints (cards or archetypes)
     const hasMathCheckpoints = isMathematics && (
@@ -221,9 +225,9 @@ function ChapterNotes() {
 
 
     return (
-        <div className={`min-h-screen bg-stone-950 relative ${isEnglishV2 || isPhysicsV2 ? 'overflow-x-clip' : 'overflow-hidden'}`}>{/* clip (not hidden) keeps sticky headers working in the English reader */}
+        <div className={`min-h-screen bg-stone-950 relative ${isEnglishV2 || isPhysicsV2 || isChemistryV3 ? 'overflow-x-clip' : 'overflow-hidden'}`}>{/* clip (not hidden) keeps sticky headers working in the English reader */}
             {/* Background Elements */}
-            {!isMathematics && !isLuminaPhysics && !isPhysicsV2 && !isEnglishV2 && (
+            {!isMathematics && !isLuminaPhysics && !isPhysicsV2 && !isChemistryV3 && !isEnglishV2 && (
                 <div className="absolute inset-0">
                     <div className={`absolute top-0 left-1/4 w-[600px] h-[600px] bg-gradient-to-br ${gradient} opacity-10 rounded-full blur-3xl`}></div>
                     <div className="absolute bottom-1/4 right-1/4 w-[400px] h-[400px] bg-purple-500/10 rounded-full blur-3xl"></div>
@@ -231,7 +235,7 @@ function ChapterNotes() {
             )}
 
             {/* Navigation */}
-            {!isMathematics && !isNewPEFormat && !isLuminaPhysics && !isPhysicsV2 && !isEnglishV2 && !(isEnglish && isArrayContent && (chapterContent[0]?.foundation || chapterContent[0]?.batch_number)) && (
+            {!isMathematics && !isNewPEFormat && !isLuminaPhysics && !isPhysicsV2 && !isChemistryV3 && !isEnglishV2 && !(isEnglish && isArrayContent && (chapterContent[0]?.foundation || chapterContent[0]?.batch_number)) && (
                 <nav className="relative z-10 container-app pt-6">
                     <div className="flex items-center justify-between">
                         <Link
@@ -298,10 +302,12 @@ function ChapterNotes() {
             )}
 
             {/* Content */}
-            <main className={`relative z-10 ${isEnglishV2 ? 'pb-0' : 'pb-24'} ${isEnglish || isChemistry || isMathematics || isNewPEFormat || isPhysics ? 'w-full px-0' : 'container-app'}`}>
+            <main className={`relative z-10 ${isEnglishV2 || isChemistryV3 ? 'pb-0' : 'pb-24'} ${isEnglish || isChemistry || isMathematics || isNewPEFormat || isPhysics ? 'w-full px-0' : 'container-app'}`}>
                 <div ref={contentRef} className={isEnglish || isChemistry || isMathematics || isNewPEFormat || isPhysics ? "w-full" : "max-w-3xl mx-auto"}>
 
-                    {isChemistry && (
+                    {isChemistryV3 && <ChemStudio content={chapterContent} chapterId={chapterId} papers={pyqContent} />}
+
+                    {isChemistry && !isChemistryV3 && (
                         <div className="max-w-[1600px] mx-auto px-4 sm:px-6 md:px-10 w-full pt-4 md:pt-6">
                             <ChemistryRenderer
                                 content={chapterContent}
@@ -409,7 +415,7 @@ function ChapterNotes() {
             </main>
 
             {/* PDF Download Button - Floating & Dismissible */}
-            {activeSection !== 'pyqs' && !isLuminaPhysics && !isPhysicsV2 && !isEnglishV2 && chapterContent && (
+            {activeSection !== 'pyqs' && !isLuminaPhysics && !isPhysicsV2 && !isChemistryV3 && !isEnglishV2 && chapterContent && (
                 <PDFDownloadButton
                     contentRef={contentRef}
                     filename={activeSection}

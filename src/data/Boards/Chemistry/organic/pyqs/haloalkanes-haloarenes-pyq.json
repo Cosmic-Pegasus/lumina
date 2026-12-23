@@ -23,18 +23,18 @@
         "diagram_description_for_rendering": ""
       },
       "board_style_answer": {
-        "structured_answer": "Option (c): C₆H₅CH(C₆H₅)Br",
+        "structured_answer": "Option (d): C₆H₅C(CH₃)(C₆H₅)Br",
         "stepwise_marking_scheme_breakdown": "1 mark for correct option.",
-        "final_answer_boxed": "C₆H₅CH(C₆H₅)Br"
+        "final_answer_boxed": "C₆H₅C(CH₃)(C₆H₅)Br"
       },
       "examiner_intent_analysis": {
         "concept_tested": "Stability of Carbocations (Sₙ1 Mechanism)",
-        "why_this_question_is_asked": "To test if students understand that Sₙ1 rate depends on carbocation stability. Benzhydryl carbocation (resonance stabilized by two phenyl rings) is more stable than benzyl or tertiary alkyl carbocations.",
-        "common_student_mistake": "Selecting tertiary butyl bromide (3°) ignoring the resonance stabilization of phenyl groups.",
-        "trap_zone": "Confusing 3° alkyl with resonance stabilized secondary benzylic."
+        "why_this_question_is_asked": "To test if students can rank carbocations. The cation from (d) is tertiary and is stabilised by resonance with two phenyl rings, so it is more stable than the one from (c), which is secondary with two phenyl rings.",
+        "common_student_mistake": "Choosing (c) because it has two phenyl rings. Option (d) also has two phenyl rings, and its cation is tertiary as well.",
+        "trap_zone": "Counting phenyl rings but forgetting the extra methyl group."
       },
       "quiz_mode": {
-        "correct_option_if_mcq": "c",
+        "correct_option_if_mcq": "d",
         "options": {
           "a": "C₆H₅CH₂Br",
           "b": "C₆H₅CH(CH₃)Br",
@@ -113,7 +113,7 @@
       "year": "SQP 2024",
       "question_type": "MCQ",
       "marks": 1,
-      "question_text": "Which reagent is best used to convert Butan-2-ol to 2-Chlorobutane with retention of configuration (in specific conditions) or cleanly without rearrangement products like SOCl₂ usually does via Sₙi mechanism? (Standard Board Context: Best method for Alkyl Chlorides)",
+      "question_text": "Which reagent is best for converting butan-2-ol to 2-chlorobutane, so that the product is easy to obtain pure?",
       "if_graph_or_diagram_required": {
         "required": false,
         "diagram_description_for_rendering": ""
@@ -126,7 +126,7 @@
       "examiner_intent_analysis": {
         "concept_tested": "Preparation of Haloalkanes",
         "why_this_question_is_asked": "SOCl₂ (Thionyl chloride) is preferred because gaseous by-products (SO₂ and HCl) escape, leaving pure product.",
-        "common_student_mistake": "Selecting HCl/ZnCl₂ (Lucas reagent) which is messy/slow for 2° alcohols.",
+        "common_student_mistake": "Selecting HCl/ZnCl₂ or PCl₅. Their by-products stay mixed with the chloride, while SO₂ and HCl from SOCl₂ escape as gases.",
         "trap_zone": "By-products physical states."
       },
       "quiz_mode": {
@@ -334,13 +334,13 @@
       "year": "2024",
       "question_type": "5M",
       "marks": 5,
-      "question_text": "(a) An organic compound 'A' having molecular formula C₄H₉Br reacts with Mg in dry ether to form 'B'. 'B' reacts with water to give butane. 'A' reacts with Na in dry ether to give 2,5-dimethylhexane. Identify 'A' and 'B'.\n(b) Which one in the following pairs is chiral?\n   (i) 2-Bromopentane or 1-Bromopentane\n   (ii) 2-Bromobutane or 1-Bromobutane",
+      "question_text": "(a) An organic compound 'A' having molecular formula C₄H₉Br reacts with Mg in dry ether to form 'B'. 'B' reacts with water to give 2-methylpropane. 'A' reacts with Na in dry ether to give 2,5-dimethylhexane. Identify 'A' and 'B'.\n(b) Which one in the following pairs is chiral?\n   (i) 2-Bromopentane or 1-Bromopentane\n   (ii) 2-Bromobutane or 1-Bromobutane",
       "if_graph_or_diagram_required": {
         "required": false,
         "diagram_description_for_rendering": ""
       },
       "board_style_answer": {
-        "structured_answer": "(a) Identification:\n1. 'A' (C₄H₉Br) + Na/Ether → 2,5-dimethylhexane (Wurtz reaction). The product 2,5-dimethylhexane is (CH₃)₂CH-CH₂-CH₂-CH(CH₃)₂. This implies 'A' is Isobutyl bromide [(CH₃)₂CH-CH₂Br].\n2. 'A' + Mg → 'B' (Grignard Reagent). 'B' is (CH₃)₂CH-CH₂MgBr.\n3. 'B' + H₂O → Butane (Isobutane/2-methylpropane). (CH₃)₂CH-CH₃.\nConclusion: A = 1-Bromo-2-methylpropane (Isobutyl bromide), B = Isobutylmagnesium bromide.\n\n(b) Chirality:\n   (i) 2-Bromopentane (Chiral carbon at C2). 1-Bromopentane is achiral.\n   (ii) 2-Bromobutane (Chiral carbon at C2). 1-Bromobutane is achiral.",
+        "structured_answer": "(a) Identification:\n1. 'A' (C₄H₉Br) + Na/Ether → 2,5-dimethylhexane (Wurtz reaction). The product 2,5-dimethylhexane is (CH₃)₂CH-CH₂-CH₂-CH(CH₃)₂. This implies 'A' is Isobutyl bromide [(CH₃)₂CH-CH₂Br].\n2. 'A' + Mg → 'B' (Grignard Reagent). 'B' is (CH₃)₂CH-CH₂MgBr.\n3. 'B' + H₂O → (CH₃)₂CH-CH₃ (2-methylpropane), which matches the question.\nConclusion: A = 1-Bromo-2-methylpropane (Isobutyl bromide), B = Isobutylmagnesium bromide.\n\n(b) Chirality:\n   (i) 2-Bromopentane (Chiral carbon at C2). 1-Bromopentane is achiral.\n   (ii) 2-Bromobutane (Chiral carbon at C2). 1-Bromobutane is achiral.",
         "stepwise_marking_scheme_breakdown": "3 marks for (a) (1 for logic, 1 for A structure, 1 for B structure).\n2 marks for (b) (1 each for correct selection).",
         "final_answer_boxed": "A=Isobutyl bromide"
       },
@@ -563,11 +563,11 @@
         "why_this_question_is_asked": "While technically Ether chapter, halides are precursors. *Correction*: This is strictly Ether chapter. Let's swap for a Halide specific AR.\n\n**Replacement AR:**\nAssertion (A): Phosphorus chlorides (tri and penta) are preferred over thionyl chloride for preparing alkyl chlorides.\nReason (R): Thionyl chloride gives gaseous byproducts.\n\nAnswer: (d) A is False, R is True. (Thionyl chloride is preferred, not P-chlorides, precisely BECAUSE of R).",
         "concept_tested_corrected": "Preparation Methods",
         "why_this_question_is_asked_corrected": "Best method selection.",
-        "common_student_mistake": "Marking (a) without reading 'preferred' carefully.",
+        "common_student_mistake": "Choosing (b). The peroxides named in the reason are exactly what makes old ether explosive, so the reason does explain the assertion.",
         "trap_zone": "Logic inversion."
       },
       "quiz_mode": {
-        "correct_option_if_mcq": "d",
+        "correct_option_if_mcq": "a",
         "options": {
           "a": "Both A and R are true and R is the correct explanation of A",
           "b": "Both A and R are true but R is not the correct explanation of A",
@@ -620,7 +620,7 @@
         "diagram_description_for_rendering": ""
       },
       "board_style_answer": {
-        "structured_answer": "The reaction is Iodoform test. Reagents are I₂ and NaOH.\nSo 'Y' is Iodine (I₂).\n'A' gives positive Iodoform test, so it must contain -CH(OH)CH₃ or -COCH₃ group.\nFormula C₈H₁₀O suggests an alcohol or ether. With Iodoform, likely a secondary alcohol attached to benzene? No, C8 is too small for 1-phenylethanol (C8H10O). Yes, 1-phenylethanol is C₈H₁₀O.\nStructure of A: C₆H₅-CH(OH)-CH₃.\nProduct: CHI₃ (Yellow ppt).\nAnswer: A = 1-Phenylethanol, Y = Iodine.",
+        "structured_answer": "The yellow precipitate with a characteristic smell is iodoform, CHI₃, so this is the iodoform test.\nNaOI is made from I₂ and NaOH, so Y is iodine (I₂).\nA positive iodoform test needs a CH₃CO- or CH₃CH(OH)- group.\nC₈H₁₀O has four degrees of unsaturation, which is exactly one benzene ring, so there is no C=O group.\nA is therefore 1-phenylethanol, C₆H₅-CH(OH)-CH₃.\nAnswer: A = 1-phenylethanol, Y = iodine.",
         "stepwise_marking_scheme_breakdown": "1 mark for identifying Y as Iodine.\n2 marks for identifying A as 1-Phenylethanol.",
         "final_answer_boxed": "A=1-Phenylethanol; Y=I₂"
       },
@@ -645,7 +645,7 @@
         "diagram_description_for_rendering": "[Image of DDT Structure]"
       },
       "board_style_answer": {
-        "structured_answer": "(i) Chloroform oxidizes in air/light to form poisonous Phosgene (COCl₂). Dark bottles prevent light entry.\nCHCl₃ + O₂ → COCl₂ + HCl\n(ii) p,p'-Dichlorodiphenyltrichloroethane. Structure: Two chlorobenzene rings attached to a central carbon which has a -CCl₃ group and an H.\n(iii) Non-biodegradable, bioaccumulation in food chain (fatty tissues), toxicity to aquatic life.",
+        "structured_answer": "(i) Chloroform oxidizes in air/light to form poisonous Phosgene (COCl₂). Dark bottles prevent light entry.\n2CHCl₃ + O₂ → 2COCl₂ + 2HCl\n(ii) p,p'-Dichlorodiphenyltrichloroethane. Structure: Two chlorobenzene rings attached to a central carbon which has a -CCl₃ group and an H.\n(iii) Non-biodegradable, bioaccumulation in food chain (fatty tissues), toxicity to aquatic life.",
         "stepwise_marking_scheme_breakdown": "1 mark for Phosgene reasoning.\n1 mark for Structure.\n1 mark for Environmental impact.",
         "final_answer_boxed": "Phosgene prevention"
       },

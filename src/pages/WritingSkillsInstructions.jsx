@@ -16,7 +16,7 @@ const WritingSkillsInstructions = () => {
     } = instructionsData;
 
     return (
-        <div className="min-h-screen bg-[#0c0a09] text-stone-200 font-sans selection:bg-purple-500/30">
+        <div className="min-h-screen bg-[#131210] text-stone-200 font-sans selection:bg-purple-500/30">
             {/* Header */}
             <header className="relative py-20 px-6 md:px-12 overflow-hidden border-b border-white/5">
                 <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,_var(--tw-gradient-stops))] from-purple-900/20 via-[#0c0a09] to-[#0c0a09]"></div>

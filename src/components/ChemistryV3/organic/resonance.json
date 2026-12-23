@@ -1,0 +1,199 @@
+{
+ "note": "Drawings the chapter file describes in words only. Same format as its mechanisms, so the engine checks them the same way.",
+ "RES01": {
+  "title": "Why the ring will not let chlorine go",
+  "steps": [
+   {
+    "reactant": "[Cl:7][C:1]1=[CH:2][CH:3]=[CH:4][CH:5]=[CH:6]1",
+    "arrows": [
+     {
+      "from": {
+       "lone_pair": 7
+      },
+      "to": {
+       "bond": [
+        7,
+        1
+       ]
+      }
+     },
+     {
+      "from": {
+       "bond": [
+        1,
+        2
+       ]
+      },
+      "to": {
+       "atom": 2
+      }
+     }
+    ],
+    "product": "[Cl+:7]=[C:1]1[CH-:2][CH:3]=[CH:4][CH:5]=[CH:6]1",
+    "say": "A lone pair on Cl slides into the C–Cl bond. The bond is now double, and the extra electrons sit on an ortho carbon."
+   },
+   {
+    "reactant": "[Cl+:7]=[C:1]1[CH-:2][CH:3]=[CH:4][CH:5]=[CH:6]1",
+    "arrows": [
+     {
+      "from": {
+       "lone_pair": 2
+      },
+      "to": {
+       "bond": [
+        2,
+        3
+       ]
+      }
+     },
+     {
+      "from": {
+       "bond": [
+        3,
+        4
+       ]
+      },
+      "to": {
+       "atom": 4
+      }
+     }
+    ],
+    "product": "[Cl+:7]=[C:1]1[CH:2]=[CH:3][CH-:4][CH:5]=[CH:6]1",
+    "say": "The negative charge moves on to the para carbon. The C–Cl bond stays double."
+   },
+   {
+    "reactant": "[Cl+:7]=[C:1]1[CH:2]=[CH:3][CH-:4][CH:5]=[CH:6]1",
+    "arrows": [
+     {
+      "from": {
+       "lone_pair": 4
+      },
+      "to": {
+       "bond": [
+        4,
+        5
+       ]
+      }
+     },
+     {
+      "from": {
+       "bond": [
+        5,
+        6
+       ]
+      },
+      "to": {
+       "atom": 6
+      }
+     }
+    ],
+    "product": "[Cl+:7]=[C:1]1[CH:2]=[CH:3][CH:4]=[CH:5][CH-:6]1",
+    "say": "Then to the other ortho carbon. The real molecule is a blend of all of these, so the C–Cl bond is always partly double, and only ortho and para carbons gain electrons."
+   }
+  ]
+ },
+ "RES02": {
+  "title": "Why a benzyl cation is so stable",
+  "steps": [
+   {
+    "reactant": "[CH2+:7][C:1]1=[CH:2][CH:3]=[CH:4][CH:5]=[CH:6]1",
+    "arrows": [
+     {
+      "from": {
+       "bond": [
+        1,
+        2
+       ]
+      },
+      "to": {
+       "bond": [
+        1,
+        7
+       ]
+      }
+     }
+    ],
+    "product": "[CH2:7]=[C:1]1[CH+:2][CH:3]=[CH:4][CH:5]=[CH:6]1",
+    "say": "The ring lends a pair of electrons to the empty carbon. The positive charge moves to an ortho carbon."
+   },
+   {
+    "reactant": "[CH2:7]=[C:1]1[CH+:2][CH:3]=[CH:4][CH:5]=[CH:6]1",
+    "arrows": [
+     {
+      "from": {
+       "bond": [
+        3,
+        4
+       ]
+      },
+      "to": {
+       "bond": [
+        2,
+        3
+       ]
+      }
+     }
+    ],
+    "product": "[CH2:7]=[C:1]1[CH:2]=[CH:3][CH+:4][CH:5]=[CH:6]1",
+    "say": "It moves on to the para carbon."
+   },
+   {
+    "reactant": "[CH2:7]=[C:1]1[CH:2]=[CH:3][CH+:4][CH:5]=[CH:6]1",
+    "arrows": [
+     {
+      "from": {
+       "bond": [
+        5,
+        6
+       ]
+      },
+      "to": {
+       "bond": [
+        4,
+        5
+       ]
+      }
+     }
+    ],
+    "product": "[CH2:7]=[C:1]1[CH:2]=[CH:3][CH:4]=[CH:5][CH+:6]1",
+    "say": "And to the other ortho carbon. A charge shared by four carbons is easy to form, so benzyl chloride loses Cl⁻ quickly even though it is a primary halide."
+   }
+  ]
+ },
+ "RES03": {
+  "title": "Why an allyl cation is so stable",
+  "steps": [
+   {
+    "reactant": "[CH2:1]=[CH:2][CH2+:3]",
+    "arrows": [
+     {
+      "from": {
+       "bond": [
+        1,
+        2
+       ]
+      },
+      "to": {
+       "bond": [
+        2,
+        3
+       ]
+      }
+     }
+    ],
+    "product": "[CH2+:1][CH:2]=[CH2:3]",
+    "say": "The double bond swings across and the positive charge jumps to the far carbon. Two carbons share it equally, so the cation forms easily."
+   }
+  ]
+ },
+ "molecules": {
+  "but1ene": {
+   "iupac_name": "but-1-ene",
+   "smiles": "CCC=C"
+  },
+  "mnitro": {
+   "iupac_name": "1-chloro-3-nitrobenzene",
+   "smiles": "Clc1cccc([N+](=O)[O-])c1"
+  }
+ }
+}

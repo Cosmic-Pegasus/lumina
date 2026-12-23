@@ -205,7 +205,7 @@ function ChapterMarksView() {
         <div
             className="min-h-screen relative overflow-hidden"
             style={{
-                background: 'linear-gradient(180deg, #050506 0%, #0a0a0e 40%, #050506 100%)',
+                background: '#131210',
                 fontFamily: "'Inter', system-ui, -apple-system, sans-serif",
             }}
         >

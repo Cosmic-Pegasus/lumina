@@ -1,142 +1,138 @@
-import { useState, useEffect } from 'react';
-import { useLocation } from 'react-router-dom';
-import { Search } from 'lucide-react';
-import BubbleMenu from './BubbleMenu';
+import { useEffect, useRef, useState } from 'react';
+import { Link, useLocation } from 'react-router-dom';
+import { Menu, Search, X } from 'lucide-react';
+import { LIVE_SUBJECTS } from '../data/catalogue';
+import './Navbar.css';
 
-/**
- * Floating BubbleMenu navigation shell for top-level pages & hubs.
- * Automatically steps aside inside full-screen study/practice studios
- * where dedicated Back/Steps bars occupy the viewport.
- */
-const Navbar = () => {
-  const location = useLocation();
-  const [menuOpen, setMenuOpen] = useState(false);
+// Study, practice and test screens bring their own header, so the site bar steps aside there
+const OWN_HEADER = [
+  /^\/lumina/,
+  /^\/physics\//,
+  /^\/subjects\/[^/]+\/chapters\/[^/]+\/(notes|practice|questions|graphs|derivations|revision)/,
+  /^\/subjects\/english\/unseen\/passage\//,
+  /^\/subjects\/english\/writing\/(?!instructions$)[^/]+/,
+  /^\/questions/,
+  /^\/mocks?(\/|$)/,
+];
 
-  const p = location.pathname;
+export default function Navbar() {
+  const { pathname } = useLocation();
+  const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const rootRef = useRef(null);
+  const toggleRef = useRef(null);
+  const hidden = OWN_HEADER.some((r) => r.test(pathname));
 
-  // Hide global nav inside focused full-screen lesson & practice studios
-  const isStudioRoute =
-    p.startsWith('/lumina') ||
-    p.startsWith('/physics/chapter-2') ||
-    p.startsWith('/physics/revision/ch2') ||
-    p.includes('/electrostatic-potential/notes') ||
-    /^\/subjects\/[^/]+\/chapters\/[^/]+\/(notes|practice)/.test(p) ||
-    /^\/subjects\/english\/unseen\/passage\//.test(p) ||
-    /^\/subjects\/english\/writing\/(?!instructions$)[^/]+(\/practice)?$/.test(p);
+  useEffect(() => setOpen(false), [pathname]);
 
   useEffect(() => {
-    document.body.style.overflow = menuOpen ? 'hidden' : '';
+    const onScroll = () => setScrolled(window.scrollY > 12);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, [pathname]);
+
+  useEffect(() => {
+    if (!open) return undefined;
+    const wide = window.matchMedia('(min-width: 820px)');
+    const onWide = () => wide.matches && setOpen(false);
+    const onKey = (e) => {
+      if (e.key !== 'Escape') return;
+      setOpen(false);
+      toggleRef.current?.focus();
+    };
+    document.body.style.overflow = 'hidden';
+    wide.addEventListener('change', onWide);
+    window.addEventListener('keydown', onKey);
     return () => {
       document.body.style.overflow = '';
+      wide.removeEventListener('change', onWide);
+      window.removeEventListener('keydown', onKey);
     };
-  }, [menuOpen]);
+  }, [open]);
 
-  if (isStudioRoute) {
-    return null;
-  }
+  if (hidden) return null;
 
-  const openSearch = () => {
+  const search = () => {
+    setOpen(false);
     window.dispatchEvent(new CustomEvent('open-search-modal'));
   };
 
-  const navItems = [
-    {
-      label: 'home',
-      href: '/',
-      ariaLabel: 'Home',
-      rotation: -6,
-      isActive: p === '/',
-      hoverStyles: { bgColor: '#dfa44d', textColor: '#17120b' },
-    },
-    {
-      label: 'english',
-      href: '/subjects/english/dashboard',
-      ariaLabel: 'English Hub',
-      rotation: 5,
-      isActive: p.startsWith('/subjects/english'),
-      hoverStyles: { bgColor: '#dfa44d', textColor: '#17120b' },
-    },
-    {
-      label: 'physics',
-      href: '/subjects/physics/chapters',
-      ariaLabel: 'Physics Chapters',
-      rotation: -4,
-      isActive: p.startsWith('/subjects/physics'),
-      hoverStyles: { bgColor: '#dfa44d', textColor: '#17120b' },
-    },
-    {
-      label: 'literature',
-      href: '/subjects/english/literature',
-      ariaLabel: 'Literature Chapters',
-      rotation: 4,
-      isActive: p.startsWith('/subjects/english/literature') || p.startsWith('/subjects/english/chapters'),
-      hoverStyles: { bgColor: '#dfa44d', textColor: '#17120b' },
-    },
-    {
-      label: 'writing',
-      href: '/subjects/english/writing',
-      ariaLabel: 'Writing Skills',
-      rotation: -5,
-      isActive: p.startsWith('/subjects/english/writing'),
-      hoverStyles: { bgColor: '#dfa44d', textColor: '#17120b' },
-    },
-    {
-      label: 'subjects',
-      href: '/subjects',
-      ariaLabel: 'Subjects',
-      rotation: -6,
-      isActive: p === '/subjects',
-      hoverStyles: { bgColor: '#dfa44d', textColor: '#17120b' },
-    },
-  ];
-
-  const logoNode = (
-    <span className="inline-flex items-center gap-2">
-      <span className="w-7 h-7 md:w-8 md:h-8 rounded-full bg-[#221f1b] border border-[#dfa44d]/45 flex items-center justify-center text-[#dfa44d] font-serif font-semibold text-sm">
-        L
-      </span>
-      <span
-        className="text-[15px] font-medium text-[#ece7dd] tracking-tight"
-        style={{ fontFamily: "'Lora', Georgia, serif" }}
-      >
-        Lumina
-      </span>
-    </span>
-  );
-
-  const searchBubble = (
-    <button
-      type="button"
-      onClick={openSearch}
-      className="bubble cursor-pointer text-[#a69e90] hover:text-[#ece7dd]"
-      aria-label="Open quick search"
-      title="Search (⌘K)"
-    >
-      <Search size={17} strokeWidth={1.7} />
-    </button>
-  );
+  const current = (match) => (pathname.startsWith(match) ? 'page' : undefined);
 
   return (
     <>
-      <BubbleMenu
-        logo={logoNode}
-        logoHref="/"
-        items={navItems}
-        rightActions={searchBubble}
-        onMenuClick={setMenuOpen}
-        menuAriaLabel="Toggle navigation menu"
-        menuBg="#1a1815"
-        menuContentColor="#ece7dd"
-        useFixedPosition={true}
-        animationEase="back.out(1.4)"
-        animationDuration={0.45}
-        staggerDelay={0.08}
-      />
+      <header
+        ref={rootRef}
+        className={`nv ${scrolled ? 'is-scrolled' : ''} ${open ? 'is-open' : ''}`}
+        onBlur={(e) => {
+          if (open && e.relatedTarget && !rootRef.current.contains(e.relatedTarget)) setOpen(false);
+        }}
+      >
+        <div className="nv-bar">
+          <Link to="/" className="nv-logo" aria-label="Lumina home">
+            <svg viewBox="0 0 28 24" width="26" height="22" aria-hidden="true">
+              <path d="M1 15.5 9.6 12" className="nv-ray" />
+              <path d="M14 2.5 23 20H5Z" className="nv-prism" />
+              <path d="M18.4 11 27 7.6" data-subject="english" />
+              <path d="M18.9 12.4 27 12.8" data-subject="physics" />
+              <path d="M19.5 14 27 18" data-subject="chemistry" />
+            </svg>
+            Lumina
+          </Link>
 
-      {/* Keep sub-pages clear of the top-left / top-right floating bubbles */}
-      {p !== '/' && <div className="h-[72px] bg-[#131210]" aria-hidden="true" />}
+          <nav className="nv-links" aria-label="Subjects">
+            {LIVE_SUBJECTS.map((s) => (
+              <Link key={s.id} to={s.to} data-subject={s.id} aria-current={current(s.match)}>
+                {s.name}
+              </Link>
+            ))}
+            <Link to="/subjects" aria-current={pathname === '/subjects' ? 'page' : undefined}>
+              All subjects
+            </Link>
+          </nav>
+
+          <div className="nv-actions">
+            <button type="button" className="nv-search" onClick={search} aria-label="Search chapters">
+              <Search size={16} strokeWidth={1.8} />
+              <span>Search</span>
+              <kbd>Ctrl K</kbd>
+            </button>
+            <button
+              ref={toggleRef}
+              type="button"
+              className="nv-toggle"
+              onClick={() => setOpen((v) => !v)}
+              aria-expanded={open}
+              aria-controls="site-menu"
+              aria-label={open ? 'Close menu' : 'Open menu'}
+            >
+              {open ? <X size={20} strokeWidth={1.8} /> : <Menu size={20} strokeWidth={1.8} />}
+            </button>
+          </div>
+        </div>
+
+        {open && (
+          <nav id="site-menu" className="nv-menu" aria-label="Site menu" data-lenis-prevent>
+            {LIVE_SUBJECTS.map((s) => (
+              <Link key={s.id} to={s.to} className="nv-big" data-subject={s.id} aria-current={current(s.match)}>
+                {s.name}
+                <span>{s.short}</span>
+              </Link>
+            ))}
+            <div className="nv-small">
+              <Link to="/">Home</Link>
+              <Link to="/subjects">All subjects</Link>
+              <Link to="/subjects/english/literature">Literature</Link>
+              <Link to="/subjects/english/writing">Writing skills</Link>
+              <Link to="/creator">About the creator</Link>
+            </div>
+          </nav>
+        )}
+      </header>
+
+      {/* The homepage draws its light right up to the top edge; every other page starts below the bar */}
+      {pathname !== '/' && <div className={`nv-space ${pathname === '/creator' ? 'is-black' : ''}`} aria-hidden="true" />}
     </>
   );
-};
-
-export default Navbar;
+}
