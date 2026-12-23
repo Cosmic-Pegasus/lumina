@@ -51,7 +51,7 @@ function drawing(text) {
 
 function Item({ q, fix }) {
   const [picked, setPicked] = useState(false);
-  const pickable = Boolean(q.options);
+  const pickable = Object.keys(q.options || {}).length > 0; // some files write an empty object, some null
   const options = useMemo(() => {
     const list = Object.entries(q.options || {}).map(([id, text]) => ({ id, text: inline(text) }));
     return q.type === 'mcq' ? shuffled(list, q.id) : list;
