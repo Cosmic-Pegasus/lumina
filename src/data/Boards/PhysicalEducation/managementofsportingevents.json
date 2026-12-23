@@ -1,338 +1,2069 @@
-[
-    {
-        "study_card_id": "LUMINA-PE-UNIT1-MGT_SPORTING_EVENTS-0001",
-        "qa_status": "pending_review",
-        "generation_notes": "First batch generating unit_foundation. NCERT title is 'Planning in Sports' but the syllabus references it as 'Management of Sporting Events'; both are included for clarity. Weightage and 70-mark limit confirmed via forensic report and syllabus verification.",
-        "batch_label": "1. unit_foundation",
-        "more_batches_remaining": true,
-        "unit_foundation": {
-            "unit_number": 1,
-            "unit_title": "Planning in Sports (Management of Sporting Events)",
-            "marks_weightage_formula": "05 + 04b*",
-            "marks_weightage_total": 9,
-            "syllabus_currency": {
-                "status": "confirmed_current",
-                "note": "All topics and sub-topics within Unit 1 remain fully prescribed for the upcoming examination cycle."
+[{
+  "schema_version": "3.0-pe",
+  "meta": {
+    "unit_id": "PE12-U01",
+    "unit_title": "Management of Sporting Events",
+    "cbse_weightage": "5 + 4b* (~8-10 Marks)",
+    "syllabus_year": "2026-27",
+    "exam_priority": "HIGH_ROI"
+  },
+  "registries": {
+    "keywords": [
+      {
+        "id": "KW01",
+        "term": "Planning",
+        "plain_meaning": "First function; decides future course of action, goals, and methods beforehand.",
+        "examiner_trigger": "foremost/basic function, future course, conflict-free"
+      },
+      {
+        "id": "KW02",
+        "term": "Organising",
+        "plain_meaning": "Next step after planning; executes plan by allocating resources, jobs, and org chart.",
+        "examiner_trigger": "next step after planning, distributing resources, org chart"
+      },
+      {
+        "id": "KW03",
+        "term": "Staffing",
+        "plain_meaning": "Recruiting, selecting, orienting, and training qualified people for specific event roles.",
+        "examiner_trigger": "recruitment, selection, proper talent, orientation"
+      },
+      {
+        "id": "KW04",
+        "term": "Directing",
+        "plain_meaning": "Leadership function of guiding, instructing, supervising, and motivating staff on tasks.",
+        "examiner_trigger": "guiding, inspiring, instructing, who/what/when, supervision"
+      },
+      {
+        "id": "KW05",
+        "term": "Controlling",
+        "plain_meaning": "Setting performance standards, measuring actual output, and fixing irregularities.",
+        "examiner_trigger": "monitor success, standards vs actual, irregularities"
+      },
+      {
+        "id": "KW06",
+        "term": "Three Levels of Management",
+        "plain_meaning": "Top (policies), Middle (execute policies), Lower (implement orders on ground).",
+        "examiner_trigger": "Principal/Director, HOD/PE teacher, administrators"
+      },
+      {
+        "id": "KW07",
+        "term": "Technical Committee",
+        "plain_meaning": "Handles match rules, fixtures, field layout/maintenance, officials, jury, and merit list.",
+        "examiner_trigger": "officials/referees, fixtures, field maintenance, equipment requisition"
+      },
+      {
+        "id": "KW08",
+        "term": "Logistics Committee",
+        "plain_meaning": "Manages venue ops: transport, lodging, refreshments, ceremonies, medical/first-aid, medals.",
+        "examiner_trigger": "refreshments, boarding & lodging, injured player, ceremonies"
+      },
+      {
+        "id": "KW09",
+        "term": "Finance Committee",
+        "plain_meaning": "Backbone of event; prepares budget, buys equipment, tracks cashflow, pays officials, settles bills.",
+        "examiner_trigger": "purchase of equipment, budget, inflow/outflow, financial report"
+      },
+      {
+        "id": "KW10",
+        "term": "Marketing Committee",
+        "plain_meaning": "Generates publicity and cash/kind sponsors via press releases, media liaison, MoUs, telecast.",
+        "examiner_trigger": "print/social media, press release, publicity, telecast"
+      },
+      {
+        "id": "KW11",
+        "term": "Tournament",
+        "plain_meaning": "Series of matches played among teams or players to decide a winner and rank skills.",
+        "examiner_trigger": "series of matches, determine winner"
+      },
+      {
+        "id": "KW12",
+        "term": "Knock-Out (Elimination) Tournament",
+        "plain_meaning": "Lose one match and exit immediately; fast, economical, high-intensity, risks early upset.",
+        "examiner_trigger": "eliminated after loss, saves cost and time, intensive"
+      },
+      {
+        "id": "KW13",
+        "term": "League (Round Robin) Tournament",
+        "plain_meaning": "Every team plays every other team; gives true winner and full ranking, costly and slow.",
+        "examiner_trigger": "equal chance, true winner, best team, points table"
+      },
+      {
+        "id": "KW14",
+        "term": "Combination Tournament",
+        "plain_meaning": "Mixes Knock-Out and League (e.g., League-cum-Knockout) for huge multi-zone events like FIFA.",
+        "examiner_trigger": "large participants, different zones, FIFA World Cup"
+      },
+      {
+        "id": "KW15",
+        "term": "Fixture",
+        "plain_meaning": "Systematic match schedule listing who plays whom, venue, date, and time.",
+        "examiner_trigger": "who plays whom, heats/ties, unbiased draw"
+      },
+      {
+        "id": "KW16",
+        "term": "Bye",
+        "plain_meaning": "Privilege letting a team skip Round 1 when team count is not a power of 2.",
+        "examiner_trigger": "skip first round, no opponent, uneven teams, power of 2"
+      },
+      {
+        "id": "KW17",
+        "term": "Seeding",
+        "plain_meaning": "Placing top-ranked teams apart so strong teams do not clash in early rounds.",
+        "examiner_trigger": "ranking/previous winners, avoid early elimination, separate halves"
+      },
+      {
+        "id": "KW18",
+        "term": "Cyclic Method",
+        "plain_meaning": "League fixture rotating teams clockwise while fixing Team 1 (even) or Bye (odd).",
+        "examiner_trigger": "clockwise rotation, one team fixed, rounds with Bye"
+      },
+      {
+        "id": "KW19",
+        "term": "Staircase Method",
+        "plain_meaning": "League fixture pairing Team 1 vs all, then 2 vs rest like descending stairs.",
+        "examiner_trigger": "step-like layout, no bye needed, hard to read rounds"
+      },
+      {
+        "id": "KW20",
+        "term": "Tabular Method",
+        "plain_meaning": "Square grid with diagonal line; round numbers filled in upper triangle above diagonal.",
+        "examiner_trigger": "square grid, diagonal line, (N+1)^2 or (N+2)^2"
+      },
+      {
+        "id": "KW21",
+        "term": "British & American Methods",
+        "plain_meaning": "League tie-breaker percentages using points ratio (British) or win ratio (American).",
+        "examiner_trigger": "tie-breaker, points obtained / possible, wins / played"
+      },
+      {
+        "id": "KW22",
+        "term": "Intramural",
+        "plain_meaning": "Within the walls; inter-house or class competition inside one school for mass participation.",
+        "examiner_trigger": "within walls, mass participation, recreation, selection base"
+      },
+      {
+        "id": "KW23",
+        "term": "Extramural",
+        "plain_meaning": "Outside the walls; inter-school or state competition for peak performance and sports careers.",
+        "examiner_trigger": "outside walls, high performance, inter-institution, career in sports"
+      },
+      {
+        "id": "KW24",
+        "term": "Community Sports",
+        "plain_meaning": "Low-threshold, society-wide fitness and sport events open to all ages, often volunteer-run.",
+        "examiner_trigger": "society-based, low-threshold, all ages, community volunteers"
+      },
+      {
+        "id": "KW25",
+        "term": "Community Sports Benefits (HSPE)",
+        "plain_meaning": "Four pillars: Health, Social cohesion, Psychological self-esteem, and Economic lower medical bills.",
+        "examiner_trigger": "4 benefits, health/social/psychological/economic"
+      },
+      {
+        "id": "KW26",
+        "term": "Sports Day",
+        "plain_meaning": "Annual community or school showcase of youth athletic prowess and stakeholder engagement.",
+        "examiner_trigger": "showcase abilities and prowess, National Sports Day 29 Aug"
+      },
+      {
+        "id": "KW27",
+        "term": "Health Run",
+        "plain_meaning": "Non-competitive mass run with no age bar to spread health awareness or charity.",
+        "examiner_trigger": "no age bar, not to win, health awareness/NGO"
+      },
+      {
+        "id": "KW28",
+        "term": "Run for Fun",
+        "plain_meaning": "Friendly, joyful races (sack, lemon-spoon, parent-child) promoting fitness and fundraising.",
+        "examiner_trigger": "friendly races, lemon & spoon / sack race, stay fit"
+      },
+      {
+        "id": "KW29",
+        "term": "Run for Specific Cause",
+        "plain_meaning": "Awareness or charity run targeting a definite social issue like cancer, AIDS, or cleanliness.",
+        "examiner_trigger": "definite social cause, cancer/AIDS/green environment"
+      },
+      {
+        "id": "KW30",
+        "term": "Run for Unity",
+        "plain_meaning": "Mass run fostering national integration, brotherhood, and harmony across religions and communities.",
+        "examiner_trigger": "brotherhood, integrity, togetherness, harmony"
+      }
+    ],
+    "formulas": [
+      {
+        "id": "F01",
+        "name": "Knock-Out Total Matches",
+        "expression": "Total Matches = N - 1",
+        "variables": {
+          "N": "Total participating teams (excludes 3rd-place match)"
+        },
+        "quick_example": "For N = 19, Matches = 19 - 1 = 18 matches"
+      },
+      {
+        "id": "F02",
+        "name": "Knock-Out Half Split (Teams)",
+        "expression": "Even N: UH = LH = N/2 | Odd N: UH = (N+1)/2, LH = (N-1)/2",
+        "variables": {
+          "N": "Total teams",
+          "UH": "Upper Half teams (gets +1 when N is odd)",
+          "LH": "Lower Half teams"
+        },
+        "quick_example": "For N = 11 (odd), UH = (11+1)/2 = 6 teams, LH = (11-1)/2 = 5 teams"
+      },
+      {
+        "id": "F03",
+        "name": "Knock-Out Total Byes (N_B)",
+        "expression": "N_B = 2^k - N",
+        "variables": {
+          "2^k": "Next power of 2 >= N (2, 4, 8, 16, 32, 64)",
+          "N": "Total teams (N_B = 0 if N is already a power of 2)"
+        },
+        "quick_example": "N = 11 -> 16 - 11 = 5 Byes | N = 48 -> 64 - 48 = 16 Byes"
+      },
+      {
+        "id": "F04",
+        "name": "Knock-Out Half Split (Byes)",
+        "expression": "Even N_B: UH_B = LH_B = N_B/2 | Odd N_B: UH_B = (N_B-1)/2, LH_B = (N_B+1)/2",
+        "variables": {
+          "N_B": "Total Byes",
+          "UH_B": "Byes in Upper Half",
+          "LH_B": "Byes in Lower Half (gets +1 when N_B is odd because B1 starts in LH)"
+        },
+        "quick_example": "For N_B = 5 (odd), UH_B = (5-1)/2 = 2 Byes, LH_B = (5+1)/2 = 3 Byes"
+      },
+      {
+        "id": "F05",
+        "name": "Knock-Out Total Rounds",
+        "expression": "Total Rounds = k (where 2^k >= N)",
+        "variables": {
+          "k": "Power/exponent of the next highest power of 2"
+        },
+        "quick_example": "N = 15 -> 2^4 = 16 -> 4 Rounds | N = 25 -> 2^5 = 32 -> 5 Rounds"
+      },
+      {
+        "id": "F06",
+        "name": "Knock-Out Round-1 Matches & Non-Bye Teams",
+        "expression": "Non-Bye Teams = N - N_B | R1 Matches = (N - N_B) / 2",
+        "variables": {
+          "N": "Total teams",
+          "N_B": "Total Byes"
+        },
+        "quick_example": "N = 11, N_B = 5 -> Non-Bye = 6 teams -> R1 Matches = 6/2 = 3"
+      },
+      {
+        "id": "F07",
+        "name": "League Total Matches",
+        "expression": "Single League = N(N-1)/2 | Double League = N(N-1)",
+        "variables": {
+          "N": "Total participating teams"
+        },
+        "quick_example": "N = 7: Single League = (7x6)/2 = 21 matches | Double = 42 matches"
+      },
+      {
+        "id": "F08",
+        "name": "League Total Rounds (Cyclic & Tabular)",
+        "expression": "Even N: Rounds = N - 1 | Odd N: Rounds = N",
+        "variables": {
+          "N": "Total teams (Even: N/2 matches/rd, 0 Byes | Odd: (N-1)/2 matches/rd + 1 Bye)"
+        },
+        "quick_example": "N = 6 -> 5 rounds (3 matches/rd) | N = 7 -> 7 rounds (3 matches + 1 Bye/rd)"
+      },
+      {
+        "id": "F09",
+        "name": "Tabular Method Grid Squares",
+        "expression": "Even N: (N+1)^2 | Odd N: (N+2)^2",
+        "variables": {
+          "N": "Total teams (+1 for labels; extra +1 for Bye row/col when N is odd)"
+        },
+        "quick_example": "N = 8 (even) -> 9x9 = 81 squares | N = 5 (odd) -> 7x7 = 49 squares"
+      },
+      {
+        "id": "F10",
+        "name": "League Winner & Tie-Breaker Percentages",
+        "expression": "British = (Points Obtained / Total Possible Points) x 100 | American = (Matches Won / Matches Played) x 100",
+        "variables": {
+          "Points": "Standard: Win = 2, Draw = 1, Loss = 0 (textbook p.20 example uses 5/3/0)"
+        },
+        "quick_example": "14/20 pts -> British = 70% | 4 wins in 5 matches -> American = 80%"
+      }
+    ],
+    "visuals": [
+      {
+        "id": "VIS01",
+        "component": "protocol_flow",
+        "title": "5 Functions of Sports Events Management (P-O-S-D-C Flow)",
+        "exam_use": "CONCEPT_SCAN",
+        "spec": {
+          "layout": "HIERARCHY",
+          "variant": "LINEAR_CHAIN",
+          "direction": "LEFT_TO_RIGHT",
+          "title": "P-O-S-D-C Management Cycle",
+          "tiers": [
+            {
+              "phase": "1. Planning",
+              "kw_ref": "KW01",
+              "committees": ["First step: sets goals, methods & conflict-free future layout"]
             },
-            "key_definitions": [
-                {
-                    "term": "Planning",
-                    "precise_board_definition": "Planning is the process of deciding in advance what is to be done, Who is to do it, How it is to be done and When it is to be done.",
-                    "plain_english_translation": "Thinking ahead and making a step-by-step map of what needs to be done before the event starts.",
-                    "source_tag": "SOURCED"
-                },
-                {
-                    "term": "Organising",
-                    "precise_board_definition": "This includes distributing resources and organizing personnel in order to achieve the goals established in the planning function.",
-                    "plain_english_translation": "Gathering all the required items, places, and services (like buses, food, and fields) together.",
-                    "source_tag": "SOURCED"
-                },
-                {
-                    "term": "Tournament",
-                    "precise_board_definition": "Tournament is a series of games or matches played among players or teams to determine the winner.",
-                    "plain_english_translation": "A large competition where many teams play against each other until only one champion is left.",
-                    "source_tag": "SOURCED"
-                },
-                {
-                    "term": "Fixture",
-                    "precise_board_definition": "Fixture is a process of arrangement the team in systematic order in various groups for competitive fights for physical activity.",
-                    "plain_english_translation": "The official timetable or bracket showing who plays whom and when.",
-                    "source_tag": "SOURCED"
-                },
-                {
-                    "term": "Bye",
-                    "precise_board_definition": "Bye means a team is not required to participate in the primary round due to allotment of draws.",
-                    "plain_english_translation": "A free pass that lets a team skip the first round and go straight to the second round to balance the mathematical bracket.",
-                    "source_tag": "SOURCED"
-                },
-                {
-                    "term": "Seeding",
-                    "precise_board_definition": "Seeding is a process in which teams will be placed in such a manner that good teams that have a ranking or previous year's position etc. do not meet another team at an early stage of the tournament.",
-                    "plain_english_translation": "Separating the best teams in the bracket so they only meet in the semi-finals or finals.",
-                    "source_tag": "SOURCED"
-                },
-                {
-                    "term": "Intramural",
-                    "precise_board_definition": "A tournament conducted within the walls of a single institution/school/community.",
-                    "plain_english_translation": "Sports competitions where students from the same school play against each other, like inter-house matches.",
-                    "source_tag": "SOURCED"
-                },
-                {
-                    "term": "Extramural",
-                    "precise_board_definition": "Tournaments conducted outside or beyond the walls of the organising unit that may be a school/college/institution.",
-                    "plain_english_translation": "Competitions where a school team travels to play against teams from other schools.",
-                    "source_tag": "SOURCED"
-                }
-            ]
+            {
+              "phase": "2. Organising",
+              "kw_ref": "KW02",
+              "committees": ["Next step: allocates resources, jobs & builds org chart"]
+            },
+            {
+              "phase": "3. Staffing",
+              "kw_ref": "KW03",
+              "committees": ["Recruits, selects, orients & trains qualified staff"]
+            },
+            {
+              "phase": "4. Directing",
+              "kw_ref": "KW04",
+              "committees": ["Guides, instructs, supervises & motivates team"]
+            },
+            {
+              "phase": "5. Controlling",
+              "kw_ref": "KW05",
+              "committees": ["Checks standards vs actual output & fixes irregularities"]
+            }
+          ],
+          "feedback_edge": {
+            "from": "5. Controlling",
+            "to": "1. Planning",
+            "label": "Corrective Loop"
+          }
         }
+      },
+      {
+        "id": "VIS02",
+        "component": "protocol_flow",
+        "title": "3-Tier Committee Hierarchy (Intramural vs Extramural)",
+        "exam_use": "CONCEPT_SCAN",
+        "spec": {
+          "layout": "HIERARCHY",
+          "variant": "DUAL_TREE",
+          "title": "Management Levels & 4 Official Committees",
+          "tiers": [
+            {
+              "phase": "Intramural (Within School)",
+              "committees": [
+                "Top: Principal (Chairperson)",
+                "Middle: PE Teacher (Convener)",
+                "Lower: School Teachers (Members)",
+                "Student Rep: Head Boy/Girl (Sports Sec.)"
+              ]
+            },
+            {
+              "phase": "Extramural (State / Zonal)",
+              "committees": [
+                "Top: State Sports Director (Chairperson)",
+                "Middle: Dy./Asst. Director (Convener)",
+                "Lower: PE Teachers of Schools (Members)"
+              ]
+            },
+            {
+              "phase": "Organising Committee (4 Official Branches)",
+              "committees": [
+                "Technical (KW07)",
+                "Logistics (KW08)",
+                "Finance (KW09)",
+                "Marketing (KW10)"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "VIS03",
+        "component": "matrix_grid",
+        "title": "4 Committees Pre / During / Post Ownership Matrix",
+        "exam_use": "CONCEPT_SCAN",
+        "spec": {
+          "mode": "CONTRAST_TABLE",
+          "columns": ["Committee", "Pre-Event", "During Event", "Post-Event"],
+          "rows": [
+            {
+              "label": "Technical (KW07)",
+              "highlight": true,
+              "cells": [
+                "Equipment requisition; confirm officials; fixtures & rules; field layout",
+                "Conduct matches; jury presence; collect scoresheets; merit list",
+                "Field maintenance & cleaning; return equipment to store"
+              ]
+            },
+            {
+              "label": "Logistics (KW08)",
+              "highlight": true,
+              "cells": [
+                "Stationery/chairs/medals req; invites; boarding/lodging; first-aid kit; volunteers",
+                "Opening/Closing ceremonies; registration; refreshments; injury care; transport; medals",
+                "Supervise venue cleaning; return items to places"
+              ]
+            },
+            {
+              "label": "Finance (KW09)",
+              "highlight": true,
+              "cells": [
+                "Prepare budget; PURCHASE equipment & medals; finalize sponsor MoU",
+                "Track cash inflow/outflow; pay officials' remuneration",
+                "Settle all bills & accounts; prepare final financial report"
+              ]
+            },
+            {
+              "label": "Marketing (KW10)",
+              "highlight": false,
+              "cells": [
+                "Publicity & sponsorship strategy; sponsor meetings; draft MoUs",
+                "Press releases; print/social media liaison; fulfill MoUs; telecast",
+                "Post-event press release; arrange re-telecast"
+              ]
+            }
+          ],
+          "footer_takeaway": "3 Top Traps: Finance PURCHASES equipment | Logistics handles FIRST-AID/INJURY | Technical handles POST-EVENT field maintenance."
+        }
+      },
+      {
+        "id": "VIS04",
+        "component": "fixture_bracket",
+        "title": "Knock-Out Bracket: 11 Teams (5 Byes — Textbook & 2025 Q31)",
+        "exam_use": "DRAW_IN_EXAM",
+        "spec": {
+          "mode": "KNOCKOUT",
+          "teams": 11,
+          "matches": 10,
+          "rounds_count": 4,
+          "upper_half": 6,
+          "lower_half": 5,
+          "byes": [
+            { "team": 11, "order": 1, "zone": "LH-Last" },
+            { "team": 1, "order": 2, "zone": "UH-First" },
+            { "team": 7, "order": 3, "zone": "LH-First" },
+            { "team": 6, "order": 4, "zone": "UH-Last" },
+            { "team": 10, "order": 5, "zone": "LH-2ndLast" }
+          ],
+          "non_bye_teams": [2, 3, 4, 5, 8, 9],
+          "seeded_teams": [],
+          "rounds": [
+            {
+              "round": 1,
+              "label": "Round 1",
+              "matches": [
+                ["T2", "T3", "Winner: T2 (M1)"],
+                ["T4", "T5", "Winner: T4 (M2)"],
+                ["T8", "T9", "Winner: T9 (M3)"]
+              ]
+            },
+            {
+              "round": 2,
+              "label": "Round 2 (QF)",
+              "matches": [
+                ["T1 (B2)", "T2", "Winner: T1 (M4)"],
+                ["T4", "T6 (B4)", "Winner: T6 (M5)"],
+                ["T7 (B3)", "T9", "Winner: T7 (M6)"],
+                ["T10 (B5)", "T11 (B1)", "Winner: T10 (M7)"]
+              ]
+            },
+            {
+              "round": 3,
+              "label": "Round 3 (SF)",
+              "matches": [
+                ["T1", "T6", "Winner: T6 (M8)"],
+                ["T7", "T10", "Winner: T7 (M9)"]
+              ]
+            },
+            {
+              "round": 4,
+              "label": "Round 4 (Final)",
+              "matches": [
+                ["T6", "T7", "Champion: T7 (M10)"]
+              ]
+            }
+          ],
+          "callout": "2025 Q31 Check: Non-bye teams = 6 | Match 7 = Team 10 vs Team 11"
+        }
+      },
+      {
+        "id": "VIS05",
+        "component": "fixture_bracket",
+        "title": "Knock-Out Bracket: 15 Teams (1 Bye — 2024 Q33) & 4-Seed Slot Map",
+        "exam_use": "PICTURE_ID_MCQ",
+        "spec": {
+          "mode": "KNOCKOUT",
+          "teams": 15,
+          "matches": 14,
+          "rounds_count": 4,
+          "upper_half": 8,
+          "lower_half": 7,
+          "byes": [
+            { "team": 15, "order": 1, "zone": "LH-Last" }
+          ],
+          "seeded_teams": [
+            { "team": 1, "seed": "Seed 1 (Slot B2)" },
+            { "team": 8, "seed": "Seed 4 (Slot B4)" },
+            { "team": 9, "seed": "Seed 3 (Slot B3)" },
+            { "team": 15, "seed": "Seed 2 (Slot B1)" }
+          ],
+          "rounds": [
+            {
+              "round": 1,
+              "label": "Round 1",
+              "matches": [
+                ["T1", "T2"],
+                ["T3", "T4"],
+                ["T5", "T6"],
+                ["T7", "T8"],
+                ["T9", "T10"],
+                ["T11", "T12"],
+                ["T13", "T14"]
+              ]
+            },
+            {
+              "round": 2,
+              "label": "Round 2 (QF)",
+              "matches": [
+                ["W1/2", "W3/4"],
+                ["W5/6", "W7/8"],
+                ["W9/10", "W11/12"],
+                ["W13/14", "T15 (B1)"]
+              ]
+            },
+            {
+              "round": 3,
+              "label": "Round 3 (SF)",
+              "matches": [
+                ["QF1 Winner", "QF2 Winner"],
+                ["QF3 Winner", "QF4 Winner"]
+              ]
+            },
+            {
+              "round": 4,
+              "label": "Round 4 (Final)",
+              "matches": [
+                ["SF1 Winner", "SF2 Winner"]
+              ]
+            }
+          ],
+          "callout": "2024 Q33 Trap: Team 15 skips Round 1 and plays only 3 matches (least) to win; all others play 4."
+        }
+      },
+      {
+        "id": "VIS06",
+        "component": "fixture_bracket",
+        "title": "League Fixture: Cyclic Method (Even N=6 & Odd N=7 — 2026 Q31)",
+        "exam_use": "DRAW_IN_EXAM",
+        "spec": {
+          "mode": "CYCLIC",
+          "panels": [
+            {
+              "label": "Even N = 6 (5 Rounds, 15 Matches)",
+              "teams": 6,
+              "rounds_count": 5,
+              "matches": 15,
+              "fixed_team": "1 (top-right)",
+              "rotation": "CLOCKWISE",
+              "rounds": [
+                [["6", "1"], ["5", "2"], ["4", "3"]],
+                [["5", "1"], ["4", "6"], ["3", "2"]],
+                [["4", "1"], ["3", "5"], ["2", "6"]],
+                [["3", "1"], ["2", "4"], ["6", "5"]],
+                [["2", "1"], ["6", "3"], ["5", "4"]]
+              ]
+            },
+            {
+              "label": "Odd N = 7 (7 Rounds, 21 Matches)",
+              "teams": 7,
+              "rounds_count": 7,
+              "matches": 21,
+              "fixed_team": "Bye (top-right)",
+              "rotation": "CLOCKWISE",
+              "rounds": [
+                [["7", "Bye"], ["6", "1"], ["5", "2"], ["4", "3"]],
+                [["6", "Bye"], ["5", "7"], ["4", "1"], ["3", "2"]],
+                [["5", "Bye"], ["4", "6"], ["3", "7"], ["2", "1"]],
+                [["4", "Bye"], ["3", "5"], ["2", "6"], ["1", "7"]],
+                [["3", "Bye"], ["2", "4"], ["1", "5"], ["7", "6"]],
+                [["2", "Bye"], ["1", "3"], ["7", "4"], ["6", "5"]],
+                [["1", "Bye"], ["7", "2"], ["6", "3"], ["5", "4"]]
+              ]
+            }
+          ],
+          "callout": "2026 Q31 Recovery: Given R3/R4, reverse-rotate to R1 (4 vs 3) and forward-rotate to R6 (2-Bye)."
+        }
+      }
+    ]
+  }
+},
+{
+  "registries_visuals_part_2": [
+    {
+      "id": "VIS07",
+      "component": "fixture_bracket",
+      "title": "League Fixture: Staircase Method (N=8 — 2023 Q31)",
+      "exam_use": "PICTURE_ID_MCQ",
+      "spec": {
+        "mode": "STAIRCASE",
+        "teams": 8,
+        "matches": 28,
+        "byes": 0,
+        "note": "Staircase never uses Byes even when N is odd.",
+        "columns": [
+          { "step": 1, "pairings": ["1-2", "1-3", "1-4", "1-5", "1-6", "1-7", "1-8"] },
+          { "step": 2, "pairings": ["2-3", "2-4", "2-5", "2-6", "2-7", "2-8"] },
+          { "step": 3, "pairings": ["3-4", "3-5", "3-6", "3-7", "3-8"] },
+          { "step": 4, "pairings": ["4-5", "4-6", "4-7", "4-8"] },
+          { "step": 5, "pairings": ["5-6", "5-7", "5-8"] },
+          { "step": 6, "pairings": ["6-7", "6-8"] },
+          { "step": 7, "pairings": ["7-8"] }
+        ],
+        "visual_spot_cue": "Descending stair columns starting 1-2 at top-left; zero Bye labels."
+      }
     },
     {
-        "study_card_id": "LUMINA-PE-UNIT1-MGT_SPORTING_EVENTS-0001",
-        "batch_label": "2. classification_and_lists & applied_concepts_and_formulas",
-        "more_batches_remaining": true,
-        "classification_and_lists": [
-            {
-                "list_name": "Chronological Functions of Sports Event Management",
-                "items": [
-                    "Planning (Setting the goals and course of action in advance)",
-                    "Organising (Distributing resources and arranging physical requirements)",
-                    "Staffing (Identifying and appointing the proper talent to specific roles)",
-                    "Directing (Supervising, guiding, and motivating personnel)",
-                    "Controlling (Establishing standards, measuring actual performance, and fixing irregularities)"
-                ],
-                "item_count_required": 5,
-                "source_tag": "SOURCED"
-            },
-            {
-                "list_name": "Core Committees in an Organising Committee",
-                "items": [
-                    "Technical Committee",
-                    "Finance Committee",
-                    "Marketing Committee",
-                    "Logistics Committee"
-                ],
-                "item_count_required": 4,
-                "source_tag": "SOURCED"
-            },
-            {
-                "list_name": "Classification of Tournaments",
-                "items": [
-                    "Knock-Out Tournament",
-                    "League or Round Robin Tournament",
-                    "Combination Tournament"
-                ],
-                "item_count_required": 3,
-                "source_tag": "SOURCED"
-            },
-            {
-                "list_name": "Specific Sports Programmes (Community Sports)",
-                "items": [
-                    "Sports Day",
-                    "Health Run",
-                    "Run for Fun",
-                    "Run for Specific Cause",
-                    "Run for Unity"
-                ],
-                "item_count_required": 5,
-                "source_tag": "SOURCED"
-            },
-            {
-                "list_name": "Objectives of Intramural Tournaments",
-                "items": [
-                    "To encourage mass participation in sports in an institution",
-                    "To focus on all-round development of children",
-                    "To develop values like fair play, respect, and friendship through sports",
-                    "To provide first opportunity to compete in a controlled environment",
-                    "To focus on fitness, wellness, and health aspects of children"
-                ],
-                "item_count_required": 5,
-                "source_tag": "SOURCED"
-            },
-            {
-                "list_name": "Objectives of Extramural Tournaments",
-                "items": [
-                    "To achieve high performance at the highest level of the tournament",
-                    "To develop the feeling of integration with other institutions",
-                    "To provide opportunities for choosing a career in sports",
-                    "To promote social, cultural, and economic development through sports"
-                ],
-                "item_count_required": 4,
-                "source_tag": "SOURCED"
-            }
+      "id": "VIS08",
+      "component": "fixture_bracket",
+      "title": "League Fixture: Tabular Method (N=6 Even & N=5 Odd — 2026-27 Supplement)",
+      "exam_use": "DRAW_IN_EXAM",
+      "spec": {
+        "mode": "TABULAR",
+        "grid_size": "7x7 (49 squares)",
+        "diagonal_split": true,
+        "fill_region": "UPPER_RIGHT_TRIANGLE",
+        "even_N6_labels": ["A", "B", "C", "D", "E", "F"],
+        "odd_N5_labels": ["A", "B", "C", "D", "E", "Bye"],
+        "upper_triangle_rounds": [
+          { "row": "A", "cells": { "B": 1, "C": 2, "D": 3, "E": 4, "F_or_Bye": 5 } },
+          { "row": "B", "cells": { "C": 3, "D": 4, "E": 5, "F_or_Bye": 2 } },
+          { "row": "C", "cells": { "D": 5, "E": 1, "F_or_Bye": 4 } },
+          { "row": "D", "cells": { "E": 2, "F_or_Bye": 1 } },
+          { "row": "E", "cells": { "F_or_Bye": 3 } }
         ],
-        "applied_concepts_and_formulas": [
-            {
-                "concept_name": "Total Matches in a Knock-Out Tournament",
-                "formula_plain_text": "$$ \\text{Total Matches} = N - 1 $$ (where $N$ is the total number of participating teams)",
-                "worked_example_plain_text": "If 11 teams participate, $\\text{Total Matches} = 11 - 1 = 10$ matches.",
-                "appeared_in_pyq": true,
-                "source_tag": "SOURCED"
-            },
-            {
-                "concept_name": "Calculating Total Byes in a Knock-Out Tournament",
-                "formula_plain_text": "$$ \\text{Total Byes} = 2^x - N $$ (where $2^x$ is the next highest power of $2$. Powers of $2$ are strictly $2, 4, 8, 16, 32, 64\\dots$)",
-                "worked_example_plain_text": "If 11 teams participate, the next power of $2$ is $16$. $\\text{Total Byes} = 16 - 11 = 5$ byes.",
-                "appeared_in_pyq": true,
-                "source_tag": "SOURCED"
-            },
-            {
-                "concept_name": "Teams in Upper Half (Knock-Out, Odd Number of Teams)",
-                "formula_plain_text": "$$ \\text{Teams in Upper Half} = \\frac{N + 1}{2} $$",
-                "worked_example_plain_text": "For 11 teams: $ \\frac{11 + 1}{2} = \\frac{12}{2} = 6 $ teams in the Upper Half.",
-                "appeared_in_pyq": true,
-                "source_tag": "SOURCED"
-            },
-            {
-                "concept_name": "Teams in Lower Half (Knock-Out, Odd Number of Teams)",
-                "formula_plain_text": "$$ \\text{Teams in Lower Half} = \\frac{N - 1}{2} $$",
-                "worked_example_plain_text": "For 11 teams: $ \\frac{11 - 1}{2} = \\frac{10}{2} = 5 $ teams in the Lower Half.",
-                "appeared_in_pyq": true,
-                "source_tag": "SOURCED"
-            },
-            {
-                "concept_name": "Byes in Upper Half (Knock-Out, Odd Number of Byes)",
-                "formula_plain_text": "$$ \\text{Byes in Upper Half} = \\frac{N_b - 1}{2} $$ (where $N_b$ is the Total Byes)",
-                "worked_example_plain_text": "For 5 total byes: $ \\frac{5 - 1}{2} = \\frac{4}{2} = 2 $ byes in the Upper Half.",
-                "appeared_in_pyq": true,
-                "source_tag": "SOURCED"
-            },
-            {
-                "concept_name": "Byes in Lower Half (Knock-Out, Odd Number of Byes)",
-                "formula_plain_text": "$$ \\text{Byes in Lower Half} = \\frac{N_b + 1}{2} $$ (where $N_b$ is the Total Byes)",
-                "worked_example_plain_text": "For 5 total byes: $ \\frac{5 + 1}{2} = \\frac{6}{2} = 3 $ byes in the Lower Half.",
-                "appeared_in_pyq": true,
-                "source_tag": "SOURCED"
-            },
-            {
-                "concept_name": "Total Matches in a Single League (Round Robin) Tournament",
-                "formula_plain_text": "$$ \\text{Total Matches} = \\frac{N(N - 1)}{2} $$ (where $N$ is the total number of participating teams)",
-                "worked_example_plain_text": "For 6 teams: $ \\frac{6(6 - 1)}{2} = \\frac{30}{2} = 15 $ matches.",
-                "appeared_in_pyq": true,
-                "source_tag": "SOURCED"
-            },
-            {
-                "concept_name": "Total Matches in a Double League Tournament",
-                "formula_plain_text": "$$ \\text{Total Matches} = N(N - 1) $$",
-                "worked_example_plain_text": "For 6 teams: $ 6(6 - 1) = 30 $ matches.",
-                "appeared_in_pyq": false,
-                "source_tag": "SUPPLEMENTARY_INTERNET"
-            },
-            {
-                "concept_name": "Number of Rounds in Cyclic League Method (Even Number of Teams)",
-                "formula_plain_text": "$$ \\text{Total Rounds} = N - 1 $$",
-                "worked_example_plain_text": "For 6 teams: $\\text{Total Rounds} = 6 - 1 = 5$ rounds.",
-                "appeared_in_pyq": false,
-                "source_tag": "SOURCED"
-            },
-            {
-                "concept_name": "Number of Rounds in Cyclic League Method (Odd Number of Teams)",
-                "formula_plain_text": "$$ \\text{Total Rounds} = N $$",
-                "worked_example_plain_text": "For 7 teams: $\\text{Total Rounds} = 7$ rounds.",
-                "appeared_in_pyq": false,
-                "source_tag": "SOURCED"
-            }
-        ]
+        "round_schedule_N6": [
+          { "round": 1, "matches": [["A", "B"], ["C", "E"], ["D", "F"]] },
+          { "round": 2, "matches": [["A", "C"], ["B", "F"], ["D", "E"]] },
+          { "round": 3, "matches": [["A", "D"], ["B", "C"], ["E", "F"]] },
+          { "round": 4, "matches": [["A", "E"], ["B", "D"], ["C", "F"]] },
+          { "round": 5, "matches": [["A", "F"], ["B", "E"], ["C", "D"]] }
+        ],
+        "last_col_shortcut": "5 -> 2 -> 4 -> 1 -> 3 (+2 mod 5 downwards); rename F to Bye for N=5.",
+        "zero_conflict_check": "Every round 1-5 appears 3 times; each team appears once per round."
+      }
     },
     {
-        "study_card_id": "LUMINA-PE-UNIT1-MGT_SPORTING_EVENTS-0001",
-        "batch_label": "3. pyq_typologies & answer_writing_guidance & revision_notes & memory_aids & common_loss_points & high_yield",
-        "more_batches_remaining": false,
-        "pyq_typologies": [
-            {
-                "typology_name": "Factual Recall MCQ",
-                "mark_value": 1,
-                "section": "Section A",
-                "example_prompt": "Purchase of sports equipment is a function of the _________ committee. (A) Logistics (B) Finance (C) Marketing (D) Technical.",
-                "trap_or_note": "Students often trap themselves by choosing 'Technical' because they associate equipment with the sport itself. However, the 'purchase' aspect strictly makes it a budgeting and expenditure function of the Finance Committee.",
-                "source_tag": "SOURCED"
-            },
-            {
-                "typology_name": "Comparative or Explanatory Question",
-                "mark_value": 3,
-                "section": "Section C",
-                "example_prompt": "Compare and contrast the intramural and the extramural tournament.",
-                "trap_or_note": "Writing only a geographic definition (inside the school vs. outside the school) will lose marks. You must include their distinct objectives: mass participation for intramurals, and competitive excellence/high performance for extramurals.",
-                "source_tag": "SOURCED"
-            },
-            {
-                "typology_name": "Visual Fixture Case Study (Concept-Based)",
-                "mark_value": 4,
-                "section": "Section D",
-                "example_prompt": "[Visual diagram of an 11-team knock-out fixture] (i) What is the number of Non-bye teams in this tournament? (ii) If the above fixture had been of 48 teams, then the number of byes would have been _________.",
-                "trap_or_note": "Miscalculating the 'next highest power of 2' is a common trap (e.g., using 50 instead of 64 for 48 teams). Note: Visually impaired candidates are provided an alternate text-only theoretical prompt for this typology.",
-                "source_tag": "SOURCED"
-            }
+      "id": "VIS09",
+      "component": "fixture_bracket",
+      "title": "Combination Tournament Flow (League-cum-Knockout: 8 Teams)",
+      "exam_use": "CONCEPT_SCAN",
+      "spec": {
+        "mode": "COMBINATION",
+        "teams": 8,
+        "stage_1": {
+          "type": "LEAGUE",
+          "teams": 8,
+          "matches": 28,
+          "rounds": 7,
+          "qualifiers": "Top 4 by Points (Teams 1, 5, 6, 8)"
+        },
+        "stage_2": {
+          "type": "KNOCKOUT",
+          "teams": 4,
+          "matches": 3,
+          "semifinals": [
+            ["T1", "T5", "Winner: T5"],
+            ["T6", "T8", "Winner: T8"]
+          ],
+          "final": ["T5", "T8", "Champion: T8"]
+        },
+        "real_world_tag": "FIFA World Cup (8 Groups League -> Top 2 each -> 16-Team Knock-Out)"
+      }
+    },
+    {
+      "id": "VIS10",
+      "component": "matrix_grid",
+      "title": "Tournament & League Method Comparison Grid",
+      "exam_use": "CONCEPT_SCAN",
+      "spec": {
+        "mode": "CONTRAST_TABLE",
+        "columns": ["Feature", "Knock-Out (KW12)", "League / Round Robin (KW13)", "Combination (KW14)"],
+        "rows": [
+          {
+            "label": "Elimination",
+            "highlight": false,
+            "cells": ["Out after 1 loss", "Plays all fixed matches", "League first, then Knock-Out"]
+          },
+          {
+            "label": "Time & Cost",
+            "highlight": false,
+            "cells": ["Low (saves time & money)", "High (more matches & officials)", "Balanced for huge zones"]
+          },
+          {
+            "label": "True Winner?",
+            "highlight": true,
+            "cells": ["No (early upset risk)", "Yes (fair ranking for all)", "Yes (removes early upset risk)"]
+          },
+          {
+            "label": "Matches Formula",
+            "highlight": true,
+            "cells": ["N - 1 (F01)", "N(N-1)/2 Single (F07)", "Stage 1 + Stage 2"]
+          }
         ],
-        "answer_writing_guidance": [
+        "secondary_table": {
+          "title": "League Drawing Methods Contrast",
+          "columns": ["League Method", "Grid / Layout", "Odd-Team Handling", "Reading Rounds"],
+          "rows": [
             {
-                "mark_value": 1,
-                "target_word_count": "One word, letter, or mathematical formula",
-                "structural_requirement": "Write both the correct option letter and the corresponding text to avoid ambiguity.",
-                "example_prompt": "If 16 teams are participating in a knockout tournament, then how many byes will be given to draw a knockout fixture?",
-                "model_answer": "(A) 0 Byes.\n\n**Working:**\n$\\text{Total Byes} = 2^x - N$. The next power of $2$ for $16$ is $16$ itself. $\\text{Total Byes} = 16 - 16 = 0$.",
-                "source_tag": "SOURCED"
+              "label": "Cyclic (KW18)",
+              "highlight": false,
+              "cells": ["2 columns rotating clockwise", "Fix Bye at top-right", "Very easy (grouped)"]
             },
             {
-                "mark_value": 3,
-                "target_word_count": "80 to 100 words",
-                "structural_requirement": "Provide exactly three distinct value points. Use a T-chart for 'Compare' questions or bulleted lists with underlined headings for 'Explain' questions.",
-                "example_prompt": "Compare intramural and extramural tournaments.",
-                "model_answer": "**[Intramural Tournament]**\n1. Organized strictly within the walls or campus of a single institution. (1 Mark)\n2. The primary objective is to encourage mass participation in sports among all enrolled students. (0.5 Marks)\n3. Helps develop a feeling of integration, school spirit, and unity within the institution. (0.5 Marks)\n\n**[Extramural Tournament]**\n1. Organized outside the walls of an institution, involving teams from multiple schools. (1 Mark)\n2. The primary objective is to achieve high athletic performance and competitive excellence. (0.5 Marks)\n3. Helps develop a feeling of integration, sportsmanship, and networking with other institutions. (0.5 Marks)",
-                "source_tag": "SOURCED"
+              "label": "Staircase (KW19)",
+              "highlight": true,
+              "cells": ["Descending stair columns", "No Bye ever needed", "Hard to separate rounds"]
             },
             {
-                "mark_value": 4,
-                "target_word_count": "Four short sentences or four direct mathematical calculations",
-                "structural_requirement": "Label each sub-part clearly (i, ii, iii, iv). For mathematical questions, briefly show the formula used before writing the final numerical answer.",
-                "example_prompt": "**Context:** Visual diagram of an 11-team knock-out fixture is provided.\n\n**(i)** What is the number of Non-bye teams in this tournament?",
-                "model_answer": "**(i)** $\\text{Total teams} = 11$. Next power of $2 = 16$.\n$\\text{Total Byes} = 16 - 11 = 5$ byes.\n$\\text{Non-bye teams} = \\text{Total Teams} - \\text{Byes} = 11 - 5 = 6$ teams. (1 Mark)",
-                "source_tag": "SOURCED"
+              "label": "Tabular (KW20)",
+              "highlight": true,
+              "cells": ["(N+1)^2 even / (N+2)^2 odd grid", "Add Bye row & column", "Easy (match same round number)"]
             }
+          ]
+        },
+        "footer_takeaway": "Knock-Out saves time; League picks true winner; Staircase is the only league method with zero Byes."
+      }
+    },
+    {
+      "id": "VIS11",
+      "component": "matrix_grid",
+      "title": "Bye vs Seeding & League Tie-Breaker Card",
+      "exam_use": "CONCEPT_SCAN",
+      "spec": {
+        "mode": "CONTRAST_TABLE",
+        "columns": ["Concept", "Core Rule", "Why Used?", "Exam Formula / Slot"],
+        "rows": [
+          {
+            "label": "Bye (KW16)",
+            "highlight": true,
+            "cells": ["Skips Round 1 without playing", "When N is not 2, 4, 8, 16, 32", "N_B = 2^k - N (F03); Lottery"]
+          },
+          {
+            "label": "Seeding (KW17)",
+            "highlight": true,
+            "cells": ["Places top-ranked teams apart", "Stop strong teams clashing early", "Same 4 slots as Byes; Rank-based"]
+          },
+          {
+            "label": "British Method (KW21)",
+            "highlight": false,
+            "cells": ["(Points Obtained / Possible) x 100", "Breaks League points tie", "Win=2, Draw=1, Loss=0 (F10)"]
+          },
+          {
+            "label": "American Method (KW21)",
+            "highlight": false,
+            "cells": ["(Matches Won / Matches Played) x 100", "Breaks League points tie", "Ignores draws; pure win % (F10)"]
+          }
         ],
-        "revision_notes": [
-            {
-                "topic": "The 5 Management Functions",
-                "high_density_note": "Chronological order is strictly required: Planning (deciding goals in advance), Organising (arranging physical resources), Staffing (hiring the right personnel), Directing (leading and instructing the team), Controlling (checking actual progress against the original standards)."
-            },
-            {
-                "topic": "Committee Timelines",
-                "high_density_note": "Pre-Event: Budgeting (Finance), buying equipment (Technical), sending invitations (Marketing), booking hotels (Logistics). During-Event: Conducting matches (Technical), managing crowds (Logistics), tracking daily cash (Finance), updating media (Marketing). Post-Event: Compiling results (Technical), paying final bills (Finance), arranging return travel (Logistics)."
-            },
-            {
-                "topic": "Knockout vs. League Tournaments",
-                "high_density_note": "Knockout: One loss equals elimination; saves time and money but risks strong teams getting eliminated early. League (Round Robin): Everyone plays everyone; finds the true best team by providing maximum opportunities, but is highly expensive and time-consuming."
-            },
-            {
-                "topic": "Bye vs. Seeding",
-                "high_density_note": "Bye: A free pass to skip the first round, given purely to balance the bracket mathematically into a power of 2. Seeding: Intentionally separating strong or previously ranked teams so they only meet in the semi-finals or finals, avoiding early elimination of top players."
-            },
-            {
-                "topic": "Community Sports",
-                "high_density_note": "Non-competitive mass events focused on broader social goals rather than winning. Includes Health Runs (fitness awareness), Run for Unity (national integration and brotherhood), and Run for Specific Cause (charity fundraising or disease awareness)."
-            }
+        "footer_takeaway": "Bye is random for odd brackets; Seeding is merit-based for top teams."
+      }
+    },
+    {
+      "id": "VIS12",
+      "component": "matrix_grid",
+      "title": "Intramural vs Extramural Complete Contrast Matrix",
+      "exam_use": "CONCEPT_SCAN",
+      "spec": {
+        "mode": "CONTRAST_TABLE",
+        "columns": ["Basis", "Intramural (KW22)", "Extramural (KW23)"],
+        "rows": [
+          {
+            "label": "Literal Meaning",
+            "highlight": true,
+            "cells": ["Within the walls (1 institution)", "Outside the walls (2+ institutions)"]
+          },
+          {
+            "label": "Participants",
+            "highlight": false,
+            "cells": ["All students (Houses, Classes, Hostels)", "Selected skilled school/college teams"]
+          },
+          {
+            "label": "Main Objectives",
+            "highlight": true,
+            "cells": ["Mass participation, health, fun, fair play", "Peak performance, integration, sports careers"]
+          },
+          {
+            "label": "Key Significance",
+            "highlight": false,
+            "cells": ["Selection base for extramurals, cohesion", "Performance progression, mental toughness"]
+          },
+          {
+            "label": "Examples",
+            "highlight": false,
+            "cells": ["Annual Sports Day, Inter-House Badminton", "Zonal, Inter-District, State, National Meets"]
+          }
         ],
-        "memory_aids": [
-            {
-                "target_list_or_formula": "The 5 Functions of Management (In Chronological Order)",
-                "mnemonic_or_rule": "Please Order Some Delicious Cake",
-                "recall_mechanism": "Planning, Organising, Staffing, Directing, Controlling",
-                "source_tag": "CONSTRUCTED"
-            },
-            {
-                "target_list_or_formula": "The 4 Major Committees",
-                "mnemonic_or_rule": "Finance Makes Tournaments Logical",
-                "recall_mechanism": "Finance, Marketing, Technical, Logistics",
-                "source_tag": "CONSTRUCTED"
-            },
-            {
-                "target_list_or_formula": "Distributing Odd Numbers of Teams and Byes",
-                "mnemonic_or_rule": "The 'Heavier Half' Logical Rule",
-                "recall_mechanism": "The Upper half is physically on top, so it carries the heavier weight of Teams, formula is (N + 1) / 2. The Lower half is on the bottom, so it carries the heavier weight of Byes, formula is (Total Byes + 1) / 2.",
-                "source_tag": "CONSTRUCTED"
-            }
+        "footer_takeaway": "Intra = Inside 1 school for mass fun; Extra = Between schools for peak performance."
+      }
+    },
+    {
+      "id": "VIS13",
+      "component": "matrix_grid",
+      "title": "Community Sports Programs & 4-Benefit Mapper (HSPE)",
+      "exam_use": "CONCEPT_SCAN",
+      "spec": {
+        "mode": "OVERLAP_CHECK",
+        "top_strip_benefits": [
+          "H: Health (cardio fitness, lowers lifestyle disease)",
+          "S: Social (friends, community cohesion, good citizenship)",
+          "P: Psychological (self-esteem, lowers stress)",
+          "E: Economic (lower medical bills, higher productivity)"
         ],
-        "common_loss_points": [
-            {
-                "mistake": "Conflating the Technical and Logistics Committees.",
-                "examiner_correction": "The Technical Committee deals exclusively with the sport itself (equipment, referees, scorecards, rule enforcement). The Logistics Committee deals exclusively with human comfort (transportation, food, accommodation)."
-            },
-            {
-                "mistake": "Failure to calculate the exact 'Next Highest Power of 2'.",
-                "examiner_correction": "Powers of $2$ are strict mathematical constants: $2, 4, 8, 16, 32, 64$. If $17$ teams are playing, students often subtract $17$ from $20$ or $24$. The next highest power of $2$ is $32$. Therefore, $\\text{Total Byes} = 32 - 17 = 15$ byes."
-            },
-            {
-                "mistake": "Applying Knock-Out Match Formulas to League Questions.",
-                "examiner_correction": "Candidates frequently write $\\text{Total Matches} = N - 1$ for a league. Read the prompt carefully. For single league matches, you must apply the formula $\\text{Total Matches} = \\frac{N(N - 1)}{2}$."
-            },
-            {
-                "mistake": "Imprecise geographical definitions of Intramural and Extramural tournaments.",
-                "examiner_correction": "Defining Intramural as 'sports inside the school' loses half a mark because it omits the objective. You must explicitly link Intramural to 'mass participation', and Extramural to 'high performance' or 'competitive excellence'."
-            }
+        "columns": ["Program", "1-Line Purpose", "Unique Exam Trigger", "Health", "Social", "Psych", "Economic"],
+        "rows": [
+          {
+            "label": "Sports Day (KW26)",
+            "highlight": true,
+            "cells": ["Showcase youth prowess & engagement", "National Sports Day = 29 Aug (Major Dhyan Chand)", true, true, true, false]
+          },
+          {
+            "label": "Health Run (KW27)",
+            "highlight": true,
+            "cells": ["Spread health awareness; participation > winning", "No age bar; NGOs/Health Dept; non-professional", true, true, true, true]
+          },
+          {
+            "label": "Run for Fun (KW28)",
+            "highlight": false,
+            "cells": ["Joyful fitness message & fundraising", "Lemon-spoon, sack, 3-legged, parent-child races", true, true, true, false]
+          },
+          {
+            "label": "Run for Specific Cause (KW29)",
+            "highlight": true,
+            "cells": ["Awareness or charity for one social issue", "Cancer, AIDS, cleanliness, green environment", false, true, true, true]
+          },
+          {
+            "label": "Run for Unity (KW30)",
+            "highlight": true,
+            "cells": ["Foster brotherhood, integration & harmony", "Across religions, states, communities", false, true, true, false]
+          }
         ],
-        "high_yield_priority_weak_students": [
-            "**Master the Four Core Mathematical Formulas:** You can virtually guarantee 1 to 2 marks by knowing: Knockout Matches: $N - 1$. Knockout Byes: $2^x - N$. Single League Matches: $\\frac{N(N - 1)}{2}$. Double League Matches: $N(N - 1)$.",
-            "**Learn the Intramural vs. Extramural T-Chart:** This is an evergreen 3-mark question. 'Intra' means inside for mass participation; 'Extra' means outside for competitive excellence. This is an easy 3 marks with zero math required.",
-            "**Identify Committees via Single Keywords:** Solve 1-mark MCQs by mapping one word to one committee: Money/Budget = Finance. Referees/Equipment = Technical. Travel/Food = Logistics. Media/Sponsors = Marketing."
-        ]
+        "footer_takeaway": "Match trigger word to program: Prowess = Sports Day | No age bar = Health | Sack/Spoon = Fun | Cancer/AIDS = Cause | Brotherhood = Unity."
+      }
     }
+  ],
+  "level_1_weak": {
+    "target_score": "45-50/70 in 1-2 nights",
+    "three_slot_cards": [
+      {
+        "id": "L1-C01",
+        "board_heading": "Planning",
+        "plain_line": "First management step; decides goals, schedule, and methods before the event starts.",
+        "sport_example": "Finalizing inter-school football dates, venue, and budget one month in advance.",
+        "kw_refs": ["KW01"],
+        "visual_ref": "VIS01"
+      },
+      {
+        "id": "L1-C02",
+        "board_heading": "Organising",
+        "plain_line": "Next step after planning; allocates resources, divides jobs, and builds an org chart.",
+        "sport_example": "Splitting tournament duties among Technical, Logistics, Finance, and Marketing teams.",
+        "kw_refs": ["KW02"],
+        "visual_ref": "VIS01"
+      },
+      {
+        "id": "L1-C03",
+        "board_heading": "Staffing",
+        "plain_line": "Recruiting, selecting, orienting, and training qualified people for event roles.",
+        "sport_example": "Hiring certified athletics referees and orienting student volunteers before Sports Day.",
+        "kw_refs": ["KW03"],
+        "visual_ref": "VIS01"
+      },
+      {
+        "id": "L1-C04",
+        "board_heading": "Directing",
+        "plain_line": "Guiding, instructing, supervising, and motivating staff to execute tasks on time.",
+        "sport_example": "PE convener briefing officials on who starts track heats and when.",
+        "kw_refs": ["KW04"],
+        "visual_ref": "VIS01"
+      },
+      {
+        "id": "L1-C05",
+        "board_heading": "Controlling",
+        "plain_line": "Setting standards, checking actual progress against them, and fixing irregularities.",
+        "sport_example": "Checking match start delays against schedule and opening a backup court.",
+        "kw_refs": ["KW05"],
+        "visual_ref": "VIS01"
+      },
+      {
+        "id": "L1-C06",
+        "board_heading": "Three Levels of Management",
+        "plain_line": "Top sets policies, Middle executes plans, Lower implements tasks on the ground.",
+        "sport_example": "Principal (Top), PE Teacher (Middle), and school teachers (Lower) in Intramurals.",
+        "kw_refs": ["KW06"],
+        "visual_ref": "VIS02"
+      },
+      {
+        "id": "L1-C07",
+        "board_heading": "Technical Committee",
+        "plain_line": "Owns match rules, fixtures, officials, field layout, scoresheets, and post-event field maintenance.",
+        "sport_example": "Sending equipment requisition, marking badminton courts, and compiling the final merit list.",
+        "kw_refs": ["KW07"],
+        "visual_ref": "VIS03"
+      },
+      {
+        "id": "L1-C08",
+        "board_heading": "Logistics Committee",
+        "plain_line": "Runs venue ops: transport, lodging, refreshments, ceremonies, medals, and first-aid injury care.",
+        "sport_example": "Arranging team buses, drinking water, opening ceremony, and treating an injured kabaddi player.",
+        "kw_refs": ["KW08"],
+        "visual_ref": "VIS03"
+      },
+      {
+        "id": "L1-C09",
+        "board_heading": "Finance Committee",
+        "plain_line": "Event backbone; prepares budget, purchases equipment, pays officials, and settles final accounts.",
+        "sport_example": "Buying footballs and trophies, paying referee remuneration, and submitting the financial report.",
+        "kw_refs": ["KW09"],
+        "visual_ref": "VIS03"
+      },
+      {
+        "id": "L1-C10",
+        "board_heading": "Marketing Committee",
+        "plain_line": "Drives publicity and sponsorships through press releases, social media, MoUs, and telecast.",
+        "sport_example": "Signing a local beverage sponsor MoU and sharing daily scores with newspapers.",
+        "kw_refs": ["KW10"],
+        "visual_ref": "VIS03"
+      },
+      {
+        "id": "L1-C11",
+        "board_heading": "Knock-Out (Elimination) Tournament",
+        "plain_line": "Lose one match and exit immediately; fast and cheap, but risks early upsets.",
+        "sport_example": "Inter-school 16-team basketball bracket finishing in two days with 15 matches.",
+        "kw_refs": ["KW11", "KW12"],
+        "visual_ref": "VIS10"
+      },
+      {
+        "id": "L1-C12",
+        "board_heading": "League (Round Robin) Tournament",
+        "plain_line": "Every team plays every other team; finds the true winner but takes time.",
+        "sport_example": "IPL group stage where all teams play fixed matches for points-table ranking.",
+        "kw_refs": ["KW11", "KW13"],
+        "visual_ref": "VIS10"
+      },
+      {
+        "id": "L1-C13",
+        "board_heading": "Combination Tournament",
+        "plain_line": "Combines League and Knock-Out stages to manage huge multi-zone team entries fairly.",
+        "sport_example": "FIFA World Cup: 8 League groups send top 2 each to 16-team Knock-Out.",
+        "kw_refs": ["KW14"],
+        "visual_ref": "VIS09"
+      },
+      {
+        "id": "L1-C14",
+        "board_heading": "Fixture & Bye",
+        "plain_line": "Fixture schedules who plays whom; Bye lets a team skip Round 1.",
+        "sport_example": "In an 11-team Knock-Out, 5 teams get Byes to reach 8 in Round 2.",
+        "kw_refs": ["KW15", "KW16"],
+        "visual_ref": "VIS04"
+      },
+      {
+        "id": "L1-C15",
+        "board_heading": "Seeding",
+        "plain_line": "Places top-ranked teams in separate halves so strong teams avoid early clashes.",
+        "sport_example": "Placing last year's finalists in Upper Half slot 1 and Lower Half bottom.",
+        "kw_refs": ["KW17"],
+        "visual_ref": "VIS05"
+      },
+      {
+        "id": "L1-C16",
+        "board_heading": "Cyclic Method (League)",
+        "plain_line": "Rotates teams clockwise each round while pinning Team 1 (even) or Bye (odd).",
+        "sport_example": "7-team zonal volleyball schedule rotating 7 rounds with Bye fixed top-right.",
+        "kw_refs": ["KW18"],
+        "visual_ref": "VIS06"
+      },
+      {
+        "id": "L1-C17",
+        "board_heading": "Staircase Method (League)",
+        "plain_line": "Pairs Team 1 against all, then Team 2 against rest; never uses Byes.",
+        "sport_example": "8-team school chess league written in 7 descending stair columns (28 matches).",
+        "kw_refs": ["KW19"],
+        "visual_ref": "VIS07"
+      },
+      {
+        "id": "L1-C18",
+        "board_heading": "Tabular Method (League)",
+        "plain_line": "Square grid split by a diagonal; round numbers fill only the upper triangle.",
+        "sport_example": "6-team hockey league drawn in a 7x7 grid (49 squares) across 5 rounds.",
+        "kw_refs": ["KW20"],
+        "visual_ref": "VIS08"
+      },
+      {
+        "id": "L1-C19",
+        "board_heading": "British & American Tie-Breaker Methods",
+        "plain_line": "British uses points percentage; American uses pure match-win percentage to break ties.",
+        "sport_example": "Breaking a two-team league tie using 14/20 points (70% British) or 4/5 wins (80% American).",
+        "kw_refs": ["KW21"],
+        "visual_ref": "VIS11"
+      },
+      {
+        "id": "L1-C20",
+        "board_heading": "Intramural Competitions",
+        "plain_line": "Within-the-walls events inside one school for mass participation, health, fun, and talent spotting.",
+        "sport_example": "Inter-House badminton and Annual Sports Day open to all students of one school.",
+        "kw_refs": ["KW22"],
+        "visual_ref": "VIS12"
+      },
+      {
+        "id": "L1-C21",
+        "board_heading": "Extramural Competitions",
+        "plain_line": "Outside-the-walls inter-school contests aimed at peak performance, integration, and sports careers.",
+        "sport_example": "Zonal, Inter-District, and CBSE National athletics meets between selected school teams.",
+        "kw_refs": ["KW23"],
+        "visual_ref": "VIS12"
+      },
+      {
+        "id": "L1-C22",
+        "board_heading": "Community Sports & HSPE Benefits",
+        "plain_line": "All-age society sports bringing Health, Social, Psychological, and Economic benefits via volunteers.",
+        "sport_example": "Neighborhood Sunday cycling club cutting stress, building friendships, and lowering medical bills.",
+        "kw_refs": ["KW24", "KW25"],
+        "visual_ref": "VIS13"
+      },
+      {
+        "id": "L1-C23",
+        "board_heading": "Sports Day",
+        "plain_line": "Annual showcase of youth athletic prowess encouraging maximum school and community participation.",
+        "sport_example": "Celebrating National Sports Day on 29 August honoring hockey legend Major Dhyan Chand.",
+        "kw_refs": ["KW26"],
+        "visual_ref": "VIS13"
+      },
+      {
+        "id": "L1-C24",
+        "board_heading": "Health Run",
+        "plain_line": "Non-competitive mass run with no age bar promoting daily fitness awareness or charity.",
+        "sport_example": "5 km morning city run by an NGO where finishing beats winning.",
+        "kw_refs": ["KW27"],
+        "visual_ref": "VIS13"
+      },
+      {
+        "id": "L1-C25",
+        "board_heading": "Run for Fun",
+        "plain_line": "Joyful, friendly community races promoting fitness and fundraising without competitive pressure.",
+        "sport_example": "Sack race, lemon-and-spoon race, and parent-child relay at a neighborhood carnival.",
+        "kw_refs": ["KW28"],
+        "visual_ref": "VIS13"
+      },
+      {
+        "id": "L1-C26",
+        "board_heading": "Run for Specific Cause",
+        "plain_line": "Mass awareness and fundraising run dedicated to one definite social or environmental issue.",
+        "sport_example": "Pink Ribbon Marathon raising awareness and funds for cancer care or cleanliness.",
+        "kw_refs": ["KW29"],
+        "visual_ref": "VIS13"
+      },
+      {
+        "id": "L1-C27",
+        "board_heading": "Run for Unity",
+        "plain_line": "Mass run fostering brotherhood, national integration, and harmony across religions and states.",
+        "sport_example": "City-wide Unity Run uniting diverse communities to celebrate togetherness and peace.",
+        "kw_refs": ["KW30"],
+        "visual_ref": "VIS13"
+      }
+    ],
+    "shortcut_hacks": [
+      {
+        "id": "H01",
+        "title": "POSDC 5-Step Chain",
+        "rule": "Plan (blueprint) -> Organise (jobs/chart) -> Staff (hire/train) -> Direct (guide/motivate) -> Control (check & fix).",
+        "kw_refs": ["KW01", "KW02", "KW03", "KW04", "KW05"],
+        "visual_ref": "VIS01"
+      },
+      {
+        "id": "H02",
+        "title": "4-Committee Sorting Bin",
+        "rule": "Rules/Field/Refs = Technical | Money/Buy/Bills = Finance | Media/Sponsors = Marketing | Food/Stay/Bus/Medals/Injury = Logistics.",
+        "kw_refs": ["KW07", "KW08", "KW09", "KW10"],
+        "visual_ref": "VIS03"
+      },
+      {
+        "id": "H03",
+        "title": "Odd-Number Mirror Rule",
+        "rule": "Odd Teams (N): Upper Half gets +1 [(N+1)/2]. Odd Byes (N_B): Lower Half gets +1 [(N_B+1)/2]. Never swap!",
+        "formula_refs": ["F02", "F04"],
+        "visual_ref": "VIS04"
+      },
+      {
+        "id": "H04",
+        "title": "4-Step Bye & Seed Slot Rule (L-U-L-U)",
+        "rule": "B1 = LH bottom -> B2 = UH top -> B3 = LH top -> B4 = UH bottom; repeat inward. Same 4 slots work for Seeding!",
+        "kw_refs": ["KW16", "KW17"],
+        "visual_ref": "VIS04"
+      },
+      {
+        "id": "H05",
+        "title": "Cyclic Pin Top-Right, Spin Clockwise",
+        "rule": "Even N: Pin Team 1 top-right (N-1 rounds). Odd N: Pin Bye top-right (N rounds). Spin other numbers clockwise 1 slot.",
+        "kw_refs": ["KW18"],
+        "formula_refs": ["F08"],
+        "visual_ref": "VIS06"
+      },
+      {
+        "id": "H06",
+        "title": "Tabular Odd = Even + Swap F with Bye",
+        "rule": "Memorize 7x7 grid for N=6: Row A = 1..5; next rows start +2 (wrap 5->1); last col = 5,2,4,1,3. For N=5, rename F to Bye!",
+        "kw_refs": ["KW20"],
+        "formula_refs": ["F09"],
+        "visual_ref": "VIS08"
+      },
+      {
+        "id": "H07",
+        "title": "HSPE + 5-Run Keyword Map",
+        "rule": "Benefits = Health, Social, Psychological, Economic. Triggers = Prowess (Sports Day), No age bar (Health), Spoon/Sack (Fun), Cancer (Cause), Brotherhood (Unity).",
+        "kw_refs": ["KW25", "KW26", "KW27", "KW28", "KW29", "KW30"],
+        "visual_ref": "VIS13"
+      }
+    ],
+    "copy_paste_templates": [
+      {
+        "id": "L1-T01",
+        "title": "Knock-Out Pre-Bracket 6-Line Calc Block (Mandatory for 2/5 Marks)",
+        "formula_refs": ["F01", "F02", "F03", "F04", "F05", "F06"],
+        "template_lines": [
+          "1. Total Teams (N) = ___ | Total Matches = N - 1 = ___",
+          "2. Upper Half Teams = N/2 (even) or (N+1)/2 (odd) | Lower Half = N/2 or (N-1)/2",
+          "3. Total Byes (N_B) = Next Power of 2 - N = ___ (0 if N = 2,4,8,16,32)",
+          "4. Upper Half Byes = N_B/2 or (N_B-1)/2 | Lower Half Byes = N_B/2 or (N_B+1)/2",
+          "5. Total Rounds = k (where 2^k >= N) = ___",
+          "6. Non-Bye Teams = N - N_B | Round-1 Matches = (N - N_B) / 2"
+        ],
+        "visual_ref": "VIS04"
+      },
+      {
+        "id": "L1-T02",
+        "title": "Cyclic League Quick-Build Block (Even & Odd N)",
+        "formula_refs": ["F07", "F08"],
+        "template_lines": [
+          "1. Total Matches = N(N-1)/2 = ___",
+          "2. Total Rounds = N - 1 (if N is even) OR N (if N is odd)",
+          "3. Pin Team 1 (even) or 'Bye' (odd) at top-right of Round 1.",
+          "4. Write remaining teams down left column and up right column; rotate clockwise by 1 slot per round."
+        ],
+        "visual_ref": "VIS06"
+      },
+      {
+        "id": "L1-T03",
+        "title": "Tabular Method Grid Block (2026-27 Supplement)",
+        "formula_refs": ["F07", "F08", "F09"],
+        "template_lines": [
+          "1. Total Matches = N(N-1)/2 | Total Rounds = N-1 (even) or N (odd)",
+          "2. Grid Size = (N+1)x(N+1) for even N OR (N+2)x(N+2) for odd N",
+          "3. Label top row & left column A, B, C... (add 'Bye' last for odd N).",
+          "4. Draw top-left to bottom-right diagonal; fill round numbers ONLY in upper-right triangle."
+        ],
+        "visual_ref": "VIS08"
+      },
+      {
+        "id": "L1-T04",
+        "title": "League Tie-Breaker Formula Block",
+        "formula_refs": ["F10"],
+        "template_lines": [
+          "1. Standard Points: Win = 2, Draw = 1, Loss = 0 (use paper's table if specified).",
+          "2. British % = (Total Points Obtained / Total Possible Points) x 100",
+          "3. American % = (Matches Won / Matches Played) x 100"
+        ],
+        "visual_ref": "VIS11"
+      }
+    ]
+  }
+},
+
+{
+  "level_2_moderate_core": {
+    "target_score": "60-65/70 examiner-proof",
+    "rubric_playbooks": [
+      {
+        "id": "RP01",
+        "marks": 2,
+        "question_trigger": "Explain the role of Planning or Controlling OR state Tabular Method square formulas.",
+        "mandatory_headings": [
+          {
+            "heading": "Core Definition (with Trigger Verb)",
+            "marks_split": 1,
+            "bullet_points": [
+              "Planning: First function deciding future goals, schedule, and conflict-free course of action beforehand.",
+              "Controlling: Sets performance standards, compares actual event output, and corrects irregularities immediately."
+            ],
+            "kw_refs": ["KW01", "KW05"]
+          },
+          {
+            "heading": "Two Concrete Benefits OR Even/Odd Formulas",
+            "marks_split": 1,
+            "bullet_points": [
+              "Prevents scheduling overlap, cuts wastage, and clarifies duties before match day.",
+              "Tabular Grid (F09): Even N uses (N+1)^2 squares; Odd N uses (N+2)^2 squares."
+            ],
+            "kw_refs": ["KW01", "KW05", "KW20"]
+          }
+        ],
+        "visual_ref": "VIS01"
+      },
+      {
+        "id": "RP02",
+        "marks": 3,
+        "question_trigger": "Explain any two functions of Sports Events Management (e.g., Directing and Controlling).",
+        "mandatory_headings": [
+          {
+            "heading": "Function 1: Definition + Sports Example",
+            "marks_split": 1.5,
+            "bullet_points": [
+              "Directing: Guides, instructs, supervises, and motivates staff on who does what and when.",
+              "Example: PE convener briefing track officials before starting 100m heats."
+            ],
+            "kw_refs": ["KW04"]
+          },
+          {
+            "heading": "Function 2: Definition + Sports Example",
+            "marks_split": 1.5,
+            "bullet_points": [
+              "Controlling: Measures actual event progress against preset standards and fixes deviations fast.",
+              "Example: Opening a backup badminton court when matches fall behind schedule."
+            ],
+            "kw_refs": ["KW05"]
+          }
+        ],
+        "visual_ref": "VIS01"
+      },
+      {
+        "id": "RP03",
+        "marks": 3,
+        "question_trigger": "Write Pre, During, or Post-event responsibilities of any two official committees.",
+        "mandatory_headings": [
+          {
+            "heading": "Committee 1: 3 Phase-Specific Duties",
+            "marks_split": 1.5,
+            "bullet_points": [
+              "Technical Pre: Send equipment requisition, confirm officials, prepare fixtures, mark playing fields.",
+              "Technical During/Post: Run matches, compile merit list, maintain fields, return store equipment."
+            ],
+            "kw_refs": ["KW07"]
+          },
+          {
+            "heading": "Committee 2: 3 Phase-Specific Duties",
+            "marks_split": 1.5,
+            "bullet_points": [
+              "Logistics Pre: Arrange lodging, invites, volunteers, first-aid kits, and medal requisitions.",
+              "Logistics During/Post: Manage ceremonies, refreshments, injury care, transport, and venue cleanup."
+            ],
+            "kw_refs": ["KW08"]
+          }
+        ],
+        "visual_ref": "VIS03"
+      },
+      {
+        "id": "RP04",
+        "marks": 3,
+        "question_trigger": "League tournament is a better way to judge the best team — Comment / State merits of League.",
+        "mandatory_headings": [
+          {
+            "heading": "1. Equal Opportunity for Every Team",
+            "marks_split": 1,
+            "bullet_points": [
+              "Every team plays every opponent once (Single) or twice (Double), ensuring fair exposure."
+            ],
+            "kw_refs": ["KW13"]
+          },
+          {
+            "heading": "2. True Winner Without Accidental Upset",
+            "marks_split": 1,
+            "bullet_points": [
+              "Unlike Knock-Out, one off-day never eliminates a strong team; points/tie-breakers pick true champion."
+            ],
+            "kw_refs": ["KW12", "KW13", "KW21"]
+          },
+          {
+            "heading": "3. Complete Ranking & Skill Growth",
+            "marks_split": 1,
+            "bullet_points": [
+              "Multiple matches rank every team accurately and help selectors spot consistent performers."
+            ],
+            "kw_refs": ["KW13"]
+          }
+        ],
+        "visual_ref": "VIS10"
+      },
+      {
+        "id": "RP05",
+        "marks": 3,
+        "question_trigger": "Compare and contrast Intramural and Extramural competitions (table format).",
+        "mandatory_headings": [
+          {
+            "heading": "Basis 1: Literal Meaning & Scope",
+            "marks_split": 1,
+            "bullet_points": [
+              "Intramural: Within the walls of one institution; Extramural: Outside walls across institutions."
+            ],
+            "kw_refs": ["KW22", "KW23"]
+          },
+          {
+            "heading": "Basis 2: Participants & Core Objective",
+            "marks_split": 1,
+            "bullet_points": [
+              "Intramural targets all students for fun/fitness; Extramural targets skilled teams for peak performance."
+            ],
+            "kw_refs": ["KW22", "KW23"]
+          },
+          {
+            "heading": "Basis 3: Concrete Examples",
+            "marks_split": 1,
+            "bullet_points": [
+              "Intramural: Inter-House badminton, Sports Day; Extramural: Zonal, State, CBSE National meets."
+            ],
+            "kw_refs": ["KW22", "KW23"]
+          }
+        ],
+        "visual_ref": "VIS12"
+      },
+      {
+        "id": "RP06",
+        "marks": 3,
+        "question_trigger": "Outline any two Community Sports Programs (e.g., Run for Specific Cause and Run for Unity).",
+        "mandatory_headings": [
+          {
+            "heading": "Program 1: Run for Specific Cause",
+            "marks_split": 1.5,
+            "bullet_points": [
+              "Raises public awareness and charity funds for one definite social or health issue.",
+              "Example: Mass runs supporting cancer awareness, AIDS care, cleanliness, or green environments."
+            ],
+            "kw_refs": ["KW24", "KW29"]
+          },
+          {
+            "heading": "Program 2: Run for Unity",
+            "marks_split": 1.5,
+            "bullet_points": [
+              "Builds brotherhood, national integration, and harmony across religions, states, and communities.",
+              "Example: City-wide Unity Run celebrating togetherness with all-age volunteer participation."
+            ],
+            "kw_refs": ["KW24", "KW30"]
+          }
+        ],
+        "visual_ref": "VIS13"
+      },
+      {
+        "id": "RP07",
+        "marks": 5,
+        "question_trigger": "Draw a complete Knock-Out fixture for N teams (e.g., N = 11, 13, or 19) with calculations.",
+        "mandatory_headings": [
+          {
+            "heading": "1. Pre-Bracket Calculations Box",
+            "marks_split": 2,
+            "bullet_points": [
+              "Write N, Matches (F01), UH/LH Teams (F02), Total Byes (F03), UH/LH Byes (F04), Rounds (F05)."
+            ],
+            "kw_refs": ["KW12", "KW15", "KW16"]
+          },
+          {
+            "heading": "2. Vertical Bracket & L-U-L-U Bye Placement",
+            "marks_split": 2,
+            "bullet_points": [
+              "List teams 1..N, draw UH/LH divider line, label B1..Bn strictly in L-U-L-U corner order."
+            ],
+            "kw_refs": ["KW15", "KW16"]
+          },
+          {
+            "heading": "3. Round-by-Round Progression & Champion",
+            "marks_split": 1,
+            "bullet_points": [
+              "Pair non-bye teams in Round 1, advance Bye teams into Round 2, mark final winner."
+            ],
+            "kw_refs": ["KW12", "KW15"]
+          }
+        ],
+        "visual_ref": "VIS04"
+      },
+      {
+        "id": "RP08",
+        "marks": 5,
+        "question_trigger": "Draw a Single League fixture using Cyclic Method (N=6/7) OR Tabular Method (N=5/6).",
+        "mandatory_headings": [
+          {
+            "heading": "1. Pre-Draw Formulas Box",
+            "marks_split": 1.5,
+            "bullet_points": [
+              "Compute Total Matches (F07), Total Rounds (F08), and Grid Squares (F09 if Tabular)."
+            ],
+            "kw_refs": ["KW13", "KW18", "KW20"]
+          },
+          {
+            "heading": "2. Rotation Columns (Cyclic) OR Diagonal Grid (Tabular)",
+            "marks_split": 2.5,
+            "bullet_points": [
+              "Cyclic: Pin Team 1 (even) or Bye (odd) top-right and rotate others clockwise.",
+              "Tabular: Draw top-left to bottom-right diagonal and fill round numbers only above it."
+            ],
+            "kw_refs": ["KW18", "KW20"]
+          },
+          {
+            "heading": "3. Round-Wise Match Schedule Check",
+            "marks_split": 1,
+            "bullet_points": [
+              "List round-wise pairings and verify every team plays once per round with zero repeats."
+            ],
+            "kw_refs": ["KW13", "KW18", "KW20"]
+          }
+        ],
+        "visual_ref": "VIS06"
+      }
+    ],
+    "confusion_killers": [
+      {
+        "id": "CK01",
+        "title": "Organising vs Staffing",
+        "visual_ref": "VIS01",
+        "one_second_hook": "Organising designs jobs and org charts (KW02); Staffing recruits and trains humans to fill them (KW03)."
+      },
+      {
+        "id": "CK02",
+        "title": "Technical vs Finance (Equipment Trap)",
+        "visual_ref": "VIS03",
+        "one_second_hook": "Technical sends the requisition list (KW07); Finance actually purchases the equipment (KW09)."
+      },
+      {
+        "id": "CK03",
+        "title": "Logistics vs Technical (During Match)",
+        "visual_ref": "VIS03",
+        "one_second_hook": "Logistics handles injured players, first-aid, food, and medals (KW08); Technical runs matches and jury (KW07)."
+      },
+      {
+        "id": "CK04",
+        "title": "Bye vs Seeding",
+        "visual_ref": "VIS11",
+        "one_second_hook": "Bye skips Round 1 by lottery when N != 2^k; Seeding separates top-ranked teams by merit."
+      },
+      {
+        "id": "CK05",
+        "title": "Upper/Lower Teams vs Upper/Lower Byes",
+        "visual_ref": "VIS04",
+        "one_second_hook": "Odd Teams: Upper gets +1 [(N+1)/2]; Odd Byes: Lower gets +1 [(N_B+1)/2] because B1 starts in LH."
+      },
+      {
+        "id": "CK06",
+        "title": "Knock-Out vs League (Round Robin)",
+        "visual_ref": "VIS10",
+        "one_second_hook": "Knock-Out is fast/cheap (1 loss = out, N-1); League is fair/slow (plays all, N(N-1)/2)."
+      },
+      {
+        "id": "CK07",
+        "title": "Cyclic vs Staircase vs Tabular",
+        "visual_ref": "VIS10",
+        "one_second_hook": "Cyclic spins clockwise (Bye for odd); Staircase uses zero Byes ever; Tabular fills above a grid diagonal."
+      },
+      {
+        "id": "CK08",
+        "title": "Intramural vs Extramural",
+        "visual_ref": "VIS12",
+        "one_second_hook": "Intramural = within 1 school for mass fun; Extramural = between schools for peak performance."
+      },
+      {
+        "id": "CK09",
+        "title": "Health Run vs Run for Cause vs Run for Unity",
+        "visual_ref": "VIS13",
+        "one_second_hook": "Health = general fitness (no age bar); Cause = 1 issue (cancer/green); Unity = brotherhood & integration."
+      }
+    ],
+    "worked_numericals_and_fixtures": [
+      {
+        "id": "WN01",
+        "marks": 5,
+        "prompt": "Draw a Knock-Out fixture for 11 teams with complete step-by-step calculations (Textbook Illus. 3 & 2025 Q31).",
+        "formula_refs": ["F01", "F02", "F03", "F04", "F05", "F06"],
+        "steps": [
+          {
+            "board_line": "Total Teams (N) = 11 | Total Matches = N - 1 = 11 - 1 = 10",
+            "move_trigger": "Always open with N and total matches (F01)",
+            "step_mark": "0.5M",
+            "mark_bleed": "Skipping pre-bracket math drops up to 2/5 marks (MB01)"
+          },
+          {
+            "board_line": "Upper Half = (11+1)/2 = 6 teams (T1-T6) | Lower Half = (11-1)/2 = 5 teams (T7-T11)",
+            "move_trigger": "Odd N gives Upper Half +1 (F02)",
+            "step_mark": "0.5M",
+            "mark_bleed": "Putting 5 in Upper Half breaks the entire bracket"
+          },
+          {
+            "board_line": "Next Power of 2 = 16 (2^4) -> Total Byes (N_B) = 16 - 11 = 5 | Rounds = 4",
+            "move_trigger": "Subtract N from next power of 2; exponent = rounds (F03, F05)",
+            "step_mark": "0.5M",
+            "mark_bleed": "Using 32 instead of 16 gives wrong Bye and Round counts"
+          },
+          {
+            "board_line": "Upper Half Byes = (5-1)/2 = 2 | Lower Half Byes = (5+1)/2 = 3",
+            "move_trigger": "Odd N_B mirror trap: Lower Half gets +1 (F04)",
+            "step_mark": "0.5M",
+            "mark_bleed": "Giving 3 Byes to Upper Half loses 1-2M immediately (MB02)"
+          },
+          {
+            "board_line": "Non-Bye Teams = 11 - 5 = 6 -> R1 Matches = 6/2 = 3 | Byes: B1=T11, B2=T1, B3=T7, B4=T6, B5=T10",
+            "move_trigger": "Apply L-U-L-U corner rule (H04) and verify R1 matches (F06)",
+            "step_mark": "1.5M",
+            "mark_bleed": "Wrong Bye order fails Case Study match-number checks (e.g., M7 = T10 vs T11)"
+          },
+          {
+            "board_line": "R1: 2v3, 4v5, 8v9 | R2: 1vW1, W2v6, 7vW3, 10v11 | R3 (SF): 2 matches | R4 (Final): 1 match -> Champion",
+            "move_trigger": "Advance Bye teams straight into Round 2 and check sum 3+4+2+1 = 10",
+            "step_mark": "1.5M",
+            "mark_bleed": "Forgetting to label Round headings or final winner loses 0.5M"
+          }
+        ],
+        "visual_ref": "VIS04"
+      },
+      {
+        "id": "WN02",
+        "marks": 5,
+        "prompt": "Draw a Single League fixture for 7 teams using the Cyclic Method (2026 Q31 blueprint).",
+        "formula_refs": ["F07", "F08"],
+        "steps": [
+          {
+            "board_line": "Total Teams (N) = 7 (Odd) | Total Matches = N(N-1)/2 = (7 x 6)/2 = 21",
+            "move_trigger": "Calculate Single League match total first (F07)",
+            "step_mark": "0.5M",
+            "mark_bleed": "Using Double League N(N-1) = 42 loses full calculation credit"
+          },
+          {
+            "board_line": "Total Rounds = N = 7 rounds | Matches per Round = (7-1)/2 = 3 matches + 1 Bye",
+            "move_trigger": "Odd N always gives N rounds with 1 Bye per round (F08)",
+            "step_mark": "1M",
+            "mark_bleed": "Writing N-1 = 6 rounds leaves out 3 matches"
+          },
+          {
+            "board_line": "Pin 'Bye' at top-right; Round 1 pairs: 7-Bye, 6-1, 5-2, 4-3",
+            "move_trigger": "Pin Bye top-right for odd N (Team 1 only for even N)",
+            "step_mark": "1M",
+            "mark_bleed": "Fixing Team 1 for odd N breaks equal Bye distribution"
+          },
+          {
+            "board_line": "Rotate teams 1-7 clockwise 1 slot each round: R2 (6-Bye), R3 (5-Bye), R4 (4-Bye), R5 (3-Bye), R6 (2-Bye), R7 (1-Bye)",
+            "move_trigger": "Check Bye descends 7 -> 6 -> 5 -> 4 -> 3 -> 2 -> 1 cleanly",
+            "step_mark": "2M",
+            "mark_bleed": "Rotating anti-clockwise or moving Bye breaks round sequence"
+          },
+          {
+            "board_line": "Sanity Check: 7 rounds x 3 matches = 21 matches; every team gets exactly 1 Bye.",
+            "move_trigger": "Verify total matches and zero duplicate pairings",
+            "step_mark": "0.5M",
+            "mark_bleed": "Duplicate pair in any round deducts 1M"
+          }
+        ],
+        "visual_ref": "VIS06"
+      },
+      {
+        "id": "WN03",
+        "marks": 5,
+        "prompt": "Draw a Single League fixture for 6 teams using the Tabular Method (2026-27 Supplement).",
+        "formula_refs": ["F07", "F08", "F09"],
+        "steps": [
+          {
+            "board_line": "N = 6 (Even) | Matches = 6(5)/2 = 15 | Rounds = N - 1 = 5 | Squares = (6+1)^2 = 49 (7x7 grid)",
+            "move_trigger": "Lock all 3 pre-draw formulas (F07, F08, F09)",
+            "step_mark": "1.5M",
+            "mark_bleed": "Using (N+2)^2 = 64 applies only to odd N"
+          },
+          {
+            "board_line": "Draw 7x7 grid; label A-F on top row and left column; draw top-left to bottom-right diagonal.",
+            "move_trigger": "Draw diagonal before writing any round numbers",
+            "step_mark": "1M",
+            "mark_bleed": "Omitting diagonal or filling lower-left triangle loses 1-2M (MB06)"
+          },
+          {
+            "board_line": "Fill upper triangle: Row A (1,2,3,4,5) | Row B (3,4,5,2) | Row C (5,1,4) | Row D (2,1) | Row E (3)",
+            "move_trigger": "Rows step +2 (wrap 5->1); last col drops 5, 2, 4, 1, 3 (H06)",
+            "step_mark": "1.5M",
+            "mark_bleed": "Repeating a round number in the same row/column causes team clash"
+          },
+          {
+            "board_line": "Schedule: R1(AB,CE,DF) | R2(AC,BF,DE) | R3(AD,BC,EF) | R4(AE,BD,CF) | R5(AF,BE,CD)",
+            "move_trigger": "Group identical round numbers into 5 rounds of 3 matches each",
+            "step_mark": "1M",
+            "mark_bleed": "Skipping round-wise schedule loses final 1M (for N=5 odd, rename F to Bye)"
+          }
+        ],
+        "visual_ref": "VIS08"
+      },
+      {
+        "id": "WN04",
+        "marks": 3,
+        "prompt": "Compute Matches, Half Splits, Byes, Rounds, and Round-1 Matches for a 25-team Knock-Out tournament (Textbook Check).",
+        "formula_refs": ["F01", "F02", "F03", "F04", "F05", "F06"],
+        "steps": [
+          {
+            "board_line": "Total Matches = 25 - 1 = 24 | UH Teams = (25+1)/2 = 13 | LH Teams = (25-1)/2 = 12",
+            "move_trigger": "Apply F01 and odd-team split F02",
+            "step_mark": "1M",
+            "mark_bleed": "Swapping 13 and 12 reverses upper/lower halves"
+          },
+          {
+            "board_line": "Next Power of 2 = 32 (2^5) -> Total Byes = 32 - 25 = 7 | Total Rounds = 5",
+            "move_trigger": "Find smallest 2^k >= 25 (F03, F05)",
+            "step_mark": "1M",
+            "mark_bleed": "Picking 16 instead of 32 gives negative Byes"
+          },
+          {
+            "board_line": "UH Byes = (7-1)/2 = 3 | LH Byes = (7+1)/2 = 4 | Non-Bye = 18 -> R1 Matches = 18/2 = 9",
+            "move_trigger": "Apply odd-Bye mirror split (F04) and R1 match check (F06)",
+            "step_mark": "1M",
+            "mark_bleed": "Verify: 9 (R1) + 8 (R2) + 4 (R3) + 2 (R4) + 1 (R5) = 24 matches"
+          }
+        ],
+        "visual_ref": "VIS05"
+      },
+      {
+        "id": "WN05",
+        "marks": 2,
+        "prompt": "Calculate League winner percentages using British Method (14 pts out of 20 possible) and American Method (4 wins in 5 matches).",
+        "formula_refs": ["F10"],
+        "steps": [
+          {
+            "board_line": "British % = (Total Points Obtained / Total Possible Points) x 100 = (14 / 20) x 100 = 70%",
+            "move_trigger": "British uses points ratio including draws (F10)",
+            "step_mark": "1M",
+            "mark_bleed": "Dividing by matches played instead of total possible points"
+          },
+          {
+            "board_line": "American % = (Matches Won / Matches Played) x 100 = (4 / 5) x 100 = 80%",
+            "move_trigger": "American ignores draw points and uses pure win ratio (F10)",
+            "step_mark": "1M",
+            "mark_bleed": "Mixing British and American denominators loses 1M"
+          }
+        ],
+        "visual_ref": "VIS11"
+      }
+    ]
+  }
+},
+
+
+{
+  "level_2_moderate_case_studies": [
+    {
+      "id": "CS01",
+      "title": "Knock-Out Bracket Analysis (11-Team Kho-Kho Fixture)",
+      "marks": 4,
+      "scenario": "Aarti prepares an 11-team Knock-Out fixture (Upper Half: 1-6, Lower Half: 7-11; Byes: B1=11, B2=1, B3=7, B4=6, B5=10) for a locality Kho-Kho tournament.",
+      "visual_refs": ["VIS04", "VIS11"],
+      "sub_questions": [
+        {
+          "part": "i",
+          "marks": 1,
+          "question": "How many Non-Bye teams play in Round 1?",
+          "answer": "6 teams",
+          "why_in_one_line": "Non-Bye teams = N - N_B = 11 - 5 = 6 (Teams 2, 3, 4, 5, 8, 9 play 3 R1 matches).",
+          "kw_refs": ["KW16"],
+          "formula_refs": ["F06"],
+          "or_choice": null
+        },
+        {
+          "part": "ii",
+          "marks": 1,
+          "question": "Match No. 7 (Round 2) is played between which two teams?",
+          "answer": "Team 10 vs Team 11",
+          "why_in_one_line": "R1 covers M1-M3; R2 has M4 (1v2), M5 (4v6), M6 (7v9), and M7 (10v11).",
+          "kw_refs": ["KW15", "KW16"],
+          "formula_refs": [],
+          "or_choice": null
+        },
+        {
+          "part": "iii",
+          "marks": 1,
+          "question": "If 48 teams entered this Knock-Out tournament, how many Byes would be allotted?",
+          "answer": "16 Byes",
+          "why_in_one_line": "Next power of 2 is 64 (2^6); Byes = 64 - 48 = 16 across 6 rounds.",
+          "kw_refs": ["KW16"],
+          "formula_refs": ["F03", "F05"],
+          "or_choice": null
+        },
+        {
+          "part": "iv",
+          "marks": 1,
+          "question": "Write the formula for Byes in the Lower Half when total Byes (N_B) is odd.",
+          "answer": "(N_B + 1) / 2",
+          "why_in_one_line": "Odd Byes give Lower Half +1 because B1 always starts at Lower Half bottom.",
+          "kw_refs": ["KW16"],
+          "formula_refs": ["F04"],
+          "or_choice": {
+            "question": "Name the provision placing top-ranked teams in separate halves to avoid early clashes.",
+            "answer": "Seeding",
+            "why_in_one_line": "Seeding separates strong teams by ranking so they do not eliminate each other early.",
+            "kw_refs": ["KW17"],
+            "formula_refs": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "CS02",
+      "title": "Misprinted Cyclic League Fixture (7-Team Recovery)",
+      "marks": 4,
+      "scenario": "Anita distributes a 7-team Cyclic League fixture, but the printout only shows Round III (5-Bye, 4-6, 3-7, 2-1) and Round IV (4-Bye, 3-5, 2-6, 1-7).",
+      "visual_refs": ["VIS06", "VIS08"],
+      "sub_questions": [
+        {
+          "part": "i",
+          "marks": 1,
+          "question": "In which round will Team 4 play Team 3?",
+          "answer": "Round I",
+          "why_in_one_line": "Reverse-rotate twice from R3: R2 has 6-Bye, and R1 has 7-Bye, 6-1, 5-2, 4-3.",
+          "kw_refs": ["KW18"],
+          "formula_refs": [],
+          "or_choice": null
+        },
+        {
+          "part": "ii",
+          "marks": 1,
+          "question": "How many total rounds will be played in this tournament?",
+          "answer": "7 rounds",
+          "why_in_one_line": "For odd N in Cyclic League, Total Rounds equals N (7 rounds).",
+          "kw_refs": ["KW18"],
+          "formula_refs": ["F08"],
+          "or_choice": null
+        },
+        {
+          "part": "iii",
+          "marks": 1,
+          "question": "In which round does Team 2 get a Bye?",
+          "answer": "Round VI",
+          "why_in_one_line": "The Bye team drops by 1 each round: R3=5, R4=4, R5=3, R6=2.",
+          "kw_refs": ["KW16", "KW18"],
+          "formula_refs": [],
+          "or_choice": null
+        },
+        {
+          "part": "iv",
+          "marks": 1,
+          "question": "How many total matches will be played in this Single League tournament?",
+          "answer": "21 matches",
+          "why_in_one_line": "Single League total matches = N(N-1)/2 = (7 x 6)/2 = 21.",
+          "kw_refs": ["KW13"],
+          "formula_refs": ["F07"],
+          "or_choice": {
+            "question": "How many grid squares are needed if drawn by the Tabular Method?",
+            "answer": "81 squares",
+            "why_in_one_line": "For odd N=7, Tabular grid squares = (N+2)^2 = 9 x 9 = 81.",
+            "kw_refs": ["KW20"],
+            "formula_refs": ["F09"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "CS03",
+      "title": "State-Level Kabaddi Committees & Live Operations",
+      "marks": 4,
+      "scenario": "Keshav, General Secretary of the State Kabaddi Association, forms the 4 official committees (Technical, Finance, Logistics, Marketing) to run a 17-team State Championship.",
+      "visual_refs": ["VIS03", "VIS02"],
+      "sub_questions": [
+        {
+          "part": "i",
+          "marks": 1,
+          "question": "Which committee handles press releases and print/social media publicity?",
+          "answer": "Marketing Committee",
+          "why_in_one_line": "Marketing owns publicity, press releases, media liaison, sponsorships, and telecast.",
+          "kw_refs": ["KW10"],
+          "formula_refs": [],
+          "or_choice": null
+        },
+        {
+          "part": "ii",
+          "marks": 1,
+          "question": "Which committee maintains the playing fields during and after the tournament?",
+          "answer": "Technical Committee",
+          "why_in_one_line": "Technical owns field layout pre-event and field maintenance post-event.",
+          "kw_refs": ["KW07"],
+          "formula_refs": [],
+          "or_choice": null
+        },
+        {
+          "part": "iii",
+          "marks": 1,
+          "question": "Two players get injured mid-match; which committee manages medical first-aid alongside refreshments and lodging?",
+          "answer": "Logistics Committee",
+          "why_in_one_line": "Logistics manages first-aid/injury care, refreshments, boarding/lodging, transport, and medals.",
+          "kw_refs": ["KW08"],
+          "formula_refs": [],
+          "or_choice": null
+        },
+        {
+          "part": "iv",
+          "marks": 1,
+          "question": "Which committee actually purchases the sports equipment and medals?",
+          "answer": "Finance Committee",
+          "why_in_one_line": "Technical submits equipment requisitions, while Finance executes actual purchasing and payments.",
+          "kw_refs": ["KW09"],
+          "formula_refs": [],
+          "or_choice": {
+            "question": "State two post-event duties of the Finance Committee.",
+            "answer": "Settle all pending bills/accounts and prepare the final financial report.",
+            "why_in_one_line": "Finance closes the tournament by clearing bills, accounts, and submitting the financial report.",
+            "kw_refs": ["KW09"],
+            "formula_refs": []
+          }
+        }
+      ]
+    }
+  ]
+},
+
+
+{
+  "level_3_topper": {
+    "target_score": "68-70/70 zero-bleed",
+    "mcq_ar_landmines": [
+      {
+        "id": "LM01",
+        "type": "MCQ",
+        "trap_statement": "SQP 2025-26 formula trap: Every team plays once and matches = N(N-1).",
+        "correct_answer": "Double League uses N(N-1); Single League uses N(N-1)/2.",
+        "five_second_fix": "Verify whether the denominator /2 is present before picking Single or Double League.",
+        "kw_refs": ["KW13"],
+        "formula_refs": ["F07"],
+        "visual_ref": "VIS10"
+      },
+      {
+        "id": "LM02",
+        "type": "MCQ",
+        "trap_statement": "Purchase of sports equipment is a work of ___ Committee.",
+        "correct_answer": "Finance Committee",
+        "five_second_fix": "Technical only submits the equipment requisition; Finance executes the actual purchase.",
+        "kw_refs": ["KW07", "KW09"],
+        "formula_refs": [],
+        "visual_ref": "VIS03"
+      },
+      {
+        "id": "LM03",
+        "type": "MCQ",
+        "trap_statement": "Two players got injured during the match; which committee manages it?",
+        "correct_answer": "Logistics Committee",
+        "five_second_fix": "First-aid kits and injury care sit under Logistics, not Technical.",
+        "kw_refs": ["KW08"],
+        "formula_refs": [],
+        "visual_ref": "VIS03"
+      },
+      {
+        "id": "LM04",
+        "type": "ASSERTION_REASON",
+        "trap_statement": "(A) Planning is the first step of management. (R) A tournament can be conducted without planning.",
+        "correct_answer": "(A) is true, but (R) is false.",
+        "five_second_fix": "Planning is mandatory to prevent scheduling conflicts and resource wastage.",
+        "kw_refs": ["KW01"],
+        "formula_refs": [],
+        "visual_ref": "VIS01"
+      },
+      {
+        "id": "LM05",
+        "type": "MCQ",
+        "trap_statement": "Which is the next step after planning a sports event?",
+        "correct_answer": "Organising",
+        "five_second_fix": "Follow P-O-S-D-C strictly; Organising comes right after Planning, not Staffing.",
+        "kw_refs": ["KW02"],
+        "formula_refs": [],
+        "visual_ref": "VIS01"
+      },
+      {
+        "id": "LM06",
+        "type": "MCQ",
+        "trap_statement": "Identify the post-competition responsibility of the Technical Committee.",
+        "correct_answer": "Maintenance of the playing field (and returning equipment to store)",
+        "five_second_fix": "Requisition and confirming officials are Pre-event; field maintenance is Post-event.",
+        "kw_refs": ["KW07"],
+        "formula_refs": [],
+        "visual_ref": "VIS03"
+      },
+      {
+        "id": "LM07",
+        "type": "MCQ",
+        "trap_statement": "Formula for Upper Half vs Lower Half Byes when total Byes (N_B) is odd.",
+        "correct_answer": "Upper Half = (N_B - 1)/2 | Lower Half = (N_B + 1)/2",
+        "five_second_fix": "Mirror opposite of Odd Teams: Lower Half gets +1 Bye because B1 starts there.",
+        "kw_refs": ["KW16"],
+        "formula_refs": ["F02", "F04"],
+        "visual_ref": "VIS04"
+      },
+      {
+        "id": "LM08",
+        "type": "MCQ",
+        "trap_statement": "How many Byes are allotted for 16 teams in a Knock-Out tournament?",
+        "correct_answer": "0 Byes",
+        "five_second_fix": "16 is an exact power of 2 (2^4); never subtract from 32.",
+        "kw_refs": ["KW16"],
+        "formula_refs": ["F03"],
+        "visual_ref": "VIS05"
+      },
+      {
+        "id": "LM09",
+        "type": "MCQ",
+        "trap_statement": "Total grid squares needed in the Tabular Method for 7 teams (odd)?",
+        "correct_answer": "81 squares (9 x 9 grid)",
+        "five_second_fix": "Odd N uses (N + 2)^2 squares, matching the grid size of 8 even teams.",
+        "kw_refs": ["KW20"],
+        "formula_refs": ["F09"],
+        "visual_ref": "VIS08"
+      },
+      {
+        "id": "LM10",
+        "type": "MCQ",
+        "trap_statement": "Which is an objective of Intramural (and not Extramural) competitions?",
+        "correct_answer": "Health, fitness, recreation, and mass participation",
+        "five_second_fix": "Peak performance and sports careers belong to Extramurals; fun/mass participation to Intramurals.",
+        "kw_refs": ["KW22", "KW23"],
+        "formula_refs": [],
+        "visual_ref": "VIS12"
+      },
+      {
+        "id": "LM11",
+        "type": "MCQ",
+        "trap_statement": "National Sports Day in India is celebrated on which date?",
+        "correct_answer": "29 August",
+        "five_second_fix": "Marks Major Dhyan Chand's birth anniversary (do not pick 19 or 28 August).",
+        "kw_refs": ["KW26"],
+        "formula_refs": [],
+        "visual_ref": "VIS13"
+      },
+      {
+        "id": "LM12",
+        "type": "MCQ",
+        "trap_statement": "Match: Event showcasing children's prowess vs Race promoting brotherhood.",
+        "correct_answer": "Sports Day (prowess) vs Run for Unity (brotherhood)",
+        "five_second_fix": "Spot exact keywords: prowess = Sports Day; brotherhood/harmony = Run for Unity.",
+        "kw_refs": ["KW26", "KW30"],
+        "formula_refs": [],
+        "visual_ref": "VIS13"
+      }
+    ],
+    "picture_id_drills": [
+      {
+        "id": "PID01",
+        "visual_ref": "VIS04",
+        "spot_cue": "Vertical list 1-11 with B1-B5 brackets merging into one final champion.",
+        "answer": "11-Team Knock-Out Fixture (5 Byes, 6 Non-Bye Teams, 10 Matches)",
+        "confuser_trap": "Do not confuse Non-Bye count (6) with Bye count (5) or Total Matches (10)."
+      },
+      {
+        "id": "PID02",
+        "visual_ref": "VIS05",
+        "spot_cue": "15-team bracket where Team 15 has a straight line skipping Round 1.",
+        "answer": "15-Team Knock-Out Fixture (1 Bye to Team 15; plays least matches = 3)",
+        "confuser_trap": "Team 15 plays only 3 matches to win; every other team plays 4 matches."
+      },
+      {
+        "id": "PID03",
+        "visual_ref": "VIS07",
+        "spot_cue": "Descending stair-like columns starting 1-2 top-left down to 7-8 bottom-right.",
+        "answer": "Staircase Method (Single League, 8 Teams, 28 Matches)",
+        "confuser_trap": "Never label as Cyclic or Tabular; Staircase never uses Byes even for odd N."
+      },
+      {
+        "id": "PID04",
+        "visual_ref": "VIS08",
+        "spot_cue": "Square grid split by a top-left to bottom-right diagonal with numbers only above it.",
+        "answer": "Tabular Method (Single League, 7x7 Grid = 49 Squares)",
+        "confuser_trap": "Check the last column for 'Bye' to distinguish Odd (N=5) from Even (N=6)."
+      }
+    ],
+    "exact_numbers_and_dates": [
+      {
+        "fact": "National Sports Day",
+        "exact_value": "29 August (Major Dhyan Chand's birth anniversary)",
+        "exam_frequency": "HIGH"
+      },
+      {
+        "fact": "Fit India Movement Launch",
+        "exact_value": "29 August 2019 (launched by PM Narendra Modi)",
+        "exam_frequency": "MEDIUM"
+      },
+      {
+        "fact": "Official Organising Structure",
+        "exact_value": "3 Management Levels (Top/Middle/Lower) and 4 Main Committees",
+        "exam_frequency": "HIGH"
+      },
+      {
+        "fact": "Zero-Bye Power-of-2 Series",
+        "exact_value": "2, 4, 8, 16, 32, 64, 128 (N_B = 0 if N matches)",
+        "exam_frequency": "HIGH"
+      },
+      {
+        "fact": "Tabular Grid Benchmarks",
+        "exact_value": "N = 5 or 6 -> 49 squares (7^2) | N = 7 or 8 -> 81 squares (9^2)",
+        "exam_frequency": "HIGH"
+      },
+      {
+        "fact": "League Scoring Points",
+        "exact_value": "Win = 2, Draw = 1, Loss = 0 (Supplement standard; textbook p.20 uses 5/3/0)",
+        "exam_frequency": "MEDIUM"
+      },
+      {
+        "fact": "FIFA World Cup Combination Format",
+        "exact_value": "8 Groups (A-H) x 4 Teams -> Top 2 each enter 16-Team Knock-Out",
+        "exam_frequency": "LOW"
+      },
+      {
+        "fact": "Textbook 25-Team Knock-Out Check",
+        "exact_value": "Matches = 24, Byes = 7, Rounds = 5, UH/LH = 13/12, UH_B/LH_B = 3/4, R1 = 9",
+        "exam_frequency": "MEDIUM"
+      }
+    ],
+    "mark_bleed_audit": [
+      {
+        "id": "MB01",
+        "student_mistake": "Drawing the Knock-Out bracket without writing pre-bracket calculation steps (F01-F05).",
+        "marks_lost": "1.5M to 2M",
+        "fix": "Always write all 6 formula steps in a neat box above the bracket."
+      },
+      {
+        "id": "MB02",
+        "student_mistake": "Putting the odd extra Bye in Upper Half instead of Lower Half.",
+        "marks_lost": "1M to 2M",
+        "fix": "Follow H03: Odd Teams give Upper +1; Odd Byes give Lower +1."
+      },
+      {
+        "id": "MB03",
+        "student_mistake": "Writing outdated committee names like First-Aid, Ground, or Reception Committee.",
+        "marks_lost": "0.5M to 1M",
+        "fix": "Map every duty strictly to Technical, Logistics, Finance, or Marketing."
+      },
+      {
+        "id": "MB04",
+        "student_mistake": "Naming Technical Committee for purchasing equipment or treating an injured player.",
+        "marks_lost": "1M",
+        "fix": "Purchase = Finance; Injury/First-Aid = Logistics; Requisition/Field = Technical."
+      },
+      {
+        "id": "MB05",
+        "student_mistake": "Adding a Bye column in the Staircase Method when N is odd.",
+        "marks_lost": "1M",
+        "fix": "Staircase never uses Byes; only Cyclic and Tabular add a Bye for odd N."
+      },
+      {
+        "id": "MB06",
+        "student_mistake": "Filling cells below the diagonal in Tabular Method or skipping the diagonal line.",
+        "marks_lost": "1M to 2M",
+        "fix": "Draw the top-left to bottom-right diagonal first; fill only the upper-right triangle."
+      },
+      {
+        "id": "MB07",
+        "student_mistake": "Writing long paragraphs without bold sub-headings in 3M and 5M theory answers.",
+        "marks_lost": "0.5M to 1M",
+        "fix": "Use 3 to 5 numbered headings containing exact KW01-KW30 buzzwords."
+      }
+    ],
+    "ten_minute_revision_strip": [
+      "POSDC chain: Plan -> Organise -> Staff -> Direct -> Control (Organising follows Planning, not Staffing).",
+      "4 official committees only: Technical (rules/fields), Logistics (stay/food/first-aid), Finance (budget/purchase), Marketing (media/sponsors).",
+      "3 top committee traps: Purchase = Finance | Injury/First-Aid = Logistics | Post-event field maintenance = Technical.",
+      "Knock-Out math: Matches = N-1 | Byes = 2^k - N (0 if N is 2,4,8,16,32) | Rounds = k.",
+      "Odd mirror rule: Odd Teams -> Upper +1 [(N+1)/2] | Odd Byes -> Lower +1 [(N_B+1)/2].",
+      "Bye & Seed corners (L-U-L-U): B1 = LH bottom -> B2 = UH top -> B3 = LH top -> B4 = UH bottom.",
+      "League matches: Single = N(N-1)/2 | Double = N(N-1) | Rounds = N-1 (even) or N (odd).",
+      "Cyclic pins Team 1 (even) or Bye (odd) top-right and spins clockwise; Staircase uses ZERO Byes ever.",
+      "Tabular grid = (N+1)^2 even or (N+2)^2 odd; draw diagonal and fill upper-right triangle only (N=5 copies N=6 with F -> Bye).",
+      "Tie-breakers: British = (Points Obtained / Possible Points) x 100 | American = (Wins / Played) x 100.",
+      "Intramural = within 1 school for mass fun/fitness; Extramural = inter-school for peak performance/careers.",
+      "Community triggers: Prowess + 29 Aug = Sports Day | No age bar = Health | Spoon/Sack = Fun | Cancer = Cause | Brotherhood = Unity."
+    ]
+  }
+}
+
 ]

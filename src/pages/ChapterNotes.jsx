@@ -20,6 +20,8 @@ import ChemStudio from '../components/ChemistryV3/ChemStudio';
 import { isChemistryV3Data } from '../components/ChemistryV3/chemPath';
 import MathStudio from '../components/MathsV3/MathStudio';
 import { isMathsV3Data } from '../components/MathsV3/mathPath';
+import PeStudio from '../components/PEV3/PeStudio';
+import { isPeV3Data } from '../components/PEV3/pePath';
 import MathsRenderer from '../components/Maths/MathsRenderer';
 import MathImmersiveViewer from '../components/MathsV2/MathImmersiveViewer';
 import MathChapterShell from '../components/MathsV2/MathChapterShell';
@@ -58,6 +60,7 @@ function ChapterNotes() {
     const isMathematics = subjectId === 'mathematics';
     // Chapters in the new maths schema open in the guided studio; older chapters keep the old renderers
     const isMathsV3 = isMathematics && isMathsV3Data(chapterContent);
+    const isPeV3 = isPhysicalEducation && isPeV3Data(chapterContent);
     // Detect math chapters with questions/checkpoints (cards or archetypes)
     const hasMathCheckpoints = isMathematics && !isMathsV3 && (
         (Array.isArray(chapterContent) && chapterContent.some(item => item?.cards?.length > 0 || item?.archetypeId || (Array.isArray(item) && item.some(sub => sub?.cards || sub?.archetypeId)))) ||
@@ -229,9 +232,9 @@ function ChapterNotes() {
 
 
     return (
-        <div className={`min-h-screen bg-stone-950 relative ${isEnglishV2 || isPhysicsV2 || isChemistryV3 || isMathsV3 ? 'overflow-x-clip' : 'overflow-hidden'}`}>{/* clip (not hidden) keeps sticky headers working in the English reader */}
+        <div className={`min-h-screen bg-stone-950 relative ${isEnglishV2 || isPhysicsV2 || isChemistryV3 || isMathsV3 || isPeV3 ? 'overflow-x-clip' : 'overflow-hidden'}`}>{/* clip (not hidden) keeps sticky headers working in the English reader */}
             {/* Background Elements */}
-            {!isMathematics && !isLuminaPhysics && !isPhysicsV2 && !isChemistryV3 && !isEnglishV2 && (
+            {!isMathematics && !isPeV3 && !isLuminaPhysics && !isPhysicsV2 && !isChemistryV3 && !isEnglishV2 && (
                 <div className="absolute inset-0">
                     <div className={`absolute top-0 left-1/4 w-[600px] h-[600px] bg-gradient-to-br ${gradient} opacity-10 rounded-full blur-3xl`}></div>
                     <div className="absolute bottom-1/4 right-1/4 w-[400px] h-[400px] bg-purple-500/10 rounded-full blur-3xl"></div>
@@ -239,7 +242,7 @@ function ChapterNotes() {
             )}
 
             {/* Navigation */}
-            {!isMathematics && !isNewPEFormat && !isLuminaPhysics && !isPhysicsV2 && !isChemistryV3 && !isEnglishV2 && !(isEnglish && isArrayContent && (chapterContent[0]?.foundation || chapterContent[0]?.batch_number)) && (
+            {!isMathematics && !isPeV3 && !isNewPEFormat && !isLuminaPhysics && !isPhysicsV2 && !isChemistryV3 && !isEnglishV2 && !(isEnglish && isArrayContent && (chapterContent[0]?.foundation || chapterContent[0]?.batch_number)) && (
                 <nav className="relative z-10 container-app pt-6">
                     <div className="flex items-center justify-between">
                         <Link
@@ -262,7 +265,7 @@ function ChapterNotes() {
             )}
 
             {/* Header */}
-            {!isEnglish && !isChemistry && !isMathematics && !isNewPEFormat && !isLuminaPhysics && !isPhysicsV2 && (
+            {!isEnglish && !isChemistry && !isMathematics && !isPeV3 && !isNewPEFormat && !isLuminaPhysics && !isPhysicsV2 && (
                 <header className="relative z-10 container-app pt-12 pb-8">
                     <div className="max-w-3xl mx-auto">
                         {/* Badge */}
@@ -281,7 +284,7 @@ function ChapterNotes() {
             )}
 
             {/* Section Tabs */}
-            {sections.length > 0 && !isEnglish && !isChemistry && !isMathematics && !isLuminaPhysics && (
+            {sections.length > 0 && !isEnglish && !isChemistry && !isMathematics && !isPeV3 && !isLuminaPhysics && (
                 <div className="relative z-10 container-app mb-8">
                     <div className="max-w-3xl mx-auto">
                         <div className="flex gap-1 bg-white/5 backdrop-blur-sm p-1 rounded-xl border border-white/10 overflow-x-auto">
@@ -306,10 +309,11 @@ function ChapterNotes() {
             )}
 
             {/* Content */}
-            <main className={`relative z-10 ${isEnglishV2 || isChemistryV3 || isMathsV3 ? 'pb-0' : 'pb-24'} ${isEnglish || isChemistry || isMathematics || isNewPEFormat || isPhysics ? 'w-full px-0' : 'container-app'}`}>
-                <div ref={contentRef} className={isEnglish || isChemistry || isMathematics || isNewPEFormat || isPhysics ? "w-full" : "max-w-3xl mx-auto"}>
+            <main className={`relative z-10 ${isEnglishV2 || isChemistryV3 || isMathsV3 || isPeV3 ? 'pb-0' : 'pb-24'} ${isEnglish || isChemistry || isMathematics || isNewPEFormat || isPeV3 || isPhysics ? 'w-full px-0' : 'container-app'}`}>
+                <div ref={contentRef} className={isEnglish || isChemistry || isMathematics || isNewPEFormat || isPeV3 || isPhysics ? "w-full" : "max-w-3xl mx-auto"}>
 
                     {isMathsV3 && <MathStudio content={chapterContent} chapterId={chapterId} papers={pyqContent} />}
+                    {isPeV3 && <PeStudio content={chapterContent} chapterId={chapterId} papers={practiceContent} />}
                     {isChemistryV3 && <ChemStudio content={chapterContent} chapterId={chapterId} papers={pyqContent} />}
 
                     {isChemistry && !isChemistryV3 && (
@@ -350,7 +354,7 @@ function ChapterNotes() {
                         <PEStudyCardRenderer content={chapterContent} />
                     )}
 
-                    {!isChemistry && !isMathematics && !isNewPEFormat && (activeSection === 'notes' || (isPhysicalEducation && ['formulas', 'practice', 'questions', 'playbook', 'traps'].includes(activeSection)) || (isEnglish && (activeSection === 'analysis' || activeSection === 'notes'))) && (
+                    {!isChemistry && !isMathematics && !isNewPEFormat && !isPeV3 && (activeSection === 'notes' || (isPhysicalEducation && ['formulas', 'practice', 'questions', 'playbook', 'traps'].includes(activeSection)) || (isEnglish && (activeSection === 'analysis' || activeSection === 'notes'))) && (
                         isPhysicalEducation ? (
                             <PhysicalEducationRenderer
                                 content={chapterContent}
@@ -420,7 +424,7 @@ function ChapterNotes() {
             </main>
 
             {/* PDF Download Button - Floating & Dismissible */}
-            {activeSection !== 'pyqs' && !isLuminaPhysics && !isPhysicsV2 && !isChemistryV3 && !isMathsV3 && !isEnglishV2 && chapterContent && (
+            {activeSection !== 'pyqs' && !isLuminaPhysics && !isPhysicsV2 && !isChemistryV3 && !isMathsV3 && !isPeV3 && !isEnglishV2 && chapterContent && (
                 <PDFDownloadButton
                     contentRef={contentRef}
                     filename={activeSection}

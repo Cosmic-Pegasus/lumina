@@ -50,14 +50,14 @@ function Example({ step, data, shown, beatRefs }) {
   );
 }
 
-export function beatsFor(step, data) {
+export function beatsFor(step, data, done = false) {
   if (step.kind === 'example') return Array.from({ length: step.payload.example.steps.length + 2 }, (_, i) => ({ key: `${step.id}-${i}` }));
-  return (BUILD[step.kind]?.(step.payload, { data, level: step.levelNum }) || []).map((b, i) => ({ ...b, key: `${step.id}-${i}` }));
+  return (BUILD[step.kind]?.(step.payload, { data, level: step.levelNum, done }) || []).map((b, i) => ({ ...b, key: `${step.id}-${i}` }));
 }
 
 export default function MathStepView({ step, path, data, done, nextLevel, finish, onPrev, onNext, onLevelUp, onOpenSteps }) {
-  const beats = useMemo(() => beatsFor(step, data), [step, data]);
   const isDone = done.includes(step.id);
+  const beats = useMemo(() => beatsFor(step, data, isDone), [step, data, isDone]);
   const { shown, revealNext, beatRefs, hasMore } = useBeatReveal(step.id, beats.length, isDone);
 
   const stage = path.stages.find((s) => s.id === step.stageId);

@@ -16,6 +16,8 @@ const FIRST_STEPS = [
   { subject: 'chemistry', title: 'The d- and f-Block Elements', note: 'Inorganic, all three levels', to: '/subjects/chemistry/chapters/d-and-f-block/notes' },
   { subject: 'chemistry', title: 'Haloalkanes and Haloarenes', note: 'Organic, all three levels', to: '/subjects/chemistry/chapters/haloalkanes/notes' },
   { subject: 'mathematics', title: 'Integrals', note: 'Calculus, all three levels', to: '/subjects/mathematics/chapters/integrals/notes' },
+  { subject: 'physical-education', title: 'Management of Sporting Events', note: 'Chapter 1, all three levels', to: '/subjects/physical-education/chapters/management-sporting-events/notes' },
+  { subject: 'physical-education', title: 'Yoga as Preventive Measure', note: 'Every pose in motion, all three levels', to: '/subjects/physical-education/chapters/yoga-lifestyle/notes' },
 ];
 
 export default function LandingPage() {
@@ -96,7 +98,7 @@ export default function LandingPage() {
       <section className="lm-wrap hm-first">
         <header>
           <h2>Good places to begin</h2>
-          <p>{NEXT_SUBJECTS.map((s) => s.name).join(' and ')} {NEXT_SUBJECTS.length > 1 ? 'are' : 'is'} being prepared next.</p>
+          {NEXT_SUBJECTS.length > 0 && <p>{NEXT_SUBJECTS.map((s) => s.name).join(' and ')} {NEXT_SUBJECTS.length > 1 ? 'are' : 'is'} being prepared next.</p>}
         </header>
         <ul className="lm-rows">
           {FIRST_STEPS.map((c) => (

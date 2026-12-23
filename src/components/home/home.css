@@ -7,6 +7,8 @@
 }
 html:has(.lm) { color-scheme: dark; }
 .lm h1, .lm h2, .lm h3 { color: var(--ink); font-family: var(--serif); font-weight: 500; letter-spacing: -0.02em; text-wrap: balance; }
+.lm[data-subject='physical-education'] { --serif: 'Red Hat Display', system-ui, sans-serif; font-family: 'Red Hat Text', system-ui, sans-serif; }
+.lm[data-subject='physical-education'] :is(h1, h2, h3) { font-weight: 600; }
 .lm a { color: inherit; text-decoration: none; }
 .lm ul { list-style: none; margin: 0; padding: 0; }
 .lm button { font: inherit; cursor: pointer; }

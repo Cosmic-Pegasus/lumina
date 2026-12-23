@@ -11,7 +11,7 @@ export default function SubjectSelectionPage() {
       <div className="lm-wrap">
         <header className="lm-head">
           <h1>Subjects</h1>
-          <p>Four are ready to study. Pick one and start with a guided chapter.</p>
+          <p>Five are ready to study. Pick one and start with a guided chapter.</p>
         </header>
 
         {LIVE_SUBJECTS.map((s) => (
@@ -38,9 +38,7 @@ export default function SubjectSelectionPage() {
           </section>
         ))}
 
-        <p className="sb-next">
-          Being prepared next: {NEXT_SUBJECTS.map((s) => s.name).join(' and ')}.
-        </p>
+        {NEXT_SUBJECTS.length > 0 && <p className="sb-next">Being prepared next: {NEXT_SUBJECTS.map((s) => s.name).join(' and ')}.</p>}
       </div>
       <SiteFooter />
     </div>

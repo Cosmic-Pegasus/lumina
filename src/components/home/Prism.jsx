@@ -1,6 +1,6 @@
 import React, { useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
 
-const SUBJECTS = ['english', 'physics', 'chemistry', 'mathematics'];
+const SUBJECTS = ['english', 'physics', 'chemistry', 'mathematics', 'physical-education'];
 
 /**
  * White light in, one colour a subject out.
@@ -13,7 +13,7 @@ function Light({ size, prism, from, ends, active }) {
   const top = y - h * 0.6;
   const base = y + h * 0.4;
   const entry = [x - half * 0.5, y - h * 0.1];
-  const exits = [-0.2, -0.1, 0.01, 0.13].map((k) => {
+  const exits = [-0.22, -0.13, -0.03, 0.08, 0.2].map((k) => {
     const py = y + h * k;
     return [x + (half * (py - top)) / h, py];
   });
@@ -106,7 +106,7 @@ export function PrismPicture() {
           size={{ w, h: 210 }}
           prism={{ x: w * 0.42, y: 112, h: 118 }}
           from={[0, 176]}
-          ends={[[w, 26], [w, 78], [w, 132], [w, 188]]}
+          ends={[[w, 20], [w, 62], [w, 106], [w, 150], [w, 194]]}
         />
       )}
     </div>

@@ -40,7 +40,7 @@ export function useStages(count, ms = 1300) {
       setS(to);
       return undefined;
     }
-    const from = now.current > to ? to - 1 : now.current;
+    const from = now.current >= to ? to - 1 : now.current;
     let raf;
     let start;
     const tick = (t) => {

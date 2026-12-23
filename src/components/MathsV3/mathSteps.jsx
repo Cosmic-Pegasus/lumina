@@ -4,9 +4,10 @@ import { Check, Flag, Minus, Play } from 'lucide-react';
 import { marksText } from '../ChemistryV3/chemText';
 import { Choices, Disclosure, EASE, Eq, FormulaChips, Label, Moves, Note, Prose, Reveal, T, Tex, shuffled } from './MathBits';
 import { SelfSheet } from './AnswerSheet';
+import { LeastLines, Line, Lines, Mini, Minis, SeeDo, ShowFormula, Slip, SlipRules, SlipTicks, TestIt, TrapFirst, Twist, showBeats } from './ShowFirst';
 import { short } from './mathPath';
 import Picture, { isFlow } from './visuals/Picture';
-import WarmPicture from './visuals/warm';
+import WarmPicture, { hasWarmPicture } from './visuals/warm';
 
 /* ── Formula cards: the right side stays covered until you have said it ── */
 
@@ -45,14 +46,16 @@ function Recall({ left, right, open, onOpen }) {
   );
 }
 
-function FormulaCard({ f }) {
+function FormulaCard({ f, done }) {
   const rows = statements(f.formula_latex);
   const hidden = rows.filter((r) => r.left).length;
   const [open, setOpen] = useState([]);
   const all = open.length >= hidden;
+  const recalls = <div className="mx-recalls">{rows.map((r, i) => <Recall key={i} {...r} open={open.includes(i)} onOpen={() => setOpen(open.includes(i) ? open.filter((x) => x !== i) : [...open, i])} />)}</div>;
+  if (f.show_first) return <ShowFormula f={f} recalls={recalls} done={done} />;
   return (
     <div className="mx-stack">
-      <div className="mx-recalls">{rows.map((r, i) => <Recall key={i} {...r} open={open.includes(i)} onOpen={() => setOpen(open.includes(i) ? open.filter((x) => x !== i) : [...open, i])} />)}</div>
+      {recalls}
       {hidden > 1 && !all && <button type="button" className="mx-quiet" onClick={() => setOpen(rows.map((_, i) => i))}>Show them all</button>}
       <Note label="Remember it like this">{f.memory_hook}</Note>
       <p className="mx-soft"><T>{`Works when: ${f.domain_or_condition}`}</T></p>
@@ -116,7 +119,7 @@ function Rescue({ items }) {
             <AnimatePresence initial={false}>
               {on && (
                 <motion.div initial={reduce ? false : { height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={reduce ? { opacity: 0 } : { height: 0, opacity: 0 }} transition={{ duration: 0.28, ease: EASE }}>
-                  <div className="mx-rescue-in"><Label tone="accent">Write at least this</Label><Prose text={r.minimum_lines_for_credit} /></div>
+                  <div className="mx-rescue-in">{r.show_first ? <LeastLines s={r.show_first} /> : <><Label tone="accent">Write at least this</Label><Prose text={r.minimum_lines_for_credit} /></>}</div>
                 </motion.div>
               )}
             </AnimatePresence>
@@ -162,16 +165,17 @@ function Slips({ items }) {
 function Race({ slow, fast }) {
   const reduce = useReducedMotion();
   const [run, setRun] = useState(0);
+  const count = (t) => (Array.isArray(t) ? `, ${t.length} lines` : '');
   const lane = (name, text, secs, quick) => (
     <section className={quick ? 'is-fast' : 'is-slow'}>
       <div className="mx-race-lane">
-        <strong>{name}</strong>
+        <strong>{name}{count(text)}</strong>
         <span className="mx-race-track" aria-hidden="true">
           <motion.i key={run} initial={{ width: '0%' }} animate={{ width: run ? '100%' : '0%' }} transition={{ duration: reduce ? 0 : secs, ease: 'linear' }} />
           {run > 0 && <motion.span key={`f${run}`} initial={{ opacity: reduce ? 1 : 0, scale: reduce ? 1 : 0.4 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: reduce ? 0 : secs, type: 'spring', stiffness: 400, damping: 18 }}><Flag size={15} /></motion.span>}
         </span>
       </div>
-      {run > 0 && <motion.div initial={reduce ? false : { opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: reduce ? 0 : quick ? 0.9 : 0.3, duration: 0.4 }}><Prose text={text} /></motion.div>}
+      {run > 0 && <motion.div initial={reduce ? false : { opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: reduce ? 0 : quick ? 0.9 : 0.3, duration: 0.4 }}>{Array.isArray(text) ? <div className="mx-test"><Lines list={text} /></div> : <Prose text={text} />}</motion.div>}
     </section>
   );
   return (
@@ -206,21 +210,25 @@ const Ask = ({ latex }) => {
 
 export { Ask };
 
+const bookPlace = (s) => s.replace(/\s*&\s*/g, ' and ').replace(/\bSec\b/g, 'section').replace(/\bMisc\b/g, 'miscellaneous').replace(/\bEx\b/g, 'exercise');
+
 export const BUILD = {
-  warm: (p, { data }) => [
-    { label: 'See the idea', node: <WarmPicture chapter={data.meta.chapter_id} id={p.id} /> },
-    { label: 'Learn the line', node: <div className="mx-stack"><div className="mx-hero"><Eq latex={p.identity_latex} /></div><Prose text={p.when_needed} /></div> },
+  warm: (p, { data, done }) => [
+    ...(hasWarmPicture(data.meta.chapter_id, p.id) ? [{ label: 'See the idea', node: <WarmPicture chapter={data.meta.chapter_id} id={p.id} /> }] : []),
+    { label: 'Learn the line', node: <div className="mx-stack"><div className="mx-hero"><Eq latex={p.identity_latex} /></div>{p.show_first ? <><Minis items={p.show_first.examples} done={done} /><Disclosure label="When you need it"><Prose text={p.when_needed} /></Disclosure></> : <Prose text={p.when_needed} />}</div> },
     { label: 'Keep it safe', node: <Note tone="good">{p.quick_check}</Note> },
   ],
 
-  rules: (p) => [
-    { label: 'Four rules', node: <Rules items={p.core_rules} /> },
-    { label: 'See it, do it', node: <Reflexes items={p.instant_triggers} /> },
+  rules: (p, { done }) => [
+    { label: 'Four rules', node: p.show_first ? <SlipRules items={p.show_first.rules} /> : <Rules items={p.core_rules} /> },
+    { label: 'See it, do it', node: p.show_first ? <SeeDo items={p.show_first.reflexes} done={done} /> : <Reflexes items={p.instant_triggers} /> },
   ],
 
-  formulas: (list) => list.map((f) => ({ label: <T plain>{f.name}</T>, node: <FormulaCard f={f} /> })),
+  formulas: (list, { done }) => list.map((f) => ({ label: <T plain>{f.name}</T>, node: <FormulaCard f={f} done={done} /> })),
 
-  type({ form, spot, ids, pictures, template }, { data }) {
+  type({ form, spot, ids, pictures, template }, { data, done }) {
+    // the general flow repeats what the solved question already shows, so only real pictures follow it
+    if (form.show_first) return [...showBeats(form.show_first, { ids, done }), ...pictureBeats(pictures.filter((id) => !isFlow(data.visuals[id])), data)];
     const pics = pictures.map((id) => data.visuals[id]);
     const flow = isFlow(pics[0]);
     const seen = pictureBeats(pictures, data);
@@ -250,17 +258,19 @@ export const BUILD = {
   save: ({ rescue, slips, habits }) =>
     rescue
       ? [{ label: null, node: <Rescue items={rescue} /> }]
-      : [{ label: 'Five slips examiners look for', node: <Slips items={slips} /> }, ...(habits.length ? [{ label: 'Three habits that never lose a mark', node: <Rules items={habits} /> }] : [])],
+      : [{ label: 'Five slips examiners look for', node: slips.every((d) => d.show_first) ? <SlipTicks items={slips.map((d) => ({ slip: d.show_first, cost: lost(d.penalty) }))} /> : <Slips items={slips} /> }, ...(habits.length ? [{ label: 'Three habits that never lose a mark', node: <Rules items={habits} /> }] : [])],
 
   choose: (d, { data }) => {
     const ids = [...new Set(d.branch_options.map((b) => b.choose_form_id))];
     return [...d.branch_options.map((b, i) => ({
       label: `Clue ${i + 1} of ${d.branch_options.length}`,
-      node: <Pick clue={b.condition} why={b.why_this_wins} answer={b.choose_form_id} options={shuffled(ids, `${d.id}${i}`).map((id) => ({ id, text: data.forms[id]?.pattern_name || id }))} />,
+      node: <Pick clue={b.condition} show={b.show_first} why={b.why_this_wins} answer={b.choose_form_id} options={shuffled(ids, `${d.id}${i}`).map((id) => ({ id, text: data.forms[id]?.pattern_name || id }))} />,
     })), ...(d.pictures || []).map((id) => ({ label: <T plain>{data.visuals[id].title}</T>, node: <Picture visual={data.visuals[id]} /> }))];
   },
 
-  method: ({ method: m, form, pictures }, { data }) => {
+  method: ({ method: m, form, pictures }, { data, done }) => {
+    const show = m.show_first || form?.show_first;
+    if (show) return [...showBeats(show, { ids: m.formula_ids, done }), ...pictureBeats(pictures.filter((id) => !isFlow(data.visuals[id])), data)];
     const seen = pictureBeats(pictures, data);
     return [
       ...(form ? [{ label: 'When to use it', node: <Prose text={form.what_you_see} className="is-lead" /> }] : []),
@@ -296,8 +306,22 @@ export const BUILD = {
     }),
   ],
 
-  trap: (t, { data }) => {
+  trap: (t, { data, done }) => {
     const v = data.visuals[short(t.visual_ref)];
+    const s = t.show_first;
+    if (s) return [
+      { label: 'Your turn first', node: <TrapFirst s={s} /> },
+      {
+        label: 'Now try its twin',
+        node: (
+          <div className="mx-stack">
+            <Mini e={s.twin} done={done} />
+            {v && !isFlow(v) && <Disclosure label="See it on a picture"><Picture visual={v} /></Disclosure>}
+            {t.ar_option_note && <Disclosure label="If it comes as Assertion-Reason"><Prose text={t.ar_option_note} /></Disclosure>}
+          </div>
+        ),
+      },
+    ];
     return [
       {
         label: 'Your turn first',
@@ -326,16 +350,26 @@ export const BUILD = {
     ];
   },
 
-  twists: (list, { data }) =>
+  twists: (list, { data, done }) =>
     list.map((t, i) => {
       const v = data.visuals[short(t.visual_ref)];
+      if (t.show_first) return {
+        label: `Twist ${i + 1}`,
+        node: (
+          <div className="mx-stack">
+            <Twist s={t.show_first} done={done} />
+            {v && !isFlow(v) && <Disclosure label="See it on a picture"><Picture visual={v} /></Disclosure>}
+            <Disclosure label="Where it is in the book"><div className="mx-stack"><p className="mx-soft">{bookPlace(t.source_location)}</p><Prose text={t.twist_summary} /></div></Disclosure>
+          </div>
+        ),
+      };
       return {
         label: `Twist ${i + 1}`,
         node: (
           <div className="mx-stack">
             <Prose text={t.twist_summary} className="is-lead" />
             <Ask latex={t.board_example_latex} />
-            <p className="mx-soft">{t.source_location.replace(/\s*&\s*/g, ' and ').replace(/\bSec\b/g, 'section').replace(/\bMisc\b/g, 'miscellaneous').replace(/\bEx\b/g, 'exercise')}</p>
+            <p className="mx-soft">{bookPlace(t.source_location)}</p>
             <Reveal prompt="Plan your first move, then check">
               <Note label="The move" tone="accent">{t.kill_move}</Note>
               <div className="mx-final"><Label tone="good">Answer</Label><Eq latex={t.exact_answer_latex} /></div>
@@ -348,15 +382,16 @@ export const BUILD = {
 
   race: (r, { data }) => {
     const v = data.visuals[short(r.visual_ref)];
+    const s = r.show_first;
     return [
-      { label: 'Same answer, two routes', node: <div className="mx-stack">{r.source && <p className="mx-soft">Asked in {r.source.replace(/\s*\/\s*/g, ', ')}</p>}<Race slow={r.slow_brute_force} fast={r.fast_cbse_legal_route} /></div> },
-      { label: 'When you may use it', node: <div className="mx-stack"><Note label="What you gain" tone="good">{r.time_saved}</Note><Note label="Safe in the board exam when">{r.when_safe_to_use}</Note></div> },
-      ...(v ? pictureBeats([short(r.visual_ref)], data) : []),
+      { label: 'Same answer, two routes', node: <div className="mx-stack">{r.source && <p className="mx-soft">Asked in {r.source.replace(/\s*\/\s*/g, ', ')}</p>}{s && <Line latex={s.question_latex} className="is-big" />}<Race slow={s?.slow_latex || r.slow_brute_force} fast={s?.fast_latex || r.fast_cbse_legal_route} /></div> },
+      { label: 'When you may use it', node: <div className="mx-stack">{!s && <Note label="What you gain" tone="good">{r.time_saved}</Note>}<Note label="Safe in the board exam when">{s?.safe || r.when_safe_to_use}</Note></div> },
+      ...(v && !(s && isFlow(v)) ? pictureBeats([short(r.visual_ref)], data) : []),
     ];
   },
 
   checks: (list) =>
-    list.map((c, i) => ({
+    list.map((c, i) => c.show_first ? { label: <T plain>{c.show_first.name}</T>, node: <TestIt s={c.show_first} /> } : ({
       label: `Check ${i + 1}`,
       node: (
         <div className="mx-stack">
@@ -370,13 +405,13 @@ export const BUILD = {
   recap: ({ mode, items }, { data }) => [{ label: null, node: <Recap mode={mode} items={items} data={data} /> }],
 };
 
-function Pick({ clue, options, answer, why }) {
+function Pick({ clue, show, options, answer, why }) {
   const [state, setState] = useState(null);
   return (
     <div className="mx-stack">
-      <Prose text={clue} className="is-lead" />
+      {show ? <Line latex={show.question_latex} className="is-big" /> : <Prose text={clue} className="is-lead" />}
       <Choices options={options} answer={answer} onPick={(right) => setState(right)} />
-      {state !== null && <div role="status"><Note label={state ? 'Yes' : 'Not this time'} tone={state ? 'good' : ''}>{why}</Note></div>}
+      {state !== null && <div role="status"><Note label={state ? 'Yes' : 'Not this time'} tone={state ? 'good' : ''}>{show ? <div className="mx-first"><Prose text={show.tip} /><Label>First line</Label><Lines list={show.first_latex} /></div> : why}</Note></div>}
     </div>
   );
 }
@@ -387,6 +422,8 @@ function Recap({ mode, items, data }) {
       {items.map((raw, i) => {
         if (mode === 'traps') {
           const m = /^(.*?)\s*\(([^()]*mark[^()]*)\)\.?$/s.exec(raw);
+          const s = data.quick.show_first?.traps?.[i];
+          if (s) return <li key={i}><Slip slip={s} />{m && <p className="mx-lost"><Minus size={14} aria-hidden="true" /> {m[2]}</p>}</li>;
           return <li key={i}><Prose text={m ? `${m[1]}.` : raw} />{m && <p className="mx-lost"><Minus size={14} aria-hidden="true" /> {m[2]}</p>}</li>;
         }
         if (mode === 'formulas') {
@@ -403,7 +440,8 @@ function Recap({ mode, items, data }) {
         const m = /^FORM\d+:\s*(.*?):\s(.*?)\s*\(([^()]*mark[^()]*)\)\.?$/s.exec(raw);
         if (!m) return <li key={i}><Prose text={raw.replace(/^FORM\d+:\s*/, '')} /></li>;
         const n = m[3].match(/\d/g) || [];
-        return <li key={i}><h3><T plain>{m[1]}</T></h3><Prose text={`${m[2][0] === '$' ? m[2] : m[2][0].toUpperCase() + m[2].slice(1)}.`} /><p className="mx-soft">Comes for {n.length > 1 ? `${n.slice(0, -1).join(', ')} or ${n[n.length - 1]}` : n[0]} marks</p></li>;
+        const q = data.forms[/^FORM\d+/.exec(raw)[0]]?.show_first?.pair.question_latex;
+        return <li key={i}><h3><T plain>{m[1]}</T></h3>{q && <Line latex={q} />}<Prose text={`${m[2][0] === '$' ? m[2] : m[2][0].toUpperCase() + m[2].slice(1)}.`} /><p className="mx-soft">Comes for {n.length > 1 ? `${n.slice(0, -1).join(', ')} or ${n[n.length - 1]}` : n[0]} marks</p></li>;
       })}
     </ol>
   );

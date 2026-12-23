@@ -30,7 +30,31 @@
         "formula_latex": "\\int x^n\\,dx = \\frac{x^{n+1}}{n+1} + C",
         "domain_or_condition": "n != -1",
         "sympy_expr": "integrate(x**n, x)",
-        "memory_hook": "Add 1 to the power and divide by that same new power; never use this on $x^{-1}$ or you divide by zero."
+        "memory_hook": "Add 1 to the power and divide by that same new power; never use this on $x^{-1}$ or you divide by zero.",
+        "show_first": {
+          "examples": [
+            {
+              "label": "A whole power",
+              "question_latex": "\\int x^4\\,dx",
+              "answer_latex": [
+                "\\frac{x^5}{5} + C"
+              ]
+            },
+            {
+              "label": "A root",
+              "question_latex": "\\int \\sqrt{x}\\,dx",
+              "answer_latex": [
+                "\\int x^{1/2}\\,dx",
+                "\\frac{2}{3}x^{3/2} + C"
+              ]
+            }
+          ],
+          "slip": {
+            "wrong_latex": "\\int x^{-1}\\,dx = \\frac{x^0}{0} + C",
+            "right_latex": "\\int x^{-1}\\,dx = \\log|x| + C",
+            "why": "The one power this rule cannot do."
+          }
+        }
       },
       {
         "id": "MATH12-CH07-F02",
@@ -39,7 +63,31 @@
         "formula_latex": "\\int \\frac{1}{x}\\,dx = \\log|x| + C",
         "domain_or_condition": "x != 0",
         "sympy_expr": "integrate(1/x, x)",
-        "memory_hook": "Always keep the $|x|$ bars inside $\\log$, especially when limits are negative like $-5$ to $-1$."
+        "memory_hook": "Always keep the $|x|$ bars inside $\\log$, especially when limits are negative like $-5$ to $-1$.",
+        "show_first": {
+          "examples": [
+            {
+              "label": "A number on top",
+              "question_latex": "\\int \\frac{3}{x}\\,dx",
+              "answer_latex": [
+                "3\\log|x| + C"
+              ]
+            },
+            {
+              "label": "Negative limits",
+              "question_latex": "\\int_{-5}^{-1} \\frac{1}{x}\\,dx",
+              "answer_latex": [
+                "\\log|-1| - \\log|-5|",
+                "-\\log 5"
+              ]
+            }
+          ],
+          "slip": {
+            "wrong_latex": "\\int_{-5}^{-1} \\frac{1}{x}\\,dx = \\log(-1) - \\log(-5)",
+            "right_latex": "\\int_{-5}^{-1} \\frac{1}{x}\\,dx = \\log|-1| - \\log|-5|",
+            "why": "A log cannot take a negative number. The bars fix that."
+          }
+        }
       },
       {
         "id": "MATH12-CH07-F03",
@@ -48,7 +96,30 @@
         "formula_latex": "\\int e^x\\,dx = e^x + C;\\quad \\int a^x\\,dx = \\frac{a^x}{\\log a} + C",
         "domain_or_condition": "a > 0, a != 1",
         "sympy_expr": "integrate(a**x, x)",
-        "memory_hook": "For $a^x$, DIVIDE by $\\log a$ (multiplying by $\\log a$ is for derivatives, not integrals)."
+        "memory_hook": "For $a^x$, DIVIDE by $\\log a$ (multiplying by $\\log a$ is for derivatives, not integrals).",
+        "show_first": {
+          "examples": [
+            {
+              "label": "Base e",
+              "question_latex": "\\int 5e^x\\,dx",
+              "answer_latex": [
+                "5e^x + C"
+              ]
+            },
+            {
+              "label": "Any other base",
+              "question_latex": "\\int 2^x\\,dx",
+              "answer_latex": [
+                "\\frac{2^x}{\\log 2} + C"
+              ]
+            }
+          ],
+          "slip": {
+            "wrong_latex": "\\int 2^x\\,dx = 2^x\\log 2 + C",
+            "right_latex": "\\int 2^x\\,dx = \\frac{2^x}{\\log 2} + C",
+            "why": "Differentiating multiplies by the log. Integrating divides."
+          }
+        }
       },
       {
         "id": "MATH12-CH07-F04",
@@ -57,7 +128,31 @@
         "formula_latex": "\\int \\sin x\\,dx = -\\cos x + C,\\ \\int \\cos x\\,dx = \\sin x + C,\\ \\int \\sec^2 x\\,dx = \\tan x + C,\\ \\int \\csc^2 x\\,dx = -\\cot x + C,\\ \\int \\sec x\\tan x\\,dx = \\sec x + C,\\ \\int \\csc x\\cot x\\,dx = -\\csc x + C",
         "domain_or_condition": "Valid wherever the trig term is defined",
         "sympy_expr": "integrate(sin(x), x)",
-        "memory_hook": "Every answer starting with the letter 'c' ($\\cos, \\cot, \\csc$) gets a minus sign in front."
+        "memory_hook": "Every answer starting with the letter 'c' ($\\cos, \\cot, \\csc$) gets a minus sign in front.",
+        "show_first": {
+          "examples": [
+            {
+              "label": "Two at once",
+              "question_latex": "\\int (\\sin x + \\sec^2 x)\\,dx",
+              "answer_latex": [
+                "-\\cos x + \\tan x + C"
+              ]
+            },
+            {
+              "label": "Split it first",
+              "question_latex": "\\int \\frac{1 + \\sin x}{\\cos^2 x}\\,dx",
+              "answer_latex": [
+                "\\int (\\sec^2 x + \\sec x\\tan x)\\,dx",
+                "\\tan x + \\sec x + C"
+              ]
+            }
+          ],
+          "slip": {
+            "wrong_latex": "\\int \\sin x\\,dx = \\cos x + C",
+            "right_latex": "\\int \\sin x\\,dx = -\\cos x + C",
+            "why": "Differentiate $-\\cos x$ and you get $\\sin x$ back."
+          }
+        }
       },
       {
         "id": "MATH12-CH07-F05",
@@ -66,7 +161,30 @@
         "formula_latex": "\\int f(ax + b)\\,dx = \\frac{1}{a}F(ax + b) + C",
         "domain_or_condition": "a != 0, F'(x) = f(x)",
         "sympy_expr": "integrate(f(a*x + b), x)",
-        "memory_hook": "Integrate normally, then divide by the number multiplying $x$ (watch negative numbers like $7 - 4x$)."
+        "memory_hook": "Integrate normally, then divide by the number multiplying $x$ (watch negative numbers like $7 - 4x$).",
+        "show_first": {
+          "examples": [
+            {
+              "label": "A number inside",
+              "question_latex": "\\int \\cos 3x\\,dx",
+              "answer_latex": [
+                "\\frac{1}{3}\\sin 3x + C"
+              ]
+            },
+            {
+              "label": "A negative number inside",
+              "question_latex": "\\int \\frac{1}{7 - 4x}\\,dx",
+              "answer_latex": [
+                "-\\frac{1}{4}\\log|7 - 4x| + C"
+              ]
+            }
+          ],
+          "slip": {
+            "wrong_latex": "\\int e^{2x}\\,dx = 2e^{2x} + C",
+            "right_latex": "\\int e^{2x}\\,dx = \\frac{1}{2}e^{2x} + C",
+            "why": "Divide by the number in front of $x$."
+          }
+        }
       },
       {
         "id": "MATH12-CH07-F06",
@@ -75,7 +193,32 @@
         "formula_latex": "\\int \\frac{f'(x)}{f(x)}\\,dx = \\log|f(x)| + C",
         "domain_or_condition": "f(x) != 0",
         "sympy_expr": "integrate(diff(f(x), x)/f(x), x)",
-        "memory_hook": "Top is the exact derivative of the bottom? Answer is straight $\\log|\\text{bottom}|$; adjust any missing constant outside."
+        "memory_hook": "Top is the exact derivative of the bottom? Answer is straight $\\log|\\text{bottom}|$; adjust any missing constant outside.",
+        "show_first": {
+          "examples": [
+            {
+              "label": "The top is ready",
+              "question_latex": "\\int \\frac{\\partner{2x}}{\\piece{x^2 + 1}}\\,dx",
+              "answer_latex": [
+                "\\log|\\piece{x^2 + 1}| + C"
+              ]
+            },
+            {
+              "label": "The top needs a number",
+              "question_latex": "\\int \\frac{x}{\\piece{x^2 + 1}}\\,dx",
+              "answer_latex": [
+                "\\frac{1}{2}\\int \\frac{\\partner{2x}}{\\piece{x^2 + 1}}\\,dx",
+                "\\frac{1}{2}\\log|\\piece{x^2 + 1}| + C"
+              ]
+            }
+          ],
+          "rule_latex": "\\int \\frac{\\partner{f'(x)}}{\\piece{f(x)}}\\,dx = \\log|\\piece{f(x)}| + C",
+          "slip": {
+            "wrong_latex": "\\int \\frac{x}{x^2 + 1}\\,dx = \\log|x^2 + 1| + C",
+            "right_latex": "\\int \\frac{x}{x^2 + 1}\\,dx = \\frac{1}{2}\\log|x^2 + 1| + C",
+            "why": "The top must be exactly $2x$."
+          }
+        }
       },
       {
         "id": "MATH12-CH07-F07",
@@ -84,7 +227,38 @@
         "formula_latex": "\\int \\tan x\\,dx = \\log|\\sec x| + C = -\\log|\\cos x| + C;\\quad \\int \\cot x\\,dx = \\log|\\sin x| + C",
         "domain_or_condition": "cos(x) != 0 for tan(x); sin(x) != 0 for cot(x)",
         "sympy_expr": "integrate(tan(x), x)",
-        "memory_hook": "$\\tan x$ takes $\\log|\\sec x|$ (or MINUS $\\log|\\cos x|$); $\\cot x$ takes $+\\log|\\sin x|$."
+        "memory_hook": "$\\tan x$ takes $\\log|\\sec x|$ (or MINUS $\\log|\\cos x|$); $\\cot x$ takes $+\\log|\\sin x|$.",
+        "show_first": {
+          "origin": {
+            "title": "Where it comes from",
+            "example_latex": [
+              "\\int \\tan x\\,dx = \\int \\frac{\\partner{\\sin x}}{\\piece{\\cos x}}\\,dx",
+              "= -\\log|\\piece{\\cos x}| + C",
+              "= \\log|\\sec x| + C"
+            ]
+          },
+          "examples": [
+            {
+              "label": "With tan",
+              "question_latex": "\\int \\tan 3x\\,dx",
+              "answer_latex": [
+                "\\frac{1}{3}\\log|\\sec 3x| + C"
+              ]
+            },
+            {
+              "label": "With cot",
+              "question_latex": "\\int \\cot 5x\\,dx",
+              "answer_latex": [
+                "\\frac{1}{5}\\log|\\sin 5x| + C"
+              ]
+            }
+          ],
+          "slip": {
+            "wrong_latex": "\\int \\tan x\\,dx = \\log|\\cos x| + C",
+            "right_latex": "\\int \\tan x\\,dx = -\\log|\\cos x| + C",
+            "why": "The derivative of $\\cos x$ is $-\\sin x$."
+          }
+        }
       },
       {
         "id": "MATH12-CH07-F08",
@@ -93,7 +267,31 @@
         "formula_latex": "\\int \\sec x\\,dx = \\log|\\sec x + \\tan x| + C;\\quad \\int \\csc x\\,dx = \\log|\\csc x - \\cot x| + C",
         "domain_or_condition": "cos(x) != 0 for sec(x); sin(x) != 0 for csc(x)",
         "sympy_expr": "integrate(sec(x), x)",
-        "memory_hook": "$\\sec x$ pairs with PLUS $\\tan x$; $\\csc x$ pairs with MINUS $\\cot x$."
+        "memory_hook": "$\\sec x$ pairs with PLUS $\\tan x$; $\\csc x$ pairs with MINUS $\\cot x$.",
+        "show_first": {
+          "examples": [
+            {
+              "label": "With sec",
+              "question_latex": "\\int \\sec 2x\\,dx",
+              "answer_latex": [
+                "\\frac{1}{2}\\log|\\sec 2x + \\tan 2x| + C"
+              ]
+            },
+            {
+              "label": "With cosec",
+              "question_latex": "\\int \\frac{1}{\\sin x}\\,dx",
+              "answer_latex": [
+                "\\int \\csc x\\,dx",
+                "\\log|\\csc x - \\cot x| + C"
+              ]
+            }
+          ],
+          "slip": {
+            "wrong_latex": "\\int \\csc x\\,dx = \\log|\\csc x + \\cot x| + C",
+            "right_latex": "\\int \\csc x\\,dx = \\log|\\csc x - \\cot x| + C",
+            "why": "sec takes the plus. cosec takes the minus."
+          }
+        }
       },
       {
         "id": "MATH12-CH07-F09",
@@ -102,7 +300,31 @@
         "formula_latex": "\\int \\frac{dx}{x^2 - a^2} = \\frac{1}{2a}\\log\\left|\\frac{x - a}{x + a}\\right| + C",
         "domain_or_condition": "a > 0, |x| != a",
         "sympy_expr": "integrate(1/(x**2 - a**2), x)",
-        "memory_hook": "When $x^2$ comes first with a minus, $(x - a)$ sits on top; never drop the $\\frac{1}{2a}$ in front."
+        "memory_hook": "When $x^2$ comes first with a minus, $(x - a)$ sits on top; never drop the $\\frac{1}{2a}$ in front.",
+        "show_first": {
+          "examples": [
+            {
+              "label": "Read off the 3",
+              "question_latex": "\\int \\frac{dx}{x^2 - 9}",
+              "answer_latex": [
+                "\\frac{1}{6}\\log\\left|\\frac{x - 3}{x + 3}\\right| + C"
+              ]
+            },
+            {
+              "label": "A number with $x^2$",
+              "question_latex": "\\int \\frac{dx}{4x^2 - 9}",
+              "answer_latex": [
+                "\\int \\frac{dx}{(2x)^2 - 3^2}",
+                "\\frac{1}{12}\\log\\left|\\frac{2x - 3}{2x + 3}\\right| + C"
+              ]
+            }
+          ],
+          "slip": {
+            "wrong_latex": "\\int \\frac{dx}{x^2 - 9} = \\log\\left|\\frac{x - 3}{x + 3}\\right| + C",
+            "right_latex": "\\int \\frac{dx}{x^2 - 9} = \\frac{1}{6}\\log\\left|\\frac{x - 3}{x + 3}\\right| + C",
+            "why": "Here $a = 3$, so $2a = 6$ goes below the 1."
+          }
+        }
       },
       {
         "id": "MATH12-CH07-F10",
@@ -111,7 +333,31 @@
         "formula_latex": "\\int \\frac{dx}{a^2 - x^2} = \\frac{1}{2a}\\log\\left|\\frac{a + x}{a - x}\\right| + C",
         "domain_or_condition": "a > 0, |x| != a",
         "sympy_expr": "integrate(1/(a**2 - x**2), x)",
-        "memory_hook": "When $a^2$ comes first with a minus, $(a + x)$ sits on top and $(a - x)$ sits at the bottom."
+        "memory_hook": "When $a^2$ comes first with a minus, $(a + x)$ sits on top and $(a - x)$ sits at the bottom.",
+        "show_first": {
+          "examples": [
+            {
+              "label": "Read off the 4",
+              "question_latex": "\\int \\frac{dx}{16 - x^2}",
+              "answer_latex": [
+                "\\frac{1}{8}\\log\\left|\\frac{4 + x}{4 - x}\\right| + C"
+              ]
+            },
+            {
+              "label": "A number with $x^2$",
+              "question_latex": "\\int \\frac{dx}{9 - 4x^2}",
+              "answer_latex": [
+                "\\int \\frac{dx}{3^2 - (2x)^2}",
+                "\\frac{1}{12}\\log\\left|\\frac{3 + 2x}{3 - 2x}\\right| + C"
+              ]
+            }
+          ],
+          "slip": {
+            "wrong_latex": "\\int \\frac{dx}{16 - x^2} = \\frac{1}{8}\\log\\left|\\frac{x - 4}{x + 4}\\right| + C",
+            "right_latex": "\\int \\frac{dx}{16 - x^2} = \\frac{1}{8}\\log\\left|\\frac{4 + x}{4 - x}\\right| + C",
+            "why": "The number comes first, so the plus goes on top."
+          }
+        }
       },
       {
         "id": "MATH12-CH07-F11",
@@ -120,7 +366,31 @@
         "formula_latex": "\\int \\frac{dx}{x^2 + a^2} = \\frac{1}{a}\\tan^{-1}\\left(\\frac{x}{a}\\right) + C",
         "domain_or_condition": "a > 0",
         "sympy_expr": "integrate(1/(x**2 + a**2), x)",
-        "memory_hook": "No square root and a plus sign means $\\tan^{-1}$ with $\\frac{1}{a}$ out front; also divide by $k$ if you see $(kx)^2$."
+        "memory_hook": "No square root and a plus sign means $\\tan^{-1}$ with $\\frac{1}{a}$ out front; also divide by $k$ if you see $(kx)^2$.",
+        "show_first": {
+          "examples": [
+            {
+              "label": "Read off the 3",
+              "question_latex": "\\int \\frac{dx}{x^2 + 9}",
+              "answer_latex": [
+                "\\frac{1}{3}\\tan^{-1}\\left(\\frac{x}{3}\\right) + C"
+              ]
+            },
+            {
+              "label": "A number with $x^2$",
+              "question_latex": "\\int \\frac{dx}{1 + 4x^2}",
+              "answer_latex": [
+                "\\int \\frac{dx}{1 + (2x)^2}",
+                "\\frac{1}{2}\\tan^{-1}(2x) + C"
+              ]
+            }
+          ],
+          "slip": {
+            "wrong_latex": "\\int \\frac{dx}{x^2 + 9} = \\tan^{-1}\\left(\\frac{x}{3}\\right) + C",
+            "right_latex": "\\int \\frac{dx}{x^2 + 9} = \\frac{1}{3}\\tan^{-1}\\left(\\frac{x}{3}\\right) + C",
+            "why": "The $\\frac{1}{3}$ in front is part of the formula."
+          }
+        }
       },
       {
         "id": "MATH12-CH07-F12",
@@ -129,7 +399,30 @@
         "formula_latex": "\\int \\frac{dx}{\\sqrt{x^2 - a^2}} = \\log\\left|x + \\sqrt{x^2 - a^2}\\right| + C",
         "domain_or_condition": "|x| > a > 0",
         "sympy_expr": "integrate(1/sqrt(x**2 - a**2), x)",
-        "memory_hook": "Square root in the bottom with $x^2$ first has NO $\\frac{1}{2a}$ in front—just $\\log|x + \\text{same root}|$."
+        "memory_hook": "Square root in the bottom with $x^2$ first has NO $\\frac{1}{2a}$ in front—just $\\log|x + \\text{same root}|$.",
+        "show_first": {
+          "examples": [
+            {
+              "label": "Read off the 9",
+              "question_latex": "\\int \\frac{dx}{\\sqrt{x^2 - 9}}",
+              "answer_latex": [
+                "\\log|x + \\sqrt{x^2 - 9}| + C"
+              ]
+            },
+            {
+              "label": "A number with $x^2$",
+              "question_latex": "\\int \\frac{dx}{\\sqrt{4x^2 - 9}}",
+              "answer_latex": [
+                "\\frac{1}{2}\\log|2x + \\sqrt{4x^2 - 9}| + C"
+              ]
+            }
+          ],
+          "slip": {
+            "wrong_latex": "\\int \\frac{dx}{\\sqrt{x^2 - 9}} = \\frac{1}{6}\\log\\left|\\frac{x - 3}{x + 3}\\right| + C",
+            "right_latex": "\\int \\frac{dx}{\\sqrt{x^2 - 9}} = \\log|x + \\sqrt{x^2 - 9}| + C",
+            "why": "The root changes the formula."
+          }
+        }
       },
       {
         "id": "MATH12-CH07-F13",
@@ -138,7 +431,30 @@
         "formula_latex": "\\int \\frac{dx}{\\sqrt{x^2 + a^2}} = \\log\\left|x + \\sqrt{x^2 + a^2}\\right| + C",
         "domain_or_condition": "a > 0",
         "sympy_expr": "integrate(1/sqrt(x**2 + a**2), x)",
-        "memory_hook": "Do not confuse this with $\\tan^{-1}$—the square root turns it into $\\log|x + \\text{same root}|$."
+        "memory_hook": "Do not confuse this with $\\tan^{-1}$—the square root turns it into $\\log|x + \\text{same root}|$.",
+        "show_first": {
+          "examples": [
+            {
+              "label": "Read off the 16",
+              "question_latex": "\\int \\frac{dx}{\\sqrt{x^2 + 16}}",
+              "answer_latex": [
+                "\\log|x + \\sqrt{x^2 + 16}| + C"
+              ]
+            },
+            {
+              "label": "A number with $x^2$",
+              "question_latex": "\\int \\frac{dx}{\\sqrt{9x^2 + 1}}",
+              "answer_latex": [
+                "\\frac{1}{3}\\log|3x + \\sqrt{9x^2 + 1}| + C"
+              ]
+            }
+          ],
+          "slip": {
+            "wrong_latex": "\\int \\frac{dx}{\\sqrt{x^2 + 16}} = \\frac{1}{4}\\tan^{-1}\\left(\\frac{x}{4}\\right) + C",
+            "right_latex": "\\int \\frac{dx}{\\sqrt{x^2 + 16}} = \\log|x + \\sqrt{x^2 + 16}| + C",
+            "why": "The inverse tan is for the same bottom with no root."
+          }
+        }
       },
       {
         "id": "MATH12-CH07-F14",
@@ -147,7 +463,31 @@
         "formula_latex": "\\int \\frac{dx}{\\sqrt{a^2 - x^2}} = \\sin^{-1}\\left(\\frac{x}{a}\\right) + C",
         "domain_or_condition": "|x| < a, a > 0",
         "sympy_expr": "integrate(1/sqrt(a**2 - x**2), x)",
-        "memory_hook": "No $\\frac{1}{a}$ in front of $\\sin^{-1}(x/a)$—only $\\tan^{-1}$ gets a $\\frac{1}{a}$ prefix."
+        "memory_hook": "No $\\frac{1}{a}$ in front of $\\sin^{-1}(x/a)$—only $\\tan^{-1}$ gets a $\\frac{1}{a}$ prefix.",
+        "show_first": {
+          "examples": [
+            {
+              "label": "Read off the 5",
+              "question_latex": "\\int \\frac{dx}{\\sqrt{25 - x^2}}",
+              "answer_latex": [
+                "\\sin^{-1}\\left(\\frac{x}{5}\\right) + C"
+              ]
+            },
+            {
+              "label": "A number with $x^2$",
+              "question_latex": "\\int \\frac{dx}{\\sqrt{9 - 4x^2}}",
+              "answer_latex": [
+                "\\int \\frac{dx}{\\sqrt{3^2 - (2x)^2}}",
+                "\\frac{1}{2}\\sin^{-1}\\left(\\frac{2x}{3}\\right) + C"
+              ]
+            }
+          ],
+          "slip": {
+            "wrong_latex": "\\int \\frac{dx}{\\sqrt{25 - x^2}} = \\frac{1}{5}\\sin^{-1}\\left(\\frac{x}{5}\\right) + C",
+            "right_latex": "\\int \\frac{dx}{\\sqrt{25 - x^2}} = \\sin^{-1}\\left(\\frac{x}{5}\\right) + C",
+            "why": "The 5 stays inside. It never comes out front."
+          }
+        }
       },
       {
         "id": "MATH12-CH07-F15",
@@ -156,7 +496,31 @@
         "formula_latex": "\\int \\sqrt{x^2 - a^2}\\,dx = \\frac{x}{2}\\sqrt{x^2 - a^2} - \\frac{a^2}{2}\\log\\left|x + \\sqrt{x^2 - a^2}\\right| + C",
         "domain_or_condition": "|x| >= a > 0",
         "sympy_expr": "integrate(sqrt(x**2 - a**2), x)",
-        "memory_hook": "This is the ONLY one of the three top-root formulas with a MINUS sign before $\\frac{a^2}{2}$."
+        "memory_hook": "This is the ONLY one of the three top-root formulas with a MINUS sign before $\\frac{a^2}{2}$.",
+        "show_first": {
+          "examples": [
+            {
+              "label": "Read off the 4",
+              "question_latex": "\\int \\sqrt{x^2 - 4}\\,dx",
+              "answer_latex": [
+                "\\frac{x}{2}\\sqrt{x^2 - 4} - 2\\log|x + \\sqrt{x^2 - 4}| + C"
+              ]
+            },
+            {
+              "label": "Complete the square first",
+              "question_latex": "\\int \\sqrt{x^2 + 2x - 3}\\,dx",
+              "answer_latex": [
+                "\\int \\sqrt{(x + 1)^2 - 2^2}\\,dx",
+                "\\frac{x + 1}{2}\\sqrt{x^2 + 2x - 3} - 2\\log|x + 1 + \\sqrt{x^2 + 2x - 3}| + C"
+              ]
+            }
+          ],
+          "slip": {
+            "wrong_latex": "\\frac{x}{2}\\sqrt{x^2 - 4} + 2\\log|x + \\sqrt{x^2 - 4}| + C",
+            "right_latex": "\\frac{x}{2}\\sqrt{x^2 - 4} - 2\\log|x + \\sqrt{x^2 - 4}| + C",
+            "why": "Minus inside the root, minus before the log."
+          }
+        }
       },
       {
         "id": "MATH12-CH07-F16",
@@ -165,7 +529,33 @@
         "formula_latex": "\\int \\sqrt{x^2 + a^2}\\,dx = \\frac{x}{2}\\sqrt{x^2 + a^2} + \\frac{a^2}{2}\\log\\left|x + \\sqrt{x^2 + a^2}\\right| + C",
         "domain_or_condition": "a > 0",
         "sympy_expr": "integrate(sqrt(x**2 + a**2), x)",
-        "memory_hook": "Half-$x$ times the root PLUS $\\frac{a^2}{2}$ times its matching bottom-root formula (`F13`); never use power rule here."
+        "memory_hook": "Half-$x$ times the root PLUS $\\frac{a^2}{2}$ times its matching bottom-root formula (`F13`); never use power rule here.",
+        "show_first": {
+          "examples": [
+            {
+              "label": "Read off the 9",
+              "question_latex": "\\int \\sqrt{x^2 + 9}\\,dx",
+              "answer_latex": [
+                "\\frac{x}{2}\\sqrt{x^2 + 9} + \\frac{9}{2}\\log|x + \\sqrt{x^2 + 9}| + C"
+              ]
+            },
+            {
+              "label": "A number with $x^2$",
+              "question_latex": "\\int \\sqrt{1 + 4x^2}\\,dx",
+              "answer_latex": [
+                "\\frac{x}{2}\\sqrt{1 + 4x^2} + \\frac{1}{4}\\log|2x + \\sqrt{1 + 4x^2}| + C"
+              ]
+            }
+          ],
+          "slip": {
+            "wrong_latex": "\\int \\sqrt{x^2 + 9}\\,dx = \\frac{2}{3}(x^2 + 9)^{3/2} + C",
+            "right_latex": [
+              "\\int \\sqrt{x^2 + 9}\\,dx = \\frac{x}{2}\\sqrt{x^2 + 9}",
+              "\\quad +\\; \\frac{9}{2}\\log|x + \\sqrt{x^2 + 9}| + C"
+            ],
+            "why": "The power rule needs a plain $x$ inside, not $x^2$."
+          }
+        }
       },
       {
         "id": "MATH12-CH07-F17",
@@ -174,7 +564,31 @@
         "formula_latex": "\\int \\sqrt{a^2 - x^2}\\,dx = \\frac{x}{2}\\sqrt{a^2 - x^2} + \\frac{a^2}{2}\\sin^{-1}\\left(\\frac{x}{a}\\right) + C",
         "domain_or_condition": "|x| <= a, a > 0",
         "sympy_expr": "integrate(sqrt(a**2 - x**2), x)",
-        "memory_hook": "Half-$x$ times the root PLUS $\\frac{a^2}{2}\\sin^{-1}(x/a)$; never drop the $\\frac{1}{2}$ on $a^2$."
+        "memory_hook": "Half-$x$ times the root PLUS $\\frac{a^2}{2}\\sin^{-1}(x/a)$; never drop the $\\frac{1}{2}$ on $a^2$.",
+        "show_first": {
+          "examples": [
+            {
+              "label": "Read off the 9",
+              "question_latex": "\\int \\sqrt{9 - x^2}\\,dx",
+              "answer_latex": [
+                "\\frac{x}{2}\\sqrt{9 - x^2} + \\frac{9}{2}\\sin^{-1}\\left(\\frac{x}{3}\\right) + C"
+              ]
+            },
+            {
+              "label": "With limits",
+              "question_latex": "\\int_0^3 \\sqrt{9 - x^2}\\,dx",
+              "answer_latex": [
+                "0 + \\frac{9}{2} \\cdot \\frac{\\pi}{2}",
+                "\\frac{9\\pi}{4}"
+              ]
+            }
+          ],
+          "slip": {
+            "wrong_latex": "\\frac{x}{2}\\sqrt{9 - x^2} + 9\\sin^{-1}\\left(\\frac{x}{3}\\right) + C",
+            "right_latex": "\\frac{x}{2}\\sqrt{9 - x^2} + \\frac{9}{2}\\sin^{-1}\\left(\\frac{x}{3}\\right) + C",
+            "why": "Both parts are halved."
+          }
+        }
       },
       {
         "id": "MATH12-CH07-F18",
@@ -183,7 +597,31 @@
         "formula_latex": "px + q = A\\frac{d}{dx}(ax^2 + bx + c) + B = A(2ax + b) + B",
         "domain_or_condition": "a != 0",
         "sympy_expr": "A*(2*a*x + b) + B",
-        "memory_hook": "Match top to $A(\\text{derivative of bottom}) + B$; watch the minus sign on $2ax$ when $x^2$ is negative."
+        "memory_hook": "Match top to $A(\\text{derivative of bottom}) + B$; watch the minus sign on $2ax$ when $x^2$ is negative.",
+        "show_first": {
+          "examples": [
+            {
+              "label": "Bottom: $x^2 + 2x + 5$",
+              "question_latex": "x + 3",
+              "answer_latex": [
+                "\\frac{1}{2}(\\partner{2x + 2}) + 2"
+              ]
+            },
+            {
+              "label": "Bottom: $5 - 4x - x^2$",
+              "question_latex": "x + 3",
+              "answer_latex": [
+                "-\\frac{1}{2}(\\partner{-4 - 2x}) + 1"
+              ]
+            }
+          ],
+          "rule_latex": "px + q = A(\\partner{2ax + b}) + B",
+          "slip": {
+            "wrong_latex": "x + 3 = \\frac{1}{2}(-4 - 2x) + 1",
+            "right_latex": "x + 3 = -\\frac{1}{2}(-4 - 2x) + 1",
+            "why": "Open the bracket. You must get $x + 3$ back."
+          }
+        }
       },
       {
         "id": "MATH12-CH07-F19",
@@ -192,7 +630,32 @@
         "formula_latex": "\\frac{A}{x-a}+\\frac{B}{x-b};\\quad \\frac{A}{x-a}+\\frac{B}{(x-a)^2};\\quad \\frac{A}{x-a}+\\frac{Bx+C}{x^2+bx+c}",
         "domain_or_condition": "deg(P) < deg(Q); quadratic cannot be factored further",
         "sympy_expr": "apart(P(x)/Q(x), x)",
-        "memory_hook": "Repeated bracket needs BOTH power 1 and power 2; a quadratic that cannot be factored ALWAYS takes $Bx + C$ on top."
+        "memory_hook": "Repeated bracket needs BOTH power 1 and power 2; a quadratic that cannot be factored ALWAYS takes $Bx + C$ on top.",
+        "show_first": {
+          "examples": [
+            {
+              "label": "Two different brackets",
+              "question_latex": "\\frac{1}{(x - 1)(x - 2)}",
+              "answer_latex": [
+                "\\frac{A}{x - 1} + \\frac{B}{x - 2}",
+                "-\\frac{1}{x - 1} + \\frac{1}{x - 2}"
+              ]
+            },
+            {
+              "label": "The same bracket twice",
+              "question_latex": "\\frac{x}{(x - 1)^2}",
+              "answer_latex": [
+                "\\frac{A}{x - 1} + \\frac{B}{(x - 1)^2}",
+                "\\frac{1}{x - 1} + \\frac{1}{(x - 1)^2}"
+              ]
+            }
+          ],
+          "slip": {
+            "wrong_latex": "\\frac{x}{(x - 1)(x^2 + 1)} = \\frac{A}{x - 1} + \\frac{B}{x^2 + 1}",
+            "right_latex": "\\frac{x}{(x - 1)(x^2 + 1)} = \\frac{A}{x - 1} + \\frac{Bx + C}{x^2 + 1}",
+            "why": "A quadratic that will not factor needs $Bx + C$ on top."
+          }
+        }
       },
       {
         "id": "MATH12-CH07-F20",
@@ -201,7 +664,33 @@
         "formula_latex": "\\int u\\,v\\,dx = u\\int v\\,dx - \\int \\left[u'(x)\\int v\\,dx\\right]dx",
         "domain_or_condition": "Pick first function u by I-L-A-T-E order",
         "sympy_expr": "u*integrate(v, x) - integrate(diff(u, x)*integrate(v, x), x)",
-        "memory_hook": "First times integral of second, MINUS integral of (derivative of first times integral of second); pick $u$ using ILATE."
+        "memory_hook": "First times integral of second, MINUS integral of (derivative of first times integral of second); pick $u$ using ILATE.",
+        "show_first": {
+          "examples": [
+            {
+              "label": "Two unlike things",
+              "question_latex": "\\int \\piece{x}\\cos x\\,dx",
+              "answer_latex": [
+                "\\piece{x}\\sin x - \\int \\partner{1} \\cdot \\sin x\\,dx",
+                "x\\sin x + \\cos x + C"
+              ]
+            },
+            {
+              "label": "A log on its own",
+              "question_latex": "\\int \\piece{\\log x} \\cdot 1\\,dx",
+              "answer_latex": [
+                "\\piece{\\log x} \\cdot x - \\int \\partner{\\frac{1}{x}} \\cdot x\\,dx",
+                "x\\log x - x + C"
+              ]
+            }
+          ],
+          "rule_latex": "\\int \\piece{u}\\,v\\,dx = \\piece{u}\\int v\\,dx - \\int \\left(\\partner{u'}\\int v\\,dx\\right)dx",
+          "slip": {
+            "wrong_latex": "\\int x\\cos x\\,dx = \\frac{x^2}{2}\\sin x + C",
+            "right_latex": "\\int x\\cos x\\,dx = x\\sin x + \\cos x + C",
+            "why": "You cannot integrate the two parts separately."
+          }
+        }
       },
       {
         "id": "MATH12-CH07-F21",
@@ -210,7 +699,31 @@
         "formula_latex": "\\int e^x[f(x) + f'(x)]\\,dx = e^x f(x) + C",
         "domain_or_condition": "Must have plain e^x; if e^(kx), put kx = t first",
         "sympy_expr": "integrate(exp(x)*(f(x) + diff(f(x), x)), x)",
-        "memory_hook": "Spot the pair where one term's derivative is the other term; check signs carefully and convert $e^{kx}$ using $kx = t$ first."
+        "memory_hook": "Spot the pair where one term's derivative is the other term; check signs carefully and convert $e^{kx}$ using $kx = t$ first.",
+        "show_first": {
+          "examples": [
+            {
+              "label": "The pair is in plain sight",
+              "question_latex": "\\int e^x(\\piece{\\sin x} + \\partner{\\cos x})\\,dx",
+              "answer_latex": [
+                "e^x\\,\\piece{\\sin x} + C"
+              ]
+            },
+            {
+              "label": "The pair has a minus",
+              "question_latex": "\\int e^x\\left(\\piece{\\frac{1}{x}} \\partner{{}- \\frac{1}{x^2}}\\right)dx",
+              "answer_latex": [
+                "e^x \\cdot \\piece{\\frac{1}{x}} + C"
+              ]
+            }
+          ],
+          "rule_latex": "\\int e^x[\\piece{f(x)} + \\partner{f'(x)}]\\,dx = e^x\\,\\piece{f(x)} + C",
+          "slip": {
+            "wrong_latex": "\\int e^x(\\cos x - \\sin x)\\,dx = e^x\\sin x + C",
+            "right_latex": "\\int e^x(\\cos x - \\sin x)\\,dx = e^x\\cos x + C",
+            "why": "$-\\sin x$ is the derivative of $\\cos x$, so $f(x) = \\cos x$."
+          }
+        }
       },
       {
         "id": "MATH12-CH07-F22",
@@ -219,7 +732,30 @@
         "formula_latex": "\\int e^{ax}\\sin bx\\,dx = \\frac{e^{ax}(a\\sin bx - b\\cos bx)}{a^2 + b^2} + C;\\quad \\int e^{ax}\\cos bx\\,dx = \\frac{e^{ax}(a\\cos bx + b\\sin bx)}{a^2 + b^2} + C",
         "domain_or_condition": "a^2 + b^2 != 0; show 2-step IBP in 3M/5M board answers",
         "sympy_expr": "integrate(exp(a*x)*sin(b*x), x)",
-        "memory_hook": "Keep the SAME family as $u$ in both passes—switching $u$ on pass 2 loops back to $I = I$ and gets you nowhere."
+        "memory_hook": "Keep the SAME family as $u$ in both passes—switching $u$ on pass 2 loops back to $I = I$ and gets you nowhere.",
+        "show_first": {
+          "examples": [
+            {
+              "label": "With sin",
+              "question_latex": "\\int e^x\\sin x\\,dx",
+              "answer_latex": [
+                "\\frac{e^x(\\sin x - \\cos x)}{2} + C"
+              ]
+            },
+            {
+              "label": "With cos",
+              "question_latex": "\\int e^{2x}\\cos 3x\\,dx",
+              "answer_latex": [
+                "\\frac{e^{2x}(2\\cos 3x + 3\\sin 3x)}{13} + C"
+              ]
+            }
+          ],
+          "slip": {
+            "wrong_latex": "\\int e^x\\sin x\\,dx = \\frac{e^x(\\sin x + \\cos x)}{2} + C",
+            "right_latex": "\\int e^x\\sin x\\,dx = \\frac{e^x(\\sin x - \\cos x)}{2} + C",
+            "why": "The sin question takes the minus."
+          }
+        }
       },
       {
         "id": "MATH12-CH07-F23",
@@ -228,7 +764,31 @@
         "formula_latex": "\\frac{d}{dx}\\int_a^x f(t)\\,dt = f(x);\\quad \\int_a^b f(x)\\,dx = F(b) - F(a)",
         "domain_or_condition": "f continuous on [a, b] and F'(x) = f(x)",
         "sympy_expr": "integrate(f(x), (x, a, b))",
-        "memory_hook": "Derivative of an integral from $a$ to $x$ just drops $x$ inside; for definite values, always do Upper minus Lower."
+        "memory_hook": "Derivative of an integral from $a$ to $x$ just drops $x$ inside; for definite values, always do Upper minus Lower.",
+        "show_first": {
+          "examples": [
+            {
+              "label": "Differentiate an integral",
+              "question_latex": "\\frac{d}{dx}\\int_0^x t\\sin t\\,dt",
+              "answer_latex": [
+                "x\\sin x"
+              ]
+            },
+            {
+              "label": "Upper minus lower",
+              "question_latex": "\\int_1^2 2x\\,dx",
+              "answer_latex": [
+                "\\left[x^2\\right]_1^2",
+                "4 - 1 = 3"
+              ]
+            }
+          ],
+          "slip": {
+            "wrong_latex": "\\int_1^2 2x\\,dx = 1 - 4",
+            "right_latex": "\\int_1^2 2x\\,dx = 4 - 1",
+            "why": "The upper limit goes first."
+          }
+        }
       },
       {
         "id": "MATH12-CH07-F24",
@@ -237,7 +797,32 @@
         "formula_latex": "\\int_a^b f(x)\\,dx = \\int_a^b f(t)\\,dt;\\quad \\int_a^b f(x)\\,dx = -\\int_b^a f(x)\\,dx;\\quad \\int_a^b f(x)\\,dx = \\int_a^c f(x)\\,dx + \\int_c^b f(x)\\,dx",
         "domain_or_condition": "c lies between a and b for splitting",
         "sympy_expr": "-integrate(f(x), (x, b, a))",
-        "memory_hook": "Swapping upper and lower limits flips the front sign; use $P_2$ to split at every zero of a modulus."
+        "memory_hook": "Swapping upper and lower limits flips the front sign; use $P_2$ to split at every zero of a modulus.",
+        "show_first": {
+          "examples": [
+            {
+              "label": "Turn the limits round",
+              "question_latex": "\\int_3^1 2x\\,dx",
+              "answer_latex": [
+                "-\\int_1^3 2x\\,dx",
+                "-8"
+              ]
+            },
+            {
+              "label": "Split at a corner",
+              "question_latex": "\\int_0^3 |x - 2|\\,dx",
+              "answer_latex": [
+                "\\int_0^2 (2 - x)\\,dx + \\int_2^3 (x - 2)\\,dx",
+                "2 + \\frac{1}{2} = \\frac{5}{2}"
+              ]
+            }
+          ],
+          "slip": {
+            "wrong_latex": "\\int_3^1 2x\\,dx = \\int_1^3 2x\\,dx",
+            "right_latex": "\\int_3^1 2x\\,dx = -\\int_1^3 2x\\,dx",
+            "why": "Turn the limits round and the sign changes."
+          }
+        }
       },
       {
         "id": "MATH12-CH07-F25",
@@ -246,7 +831,36 @@
         "formula_latex": "\\int_a^b f(x)\\,dx = \\int_a^b f(a + b - x)\\,dx;\\quad \\int_0^a f(x)\\,dx = \\int_0^a f(a - x)\\,dx",
         "domain_or_condition": "f continuous on [a, b] or [0, a]",
         "sympy_expr": "integrate(f(a + b - x), (x, a, b))",
-        "memory_hook": "Replace every $x$ with (lower + upper - $x$), add old + new to get $2I$, and NEVER forget to divide by 2 at the end."
+        "memory_hook": "Replace every $x$ with (lower + upper - $x$), add old + new to get $2I$, and NEVER forget to divide by 2 at the end.",
+        "show_first": {
+          "examples": [
+            {
+              "label": "Swap $x$ for $\\frac{\\pi}{2} - x$",
+              "question_latex": "I = \\int_0^{\\pi/2} \\frac{\\sin x}{\\sin x + \\cos x}\\,dx",
+              "answer_latex": [
+                "I = \\int_0^{\\pi/2} \\frac{\\cos x}{\\cos x + \\sin x}\\,dx",
+                "2I = \\int_0^{\\pi/2} 1\\,dx = \\frac{\\pi}{2}",
+                "I = \\frac{\\pi}{4}"
+              ],
+              "lead": false
+            },
+            {
+              "label": "Swap $x$ for $10 - x$",
+              "question_latex": "I = \\int_2^8 \\frac{\\sqrt{10 - x}}{\\sqrt{x} + \\sqrt{10 - x}}\\,dx",
+              "answer_latex": [
+                "I = \\int_2^8 \\frac{\\sqrt{x}}{\\sqrt{10 - x} + \\sqrt{x}}\\,dx",
+                "2I = \\int_2^8 1\\,dx = 6",
+                "I = 3"
+              ],
+              "lead": false
+            }
+          ],
+          "slip": {
+            "wrong_latex": "2I = 6,\\quad I = 6",
+            "right_latex": "2I = 6,\\quad I = 3",
+            "why": "Halve it at the end."
+          }
+        }
       },
       {
         "id": "MATH12-CH07-F26",
@@ -255,7 +869,31 @@
         "formula_latex": "\\int_0^{2a} f(x)\\,dx = \\int_0^a [f(x) + f(2a - x)]\\,dx;\\quad = 2\\int_0^a f(x)\\,dx\\text{ if }f(2a-x)=f(x),\\text{ else }0\\text{ if }f(2a-x)=-f(x)",
         "domain_or_condition": "f integrable on [0, 2a]",
         "sympy_expr": "integrate(f(x) + f(2*a - x), (x, 0, a))",
-        "memory_hook": "Plug $(2a - x)$ into $f(x)$ explicitly on paper: same gives $2\\int_0^a$, negative gives $0$."
+        "memory_hook": "Plug $(2a - x)$ into $f(x)$ explicitly on paper: same gives $2\\int_0^a$, negative gives $0$.",
+        "show_first": {
+          "examples": [
+            {
+              "label": "The halves match",
+              "question_latex": "\\int_0^{\\pi} \\sin x\\,dx",
+              "answer_latex": [
+                "2\\int_0^{\\pi/2} \\sin x\\,dx",
+                "2"
+              ]
+            },
+            {
+              "label": "The halves cancel",
+              "question_latex": "\\int_0^{\\pi} \\cos x\\,dx",
+              "answer_latex": [
+                "0"
+              ]
+            }
+          ],
+          "slip": {
+            "wrong_latex": "\\int_0^{\\pi} \\cos x\\,dx = 2\\int_0^{\\pi/2} \\cos x\\,dx",
+            "right_latex": "\\int_0^{\\pi} \\cos x\\,dx = 0",
+            "why": "$\\cos(\\pi - x) = -\\cos x$, so the two halves cancel."
+          }
+        }
       },
       {
         "id": "MATH12-CH07-F27",
@@ -264,7 +902,31 @@
         "formula_latex": "\\int_{-a}^a f(x)\\,dx = 2\\int_0^a f(x)\\,dx\\text{ if }f(-x)=f(x);\\quad = 0\\text{ if }f(-x)=-f(x)",
         "domain_or_condition": "Only for matching limits -a to +a",
         "sympy_expr": "integrate(f(x), (x, -a, a))",
-        "memory_hook": "Check limits first: ONLY works on $-a$ to $+a$. Odd dies to $0$, even doubles to $2\\int_0^a$."
+        "memory_hook": "Check limits first: ONLY works on $-a$ to $+a$. Odd dies to $0$, even doubles to $2\\int_0^a$.",
+        "show_first": {
+          "examples": [
+            {
+              "label": "Even: it doubles",
+              "question_latex": "\\int_{-2}^{2} x^2\\,dx",
+              "answer_latex": [
+                "2\\int_0^2 x^2\\,dx",
+                "\\frac{16}{3}"
+              ]
+            },
+            {
+              "label": "Odd: it vanishes",
+              "question_latex": "\\int_{-2}^{2} x^3\\,dx",
+              "answer_latex": [
+                "0"
+              ]
+            }
+          ],
+          "slip": {
+            "wrong_latex": "\\int_0^2 x^3\\,dx = 0",
+            "right_latex": "\\int_0^2 x^3\\,dx = 4",
+            "why": "It works only from $-a$ to $a$."
+          }
+        }
       },
       {
         "id": "MATH12-CH07-F28",
@@ -273,7 +935,32 @@
         "formula_latex": "\\text{If } f(a + b - x) = f(x),\\text{ then } \\int_a^b x\\,f(x)\\,dx = \\frac{a + b}{2}\\int_a^b f(x)\\,dx",
         "domain_or_condition": "f(a + b - x) = f(x) on [a, b]",
         "sympy_expr": "((a + b)/2)*integrate(f(x), (x, a, b))",
-        "memory_hook": "It is $\\frac{a+b}{2}$ (sum of limits divided by 2), NOT $\\frac{b-a}{2}$."
+        "memory_hook": "It is $\\frac{a+b}{2}$ (sum of limits divided by 2), NOT $\\frac{b-a}{2}$.",
+        "show_first": {
+          "examples": [
+            {
+              "label": "From $0$ to $\\pi$",
+              "question_latex": "\\int_0^{\\pi} x\\sin x\\,dx",
+              "answer_latex": [
+                "\\frac{\\pi}{2}\\int_0^{\\pi} \\sin x\\,dx",
+                "\\pi"
+              ]
+            },
+            {
+              "label": "From $1$ to $3$",
+              "question_latex": "\\int_1^3 x(x - 2)^2\\,dx",
+              "answer_latex": [
+                "\\frac{1 + 3}{2}\\int_1^3 (x - 2)^2\\,dx",
+                "\\frac{4}{3}"
+              ]
+            }
+          ],
+          "slip": {
+            "wrong_latex": "\\int_1^3 x\\,f(x)\\,dx = \\frac{3 - 1}{2}\\int_1^3 f(x)\\,dx",
+            "right_latex": "\\int_1^3 x\\,f(x)\\,dx = \\frac{1 + 3}{2}\\int_1^3 f(x)\\,dx",
+            "why": "Add the limits. Do not subtract them."
+          }
+        }
       },
       {
         "id": "MATH12-CH07-F29",
@@ -282,7 +969,31 @@
         "formula_latex": "\\int_0^{\\pi/2} \\log(\\sin x)\\,dx = \\int_0^{\\pi/2} \\log(\\cos x)\\,dx = -\\frac{\\pi}{2}\\log 2",
         "domain_or_condition": "Derive via P4 and P6 in 3M/5M questions; quote directly in 1M MCQs only",
         "sympy_expr": "integrate(log(sin(x)), (x, 0, pi/2))",
-        "memory_hook": "Since $\\sin x < 1$, $\\log(\\sin x)$ is negative—so the answer MUST carry a minus sign: $-\\frac{\\pi}{2}\\log 2$."
+        "memory_hook": "Since $\\sin x < 1$, $\\log(\\sin x)$ is negative—so the answer MUST carry a minus sign: $-\\frac{\\pi}{2}\\log 2$.",
+        "show_first": {
+          "examples": [
+            {
+              "label": "With cos",
+              "question_latex": "\\int_0^{\\pi/2} \\log(\\cos x)\\,dx",
+              "answer_latex": [
+                "-\\frac{\\pi}{2}\\log 2"
+              ]
+            },
+            {
+              "label": "Twice as wide",
+              "question_latex": "\\int_0^{\\pi} \\log(\\sin x)\\,dx",
+              "answer_latex": [
+                "2\\int_0^{\\pi/2} \\log(\\sin x)\\,dx",
+                "-\\pi\\log 2"
+              ]
+            }
+          ],
+          "slip": {
+            "wrong_latex": "\\int_0^{\\pi/2} \\log(\\sin x)\\,dx = \\frac{\\pi}{2}\\log 2",
+            "right_latex": "\\int_0^{\\pi/2} \\log(\\sin x)\\,dx = -\\frac{\\pi}{2}\\log 2",
+            "why": "$\\sin x$ stays below 1, so its log is negative."
+          }
+        }
       }
     ],
     "forms": [
@@ -300,7 +1011,111 @@
           "MATH12-CH07-F05"
         ],
         "visual_ref": "MATH12-CH07-VIS01",
-        "marks_band": "1M, 2M"
+        "marks_band": "1M, 2M",
+        "show_first": {
+          "opener": "See the split",
+          "pair": {
+            "question_latex": "\\int \\frac{x^2 + 3x + 1}{\\piece{x}}\\,dx",
+            "piece_latex": "\\frac{x^2 + 3x + 1}{\\piece{x}}",
+            "partner_latex": "\\partner{x + 3 + \\frac{1}{x}}",
+            "note": "Only one term below. So put every top term over it.",
+            "arrow": "divide"
+          },
+          "worked": {
+            "moves": [
+              {
+                "do": "Split the top",
+                "example_latex": [
+                  "\\int \\left(x + 3 + \\frac{1}{x}\\right)dx"
+                ],
+                "general_latex": [
+                  "\\int \\left(ax^{m-k} + bx^{n-k}\\right)dx"
+                ]
+              },
+              {
+                "do": "Integrate each term",
+                "example_latex": [
+                  "\\frac{x^2}{2} + 3x + \\log|x|"
+                ],
+                "general_latex": [
+                  "\\frac{ax^{m-k+1}}{m-k+1} + \\frac{bx^{n-k+1}}{n-k+1}"
+                ]
+              },
+              {
+                "do": "Add C",
+                "example_latex": [
+                  "\\frac{x^2}{2} + 3x + \\log|x| + C"
+                ],
+                "general_latex": [
+                  "\\frac{ax^{m-k+1}}{m-k+1} + \\frac{bx^{n-k+1}}{n-k+1} + C"
+                ]
+              }
+            ],
+            "general_question_latex": "\\int \\frac{ax^m + bx^n}{x^k}\\,dx"
+          },
+          "looks_like_ask": "What is the first line?",
+          "looks_like": [
+            {
+              "question_latex": "\\int e^{3\\log x}\\,dx",
+              "reveal_latex": "= \\int x^3\\,dx"
+            },
+            {
+              "question_latex": "\\int \\frac{1 - \\sin x}{\\cos^2 x}\\,dx",
+              "reveal_latex": "= \\int (\\sec^2 x - \\sec x\\tan x)\\,dx"
+            },
+            {
+              "question_latex": "\\int \\frac{x^3 + 1}{x^2}\\,dx",
+              "reveal_latex": "= \\int (x + x^{-2})\\,dx"
+            },
+            {
+              "question_latex": "\\int 2^{x+2}\\,dx",
+              "reveal_latex": "= 4\\int 2^x\\,dx"
+            }
+          ],
+          "not_this": {
+            "question_latex": "\\int \\frac{x}{x^2 + 1}\\,dx",
+            "why": "The bottom has two terms, so it cannot be split.",
+            "instead": "Substitute the bottom instead",
+            "instead_latex": "\\frac{1}{2}\\log(x^2 + 1) + C"
+          },
+          "more": [
+            {
+              "label": "When a point is given",
+              "question_latex": "f'(x) = 4x^3 - \\frac{3}{x^4},\\quad f(2) = 0",
+              "moves": [
+                {
+                  "do": "Integrate",
+                  "example_latex": [
+                    "f(x) = x^4 + \\frac{1}{x^3} + C"
+                  ]
+                },
+                {
+                  "do": "Put the point in",
+                  "example_latex": [
+                    "0 = 16 + \\frac{1}{8} + C"
+                  ]
+                },
+                {
+                  "do": "Find C",
+                  "example_latex": [
+                    "C = -\\frac{129}{8}"
+                  ]
+                },
+                {
+                  "do": "Write f(x)",
+                  "example_latex": [
+                    "f(x) = x^4 + \\frac{1}{x^3} - \\frac{129}{8}"
+                  ]
+                }
+              ]
+            }
+          ],
+          "slip": {
+            "wrong_latex": "\\int \\frac{x + 1}{x}\\,dx = \\frac{\\frac{x^2}{2} + x}{\\frac{x^2}{2}} + C",
+            "right_latex": "\\int \\frac{x + 1}{x}\\,dx = x + \\log|x| + C",
+            "why": "Split first. Never integrate the top and the bottom separately."
+          }
+        }
       },
       {
         "id": "FORM02",
@@ -318,7 +1133,143 @@
           "MATH12-CH07-F14"
         ],
         "visual_ref": "MATH12-CH07-VIS18",
-        "marks_band": "1M, 2M, 3M"
+        "marks_band": "1M, 2M, 3M",
+        "show_first": {
+          "pair": {
+            "question_latex": "\\int \\frac{\\partner{\\cos x}}{\\piece{\\sin x}}\\,dx",
+            "piece_latex": "\\piece{\\sin x}",
+            "partner_latex": "\\partner{\\cos x}",
+            "note": "Both are in the question. That is your signal to substitute."
+          },
+          "worked": {
+            "general_question_latex": "\\int f(\\piece{g(x)})\\,\\partner{g'(x)}\\,dx",
+            "moves": [
+              {
+                "do": "Name the piece",
+                "example_latex": [
+                  "\\piece{t} = \\piece{\\sin x}"
+                ],
+                "general_latex": [
+                  "\\piece{t} = \\piece{g(x)}"
+                ]
+              },
+              {
+                "do": "Differentiate it",
+                "example_latex": [
+                  "\\partner{dt} = \\partner{\\cos x\\,dx}"
+                ],
+                "general_latex": [
+                  "\\partner{dt} = \\partner{g'(x)\\,dx}"
+                ]
+              },
+              {
+                "do": "Swap both in",
+                "example_latex": [
+                  "\\int \\frac{\\partner{dt}}{\\piece{t}}"
+                ],
+                "general_latex": [
+                  "\\int f(\\piece{t})\\,\\partner{dt}"
+                ]
+              },
+              {
+                "do": "Integrate",
+                "example_latex": [
+                  "\\log|\\piece{t}| + C"
+                ],
+                "general_latex": [
+                  "F(\\piece{t}) + C"
+                ]
+              },
+              {
+                "do": "Put x back",
+                "example_latex": [
+                  "\\log|\\piece{\\sin x}| + C"
+                ],
+                "general_latex": [
+                  "F(\\piece{g(x)}) + C"
+                ]
+              }
+            ]
+          },
+          "looks_like": [
+            {
+              "question_latex": "\\int \\frac{\\partner{2x}}{\\piece{x^2 + 1}}\\,dx",
+              "reveal_latex": "\\piece{t} = \\piece{x^2 + 1}"
+            },
+            {
+              "question_latex": "\\int \\frac{(\\piece{\\log x})^2}{\\partner{x}}\\,dx",
+              "reveal_latex": "\\piece{t} = \\piece{\\log x}"
+            },
+            {
+              "question_latex": "\\int e^{\\piece{\\tan x}}\\,\\partner{\\sec^2 x}\\,dx",
+              "reveal_latex": "\\piece{t} = \\piece{\\tan x}"
+            },
+            {
+              "question_latex": "\\int (\\piece{\\sin x})^3\\,\\partner{\\cos x}\\,dx",
+              "reveal_latex": "\\piece{t} = \\piece{\\sin x}"
+            }
+          ],
+          "harder_looks": [
+            {
+              "question_latex": "\\int \\frac{2^{\\piece{1/x}}}{\\partner{x^2}}\\,dx",
+              "reveal_latex": "\\piece{t} = \\piece{1/x}"
+            },
+            {
+              "question_latex": "\\int \\frac{\\partner{e^x}}{\\sqrt{4 - (\\piece{e^x})^2}}\\,dx",
+              "reveal_latex": "\\piece{t} = \\piece{e^x}"
+            },
+            {
+              "question_latex": "\\int \\frac{\\sin(\\piece{\\tan^{-1}x})}{\\partner{1 + x^2}}\\,dx",
+              "reveal_latex": "\\piece{t} = \\piece{\\tan^{-1}x}"
+            },
+            {
+              "question_latex": "\\int \\frac{\\partner{e^x - e^{-x}}}{\\piece{e^x + e^{-x}}}\\,dx",
+              "reveal_latex": "\\piece{t} = \\piece{e^x + e^{-x}}"
+            }
+          ],
+          "not_this": {
+            "question_latex": "\\int \\frac{1}{\\sin x}\\,dx",
+            "missing_latex": "\\partner{\\cos x}",
+            "why": "is missing, so there is nothing to swap for $dt$.",
+            "instead_latex": "\\log|\\csc x - \\cot x| + C",
+            "instead": "This one is a formula you quote"
+          },
+          "with_limits": {
+            "question_latex": "\\int_0^1 \\partner{2x}(\\piece{x^2 + 1})^3\\,dx",
+            "moves": [
+              {
+                "do": "Name the piece",
+                "example_latex": [
+                  "\\piece{t} = \\piece{x^2 + 1},\\quad \\partner{dt} = \\partner{2x\\,dx}"
+                ]
+              },
+              {
+                "do": "Change the limits",
+                "example_latex": [
+                  "x = 0 \\to \\piece{t = 1}",
+                  "x = 1 \\to \\piece{t = 2}"
+                ]
+              },
+              {
+                "do": "Swap everything",
+                "example_latex": [
+                  "\\int_1^2 \\piece{t}^3\\,\\partner{dt}"
+                ]
+              },
+              {
+                "do": "Finish in t",
+                "example_latex": [
+                  "\\left[\\frac{t^4}{4}\\right]_1^2 = 4 - \\frac{1}{4} = \\frac{15}{4}"
+                ]
+              }
+            ]
+          },
+          "slip": {
+            "wrong_latex": "\\int_0^1 2x(x^2 + 1)^3\\,dx = \\int_{0}^{1} t^3\\,dt",
+            "right_latex": "\\int_0^1 2x(x^2 + 1)^3\\,dx = \\int_{1}^{2} t^3\\,dt",
+            "why": "New letter, new limits."
+          }
+        }
       },
       {
         "id": "FORM03",
@@ -334,7 +1285,98 @@
           "MATH12-CH07-F08"
         ],
         "visual_ref": "MATH12-CH07-VIS19",
-        "marks_band": "1M, 2M, 3M"
+        "marks_band": "1M, 2M, 3M",
+        "show_first": {
+          "opener": "See the swap",
+          "pair": {
+            "question_latex": "\\int \\piece{\\sin^2 x}\\,dx",
+            "piece_latex": "\\piece{\\sin^2 x}",
+            "partner_latex": "\\partner{\\frac{1 - \\cos 2x}{2}}",
+            "note": "$\\sin^2 x$ has no formula of its own. $\\cos 2x$ does.",
+            "arrow": "rewrite as"
+          },
+          "worked": {
+            "moves": [
+              {
+                "do": "Rewrite the square",
+                "example_latex": [
+                  "\\frac{1}{2}\\int (\\partner{1 - \\cos 2x})\\,dx"
+                ],
+                "general_latex": [
+                  "\\frac{1}{2}\\int (\\partner{1 - \\cos 2mx})\\,dx"
+                ]
+              },
+              {
+                "do": "Integrate each term",
+                "example_latex": [
+                  "\\frac{1}{2}\\left(x - \\frac{\\sin 2x}{2}\\right)"
+                ],
+                "general_latex": [
+                  "\\frac{1}{2}\\left(x - \\frac{\\sin 2mx}{2m}\\right)"
+                ]
+              },
+              {
+                "do": "Open it, add C",
+                "example_latex": [
+                  "\\frac{x}{2} - \\frac{\\sin 2x}{4} + C"
+                ],
+                "general_latex": [
+                  "\\frac{x}{2} - \\frac{\\sin 2mx}{4m} + C"
+                ]
+              }
+            ],
+            "general_question_latex": "\\int \\piece{\\sin^2 mx}\\,dx"
+          },
+          "looks_like_ask": "What do you rewrite?",
+          "looks_like": [
+            {
+              "question_latex": "\\int \\piece{\\cos^3 x}\\,dx",
+              "reveal_latex": "\\cos x\\,(1 - \\sin^2 x)"
+            },
+            {
+              "question_latex": "\\int \\piece{\\sin 3x\\cos 4x}\\,dx",
+              "reveal_latex": "\\frac{1}{2}(\\sin 7x - \\sin x)"
+            },
+            {
+              "question_latex": "\\int \\frac{dx}{\\piece{1 + \\cos x}}",
+              "reveal_latex": "\\frac{1}{2}\\sec^2\\frac{x}{2}"
+            },
+            {
+              "question_latex": "\\int \\piece{\\tan^2 x}\\,dx",
+              "reveal_latex": "\\sec^2 x - 1"
+            }
+          ],
+          "harder_looks": [
+            {
+              "question_latex": "\\int \\sqrt{\\piece{1 + \\sin 2x}}\\,dx",
+              "reveal_latex": "|\\cos x + \\sin x|"
+            },
+            {
+              "question_latex": "\\int \\frac{\\piece{\\cos 2x}}{(\\sin x + \\cos x)^2}\\,dx",
+              "reveal_latex": "\\frac{\\cos x - \\sin x}{\\cos x + \\sin x}"
+            },
+            {
+              "question_latex": "\\int \\piece{\\sin^4 x}\\,dx",
+              "reveal_latex": "\\left(\\frac{1 - \\cos 2x}{2}\\right)^2"
+            },
+            {
+              "question_latex": "\\int \\frac{dx}{\\piece{\\sin^2 x\\cos^2 x}}",
+              "reveal_latex": "\\sec^2 x + \\csc^2 x"
+            }
+          ],
+          "not_this": {
+            "question_latex": "\\int \\sin^2 x\\,\\partner{\\cos x}\\,dx",
+            "why": "is already there, so nothing needs rewriting.",
+            "instead": "Substitute instead",
+            "instead_latex": "\\frac{\\sin^3 x}{3} + C",
+            "missing_latex": "\\partner{\\cos x}"
+          },
+          "slip": {
+            "wrong_latex": "\\int \\sin^2 x\\,dx = \\frac{\\sin^3 x}{3} + C",
+            "right_latex": "\\int \\sin^2 x\\,dx = \\frac{x}{2} - \\frac{\\sin 2x}{4} + C",
+            "why": "There is no $\\cos x$ beside it, so the power rule does not work."
+          }
+        }
       },
       {
         "id": "FORM04",
@@ -354,7 +1396,91 @@
           "MATH12-CH07-F17"
         ],
         "visual_ref": "MATH12-CH07-VIS20",
-        "marks_band": "1M, 2M, 3M"
+        "marks_band": "1M, 2M, 3M",
+        "show_first": {
+          "opener": "See the square",
+          "pair": {
+            "question_latex": "\\int \\frac{dx}{\\piece{x^2 + 6x + 13}}",
+            "piece_latex": "\\piece{x^2 + 6x + 13}",
+            "partner_latex": "\\partner{(x + 3)^2 + 2^2}",
+            "note": "A plain number on top, a quadratic below. Make it a square plus a number.",
+            "arrow": "complete the square"
+          },
+          "worked": {
+            "moves": [
+              {
+                "do": "Halve the middle number",
+                "example_latex": [
+                  "\\frac{6}{2} = 3,\\quad 3^2 = 9"
+                ],
+                "general_latex": [
+                  "\\frac{b}{2} = h"
+                ]
+              },
+              {
+                "do": "Write it as a square",
+                "example_latex": [
+                  "\\piece{x^2 + 6x + 13} = x^2 + 6x + 9 + 4",
+                  "\\piece{x^2 + 6x + 13} = \\partner{(x + 3)^2 + 2^2}"
+                ],
+                "general_latex": [
+                  "\\piece{x^2 + bx + c} = \\partner{(x + h)^2 \\pm k^2}"
+                ]
+              },
+              {
+                "do": "Swap it in",
+                "example_latex": [
+                  "\\int \\frac{dx}{\\partner{(x + 3)^2 + 2^2}}"
+                ],
+                "general_latex": [
+                  "\\int \\frac{dx}{\\partner{(x + h)^2 \\pm k^2}}"
+                ]
+              },
+              {
+                "do": "Use the formula",
+                "example_latex": [
+                  "\\frac{1}{2}\\tan^{-1}\\left(\\frac{x + 3}{2}\\right) + C"
+                ],
+                "general_latex": [
+                  "+k^2:\\quad \\frac{1}{k}\\tan^{-1}\\left(\\frac{x + h}{k}\\right) + C",
+                  "-k^2:\\quad \\frac{1}{2k}\\log\\left|\\frac{x + h - k}{x + h + k}\\right| + C"
+                ]
+              }
+            ],
+            "general_question_latex": "\\int \\frac{dx}{\\piece{x^2 + bx + c}}"
+          },
+          "looks_like_ask": "Complete the square",
+          "looks_like": [
+            {
+              "question_latex": "\\int \\frac{dx}{\\sqrt{\\piece{7 - 6x - x^2}}}",
+              "reveal_latex": "\\partner{4^2 - (x + 3)^2}"
+            },
+            {
+              "question_latex": "\\int \\frac{dx}{\\sqrt{\\piece{x^2 + 2x + 2}}}",
+              "reveal_latex": "\\partner{(x + 1)^2 + 1^2}"
+            },
+            {
+              "question_latex": "\\int \\sqrt{\\piece{x^2 + 4x + 1}}\\,dx",
+              "reveal_latex": "\\partner{(x + 2)^2 - (\\sqrt{3})^2}"
+            },
+            {
+              "question_latex": "\\int \\frac{dx}{\\piece{9x^2 + 6x + 5}}",
+              "reveal_latex": "\\partner{(3x + 1)^2 + 2^2}"
+            }
+          ],
+          "not_this": {
+            "question_latex": "\\int \\frac{\\partner{2x + 6}}{\\piece{x^2 + 6x + 13}}\\,dx",
+            "why": "is the derivative of the bottom, so there is no square to complete.",
+            "instead": "This one is a log",
+            "instead_latex": "\\log|x^2 + 6x + 13| + C",
+            "missing_latex": "\\partner{2x + 6}"
+          },
+          "slip": {
+            "wrong_latex": "7 - [(x + 3)^2 - 9] = -2 - (x + 3)^2",
+            "right_latex": "7 - [(x + 3)^2 - 9] = 16 - (x + 3)^2",
+            "why": "The minus outside turns $-9$ into $+9$."
+          }
+        }
       },
       {
         "id": "FORM05",
@@ -373,7 +1499,146 @@
           "MATH12-CH07-F18"
         ],
         "visual_ref": "MATH12-CH07-VIS23",
-        "marks_band": "3M"
+        "marks_band": "3M",
+        "show_first": {
+          "pair": {
+            "question_latex": "\\int \\frac{x + 3}{\\piece{x^2 + 2x + 5}}\\,dx",
+            "piece_latex": "\\piece{x^2 + 2x + 5}",
+            "partner_latex": "\\partner{2x + 2}",
+            "note": "The top is $x + 3$, not $2x + 2$. Close enough to build one from the other."
+          },
+          "worked": {
+            "general_question_latex": "\\int \\frac{px + q}{\\piece{ax^2 + bx + c}}\\,dx",
+            "moves": [
+              {
+                "do": "Differentiate the bottom",
+                "example_latex": [
+                  "\\frac{d}{dx}(\\piece{x^2 + 2x + 5}) = \\partner{2x + 2}"
+                ],
+                "general_latex": [
+                  "\\frac{d}{dx}(\\piece{ax^2 + bx + c}) = \\partner{2ax + b}"
+                ]
+              },
+              {
+                "do": "Build the top from it",
+                "example_latex": [
+                  "x + 3 = \\frac{1}{2}(\\partner{2x + 2}) + 2"
+                ],
+                "general_latex": [
+                  "px + q = A(\\partner{2ax + b}) + B"
+                ],
+                "how": "Match the two sides",
+                "how_latex": [
+                  "x + 3 = A(2x + 2) + B",
+                  "x \\text{ terms:}\\quad 1 = 2A,\\quad A = \\frac{1}{2}",
+                  "\\text{numbers:}\\quad 3 = 2A + B,\\quad B = 2"
+                ]
+              },
+              {
+                "do": "Split into two",
+                "example_latex": [
+                  "\\frac{1}{2}\\int \\frac{\\partner{2x + 2}}{\\piece{x^2 + 2x + 5}}\\,dx",
+                  "+\\; 2\\int \\frac{1}{\\piece{x^2 + 2x + 5}}\\,dx"
+                ],
+                "general_latex": [
+                  "A\\int \\frac{\\partner{2ax + b}}{\\piece{ax^2 + bx + c}}\\,dx",
+                  "+\\; B\\int \\frac{1}{\\piece{ax^2 + bx + c}}\\,dx"
+                ]
+              },
+              {
+                "do": "The first is a log",
+                "example_latex": [
+                  "\\frac{1}{2}\\log|\\piece{x^2 + 2x + 5}|"
+                ],
+                "general_latex": [
+                  "A\\log|\\piece{ax^2 + bx + c}|"
+                ]
+              },
+              {
+                "do": "Complete the square",
+                "example_latex": [
+                  "\\piece{x^2 + 2x + 5} = (x + 1)^2 + 2^2"
+                ],
+                "general_latex": [
+                  "\\piece{ax^2 + bx + c} = a\\left[(x + h)^2 \\pm k^2\\right]"
+                ],
+                "how": "Where the 1 and the 2 come from",
+                "how_latex": [
+                  "\\text{half of } 2 \\text{ is } 1,\\quad 1^2 = 1",
+                  "x^2 + 2x + 1 + 4",
+                  "(x + 1)^2 + 2^2"
+                ]
+              },
+              {
+                "do": "The second is a formula",
+                "example_latex": [
+                  "2 \\cdot \\frac{1}{2}\\tan^{-1}\\left(\\frac{x + 1}{2}\\right)"
+                ],
+                "general_latex": [
+                  "\\frac{B}{a}\\int \\frac{dx}{(x + h)^2 \\pm k^2}"
+                ]
+              },
+              {
+                "do": "Add them, with C",
+                "example_latex": [
+                  "\\frac{1}{2}\\log|\\piece{x^2 + 2x + 5}|",
+                  "+\\; \\tan^{-1}\\left(\\frac{x + 1}{2}\\right) + C"
+                ],
+                "general_latex": [
+                  "A\\log|\\piece{ax^2 + bx + c}|",
+                  "+\\; \\frac{B}{a}\\int \\frac{dx}{(x + h)^2 \\pm k^2} + C"
+                ]
+              }
+            ]
+          },
+          "variant": {
+            "title": "With a square root",
+            "note": "Same moves. Only the first piece changes.",
+            "rows": [
+              {
+                "tag": "No root",
+                "latex": "\\int \\frac{\\partner{2x + 2}}{\\piece{x^2 + 2x + 5}}\\,dx",
+                "result_latex": "\\log|\\piece{x^2 + 2x + 5}| + C"
+              },
+              {
+                "tag": "Root",
+                "latex": "\\int \\frac{\\partner{2x + 2}}{\\sqrt{\\piece{x^2 + 2x + 5}}}\\,dx",
+                "result_latex": "2\\sqrt{\\piece{x^2 + 2x + 5}} + C"
+              }
+            ]
+          },
+          "looks_like": [
+            {
+              "question_latex": "\\int \\frac{x + 2}{\\piece{2x^2 + 6x + 5}}\\,dx",
+              "reveal_latex": "\\text{gives } \\partner{4x + 6}"
+            },
+            {
+              "question_latex": "\\int \\frac{5x - 2}{\\piece{1 + 2x + 3x^2}}\\,dx",
+              "reveal_latex": "\\text{gives } \\partner{2 + 6x}"
+            },
+            {
+              "question_latex": "\\int \\frac{x + 3}{\\sqrt{\\piece{5 - 4x - x^2}}}\\,dx",
+              "reveal_latex": "\\text{gives } \\partner{-4 - 2x}"
+            },
+            {
+              "question_latex": "\\int \\frac{x + 2}{\\sqrt{\\piece{x^2 + 2x + 3}}}\\,dx",
+              "reveal_latex": "\\text{gives } \\partner{2x + 2}"
+            }
+          ],
+          "looks_like_ask": "Differentiate the inside",
+          "not_this": {
+            "question_latex": "\\int \\frac{1}{x^2 + 2x + 5}\\,dx",
+            "missing_latex": "x",
+            "why": "is missing on top, so there is nothing to split.",
+            "instead_latex": "(x + 1)^2 + 2^2",
+            "instead": "Go straight to completing the square"
+          },
+          "slip": {
+            "wrong_latex": "\\frac{d}{dx}(5 - 4x - x^2) = -4 + 2x",
+            "right_latex": "\\frac{d}{dx}(5 - 4x - x^2) = -4 - 2x",
+            "why": "The minus sign stays with $x^2$."
+          }
+        }
       },
       {
         "id": "FORM06",
@@ -388,7 +1653,152 @@
           "MATH12-CH07-F19"
         ],
         "visual_ref": "MATH12-CH07-VIS24",
-        "marks_band": "3M, 5M"
+        "marks_band": "3M, 5M",
+        "show_first": {
+          "opener": "See the split",
+          "pair": {
+            "question_latex": "\\int \\frac{x}{\\piece{(x + 1)(x + 2)}}\\,dx",
+            "piece_latex": "\\piece{(x + 1)(x + 2)}",
+            "partner_latex": "\\partner{\\frac{A}{x + 1} + \\frac{B}{x + 2}}",
+            "note": "Two brackets below, so two easy fractions.",
+            "arrow": "split"
+          },
+          "worked": {
+            "moves": [
+              {
+                "do": "Check the powers",
+                "example_latex": [
+                  "\\text{top } 1 < \\text{bottom } 2"
+                ],
+                "general_latex": [
+                  "\\text{top power} < \\text{bottom power}"
+                ]
+              },
+              {
+                "do": "Split it",
+                "example_latex": [
+                  "\\frac{x}{(x + 1)(x + 2)} = \\partner{\\frac{A}{x + 1} + \\frac{B}{x + 2}}"
+                ],
+                "general_latex": [
+                  "\\frac{px + q}{(x - a)(x - b)} = \\partner{\\frac{A}{x - a} + \\frac{B}{x - b}}"
+                ]
+              },
+              {
+                "do": "Clear the bottoms",
+                "example_latex": [
+                  "x = A(x + 2) + B(x + 1)"
+                ],
+                "general_latex": [
+                  "px + q = A(x - b) + B(x - a)"
+                ]
+              },
+              {
+                "do": "Put in each root",
+                "example_latex": [
+                  "x = -1:\\quad A = -1",
+                  "x = -2:\\quad B = 2"
+                ],
+                "general_latex": [
+                  "x = a:\\quad A = \\frac{pa + q}{a - b}",
+                  "x = b:\\quad B = \\frac{pb + q}{b - a}"
+                ],
+                "how": "See the numbers go in",
+                "how_latex": [
+                  "x = -1:\\quad -1 = A(1) + B(0)",
+                  "x = -2:\\quad -2 = A(0) + B(-1)"
+                ]
+              },
+              {
+                "do": "Integrate",
+                "example_latex": [
+                  "-\\log|x + 1| + 2\\log|x + 2| + C"
+                ],
+                "general_latex": [
+                  "A\\log|x - a| + B\\log|x - b| + C"
+                ]
+              }
+            ],
+            "general_question_latex": "\\int \\frac{px + q}{\\piece{(x - a)(x - b)}}\\,dx"
+          },
+          "variant": {
+            "title": "Three shapes to know",
+            "note": "The bottom decides the shape.",
+            "rows": [
+              {
+                "tag": "Different brackets",
+                "latex": "\\frac{1}{\\piece{(x - a)(x - b)}}",
+                "result_latex": "\\partner{\\frac{A}{x - a} + \\frac{B}{x - b}}"
+              },
+              {
+                "tag": "A repeated bracket",
+                "latex": "\\frac{1}{\\piece{(x - a)^2(x - b)}}",
+                "result_latex": "\\partner{\\frac{A}{x - a} + \\frac{B}{(x - a)^2} + \\frac{C}{x - b}}"
+              },
+              {
+                "tag": "A quadratic that will not factor",
+                "latex": "\\frac{1}{\\piece{(x - a)(x^2 + b^2)}}",
+                "result_latex": "\\partner{\\frac{A}{x - a} + \\frac{Bx + C}{x^2 + b^2}}"
+              }
+            ]
+          },
+          "looks_like_ask": "How does it split?",
+          "looks_like": [
+            {
+              "question_latex": "\\int \\frac{2x}{\\piece{x^2 + 3x + 2}}\\,dx",
+              "reveal_latex": "\\partner{\\frac{A}{x + 1} + \\frac{B}{x + 2}}"
+            },
+            {
+              "question_latex": "\\int \\frac{3x + 5}{\\piece{(x - 1)^2(x + 1)}}\\,dx",
+              "reveal_latex": "\\partner{\\frac{A}{x - 1} + \\frac{B}{(x - 1)^2} + \\frac{C}{x + 1}}"
+            },
+            {
+              "question_latex": "\\int \\frac{dx}{\\piece{(x + 1)(x^2 + 1)}}",
+              "reveal_latex": "\\partner{\\frac{A}{x + 1} + \\frac{Bx + C}{x^2 + 1}}"
+            },
+            {
+              "question_latex": "\\int \\frac{x^2}{\\piece{(x - 1)(x + 2)}}\\,dx",
+              "reveal_latex": "\\partner{1 + \\frac{A}{x - 1} + \\frac{B}{x + 2}}"
+            }
+          ],
+          "not_this": {
+            "question_latex": "\\int \\frac{\\partner{2x + 3}}{\\piece{(x + 1)(x + 2)}}\\,dx",
+            "why": "is the derivative of $x^2 + 3x + 2$, the bottom.",
+            "instead": "One line is enough",
+            "instead_latex": "\\log|x^2 + 3x + 2| + C",
+            "missing_latex": "\\partner{2x + 3}"
+          },
+          "more": [
+            {
+              "label": "When the top is too big",
+              "question_latex": "\\int \\frac{x^2 + 1}{x^2 - 5x + 6}\\,dx",
+              "moves": [
+                {
+                  "do": "Divide first",
+                  "example_latex": [
+                    "1 + \\frac{5x - 5}{(x - 2)(x - 3)}"
+                  ]
+                },
+                {
+                  "do": "Split what is left",
+                  "example_latex": [
+                    "\\frac{5x - 5}{(x - 2)(x - 3)} = \\partner{-\\frac{5}{x - 2} + \\frac{10}{x - 3}}"
+                  ]
+                },
+                {
+                  "do": "Integrate",
+                  "example_latex": [
+                    "x - 5\\log|x - 2| + 10\\log|x - 3| + C"
+                  ]
+                }
+              ]
+            }
+          ],
+          "slip": {
+            "wrong_latex": "\\frac{x^2}{(x - 1)(x + 2)} = \\frac{A}{x - 1} + \\frac{B}{x + 2}",
+            "right_latex": "\\frac{x^2}{(x - 1)(x + 2)} = 1 + \\frac{A}{x - 1} + \\frac{B}{x + 2}",
+            "why": "Equal powers on top and bottom? Divide first."
+          }
+        }
       },
       {
         "id": "FORM07",
@@ -403,7 +1813,95 @@
           "MATH12-CH07-F19"
         ],
         "visual_ref": "MATH12-CH07-VIS25",
-        "marks_band": "3M, 5M"
+        "marks_band": "3M, 5M",
+        "show_first": {
+          "opener": "Give it a short name",
+          "pair": {
+            "question_latex": "\\int \\frac{\\piece{x^2}}{(\\piece{x^2} + 1)(\\piece{x^2} + 9)}\\,dx",
+            "piece_latex": "\\piece{x^2}",
+            "partner_latex": "\\partner{y}",
+            "note": "Every $x$ here is squared, so a short name makes the split easy.",
+            "arrow": "call it"
+          },
+          "worked": {
+            "moves": [
+              {
+                "do": "Rename, only to split",
+                "example_latex": [
+                  "\\frac{\\partner{y}}{(\\partner{y} + 1)(\\partner{y} + 9)}"
+                ],
+                "general_latex": [
+                  "\\frac{p\\partner{y} + q}{(\\partner{y} + a^2)(\\partner{y} + b^2)}"
+                ]
+              },
+              {
+                "do": "Split in y",
+                "example_latex": [
+                  "-\\frac{1}{8(\\partner{y} + 1)} + \\frac{9}{8(\\partner{y} + 9)}"
+                ],
+                "general_latex": [
+                  "\\frac{A}{\\partner{y} + a^2} + \\frac{B}{\\partner{y} + b^2}"
+                ],
+                "how": "Put in each root",
+                "how_latex": [
+                  "y = A(y + 9) + B(y + 1)",
+                  "y = -1:\\quad A = -\\frac{1}{8}",
+                  "y = -9:\\quad B = \\frac{9}{8}"
+                ]
+              },
+              {
+                "do": "Put $x^2$ back",
+                "example_latex": [
+                  "-\\frac{1}{8(\\piece{x^2} + 1)} + \\frac{9}{8(\\piece{x^2} + 9)}"
+                ],
+                "general_latex": [
+                  "\\frac{A}{\\piece{x^2} + a^2} + \\frac{B}{\\piece{x^2} + b^2}"
+                ]
+              },
+              {
+                "do": "Integrate",
+                "example_latex": [
+                  "-\\frac{1}{8}\\tan^{-1}x + \\frac{3}{8}\\tan^{-1}\\left(\\frac{x}{3}\\right) + C"
+                ],
+                "general_latex": [
+                  "\\frac{A}{a}\\tan^{-1}\\left(\\frac{x}{a}\\right) + \\frac{B}{b}\\tan^{-1}\\left(\\frac{x}{b}\\right) + C"
+                ]
+              }
+            ],
+            "general_question_latex": "\\int \\frac{p\\piece{x^2} + q}{(\\piece{x^2} + a^2)(\\piece{x^2} + b^2)}\\,dx"
+          },
+          "looks_like_ask": "What is the first move?",
+          "looks_like": [
+            {
+              "question_latex": "\\int \\frac{\\piece{x^2} + 1}{(\\piece{x^2} + 2)(\\piece{x^2} + 3)}\\,dx",
+              "reveal_latex": "y = \\piece{x^2},\\ \\text{only to split}"
+            },
+            {
+              "question_latex": "\\int \\frac{\\cos x}{(1 - \\piece{\\sin x})(2 - \\piece{\\sin x})}\\,dx",
+              "reveal_latex": "t = \\piece{\\sin x}"
+            },
+            {
+              "question_latex": "\\int \\frac{dx}{x(\\piece{x^4} + 1)}",
+              "reveal_latex": "\\times \\frac{x^3}{x^3},\\quad t = \\piece{x^4}"
+            },
+            {
+              "question_latex": "\\int \\frac{e^x}{(\\piece{e^x} + 1)(\\piece{e^x} + 2)}\\,dx",
+              "reveal_latex": "t = \\piece{e^x}"
+            }
+          ],
+          "not_this": {
+            "question_latex": "\\int \\frac{\\partner{x}}{(\\piece{x^2} + 1)(\\piece{x^2} + 4)}\\,dx",
+            "why": "on top is not squared. It is half the derivative of $x^2$.",
+            "instead": "A real substitution this time",
+            "instead_latex": "t = x^2,\\quad dt = 2x\\,dx",
+            "missing_latex": "\\partner{x}"
+          },
+          "slip": {
+            "wrong_latex": "y = x^2,\\quad dy = 2x\\,dx",
+            "right_latex": "y = x^2,\\quad dx \\text{ stays } dx",
+            "why": "The name $y$ is only for the algebra. It is gone before you integrate."
+          }
+        }
       },
       {
         "id": "FORM08",
@@ -416,7 +1914,139 @@
           "MATH12-CH07-F22"
         ],
         "visual_ref": "MATH12-CH07-VIS21",
-        "marks_band": "1M, 2M, 3M, 5M"
+        "marks_band": "1M, 2M, 3M, 5M",
+        "show_first": {
+          "opener": "Choose u",
+          "pair": {
+            "question_latex": "\\int x\\,\\piece{\\log x}\\,dx",
+            "piece_latex": "\\piece{\\log x}",
+            "partner_latex": "\\partner{\\frac{1}{x}}",
+            "note": "$\\log x$ gets simpler when you differentiate it. So it is your $u$."
+          },
+          "worked": {
+            "moves": [
+              {
+                "do": "Name u and v",
+                "example_latex": [
+                  "\\piece{u = \\log x},\\quad v = x"
+                ]
+              },
+              {
+                "do": "Differentiate u, integrate v",
+                "example_latex": [
+                  "\\partner{u' = \\frac{1}{x}},\\quad \\int v\\,dx = \\frac{x^2}{2}"
+                ]
+              },
+              {
+                "do": "Fill in the formula",
+                "example_latex": [
+                  "\\piece{\\log x} \\cdot \\frac{x^2}{2} - \\int \\partner{\\frac{1}{x}} \\cdot \\frac{x^2}{2}\\,dx"
+                ]
+              },
+              {
+                "do": "Simplify",
+                "example_latex": [
+                  "\\frac{x^2}{2}\\log x - \\frac{1}{2}\\int x\\,dx"
+                ]
+              },
+              {
+                "do": "Integrate, add C",
+                "example_latex": [
+                  "\\frac{x^2}{2}\\log x - \\frac{x^2}{4} + C"
+                ]
+              }
+            ]
+          },
+          "variant": {
+            "title": "Which one is u?",
+            "note": "Go down this list. The first one you find is $u$.",
+            "rows": [
+              {
+                "tag": "1. Inverse trig",
+                "latex": "\\piece{\\tan^{-1}x},\\ \\piece{\\sin^{-1}x}"
+              },
+              {
+                "tag": "2. Log",
+                "latex": "\\piece{\\log x}"
+              },
+              {
+                "tag": "3. Algebra",
+                "latex": "\\piece{x},\\ \\piece{x^2}"
+              },
+              {
+                "tag": "4. Trig",
+                "latex": "\\piece{\\sin x},\\ \\piece{\\cos x}"
+              },
+              {
+                "tag": "5. Exponential",
+                "latex": "\\piece{e^x}"
+              }
+            ]
+          },
+          "looks_like_ask": "Which one is u?",
+          "looks_like": [
+            {
+              "question_latex": "\\int x\\,\\piece{\\tan^{-1}x}\\,dx",
+              "reveal_latex": "\\piece{u = \\tan^{-1}x}"
+            },
+            {
+              "question_latex": "\\int \\piece{x^2}e^x\\,dx",
+              "reveal_latex": "\\piece{u = x^2}"
+            },
+            {
+              "question_latex": "\\int \\piece{x}\\sin 3x\\,dx",
+              "reveal_latex": "\\piece{u = x}"
+            },
+            {
+              "question_latex": "\\int \\piece{\\sin^{-1}x}\\,dx",
+              "reveal_latex": "\\piece{u = \\sin^{-1}x},\\ v = 1"
+            }
+          ],
+          "not_this": {
+            "question_latex": "\\int \\partner{x}\\,e^{\\piece{x^2}}\\,dx",
+            "why": "has $x$ beside it, which is half its derivative.",
+            "instead": "Substitute instead",
+            "instead_latex": "\\frac{1}{2}e^{x^2} + C",
+            "missing_latex": "\\piece{x^2}"
+          },
+          "more": [
+            {
+              "label": "When it comes back to itself",
+              "question_latex": "I = \\int e^x\\sin x\\,dx",
+              "moves": [
+                {
+                  "do": "By parts once",
+                  "example_latex": [
+                    "I = e^x\\sin x - \\int e^x\\cos x\\,dx"
+                  ]
+                },
+                {
+                  "do": "By parts again",
+                  "example_latex": [
+                    "I = e^x\\sin x - e^x\\cos x - \\int e^x\\sin x\\,dx"
+                  ]
+                },
+                {
+                  "do": "That last part is I",
+                  "example_latex": [
+                    "2I = e^x(\\sin x - \\cos x)"
+                  ]
+                },
+                {
+                  "do": "Halve it",
+                  "example_latex": [
+                    "I = \\frac{e^x}{2}(\\sin x - \\cos x) + C"
+                  ]
+                }
+              ]
+            }
+          ],
+          "slip": {
+            "wrong_latex": "\\log x \\cdot \\frac{x^2}{2} - \\int \\frac{1}{x} \\cdot 1\\,dx",
+            "right_latex": "\\log x \\cdot \\frac{x^2}{2} - \\int \\frac{1}{x} \\cdot \\frac{x^2}{2}\\,dx",
+            "why": "Integrate $v$ in both places."
+          }
+        }
       },
       {
         "id": "FORM09",
@@ -429,7 +2059,107 @@
           "MATH12-CH07-F21"
         ],
         "visual_ref": "MATH12-CH07-VIS22",
-        "marks_band": "1M, 3M, 5M"
+        "marks_band": "1M, 3M, 5M",
+        "show_first": {
+          "opener": "See the pair",
+          "pair": {
+            "question_latex": "\\int \\frac{x\\,e^x}{(x + 1)^2}\\,dx",
+            "piece_latex": "\\piece{\\frac{1}{x + 1}}",
+            "partner_latex": "\\partner{-\\frac{1}{(x + 1)^2}}",
+            "note": "The fraction beside $e^x$ hides a function and its derivative."
+          },
+          "worked": {
+            "moves": [
+              {
+                "do": "Add and subtract 1 on top",
+                "example_latex": [
+                  "\\frac{x}{(x + 1)^2} = \\frac{(x + 1) - 1}{(x + 1)^2}"
+                ]
+              },
+              {
+                "do": "Split it",
+                "example_latex": [
+                  "\\piece{\\frac{1}{x + 1}} \\partner{{}- \\frac{1}{(x + 1)^2}}"
+                ]
+              },
+              {
+                "do": "Check the pair",
+                "example_latex": [
+                  "\\frac{d}{dx}\\left(\\piece{\\frac{1}{x + 1}}\\right) = \\partner{-\\frac{1}{(x + 1)^2}}"
+                ]
+              },
+              {
+                "do": "Write the answer",
+                "example_latex": [
+                  "e^x \\cdot \\piece{\\frac{1}{x + 1}} + C"
+                ]
+              }
+            ]
+          },
+          "looks_like_ask": "What is f(x)?",
+          "looks_like": [
+            {
+              "question_latex": "\\int e^x(\\piece{\\tan x} + \\partner{\\sec^2 x})\\,dx",
+              "reveal_latex": "\\piece{f(x) = \\tan x}"
+            },
+            {
+              "question_latex": "\\int e^x\\left(\\piece{\\log x} + \\partner{\\frac{1}{x}}\\right)dx",
+              "reveal_latex": "\\piece{f(x) = \\log x}"
+            },
+            {
+              "question_latex": "\\int e^x\\,\\frac{x - 3}{(x - 1)^3}\\,dx",
+              "reveal_latex": "\\piece{f(x) = \\frac{1}{(x - 1)^2}}"
+            },
+            {
+              "question_latex": "\\int e^x\\,\\frac{1 + \\sin x}{1 + \\cos x}\\,dx",
+              "reveal_latex": "\\piece{f(x) = \\tan\\frac{x}{2}}"
+            }
+          ],
+          "not_this": {
+            "question_latex": "\\int e^x\\,\\piece{\\sin x}\\,dx",
+            "why": "is missing, so there is no pair.",
+            "instead": "By parts, twice",
+            "instead_latex": "\\frac{e^x}{2}(\\sin x - \\cos x) + C",
+            "missing_latex": "\\partner{\\cos x}"
+          },
+          "more": [
+            {
+              "label": "When the power is not plain x",
+              "question_latex": "\\int e^{2x}\\left(\\frac{1}{x} - \\frac{1}{2x^2}\\right)dx",
+              "moves": [
+                {
+                  "do": "Rename 2x",
+                  "example_latex": [
+                    "t = 2x,\\quad dx = \\frac{dt}{2}"
+                  ]
+                },
+                {
+                  "do": "Rewrite in t",
+                  "example_latex": [
+                    "\\int e^t\\left(\\piece{\\frac{1}{t}} \\partner{{}- \\frac{1}{t^2}}\\right)dt"
+                  ]
+                },
+                {
+                  "do": "Now the pair shows",
+                  "example_latex": [
+                    "e^t \\cdot \\piece{\\frac{1}{t}} + C"
+                  ]
+                },
+                {
+                  "do": "Put x back",
+                  "example_latex": [
+                    "\\frac{e^{2x}}{2x} + C"
+                  ]
+                }
+              ]
+            }
+          ],
+          "slip": {
+            "wrong_latex": "\\int e^{2x}(\\sin x + \\cos x)\\,dx = e^{2x}\\sin x + C",
+            "right_latex": "\\int e^{x}(\\sin x + \\cos x)\\,dx = e^{x}\\sin x + C",
+            "why": "The shortcut is for plain $e^x$. Rename $2x$ first."
+          }
+        }
       },
       {
         "id": "FORM10",
@@ -442,7 +2172,97 @@
           "MATH12-CH07-F24"
         ],
         "visual_ref": "MATH12-CH07-VIS05",
-        "marks_band": "1M, 2M, 3M"
+        "marks_band": "1M, 2M, 3M",
+        "show_first": {
+          "pair": {
+            "question_latex": "\\int_0^{\\pi/2} \\frac{\\partner{\\cos x}}{1 + (\\piece{\\sin x})^2}\\,dx",
+            "piece_latex": "\\piece{\\sin x}",
+            "partner_latex": "\\partner{\\cos x}",
+            "note": "The same pair as before. This time the limits move too."
+          },
+          "worked": {
+            "moves": [
+              {
+                "do": "Name the piece",
+                "example_latex": [
+                  "\\piece{t = \\sin x},\\quad \\partner{dt = \\cos x\\,dx}"
+                ],
+                "general_latex": [
+                  "\\piece{t = g(x)},\\quad \\partner{dt = g'(x)\\,dx}"
+                ]
+              },
+              {
+                "do": "Move the limits",
+                "example_latex": [
+                  "x = 0 \\to \\piece{t = 0}",
+                  "x = \\frac{\\pi}{2} \\to \\piece{t = 1}"
+                ],
+                "general_latex": [
+                  "x = a \\to \\piece{t = g(a)}",
+                  "x = b \\to \\piece{t = g(b)}"
+                ]
+              },
+              {
+                "do": "Swap everything",
+                "example_latex": [
+                  "\\int_0^1 \\frac{\\partner{dt}}{1 + \\piece{t}^2}"
+                ],
+                "general_latex": [
+                  "\\int_{g(a)}^{g(b)} f(\\piece{t})\\,\\partner{dt}"
+                ]
+              },
+              {
+                "do": "Integrate",
+                "example_latex": [
+                  "\\left[\\tan^{-1}t\\right]_0^1"
+                ],
+                "general_latex": [
+                  "\\left[F(t)\\right]_{g(a)}^{g(b)}"
+                ]
+              },
+              {
+                "do": "Upper minus lower",
+                "example_latex": [
+                  "\\frac{\\pi}{4} - 0 = \\frac{\\pi}{4}"
+                ],
+                "general_latex": [
+                  "F(g(b)) - F(g(a))"
+                ]
+              }
+            ],
+            "general_question_latex": "\\int_a^b f(\\piece{g(x)})\\,\\partner{g'(x)}\\,dx"
+          },
+          "looks_like_ask": "What are the new limits?",
+          "looks_like": [
+            {
+              "question_latex": "\\int_0^1 \\frac{\\partner{x}}{\\piece{x^2 + 1}}\\,dx",
+              "reveal_latex": "t \\text{ from } 1 \\text{ to } 2"
+            },
+            {
+              "question_latex": "\\int_0^1 \\frac{\\piece{\\tan^{-1}x}}{\\partner{1 + x^2}}\\,dx",
+              "reveal_latex": "t \\text{ from } 0 \\text{ to } \\frac{\\pi}{4}"
+            },
+            {
+              "question_latex": "\\int_1^e \\frac{\\piece{\\log x}}{\\partner{x}}\\,dx",
+              "reveal_latex": "t \\text{ from } 0 \\text{ to } 1"
+            },
+            {
+              "question_latex": "\\int_0^{\\pi/2} \\partner{\\sin x}\\,(\\piece{\\cos x})^2\\,dx",
+              "reveal_latex": "t \\text{ from } 1 \\text{ to } 0"
+            }
+          ],
+          "not_this": {
+            "question_latex": "\\int_0^{\\pi/2} \\frac{\\sin x}{\\sin x + \\cos x}\\,dx",
+            "why": "The top is not the derivative of the bottom.",
+            "instead": "King’s property does this one",
+            "instead_latex": "I = \\frac{\\pi}{4}"
+          },
+          "slip": {
+            "wrong_latex": "\\int_0^{\\pi/2} \\sin x\\cos^2 x\\,dx = \\int_1^0 t^2\\,dt",
+            "right_latex": "\\int_0^{\\pi/2} \\sin x\\cos^2 x\\,dx = -\\int_1^0 t^2\\,dt",
+            "why": "$dt = -\\sin x\\,dx$ brings a minus. It turns the limits the right way up."
+          }
+        }
       },
       {
         "id": "FORM11",
@@ -455,7 +2275,122 @@
           "MATH12-CH07-F27"
         ],
         "visual_ref": "MATH12-CH07-VIS06",
-        "marks_band": "1M, 2M, 3M, 5M"
+        "marks_band": "1M, 2M, 3M, 5M",
+        "show_first": {
+          "opener": "Test the sign",
+          "pair": {
+            "question_latex": "\\int_{-2}^{2} (\\piece{x^3} + x^2 + 1)\\,dx",
+            "piece_latex": "\\piece{x^3}",
+            "partner_latex": "\\partner{-x^3}",
+            "note": "The sign flips, so its left half cancels its right half.",
+            "arrow": "put $-x$"
+          },
+          "worked": {
+            "moves": [
+              {
+                "do": "Test each part",
+                "example_latex": [
+                  "(-x)^3 = -x^3",
+                  "(-x)^2 + 1 = x^2 + 1"
+                ],
+                "general_latex": [
+                  "f(-x) = -f(x)",
+                  "g(-x) = g(x)"
+                ]
+              },
+              {
+                "do": "The odd part vanishes",
+                "example_latex": [
+                  "\\int_{-2}^{2} \\piece{x^3}\\,dx = 0"
+                ],
+                "general_latex": [
+                  "\\int_{-a}^{a} \\piece{f(x)}\\,dx = 0"
+                ]
+              },
+              {
+                "do": "The even part doubles",
+                "example_latex": [
+                  "2\\int_0^2 (x^2 + 1)\\,dx"
+                ],
+                "general_latex": [
+                  "2\\int_0^a g(x)\\,dx"
+                ]
+              },
+              {
+                "do": "Finish",
+                "example_latex": [
+                  "2\\left[\\frac{x^3}{3} + x\\right]_0^2 = \\frac{28}{3}"
+                ],
+                "general_latex": [
+                  "2\\left[G(x)\\right]_0^a"
+                ]
+              }
+            ],
+            "general_question_latex": "\\int_{-a}^{a} (\\piece{f(x)} + g(x))\\,dx"
+          },
+          "looks_like_ask": "Odd or even?",
+          "looks_like": [
+            {
+              "question_latex": "\\int_{-\\pi/2}^{\\pi/2} \\sin^7 x\\,dx",
+              "reveal_latex": "\\text{odd, so } 0"
+            },
+            {
+              "question_latex": "\\int_{-1}^{1} |x|\\,dx",
+              "reveal_latex": "\\text{even, so } 2\\int_0^1 x\\,dx"
+            },
+            {
+              "question_latex": "\\int_{-1}^{1} \\log\\left(\\frac{2 - x}{2 + x}\\right)dx",
+              "reveal_latex": "\\text{odd, so } 0"
+            },
+            {
+              "question_latex": "\\int_{-\\pi/4}^{\\pi/4} \\sin^2 x\\,dx",
+              "reveal_latex": "\\text{even, so } 2\\int_0^{\\pi/4} \\sin^2 x\\,dx"
+            }
+          ],
+          "not_this": {
+            "question_latex": "\\int_{-1}^{1} e^x\\,dx",
+            "why": "$e^{-x}$ is neither $e^x$ nor $-e^x$.",
+            "instead": "Just integrate it",
+            "instead_latex": "e - \\frac{1}{e}"
+          },
+          "more": [
+            {
+              "label": "When the bottom is $1 + k^x$",
+              "question_latex": "I = \\int_{-\\pi/2}^{\\pi/2} \\frac{\\cos x}{1 + e^x}\\,dx",
+              "moves": [
+                {
+                  "do": "Put $-x$ for $x$",
+                  "example_latex": [
+                    "I = \\int_{-\\pi/2}^{\\pi/2} \\frac{\\cos x}{1 + e^{-x}}\\,dx"
+                  ]
+                },
+                {
+                  "do": "Times $e^x$, top and bottom",
+                  "example_latex": [
+                    "I = \\int_{-\\pi/2}^{\\pi/2} \\frac{e^x\\cos x}{e^x + 1}\\,dx"
+                  ]
+                },
+                {
+                  "do": "Add the two",
+                  "example_latex": [
+                    "2I = \\int_{-\\pi/2}^{\\pi/2} \\cos x\\,dx = 2"
+                  ]
+                },
+                {
+                  "do": "Halve it",
+                  "example_latex": [
+                    "I = 1"
+                  ]
+                }
+              ]
+            }
+          ],
+          "slip": {
+            "wrong_latex": "\\int_{-2}^{2} x^2\\,dx = 0",
+            "right_latex": "\\int_{-2}^{2} x^2\\,dx = \\frac{16}{3}",
+            "why": "Matching limits are not enough. Test $f(-x)$ first."
+          }
+        }
       },
       {
         "id": "FORM12",
@@ -468,7 +2403,99 @@
           "MATH12-CH07-F24"
         ],
         "visual_ref": "MATH12-CH07-VIS08",
-        "marks_band": "1M, 3M, 5M"
+        "marks_band": "1M, 3M, 5M",
+        "show_first": {
+          "opener": "Find the corner",
+          "pair": {
+            "question_latex": "\\int_0^4 |\\piece{x - 1}|\\,dx",
+            "piece_latex": "\\piece{x - 1}",
+            "partner_latex": "\\partner{x = 1}",
+            "note": "The inside changes sign at $x = 1$, so cut the integral there.",
+            "arrow": "zero at"
+          },
+          "worked": {
+            "moves": [
+              {
+                "do": "Find the zero",
+                "example_latex": [
+                  "\\piece{x - 1} = 0,\\quad \\partner{x = 1}"
+                ],
+                "general_latex": [
+                  "\\piece{f(x)} = 0,\\quad \\partner{x = c}"
+                ]
+              },
+              {
+                "do": "Check each side",
+                "example_latex": [
+                  "0 < x < 1:\\quad x - 1 < 0",
+                  "1 < x < 4:\\quad x - 1 > 0"
+                ],
+                "general_latex": [
+                  "a < x < c:\\quad f(x) < 0",
+                  "c < x < b:\\quad f(x) > 0"
+                ]
+              },
+              {
+                "do": "Cut, and drop the bars",
+                "example_latex": [
+                  "\\int_0^1 (1 - x)\\,dx + \\int_1^4 (x - 1)\\,dx"
+                ],
+                "general_latex": [
+                  "-\\int_a^c f(x)\\,dx + \\int_c^b f(x)\\,dx"
+                ]
+              },
+              {
+                "do": "Integrate each piece",
+                "example_latex": [
+                  "\\left[x - \\frac{x^2}{2}\\right]_0^1 + \\left[\\frac{x^2}{2} - x\\right]_1^4"
+                ],
+                "general_latex": [
+                  "-\\left[F(x)\\right]_a^c + \\left[F(x)\\right]_c^b"
+                ]
+              },
+              {
+                "do": "Add them",
+                "example_latex": [
+                  "\\frac{1}{2} + \\frac{9}{2} = 5"
+                ],
+                "general_latex": [
+                  "F(a) + F(b) - 2F(c)"
+                ]
+              }
+            ],
+            "general_question_latex": "\\int_a^b |\\piece{f(x)}|\\,dx"
+          },
+          "looks_like_ask": "Where do you cut?",
+          "looks_like": [
+            {
+              "question_latex": "\\int_{-5}^{5} |\\piece{x + 2}|\\,dx",
+              "reveal_latex": "\\partner{x = -2}"
+            },
+            {
+              "question_latex": "\\int_{-1}^{2} |\\piece{x^3 - x}|\\,dx",
+              "reveal_latex": "\\partner{x = 0,\\ x = 1}"
+            },
+            {
+              "question_latex": "\\int_0^{\\pi/2} |\\piece{\\sin x - \\cos x}|\\,dx",
+              "reveal_latex": "\\partner{x = \\frac{\\pi}{4}}"
+            },
+            {
+              "question_latex": "\\int_1^4 (|x - 1| + |\\piece{x - 2}|)\\,dx",
+              "reveal_latex": "\\partner{x = 2}"
+            }
+          ],
+          "not_this": {
+            "question_latex": "\\int_3^5 |x - 2|\\,dx",
+            "why": "$x - 2$ is never zero between $3$ and $5$, so there is nothing to cut.",
+            "instead": "Just drop the bars",
+            "instead_latex": "\\int_3^5 (x - 2)\\,dx = 4"
+          },
+          "slip": {
+            "wrong_latex": "\\int_0^4 |x - 1|\\,dx = \\left[\\frac{x^2}{2} - x\\right]_0^4 = 4",
+            "right_latex": "\\int_0^4 |x - 1|\\,dx = \\frac{1}{2} + \\frac{9}{2} = 5",
+            "why": "The dip below the axis counts as area too."
+          }
+        }
       },
       {
         "id": "FORM13",
@@ -483,7 +2510,97 @@
           "MATH12-CH07-F29"
         ],
         "visual_ref": "MATH12-CH07-VIS07",
-        "marks_band": "1M, 3M, 5M"
+        "marks_band": "1M, 3M, 5M",
+        "show_first": {
+          "opener": "See the swap",
+          "pair": {
+            "question_latex": "\\int_0^{\\pi/2} \\frac{\\sin x}{\\sin x + \\cos x}\\,dx",
+            "piece_latex": "\\piece{x}",
+            "partner_latex": "\\partner{\\frac{\\pi}{2} - x}",
+            "note": "This one swap turns $\\sin x$ into $\\cos x$ and $\\cos x$ into $\\sin x$.",
+            "arrow": "swap for"
+          },
+          "worked": {
+            "moves": [
+              {
+                "do": "Call it (1)",
+                "example_latex": [
+                  "I = \\int_0^{\\pi/2} \\frac{\\sin x}{\\sin x + \\cos x}\\,dx"
+                ],
+                "general_latex": [
+                  "I = \\int_a^b \\frac{f(x)}{f(x) + f(a + b - x)}\\,dx"
+                ]
+              },
+              {
+                "do": "Swap x, call it (2)",
+                "example_latex": [
+                  "I = \\int_0^{\\pi/2} \\frac{\\cos x}{\\cos x + \\sin x}\\,dx"
+                ],
+                "general_latex": [
+                  "I = \\int_a^b \\frac{f(a + b - x)}{f(a + b - x) + f(x)}\\,dx"
+                ]
+              },
+              {
+                "do": "Add (1) and (2)",
+                "example_latex": [
+                  "2I = \\int_0^{\\pi/2} \\frac{\\sin x + \\cos x}{\\sin x + \\cos x}\\,dx"
+                ],
+                "general_latex": [
+                  "2I = \\int_a^b \\frac{f(x) + f(a + b - x)}{f(x) + f(a + b - x)}\\,dx"
+                ]
+              },
+              {
+                "do": "It is just 1",
+                "example_latex": [
+                  "2I = \\int_0^{\\pi/2} 1\\,dx = \\frac{\\pi}{2}"
+                ],
+                "general_latex": [
+                  "2I = \\int_a^b 1\\,dx = b - a"
+                ]
+              },
+              {
+                "do": "Halve it",
+                "example_latex": [
+                  "I = \\frac{\\pi}{4}"
+                ],
+                "general_latex": [
+                  "I = \\frac{b - a}{2}"
+                ]
+              }
+            ],
+            "general_question_latex": "\\int_a^b \\frac{f(x)}{f(x) + f(a + b - x)}\\,dx"
+          },
+          "looks_like_ask": "What do you swap x for?",
+          "looks_like": [
+            {
+              "question_latex": "\\int_2^8 \\frac{\\sqrt{10 - x}}{\\sqrt{x} + \\sqrt{10 - x}}\\,dx",
+              "reveal_latex": "\\piece{x} \\to \\partner{10 - x}"
+            },
+            {
+              "question_latex": "\\int_{\\pi/6}^{\\pi/3} \\frac{dx}{1 + \\sqrt{\\tan x}}",
+              "reveal_latex": "\\piece{x} \\to \\partner{\\frac{\\pi}{2} - x}"
+            },
+            {
+              "question_latex": "\\int_0^a \\frac{\\sqrt{x}}{\\sqrt{x} + \\sqrt{a - x}}\\,dx",
+              "reveal_latex": "\\piece{x} \\to \\partner{a - x}"
+            },
+            {
+              "question_latex": "\\int_0^{\\pi/2} \\log(\\tan x)\\,dx",
+              "reveal_latex": "\\piece{x} \\to \\partner{\\frac{\\pi}{2} - x}"
+            }
+          ],
+          "not_this": {
+            "question_latex": "\\int_0^{\\pi/2} \\frac{\\sin x}{1 + \\cos^2 x}\\,dx",
+            "why": "The swap changes the bottom, so nothing cancels.",
+            "instead": "Substitute $t = \\cos x$",
+            "instead_latex": "\\int_0^1 \\frac{dt}{1 + t^2} = \\frac{\\pi}{4}"
+          },
+          "slip": {
+            "wrong_latex": "2I = \\frac{\\pi}{2},\\quad I = \\frac{\\pi}{2}",
+            "right_latex": "2I = \\frac{\\pi}{2},\\quad I = \\frac{\\pi}{4}",
+            "why": "You found $2I$. Halve it."
+          }
+        }
       },
       {
         "id": "FORM14",
@@ -497,7 +2614,128 @@
           "MATH12-CH07-F26"
         ],
         "visual_ref": "MATH12-CH07-VIS14",
-        "marks_band": "3M, 5M"
+        "marks_band": "3M, 5M",
+        "show_first": {
+          "pair": {
+            "question_latex": "\\int_0^{\\pi/2} \\frac{dx}{4\\cos^2 x + 9\\sin^2 x}",
+            "piece_latex": "\\piece{\\tan x}",
+            "partner_latex": "\\partner{\\sec^2 x}",
+            "note": "You cannot see either one yet. Divide by $\\cos^2 x$ and both appear."
+          },
+          "worked": {
+            "moves": [
+              {
+                "do": "Divide by $\\cos^2 x$",
+                "example_latex": [
+                  "\\int_0^{\\pi/2} \\frac{\\partner{\\sec^2 x}}{4 + 9\\,\\piece{\\tan^2 x}}\\,dx"
+                ],
+                "general_latex": [
+                  "\\int_0^{\\pi/2} \\frac{\\partner{\\sec^2 x}}{a^2 + b^2\\,\\piece{\\tan^2 x}}\\,dx"
+                ]
+              },
+              {
+                "do": "Name the piece",
+                "example_latex": [
+                  "\\piece{t = \\tan x},\\quad \\partner{dt = \\sec^2 x\\,dx}"
+                ],
+                "general_latex": [
+                  "\\piece{t = \\tan x},\\quad \\partner{dt = \\sec^2 x\\,dx}"
+                ]
+              },
+              {
+                "do": "Move the limits",
+                "example_latex": [
+                  "x = 0 \\to \\piece{t = 0}",
+                  "x = \\frac{\\pi}{2} \\to \\piece{t = \\infty}"
+                ],
+                "general_latex": [
+                  "x = 0 \\to \\piece{t = 0}",
+                  "x = \\frac{\\pi}{2} \\to \\piece{t = \\infty}"
+                ]
+              },
+              {
+                "do": "Swap everything",
+                "example_latex": [
+                  "\\int_0^{\\infty} \\frac{\\partner{dt}}{4 + 9\\piece{t}^2}"
+                ],
+                "general_latex": [
+                  "\\int_0^{\\infty} \\frac{\\partner{dt}}{a^2 + b^2\\piece{t}^2}"
+                ]
+              },
+              {
+                "do": "Integrate",
+                "example_latex": [
+                  "\\left[\\frac{1}{6}\\tan^{-1}\\left(\\frac{3t}{2}\\right)\\right]_0^{\\infty}"
+                ],
+                "general_latex": [
+                  "\\left[\\frac{1}{ab}\\tan^{-1}\\left(\\frac{bt}{a}\\right)\\right]_0^{\\infty}"
+                ]
+              },
+              {
+                "do": "Upper minus lower",
+                "example_latex": [
+                  "\\frac{1}{6} \\cdot \\frac{\\pi}{2} = \\frac{\\pi}{12}"
+                ],
+                "general_latex": [
+                  "\\frac{1}{ab} \\cdot \\frac{\\pi}{2} = \\frac{\\pi}{2ab}"
+                ]
+              }
+            ],
+            "general_question_latex": "\\int_0^{\\pi/2} \\frac{dx}{a^2\\cos^2 x + b^2\\sin^2 x}"
+          },
+          "variant": {
+            "title": "Two more shapes",
+            "note": "One extra move before you start.",
+            "rows": [
+              {
+                "tag": "Limits go to $\\pi$: fold first",
+                "latex": "\\int_0^{\\pi} \\frac{dx}{4\\cos^2 x + 9\\sin^2 x}",
+                "result_latex": "2\\int_0^{\\pi/2} \\frac{dx}{4\\cos^2 x + 9\\sin^2 x}"
+              },
+              {
+                "tag": "$\\sin 2x$ below: $t = \\sin x - \\cos x$",
+                "latex": "\\int \\frac{\\partner{\\sin x + \\cos x}}{9 + 16\\sin 2x}\\,dx",
+                "result_latex": "\\int \\frac{\\partner{dt}}{25 - 16\\piece{t}^2}"
+              }
+            ]
+          },
+          "looks_like_ask": "What is the first move?",
+          "looks_like": [
+            {
+              "question_latex": "\\int_0^{\\pi/2} \\frac{dx}{1 + 3\\sin^2 x}",
+              "reveal_latex": "\\div \\cos^2 x"
+            },
+            {
+              "question_latex": "\\int_0^{\\pi} \\frac{dx}{1 + \\sin^2 x}",
+              "reveal_latex": "2\\int_0^{\\pi/2} \\frac{dx}{1 + \\sin^2 x}"
+            },
+            {
+              "question_latex": "\\int \\frac{\\partner{\\sin x + \\cos x}}{\\sqrt{\\sin 2x}}\\,dx",
+              "reveal_latex": "\\piece{t = \\sin x - \\cos x}"
+            },
+            {
+              "question_latex": "\\int_0^{\\pi/4} \\frac{dx}{\\cos^4 x + \\sin^4 x}",
+              "reveal_latex": "\\div \\cos^4 x"
+            }
+          ],
+          "not_this": {
+            "question_latex": "\\int \\frac{dx}{\\cos^2 x + \\sin^2 x}",
+            "why": "The two numbers are equal, so the bottom is just $1$.",
+            "instead": "Nothing to do",
+            "instead_latex": "\\int 1\\,dx = x + C"
+          },
+          "slip": {
+            "wrong_latex": [
+              "\\int_0^{\\pi} \\frac{dx}{4\\cos^2 x + 9\\sin^2 x}",
+              "= \\left[\\frac{1}{6}\\tan^{-1}\\left(\\frac{3\\tan x}{2}\\right)\\right]_0^{\\pi} = 0"
+            ],
+            "right_latex": [
+              "\\int_0^{\\pi} \\frac{dx}{4\\cos^2 x + 9\\sin^2 x}",
+              "= 2 \\cdot \\frac{\\pi}{12} = \\frac{\\pi}{6}"
+            ],
+            "why": "$\\tan x$ breaks at $\\frac{\\pi}{2}$. Fold to $0$ and $\\frac{\\pi}{2}$ first."
+          }
+        }
       },
       {
         "id": "FORM15",
@@ -513,7 +2751,80 @@
           "MATH12-CH07-F20"
         ],
         "visual_ref": "MATH12-CH07-VIS27",
-        "marks_band": "3M, 5M"
+        "marks_band": "3M, 5M",
+        "show_first": {
+          "opener": "See the first move",
+          "pair": {
+            "question_latex": "\\int \\sqrt{\\frac{1 - x}{1 + x}}\\,dx",
+            "piece_latex": "\\piece{\\sqrt{\\frac{1 - x}{1 + x}}}",
+            "partner_latex": "\\partner{\\frac{1 - x}{\\sqrt{1 - x^2}}}",
+            "note": "Two roots become one, and the rest is routine.",
+            "arrow": "rationalise"
+          },
+          "worked": {
+            "moves": [
+              {
+                "do": "Multiply by $\\sqrt{1 - x}$",
+                "example_latex": [
+                  "\\int \\frac{1 - x}{\\sqrt{1 - x^2}}\\,dx"
+                ],
+                "general_latex": [
+                  "\\int \\frac{a - x}{\\sqrt{a^2 - x^2}}\\,dx"
+                ]
+              },
+              {
+                "do": "Split in two",
+                "example_latex": [
+                  "\\int \\frac{dx}{\\sqrt{1 - x^2}} - \\int \\frac{x}{\\sqrt{1 - x^2}}\\,dx"
+                ],
+                "general_latex": [
+                  "\\int \\frac{a\\,dx}{\\sqrt{a^2 - x^2}} - \\int \\frac{x}{\\sqrt{a^2 - x^2}}\\,dx"
+                ]
+              },
+              {
+                "do": "Integrate each",
+                "example_latex": [
+                  "\\sin^{-1}x + \\sqrt{1 - x^2} + C"
+                ],
+                "general_latex": [
+                  "a\\sin^{-1}\\left(\\frac{x}{a}\\right) + \\sqrt{a^2 - x^2} + C"
+                ]
+              }
+            ],
+            "general_question_latex": "\\int \\sqrt{\\frac{a - x}{a + x}}\\,dx"
+          },
+          "looks_like_ask": "What is the first move?",
+          "looks_like": [
+            {
+              "question_latex": "\\int \\frac{dx}{x^{1/2} + x^{1/3}}",
+              "reveal_latex": "\\piece{x = t^6}"
+            },
+            {
+              "question_latex": "\\int (\\sqrt{\\tan x} + \\sqrt{\\cot x})\\,dx",
+              "reveal_latex": "\\piece{t = \\sin x - \\cos x}"
+            },
+            {
+              "question_latex": "\\int \\frac{(x - x^3)^{1/3}}{x^4}\\,dx",
+              "reveal_latex": "\\piece{t = \\frac{1}{x^2} - 1}"
+            },
+            {
+              "question_latex": "\\int \\frac{dx}{\\cos(x - a)\\cos(x - b)}",
+              "reveal_latex": "\\times \\frac{\\sin(a - b)}{\\sin(a - b)}"
+            }
+          ],
+          "not_this": {
+            "question_latex": "\\int \\frac{\\partner{x}}{\\sqrt{\\piece{1 - x^2}}}\\,dx",
+            "why": "is already on top, half the derivative with a minus.",
+            "instead": "Plain substitution",
+            "instead_latex": "-\\sqrt{1 - x^2} + C",
+            "missing_latex": "\\partner{x}"
+          },
+          "slip": {
+            "wrong_latex": "x = t^6,\\quad dx = dt",
+            "right_latex": "x = t^6,\\quad dx = 6t^5\\,dt",
+            "why": "A new letter always changes $dx$."
+          }
+        }
       }
     ],
     "level_1_weak": {
@@ -524,42 +2835,156 @@
           "title": "Double-Angle and Half-Angle Trig Swaps",
           "identity_latex": "\\sin^2 x = \\frac{1 - \\cos 2x}{2},\\quad \\cos^2 x = \\frac{1 + \\cos 2x}{2},\\quad 1 + \\cos 2x = 2\\cos^2 x,\\quad 1 - \\cos 2x = 2\\sin^2 x,\\quad 1 \\pm \\sin 2x = (\\cos x \\pm \\sin x)^2",
           "when_needed": "Use immediately whenever $\\sin^2 x$, $\\cos^2 x$, $1 \\pm \\cos x$, or $\\sqrt{1 \\pm \\sin 2x}$ stops you from integrating directly.",
-          "quick_check": "Plug $x = 0$: $\\cos^2 0 = 1$ and $\\frac{1 + \\cos 0}{2} = 1$, so PLUS belongs to $\\cos^2 x$."
+          "quick_check": "Plug $x = 0$: $\\cos^2 0 = 1$ and $\\frac{1 + \\cos 0}{2} = 1$, so PLUS belongs to $\\cos^2 x$.",
+          "show_first": {
+            "examples": [
+              {
+                "label": "A square",
+                "question_latex": "\\sin^2 3x",
+                "answer_latex": [
+                  "\\frac{1 - \\cos 6x}{2}"
+                ]
+              },
+              {
+                "label": "A root",
+                "question_latex": "\\sqrt{1 + \\sin 2x}",
+                "answer_latex": [
+                  "\\sqrt{(\\cos x + \\sin x)^2}",
+                  "|\\cos x + \\sin x|"
+                ]
+              }
+            ]
+          }
         },
         {
           "id": "P2",
           "title": "Product-to-Sum Trig Splits",
           "identity_latex": "2\\sin A\\cos B = \\sin(A+B) + \\sin(A-B);\\quad 2\\cos A\\cos B = \\cos(A+B) + \\cos(A-B);\\quad 2\\sin A\\sin B = \\cos(A-B) - \\cos(A+B)",
           "when_needed": "Use whenever two sines or cosines with different angles are multiplied together, like $\\int \\sin 3x\\cos 4x\\,dx$.",
-          "quick_check": "Always multiply and divide by $2$ outside first; for $2\\sin A\\sin B$, $(A - B)$ comes FIRST."
+          "quick_check": "Always multiply and divide by $2$ outside first; for $2\\sin A\\sin B$, $(A - B)$ comes FIRST.",
+          "show_first": {
+            "examples": [
+              {
+                "label": "sin with cos",
+                "question_latex": "\\sin 3x\\cos 4x",
+                "answer_latex": [
+                  "\\frac{1}{2}[\\sin 7x + \\sin(-x)]",
+                  "\\frac{1}{2}(\\sin 7x - \\sin x)"
+                ]
+              },
+              {
+                "label": "sin with sin",
+                "question_latex": "\\sin 5x\\sin 3x",
+                "answer_latex": [
+                  "\\frac{1}{2}(\\cos 2x - \\cos 8x)"
+                ]
+              }
+            ]
+          }
         },
         {
           "id": "P3",
           "title": "Exponential-Log Cancellation and Log Laws",
           "identity_latex": "e^{k\\log x} = x^k\\ (x > 0),\\quad \\log(ab) = \\log a + \\log b,\\quad \\log\\left(\\frac{a}{b}\\right) = \\log a - \\log b",
           "when_needed": "Use on 1M MCQs hiding simple powers inside $e^{n\\log x}$, and when combining final log answers in definite integrals.",
-          "quick_check": "Move the front number $k$ onto $x$ as a power BEFORE cancelling $e$ and $\\log$."
+          "quick_check": "Move the front number $k$ onto $x$ as a power BEFORE cancelling $e$ and $\\log$.",
+          "show_first": {
+            "examples": [
+              {
+                "label": "e meets log",
+                "question_latex": "e^{3\\log x}",
+                "answer_latex": [
+                  "e^{\\log x^3}",
+                  "x^3"
+                ]
+              },
+              {
+                "label": "Two logs",
+                "question_latex": "\\log 12 - \\log 4",
+                "answer_latex": [
+                  "\\log\\frac{12}{4}",
+                  "\\log 3"
+                ]
+              }
+            ]
+          }
         },
         {
           "id": "P4",
           "title": "Completing the Square (Factoring Leading Coefficient)",
           "identity_latex": "ax^2 + bx + c = a\\left[\\left(x + \\frac{b}{2a}\\right)^2 + \\left(\\frac{c}{a} - \\frac{b^2}{4a^2}\\right)\\right]",
           "when_needed": "Use on every quadratic at the bottom or inside a square root; pull out $-1$ first whenever $x^2$ is negative.",
-          "quick_check": "Take half the $x$-coefficient, square it, then add and subtract it inside the bracket."
+          "quick_check": "Take half the $x$-coefficient, square it, then add and subtract it inside the bracket.",
+          "show_first": {
+            "examples": [
+              {
+                "label": "Plain $x^2$",
+                "question_latex": "x^2 + 6x + 13",
+                "answer_latex": [
+                  "(x^2 + 6x + 9) + 4",
+                  "(x + 3)^2 + 2^2"
+                ]
+              },
+              {
+                "label": "A number with $x^2$",
+                "question_latex": "2x^2 + 4x + 5",
+                "answer_latex": [
+                  "2\\left(x^2 + 2x + \\frac{5}{2}\\right)",
+                  "2\\left[(x + 1)^2 + \\frac{3}{2}\\right]"
+                ]
+              }
+            ]
+          }
         },
         {
           "id": "P5",
           "title": "Polynomial Long Division",
           "identity_latex": "\\frac{P(x)}{Q(x)} = \\text{Quotient}(x) + \\frac{\\text{Remainder}(x)}{Q(x)}",
           "when_needed": "Mandatory Step 0 before Partial Fractions whenever the top power of $x$ is greater than or equal to the bottom power.",
-          "quick_check": "Stop dividing only when the remainder's highest power is strictly smaller than the bottom's highest power."
+          "quick_check": "Stop dividing only when the remainder's highest power is strictly smaller than the bottom's highest power.",
+          "show_first": {
+            "examples": [
+              {
+                "label": "Top is bigger",
+                "question_latex": "\\frac{x^2}{x + 1}",
+                "answer_latex": [
+                  "x - 1 + \\frac{1}{x + 1}"
+                ]
+              },
+              {
+                "label": "A quadratic below",
+                "question_latex": "\\frac{x^3}{x^2 + 1}",
+                "answer_latex": [
+                  "x - \\frac{x}{x^2 + 1}"
+                ]
+              }
+            ]
+          }
         },
         {
           "id": "P6",
           "title": "Modulus and Square-Root Sign Rule",
           "identity_latex": "\\sqrt{u^2} = |u| = \\begin{cases} u, & u \\ge 0 \\\\ -u, & u < 0 \\end{cases}",
           "when_needed": "Use whenever $|g(x)|$ or $\\sqrt{1 \\pm \\sin 2x}$ sits inside a definite integral so you split at exact zero points.",
-          "quick_check": "Test one easy number inside each piece: if negative, put a minus sign outside before dropping the bars."
+          "quick_check": "Test one easy number inside each piece: if negative, put a minus sign outside before dropping the bars.",
+          "show_first": {
+            "examples": [
+              {
+                "label": "Past the corner, $x = 5$",
+                "question_latex": "|x - 3|",
+                "answer_latex": [
+                  "5 - 3 = 2"
+                ]
+              },
+              {
+                "label": "Before the corner, $x = 1$",
+                "question_latex": "|x - 3|",
+                "answer_latex": [
+                  "-(1 - 3) = 2"
+                ]
+              }
+            ]
+          }
         }
       ],
       "survival_strip": {
@@ -579,38 +3004,124 @@
           "Write the exact formula or definite property in brackets next to the step where you use it.",
           "Always keep modulus bars inside $\\log|u|$ so negative limits never create an illegal log.",
           "Put $x$ back at the end of every indefinite substitution—never box an answer in $t$."
-        ]
+        ],
+        "show_first": {
+          "rules": [
+            {
+              "do": "No limits? Add C",
+              "wrong_latex": "\\int \\cos x\\,dx = \\sin x",
+              "right_latex": "\\int \\cos x\\,dx = \\sin x + C",
+              "why": "With limits there is no $C$."
+            },
+            {
+              "do": "A number inside? Divide by it",
+              "wrong_latex": "\\int \\sin(3 - 2x)\\,dx = \\cos(3 - 2x) + C",
+              "right_latex": "\\int \\sin(3 - 2x)\\,dx = \\frac{1}{2}\\cos(3 - 2x) + C",
+              "why": "Two minus signs cancel. The 2 still divides."
+            },
+            {
+              "do": "New letter? New limits",
+              "wrong_latex": "\\int_0^2 2x\\,e^{x^2}\\,dx = \\int_0^2 e^t\\,dt",
+              "right_latex": "\\int_0^2 2x\\,e^{x^2}\\,dx = \\int_0^4 e^t\\,dt",
+              "why": "$t = x^2$, so $x = 2$ gives $t = 4$."
+            },
+            {
+              "do": "Odd gives zero? Look at the limits",
+              "wrong_latex": "\\int_0^1 x^3\\,dx = 0",
+              "right_latex": "\\int_{-1}^{1} x^3\\,dx = 0",
+              "why": "Only from $-a$ to $a$."
+            }
+          ],
+          "reflexes": [
+            {
+              "see_latex": "\\int e^{4\\log x}\\,dx",
+              "do_latex": "\\int x^4\\,dx"
+            },
+            {
+              "see_latex": "\\int \\frac{\\partner{2x + 3}}{\\piece{x^2 + 3x}}\\,dx",
+              "do_latex": "\\log|\\piece{x^2 + 3x}| + C"
+            },
+            {
+              "see_latex": "\\int e^x(\\piece{\\sin x} + \\partner{\\cos x})\\,dx",
+              "do_latex": "e^x\\,\\piece{\\sin x} + C"
+            },
+            {
+              "see_latex": "\\int_2^8 \\frac{\\sqrt{x}}{\\sqrt{x} + \\sqrt{10 - x}}\\,dx",
+              "do_latex": "\\frac{8 - 2}{2} = 3"
+            }
+          ]
+        }
       },
       "step_mark_rescue_rules": [
         {
           "rule_id": "SMR01",
           "question_type": "1-Step Substitution (2M / 3M)",
           "minimum_lines_for_credit": "Write `Put t = g(x)`, compute `dt = g'(x)dx`, and rewrite the integral cleanly in `t`.",
-          "marks_saved": "1M out of 2M (or 1M out of 3M)"
+          "marks_saved": "1M out of 2M (or 1M out of 3M)",
+          "show_first": {
+            "question_latex": "\\int \\frac{2x}{(1 + x^2)^2}\\,dx",
+            "lines_latex": [
+              "\\text{Put } \\piece{t = 1 + x^2}",
+              "\\partner{dt = 2x\\,dx}",
+              "\\int \\frac{\\partner{dt}}{\\piece{t}^2}"
+            ]
+          }
         },
         {
           "rule_id": "SMR02",
           "question_type": "Completing the Square / Standard Forms F09-F17 (2M / 3M)",
           "minimum_lines_for_credit": "Factor out $a$ (or $-1$), complete the square into $(x+h)^2 \\pm k^2$, and write the matching standard formula.",
-          "marks_saved": "1.5M out of 3M"
+          "marks_saved": "1.5M out of 3M",
+          "show_first": {
+            "question_latex": "\\int \\frac{dx}{\\sqrt{7 - 6x - x^2}}",
+            "lines_latex": [
+              "7 - 6x - x^2 = 4^2 - (x + 3)^2",
+              "\\int \\frac{dx}{\\sqrt{4^2 - (x + 3)^2}}",
+              "\\int \\frac{dt}{\\sqrt{a^2 - t^2}} = \\sin^{-1}\\left(\\frac{t}{a}\\right) + C"
+            ]
+          }
         },
         {
           "rule_id": "SMR03",
           "question_type": "e^x [f(x) + f'(x)] and ILATE Integration by Parts (3M)",
           "minimum_lines_for_credit": "Split into $f(x) + f'(x)$ and quote `F21`, OR pick $u, v$ via ILATE and write the first expanded IBP line.",
-          "marks_saved": "1M to 1.5M out of 3M"
+          "marks_saved": "1M to 1.5M out of 3M",
+          "show_first": {
+            "question_latex": "\\int e^x\\left(\\frac{1}{x} - \\frac{1}{x^2}\\right)dx",
+            "lines_latex": [
+              "\\text{Here } \\piece{f(x) = \\frac{1}{x}}",
+              "\\partner{f'(x) = -\\frac{1}{x^2}}",
+              "\\int e^x[\\piece{f(x)} + \\partner{f'(x)}]\\,dx = e^x\\,\\piece{f(x)} + C"
+            ]
+          }
         },
         {
           "rule_id": "SMR04",
           "question_type": "King's Property P3/P4 and Even/Odd P7 (2M / 3M)",
           "minimum_lines_for_credit": "Label $I$ as Eq (1), quote the property formula, write transformed Eq (2) (or show $f(-x) = \\pm f(x)$ cleanly).",
-          "marks_saved": "1M to 1.5M out of 3M"
+          "marks_saved": "1M to 1.5M out of 3M",
+          "show_first": {
+            "question_latex": "\\int_0^{\\pi/2} \\frac{\\sin^4 x}{\\sin^4 x + \\cos^4 x}\\,dx",
+            "lines_latex": [
+              "I = \\int_0^{\\pi/2} \\frac{\\sin^4 x}{\\sin^4 x + \\cos^4 x}\\,dx \\quad (1)",
+              "\\int_0^a f(x)\\,dx = \\int_0^a f(a - x)\\,dx",
+              "I = \\int_0^{\\pi/2} \\frac{\\cos^4 x}{\\cos^4 x + \\sin^4 x}\\,dx \\quad (2)"
+            ]
+          }
         },
         {
           "rule_id": "SMR05",
           "question_type": "Definite Substitution (3M)",
           "minimum_lines_for_credit": "Write the substitution `t = h(x)`, compute `dt`, and show the 2-line limit conversion for BOTH lower and upper limits.",
-          "marks_saved": "1M out of 3M and blocks the -0.5M limit-mismatch cut"
+          "marks_saved": "1M out of 3M and blocks the -0.5M limit-mismatch cut",
+          "show_first": {
+            "question_latex": "\\int_0^1 2x(x^2 + 1)^3\\,dx",
+            "lines_latex": [
+              "\\text{Put } \\piece{t = x^2 + 1},\\quad \\partner{dt = 2x\\,dx}",
+              "x = 0 \\to \\piece{t = 1}",
+              "x = 1 \\to \\piece{t = 2}"
+            ]
+          }
         }
       ],
       "form_decoder_l1": [
@@ -2083,31 +4594,59 @@
           "id": "DED01",
           "mistake": "Forgetting to write $+ C$ at the end of an indefinite integral (or putting $+ C$ on a definite integral).",
           "penalty": "-0.5M",
-          "fix_habit": "Never draw a box around an indefinite final answer until your eyes check the $+ C$ at the right end."
+          "fix_habit": "Never draw a box around an indefinite final answer until your eyes check the $+ C$ at the right end.",
+          "show_first": {
+            "wrong_latex": "\\int x^2\\,dx = \\frac{x^3}{3}",
+            "right_latex": "\\int x^2\\,dx = \\frac{x^3}{3} + C",
+            "why": "Look for $+ C$ before you draw the box."
+          }
         },
         {
           "id": "DED02",
           "mistake": "Keeping the old $x$-limits on the integral sign after substituting $t = h(x)$.",
           "penalty": "-0.5M to -1M",
-          "fix_habit": "Write a 2-line limit block (`When x = a, t = ...; When x = b, t = ...`) right under `Put t = ...`."
+          "fix_habit": "Write a 2-line limit block (`When x = a, t = ...; When x = b, t = ...`) right under `Put t = ...`.",
+          "show_first": {
+            "wrong_latex": "\\int_0^1 2x(x^2 + 1)^3\\,dx = \\int_0^1 t^3\\,dt",
+            "right_latex": "\\int_0^1 2x(x^2 + 1)^3\\,dx = \\int_1^2 t^3\\,dt",
+            "why": "Write both new limits right under $t$."
+          }
         },
         {
           "id": "DED03",
           "mistake": "Jumping straight to $0$ or the transformed integral in $P_3, P_4, P_7$ without writing the property or testing $f(-x)$.",
           "penalty": "-0.5M",
-          "fix_habit": "Always quote the exact property in brackets and show the 1-line $f(-x) = \\pm f(x)$ check before concluding."
+          "fix_habit": "Always quote the exact property in brackets and show the 1-line $f(-x) = \\pm f(x)$ check before concluding.",
+          "show_first": {
+            "wrong_latex": "\\int_{-1}^{1} x^3\\cos x\\,dx = 0",
+            "right_latex": [
+              "f(-x) = -f(x),\\ \\text{so by } P_7",
+              "\\int_{-1}^{1} x^3\\cos x\\,dx = 0"
+            ],
+            "why": "Show the test and name the property."
+          }
         },
         {
           "id": "DED05",
           "mistake": "Dropping the modulus bars in $\\log|u|$ when limits or $x$-values make the inside negative.",
           "penalty": "-0.5M",
-          "fix_habit": "Write $\\log|x|$, $\\log\\left|\\frac{x-a}{x+a}\\right|$, and $\\log|x + \\sqrt{x^2 \\pm a^2}|$ with bars every single time."
+          "fix_habit": "Write $\\log|x|$, $\\log\\left|\\frac{x-a}{x+a}\\right|$, and $\\log|x + \\sqrt{x^2 \\pm a^2}|$ with bars every single time.",
+          "show_first": {
+            "wrong_latex": "\\int \\frac{dx}{x} = \\log x + C",
+            "right_latex": "\\int \\frac{dx}{x} = \\log|x| + C",
+            "why": "Bars inside every log, every time."
+          }
         },
         {
           "id": "DED07",
           "mistake": "Leaving the final answer of an indefinite substitution written in $t$ or $\\theta$ instead of $x$.",
           "penalty": "-0.5M",
-          "fix_habit": "Before moving to the next question, confirm the final boxed expression uses only the original variable $x$."
+          "fix_habit": "Before moving to the next question, confirm the final boxed expression uses only the original variable $x$.",
+          "show_first": {
+            "wrong_latex": "\\int 2x\\cos(x^2)\\,dx = \\sin t + C",
+            "right_latex": "\\int 2x\\cos(x^2)\\,dx = \\sin(x^2) + C",
+            "why": "The question was in $x$, so the answer is too."
+          }
         }
       ]
     },
@@ -2133,22 +4672,50 @@
             {
               "condition": "Top is just a plain number and bottom is $ax^2 + bx + c$ (with or without a square root)",
               "choose_form_id": "FORM04",
-              "why_this_wins": "Completing the square lands straight on `F09`–`F14` in three lines."
+              "why_this_wins": "Completing the square lands straight on `F09`–`F14` in three lines.",
+              "show_first": {
+                "question_latex": "\\int \\frac{dx}{x^2 + 4x + 8}",
+                "first_latex": [
+                  "x^2 + 4x + 8 = (x + 2)^2 + 2^2"
+                ],
+                "tip": "Only a number on top."
+              }
             },
             {
               "condition": "Top is linear ($px + q$) and bottom is a quadratic that cannot be factored (or sits inside a root)",
               "choose_form_id": "FORM05",
-              "why_this_wins": "Writing $px + q = A(2ax + b) + B$ splits it into one instant log/root piece plus one completing-the-square piece."
+              "why_this_wins": "Writing $px + q = A(2ax + b) + B$ splits it into one instant log/root piece plus one completing-the-square piece.",
+              "show_first": {
+                "question_latex": "\\int \\frac{2x + 1}{x^2 + 4x + 8}\\,dx",
+                "first_latex": [
+                  "2x + 1 = 1(2x + 4) - 3"
+                ],
+                "tip": "$x$ on top, and the bottom will not factor."
+              }
             },
             {
               "condition": "Bottom factors into linear brackets, repeated brackets, or a linear bracket times a quadratic that cannot be factored",
               "choose_form_id": "FORM06",
-              "why_this_wins": "Long division (if needed) plus Table 7.2 partial fractions breaks the whole fraction into easy logs and $\\tan^{-1}$."
+              "why_this_wins": "Long division (if needed) plus Table 7.2 partial fractions breaks the whole fraction into easy logs and $\\tan^{-1}$.",
+              "show_first": {
+                "question_latex": "\\int \\frac{2x + 1}{(x + 1)(x - 3)}\\,dx",
+                "first_latex": [
+                  "\\frac{2x + 1}{(x + 1)(x - 3)} = \\frac{A}{x + 1} + \\frac{B}{x - 3}"
+                ],
+                "tip": "The bottom is in brackets."
+              }
             },
             {
               "condition": "Only $x^2$ terms appear (no odd $x$), OR a trig/log derivative sits above a factorable bottom",
               "choose_form_id": "FORM07",
-              "why_this_wins": "Setting $x^2 = y$ for algebra only (or putting $t = \\sin x, \\log x$ first) cuts four unknowns down to two."
+              "why_this_wins": "Setting $x^2 = y$ for algebra only (or putting $t = \\sin x, \\log x$ first) cuts four unknowns down to two.",
+              "show_first": {
+                "question_latex": "\\int \\frac{x^2 + 1}{(x^2 + 4)(x^2 + 9)}\\,dx",
+                "first_latex": [
+                  "\\frac{y + 1}{(y + 4)(y + 9)} = \\frac{A}{y + 4} + \\frac{B}{y + 9}"
+                ],
+                "tip": "Every $x$ is squared."
+              }
             }
           ]
         },
@@ -2159,17 +4726,39 @@
             {
               "condition": "$e^x$ (or $e^{kx}$) multiplies a fraction or trig expression that breaks into $f(x) + f'(x)$",
               "choose_form_id": "FORM09",
-              "why_this_wins": "Formula `F21` finishes in three lines instead of getting stuck in long integration by parts."
+              "why_this_wins": "Formula `F21` finishes in three lines instead of getting stuck in long integration by parts.",
+              "show_first": {
+                "question_latex": "\\int e^x\\,\\frac{x + 1}{(x + 2)^2}\\,dx",
+                "first_latex": [
+                  "\\frac{x + 1}{(x + 2)^2} = \\piece{\\frac{1}{x + 2}} \\partner{{}- \\frac{1}{(x + 2)^2}}"
+                ],
+                "tip": "$e^x$ beside a function and its derivative."
+              }
             },
             {
               "condition": "Cyclic pair $e^{ax}\\sin bx$, or inverse trig with $(1+x^2)^{3/2}$ / $\\sin 2x\\tan^{-1}(\\sin x)$",
               "choose_form_id": "FORM08",
-              "why_this_wins": "Keeping the same $u$ family twice solves for $I$ cleanly; substituting inner trig/ITF first exposes plain ILATE."
+              "why_this_wins": "Keeping the same $u$ family twice solves for $I$ cleanly; substituting inner trig/ITF first exposes plain ILATE.",
+              "show_first": {
+                "question_latex": "\\int e^{2x}\\sin x\\,dx",
+                "first_latex": [
+                  "\\piece{u = \\sin x},\\quad v = e^{2x}"
+                ],
+                "tip": "Two unlike things, and no pair hiding inside."
+              }
             },
             {
               "condition": "Fraction like $\\frac{x \\pm \\sin x}{1 \\pm \\cos x}$ where $x$ sits beside trig terms",
               "choose_form_id": "FORM09",
-              "why_this_wins": "Half-angle splitting turns it into two terms where IBP on the first term cancels the second term automatically."
+              "why_this_wins": "Half-angle splitting turns it into two terms where IBP on the first term cancels the second term automatically.",
+              "show_first": {
+                "question_latex": "\\int \\frac{x + \\sin x}{1 + \\cos x}\\,dx",
+                "first_latex": [
+                  "\\frac{x + \\sin x}{1 + \\cos x} = \\frac{x}{2}\\sec^2\\frac{x}{2} + \\tan\\frac{x}{2}",
+                  "= x\\,\\partner{f'(x)} + \\piece{f(x)}"
+                ],
+                "tip": "By parts on the first piece, and the second one cancels."
+              }
             }
           ]
         },
@@ -2180,17 +4769,39 @@
             {
               "condition": "Limits are $[-a, a]$ and $f(-x)$ equals either $+f(x)$ or $-f(x)$",
               "choose_form_id": "FORM11",
-              "why_this_wins": "Even/odd rule $P_7$ kills odd integrands to $0$ immediately and halves the work on even ones."
+              "why_this_wins": "Even/odd rule $P_7$ kills odd integrands to $0$ immediately and halves the work on even ones.",
+              "show_first": {
+                "question_latex": "\\int_{-\\pi/2}^{\\pi/2} x^3\\cos^2 x\\,dx",
+                "first_latex": [
+                  "f(-x) = -f(x)",
+                  "I = 0"
+                ],
+                "tip": "The limits match and the function is odd."
+              }
             },
             {
               "condition": "Limits are $[-a, a]$ (or $[0, 2\\pi]$) with $1 + k^x$ or $1 + e^{\\sin x}$ in the bottom (neither even nor odd)",
               "choose_form_id": "FORM11",
-              "why_this_wins": "Using $P_3$ flips $k^x$ to $k^{-x}$, so adding $(1) + (2)$ cancels the entire exponential bottom to $1$."
+              "why_this_wins": "Using $P_3$ flips $k^x$ to $k^{-x}$, so adding $(1) + (2)$ cancels the entire exponential bottom to $1$.",
+              "show_first": {
+                "question_latex": "\\int_{-1}^{1} \\frac{x^2}{1 + 2^x}\\,dx",
+                "first_latex": [
+                  "2I = \\int_{-1}^{1} x^2\\,dx"
+                ],
+                "tip": "The limits match, with $1 + 2^x$ below."
+              }
             },
             {
               "condition": "An extra $x$ multiplies a symmetric trig function on $[0, \\pi]$ or $[0, \\pi/2]$, OR $\\log(1 + \\tan x)$ / $\\log(\\sin x)$ appears",
               "choose_form_id": "FORM13",
-              "why_this_wins": "King's Property $P_4$ kills the extra $x$ or collapses the log sum to constant $\\log 2$ where IBP fails."
+              "why_this_wins": "King's Property $P_4$ kills the extra $x$ or collapses the log sum to constant $\\log 2$ where IBP fails.",
+              "show_first": {
+                "question_latex": "\\int_0^{\\pi} \\frac{x}{1 + \\sin x}\\,dx",
+                "first_latex": [
+                  "I = \\int_0^{\\pi} \\frac{\\pi - x}{1 + \\sin x}\\,dx"
+                ],
+                "tip": "An extra $x$ in front of a trig function."
+              }
             }
           ]
         },
@@ -2201,17 +4812,38 @@
             {
               "condition": "Modulus bars $|x - c|$, $|x^3 - x|$, $|\\sin x - \\cos x|$, or $\\sqrt{1 \\pm \\sin 2x}$ on $[a, b]$",
               "choose_form_id": "FORM12",
-              "why_this_wins": "Splitting at every zero inside $(a, b)$ via $P_2$ removes the bars safely without sign-flip mistakes."
+              "why_this_wins": "Splitting at every zero inside $(a, b)$ via $P_2$ removes the bars safely without sign-flip mistakes.",
+              "show_first": {
+                "question_latex": "\\int_0^2 |x^2 - 1|\\,dx",
+                "first_latex": [
+                  "\\int_0^1 (1 - x^2)\\,dx + \\int_1^2 (x^2 - 1)\\,dx"
+                ],
+                "tip": "The bars change sign at $x = 1$."
+              }
             },
             {
               "condition": "Bottom is $a^2\\cos^2 x + b^2\\sin^2 x$ or $\\cos^4 x + \\sin^4 x$ on $[0, \\pi]$ or $[0, \\pi/2]$",
               "choose_form_id": "FORM14",
-              "why_this_wins": "Folding $[0, \\pi]$ to $2\\int_0^{\\pi/2}$ via $P_6$ avoids the $\\tan x$ break at $\\pi/2$, then $t = \\tan x$ lands straight on `F11`."
+              "why_this_wins": "Folding $[0, \\pi]$ to $2\\int_0^{\\pi/2}$ via $P_6$ avoids the $\\tan x$ break at $\\pi/2$, then $t = \\tan x$ lands straight on `F11`.",
+              "show_first": {
+                "question_latex": "\\int_0^{\\pi/2} \\frac{dx}{4\\cos^2 x + \\sin^2 x}",
+                "first_latex": [
+                  "\\int_0^{\\pi/2} \\frac{\\partner{\\sec^2 x}}{4 + \\piece{\\tan^2 x}}\\,dx"
+                ],
+                "tip": "Squares of sin and cos below."
+              }
             },
             {
               "condition": "Top has $(\\sin x + \\cos x)$ or $(\\sin x - \\cos x)$ paired with $\\sin 2x$ in the bottom",
               "choose_form_id": "FORM14",
-              "why_this_wins": "Putting $t = \\sin x - \\cos x$ (opposite sign to top) gives both $dt$ and $\\sin 2x = 1 - t^2$ in one shot."
+              "why_this_wins": "Putting $t = \\sin x - \\cos x$ (opposite sign to top) gives both $dt$ and $\\sin 2x = 1 - t^2$ in one shot.",
+              "show_first": {
+                "question_latex": "\\int \\frac{\\sin x + \\cos x}{\\sqrt{\\sin 2x}}\\,dx",
+                "first_latex": [
+                  "\\piece{t = \\sin x - \\cos x},\\quad \\sin 2x = 1 - \\piece{t}^2"
+                ],
+                "tip": "sin plus cos on top, $\\sin 2x$ below."
+              }
             }
           ]
         }
@@ -2319,7 +4951,97 @@
             "Add $(1) + (2)$ to get $2I$: the extra $x$ disappears, $\\log(1+\\tan x) + \\log\\frac{2}{1+\\tan x}$ collapses to $\\log 2$, or $\\frac{1+k^x}{1+k^x}$ cancels to $1$.",
             "Finish the clean remaining integral (using substitution or $P_6$/$P_7$ where needed) and divide by $2$ at the end."
           ],
-          "common_slip": "Forgetting to divide $2I$ by $2$, trying IBP on $\\frac{x\\sin x}{1+\\cos^2 x}$ instead of $P_4$, or dropping the minus sign in $\\int_0^{\\pi/2}\\log(\\sin x)\\,dx = -\\frac{\\pi}{2}\\log 2$."
+          "common_slip": "Forgetting to divide $2I$ by $2$, trying IBP on $\\frac{x\\sin x}{1+\\cos^2 x}$ instead of $P_4$, or dropping the minus sign in $\\int_0^{\\pi/2}\\log(\\sin x)\\,dx = -\\frac{\\pi}{2}\\log 2$.",
+          "show_first": {
+            "opener": "See the swap",
+            "pair": {
+              "question_latex": "\\int_0^{\\pi/4} \\log(1 + \\tan x)\\,dx",
+              "piece_latex": "\\piece{x}",
+              "partner_latex": "\\partner{\\frac{\\pi}{4} - x}",
+              "note": "No formula fits. The swap, the sum and the halving still do.",
+              "arrow": "swap for"
+            },
+            "worked": {
+              "moves": [
+                {
+                  "do": "Swap x",
+                  "example_latex": [
+                    "I = \\int_0^{\\pi/4} \\log\\left(1 + \\tan\\left(\\partner{\\frac{\\pi}{4} - x}\\right)\\right)dx"
+                  ]
+                },
+                {
+                  "do": "Open the tan",
+                  "example_latex": [
+                    "1 + \\frac{1 - \\tan x}{1 + \\tan x} = \\frac{2}{1 + \\tan x}"
+                  ]
+                },
+                {
+                  "do": "Split the log",
+                  "example_latex": [
+                    "I = \\int_0^{\\pi/4} \\log 2\\,dx - \\int_0^{\\pi/4} \\log(1 + \\tan x)\\,dx"
+                  ]
+                },
+                {
+                  "do": "That last part is I",
+                  "example_latex": [
+                    "2I = \\frac{\\pi}{4}\\log 2"
+                  ]
+                },
+                {
+                  "do": "Halve it",
+                  "example_latex": [
+                    "I = \\frac{\\pi}{8}\\log 2"
+                  ]
+                }
+              ]
+            },
+            "variant": {
+              "title": "The other two families",
+              "note": "The same swap and the same sum. These are the results you should reach.",
+              "rows": [
+                {
+                  "tag": "An extra $x$",
+                  "latex": "\\int_0^{\\pi} \\piece{x}\\,f(\\sin x)\\,dx",
+                  "result_latex": "\\frac{\\pi}{2}\\int_0^{\\pi} f(\\sin x)\\,dx"
+                },
+                {
+                  "tag": "$1 + k^x$ below, $g$ even",
+                  "latex": "\\int_{-a}^{a} \\frac{g(x)}{\\piece{1 + k^x}}\\,dx",
+                  "result_latex": "\\int_0^a g(x)\\,dx"
+                }
+              ]
+            },
+            "looks_like_ask": "What do you swap x for?",
+            "looks_like": [
+              {
+                "question_latex": "\\int_0^{\\pi} \\frac{x}{1 + \\sin x}\\,dx",
+                "reveal_latex": "\\piece{x} \\to \\partner{\\pi - x}"
+              },
+              {
+                "question_latex": "\\int_{-\\pi/4}^{\\pi/4} \\frac{\\cos^2 x}{1 + 3^x}\\,dx",
+                "reveal_latex": "\\piece{x} \\to \\partner{-x}"
+              },
+              {
+                "question_latex": "\\int_0^{\\pi/2} \\log(\\sin x)\\,dx",
+                "reveal_latex": "\\piece{x} \\to \\partner{\\frac{\\pi}{2} - x}"
+              },
+              {
+                "question_latex": "\\int_0^{\\pi/2} \\frac{x}{\\sin x + \\cos x}\\,dx",
+                "reveal_latex": "\\piece{x} \\to \\partner{\\frac{\\pi}{2} - x}"
+              }
+            ],
+            "not_this": {
+              "question_latex": "\\int_0^1 x\\,e^x\\,dx",
+              "why": "The swap gives $e^{1 - x}$, and nothing cancels.",
+              "instead": "By parts instead",
+              "instead_latex": "\\left[x e^x - e^x\\right]_0^1 = 1"
+            },
+            "slip": {
+              "wrong_latex": "\\log(1 + \\tan x) = \\log 1 + \\log(\\tan x)",
+              "right_latex": "\\log\\frac{2}{1 + \\tan x} = \\log 2 - \\log(1 + \\tan x)",
+              "why": "A log splits over a division, never over a plus."
+            }
+          }
         },
         {
           "id": "MP06",
@@ -4370,7 +7092,21 @@
           "wrong_instinct": "Write $\\log x$ without modulus bars, plug in $x = -5$, panic at $\\log(-5)$, and mark 'does not exist'.",
           "right_logic": "The antiderivative is always $\\log|x|$, never plain $\\log x$. Keep the modulus bars so $\\log|-1| - \\log|-5| = 0 - \\log 5 = -\\log 5$, and for the second integral divide by $3$ to get $\\frac{1}{3}(\\log|-1| - \\log|-4|) = -\\frac{1}{3}\\log 4$.",
           "exact_answer": "$-\\log 5$ and $-\\frac{1}{3}\\log 4$",
-          "ar_option_note": "Option D (A is false, R is true) when A claims the integral is undefined due to $\\log(-5)$ and R correctly states $\\int \\frac{1}{x}\\,dx = \\log|x| + C$."
+          "ar_option_note": "Option D (A is false, R is true) when A claims the integral is undefined due to $\\log(-5)$ and R correctly states $\\int \\frac{1}{x}\\,dx = \\log|x| + C$.",
+          "show_first": {
+            "question_latex": "\\int_{-5}^{-1} \\frac{1}{x}\\,dx",
+            "wrong_latex": "\\log(-1) - \\log(-5)\\ \\text{does not exist}",
+            "right_latex": "\\log|-1| - \\log|-5| = -\\log 5",
+            "why": "The bars are part of the formula.",
+            "twin": {
+              "label": "Same trap, a number inside",
+              "question_latex": "\\int_0^1 \\frac{1}{3x - 4}\\,dx",
+              "answer_latex": [
+                "\\frac{1}{3}(\\log|-1| - \\log|-4|)",
+                "-\\frac{1}{3}\\log 4"
+              ]
+            }
+          }
         },
         {
           "id": "LM02",
@@ -4386,7 +7122,23 @@
           "wrong_instinct": "Forget to divide by the coefficient $2$ inside $(2x)^2$, or put a fake $\\frac{1}{3}$ in front of $\\sin^{-1}\\left(\\frac{2x}{3}\\right)$ by copying the $\\tan^{-1}$ pattern.",
           "right_logic": "Always divide by the number multiplying $x$: $\\int \\frac{dx}{1+(2x)^2} = \\frac{1}{2}\\tan^{-1}(2x) + C$, giving $\\frac{1}{2}\\tan^{-1}(4a) = \\frac{\\pi}{6} \\implies 4a = \\sqrt{3} \\implies a = \\frac{\\sqrt{3}}{4}$. For $\\int \\frac{dx}{\\sqrt{3^2 - (2x)^2}}$, there is no $\\frac{1}{a}$ prefix in $\\sin^{-1}$, only $\\frac{1}{2}$ from $2x$.",
           "exact_answer": "$a = \\frac{\\sqrt{3}}{4}$ and $\\frac{1}{2}\\sin^{-1}\\left(\\frac{2x}{3}\\right) + C$",
-          "ar_option_note": "Option C (A is true, R is false) when A states $\\frac{1}{2}\\sin^{-1}\\left(\\frac{2x}{3}\\right) + C$ and R falsely writes $\\int \\frac{dx}{\\sqrt{a^2-x^2}} = \\frac{1}{a}\\sin^{-1}\\left(\\frac{x}{a}\\right) + C$."
+          "ar_option_note": "Option C (A is true, R is false) when A states $\\frac{1}{2}\\sin^{-1}\\left(\\frac{2x}{3}\\right) + C$ and R falsely writes $\\int \\frac{dx}{\\sqrt{a^2-x^2}} = \\frac{1}{a}\\sin^{-1}\\left(\\frac{x}{a}\\right) + C$.",
+          "show_first": {
+            "question_latex": "\\int \\frac{dx}{\\sqrt{9 - 4x^2}}",
+            "wrong_latex": "\\frac{1}{3}\\sin^{-1}\\left(\\frac{2x}{3}\\right) + C",
+            "right_latex": "\\frac{1}{2}\\sin^{-1}\\left(\\frac{2x}{3}\\right) + C",
+            "why": "The $\\frac{1}{2}$ comes from $2x$. The 3 never comes out front.",
+            "twin": {
+              "label": "Now find $a$",
+              "question_latex": "\\int_0^{2a} \\frac{dx}{1 + 4x^2} = \\frac{\\pi}{6}",
+              "answer_latex": [
+                "\\frac{1}{2}\\tan^{-1}(4a) = \\frac{\\pi}{6}",
+                "4a = \\sqrt{3}",
+                "a = \\frac{\\sqrt{3}}{4}"
+              ],
+              "lead": false
+            }
+          }
         },
         {
           "id": "LM03",
@@ -4401,7 +7153,20 @@
           "wrong_instinct": "Spot $u^2 + 1$ in the denominator, ignore the square root sign, and pick $\\tan^{-1}(\\sin x) + C$.",
           "right_logic": "Put $t = \\sin x$ so $dt = \\cos x\\,dx$. With a square root over $t^2 + 1$, the formula is always logarithmic: $\\log|t + \\sqrt{t^2 + 1}| + C$. Only plain $\\frac{1}{t^2 + 1}$ without a root gives $\\tan^{-1} t$.",
           "exact_answer": "$\\log|\\sin x + \\sqrt{\\sin^2 x + 1}| + C$",
-          "ar_option_note": "Option D (A is false, R is true) when A equates the integral to $\\tan^{-1}(\\sin x) + C$ and R states $\\frac{d}{dx}(\\sin x) = \\cos x$."
+          "ar_option_note": "Option D (A is false, R is true) when A equates the integral to $\\tan^{-1}(\\sin x) + C$ and R states $\\frac{d}{dx}(\\sin x) = \\cos x$.",
+          "show_first": {
+            "question_latex": "\\int \\frac{\\cos x}{\\sqrt{\\sin^2 x + 1}}\\,dx",
+            "wrong_latex": "\\tan^{-1}(\\sin x) + C",
+            "right_latex": "\\log|\\sin x + \\sqrt{\\sin^2 x + 1}| + C",
+            "why": "The root turns the answer into a log.",
+            "twin": {
+              "label": "Take the root away",
+              "question_latex": "\\int \\frac{\\cos x}{\\sin^2 x + 1}\\,dx",
+              "answer_latex": [
+                "\\tan^{-1}(\\sin x) + C"
+              ]
+            }
+          }
         },
         {
           "id": "LM04",
@@ -4416,7 +7181,20 @@
           "wrong_instinct": "See an odd function and immediately write $0$ without checking whether the limits are $[-a, a]$ or $[0, 2a]$.",
           "right_logic": "Property $P_7$ works strictly on symmetric limits $[-a, a]$ (odd gives $0$, even gives $2\\int_0^a$). On $[0, 2a]$ for an odd function, put $x = -t$ to get $\\int_0^{2a} g(x)\\,dx = -\\int_{-2a}^0 g(x)\\,dx$, which is usually non-zero.",
           "exact_answer": "$-\\int_{-2a}^0 g(x)\\,dx$ (not $0$)",
-          "ar_option_note": "Option C (A is true, R is false) when A states $\\int_{-a}^a f(x)\\,dx = 0$ for odd $f$, and R swaps the definition by calling $f(-x) = f(x)$ an odd function."
+          "ar_option_note": "Option C (A is true, R is false) when A states $\\int_{-a}^a f(x)\\,dx = 0$ for odd $f$, and R swaps the definition by calling $f(-x) = f(x)$ an odd function.",
+          "show_first": {
+            "question_latex": "g(-x) = -g(x),\\quad \\int_0^{2a} g(x)\\,dx =\\ ?",
+            "wrong_latex": "0",
+            "right_latex": "-\\int_{-2a}^{0} g(x)\\,dx",
+            "why": "Odd gives zero only from $-a$ to $a$.",
+            "twin": {
+              "label": "Now with matching limits",
+              "question_latex": "\\int_{-2}^{2} x|x|\\,dx",
+              "answer_latex": [
+                "0"
+              ]
+            }
+          }
         },
         {
           "id": "LM05",
@@ -4431,7 +7209,20 @@
           "wrong_instinct": "Compute $8 - 2 = 6$ and forget to divide $2I = 6$ by $2$, or pick $\\frac{b-a}{2}\\int_a^b f(x)\\,dx$ instead of $\\frac{a+b}{2}\\int_a^b f(x)\\,dx$.",
           "right_logic": "Ratio cancellation via $P_3$ gives $2I = b - a$, so $I = \\frac{b-a}{2} = \\frac{8-2}{2} = 3$. When $x$ sits in front of a symmetric $f(x)$, adding $x + (a+b-x)$ gives $(a+b)$, so halving gives $\\frac{a+b}{2}\\int_a^b f(x)\\,dx$.",
           "exact_answer": "$3$ and $\\frac{a+b}{2}\\int_a^b f(x)\\,dx$",
-          "ar_option_note": "Option A (Both A and R are true, and R explains A) — exact 2023 CBSE board A-R item where A states the integral equals $3$ and R quotes $P_3$."
+          "ar_option_note": "Option A (Both A and R are true, and R explains A) — exact 2023 CBSE board A-R item where A states the integral equals $3$ and R quotes $P_3$.",
+          "show_first": {
+            "question_latex": "\\int_2^8 \\frac{\\sqrt{10 - x}}{\\sqrt{x} + \\sqrt{10 - x}}\\,dx",
+            "wrong_latex": "8 - 2 = 6",
+            "right_latex": "\\frac{8 - 2}{2} = 3",
+            "why": "$8 - 2$ is $2I$, not $I$.",
+            "twin": {
+              "label": "When $f(a + b - x) = f(x)$",
+              "question_latex": "\\int_a^b x\\,f(x)\\,dx",
+              "answer_latex": [
+                "\\frac{a + b}{2}\\int_a^b f(x)\\,dx"
+              ]
+            }
+          }
         },
         {
           "id": "LM06",
@@ -4445,7 +7236,20 @@
           "wrong_instinct": "Use the differentiation rule ($\\times \\log 2$) instead of integration ($\\div \\log 2$), or drop the minus sign from $\\frac{d}{dx}\\left(\\frac{1}{x}\\right) = -\\frac{1}{x^2}$.",
           "right_logic": "Put $u = \\frac{1}{x}$ so $du = -\\frac{1}{x^2}\\,dx$. Then $-\\int 2^u\\,du = -\\frac{2^u}{\\log 2} + C$, which locks $k = -\\frac{1}{\\log 2}$. Similarly, $\\int 2^{x+2}\\,dx = \\frac{2^{x+2}}{\\log 2} + C$.",
           "exact_answer": "$k = -\\frac{1}{\\log 2}$ and $\\frac{2^{x+2}}{\\log 2} + C$",
-          "ar_option_note": "Option D (A is false, R is true) when A claims $k = -\\log 2$ and R correctly states $\\int a^t\\,dt = \\frac{a^t}{\\log a} + C$."
+          "ar_option_note": "Option D (A is false, R is true) when A claims $k = -\\log 2$ and R correctly states $\\int a^t\\,dt = \\frac{a^t}{\\log a} + C$.",
+          "show_first": {
+            "question_latex": "\\int \\frac{2^{1/x}}{x^2}\\,dx = k \\cdot 2^{1/x} + C,\\quad k =\\ ?",
+            "wrong_latex": "k = -\\log 2",
+            "right_latex": "k = -\\frac{1}{\\log 2}",
+            "why": "Integrating divides by the log. The minus comes from $\\frac{1}{x}$.",
+            "twin": {
+              "label": "Same idea, no minus",
+              "question_latex": "\\int 2^{x+2}\\,dx",
+              "answer_latex": [
+                "\\frac{2^{x+2}}{\\log 2} + C"
+              ]
+            }
+          }
         },
         {
           "id": "LM07",
@@ -4459,7 +7263,21 @@
           "wrong_instinct": "Guess $e^x\\sin x + C$ without checking signs, or fire $e^{-x}f(x)$ directly on $e^{-x}$ without handling the minus sign from differentiating $e^{-x}$.",
           "right_logic": "Since $\\frac{d}{dx}(\\cos x) = -\\sin x$, $f(x) = \\cos x$ gives $e^x\\cos x + C$. For $e^{-x}$, put $t = -x$ ($dx = -dt$) so the integral becomes $\\int e^t\\left(\\frac{1}{t} - \\frac{1}{t^2}\\right)dt = \\frac{e^t}{t} + C = -\\frac{e^{-x}}{x} + C$.",
           "exact_answer": "$e^x\\cos x + C$ and $-\\frac{e^{-x}}{x} + C$",
-          "ar_option_note": "Option C (A is true, R is false) when A gives $e^x\\cos x + C$ and R falsely states $\\frac{d}{dx}(\\sin x) = -\\cos x$."
+          "ar_option_note": "Option C (A is true, R is false) when A gives $e^x\\cos x + C$ and R falsely states $\\frac{d}{dx}(\\sin x) = -\\cos x$.",
+          "show_first": {
+            "question_latex": "\\int e^x(\\cos x - \\sin x)\\,dx",
+            "wrong_latex": "e^x\\sin x + C",
+            "right_latex": "e^x\\cos x + C",
+            "why": "$-\\sin x$ is the derivative of $\\cos x$, so $f(x) = \\cos x$.",
+            "twin": {
+              "label": "Now with $e^{-x}$",
+              "question_latex": "\\int e^{-x}\\,\\frac{x + 1}{x^2}\\,dx",
+              "answer_latex": [
+                "\\int e^t\\left(\\frac{1}{t} - \\frac{1}{t^2}\\right)dt,\\quad t = -x",
+                "-\\frac{e^{-x}}{x} + C"
+              ]
+            }
+          }
         },
         {
           "id": "LM08",
@@ -4475,7 +7293,21 @@
           "wrong_instinct": "Rewrite $\\sqrt{1 + \\sin 2x} = \\cos x + \\sin x$ and mark that as the final answer without integrating, or write $\\int \\cot\\frac{x}{2}\\,dx = \\log|\\sin\\frac{x}{2}| + C$ forgetting to divide by $\\frac{1}{2}$.",
           "right_logic": "First remove the root using $1 + \\sin 2x = (\\cos x + \\sin x)^2$, then integrate term-by-term to get $\\sin x - \\cos x + C$. For $\\int \\cot\\frac{x}{2}\\,dx$, divide by $\\frac{1}{2}$ (which multiplies by $2$) to get $2\\log|\\sin\\frac{x}{2}| + C$.",
           "exact_answer": "$\\sin x - \\cos x + C$ and $2\\log\\left|\\sin\\frac{x}{2}\\right| + C$",
-          "ar_option_note": "Option D (A is false, R is true) when A claims the antiderivative is $\\cos x + \\sin x$ and R states $1 + \\sin 2x = (\\cos x + \\sin x)^2$."
+          "ar_option_note": "Option D (A is false, R is true) when A claims the antiderivative is $\\cos x + \\sin x$ and R states $1 + \\sin 2x = (\\cos x + \\sin x)^2$.",
+          "show_first": {
+            "question_latex": "\\int \\sqrt{1 + \\sin 2x}\\,dx,\\quad 0 \\le x \\le \\frac{\\pi}{4}",
+            "wrong_latex": "\\cos x + \\sin x + C",
+            "right_latex": "\\sin x - \\cos x + C",
+            "why": "Removing the root is only the first line. You still have to integrate.",
+            "twin": {
+              "label": "Now from $0$ to $\\pi$",
+              "question_latex": "\\int \\sqrt{\\frac{1 + \\cos x}{1 - \\cos x}}\\,dx",
+              "answer_latex": [
+                "\\int \\cot\\frac{x}{2}\\,dx",
+                "2\\log\\left|\\sin\\frac{x}{2}\\right| + C"
+              ]
+            }
+          }
         },
         {
           "id": "LM09",
@@ -4490,7 +7322,21 @@
           "wrong_instinct": "See symmetric limits $[-1, 1]$ and a modulus fraction like $\\frac{|x|}{x}$, assume it is odd, and immediately mark $0$.",
           "right_logic": "Check where the inside hits zero: $x = 2$ lies outside $[-1, 1]$. For every $x$ in $[-1, 1]$, $x - 2$ is strictly negative, so $|x - 2| = -(x - 2)$ and the integrand is the constant $-1$ across the whole interval.",
           "exact_answer": "$-2$",
-          "ar_option_note": "Option D (A is false, R is true) when A claims the integral equals $0$ and R states $\\int_{-a}^a f(x)\\,dx = 0$ whenever $f$ is odd."
+          "ar_option_note": "Option D (A is false, R is true) when A claims the integral equals $0$ and R states $\\int_{-a}^a f(x)\\,dx = 0$ whenever $f$ is odd.",
+          "show_first": {
+            "question_latex": "\\int_{-1}^{1} \\frac{|x - 2|}{x - 2}\\,dx",
+            "wrong_latex": "\\text{odd, so } 0",
+            "right_latex": "\\int_{-1}^{1} (-1)\\,dx = -2",
+            "why": "$x - 2$ is negative all the way, so the fraction is always $-1$.",
+            "twin": {
+              "label": "Move the limits past 2",
+              "question_latex": "\\int_3^5 \\frac{|x - 2|}{x - 2}\\,dx",
+              "answer_latex": [
+                "\\int_3^5 1\\,dx",
+                "2"
+              ]
+            }
+          }
         },
         {
           "id": "LM10",
@@ -4505,7 +7351,20 @@
           "wrong_instinct": "Integrate $e^{-3\\log x}$ as $e^{-3\\log x} + C$, or waste three minutes integrating $t\\sin t$ by parts only to differentiate it right back.",
           "right_logic": "Collapse $e^{-3\\log x} = x^{-3}$ first, then apply the power rule to get $-\\frac{1}{2x^2} + C$. For $f(x) = \\int_0^x t\\sin t\\,dt$, FTC Part I drops the integral sign instantly and replaces $t$ with $x$ to give $f'(x) = x\\sin x$.",
           "exact_answer": "$-\\frac{1}{2x^2} + C$ and $f'(x) = x\\sin x$",
-          "ar_option_note": "Option B (Both A and R are true, but R does not explain A) when A states $f'(x) = x\\sin x$ and R quotes FTC Part II instead of FTC Part I."
+          "ar_option_note": "Option B (Both A and R are true, but R does not explain A) when A states $f'(x) = x\\sin x$ and R quotes FTC Part II instead of FTC Part I.",
+          "show_first": {
+            "question_latex": "\\int e^{-3\\log x}\\,dx",
+            "wrong_latex": "e^{-3\\log x} + C",
+            "right_latex": "\\int x^{-3}\\,dx = -\\frac{1}{2x^2} + C",
+            "why": "Collapse it to a power first.",
+            "twin": {
+              "label": "Do you need to integrate?",
+              "question_latex": "\\frac{d}{dx}\\int_0^x t\\sin t\\,dt",
+              "answer_latex": [
+                "x\\sin x"
+              ]
+            }
+          }
         }
       ],
       "misc_and_exemplar_goldmines": [
@@ -4521,7 +7380,31 @@
           "twist_summary": "A definite integral breaks if the function is undefined or blows up to infinity at any point inside the limits $[a, b]$.",
           "kill_move": "Always check that the integrand stays real and unbroken across $[a, b]$ before applying FTC II or substituting $t = \\tan x$ across $x = \\frac{\\pi}{2}$.",
           "board_example_latex": "\\int_{-2}^{3} x(x^2 - 1)^{1/2}\\,dx",
-          "exact_answer_latex": "\\text{Invalid on } [-2, 3] \\text{ since } x^2 - 1 < 0 \\text{ on } (-1, 1)"
+          "exact_answer_latex": "\\text{Invalid on } [-2, 3] \\text{ since } x^2 - 1 < 0 \\text{ on } (-1, 1)",
+          "show_first": {
+            "lesson": "Look between the limits before you integrate.",
+            "question_latex": "\\int_{-2}^{3} x\\sqrt{x^2 - 1}\\,dx",
+            "moves": [
+              {
+                "do": "Test a point inside",
+                "example_latex": [
+                  "x = 0:\\quad \\sqrt{0 - 1} = \\sqrt{-1}"
+                ]
+              },
+              {
+                "do": "Where it breaks",
+                "example_latex": [
+                  "x^2 - 1 < 0 \\text{ for } -1 < x < 1"
+                ]
+              },
+              {
+                "do": "So",
+                "example_latex": [
+                  "\\text{the integral does not exist}"
+                ]
+              }
+            ]
+          }
         },
         {
           "id": "T02",
@@ -4534,7 +7417,31 @@
           "twist_summary": "Not every product can be integrated by parts; NCERT specifically flags two functions whose antiderivatives have no standard textbook formula.",
           "kill_move": "Memorize $\\int e^{-x^2}\\,dx$ and $\\int \\sqrt{x}\\sin x\\,dx$ as ready-made counterexamples for conceptual or Assertion-Reason questions claiming IBP works on every product.",
           "board_example_latex": "\\int e^{-x^2}\\,dx \\quad \\text{and} \\quad \\int \\sqrt{x}\\sin x\\,dx",
-          "exact_answer_latex": "\\text{No standard textbook formula (IBP does not work on } \\sqrt{x}\\sin x\\text{)}"
+          "exact_answer_latex": "\\text{No standard textbook formula (IBP does not work on } \\sqrt{x}\\sin x\\text{)}",
+          "show_first": {
+            "lesson": "Some products have no textbook answer. Do not start by parts on these two.",
+            "question_latex": "\\int e^{-x^2}\\,dx,\\qquad \\int \\sqrt{x}\\sin x\\,dx",
+            "moves": [
+              {
+                "do": "Try by parts on the second",
+                "example_latex": [
+                  "-\\sqrt{x}\\cos x + \\int \\frac{\\cos x}{2\\sqrt{x}}\\,dx"
+                ]
+              },
+              {
+                "do": "Is it easier?",
+                "example_latex": [
+                  "\\int \\frac{\\cos x}{\\sqrt{x}}\\,dx \\text{ has no formula either}"
+                ]
+              },
+              {
+                "do": "So",
+                "example_latex": [
+                  "\\text{no standard formula for both}"
+                ]
+              }
+            ]
+          }
         },
         {
           "id": "T03",
@@ -4548,7 +7455,37 @@
           "twist_summary": "Two completely different-looking indefinite answers can both be 100% right if they differ only by a constant (like $\\sin^{-1} x$ vs $-\\cos^{-1} x$, or two forms of $\\int \\sin^3 x\\,dx$).",
           "kill_move": "If your answer does not look like any MCQ option, differentiate both — matching derivatives prove they are the same family up to $+ C$.",
           "board_example_latex": "\\int \\sin^3 x\\,dx",
-          "exact_answer_latex": "-\\frac{3}{4}\\cos x + \\frac{1}{12}\\cos 3x + C \\equiv -\\cos x + \\frac{1}{3}\\cos^3 x + C"
+          "exact_answer_latex": "-\\frac{3}{4}\\cos x + \\frac{1}{12}\\cos 3x + C \\equiv -\\cos x + \\frac{1}{3}\\cos^3 x + C",
+          "show_first": {
+            "lesson": "Two answers can look different and both be right.",
+            "question_latex": "\\int \\sin^3 x\\,dx",
+            "moves": [
+              {
+                "do": "One route",
+                "example_latex": [
+                  "-\\cos x + \\frac{\\cos^3 x}{3} + C"
+                ]
+              },
+              {
+                "do": "Another route",
+                "example_latex": [
+                  "-\\frac{3}{4}\\cos x + \\frac{1}{12}\\cos 3x + C"
+                ]
+              },
+              {
+                "do": "Use this",
+                "example_latex": [
+                  "\\cos 3x = 4\\cos^3 x - 3\\cos x"
+                ]
+              },
+              {
+                "do": "They match",
+                "example_latex": [
+                  "-\\frac{3}{4}\\cos x + \\frac{1}{12}\\cos 3x = -\\cos x + \\frac{\\cos^3 x}{3}"
+                ]
+              }
+            ]
+          }
         },
         {
           "id": "T04",
@@ -4561,7 +7498,31 @@
           "twist_summary": "Adding an extra constant $+ k$ while integrating the second function inside Integration by Parts is pointless because $+ kx$ and $- kx$ cancel out.",
           "kill_move": "Skip $+ C$ during intermediate IBP steps and write one clean $+ C$ only on your final answer line.",
           "board_example_latex": "\\int x\\cos x\\,dx = x(\\sin x + k) - \\int (\\sin x + k)\\,dx",
-          "exact_answer_latex": "x\\sin x + \\cos x + C"
+          "exact_answer_latex": "x\\sin x + \\cos x + C",
+          "show_first": {
+            "lesson": "One $C$ on the last line is enough.",
+            "question_latex": "\\int x\\cos x\\,dx",
+            "moves": [
+              {
+                "do": "Keep an extra k",
+                "example_latex": [
+                  "x(\\sin x + k) - \\int (\\sin x + k)\\,dx"
+                ]
+              },
+              {
+                "do": "Open it",
+                "example_latex": [
+                  "x\\sin x + kx + \\cos x - kx"
+                ]
+              },
+              {
+                "do": "k is gone",
+                "example_latex": [
+                  "x\\sin x + \\cos x + C"
+                ]
+              }
+            ]
+          }
         },
         {
           "id": "T05",
@@ -4575,7 +7536,31 @@
           "twist_summary": "When a rational function has only even powers of $x$, putting $x^2 = y$ is strictly for splitting the fraction, NOT for changing $dx$.",
           "kill_move": "Never write $2x\\,dx = dy$ here; split the fraction in $y$, replace $y$ back with $x^2$ immediately, and integrate each piece using $\\tan^{-1}$.",
           "board_example_latex": "\\int \\frac{x^2}{(x^2 + 1)(x^2 + 4)}\\,dx",
-          "exact_answer_latex": "-\\frac{1}{3}\\tan^{-1} x + \\frac{2}{3}\\tan^{-1}\\left(\\frac{x}{2}\\right) + C"
+          "exact_answer_latex": "-\\frac{1}{3}\\tan^{-1} x + \\frac{2}{3}\\tan^{-1}\\left(\\frac{x}{2}\\right) + C",
+          "show_first": {
+            "lesson": "$y$ is only for splitting. $dx$ never changes.",
+            "question_latex": "\\int \\frac{x^2}{(x^2 + 1)(x^2 + 4)}\\,dx",
+            "moves": [
+              {
+                "do": "Rename to split",
+                "example_latex": [
+                  "\\frac{y}{(y + 1)(y + 4)} = -\\frac{1}{3(y + 1)} + \\frac{4}{3(y + 4)}"
+                ]
+              },
+              {
+                "do": "Put $x^2$ back",
+                "example_latex": [
+                  "-\\frac{1}{3(x^2 + 1)} + \\frac{4}{3(x^2 + 4)}"
+                ]
+              },
+              {
+                "do": "Integrate",
+                "example_latex": [
+                  "-\\frac{1}{3}\\tan^{-1}x + \\frac{2}{3}\\tan^{-1}\\left(\\frac{x}{2}\\right) + C"
+                ]
+              }
+            ]
+          }
         },
         {
           "id": "T06",
@@ -4588,7 +7573,37 @@
           "twist_summary": "Two terms sit together without any $e^x$, yet the second term is an ugly leftover designed to cancel out automatically.",
           "kill_move": "Leave $\\int \\frac{dx}{(\\log x)^2}$ untouched; run IBP with $v = 1$ on $\\log(\\log x)$ first, then run IBP with $v = 1$ on the new $\\frac{1}{\\log x}$ term so the last two integrals cancel out cleanly.",
           "board_example_latex": "\\int \\left[\\log(\\log x) + \\frac{1}{(\\log x)^2}\\right]\\,dx",
-          "exact_answer_latex": "x\\log(\\log x) - \\frac{x}{\\log x} + C"
+          "exact_answer_latex": "x\\log(\\log x) - \\frac{x}{\\log x} + C",
+          "show_first": {
+            "lesson": "Leave the ugly part alone. It is there to cancel.",
+            "question_latex": "\\int \\left[\\log(\\log x) + \\frac{1}{(\\log x)^2}\\right]dx",
+            "moves": [
+              {
+                "do": "By parts on the first",
+                "example_latex": [
+                  "x\\log(\\log x) - \\int \\frac{dx}{\\log x}"
+                ]
+              },
+              {
+                "do": "By parts on what is left",
+                "example_latex": [
+                  "\\int \\frac{dx}{\\log x} = \\frac{x}{\\log x} + \\int \\frac{dx}{(\\log x)^2}"
+                ]
+              },
+              {
+                "do": "Put it back",
+                "example_latex": [
+                  "x\\log(\\log x) - \\frac{x}{\\log x} - \\int \\frac{dx}{(\\log x)^2} + \\int \\frac{dx}{(\\log x)^2}"
+                ]
+              },
+              {
+                "do": "The last two cancel",
+                "example_latex": [
+                  "x\\log(\\log x) - \\frac{x}{\\log x} + C"
+                ]
+              }
+            ]
+          }
         },
         {
           "id": "T07",
@@ -4602,7 +7617,44 @@
           "twist_summary": "A fractional power wraps a binomial over a large power of $x$ like $x^4$ or $x^5$, hiding an exact negative-power substitution.",
           "kill_move": "Pull the highest power of $x$ out of the bracket so the outside denominator drops to $x^{-3}$ (or $x^{-4}$), matching $dt$ for $t = x^{-2} - 1$ (or $t = 1 - x^{-3}$).",
           "board_example_latex": "\\int_{1/3}^{1} \\frac{(x - x^3)^{1/3}}{x^4}\\,dx",
-          "exact_answer_latex": "6"
+          "exact_answer_latex": "6",
+          "show_first": {
+            "lesson": "Pull the highest power out of the bracket.",
+            "question_latex": "\\int_{1/3}^{1} \\frac{(x - x^3)^{1/3}}{x^4}\\,dx",
+            "moves": [
+              {
+                "do": "Pull $x^3$ out",
+                "example_latex": [
+                  "(x - x^3)^{1/3} = x\\left(\\frac{1}{x^2} - 1\\right)^{1/3}"
+                ]
+              },
+              {
+                "do": "Rewrite",
+                "example_latex": [
+                  "\\int_{1/3}^{1} \\left(\\piece{\\frac{1}{x^2} - 1}\\right)^{1/3}\\partner{\\frac{1}{x^3}}\\,dx"
+                ]
+              },
+              {
+                "do": "Name the piece",
+                "example_latex": [
+                  "\\piece{t = \\frac{1}{x^2} - 1},\\quad \\partner{dt = -\\frac{2}{x^3}\\,dx}"
+                ]
+              },
+              {
+                "do": "Move the limits",
+                "example_latex": [
+                  "x = \\frac{1}{3} \\to \\piece{t = 8}",
+                  "x = 1 \\to \\piece{t = 0}"
+                ]
+              },
+              {
+                "do": "Finish",
+                "example_latex": [
+                  "\\frac{1}{2}\\int_0^8 t^{1/3}\\,dt = 6"
+                ]
+              }
+            ]
+          }
         },
         {
           "id": "T08",
@@ -4617,7 +7669,37 @@
           "twist_summary": "Dividing by $\\cos^2 x$ directly on $[0, \\pi]$ runs straight through $x = \\frac{\\pi}{2}$ where $\\tan x$ breaks, yielding a false $0$.",
           "kill_move": "First remove $x$ using $P_4$, then halve $[0, \\pi]$ to $2\\int_0^{\\pi/2}$ using $P_6$ (and split at $\\frac{\\pi}{4}$ into $\\tan x$ and $\\cot x$ as NCERT does to avoid infinity limits).",
           "board_example_latex": "\\int_{0}^{\\pi} \\frac{x\\,dx}{a^2\\cos^2 x + b^2\\sin^2 x}",
-          "exact_answer_latex": "\\frac{\\pi^2}{2ab}"
+          "exact_answer_latex": "\\frac{\\pi^2}{2ab}",
+          "show_first": {
+            "lesson": "Fold first, so you never cross the break in $\\tan x$.",
+            "question_latex": "I = \\int_0^{\\pi} \\frac{x\\,dx}{a^2\\cos^2 x + b^2\\sin^2 x}",
+            "moves": [
+              {
+                "do": "Swap, add, halve",
+                "example_latex": [
+                  "I = \\frac{\\pi}{2}\\int_0^{\\pi} \\frac{dx}{a^2\\cos^2 x + b^2\\sin^2 x}"
+                ]
+              },
+              {
+                "do": "Fold the limits",
+                "example_latex": [
+                  "I = \\pi\\int_0^{\\pi/2} \\frac{dx}{a^2\\cos^2 x + b^2\\sin^2 x}"
+                ]
+              },
+              {
+                "do": "Divide by $\\cos^2 x$",
+                "example_latex": [
+                  "I = \\pi\\int_0^{\\pi/2} \\frac{\\partner{\\sec^2 x}}{a^2 + b^2\\,\\piece{\\tan^2 x}}\\,dx"
+                ]
+              },
+              {
+                "do": "Finish",
+                "example_latex": [
+                  "I = \\pi \\cdot \\frac{\\pi}{2ab} = \\frac{\\pi^2}{2ab}"
+                ]
+              }
+            ]
+          }
         },
         {
           "id": "T09",
@@ -4631,7 +7713,39 @@
           "twist_summary": "In $|x\\sin(\\pi x)|$ on $[-1, \\frac{3}{2}]$, students split at $x = 0$ and flip the sign, missing that BOTH $x$ and $\\sin(\\pi x)$ are negative on $[-1, 0]$.",
           "kill_move": "Make a 2-row sign table for $x$ and $\\sin(\\pi x)$: $(-)(-) = (+)$ on $[-1, 0]$, so the sign stays positive across $x = 0$ and flips only at $x = 1$.",
           "board_example_latex": "\\int_{-1}^{3/2} |x\\sin(\\pi x)|\\,dx",
-          "exact_answer_latex": "\\frac{3}{\\pi} + \\frac{1}{\\pi^2}"
+          "exact_answer_latex": "\\frac{3}{\\pi} + \\frac{1}{\\pi^2}",
+          "show_first": {
+            "lesson": "Two minus signs make a plus, so $x = 0$ is not a cut.",
+            "question_latex": "\\int_{-1}^{3/2} |x\\sin(\\pi x)|\\,dx",
+            "moves": [
+              {
+                "do": "Signs of the two factors",
+                "example_latex": [
+                  "(-1, 0):\\quad (-)(-) = +",
+                  "(0, 1):\\quad (+)(+) = +",
+                  "\\left(1, \\tfrac{3}{2}\\right):\\quad (+)(-) = -"
+                ]
+              },
+              {
+                "do": "Cut once, at 1",
+                "example_latex": [
+                  "\\int_{-1}^{1} x\\sin(\\pi x)\\,dx - \\int_1^{3/2} x\\sin(\\pi x)\\,dx"
+                ]
+              },
+              {
+                "do": "Work out each",
+                "example_latex": [
+                  "\\frac{2}{\\pi} + \\left(\\frac{1}{\\pi} + \\frac{1}{\\pi^2}\\right)"
+                ]
+              },
+              {
+                "do": "Add them",
+                "example_latex": [
+                  "\\frac{3}{\\pi} + \\frac{1}{\\pi^2}"
+                ]
+              }
+            ]
+          }
         },
         {
           "id": "T10",
@@ -4645,7 +7759,49 @@
           "twist_summary": "The bracket $\\log(x^2 + 1) - 2\\log x$ hides $\\log(1 + x^{-2})$ right next to $\\sqrt{x^2 + 1}/x^4$.",
           "kill_move": "Merge the logs into $\\log(1 + x^{-2})$ and pull $x$ out of $\\sqrt{x^2 + 1}$ so $t = 1 + x^{-2}$ turns the integral into $-\\frac{1}{2}\\int \\sqrt{t}\\log t\\,dt$ for one quick IBP.",
           "board_example_latex": "\\int \\frac{\\sqrt{x^2 + 1}[\\log(x^2 + 1) - 2\\log x]}{x^4}\\,dx",
-          "exact_answer_latex": "-\\frac{1}{3}\\left(1 + \\frac{1}{x^2}\\right)^{3/2}\\left[\\log\\left(1 + \\frac{1}{x^2}\\right) - \\frac{2}{3}\\right] + C"
+          "exact_answer_latex": "-\\frac{1}{3}\\left(1 + \\frac{1}{x^2}\\right)^{3/2}\\left[\\log\\left(1 + \\frac{1}{x^2}\\right) - \\frac{2}{3}\\right] + C",
+          "show_first": {
+            "lesson": "Join the logs and the root gives up its secret.",
+            "question_latex": "\\int \\frac{\\sqrt{x^2 + 1}\\,[\\log(x^2 + 1) - 2\\log x]}{x^4}\\,dx",
+            "moves": [
+              {
+                "do": "Join the logs",
+                "example_latex": [
+                  "\\log(x^2 + 1) - 2\\log x = \\log\\left(1 + \\frac{1}{x^2}\\right)"
+                ]
+              },
+              {
+                "do": "Pull $x$ out of the root",
+                "example_latex": [
+                  "\\sqrt{x^2 + 1} = x\\sqrt{1 + \\frac{1}{x^2}}"
+                ]
+              },
+              {
+                "do": "Name the piece",
+                "example_latex": [
+                  "\\piece{t = 1 + \\frac{1}{x^2}},\\quad \\partner{dt = -\\frac{2}{x^3}\\,dx}"
+                ]
+              },
+              {
+                "do": "Swap both in",
+                "example_latex": [
+                  "-\\frac{1}{2}\\int \\sqrt{t}\\,\\log t\\,dt"
+                ]
+              },
+              {
+                "do": "By parts",
+                "example_latex": [
+                  "-\\frac{1}{3}t^{3/2}\\left(\\log t - \\frac{2}{3}\\right) + C"
+                ]
+              },
+              {
+                "do": "Put x back",
+                "example_latex": [
+                  "-\\frac{1}{3}\\left(1 + \\frac{1}{x^2}\\right)^{3/2}\\left[\\log\\left(1 + \\frac{1}{x^2}\\right) - \\frac{2}{3}\\right] + C"
+                ]
+              }
+            ]
+          }
         },
         {
           "id": "T11",
@@ -4660,7 +7816,43 @@
           "twist_summary": "Three classic NCERT denominators resist direct formulas until one specific substitution clears all roots or high powers.",
           "kill_move": "Put $x = t^6$ (LCM of $2$ and $3$) for $\\frac{1}{x^{1/2}+x^{1/3}}$, multiply top and bottom by $x^{n-1}$ ($t = x^n$) for $\\frac{1}{x(x^n+1)}$, and put $x = \\frac{a}{t}$ for $\\frac{1}{x\\sqrt{ax - x^2}}$.",
           "board_example_latex": "\\int \\frac{dx}{x^{1/2} + x^{1/3}}",
-          "exact_answer_latex": "2\\sqrt{x} - 3x^{1/3} + 6x^{1/6} - 6\\log(1 + x^{1/6}) + C"
+          "exact_answer_latex": "2\\sqrt{x} - 3x^{1/3} + 6x^{1/6} - 6\\log(1 + x^{1/6}) + C",
+          "show_first": {
+            "lesson": "6 is the smallest number that both 2 and 3 divide.",
+            "question_latex": "\\int \\frac{dx}{x^{1/2} + x^{1/3}}",
+            "moves": [
+              {
+                "do": "Clear both roots",
+                "example_latex": [
+                  "\\piece{x = t^6},\\quad \\partner{dx = 6t^5\\,dt}"
+                ]
+              },
+              {
+                "do": "Swap both in",
+                "example_latex": [
+                  "\\int \\frac{6t^5}{t^3 + t^2}\\,dt = 6\\int \\frac{t^3}{t + 1}\\,dt"
+                ]
+              },
+              {
+                "do": "Divide",
+                "example_latex": [
+                  "6\\int \\left(t^2 - t + 1 - \\frac{1}{t + 1}\\right)dt"
+                ]
+              },
+              {
+                "do": "Integrate",
+                "example_latex": [
+                  "2t^3 - 3t^2 + 6t - 6\\log|t + 1| + C"
+                ]
+              },
+              {
+                "do": "Put x back",
+                "example_latex": [
+                  "2\\sqrt{x} - 3x^{1/3} + 6x^{1/6} - 6\\log(1 + x^{1/6}) + C"
+                ]
+              }
+            ]
+          }
         },
         {
           "id": "T12",
@@ -4674,7 +7866,31 @@
           "twist_summary": "Abstract proof questions give no explicit formula for $f(x)$ or $g(x)$, only symmetry identities like $f(a+b-x) = f(x)$ or $g(x) + g(a-x) = 4$.",
           "kill_move": "Call the integral $I$, replace $x$ with $a + b - x$ (or $a - x$) via $P_3$/$P_4$, add both equations so $f(x)$ factors out cleanly, and divide by $2$.",
           "board_example_latex": "\\text{If } f(a+b-x) = f(x), \\text{ find } \\int_{a}^{b} x f(x)\\,dx",
-          "exact_answer_latex": "\\frac{a + b}{2}\\int_{a}^{b} f(x)\\,dx"
+          "exact_answer_latex": "\\frac{a + b}{2}\\int_{a}^{b} f(x)\\,dx",
+          "show_first": {
+            "lesson": "No formula for $f$? The swap still works.",
+            "question_latex": "I = \\int_a^b x\\,f(x)\\,dx,\\quad f(a + b - x) = f(x)",
+            "moves": [
+              {
+                "do": "Swap x",
+                "example_latex": [
+                  "I = \\int_a^b (a + b - x)\\,f(x)\\,dx"
+                ]
+              },
+              {
+                "do": "Add the two",
+                "example_latex": [
+                  "2I = (a + b)\\int_a^b f(x)\\,dx"
+                ]
+              },
+              {
+                "do": "Halve it",
+                "example_latex": [
+                  "I = \\frac{a + b}{2}\\int_a^b f(x)\\,dx"
+                ]
+              }
+            ]
+          }
         }
       ],
       "fastest_route_showdowns": [
@@ -4686,7 +7902,25 @@
           "slow_brute_force": "Put $\\tan x = t^2$ so $dx = \\frac{2t\\,dt}{1+t^4}$, rewrite as $2\\int \\frac{t^2+1}{t^4+1}\\,dt$, divide by $t^2$, complete $(t - \\frac{1}{t})^2 + 2$, substitute $y = t - \\frac{1}{t}$, and back-substitute twice (12 heavy algebra lines).",
           "fast_cbse_legal_route": "Rewrite as $\\frac{\\sin x + \\cos x}{\\sqrt{\\sin x\\cos x}} = \\sqrt{2}\\frac{\\sin x + \\cos x}{\\sqrt{\\sin 2x}}$. Put $t = \\sin x - \\cos x$ so $dt = (\\cos x + \\sin x)\\,dx$ and $\\sin 2x = 1 - t^2$, giving $\\sqrt{2}\\int \\frac{dt}{\\sqrt{1 - t^2}} = \\sqrt{2}\\sin^{-1}(\\sin x - \\cos x) + C$ in 4 lines.",
           "time_saved": "Saves 5 to 6 minutes and avoids every $t^4 + 1$ completing-the-square sign slip.",
-          "when_safe_to_use": "100% CBSE-legal whenever $\\sqrt{\\tan x} + \\sqrt{\\cot x}$ appears (standard first-quadrant domain where $\\sin x, \\cos x > 0$)."
+          "when_safe_to_use": "100% CBSE-legal whenever $\\sqrt{\\tan x} + \\sqrt{\\cot x}$ appears (standard first-quadrant domain where $\\sin x, \\cos x > 0$).",
+          "show_first": {
+            "question_latex": "\\int (\\sqrt{\\tan x} + \\sqrt{\\cot x})\\,dx",
+            "slow_latex": [
+              "\\tan x = t^2",
+              "2\\int \\frac{t^2 + 1}{t^4 + 1}\\,dt",
+              "2\\int \\frac{1 + \\frac{1}{t^2}}{\\left(t - \\frac{1}{t}\\right)^2 + 2}\\,dt",
+              "y = t - \\frac{1}{t},\\quad 2\\int \\frac{dy}{y^2 + 2}",
+              "\\sqrt{2}\\tan^{-1}\\left(\\frac{y}{\\sqrt{2}}\\right) + C",
+              "\\sqrt{2}\\tan^{-1}\\left(\\frac{\\tan x - 1}{\\sqrt{2\\tan x}}\\right) + C"
+            ],
+            "fast_latex": [
+              "\\sqrt{2}\\int \\frac{\\partner{\\sin x + \\cos x}}{\\sqrt{\\sin 2x}}\\,dx",
+              "\\piece{t = \\sin x - \\cos x}",
+              "\\sqrt{2}\\int \\frac{\\partner{dt}}{\\sqrt{1 - \\piece{t}^2}}",
+              "\\sqrt{2}\\sin^{-1}(\\sin x - \\cos x) + C"
+            ],
+            "safe": "$\\sqrt{\\tan x}$ and $\\sqrt{\\cot x}$ are added, and $x$ is between $0$ and $\\frac{\\pi}{2}$."
+          }
         },
         {
           "id": "SR02",
@@ -4696,7 +7930,23 @@
           "slow_brute_force": "Set $5\\sin x + 3\\cos x = A(\\sin x + \\cos x) + B(\\cos x - \\sin x)$, solve $A = 4$ and $B = -1$, integrate to $4x - \\log|\\sin x + \\cos x|$, and plug both limits carefully.",
           "fast_cbse_legal_route": "Apply King's Property $P_4$ ($x \\to \\frac{\\pi}{2} - x$) to $\\int_0^{\\pi/2} \\frac{5\\sin x + 3\\cos x}{\\sin x + \\cos x}\\,dx$: the numerator swaps to $5\\cos x + 3\\sin x$. Adding gives $2I = \\int_0^{\\pi/2} 8\\,dx = 4\\pi$, so $I = 2\\pi$ in 3 lines.",
           "time_saved": "Saves 4 minutes and removes all linear-equation and log-limit work.",
-          "when_safe_to_use": "Safe whenever limits are $[0, \\frac{\\pi}{2}]$ and the denominator stays unchanged under $x \\to \\frac{\\pi}{2} - x$ (like $\\sin x + \\cos x$)."
+          "when_safe_to_use": "Safe whenever limits are $[0, \\frac{\\pi}{2}]$ and the denominator stays unchanged under $x \\to \\frac{\\pi}{2} - x$ (like $\\sin x + \\cos x$).",
+          "show_first": {
+            "question_latex": "I = \\int_0^{\\pi/2} \\frac{5\\sin x + 3\\cos x}{\\sin x + \\cos x}\\,dx",
+            "slow_latex": [
+              "5\\sin x + 3\\cos x = A(\\sin x + \\cos x) + B(\\cos x - \\sin x)",
+              "A - B = 5,\\quad A + B = 3",
+              "A = 4,\\quad B = -1",
+              "I = \\left[4x - \\log|\\sin x + \\cos x|\\right]_0^{\\pi/2}",
+              "I = 2\\pi"
+            ],
+            "fast_latex": [
+              "I = \\int_0^{\\pi/2} \\frac{5\\cos x + 3\\sin x}{\\cos x + \\sin x}\\,dx",
+              "2I = \\int_0^{\\pi/2} 8\\,dx = 4\\pi",
+              "I = 2\\pi"
+            ],
+            "safe": "The swap $x \\to \\frac{\\pi}{2} - x$ leaves the bottom unchanged."
+          }
         },
         {
           "id": "SR03",
@@ -4706,7 +7956,23 @@
           "slow_brute_force": "Write $\\frac{Ax + B}{x^2 + 9} + \\frac{Cx + D}{x^2 + 16}$, expand cubic polynomials, and solve 4 simultaneous equations for $A, B, C, D$.",
           "fast_cbse_legal_route": "Put $x^2 = y$ for algebra ONLY: $\\frac{y}{(y+9)(y+16)} = \\frac{A}{y+9} + \\frac{B}{y+16}$. Plug $y = -9$ ($A = -\\frac{9}{7}$) and $y = -16$ ($B = \\frac{16}{7}$), restore $y = x^2$, and fire `F11` to get $-\\frac{3}{7}\\tan^{-1}\\left(\\frac{x}{3}\\right) + \\frac{4}{7}\\tan^{-1}\\left(\\frac{x}{4}\\right) + C$.",
           "time_saved": "Saves 4 to 5 minutes and cuts 4 unknowns down to 2 instant plug-ins.",
-          "when_safe_to_use": "Safe whenever every single $x$ in the numerator and denominator appears as $x^2$ (officially shown in NCERT Ex 14)."
+          "when_safe_to_use": "Safe whenever every single $x$ in the numerator and denominator appears as $x^2$ (officially shown in NCERT Ex 14).",
+          "show_first": {
+            "question_latex": "\\int \\frac{x^2}{(x^2 + 9)(x^2 + 16)}\\,dx",
+            "slow_latex": [
+              "\\frac{Ax + B}{x^2 + 9} + \\frac{Cx + D}{x^2 + 16}",
+              "A + C = 0,\\quad B + D = 1",
+              "16A + 9C = 0,\\quad 16B + 9D = 0",
+              "A = C = 0,\\quad B = -\\frac{9}{7},\\quad D = \\frac{16}{7}",
+              "-\\frac{3}{7}\\tan^{-1}\\left(\\frac{x}{3}\\right) + \\frac{4}{7}\\tan^{-1}\\left(\\frac{x}{4}\\right) + C"
+            ],
+            "fast_latex": [
+              "\\frac{\\partner{y}}{(\\partner{y} + 9)(\\partner{y} + 16)} = -\\frac{9}{7(\\partner{y} + 9)} + \\frac{16}{7(\\partner{y} + 16)}",
+              "\\partner{y} = \\piece{x^2}",
+              "-\\frac{3}{7}\\tan^{-1}\\left(\\frac{x}{3}\\right) + \\frac{4}{7}\\tan^{-1}\\left(\\frac{x}{4}\\right) + C"
+            ],
+            "safe": "Every $x$ in the question is $x^2$."
+          }
         },
         {
           "id": "SR04",
@@ -4716,7 +7982,23 @@
           "slow_brute_force": "Substitute $x = 2\\cos 2\\theta$ with trig limit conversion on $\\int_{-2}^2 \\sqrt{\\frac{2-x}{2+x}}\\,dx$, or expand $\\sin(2px)$ in powers of $\\sin x$ on $\\int_0^\\pi \\frac{\\sin(2px)}{\\sin x}\\,dx$.",
           "fast_cbse_legal_route": "Rationalize $\\sqrt{\\frac{2-x}{2+x}} = \\frac{2-x}{\\sqrt{4-x^2}}$; the odd $-\\frac{x}{\\sqrt{4-x^2}}$ part dies to $0$ by $P_7$, leaving $4\\int_0^2 \\frac{dx}{\\sqrt{4-x^2}} = 2\\pi$. For $\\int_0^\\pi \\frac{\\sin(2px)}{\\sin x}\\,dx$ ($p \\in \\mathbb{Z}$), apply $P_4$ ($x \\to \\pi - x$) to get $I = -I \\implies I = 0$.",
           "time_saved": "Saves 5 minutes by turning heavy trig grinds into 3-line symmetry kills.",
-          "when_safe_to_use": "Safe whenever a rationalized fraction sits on symmetric $[-a, a]$, or when $f(\\pi - x) = -f(x)$ holds cleanly on $[0, \\pi]$."
+          "when_safe_to_use": "Safe whenever a rationalized fraction sits on symmetric $[-a, a]$, or when $f(\\pi - x) = -f(x)$ holds cleanly on $[0, \\pi]$.",
+          "show_first": {
+            "question_latex": "\\int_{-2}^{2} \\sqrt{\\frac{2 - x}{2 + x}}\\,dx",
+            "slow_latex": [
+              "x = 2\\cos 2\\theta,\\quad dx = -4\\sin 2\\theta\\,d\\theta",
+              "\\sqrt{\\frac{2 - x}{2 + x}} = \\tan\\theta",
+              "4\\int_0^{\\pi/2} \\tan\\theta\\sin 2\\theta\\,d\\theta",
+              "8\\int_0^{\\pi/2} \\sin^2\\theta\\,d\\theta",
+              "2\\pi"
+            ],
+            "fast_latex": [
+              "\\int_{-2}^{2} \\frac{2 - x}{\\sqrt{4 - x^2}}\\,dx",
+              "\\int_{-2}^{2} \\frac{x}{\\sqrt{4 - x^2}}\\,dx = 0",
+              "4\\int_0^2 \\frac{dx}{\\sqrt{4 - x^2}} = 2\\pi"
+            ],
+            "safe": "The limits are $-a$ and $a$."
+          }
         }
       ]
     },
@@ -5517,31 +8799,83 @@
           "id": "SC01",
           "when_to_run": "Right after boxing any indefinite integral (especially F05, F09-F17, or a^x).",
           "check_procedure": "Mentally differentiate your final answer $F(x)$ — check the front constant ($\\frac{1}{a}$, $\\frac{1}{2a}$, $-\\frac{1}{\\log a}$) and the sign of $\\cos x$ or the log ratio.",
-          "red_flag_if_failed": "If $F'(x)$ is off by a minus sign or missing factor $k$, you dropped a chain-rule divisor or flipped the F09/F10 fraction."
+          "red_flag_if_failed": "If $F'(x)$ is off by a minus sign or missing factor $k$, you dropped a chain-rule divisor or flipped the F09/F10 fraction.",
+          "show_first": {
+            "name": "Differentiate your answer",
+            "claim_latex": "\\int \\cos 3x\\,dx = 3\\sin 3x + C",
+            "test_latex": [
+              "\\frac{d}{dx}(3\\sin 3x) = 9\\cos 3x",
+              "9\\cos 3x \\ne \\cos 3x"
+            ],
+            "right_latex": "\\int \\cos 3x\\,dx = \\frac{1}{3}\\sin 3x + C",
+            "why": "Use it after every answer that ends in $+ C$."
+          }
         },
         {
           "id": "SC02",
           "when_to_run": "Right after evaluating any definite integral where the integrand stays positive or stays negative across $[a, b]$.",
           "check_procedure": "Check the sign of the curve on $[a, b]$: modulus, $\\cos^2 x$, and $\\frac{1}{a^2\\cos^2 x + b^2\\sin^2 x}$ stay above zero so $I > 0$; $\\log(\\sin x)$ on $(0, \\frac{\\pi}{2}]$ and $\\frac{1}{x}$ on $[-5, -1]$ stay below zero so $I < 0$.",
-          "red_flag_if_failed": "A negative answer for a modulus integral or a positive answer for $\\int_0^{\\pi/2} \\log(\\sin x)\\,dx$ means you swapped limits or missed a minus sign."
+          "red_flag_if_failed": "A negative answer for a modulus integral or a positive answer for $\\int_0^{\\pi/2} \\log(\\sin x)\\,dx$ means you swapped limits or missed a minus sign.",
+          "show_first": {
+            "name": "Look at the sign",
+            "claim_latex": "\\int_0^{\\pi/2} \\log(\\sin x)\\,dx = \\frac{\\pi}{2}\\log 2",
+            "test_latex": [
+              "0 < \\sin x \\le 1",
+              "\\log(\\sin x) \\le 0",
+              "\\text{so the integral is negative}"
+            ],
+            "right_latex": "\\int_0^{\\pi/2} \\log(\\sin x)\\,dx = -\\frac{\\pi}{2}\\log 2",
+            "why": "A curve below the axis gives a negative answer."
+          }
         },
         {
           "id": "SC03",
           "when_to_run": "After every King's Property ($P_3$/$P_4$) ratio integral or definite estimate.",
           "check_procedure": "Verify the rectangle box bound: $(b - a) \\cdot f_{\\min} \\le I \\le (b - a) \\cdot f_{\\max}$. For $\\int_a^b \\frac{f(x)}{f(x) + f(a+b-x)}\\,dx$, the integrand stays strictly between $0$ and $1$, so $I$ must sit strictly inside $(0, b - a)$.",
-          "red_flag_if_failed": "If your answer equals $b - a$ (the exact upper edge), you forgot to divide $2I = b - a$ by $2$!"
+          "red_flag_if_failed": "If your answer equals $b - a$ (the exact upper edge), you forgot to divide $2I = b - a$ by $2$!",
+          "show_first": {
+            "name": "Put it in a box",
+            "claim_latex": "\\int_0^{\\pi/2} \\frac{\\sin x}{\\sin x + \\cos x}\\,dx = \\frac{\\pi}{2}",
+            "test_latex": [
+              "0 \\le \\frac{\\sin x}{\\sin x + \\cos x} \\le 1",
+              "0 < I < \\frac{\\pi}{2} \\times 1"
+            ],
+            "right_latex": "\\int_0^{\\pi/2} \\frac{\\sin x}{\\sin x + \\cos x}\\,dx = \\frac{\\pi}{4}",
+            "why": "Width times height is the most it can be. If you hit it exactly, you forgot to halve."
+          }
         },
         {
           "id": "SC04",
           "when_to_run": "Right after solving $A, B, C$ in Partial Fractions — BEFORE integrating.",
           "check_procedure": "Plug ONE easy number that does not make any denominator zero (like $x = 0$ or $x = 1$) into both the original fraction and your split $\\frac{A}{x-a} + \\frac{Bx+C}{x^2+b^2}$.",
-          "red_flag_if_failed": "If the two numbers do not match, fix $A, B, C$ now instead of wasting 3 minutes integrating wrong fractions."
+          "red_flag_if_failed": "If the two numbers do not match, fix $A, B, C$ now instead of wasting 3 minutes integrating wrong fractions.",
+          "show_first": {
+            "name": "Put in $x = 0$",
+            "claim_latex": "\\frac{1}{(x + 1)(x + 2)} = \\frac{1}{x + 1} + \\frac{1}{x + 2}",
+            "test_latex": [
+              "\\text{left: } \\frac{1}{1 \\times 2} = \\frac{1}{2}",
+              "\\text{right: } 1 + \\frac{1}{2} = \\frac{3}{2}"
+            ],
+            "right_latex": "\\frac{1}{(x + 1)(x + 2)} = \\frac{1}{x + 1} - \\frac{1}{x + 2}",
+            "why": "Do it before you integrate, not after."
+          }
         },
         {
           "id": "SC05",
           "when_to_run": "Immediately after substituting $t = h(x)$ inside any definite integral.",
           "check_procedure": "Plug the old lower limit $a$ and upper limit $b$ directly into $t = h(x)$. If $h(x)$ goes downhill (like $t = \\cos x$ on $[0, \\pi]$), confirm you either kept $t_{\\text{low}} > t_{\\text{high}}$ OR flipped both the limits AND the front minus sign.",
-          "red_flag_if_failed": "Seeing original $x$-limits on a $dt$ integral or flipping limits twice without a sign change guarantees a $-0.5\\text{M}$ to $-1\\text{M}$ cut."
+          "red_flag_if_failed": "Seeing original $x$-limits on a $dt$ integral or flipping limits twice without a sign change guarantees a $-0.5\\text{M}$ to $-1\\text{M}$ cut.",
+          "show_first": {
+            "name": "Send the limits through",
+            "claim_latex": "\\int_0^1 2x(x^2 + 1)^3\\,dx = \\int_0^1 t^3\\,dt",
+            "test_latex": [
+              "t = x^2 + 1",
+              "x = 0 \\to t = 1",
+              "x = 1 \\to t = 2"
+            ],
+            "right_latex": "\\int_0^1 2x(x^2 + 1)^3\\,dx = \\int_1^2 t^3\\,dt",
+            "why": "Old limits beside $dt$ always mean a lost mark."
+          }
         }
       ]
     },
@@ -5567,7 +8901,39 @@
         "Using P3, P4, P6, or P7 without writing the property statement and the explicit f(-x) or f(2a - x) check line (-0.5M).",
         "Running Partial Fractions on an improper fraction (top degree >= bottom degree) without long division first (-1.5M to -2M).",
         "Dropping modulus bars in log|x| on negative limits or skipping the sign-interval table before splitting |g(x)| (-0.5M to -1M)."
-      ]
+      ],
+      "show_first": {
+        "traps": [
+          {
+            "wrong_latex": "\\int x^2\\,dx = \\frac{x^3}{3}",
+            "right_latex": "\\int x^2\\,dx = \\frac{x^3}{3} + C",
+            "why": "Look for $+ C$ before you draw the box."
+          },
+          {
+            "wrong_latex": "\\int_0^1 2x(x^2 + 1)^3\\,dx = \\int_0^1 t^3\\,dt",
+            "right_latex": "\\int_0^1 2x(x^2 + 1)^3\\,dx = \\int_1^2 t^3\\,dt",
+            "why": "Write both new limits right under $t$."
+          },
+          {
+            "wrong_latex": "\\int_{-1}^{1} x^3\\cos x\\,dx = 0",
+            "right_latex": [
+              "f(-x) = -f(x),\\ \\text{so by } P_7",
+              "\\int_{-1}^{1} x^3\\cos x\\,dx = 0"
+            ],
+            "why": "Show the test and name the property."
+          },
+          {
+            "wrong_latex": "\\frac{x^2}{(x - 1)(x + 2)} = \\frac{A}{x - 1} + \\frac{B}{x + 2}",
+            "right_latex": "\\frac{x^2}{(x - 1)(x + 2)} = 1 + \\frac{A}{x - 1} + \\frac{B}{x + 2}",
+            "why": "Equal powers on top and bottom? Divide first."
+          },
+          {
+            "wrong_latex": "\\int \\frac{dx}{x} = \\log x + C",
+            "right_latex": "\\int \\frac{dx}{x} = \\log|x| + C",
+            "why": "Bars inside every log, every time."
+          }
+        ]
+      }
     },
     "qa_audit": {
       "is_final": true,

@@ -159,6 +159,8 @@ const Flip = () => {
 
 const PICTURES = { 'MATH12-CH07': { P1: Squares, P2: TwoWaves, P3: Hop, P4: Tiles, P5: Divide, P6: Flip } };
 
+export const hasWarmPicture = (chapter, id) => Boolean(PICTURES[chapter]?.[id]);
+
 export default function WarmPicture({ chapter = 'MATH12-CH07', id }) {
   const View = PICTURES[chapter]?.[id];
   return View ? <View /> : null;

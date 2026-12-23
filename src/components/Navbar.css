@@ -3,6 +3,7 @@
 [data-subject='physics'] { --subject: #8fcf9d; }
 [data-subject='chemistry'] { --subject: #6bb8e0; }
 [data-subject='mathematics'] { --subject: #ff8fab; }
+[data-subject='physical-education'] { --subject: #ff7a4d; }
 
 .nv { position: fixed; inset: 0 0 auto; z-index: 90; color: #ece7dd; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; }
 .nv::before { content: ''; position: absolute; inset: 0; z-index: -1; background: rgba(19, 18, 16, 0.86); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid #2a2620; opacity: 0; transition: opacity 200ms ease; }
@@ -19,7 +20,7 @@
 .nv-logo path { fill: none; stroke: var(--subject, #f6efe0); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 
 .nv-links { display: flex; gap: 6px; }
-.nv-links a { position: relative; display: inline-flex; align-items: center; height: 44px; padding: 0 14px; font-size: 14.5px; font-weight: 500; color: #b3ab9d; transition: color 160ms ease; }
+.nv-links a { position: relative; display: inline-flex; align-items: center; height: 44px; padding: 0 14px; font-size: 14.5px; font-weight: 500; white-space: nowrap; color: #b3ab9d; transition: color 160ms ease; }
 .nv-links a:hover, .nv-links a[aria-current] { color: #f6f1e7; }
 .nv-links a::after { content: ''; position: absolute; left: 14px; right: 14px; bottom: 7px; height: 2px; border-radius: 2px; background: var(--subject, #ece7dd); transform: scaleX(0); transform-origin: left; transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1); }
 .nv-links a:hover::after, .nv-links a[aria-current]::after { transform: scaleX(1); }
@@ -39,6 +40,15 @@
 .nv-small { display: grid; grid-template-columns: 1fr 1fr; margin-top: 18px; }
 .nv-small a { display: flex; align-items: center; min-height: 48px; font-size: 15px; color: #cfc8bb; }
 
+/* five subjects: the search box gives up its words before the links wrap */
+@media (min-width: 820px) and (max-width: 1099px) {
+  .nv-bar { padding: 0 20px; gap: 14px; }
+  .nv-links { gap: 0; }
+  .nv-links a { padding: 0 10px; font-size: 14px; }
+  .nv-links a::after { left: 10px; right: 10px; }
+  .nv-search span, .nv-search kbd { display: none; }
+  .nv-search { width: 44px; height: 44px; padding: 0; justify-content: center; }
+}
 @media (max-width: 819px) {
   .nv-bar { grid-template-columns: 1fr auto; padding: 0 12px 0 20px; }
   .nv-links, .nv-search span, .nv-search kbd { display: none; }

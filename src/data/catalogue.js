@@ -4,6 +4,7 @@ import { ALL_WRITING_UNITS } from '../components/WritingV2/writingV2Utils';
 import { loadPhysicsProgress } from '../components/PhysicsV2/calm/physicsCalmPath';
 import { loadProgress as loadChemistryProgress } from '../components/ChemistryV3/chemPath';
 import { loadProgress as loadMathsProgress } from '../components/MathsV3/mathPath';
+import { loadProgress as loadPeProgress } from '../components/PEV3/pePath';
 
 /**
  * Chapters that open in the guided three-level path.
@@ -13,6 +14,7 @@ export const GUIDED = {
   physics: ['electric-charges'],
   chemistry: ['solutions', 'd-and-f-block', 'haloalkanes'],
   mathematics: ['integrals'],
+  'physical-education': ['management-sporting-events', 'yoga-lifestyle'],
 };
 
 const count = (id) => (chapters[id] || []).length;
@@ -34,7 +36,7 @@ const rest = (subject) => {
   return `${guided === 1 ? chapterName(subject, GUIDED[subject][0]) : `${guided} chapters`} guided, notes for ${count(subject) - guided} more`;
 };
 
-/** The four subjects that are ready, in the order a prism spreads them: least bent first. */
+/** The subjects that are ready, in the order a prism spreads them: least bent first. */
 export const LIVE_SUBJECTS = [
   {
     id: 'english',
@@ -90,16 +92,30 @@ export const LIVE_SUBJECTS = [
       { label: 'All chapters', note: `${count('mathematics')} in the syllabus list`, to: '/subjects/mathematics/chapters' },
     ],
   },
+  {
+    id: 'physical-education',
+    name: 'Physical Education',
+    tab: 'Physical Ed',
+    code: 'Physical Education, 048',
+    to: '/subjects/physical-education/chapters',
+    match: '/subjects/physical-education',
+    short: rest('physical-education'),
+    about: 'Brackets you can play, yoga poses that move with the breath, and answers built heading by heading.',
+    links: [
+      ...guidedLinks('physical-education'),
+      { label: 'All chapters', note: `${count('physical-education')} in the syllabus list`, to: '/subjects/physical-education/chapters' },
+    ],
+  },
 ];
 
-export const NEXT_SUBJECTS = [
-  { id: 'physical-education', name: 'Physical Education' },
-];
+/** Subjects still being written: [{ id, name }]. The pages leave the line out when this is empty. */
+export const NEXT_SUBJECTS = [];
 
 /** Steps finished in a guided chapter, read from what the study screens save. */
 export function stepsDone(subject, id) {
   if (subject === 'physics') return loadPhysicsProgress(id).completedIds.length;
   if (subject === 'mathematics') return loadMathsProgress(id).done.length;
+  if (subject === 'physical-education') return loadPeProgress(id).done.length;
   if (subject === 'chemistry') return loadChemistryProgress(id).done.length;
   return 0;
 }
@@ -120,7 +136,7 @@ export function groupChapters(subject, list) {
 /** Everything the search box can open. */
 export const SEARCH_INDEX = [
   ...LIVE_SUBJECTS.map((s) => ({ id: s.id, subject: s.id, title: s.name, note: s.short, to: s.to })),
-  ...['physics', 'chemistry', 'mathematics'].flatMap((subject) =>
+  ...['physics', 'chemistry', 'mathematics', 'physical-education'].flatMap((subject) =>
     chapters[subject].map((c) => ({
       id: `${subject}-${c.id}`,
       subject,

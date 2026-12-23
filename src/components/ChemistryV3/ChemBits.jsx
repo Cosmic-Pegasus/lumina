@@ -36,8 +36,10 @@ export function Fit({ as: Tag = 'div', className, least = 0.7, children }) {
     ro.observe(el);
     let live = true;
     // the maths font may arrive after the first measurement
-    document.fonts?.ready.then(() => { if (live) { width = 0; fit(); } });
-    return () => { live = false; ro.disconnect(); };
+    const again = () => { if (live) { width = 0; fit(); } };
+    document.fonts?.ready.then(again);
+    document.fonts?.addEventListener?.('loadingdone', again);
+    return () => { live = false; ro.disconnect(); document.fonts?.removeEventListener?.('loadingdone', again); };
   }, []);
   return (
     <Tag ref={ref} className={className}>
