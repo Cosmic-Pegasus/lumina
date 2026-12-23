@@ -159,6 +159,8 @@
 }
 
 .chem .katex { font-size: 1.08em; }
+/* With reduced motion every element gets a 0.01ms transition, and nested maths would then resize one layer per frame */
+.chem .katex, .chem .katex *, .chem .ch-eq, .chem .ch-eq *, .chem .mx-im, .chem .mx-im * { transition: none !important; }
 .ch-lvl { font-size: 0.68em; line-height: 0; font-variant-numeric: lining-nums; }
 .ch-im:has(.mfrac) { display: inline-block; padding: 5px 0; }
 .ch-im.is-short { white-space: nowrap; }

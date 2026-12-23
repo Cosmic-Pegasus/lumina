@@ -11,7 +11,7 @@ export default function SubjectSelectionPage() {
       <div className="lm-wrap">
         <header className="lm-head">
           <h1>Subjects</h1>
-          <p>Three are ready to study. Pick one and start with a guided chapter.</p>
+          <p>Four are ready to study. Pick one and start with a guided chapter.</p>
         </header>
 
         {LIVE_SUBJECTS.map((s) => (

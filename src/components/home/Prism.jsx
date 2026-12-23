@@ -1,9 +1,9 @@
 import React, { useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
 
-const SUBJECTS = ['english', 'physics', 'chemistry'];
+const SUBJECTS = ['english', 'physics', 'chemistry', 'mathematics'];
 
 /**
- * White light in, three subject colours out.
+ * White light in, one colour a subject out.
  * `size` is the drawing area in px, `prism` its centre and height, `ends` where each colour lands.
  */
 function Light({ size, prism, from, ends, active }) {
@@ -13,7 +13,7 @@ function Light({ size, prism, from, ends, active }) {
   const top = y - h * 0.6;
   const base = y + h * 0.4;
   const entry = [x - half * 0.5, y - h * 0.1];
-  const exits = [-0.17, -0.06, 0.07].map((k) => {
+  const exits = [-0.2, -0.1, 0.01, 0.13].map((k) => {
     const py = y + h * k;
     return [x + (half * (py - top)) / h, py];
   });
@@ -73,7 +73,7 @@ export function PrismStage({ stageRef, rowRefs, active }) {
     const measure = () => {
       const s = stage.getBoundingClientRect();
       const rows = rowRefs.current.filter(Boolean).map((el) => el.getBoundingClientRect());
-      if (rows.length < 3) return;
+      if (rows.length < SUBJECTS.length) return;
       setBox({ w: s.width, h: s.height, ends: rows.map((r) => [r.left - s.left, r.top - s.top + r.height / 2]) });
     };
     measure();
@@ -106,7 +106,7 @@ export function PrismPicture() {
           size={{ w, h: 210 }}
           prism={{ x: w * 0.42, y: 112, h: 118 }}
           from={[0, 176]}
-          ends={[[w, 42], [w, 104], [w, 172]]}
+          ends={[[w, 26], [w, 78], [w, 132], [w, 188]]}
         />
       )}
     </div>

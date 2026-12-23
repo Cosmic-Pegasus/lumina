@@ -31,7 +31,7 @@ html:has(.lm) { color-scheme: dark; }
 .hm-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
 .hm-lead .hm-last { margin-top: 14px; font-size: 15px; color: var(--soft); max-width: 26em; }
 .hm-last strong { color: var(--ink); font-weight: 600; }
-.hm-subjects { display: grid; grid-template-rows: repeat(3, 1fr); padding: 34px 0 44px !important; }
+.hm-subjects { display: grid; grid-template-rows: repeat(4, 1fr); padding: 34px 0 44px !important; }
 .hm-subjects li { display: grid; align-items: center; }
 .hm-subjects a { position: relative; display: block; padding: 18px 0 18px 26px; }
 .hm-subjects a::before { content: ''; position: absolute; left: 0; top: 14px; bottom: 14px; width: 3px; border-radius: 3px; background: var(--subject); transition: top 240ms cubic-bezier(0.22, 1, 0.36, 1), bottom 240ms cubic-bezier(0.22, 1, 0.36, 1); }

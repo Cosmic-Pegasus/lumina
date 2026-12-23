@@ -2,6 +2,7 @@
 [data-subject='english'] { --subject: #e3a850; }
 [data-subject='physics'] { --subject: #8fcf9d; }
 [data-subject='chemistry'] { --subject: #6bb8e0; }
+[data-subject='mathematics'] { --subject: #ff8fab; }
 
 .nv { position: fixed; inset: 0 0 auto; z-index: 90; color: #ece7dd; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; }
 .nv::before { content: ''; position: absolute; inset: 0; z-index: -1; background: rgba(19, 18, 16, 0.86); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid #2a2620; opacity: 0; transition: opacity 200ms ease; }

@@ -16,7 +16,7 @@ export function Tex({ children, display = false }) {
 }
 
 /** Shrinks a formula just enough to fit its column, so nobody scrolls sideways to read an answer. */
-function Fit({ as: Tag = 'div', className, least = 0.7, children }) {
+export function Fit({ as: Tag = 'div', className, least = 0.7, children }) {
   const ref = useRef(null);
   useLayoutEffect(() => {
     const el = ref.current;
@@ -25,7 +25,11 @@ function Fit({ as: Tag = 'div', className, least = 0.7, children }) {
       if (el.clientWidth === width) return;
       width = el.clientWidth;
       el.style.fontSize = '';
-      if (width && el.scrollWidth > width + 1) el.style.fontSize = `${Math.max(least, (width / el.scrollWidth) * 0.985)}em`;
+      // brackets and roots do not shrink evenly, so measure again after each step
+      for (let k = 1, i = 0; i < 4 && width && k > least && el.scrollWidth > el.clientWidth + 1; i += 1) {
+        k = Math.max(least, k * (el.clientWidth / el.scrollWidth) * 0.985);
+        el.style.fontSize = `${k}em`;
+      }
     };
     fit();
     const ro = new ResizeObserver(fit);
@@ -89,7 +93,7 @@ export function T({ children }) {
   return <Segs list={segments(children)} />;
 }
 
-function EqRows({ rows }) {
+export function EqRows({ rows }) {
   return (
     <div className="ch-eqs">
       {rows.map((r, i) => (

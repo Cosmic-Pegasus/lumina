@@ -3,6 +3,7 @@ import { chapterFileMap } from '../utils/contentLoader';
 import { ALL_WRITING_UNITS } from '../components/WritingV2/writingV2Utils';
 import { loadPhysicsProgress } from '../components/PhysicsV2/calm/physicsCalmPath';
 import { loadProgress as loadChemistryProgress } from '../components/ChemistryV3/chemPath';
+import { loadProgress as loadMathsProgress } from '../components/MathsV3/mathPath';
 
 /**
  * Chapters that open in the guided three-level path.
@@ -11,6 +12,7 @@ import { loadProgress as loadChemistryProgress } from '../components/ChemistryV3
 export const GUIDED = {
   physics: ['electric-charges'],
   chemistry: ['solutions', 'd-and-f-block', 'haloalkanes'],
+  mathematics: ['integrals'],
 };
 
 const count = (id) => (chapters[id] || []).length;
@@ -32,7 +34,7 @@ const rest = (subject) => {
   return `${guided === 1 ? chapterName(subject, GUIDED[subject][0]) : `${guided} chapters`} guided, notes for ${count(subject) - guided} more`;
 };
 
-/** The three subjects that are ready, in the order a prism spreads them: least bent first. */
+/** The four subjects that are ready, in the order a prism spreads them: least bent first. */
 export const LIVE_SUBJECTS = [
   {
     id: 'english',
@@ -75,16 +77,29 @@ export const LIVE_SUBJECTS = [
       { label: 'All chapters', note: `${count('chemistry')}, physical to organic`, to: '/subjects/chemistry/chapters' },
     ],
   },
+  {
+    id: 'mathematics',
+    name: 'Mathematics',
+    code: 'Mathematics, 041',
+    to: '/subjects/mathematics/chapters',
+    match: '/subjects/mathematics',
+    short: rest('mathematics'),
+    about: 'Graphs that move while you watch, one method at a time, and full answers written line by line with the marks beside them.',
+    links: [
+      ...guidedLinks('mathematics'),
+      { label: 'All chapters', note: `${count('mathematics')} in the syllabus list`, to: '/subjects/mathematics/chapters' },
+    ],
+  },
 ];
 
 export const NEXT_SUBJECTS = [
-  { id: 'mathematics', name: 'Mathematics' },
   { id: 'physical-education', name: 'Physical Education' },
 ];
 
 /** Steps finished in a guided chapter, read from what the study screens save. */
 export function stepsDone(subject, id) {
   if (subject === 'physics') return loadPhysicsProgress(id).completedIds.length;
+  if (subject === 'mathematics') return loadMathsProgress(id).done.length;
   if (subject === 'chemistry') return loadChemistryProgress(id).done.length;
   return 0;
 }
@@ -105,12 +120,12 @@ export function groupChapters(subject, list) {
 /** Everything the search box can open. */
 export const SEARCH_INDEX = [
   ...LIVE_SUBJECTS.map((s) => ({ id: s.id, subject: s.id, title: s.name, note: s.short, to: s.to })),
-  ...['physics', 'chemistry'].flatMap((subject) =>
+  ...['physics', 'chemistry', 'mathematics'].flatMap((subject) =>
     chapters[subject].map((c) => ({
       id: `${subject}-${c.id}`,
       subject,
       title: c.name,
-      note: `${subject === 'physics' ? 'Physics' : 'Chemistry'}, ${isGuided(subject, c.id) ? 'guided path' : 'notes'}`,
+      note: `${LIVE_SUBJECTS.find((s) => s.id === subject).name}, ${isGuided(subject, c.id) ? 'guided path' : 'notes'}`,
       to: chapterPath(subject, c.id),
       first: isGuided(subject, c.id),
     }))

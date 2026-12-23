@@ -74,9 +74,10 @@ export default function Navbar() {
             <svg viewBox="0 0 28 24" width="26" height="22" aria-hidden="true">
               <path d="M1 15.5 9.6 12" className="nv-ray" />
               <path d="M14 2.5 23 20H5Z" className="nv-prism" />
-              <path d="M18.4 11 27 7.6" data-subject="english" />
-              <path d="M18.9 12.4 27 12.8" data-subject="physics" />
-              <path d="M19.5 14 27 18" data-subject="chemistry" />
+              <path d="M18 10 27 5.8" data-subject="english" />
+              <path d="M18.6 11.4 27 10" data-subject="physics" />
+              <path d="M19.2 12.9 27 14.2" data-subject="chemistry" />
+              <path d="M19.9 14.4 27 18.6" data-subject="mathematics" />
             </svg>
             Lumina
           </Link>
