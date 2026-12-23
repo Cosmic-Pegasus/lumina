@@ -4,6 +4,7 @@ import {
   Answer, BoardExample, BoardLine, Bullets, Disclosure, Eq, FormulaLinks, Label, Note, Prose, Question, Reaction, Reveal, SymbolTable, T, Working, WrongRight,
 } from './ChemBits';
 import ChemGraph from './ChemGraph';
+import { WarmRules } from './warmup';
 import { PictureFold, Visual, WhenSays, drawable, nth } from './ChemVisual';
 import { isEquation, splitAnswer, tally } from './chemInorganic';
 import { sourceLabel, splitAssertion, splitMcq, splitNamed } from './chemText';
@@ -103,20 +104,6 @@ const NO_UNIT = /^(?:count|shell|charge|electrons|shell number|electron count)$/
 const symbols = (rows = []) => rows.map((r) => (NO_UNIT.test(r.unit || '') ? { ...r, unit: '' } : r));
 const upper = (s) => s.replace(/^[a-z]/, (c) => c.toUpperCase());
 
-const Named = ({ items }) => (
-  <div className="ch-rules">
-    {items.map((raw, i) => {
-      const { name, text } = splitNamed(raw);
-      return (
-        <div key={i}>
-          {name && <h3><T>{name}</T></h3>}
-          <Prose text={text} />
-        </div>
-      );
-    })}
-  </div>
-);
-
 /** The question alone; its answer waits behind the reveal. */
 export function Ask({ text }) {
   const mcq = splitMcq(text);
@@ -144,9 +131,9 @@ export function Ask({ text }) {
 
 export const INORGANIC_BUILD = {
   cheatstrip: (p) => [
-    { label: 'Electrons and ions', node: <Named items={p.electron_and_ion_rules} /> },
-    { label: 'Numbers to know', node: <Named items={p.quick_number_anchors} /> },
-    { label: 'Medium, colour and oxides', node: <Named items={p.exam_medium_and_naming_triggers} /> },
+    { label: 'Electrons and ions', node: <WarmRules items={p.electron_and_ion_rules} branch="inorganic" split={splitNamed} /> },
+    { label: 'Numbers to know', node: <WarmRules items={p.quick_number_anchors} branch="inorganic" split={splitNamed} /> },
+    { label: 'Medium, colour and oxides', node: <WarmRules items={p.exam_medium_and_naming_triggers} branch="inorganic" split={splitNamed} /> },
   ],
 
   meanings: (list, ctx) =>

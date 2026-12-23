@@ -9,6 +9,7 @@ import { MechanismPlayer, MechanismStill, Resonance } from './organic/Mechanism'
 import { Mol, MolRow, Reaction, drawingsOf, nameOf, useChapter } from './organic/Molecule';
 import { EliminationState, EnergyCurves, Ladder, TwoFaces, Umbrella, UmbrellaStill, WhichHydrogen } from './organic/Pictures';
 import { SCENES } from './organic/Scenes';
+import { WarmRules } from './warmup';
 
 /* ── Pieces only this branch needs ────────────────────────────────────── */
 
@@ -16,20 +17,6 @@ const short = (list) => (list || []).map(shortId);
 const upper = (s) => String(s || '').replace(LEAD, (c) => c.toUpperCase());
 
 const Reactions = ({ list = [] }) => (list.length ? <div className="om-rxs">{list.map((r, i) => <Reaction key={i} {...r} />)}</div> : null);
-
-const Named = ({ items = [] }) => (
-  <div className="ch-rules">
-    {items.map((raw, i) => {
-      const { name, text } = named(raw);
-      return (
-        <div key={i}>
-          {name && <h3><T>{name}</T></h3>}
-          <Prose text={text} />
-        </div>
-      );
-    })}
-  </div>
-);
 
 /** Several structures in order, best first or last, with a word at each end. */
 function Ranking({ id, ids }) {
@@ -145,9 +132,9 @@ const PICTURE = {
 
 export const ORGANIC_BUILD = {
   orgstrip: (p) => [
-    { label: 'Five rules', node: <Named items={p.core_rules} /> },
-    { label: 'Growing the carbon chain', node: <Named items={p.step_up_step_down_shortcuts} /> },
-    { label: 'Look before you react', node: <Named items={p.functional_group_alerts} /> },
+    { label: 'Five rules', node: <WarmRules items={p.core_rules} branch="organic" split={named} /> },
+    { label: 'Growing the carbon chain', node: <WarmRules items={p.step_up_step_down_shortcuts} branch="organic" split={named} /> },
+    { label: 'Look before you react', node: <WarmRules items={p.functional_group_alerts} branch="organic" split={named} /> },
   ],
 
   names: (list, { data }) =>

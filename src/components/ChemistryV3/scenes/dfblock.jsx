@@ -289,12 +289,12 @@ function LeakyShield({ start = 'ln' }) {
 
 /* ── VS05 · From ore to crystal, and what each one does ───────────────── */
 
-/** Bottles joined by labelled arrows. Runs down on a phone, across on a wide screen. */
+/** Bottles joined by labelled arrows. Always read left to right. */
 const Route = ({ nodes }) => (
   <ol className="df-route">
     {nodes.map((n, i) => (
       <li key={i}>
-        {n.via && <span className="df-via"><T>{n.via}</T></span>}
+        {n.via && <span className="df-via"><span><T>{n.via}</T></span></span>}
         <span className="df-node">
           <svg viewBox="0 0 44 74" width="34" aria-hidden="true">
             {n.solid ? <path className={`df-fill hue-${n.hue}`} d="M4 70 Q8 48 18 42 Q28 38 34 52 Q42 62 41 70 Z" /> : <Tube x={8} y={5} w={28} h={64} hue={n.hue} level={0.7} />}

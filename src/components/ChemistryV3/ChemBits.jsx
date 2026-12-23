@@ -16,7 +16,7 @@ export function Tex({ children, display = false }) {
 }
 
 /** Shrinks a formula just enough to fit its column, so nobody scrolls sideways to read an answer. */
-function Fit({ as: Tag = 'div', className, children }) {
+function Fit({ as: Tag = 'div', className, least = 0.7, children }) {
   const ref = useRef(null);
   useLayoutEffect(() => {
     const el = ref.current;
@@ -25,7 +25,7 @@ function Fit({ as: Tag = 'div', className, children }) {
       if (el.clientWidth === width) return;
       width = el.clientWidth;
       el.style.fontSize = '';
-      if (width && el.scrollWidth > width + 1) el.style.fontSize = `${Math.max(0.7, (width / el.scrollWidth) * 0.985)}em`;
+      if (width && el.scrollWidth > width + 1) el.style.fontSize = `${Math.max(least, (width / el.scrollWidth) * 0.985)}em`;
     };
     fit();
     const ro = new ResizeObserver(fit);
@@ -113,7 +113,34 @@ export function Eq({ latex, size = '' }) {
 
 const ARROW = /(?=\\(?:rightarrow|xrightarrow|rightleftharpoons|xrightleftharpoons))/;
 
-/** A chemical equation. Too long for one row, it turns the line at the arrow, as you would on paper. */
+/** One row while it stays readable. Only an equation far too long for the column turns the line, at its arrow. */
+function OneRow({ latex, parts }) {
+  const ref = useRef(null);
+  const [turn, setTurn] = useState(false);
+  useLayoutEffect(() => {
+    const el = ref.current;
+    const probe = el.firstChild;
+    const measure = () => setTurn(probe.offsetWidth * 0.68 > el.clientWidth);
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(el);
+    let live = true;
+    document.fonts?.ready.then(() => live && measure());
+    return () => { live = false; ro.disconnect(); };
+  }, []);
+  return (
+    <div ref={ref} className="ch-rxbox">
+      <div className="ch-eq ch-probe" aria-hidden="true"><Tex display>{latex}</Tex></div>
+      {turn ? (
+        <div className="ch-rx">{parts.map((p, k) => <Fit key={k} className="ch-eq"><Tex display>{p.trim()}</Tex></Fit>)}</div>
+      ) : (
+        <Fit key="one" className="ch-eq is-row" least={0.68}><Tex display>{latex}</Tex></Fit>
+      )}
+    </div>
+  );
+}
+
+/** A chemical equation, read left to right. */
 export function Reaction({ latex, hero = false }) {
   if (!latex) return null;
   return (
@@ -122,11 +149,7 @@ export function Reaction({ latex, hero = false }) {
         {displayRows(latex).map((r, i) => {
           const parts = r.type === 'eq' ? r.latex.split(ARROW) : [];
           if (parts.length < 2 || printedLength(r.latex) < 22) return <EqRows key={i} rows={[r]} />;
-          return (
-            <div key={i} className="ch-rx">
-              {parts.map((p, k) => <Fit key={k} className="ch-eq"><Tex display>{p.trim()}</Tex></Fit>)}
-            </div>
-          );
+          return <OneRow key={i} latex={r.latex} parts={parts} />;
         })}
       </div>
     </div>

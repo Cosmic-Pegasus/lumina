@@ -87,18 +87,54 @@ export function Drawing({ d, box = d.box, scale = 1.12, label, children, classNa
 
 export const nameOf = (data, id) => data.mols[id]?.name || drawingsOf(data.chapterId).molecules[id]?.name || '';
 
-/** A molecule by its id. `caption`: "both", "name", "none". */
-export function Mol({ id, caption = 'name', scale, times }) {
+/**
+ * An open chain set close, "CH₃CH₂CH₂–Br", for columns too narrow for every bond.
+ * Groups standing above or below the chain move with their carbon. Null when nothing would change.
+ */
+function setClose(d) {
+  if (d.atoms.length < 3 || d.atoms.some((a) => !a.t) || d.bonds.some((b) => b.c || b.s)) return null;
+  const rows = {};
+  d.atoms.forEach((a, i) => (rows[a.y] ??= []).push(i));
+  const row = Object.values(rows).sort((a, b) => b.length - a.length)[0].sort((i, j) => d.atoms[i].x - d.atoms[j].x);
+  const parents = d.atoms.map((a, i) => (row.includes(i) ? i : row.find((k) => d.atoms[k].x === a.x && d.bonds.some((b) => (b.a === k && b.b === i) || (b.a === i && b.b === k)))));
+  if (parents.includes(undefined)) return null;
+  const atoms = d.atoms.map((a) => ({ ...a }));
+  const merged = new Set();
+  let end = null;
+  row.forEach((i, k) => {
+    const a = atoms[i];
+    if (k) {
+      const h = row[k - 1];
+      const bond = d.bonds.find((b) => (b.a === h && b.b === i) || (b.a === i && b.b === h));
+      const joined = bond?.o === 1 && a.el === 'C' && atoms[h].el === 'C';
+      if (joined) merged.add(bond);
+      a.x = end + (joined ? 0.5 : 22) + reach(a).l;
+    }
+    end = a.x + reach(a).r + (a.q ? 12 : 0);
+  });
+  if (!merged.size) return null;
+  atoms.forEach((a, i) => { a.x = atoms[parents[i]].x; });
+  const left = Math.min(...atoms.map((a) => a.x - reach(a).l));
+  const right = Math.max(end, ...atoms.map((a) => a.x + reach(a).r));
+  return { atoms, bonds: d.bonds.filter((b) => !merged.has(b)), box: [left, d.box[1], right, d.box[3]] };
+}
+
+const widthOf = (d) => (d ? d.box[2] - d.box[0] + 14 : 0);
+
+/** A molecule by its id. `caption`: "both", "name", "none". `folds`: may be set close on a phone. */
+export function Mol({ id, caption = 'name', scale, times, folds }) {
   const data = useChapter();
   const d = drawingsOf(data.chapterId).molecules[id];
   if (!d) return null;
   const m = data.mols[id];
   const name = nameOf(data, id);
+  const close = folds && setClose(d);
   return (
     <figure className="om-mol">
-      <div className="om-draw">
+      <div className={`om-draw ${close ? 'has-close' : ''}`}>
         {times && <span className="om-times">{times}</span>}
         <Drawing d={d} scale={scale} label={name} />
+        {close && <Drawing d={close} scale={scale} label={name} className="is-close" />}
       </div>
       {caption !== 'none' && (
         <figcaption>
@@ -122,26 +158,34 @@ export function MolRow({ ids = [], label, caption = 'both', limit = 4 }) {
   );
 }
 
-/** Starting materials → products, with the reagent over the arrow and the condition under it. */
-export function Reaction({ from, to, times, reagents, conditions, reverse, children }) {
-  const { molecules } = drawingsOf(useChapter().chapterId);
-  // long chains would shrink side by side, so they run down the page instead
-  const width = [...from, ...to].reduce((sum, id) => sum + (molecules[id] ? molecules[id].box[2] - molecules[id].box[0] : 0), 0);
+/** Starting materials → products, always left to right, with the reagent over the arrow and the condition under it. */
+export function Reaction({ from, to, times, reagents, conditions, children }) {
+  const data = useChapter();
+  const { molecules } = drawingsOf(data.chapterId);
+  // both sides share one scale, so each gets room for its widest molecule, or the longest word of its name
+  const word = (id) => Math.max(0, ...nameOf(data, id).split(/[\s-]/).map((w) => w.length)) * 7;
+  const room = (ids, close) => Math.round(Math.max(84, ...ids.map((id) => Math.max(close ? word(id) : 0, widthOf((close && molecules[id] && setClose(molecules[id])) || molecules[id]))))) + (times && ids === from ? 18 : 0);
+  const [L, R, l, r] = [room(from), room(to), room(from, true), room(to, true)];
+  const cols = {
+    '--wide': `minmax(0, ${Math.max(L, 150)}fr) minmax(120px, 150fr) minmax(0, ${Math.max(R, 150)}fr)`,
+    '--close': `minmax(0, ${l}fr) 72px minmax(0, ${r}fr)`,
+    '--least': `${Math.round((l + r) * 0.58 + 84)}px`,
+  };
   const side = (ids, n) => (
     <div className="om-side">
       {ids.map((id, i) => (
         <React.Fragment key={id}>
           {i > 0 && <span className="om-plus" aria-hidden="true">+</span>}
-          <Mol id={id} times={n} />
+          <Mol id={id} times={n} folds />
         </React.Fragment>
       ))}
     </div>
   );
   return (
-    <div className={`om-rx ${width > 440 ? 'is-tall' : ''}`}>
-      <div className="om-rx-in">
+    <div className="om-rx">
+      <div className="om-rx-in" style={cols}>
         {side(from, times)}
-        <Arrow reagents={reagents} conditions={conditions} reverse={reverse} />
+        <Arrow reagents={reagents} conditions={conditions} />
         {children || side(to)}
       </div>
     </div>

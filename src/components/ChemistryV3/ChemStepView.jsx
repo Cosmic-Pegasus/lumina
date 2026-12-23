@@ -3,6 +3,7 @@ import { StepTransition, CalmStepHeader, BeatList, CalmActionBar, useBeatReveal 
 import {
   Answer, BoardExample, BoardLine, Bullets, Disclosure, Eq, FormulaLinks, Label, Marks, Note, Prose, Question, Reveal, SymbolTable, T, Tex, Working, WrongRight,
 } from './ChemBits';
+import { WarmPicture, WarmRules } from './warmup';
 import ChemGraph from './ChemGraph';
 import ChemScene from './scenes';
 import { INORGANIC_BUILD } from './ChemInorganicSteps';
@@ -16,6 +17,7 @@ import { resolveRecap } from './chemPath';
 const BUILD = {
   strip(p) {
     const beats = [];
+    const lastR = (p.constants || []).map((c) => /^R /.test(c.symbol)).lastIndexOf(true);
     if (p.constants?.length)
       beats.push({
         label: 'Constants to know by heart',
@@ -24,7 +26,8 @@ const BUILD = {
             {p.constants.map((c, i) => {
               const many = (c.value.match(/=/g) || []).length > 1 && !/\(=/.test(c.value);
               return (
-                <div key={i} className={many ? 'is-wide' : ''}>
+                <React.Fragment key={i}>
+                <div className={many ? 'is-wide' : ''}>
                   <Label>{c.symbol.replace(/^R \((?:SI \/ )?(.+)\)$/, 'R, when pressure is in $1').replace('Water Anchors', 'Water, when nothing is given')}</Label>
                   {many ? (
                     <ul className="ch-values">{c.value.split(/,\s+/).map((v) => <li key={v}><T>{v}</T></li>)}</ul>
@@ -32,27 +35,17 @@ const BUILD = {
                     <p className="ch-constant">{c.value}</p>
                   )}
                   <Prose text={c.when_to_use} className="is-soft" />
+                  {many && <WarmPicture branch="physical" raw={c.symbol} />}
                 </div>
+                {i === lastR && <WarmPicture branch="physical" raw="R (atm)" />}
+                </React.Fragment>
               );
             })}
           </div>
         ),
       });
-    const named = (items) => (
-      <div className="ch-rules">
-        {items.map((raw, i) => {
-          const { name, text } = splitNamed(raw);
-          return (
-            <div key={i}>
-              {name && <h3><T>{name}</T></h3>}
-              <Prose text={text} />
-            </div>
-          );
-        })}
-      </div>
-    );
-    if (p.unit_and_molar_mass_triggers?.length) beats.push({ label: 'Unit habits that save marks', node: named(p.unit_and_molar_mass_triggers) });
-    if (p.log_and_math_shortcuts?.length) beats.push({ label: 'Quicker arithmetic', node: named(p.log_and_math_shortcuts) });
+    if (p.unit_and_molar_mass_triggers?.length) beats.push({ label: 'Unit habits that save marks', node: <WarmRules items={p.unit_and_molar_mass_triggers} branch="physical" split={splitNamed} /> });
+    if (p.log_and_math_shortcuts?.length) beats.push({ label: 'Quicker arithmetic', node: <WarmRules items={p.log_and_math_shortcuts} branch="physical" split={splitNamed} /> });
     return beats;
   },
 
