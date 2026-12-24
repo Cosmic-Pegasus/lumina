@@ -2,17 +2,17 @@
    straight on the page, and the four colours inside it mean the same thing everywhere:
    amber = field, green = force, rose = positive, blue = negative. */
 .gd[data-subject='physics'] {
-  --lumina-svg-bg: var(--g);
-  --lumina-svg-ink: var(--ink);
-  --lumina-svg-muted: var(--soft);
-  --lumina-svg-guide: var(--soft);
-  --lumina-svg-border: color-mix(in srgb, var(--ink) 26%, var(--g));
-  --lumina-svg-metal: color-mix(in srgb, var(--ink) 14%, var(--g));
-  --lumina-svg-force: var(--line);
-  --lumina-svg-field: #f5c264;
-  --lumina-svg-gauss: #f5c264;
-  --lumina-svg-pos: #ff9f9a;
-  --lumina-svg-neg: #8cc8ff;
+  --vesper-svg-bg: var(--g);
+  --vesper-svg-ink: var(--ink);
+  --vesper-svg-muted: var(--soft);
+  --vesper-svg-guide: var(--soft);
+  --vesper-svg-border: color-mix(in srgb, var(--ink) 26%, var(--g));
+  --vesper-svg-metal: color-mix(in srgb, var(--ink) 14%, var(--g));
+  --vesper-svg-force: var(--line);
+  --vesper-svg-field: #f5c264;
+  --vesper-svg-gauss: #f5c264;
+  --vesper-svg-pos: #ff9f9a;
+  --vesper-svg-neg: #8cc8ff;
   --accent: var(--line);
   --muted: var(--soft);
   --faint: var(--soft);
@@ -24,15 +24,15 @@
   --font-mono: 'Archivo', sans-serif;
 }
 .gd[data-subject='physics'].is-paper {
-  --lumina-svg-field: #8a5000;
-  --lumina-svg-gauss: #8a5000;
-  --lumina-svg-pos: #b3283a;
-  --lumina-svg-neg: #1b5c9e;
+  --vesper-svg-field: #8a5000;
+  --vesper-svg-gauss: #8a5000;
+  --vesper-svg-pos: #b3283a;
+  --vesper-svg-neg: #1b5c9e;
 }
-.gd [style*='#d9777f'], .gd [style*='rgb(217, 119, 127)'] { color: var(--lumina-svg-pos) !important; }
-.gd [style*='#6b9ec9'], .gd [style*='rgb(107, 158, 201)'] { color: var(--lumina-svg-neg) !important; }
-.gd [style*='#d6a65c'], .gd [style*='rgb(214, 166, 92)'] { color: var(--lumina-svg-field) !important; }
-.gd [style*='#5ec293'], .gd [style*='rgb(94, 194, 147)'] { color: var(--lumina-svg-force) !important; }
+.gd [style*='#d9777f'], .gd [style*='rgb(217, 119, 127)'] { color: var(--vesper-svg-pos) !important; }
+.gd [style*='#6b9ec9'], .gd [style*='rgb(107, 158, 201)'] { color: var(--vesper-svg-neg) !important; }
+.gd [style*='#d6a65c'], .gd [style*='rgb(214, 166, 92)'] { color: var(--vesper-svg-field) !important; }
+.gd [style*='#5ec293'], .gd [style*='rgb(94, 194, 147)'] { color: var(--vesper-svg-force) !important; }
 
 /* ── Words with maths in them ── */
 /* a formula moves to the next line whole, and only breaks when it is wider than the line */
@@ -108,7 +108,7 @@
 .pl-move.is-slow { transition-duration: 900ms; }
 .pl-tint { transition: fill 700ms ease, stroke 700ms ease, fill-opacity 700ms ease; }
 .pl-in { animation: gd-show 500ms ease both; }
-.gd .lumina-physics-svg { max-width: none; border: 0; border-radius: 0; }
+.gd .vesper-physics-svg { max-width: none; border: 0; border-radius: 0; }
 .gd .pd-caption, .gd .pd-notes { padding: 10px 0 0; border: 0; font-size: 16px; line-height: 1.5; color: var(--soft); }
 .gd .pd-next { border: 0; }
 .gd .pv2-graph-wrap { padding: 0; border: 0; border-radius: 0; background: none; }

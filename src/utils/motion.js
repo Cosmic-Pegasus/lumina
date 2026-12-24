@@ -17,7 +17,7 @@ function read() {
   }
 }
 let choice = read();
-const show = () => document.documentElement.toggleAttribute('data-still', choice === 'off');
+const show = () => import.meta.env.SSR || document.documentElement.toggleAttribute('data-still', choice === 'off');
 show();
 
 /** True when the student has turned the animations off. */
@@ -38,7 +38,7 @@ const watch = (tell) => {
   listeners.add(tell);
   return () => listeners.delete(tell);
 };
-export const useCalm = () => useSyncExternalStore(watch, isCalm);
+export const useCalm = () => useSyncExternalStore(watch, isCalm, isCalm);
 const unasked = () => choice === null && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 /** True while a student whose device asks for less motion has not said what they want here. */
-export const useUnasked = () => useSyncExternalStore(watch, unasked);
+export const useUnasked = () => useSyncExternalStore(watch, unasked, () => false);

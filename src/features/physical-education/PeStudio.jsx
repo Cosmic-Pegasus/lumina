@@ -135,6 +135,7 @@ export default function PeStudio({ content, chapterId, papers }) {
         {...frame}
         about="Class 12 physical education"
         drawing={chapterId}
+        notes={{ subject: 'physical-education', id: chapterId, path: `/subjects/physical-education/chapters/${chapterId}/notes`, content }}
         heading="Three levels, each building on the last"
         onSelect={(id) => openTier(id)}
         levels={TIERS.map((id, i) => {

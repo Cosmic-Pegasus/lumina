@@ -21,9 +21,6 @@ export default function CreatorPage() {
   const why = useRef(null);
   usePageColour(page, [mode]);
 
-  useEffect(() => {
-    document.title = 'Bharat Singh Rajawat, creator of Lumina';
-  }, []);
 
   // his words light up as they are read
   useEffect(() => {
@@ -51,7 +48,7 @@ export default function CreatorPage() {
           <div className="wr">
             <div className="cr-words">
               <h1>{['Bharat', 'Singh', 'Rajawat'].map((w, i) => <span key={w} style={{ '--i': i }}>{w} </span>)}</h1>
-              <p className="cr-role">Creator of Lumina</p>
+              <p className="cr-role">Creator of Vesper</p>
             </div>
             <Portrait slotRef={slot} open={open} onToggle={toggle} mode={mode} />
           </div>
@@ -68,7 +65,7 @@ export default function CreatorPage() {
           <section className="cr-better">
             <div>
               <h2>What could be made better?</h2>
-              <p>I want you to use Lumina and tell me what to improve. If you have a suggestion, write it on this page.</p>
+              <p>I want you to use Vesper and tell me what to improve. If you have a suggestion, write it on this page.</p>
             </div>
             <Suggest href={INSTAGRAM} ready={arrived} />
           </section>

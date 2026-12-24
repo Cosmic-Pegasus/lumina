@@ -11,7 +11,7 @@ const COPY = {
 };
 
 /** The first page of a chapter: what it is about, and where to begin. */
-export default function ChapterStart({ data, drawing, practiceUrl, completedSteps, onSelectTier, onOpenRecap }) {
+export default function ChapterStart({ data, content, drawing, practiceUrl, completedSteps, onSelectTier, onOpenRecap }) {
   const { meta, level1 } = data;
   const levels = Object.keys(COPY).map((id) => {
     const { levelNum } = TIER_PROFILES[id];
@@ -30,6 +30,7 @@ export default function ChapterStart({ data, drawing, practiceUrl, completedStep
       title={meta.chapter_title}
       about={meta.author_or_poet}
       drawing={drawing}
+      notes={{ subject: 'english', id: drawing, path: `/subjects/english/chapters/${drawing}/notes`, content }}
       backTo="/subjects/english/dashboard"
       backLabel={meta.book || 'English'}
       heading="Three levels, each building on the last"

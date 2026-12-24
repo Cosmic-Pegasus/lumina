@@ -8,15 +8,15 @@ import { useCalm } from '../../../utils/motion';
 import { Fit, Tex } from '../../chemistry/ChemBits';
 
 export const C = {
-  field: 'var(--lumina-svg-field)',
-  force: 'var(--lumina-svg-force)',
-  pos: 'var(--lumina-svg-pos)',
-  neg: 'var(--lumina-svg-neg)',
-  ink: 'var(--lumina-svg-ink)',
-  soft: 'var(--lumina-svg-muted)',
-  line: 'var(--lumina-svg-border)',
-  metal: 'var(--lumina-svg-metal)',
-  bg: 'var(--lumina-svg-bg)',
+  field: 'var(--vesper-svg-field)',
+  force: 'var(--vesper-svg-force)',
+  pos: 'var(--vesper-svg-pos)',
+  neg: 'var(--vesper-svg-neg)',
+  ink: 'var(--vesper-svg-ink)',
+  soft: 'var(--vesper-svg-muted)',
+  line: 'var(--vesper-svg-border)',
+  metal: 'var(--vesper-svg-metal)',
+  bg: 'var(--vesper-svg-bg)',
 };
 
 /** \pos{} \neg{} \fld{} \frc{} in the data become inline colours; pages.css swaps in the theme's shade. */

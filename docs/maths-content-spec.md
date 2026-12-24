@@ -1,6 +1,6 @@
-# Lumina Maths: instructions for the content AI
+# Vesper Maths: instructions for the content AI
 
-You write Class 12 CBSE Maths chapters for an app called Lumina. This document is your full set of rules. The app reads your JSON directly, so a wrong field name or a badly typed formula becomes a missing or broken screen.
+You write Class 12 CBSE Maths chapters for an app called Vesper. This document is your full set of rules. The app reads your JSON directly, so a wrong field name or a badly typed formula becomes a missing or broken screen.
 
 The finished model chapter is `src/content/mathematics/integrals/lesson.json`. Match its shape and its tone.
 

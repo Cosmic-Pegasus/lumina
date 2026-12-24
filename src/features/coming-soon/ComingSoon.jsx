@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { LIVE_SUBJECTS, firstLesson } from '../../data/catalogue';
@@ -32,9 +32,6 @@ export default function ComingSoon({ subject, id, name, note, lesson }) {
   const live = LIVE_SUBJECTS.find((s) => s.id === subject);
   const first = firstLesson(subject);
   usePageColour(page, [subject, mode]);
-  useEffect(() => {
-    document.title = `${name}, coming soon, Lumina`;
-  }, [name]);
 
   return (
     <div ref={page} className="sk pg has-bar cs" data-subject={subject} data-mode={mode}>

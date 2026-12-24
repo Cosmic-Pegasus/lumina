@@ -9,7 +9,7 @@ export default function MotionNote() {
   if (!useUnasked()) return null;
   return (
     <aside className="sk mn" data-mode={mode} aria-label="Animations">
-      <p>Your device has animations turned off. Lumina teaches with them, so they play here.</p>
+      <p>Your device has animations turned off. Vesper teaches with them, so they play here.</p>
       <div>
         <button type="button" onClick={() => setMotion(true)}>Keep them on</button>
         <button type="button" onClick={() => setMotion(false)}>Turn them off</button>

@@ -5,6 +5,8 @@ import { isCalm } from '../utils/motion';
 const { abs, sin, cos, exp, max, min, PI } = Math;
 const N = 121; // points in a picture
 const n1 = (v) => v.toFixed(1);
+/** The first letter of the name. It stands on the line: the pen goes up each arm of the V and comes back the same way. */
+const V = [1.34, [[0, 0], [0.5, 0], [0.5, 0], [0.24, 1.05], [0, 2.1], [0, 2.1], [0.24, 1.05], [0.5, 0], [0.5, 0], [0.8, 1.05], [1.16, 2.1], [1.16, 2.1], [0.8, 1.05], [0.5, 0], [0.5, 0], [0.9, 0], [1.34, 0.16]]];
 const draw = (pts) => pts.map(([x, y], i) => `${i ? 'L' : 'M'}${n1(x)} ${n1(y)}`).join('');
 
 /** The same points, spaced evenly along the way, so one picture can turn into another. */
@@ -56,8 +58,8 @@ export default function NavLine({ aim, pathname }) {
       const find = box('.nv-search');
       if (!logo?.width) return;
       const line = logo.bottom - 1;
-      const high = logo.width / 7.6;
-      const got = write('Lumina', logo.left, line, logo.width, high * 0.96, 8);
+      const high = logo.width / 7;
+      const got = write([V, ...'esper'], logo.left, line, logo.width, high, 8);
       const last = got.pts[got.pts.length - 1];
       const tail = Array.from({ length: 12 }, (_, i) => [last[0] + (i + 1) * 2, line - (line - last[1]) * exp(-(i + 1) * 0.42)]);
       const name = [[-4, line], [logo.left * 0.6, line], [logo.left * 0.86, line - 0.3], ...got.pts, ...tail];

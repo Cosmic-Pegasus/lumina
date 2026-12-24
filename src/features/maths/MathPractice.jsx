@@ -19,7 +19,7 @@ const ASK = {
 const marksOf = (q) => MARKS[q.question_type] || 3;
 
 /** "$$ x $$" → "$x$", with typed line breaks made real. */
-const settle = (s) => tidy(String(s || '').replace(/\s*-{2,3}\s*\((Equation \d)\)/g, ' ($1)').replace(/\\n(?![a-z])/g, '\n').replace(/\$\$\s*([\s\S]*?)\s*\$\$/g, (_, m) => `$${m.replace(/\s*\n\s*/g, ' ')}$`))
+export const settle = (s) => tidy(String(s || '').replace(/\s*-{2,3}\s*\((Equation \d)\)/g, ' ($1)').replace(/\\n(?![a-z])/g, '\n').replace(/\$\$\s*([\s\S]*?)\s*\$\$/g, (_, m) => `$${m.replace(/\s*\n\s*/g, ' ')}$`))
   .replace(/\$[^$]+\$/g, (m) => m.replace(/([)}\w])\s*d([xtuvy])(?![a-zA-Z{])/g, '$1\\,\\allowbreak d$2'));
 
 /** Words, and any long formula inside them on a row of its own. */

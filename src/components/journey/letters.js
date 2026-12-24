@@ -89,10 +89,11 @@ const SLANT = 0.16;
 
 /**
  * Writes `word` into a space `w` wide starting at (x, y), with small letters `high` tall.
+ * A letter can also be given as its own drawing, in the shape of the ones above.
  * → { pts, ends: where in pts each letter ends, lifts: the points the pen gets to without ink, marks: [{ letter, at, d }] }
  */
 export function write(word, x, y, w, high, fine = 7) {
-  const all = [...word].map((c) => LETTERS[c] || PLAIN);
+  const all = [...word].map((c) => LETTERS[c] || (Array.isArray(c) ? c : PLAIN));
   const k = w / all.reduce((s, l) => s + l[0], 0);
   const runs = []; // what is written between two lifts of the pen
   const ends = [];

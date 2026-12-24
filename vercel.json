@@ -1,9 +1,14 @@
 {
-  "rewrites": [
-    {
-      "source": "/(.*)",
-      "destination": "/index.html"
-    }
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    { "source": "/subjects/english", "destination": "/subjects/english/dashboard", "permanent": true },
+    { "source": "/subjects/english/:old(chapters|literature|unseen|writing|reading)", "destination": "/subjects/english/dashboard", "permanent": true },
+    { "source": "/subjects/english/unseen/passage/:n", "destination": "/subjects/english/reading/passage-:n", "permanent": true },
+    { "source": "/subjects/:subject(physics|chemistry|mathematics|physical-education)", "destination": "/subjects/:subject/chapters", "permanent": true },
+    { "source": "/subjects/:subject/chapters/:chapter", "destination": "/subjects/:subject/chapters/:chapter/notes", "permanent": true }
+  ],
+  "headers": [
+    { "source": "/assets/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }] }
   ]
 }
-

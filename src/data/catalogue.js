@@ -5,9 +5,9 @@ import { hasContent } from '../utils/content';
 const ready = (subject) => chapters[subject].filter((c) => c.ready);
 const lessons = (n) => `${n} ${n === 1 ? 'lesson' : 'lessons'}`;
 
-const chapterPath = (subject, id) => (subject === 'reading' ? `/subjects/english/reading/${id}` : `/subjects/${subject}/chapters/${id}/notes`);
-const writingPath = (id) => `/subjects/english/writing/${id}`;
-const writingName = (u) => u.title.replace(/ \(.*\)/, '');
+export const chapterPath = (subject, id) => (subject === 'reading' ? `/subjects/english/reading/${id}` : `/subjects/${subject}/chapters/${id}/notes`);
+export const writingPath = (id) => `/subjects/english/writing/${id}`;
+export const writingName = (u) => u.title.replace(/ \(.*\)/, '');
 
 /** The subjects, in the order a prism spreads them: least bent first. */
 export const LIVE_SUBJECTS = [
@@ -96,6 +96,14 @@ export function syllabus(subject) {
   }
   if (subject !== 'chemistry') return [{ title: '', items: chapters[subject].map(item(subject)) }];
   return CHEM_BRANCHES.map(([branch, title]) => ({ title, items: chapters.chemistry.filter((c) => c.branch === branch).map(item('chemistry')) }));
+}
+
+export const chapterOf = (subject, id) => chapters[subject]?.find((c) => c.id === id);
+
+/** The next written lesson after the one at `path`, going round to the first again: { name, to }. */
+export function nextTo(path) {
+  const list = syllabus(subjectOf(path)).flatMap((g) => g.items).filter((c) => c.ready);
+  return list.length > 1 ? list[(list.findIndex((c) => c.to === path) + 1) % list.length] : null;
 }
 
 /** The first lesson of a subject that is written. */

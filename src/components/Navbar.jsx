@@ -10,7 +10,7 @@ import './Navbar.css';
 
 // Study, practice and test screens bring their own header, so the site bar steps aside there
 const OWN_HEADER = [
-  /^\/subjects\/[^/]+\/chapters\/[^/]+/,
+  /^\/subjects\/[^/]+\/chapters\/[^/]+(?!.*\/questions$)/,
   /^\/subjects\/english\/writing\/[^/]+/,
 ];
 
@@ -89,7 +89,7 @@ export default function Navbar({ pathname }) {
       >
         <NavLine aim={away ? null : over || here} pathname={pathname} />
         <div className="nv-bar">
-          <Link to="/" className="nv-logo" aria-label="Lumina home" />
+          <Link to="/" className="nv-logo" aria-label="Vesper home" />
 
           <nav className="nv-links" aria-label="Subjects" onPointerLeave={() => setOver(null)}>
             {LIVE_SUBJECTS.map((s) => (

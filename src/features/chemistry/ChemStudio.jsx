@@ -139,6 +139,7 @@ export default function ChemStudio({ content, chapterId, papers }) {
         title={title.replace('f-Block', 'f\u2011Block')}
         about={marks ? `Class 12 chemistry, ${marks} marks in the board paper` : 'Class 12 chemistry'}
         drawing={chapterId}
+        notes={{ subject: 'chemistry', id: chapterId, path: `/subjects/chemistry/chapters/${chapterId}/notes`, content }}
         heading="Three levels, each building on the last"
         onSelect={(id) => openTier(id)}
         levels={TIERS.map((id, i) => {

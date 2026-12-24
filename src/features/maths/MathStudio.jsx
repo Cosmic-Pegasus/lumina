@@ -129,6 +129,7 @@ export default function MathStudio({ content, chapterId, papers }) {
         {...frame}
         about={unit ? `Class 12 maths, from the unit that carries ${unit} of your 80 marks` : 'Class 12 maths'}
         drawing={chapterId}
+        notes={{ subject: 'mathematics', id: chapterId, path: `/subjects/mathematics/chapters/${chapterId}/notes`, content }}
         heading="Three levels, each building on the last"
         onSelect={(id) => openTier(id)}
         levels={TIERS.map((id, i) => {

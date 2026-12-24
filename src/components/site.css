@@ -267,3 +267,12 @@
 .mn button { min-height: 44px; padding: 0; border: 0; background: none; color: inherit; font: inherit; font-weight: 650; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1.5px; cursor: pointer; }
 .mn :focus-visible { outline: 2px solid currentColor; outline-offset: 2px; border-radius: 4px; }
 @media (max-width: 819px) { .mn { left: 12px; right: 12px; bottom: calc(78px + env(safe-area-inset-bottom)); max-width: none; } }
+
+/* The question pages of a subject */
+.ch-asked { padding-top: 72px; }
+.ch-asked h2 { font-size: 25px; }
+.ch-asked p { margin-top: 8px; color: var(--soft); }
+.ch-asked ul { columns: 3 260px; column-gap: 48px; margin-top: 18px; }
+.ch-asked li { break-inside: avoid; }
+.ch-asked li a { display: flex; align-items: center; min-height: 48px; font-size: 17px; font-weight: 560; box-shadow: inset 0 -1px var(--rule); }
+.ch-asked li a:hover { box-shadow: inset 0 -2px var(--line); }

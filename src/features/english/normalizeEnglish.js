@@ -1,5 +1,5 @@
 /**
- * Normalizes Lumina English Schema 3.0, 3.1 & 3.2 (prose + poetry) batch arrays
+ * Normalizes Vesper English Schema 3.0, 3.1 & 3.2 (prose + poetry) batch arrays
  * into a unified, indexed study model with scene/stanza/craft maps and Quick Jump index.
  */
 

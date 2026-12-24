@@ -36,7 +36,7 @@ function writing(w, h) {
       const [a, b, to, up] = extra;
       const [px, py] = put([a, b]);
       const end = to ? put([to, up]) : [px + 0.6, py - 0.4];
-      marks.push({ at: pts.length - 1, d: `M${px.toFixed(1)} ${py.toFixed(1)}L${end[0].toFixed(1)} ${end[1].toFixed(1)}` });
+      marks.push({ x: px, d: `M${px.toFixed(1)} ${py.toFixed(1)}L${end[0].toFixed(1)} ${end[1].toFixed(1)}` });
     }
     x += wide * kx;
   });
@@ -74,7 +74,7 @@ const WORLDS = {
         out.push([s * (i + 0.25), up]);
         if (i % 3 === 1) {
           out.push([s * (i + 0.25), h * 0.42], [s * (i + 0.25), up]);
-          mark(s * (i + 0.25), h * 0.42, h * 0.055, out.length - 1);
+          mark(s * (i + 0.25), h * 0.42, h * 0.055);
         }
         out.push([s * (i + 0.75), -up]);
         if (i % 3 === 2) out.push([s * (i + 0.75), -h * 0.4], [s * (i + 0.75), -up]);
@@ -144,7 +144,7 @@ export function runner(phase, h) {
   return path.map(([x, y]) => [x * h, (y - floor) * h]);
 }
 
-/** A list of points cut into equal lengths. `where` tells which piece each old point fell in, and how far along. */
+/** A list of points cut into equal lengths. */
 function cut(pts, n) {
   const far = [0];
   for (let i = 1; i < pts.length; i += 1) far.push(far[i - 1] + hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]));
@@ -162,20 +162,20 @@ function cut(pts, n) {
     }
     pieces[k].push(pts[i]);
   }
-  return { pieces, where: (i) => far[i] / each };
+  return pieces;
 }
 
 /**
  * The whole line. starts: the steps where the parts of the chapter begin.
- * → { steps: [points of each step], marks: [{ at: step and share, d }], signs: [{ x, y, r }], signOf: which sign each part has, axis, w, h }
+ * → { steps: [points of each step], marks: [{ x, d }], signs: [{ x, y, r }], signOf: which sign each part has, axis, w, h }
  */
 export function drawLine(subject, n, w, h, starts = [0]) {
   const world = WORLDS[subject];
   if (!world) {
     const { pts, marks } = writing(w, h);
-    const { pieces, where } = cut(pts, n);
+    const pieces = cut(pts, n);
     const from = starts.map((s) => ({ x: (w * s) / n, y: h * 0.5, r: h * 0.4 }));
-    return { steps: pieces, marks: marks.map((m) => ({ ...m, at: where(m.at) })), signs: from, signOf: starts.map((_, i) => i), axis: h - 6, w, h };
+    return { steps: pieces, marks, signs: from, signOf: starts.map((_, i) => i), axis: h - 6, w, h };
   }
   const tall = h - 5;
   const axis = h - 2.5 - tall * world.axis;
@@ -200,32 +200,56 @@ export function drawLine(subject, n, w, h, starts = [0]) {
     const put = (dx) => ([x, y]) => [x0 + dx + x, axis - y];
     const sign = world.drawSign(r, i).map(put(0));
     const found = [];
-    const body = world.drawUnits(rest, units, size, (x, y, big, at) => found.push({ at: sign.length + at, d: ring(x0 + 2 * r + x, axis - y - big, big) }), i).map(put(2 * r));
-    const { pieces, where } = cut([...sign, ...body], to - from);
+    const body = world.drawUnits(rest, units, size, (x, y, big) => found.push({ x: x0 + 2 * r + x, d: ring(x0 + 2 * r + x, axis - y - big, big) }), i).map(put(2 * r));
+    const pieces = cut([...sign, ...body], to - from);
     steps.push(...pieces);
-    (world.signMarks?.(x0, axis, r) || []).forEach((d) => marks.push({ at: from + where(sign.length - 1), d }));
-    found.forEach((m) => marks.push({ at: from + where(m.at), d: m.d }));
+    (world.signMarks?.(x0, axis, r) || []).forEach((d) => marks.push({ x: x0 + 2 * r, d }));
+    marks.push(...found);
     signs.push({ x: x0 + r, y: axis, r });
   });
   return { steps, marks, signs, signOf: signOf.map((k) => min(k, signs.length - 1)), axis, w, h };
 }
 
-/** Where the line has got to: at 3.5 it is halfway through the fourth step. → [x, y, slope in degrees] */
-export function pointAt(steps, at) {
-  const k = min(steps.length - 1, max(0, Math.floor(at)));
-  const p = steps[k];
-  if (!p?.length) return [0, 0, 0];
-  let left = min(1, at - k) * p.reduce((s, q, i) => (i ? s + hypot(q[0] - p[i - 1][0], q[1] - p[i - 1][1]) : 0), 0);
-  for (let i = 1; i < p.length; i += 1) {
-    const [dx, dy] = [p[i][0] - p[i - 1][0], p[i][1] - p[i - 1][1]];
-    const d = hypot(dx, dy);
-    if (d >= left && d > 0) return [p[i - 1][0] + (dx * left) / d, p[i - 1][1] + (dy * left) / d, (Math.atan2(dy, dx) * 180) / PI];
-    left -= d;
+/**
+ * How high the rider goes at x. It follows the shapes of the line with the small ones ironed out, as a hand does: long
+ * waves and hills stay, and the loops of a letter or the petals of a rose become one gentle rise.
+ */
+export function followed(line, x) {
+  if (!line.way) {
+    const n = max(1, Math.ceil(line.w));
+    const sum = new Array(n + 1).fill(0);
+    const ink = new Array(n + 1).fill(0);
+    line.steps.forEach((p) => p.forEach((q, i) => {
+      if (!i) return;
+      const [a, b] = p[i - 1];
+      const long = hypot(q[0] - a, q[1] - b);
+      const bits = max(1, Math.ceil(long));
+      for (let k = 0; k < bits; k += 1) {
+        const t = (k + 0.5) / bits;
+        const at = min(n, max(0, round(a + (q[0] - a) * t)));
+        sum[at] += ((b + (q[1] - b) * t) * long) / bits;
+        ink[at] += long / bits;
+      }
+    }));
+    let last = line.axis;
+    const rough = sum.map((s, i) => { if (ink[i]) last = s / ink[i]; return last; });
+    const wide = 11;
+    line.way = rough.map((_, i) => {
+      let [all, weight] = [0, 0];
+      for (let k = -3 * wide; k <= 3 * wide; k += 1) {
+        const g = Math.exp(-((k / wide) ** 2) / 2);
+        all += rough[min(n, max(0, i + k))] * g;
+        weight += g;
+      }
+      return all / weight;
+    });
   }
-  return [...p[p.length - 1], 0];
+  const at = min(line.way.length - 1.001, max(0, x));
+  const k = Math.floor(at);
+  return line.way[k] + (line.way[k + 1] - line.way[k]) * (at - k);
 }
 
-export const asPath = (p) => (p.length ? `M${p.map(([x, y]) => `${x.toFixed(1)} ${y.toFixed(1)}`).join('L')}` : '');
+export const asPath = (p, fine = 1) => (p.length ? `M${p.map(([x, y]) => `${x.toFixed(fine)} ${y.toFixed(fine)}`).join('L')}` : '');
 
 /** How each line moves when it is touched. t runs from 0 to 1 and the movement runs down the line from left to right. */
 export function shake(subject, { axis, w, h }, t) {

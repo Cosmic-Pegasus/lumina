@@ -11,7 +11,7 @@ export default defineConfig([
     extends: [js.configs.recommended],
     plugins: { 'react-hooks': reactHooks },
     languageOptions: {
-      globals: globals.browser,
+      globals: { ...globals.browser, __SITE_URL__: 'readonly' },
       parserOptions: { ecmaFeatures: { jsx: true } },
     },
     rules: {
@@ -21,5 +21,5 @@ export default defineConfig([
       'no-unused-vars': ['error', { varsIgnorePattern: '^(motion$|[A-Z_])', argsIgnorePattern: '^(_|[A-Z])', caughtErrors: 'none' }],
     },
   },
-  { files: ['scripts/**', '*.config.js'], languageOptions: { globals: globals.node } },
+  { files: ['scripts/**', '*.config.js', 'src/entry-server.jsx'], languageOptions: { globals: globals.node } },
 ])

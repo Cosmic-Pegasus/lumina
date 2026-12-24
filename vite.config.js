@@ -2,6 +2,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
+import { SITE_URL } from './scripts/site-url.mjs'
 
 const CONTENT = path.resolve('src/content').replace(/\\/g, '/')
 const LIST = 'virtual:filled-content'
@@ -57,4 +58,5 @@ function contentFiles() {
 
 export default defineConfig({
   plugins: [contentFiles(), react()],
+  define: { __SITE_URL__: JSON.stringify(SITE_URL) },
 })

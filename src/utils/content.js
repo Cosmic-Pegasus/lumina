@@ -14,7 +14,14 @@ const FILLED = new Set(filled);
 
 export const hasContent = (subject, id, part = 'lesson') => FILLED.has(`${subject}/${id}/${part}.json`);
 
+const LOADED = new Map();
+/** The file's contents when it has already been read, for a page that must show them at once. */
+export const loadedContent = (subject, id, part = 'lesson') => LOADED.get(`${subject}/${id}/${part}`) || null;
+
 /** The file's contents, or null when it is missing or empty. */
 export async function loadContent(subject, id, part = 'lesson') {
-  return hasContent(subject, id, part) ? FILES[`../content/${subject}/${id}/${part}.json`]() : null;
+  if (!hasContent(subject, id, part)) return null;
+  const file = await FILES[`../content/${subject}/${id}/${part}.json`]();
+  LOADED.set(`${subject}/${id}/${part}`, file);
+  return file;
 }

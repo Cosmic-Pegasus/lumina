@@ -362,7 +362,7 @@ export default function PhysicsGraphPlot({ graph: rawGraph, compact = false }) {
     markerItems,
   } = layout;
 
-  const strokePalette = ['var(--lumina-svg-field)', 'var(--lumina-svg-force)', 'var(--lumina-svg-neg)', 'var(--lumina-svg-pos)'];
+  const strokePalette = ['var(--vesper-svg-field)', 'var(--vesper-svg-force)', 'var(--vesper-svg-neg)', 'var(--vesper-svg-pos)'];
   const clipId = `pv2-clip-${String(graph.id || 'g').replace(/[^A-Za-z0-9_-]/g, '')}-${compact ? 'c' : 'f'}`;
 
   const handlePointerMove = (e) => {
@@ -455,7 +455,7 @@ export default function PhysicsGraphPlot({ graph: rawGraph, compact = false }) {
           rx="4"
           fill="none"
           fillOpacity="0.45"
-          stroke="var(--lumina-svg-border)"
+          stroke="var(--vesper-svg-border)"
           strokeWidth="1"
         />
 
@@ -471,12 +471,12 @@ export default function PhysicsGraphPlot({ graph: rawGraph, compact = false }) {
                   y1={py}
                   x2={padL + plotW}
                   y2={py}
-                  stroke="var(--lumina-svg-border)"
+                  stroke="var(--vesper-svg-border)"
                   strokeDasharray="3 4"
                   strokeWidth="1"
                 />
               )}
-              <line x1={padL - 4} y1={py} x2={padL} y2={py} stroke="var(--lumina-svg-muted)" strokeWidth="1.2" />
+              <line x1={padL - 4} y1={py} x2={padL} y2={py} stroke="var(--vesper-svg-muted)" strokeWidth="1.2" />
               <text
                 x={padL - 9}
                 y={py + 4}
@@ -503,7 +503,7 @@ export default function PhysicsGraphPlot({ graph: rawGraph, compact = false }) {
                   y1={padT}
                   x2={px}
                   y2={padT + plotH}
-                  stroke="var(--lumina-svg-border)"
+                  stroke="var(--vesper-svg-border)"
                   strokeDasharray="3 4"
                   strokeWidth="1"
                 />
@@ -513,7 +513,7 @@ export default function PhysicsGraphPlot({ graph: rawGraph, compact = false }) {
                 y1={padT + plotH}
                 x2={px}
                 y2={padT + plotH + 4}
-                stroke="var(--lumina-svg-muted)"
+                stroke="var(--vesper-svg-muted)"
                 strokeWidth="1.2"
               />
               <text
@@ -531,8 +531,8 @@ export default function PhysicsGraphPlot({ graph: rawGraph, compact = false }) {
         })}
 
         {/* Primary Zero Axes */}
-        <line x1={padL} y1={xZeroY} x2={padL + plotW} y2={xZeroY} stroke="var(--lumina-svg-muted)" strokeWidth="1.4" />
-        <line x1={yZeroX} y1={padT} x2={yZeroX} y2={padT + plotH} stroke="var(--lumina-svg-muted)" strokeWidth="1.4" />
+        <line x1={padL} y1={xZeroY} x2={padL + plotW} y2={xZeroY} stroke="var(--vesper-svg-muted)" strokeWidth="1.4" />
+        <line x1={yZeroX} y1={padT} x2={yZeroX} y2={padT + plotH} stroke="var(--vesper-svg-muted)" strokeWidth="1.4" />
 
         {/* Clipped Curves & Drop Guides */}
         <g clipPath={`url(#${clipId})`}>
@@ -566,7 +566,7 @@ export default function PhysicsGraphPlot({ graph: rawGraph, compact = false }) {
               y1={padT}
               x2={mapX(hoverX)}
               y2={padT + plotH}
-              stroke="var(--lumina-svg-muted)"
+              stroke="var(--vesper-svg-muted)"
               strokeDasharray="3 3"
               strokeWidth="1.2"
             />
@@ -580,7 +580,7 @@ export default function PhysicsGraphPlot({ graph: rawGraph, compact = false }) {
                 y1={xZeroY}
                 x2={m.cx}
                 y2={m.cy}
-                stroke="var(--lumina-svg-muted)"
+                stroke="var(--vesper-svg-muted)"
                 strokeDasharray="3 3"
                 strokeWidth="1"
               />
@@ -588,7 +588,7 @@ export default function PhysicsGraphPlot({ graph: rawGraph, compact = false }) {
                 cx={m.cx}
                 cy={m.cy}
                 r="4.5"
-                fill={m.isOpen ? 'var(--lumina-svg-bg)' : 'var(--accent)'}
+                fill={m.isOpen ? 'var(--vesper-svg-bg)' : 'var(--accent)'}
                 stroke="var(--accent)"
                 strokeWidth="2"
               />
@@ -606,9 +606,9 @@ export default function PhysicsGraphPlot({ graph: rawGraph, compact = false }) {
                 width={m.box.w}
                 height={m.box.h}
                 rx="5"
-                fill="var(--lumina-svg-bg)"
+                fill="var(--vesper-svg-bg)"
                 fillOpacity="0.92"
-                stroke="var(--lumina-svg-muted)"
+                stroke="var(--vesper-svg-muted)"
                 strokeWidth="1"
               />
               <text

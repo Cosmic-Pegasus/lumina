@@ -8,7 +8,7 @@ export default function SiteFooter() {
   return (
     <footer className="ft">
       <div className="wr">
-        <p>Lumina, for CBSE Class 12</p>
+        <p>Vesper, for CBSE Class 12</p>
         <nav aria-label="Footer">
           {LIVE_SUBJECTS.map((s) => <Link key={s.id} to={s.to}>{s.name}</Link>)}
           <Link to="/creator">Creator</Link>

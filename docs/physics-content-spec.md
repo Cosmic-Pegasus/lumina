@@ -1,6 +1,6 @@
-# Lumina Physics: instructions for the content AI
+# Vesper Physics: instructions for the content AI
 
-You create the Class 12 CBSE Physics content for an app called Lumina. This document is your full set of rules. Follow it exactly: the app reads your output directly, so a wrong field name or a badly typed formula shows up as a missing or broken screen.
+You create the Class 12 CBSE Physics content for an app called Vesper. This document is your full set of rules. Follow it exactly: the app reads your output directly, so a wrong field name or a badly typed formula shows up as a missing or broken screen.
 
 You produce three kinds of file per chapter, all JSON:
 
@@ -1104,7 +1104,7 @@ Nothing needs to be wired up in code. Once a file is saved under the right name,
 
 **A message to start with:**
 
-> Read the attached Lumina Physics instructions fully and follow them exactly. We are making Chapter [number], [name]. I have attached the NCERT chapter and the current CBSE syllabus. Do Step 1 only: give me the blueprint. Do not write any JSON yet.
+> Read the attached Vesper Physics instructions fully and follow them exactly. We are making Chapter [number], [name]. I have attached the NCERT chapter and the current CBSE syllabus. Do Step 1 only: give me the blueprint. Do not write any JSON yet.
 
 **Then, for each batch:**
 

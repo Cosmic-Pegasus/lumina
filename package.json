@@ -1,11 +1,11 @@
 {
-  "name": "lumina",
+  "name": "vesper",
   "private": true,
   "version": "1.0.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "vite build --manifest && node scripts/build-pages.mjs",
     "preview": "vite preview",
     "lint": "eslint .",
     "check:diagrams": "node scripts/physics-diagrams.mjs lint",

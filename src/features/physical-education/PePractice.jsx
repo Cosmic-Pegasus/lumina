@@ -18,7 +18,7 @@ const TIME = {
 };
 
 /** Markdown bold and typed maths, in the marks our text component reads. */
-const inline = (s) => String(s || '')
+export const inline = (s) => String(s || '')
   .replace(/\s*\[cite:[^\]]*\]/g, '')
   .replace(/\$\$\s*([\s\S]*?)\s*\$\$/g, (_, m) => `$${m.replace(/\s*\n\s*/g, ' ')}$`)
   .replace(/\\\(\s*([\s\S]*?)\s*\\\)/g, (_, m) => `$${m}$`)
@@ -32,7 +32,7 @@ function parse(text) {
   });
 }
 
-const Written = ({ text }) => (
+export const Written = ({ text }) => (
   <div className="pe-written">
     {parse(text).map((l, i) => (
       <div key={i} className={`${l.mark ? 'has-mark' : ''} ${l.deep ? 'is-deep' : ''}`}>
@@ -57,7 +57,7 @@ function drawing(text) {
 }
 
 /** "Given below are two statements" is only the instruction; the statements are what you read. */
-const linesOf = (q) => q.question.split(/\n+/)
+export const linesOf = (q) => q.question.split(/\n+/)
   .filter((l, i, all) => l.trim() && !(all.length > 1 && /^Given below/.test(l)))
   .map((l) => inline(l.replace(/^(Assertion|Reason) \([AR]\):/, (m) => `**${m}**`)));
 

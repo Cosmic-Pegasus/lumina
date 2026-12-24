@@ -4,24 +4,16 @@
 .gd-thread path, .gd-thread circle, .gd-thread ellipse { fill: none; stroke: var(--line); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
 .gd-thread .gd-thread-all { stroke: color-mix(in srgb, var(--ink) 26%, var(--g)); stroke-width: 1.3; transition: stroke 200ms ease; }
 .gd-line:hover .gd-thread-all { stroke: var(--soft); }
-.gd-thread .th-step { stroke-dasharray: 1 1.2; stroke-dashoffset: calc(1 - var(--share)); transition: stroke-dashoffset 420ms var(--wait) ease-out, opacity 60ms var(--wait) linear; }
-.gd-thread .th-step.is-now { transition: stroke-dashoffset 900ms cubic-bezier(0.65, 0, 0.35, 1), opacity 60ms linear; }
-.gd-thread.is-fresh .th-step { animation: th-draw 420ms var(--wait) ease-out backwards; }
-@keyframes th-draw { from { stroke-dashoffset: 1; opacity: 0; } 12% { opacity: 1; } }
 
 /* what stands beside the line: the dot of an i, the heart of an atom, the ring in a ring */
 .gd-thread .th-mark { stroke: color-mix(in srgb, var(--ink) 26%, var(--g)); stroke-width: 1.3; transition: stroke 500ms ease, stroke-width 500ms ease, opacity 200ms ease; }
 .gd-thread .th-mark.is-on { stroke: var(--line); stroke-width: 2; }
 .gd-thread.is-shaking .th-mark { opacity: 0; }
 
-/* The one who rides on it. Lively for a few seconds after each move, then at rest, so it never pulls at the reading. */
+/* The one who rides on it. It moves with the colour (see Thread.jsx) and then rests, so it never pulls at the reading. */
 .gd-thread .th-rider path, .gd-thread .th-rider circle, .gd-thread .th-rider ellipse { stroke: var(--ink); stroke-width: 1.8; }
 .gd-thread .th-rider .is-full { fill: var(--ink); stroke: var(--g); stroke-width: 1.4; paint-order: stroke; }
 .gd-thread .th-rider .th-runner { stroke-width: 2.6; }
-.is-english .th-alive { animation: th-write 340ms ease-in-out 5 alternate; }
-@keyframes th-write { from { transform: rotate(-5deg); } to { transform: rotate(7deg) translateY(-1px); } }
-.is-physics .th-alive ellipse { animation: th-orbit 1.3s linear 4; }
-@keyframes th-orbit { from { transform: rotate(-20deg); } to { transform: rotate(340deg); } }
 .gd-thread .th-bubble { opacity: 0; animation: th-rise 1.5s ease-out 3; }
 .th-bubble:nth-of-type(3) { animation-delay: 420ms !important; }
 .th-bubble:nth-of-type(4) { animation-delay: 860ms !important; }
@@ -40,4 +32,4 @@
 .gd-thread .th-bloom { animation: th-bloom 2.4s cubic-bezier(0.2, 0.7, 0.3, 1) both; }
 @keyframes th-bloom { 0% { opacity: 1; transform: rotate(0) scale(0.3); } 60% { opacity: 1; } 100% { opacity: 0; transform: rotate(135deg) scale(2.3); } }
 
-[data-still] .gd-thread *, [data-still] .gd-thread.is-fresh .th-step { animation: none; transition: none; }
+[data-still] .gd-thread * { animation: none; transition: none; }

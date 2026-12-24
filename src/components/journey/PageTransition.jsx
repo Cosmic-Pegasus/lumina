@@ -45,6 +45,7 @@ export default function PageTransition({ children }) {
         }
       }
       shownRef.current = location;
+      if (moved) document.documentElement.classList.remove('is-landed'); // see main.jsx: only the first page is there already
       change(() => setShown(location));
       if (!moved) return;
       const saved = back ? scrolls.current[location.key] ?? scrolls.current[location.pathname] : out && !viaBar && scrolls.current[location.pathname];

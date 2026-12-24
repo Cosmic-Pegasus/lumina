@@ -1,4 +1,4 @@
-import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import React, { useLayoutEffect, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import { LIVE_SUBJECTS, subjectOf } from '../data/catalogue';
@@ -41,10 +41,6 @@ export default function HomePage() {
   const exam = examFor(subject);
   usePageColour(page, [subject, mode]);
   useLayoutEffect(() => setPageSubject(subject), [subject]);
-
-  useEffect(() => {
-    document.title = 'Lumina, CBSE Class 12';
-  }, []);
 
   const pick = (id) => {
     setSubject(id);

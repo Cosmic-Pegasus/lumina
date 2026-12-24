@@ -43,42 +43,42 @@
 
 /* The colours a figure is drawn with, when no page sets its own */
 :root {
-  --lumina-svg-bg: #1B1917;
-  --lumina-svg-border: #2A2622;
-  --lumina-svg-ink: #ECE7DD;
-  --lumina-svg-muted: #968F83;
-  --lumina-svg-guide: #968F83;
-  --lumina-svg-field: #D6A65C;
-  --lumina-svg-gauss: #C9974C;
-  --lumina-svg-force: #5EC293;
-  --lumina-svg-pos: #D9777F;
-  --lumina-svg-neg: #6B9EC9;
-  --lumina-svg-metal: #24211E;
+  --vesper-svg-bg: #1B1917;
+  --vesper-svg-border: #2A2622;
+  --vesper-svg-ink: #ECE7DD;
+  --vesper-svg-muted: #968F83;
+  --vesper-svg-guide: #968F83;
+  --vesper-svg-field: #D6A65C;
+  --vesper-svg-gauss: #C9974C;
+  --vesper-svg-force: #5EC293;
+  --vesper-svg-pos: #D9777F;
+  --vesper-svg-neg: #6B9EC9;
+  --vesper-svg-metal: #24211E;
 }
 
 .is-paper {
-  --lumina-svg-bg: #f8f5ef;
-  --lumina-svg-border: #e5dfd2;
-  --lumina-svg-ink: #221f1b;
-  --lumina-svg-muted: #6b655b;
-  --lumina-svg-guide: #8c8478;
-  --lumina-svg-field: #9a6416;
-  --lumina-svg-gauss: #b07822;
-  --lumina-svg-force: #2b8a62;
-  --lumina-svg-pos: #c9525c;
-  --lumina-svg-neg: #3b7ab5;
-  --lumina-svg-metal: #efeae0;
+  --vesper-svg-bg: #f8f5ef;
+  --vesper-svg-border: #e5dfd2;
+  --vesper-svg-ink: #221f1b;
+  --vesper-svg-muted: #6b655b;
+  --vesper-svg-guide: #8c8478;
+  --vesper-svg-field: #9a6416;
+  --vesper-svg-gauss: #b07822;
+  --vesper-svg-force: #2b8a62;
+  --vesper-svg-pos: #c9525c;
+  --vesper-svg-neg: #3b7ab5;
+  --vesper-svg-metal: #efeae0;
 }
 
-.lumina-physics-svg {
+.vesper-physics-svg {
   width: 100%;
   max-width: 680px;
   border-radius: 10px;
-  border: 1px solid var(--lumina-svg-border);
+  border: 1px solid var(--vesper-svg-border);
   overflow: hidden;
 }
 
-.lumina-physics-svg svg {
+.vesper-physics-svg svg {
   width: 100%;
   height: auto;
   display: block;
@@ -87,15 +87,15 @@
 /* Figures worked out from their spec (diagram/PhysicsDiagram.jsx) */
 .pd-figure {
   margin: 0 auto;
-  background: var(--lumina-svg-bg);
+  background: var(--vesper-svg-bg);
 }
 
 .pd-caption {
   padding: 8px 14px 10px;
   font-size: 13px;
   line-height: 1.45;
-  color: var(--lumina-svg-ink);
-  border-top: 1px solid var(--lumina-svg-border);
+  color: var(--vesper-svg-ink);
+  border-top: 1px solid var(--vesper-svg-border);
 }
 
 /* Each stroke is drawn once, in order, when the figure comes into view. */
@@ -117,6 +117,6 @@
 [data-still] .pd-draw, [data-still] .pd-pop, [data-still] .is-seen .pd-draw, [data-still] .is-seen .pd-pop { animation: none; stroke-dashoffset: 0; opacity: var(--pd-o, 1); }
 
 /* Sentences that would be too small inside a phone-sized figure */
-.pd-notes { display: grid; gap: 4px; margin: 0; padding: 10px 14px 12px; list-style: none; border-top: 1px solid var(--lumina-svg-border); font-size: 14px; line-height: 1.5; color: var(--muted); }
+.pd-notes { display: grid; gap: 4px; margin: 0; padding: 10px 14px 12px; list-style: none; border-top: 1px solid var(--vesper-svg-border); font-size: 14px; line-height: 1.5; color: var(--muted); }
 .pd-notes sub { font-size: 0.75em; }
-.pd-next { border-top: 1px solid var(--lumina-svg-border); }
+.pd-next { border-top: 1px solid var(--vesper-svg-border); }

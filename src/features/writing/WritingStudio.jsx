@@ -195,7 +195,7 @@ export default function WritingStudio({ rawData, skillId }) {
       };
     });
     return (
-      <Levels {...frame} drawing={skillId} heading="Three levels, each building on the last" levels={levels} onSelect={handleSelectTier}>
+      <Levels {...frame} drawing={skillId} notes={{ subject: 'writing', id: skillId, path: `/subjects/english/writing/${skillId}`, content: rawData }} heading="Three levels, each building on the last" levels={levels} onSelect={handleSelectTier}>
         <p>{data.level_1_weak?.quick_overview}</p>
       </Levels>
     );

@@ -5,12 +5,14 @@ import Frame from './Frame';
 import Thread from './Thread';
 import Words from './Words';
 import { go } from './Lesson';
+import Notes from '../notes/Notes';
 
 /**
  * Before a lesson starts: what it is about, and its three levels along one written line.
  * levels: [{ id, name, promise, time, steps, done, unavailable }]
+ * notes: { subject, id, path, content } writes the whole chapter out below them.
  */
-export default function Levels({ subject = 'english', title, about, drawing, backTo, backLabel, actions, children, heading, levels, onSelect }) {
+export default function Levels({ subject = 'english', title, about, drawing, backTo, backLabel, actions, children, heading, levels, onSelect, notes }) {
   const open = levels.filter((l) => !l.unavailable);
   const best = (open.find((l) => l.done < l.steps) || open[0])?.id;
   return (
@@ -45,6 +47,7 @@ export default function Levels({ subject = 'english', title, about, drawing, bac
           })}
         </ol>
       </div>
+      {notes && <Notes title={title} {...notes} />}
     </Frame>
   );
 }

@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowLeft, Moon, Sun } from 'lucide-react';
 import useSiteTheme, { usePageColour } from '../../components/useSiteTheme';
@@ -10,9 +10,6 @@ export default function Frame({ subject = 'english', title, backTo, backLabel, t
   const [mode, toggle] = useSiteTheme();
   const page = useRef(null);
   usePageColour(page, [mode]);
-  useEffect(() => {
-    document.title = `${title}, Lumina`;
-  }, [title]);
 
   return (
     <div ref={page} className={`sk gd ${mode === 'paper' ? 'is-paper' : ''}`} data-subject={subject} data-mode={mode}>

@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import { LIVE_SUBJECTS, subjectOf } from '../data/catalogue';
@@ -18,9 +18,6 @@ export default function SubjectsPage() {
     return LIVE_SUBJECTS.some((s) => s.id === id) ? id : LIVE_SUBJECTS[0].id;
   });
   usePageColour(page, [mode]);
-  useEffect(() => {
-    document.title = 'All subjects, Lumina';
-  }, []);
 
   return (
     <div ref={page} className="sk pg" data-mode={mode}>

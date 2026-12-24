@@ -97,7 +97,7 @@ export default function Signature() {
         </svg>
         <span className="wr">
           <span className="sg-words">
-            <span className="sg-by">Lumina is made by</span>
+            <span className="sg-by">Vesper is made by</span>
             <span className="sg-name" aria-hidden="true" />
             <strong>Bharat Singh Rajawat</strong>
             <span className="sg-why">“I built this website to help you all in your boards preparation.”</span>

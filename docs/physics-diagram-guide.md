@@ -1,4 +1,4 @@
-# Lumina Physics Diagrams — Authoring Guide
+# Vesper Physics Diagrams — Authoring Guide
 
 **Rule zero: nobody writes SVG.** Not you, not Gemini, not Claude.
 
@@ -16,7 +16,7 @@ Instead, each diagram is a small **JSON scene spec** written in *physics languag
 | any `label` | collision-free placement (no label overlaps another label, charge or arrow) |
 | `"dir": {"force_in_field": 0, "on": "qn"}` | force direction flipped automatically for negative charges |
 
-Colours come from the Lumina theme variables, so Night/Paper switching just works.
+Colours come from the Vesper theme variables, so Night/Paper switching just works.
 
 ---
 
@@ -158,7 +158,7 @@ Don't use the combining arrow character (E⃗). Many fonts render it as a box. U
 
 ## Prompt for your AI agent (paste this into the Gemini / Claude skill)
 
-> You create diagrams for Lumina, a CBSE Class 12 physics app. **You never output SVG, paths or pixel coordinates.** You output one JSON scene spec per diagram, following `src/data/Boards/Physics/diagrams/AUTHORING_GUIDE.md` exactly.
+> You create diagrams for Vesper, a CBSE Class 12 physics app. **You never output SVG, paths or pixel coordinates.** You output one JSON scene spec per diagram, following `src/data/Boards/Physics/diagrams/AUTHORING_GUIDE.md` exactly.
 >
 > For each requested diagram ID:
 > 1. Read the blueprint row: title, must-show elements, exam drawing rule.

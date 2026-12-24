@@ -1,13 +1,11 @@
-import React, { lazy, Suspense, useEffect, useState } from 'react';
+import React, { Suspense, useEffect, useState } from 'react';
 import { Navigate, useParams } from 'react-router-dom';
 import { STUDIOS } from '../features/studios';
-import { hasContent, loadContent } from '../utils/content';
-
-const VIEWS = Object.fromEntries(Object.entries(STUDIOS).map(([subject, load]) => [subject, lazy(load)]));
+import { hasContent, loadContent, loadedContent } from '../utils/content';
 
 function Lesson({ subjectId, chapterId }) {
-  const [content, setContent] = useState(null);
-  const [papers, setPapers] = useState(null);
+  const [content, setContent] = useState(() => loadedContent(subjectId, chapterId));
+  const [papers, setPapers] = useState(() => loadedContent(subjectId, chapterId, 'papers'));
   const [error, setError] = useState(null);
 
   useEffect(() => {
@@ -22,7 +20,7 @@ function Lesson({ subjectId, chapterId }) {
 
   if (error) throw error; // the page guard in App offers a way out
   if (!content) return <div className="app-wait" />;
-  const Studio = VIEWS[subjectId];
+  const Studio = STUDIOS[subjectId].View;
   return <Studio content={content} chapterId={chapterId} papers={papers} />;
 }
 

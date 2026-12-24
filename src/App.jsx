@@ -1,11 +1,12 @@
 import { Component, lazy, Suspense, useEffect } from 'react';
 import { MotionConfig } from 'framer-motion';
-import { BrowserRouter as Router, Routes, Route, Navigate, useParams } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, Navigate, useParams } from 'react-router-dom';
 import SearchModal from './components/search/SearchModal';
 import Navbar from './components/Navbar';
 import PageTransition from './components/journey/PageTransition';
 import { MOVED, PAGES, ROUTES, preloadOnIntent } from './routes';
 import { soonAt } from './data/catalogue';
+import { headFor } from './data/seo';
 import { useCalm } from './utils/motion';
 import MotionNote from './components/MotionNote';
 
@@ -65,9 +66,24 @@ function Page({ location }) {
       })}
       {MOVED.map(([path, to]) => <Route key={path} path={path} element={<Moved to={to} />} />)}
       {import.meta.env.DEV && <Route path="/dev/physics-diagrams" element={<PhysicsDiagramLab />} />}
-      <Route path="*" element={<Navigate to="/" replace />} />
+      <Route path="*" element={<PAGES.missing.View />} />
     </Routes>
   );
+}
+
+/** The page's own name and address, for the browser tab and for search engines that run the site. */
+function Head({ pathname }) {
+  useEffect(() => {
+    const head = headFor(pathname);
+    const tag = (find, make) => document.head.querySelector(find) || document.head.appendChild(Object.assign(document.createElement(make[0]), make[1]));
+    document.title = head.title;
+    if (head.description) tag('meta[name="description"]', ['meta', { name: 'description' }]).content = head.description;
+    if (head.index) tag('link[rel="canonical"]', ['link', { rel: 'canonical' }]).href = __SITE_URL__ + head.path;
+    else document.head.querySelector('link[rel="canonical"]')?.remove();
+    if (!head.index) tag('meta[name="robots"]', ['meta', { name: 'robots' }]).content = 'noindex, follow';
+    else document.head.querySelector('meta[name="robots"][content^="noindex"]')?.remove();
+  }, [pathname]);
+  return null;
 }
 
 /** Gentle wheel scrolling for a mouse. Phones and trackpads on touch devices already scroll well on their own. */
@@ -94,18 +110,20 @@ function useSmoothWheel(calm) {
   }, [calm]);
 }
 
-export default function App() {
+/** Router is swapped for one that needs no browser when the pages are written out at build time. */
+export default function App({ Router = BrowserRouter, ...route }) {
   const calm = useCalm();
   useSmoothWheel(calm);
   useEffect(preloadOnIntent, []);
 
   return (
     <MotionConfig reducedMotion={calm ? 'always' : 'never'}>
-      <Router>
+      <Router {...route}>
         <SearchModal />
         <PageTransition>
           {(location) => (
             <>
+              <Head pathname={location.pathname} />
               <Navbar pathname={location.pathname} />
               <PageGuard path={location.pathname}>
                 <Suspense fallback={<div className="app-wait" />}>

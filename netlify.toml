@@ -2,7 +2,48 @@
   command = "npm run build"
   publish = "dist"
 
+# Every page is a file of its own, and a wrong address gets 404.html. These are the old addresses.
 [[redirects]]
-  from = "/*"
-  to = "/index.html"
-  status = 200
+  from = "/subjects/english"
+  to = "/subjects/english/dashboard"
+  status = 301
+
+[[redirects]]
+  from = "/subjects/english/chapters"
+  to = "/subjects/english/dashboard"
+  status = 301
+
+[[redirects]]
+  from = "/subjects/english/literature"
+  to = "/subjects/english/dashboard"
+  status = 301
+
+[[redirects]]
+  from = "/subjects/english/unseen"
+  to = "/subjects/english/dashboard"
+  status = 301
+
+[[redirects]]
+  from = "/subjects/english/writing"
+  to = "/subjects/english/dashboard"
+  status = 301
+
+[[redirects]]
+  from = "/subjects/english/reading"
+  to = "/subjects/english/dashboard"
+  status = 301
+
+[[redirects]]
+  from = "/subjects/english/unseen/passage/:n"
+  to = "/subjects/english/reading/passage-:n"
+  status = 301
+
+[[redirects]]
+  from = "/subjects/:subject/chapters/:chapter"
+  to = "/subjects/:subject/chapters/:chapter/notes"
+  status = 301
+
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"

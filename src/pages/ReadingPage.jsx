@@ -4,7 +4,7 @@ import { ArrowLeft, Check, X } from 'lucide-react';
 import useSiteTheme, { usePageColour } from '../components/useSiteTheme';
 import SiteFooter from '../components/SiteFooter';
 import SubjectBar from '../components/SubjectBar';
-import { hasContent, loadContent } from '../utils/content';
+import { hasContent, loadContent, loadedContent } from '../utils/content';
 import { recordLastActivity } from '../utils/resumeActivity';
 import '../components/site.css';
 import './ReadingPage.css';
@@ -73,7 +73,6 @@ function Passage({ content, path }) {
   const text = useRef(null);
 
   useEffect(() => {
-    document.title = `${paper.title}, Lumina`;
     recordLastActivity({ path, title: paper.title, section: 'Reading', detail: 'Reading passage' });
   }, [paper, path]);
 
@@ -118,14 +117,13 @@ export default function ReadingPage() {
   const { passageId } = useParams();
   const [mode] = useSiteTheme();
   const page = useRef(null);
-  const [content, setContent] = useState(null);
+  const [content, setContent] = useState(() => loadedContent('reading', passageId));
   const [error, setError] = useState(null);
   const known = hasContent('reading', passageId);
   usePageColour(page, [mode]);
 
   useEffect(() => {
     let live = true;
-    setContent(null);
     loadContent('reading', passageId).then((c) => live && setContent(c), (e) => live && setError(e));
     return () => {
       live = false;

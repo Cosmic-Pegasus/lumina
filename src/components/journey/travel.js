@@ -15,7 +15,7 @@ import { isCalm } from '../../utils/motion';
  *
  * The browser's View Transitions take a picture of the old page and keep the new one live, so only two pictures move.
  */
-const root = document.documentElement;
+const root = import.meta.env.SSR ? null : document.documentElement;
 const EASE = 'cubic-bezier(0.66, 0, 0.14, 1)';
 /** Resolves once frames come steadily: the next page has then been painted and the way is clear. */
 async function steady(frames, limit = 800) {
@@ -52,7 +52,7 @@ export function heading(from, to, back) {
 }
 
 let tapped = null;
-document.addEventListener('click', (e) => {
+if (!import.meta.env.SSR) document.addEventListener('click', (e) => {
   const el = e.target.closest?.('a[href^="/"], [data-to], [role="option"]');
   tapped = el ? { el, at: performance.now() } : null;
 }, true);
@@ -327,7 +327,7 @@ export async function travel({ from, to, back, swap, link }) {
 
 /** A tap, a key or a turn of the wheel during a move means: enough, just open it. */
 const enough = (e) => !e.repeat && root.matches('.is-opening, .is-looking') && !root.classList.contains('is-held') && running?.skipTransition();
-['pointerdown', 'keydown', 'wheel', 'touchmove'].forEach((what) => window.addEventListener(what, enough, { passive: true }));
+if (!import.meta.env.SSR) ['pointerdown', 'keydown', 'wheel', 'touchmove'].forEach((what) => window.addEventListener(what, enough, { passive: true }));
 
 export const canTravel = () => Boolean(document.startViewTransition) && !isCalm();
 

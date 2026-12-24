@@ -1,5 +1,5 @@
 /**
- * Lumina Physics Diagram Engine
+ * Vesper Physics Diagram Engine
  * ------------------------------------------------------------------
  * Turns a declarative, physics-level JSON "scene spec" into an exact
  * display list (lines, paths, circles, arrowheads, text). The author —
@@ -1387,17 +1387,17 @@ export { f2 };
 /* =========================== Theme + static SVG =========================== */
 
 const ROLE_VARS = {
-  bg: ['--lumina-svg-bg', '#1B1917', '#f8f5ef'],
-  border: ['--lumina-svg-border', '#2A2622', '#e5dfd2'],
-  ink: ['--lumina-svg-ink', '#ECE7DD', '#221f1b'],
-  muted: ['--lumina-svg-muted', '#968F83', '#6b655b'],
-  guide: ['--lumina-svg-guide', '#968F83', '#8c8478'],
-  field: ['--lumina-svg-field', '#D6A65C', '#9a6416'],
-  gauss: ['--lumina-svg-gauss', '#C9974C', '#b07822'],
-  force: ['--lumina-svg-force', '#5EC293', '#2b8a62'],
-  pos: ['--lumina-svg-pos', '#D9777F', '#c9525c'],
-  neg: ['--lumina-svg-neg', '#6B9EC9', '#3b7ab5'],
-  metal: ['--lumina-svg-metal', '#24211E', '#efeae0'],
+  bg: ['--vesper-svg-bg', '#1B1917', '#f8f5ef'],
+  border: ['--vesper-svg-border', '#2A2622', '#e5dfd2'],
+  ink: ['--vesper-svg-ink', '#ECE7DD', '#221f1b'],
+  muted: ['--vesper-svg-muted', '#968F83', '#6b655b'],
+  guide: ['--vesper-svg-guide', '#968F83', '#8c8478'],
+  field: ['--vesper-svg-field', '#D6A65C', '#9a6416'],
+  gauss: ['--vesper-svg-gauss', '#C9974C', '#b07822'],
+  force: ['--vesper-svg-force', '#5EC293', '#2b8a62'],
+  pos: ['--vesper-svg-pos', '#D9777F', '#c9525c'],
+  neg: ['--vesper-svg-neg', '#6B9EC9', '#3b7ab5'],
+  metal: ['--vesper-svg-metal', '#24211E', '#efeae0'],
 };
 
 /** role -> CSS color. mode: 'var' (live theme), 'dark' or 'paper' (static hex). */

@@ -1,4 +1,4 @@
-# Project Lumina — Master Briefing & Context Specification
+# Project Vesper — Master Briefing & Context Specification
 
 > **Document Target:** LLM Context Injection (Gemini / AI Assistants)  
 > **Domain:** CBSE Class 12 Board Examination Platform  
@@ -12,8 +12,8 @@
 
 ## 1. Executive Summary & Platform DNA
 
-### 1.1 What is Project Lumina?
-**Project Lumina** is an elite, high-performance web application engineered specifically for **CBSE Class 12 students**. Unlike conventional EdTech platforms that present dry, sterile bullet points or generic summaries, Lumina approaches board exam preparation through two radical design pillars:
+### 1.1 What is Project Vesper?
+**Project Vesper** is an elite, high-performance web application engineered specifically for **CBSE Class 12 students**. Unlike conventional EdTech platforms that present dry, sterile bullet points or generic summaries, Vesper approaches board exam preparation through two radical design pillars:
 
 1. **"Awwwards-Grade" Cinematic Aesthetics:**
    - Dark, immersive obsidian/stone visual palette (`#0c0a09` / `stone-950`).
@@ -43,7 +43,7 @@ The CBSE Class 12 English Core examination carries **80 Marks** divided across t
 - **Section B (Creative Writing Skills):** 18 Marks (Short Tasks: 4 Marks each; Long Tasks: 5 Marks each).
 - **Section C (Literature & Supplementary Texts):** 40 Marks (Flamingo Prose & Poetry, Vistas).
 
-Lumina has established exact gold-standard schemas for all three sections. Below is the forensic guide to each.
+Vesper has established exact gold-standard schemas for all three sections. Below is the forensic guide to each.
 
 ---
 
@@ -255,7 +255,7 @@ Rendered by `ReadingPage.jsx`: the passage beside its questions, with answers an
 ]
 ```
 
-#### Question Typologies Supported in Lumina:
+#### Question Typologies Supported in Vesper:
 - `direct_fact`: Exact factual retrieval from text.
 - `inference`: Requires deduction (*"What does phrase X imply?"*).
 - `vocabulary_analogy` / `vocabulary_in_context`: Contextual meaning, antonym/synonym, or relationship mapping.
@@ -282,7 +282,7 @@ src/content/
 
 ## 7. Working Instructions for Gemini / AI Assistants
 
-When assisting in Project Lumina (especially when asked to generate new chapters, writing formats, or unseen passages):
+When assisting in Project Vesper (especially when asked to generate new chapters, writing formats, or unseen passages):
 
 1. **Strictly Abide by the JSON Schemas:**
    - Always output **100% syntactically valid JSON**.
@@ -303,4 +303,4 @@ When assisting in Project Lumina (especially when asked to generate new chapters
 
 ---
 
-*(End of Master Specification — Use this document as the single source of truth for Project Lumina English Core)*
+*(End of Master Specification — Use this document as the single source of truth for Project Vesper English Core)*

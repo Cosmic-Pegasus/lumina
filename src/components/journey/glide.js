@@ -9,7 +9,7 @@ import { isCalm } from '../../utils/motion';
  *  - words: text drawn with <Words> flies to where the same text stands next (a button's words become the heading)
  *  - anything marked data-keep, such as a line of a poem, goes to the element with the same mark
  */
-const root = document.documentElement;
+const root = import.meta.env.SSR ? null : document.documentElement;
 const EASE = 'cubic-bezier(0.62, 0, 0.12, 1)';
 const MOST = 26; // things that may travel on their own at once
 

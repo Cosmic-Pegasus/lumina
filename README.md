@@ -1,4 +1,4 @@
-# Lumina
+# Vesper
 
 A study app for CBSE Class 12: Physics, Chemistry, Maths, English and Physical Education. Lessons go one step at a time, with practice and past-paper questions. Progress is saved in the browser; there is no server.
 
@@ -16,7 +16,7 @@ npm run dev
 | Command | What it does |
 |---|---|
 | `npm run dev` | Starts the app with live reload |
-| `npm run build` | Builds the site into `dist/` |
+| `npm run build` | Builds the site into `dist/`, then writes every page out as its own file |
 | `npm run preview` | Serves the built site |
 | `npm run lint` | Checks the code |
 | `npm run check:diagrams` | Checks every physics diagram file |
@@ -37,16 +37,17 @@ src/
   features/                      the lesson screens, one folder per subject
     guided/                      the lesson frame of every subject; lines.js draws the progress line of each one
     lesson/                      reading a chapter as steps, and the words said between them
+    notes/                       a whole chapter on one page, under its three levels, and its questions with answers; one file per subject
     coming-soon/                 the page a chapter shows until its lesson is written
     creator/                     the creator page: the line portrait, the line down the page, the suggestion sheet; Signature.jsx links to it from the home page
     drawings/                    the moving drawing of every chapter, used by coming soon and search
     english/  writing/  physics/  chemistry/  maths/  physical-education/
   content/                       the lessons themselves, as JSON
     <subject>/<chapter>/lesson.json, practice.json, papers.json
-  data/                          chapters.js (the syllabus) and catalogue.js (subjects, links, search)
+  data/                          chapters.js (the syllabus), catalogue.js (subjects, links, search) and seo.js (what each page is called in search results)
   utils/                         loading content, last activity, maths text; motion.js decides whether the site moves
 docs/                            how to write new content for each subject
-scripts/                         the two content checkers
+scripts/                         the two content checkers, and build-pages.mjs, the last step of the build
 public/                          files served as they are
 ```
 
@@ -65,7 +66,15 @@ There is nothing to switch on. A chapter whose `lesson.json` is empty shows a co
 
 ## Put it online
 
-`netlify.toml` and `vercel.json` are ready for either host. Both send every address to `index.html`, so links to inner pages work.
+`netlify.toml` and `vercel.json` are ready for either host. Every page is a file of its own, old addresses lead to their new ones, and a wrong address gets `404.html`.
+
+## Search engines
+
+`npm run build` renders each page and saves it with its own title, description, address and data, so Google reads the full notes without running the app. It also writes `sitemap.xml` and `robots.txt`.
+
+- A new lesson needs nothing extra: once `lesson.json` is filled it gets a notes page, a questions page and a place in the sitemap. Empty chapters are kept out of search until then.
+- Titles and descriptions are in `src/data/seo.js`. The build stops if two pages have the same title.
+- The site's address is in `scripts/site-url.mjs`. A custom domain added in Vercel is picked up on the next deploy; elsewhere set `SITE_URL`.
 
 ## Animations
 

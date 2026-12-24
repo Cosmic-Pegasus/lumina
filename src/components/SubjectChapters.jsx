@@ -1,7 +1,8 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
-import { LIVE_SUBJECTS, firstLesson, subjectOf } from '../data/catalogue';
+import { LIVE_SUBJECTS, firstLesson, subjectOf, syllabus } from '../data/catalogue';
+import { questionsPath } from '../data/seo';
 import { getRecentActivity } from '../utils/resumeActivity';
 import useSiteTheme, { usePageColour } from './useSiteTheme';
 import { examFor, inDays } from './exams';
@@ -21,13 +22,11 @@ export default function SubjectChapters({ subject }) {
   const word = useRef(null);
   const hold = useRef(null);
   usePageColour(page, [subject, mode]);
-  useEffect(() => {
-    document.title = `${live.name}, Lumina`;
-  }, [live]);
 
   const exam = examFor(subject);
   const last = getRecentActivity().find((r) => subjectOf(r.path) === subject);
   const start = firstLesson(subject);
+  const asked = syllabus(subject).flatMap((g) => g.items).map((c) => ({ name: c.name, to: questionsPath(subject, c.id) })).filter((c) => c.to);
 
   return (
     <div ref={page} className="sk pg has-bar" data-subject={subject} data-mode={mode}>
@@ -55,6 +54,11 @@ export default function SubjectChapters({ subject }) {
           {subject !== 'english' && <p>Each lesson teaches one step at a time.</p>}
         </div>
         <Chapters subject={subject} />
+        <section className="ch-asked" aria-labelledby="asked">
+          <h2 id="asked">Questions with answers</h2>
+          <p>Every question of a chapter on one page, each with the full answer the board wants.</p>
+          <ul>{asked.map((c) => <li key={c.to}><Link to={c.to}>{c.name}</Link></li>)}</ul>
+        </section>
       </main>
       <SiteFooter />
       <SubjectBar active={subject} />

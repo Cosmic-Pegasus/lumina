@@ -31,4 +31,5 @@ export function upcomingExams(today = new Date()) {
 }
 
 export const examFor = (subject) => upcomingExams().find((e) => e.subject === subject) || null;
-export const inDays = (n) => (n === 0 ? 'today' : n === 1 ? 'tomorrow' : `in ${n} days`);
+/** How soon a paper is. The files written when the site is built say only the year, because they are read on other days. */
+export const inDays = (n) => (import.meta.env.SSR ? EXAMS[0].date.slice(0, 4) : n === 0 ? 'today' : n === 1 ? 'tomorrow' : `in ${n} days`);

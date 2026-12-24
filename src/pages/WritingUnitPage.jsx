@@ -1,10 +1,10 @@
 import React, { useEffect, useState } from 'react';
 import { Navigate, useParams } from 'react-router-dom';
 import WritingStudio from '../features/writing/WritingStudio';
-import { hasContent, loadContent } from '../utils/content';
+import { hasContent, loadContent, loadedContent } from '../utils/content';
 
 function Unit({ skillId }) {
-  const [data, setData] = useState(null);
+  const [data, setData] = useState(() => loadedContent('writing', skillId));
   const [error, setError] = useState(null);
 
   useEffect(() => {

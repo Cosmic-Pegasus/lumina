@@ -174,7 +174,7 @@ export default function PhysicsDiagram({ spec, step, showCaption = true, classNa
   const caption = showCaption && step != null ? scene.steps?.[step]?.caption : null;
 
   return (
-    <figure ref={ref} className={`lumina-physics-svg pd-figure mx-auto ${seen ? 'is-seen' : ''} ${className}`.trim()}>
+    <figure ref={ref} className={`vesper-physics-svg pd-figure mx-auto ${seen ? 'is-seen' : ''} ${className}`.trim()}>
       {views.map((v, n) => (
       <svg
         key={n}
