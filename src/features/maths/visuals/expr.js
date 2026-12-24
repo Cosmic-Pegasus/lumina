@@ -169,3 +169,16 @@ export function checkAnswer(f, answer) {
   const off = seen.filter((s) => !near(s.got, s.want)).sort((a, b) => Math.abs(a.x - 1) - Math.abs(b.x - 1))[0];
   return { ok: false, say: `Not yet. At x = ${show(off.x)} your answer has slope ${show(off.got)}, but the question is ${show(off.want)}.` };
 }
+
+/** Two expressions in x that agree wherever both can be worked out. */
+export function isSame(f, g) {
+  let met = 0;
+  for (let x = -7.93; x < 8; x += 0.171) {
+    const [a, b] = [f(x), g(x)];
+    if (Number.isFinite(a) && Number.isFinite(b) && Math.abs(a) < 1e6) {
+      if (Math.abs(a - b) > 1e-6 * (1 + Math.abs(a))) return false;
+      met += 1;
+    }
+  }
+  return met > 3;
+}

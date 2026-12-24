@@ -2,7 +2,7 @@
 import React from 'react';
 import { T } from './ChemBits';
 import LookupTable from './LookupTable';
-import { DRAWN, LEAD, RANKS, named, plainCase, reactionsOf, shortId, splitAsk, spokesOf } from './chemOrganic';
+import { LEAD, drawnOf, isFirst, named, plainCase, rankOf, reactionsOf, shortId, splitAsk, spokesOf } from './chemOrganic';
 import { sourceLabel, takeMarks } from './chemText';
 import { nameFor, tidyName } from './chemNames';
 import { MechanismPlayer, MechanismStill } from './organic/Mechanism';
@@ -10,6 +10,7 @@ import { Mol, MolRow, Reaction } from './organic/Molecule';
 import { EliminationState, EnergyCurves, Ladder, TwoFaces, Umbrella, UmbrellaStill, WhichHydrogen } from './organic/Pictures';
 import { Chain, Extra, HiddenArrow, MapQuiz, Picture, Ranking, ReactionMap, Reactions } from './organic/Reactions';
 import { SCENES } from './organic/Scenes';
+import ChemScene, { hasScene } from './scenes';
 import { stripCards } from './warmup';
 import { Ask, Board, Boxed, Cover, Given, Numbered, Points, Rows, Rule, Say, Sub, boardParts, chosen, lineParts, only } from './Pieces';
 import { caseCards, deciding, recapCard, trapParts } from './pagesPhysical';
@@ -17,11 +18,15 @@ import { caseCards, deciding, recapCard, trapParts } from './pagesPhysical';
 const short = (list) => (list || []).map(shortId);
 const upper = (s) => String(s || '').replace(LEAD, (c) => c.toUpperCase());
 const noMarks = (s) => s.replace(/\s*\(\d(?:\.\d)?M\)\s*$/, '');
-const scene = (data, id) => (SCENES[data.code]?.[id] ? { fig: () => <div className="ct-stack">{SCENES[data.code][id]}</div> } : {});
+const scene = (data, card) => {
+  const own = SCENES[data.code]?.[shortId(card.id)];
+  if (own) return { fig: () => <div className="ct-stack">{own}</div> };
+  return hasScene(card.visual_ref) ? { fig: () => <ChemScene id={card.visual_ref} /> } : {};
+};
 
 /** Everything drawn for one answer: reactions, structures, the ladder. */
-const drawnFor = (id) => {
-  const d = DRAWN[id];
+const drawnFor = (card, data) => {
+  const d = drawnOf(card, data);
   return d ? <div className="ct-stack">{d.reactions && <Reactions list={d.reactions} />}{d.mols && <MolRow ids={d.mols} />}{d.ladder && <Ladder />}</div> : null;
 };
 
@@ -97,7 +102,7 @@ export const ORGANIC = {
   }),
 
   web: (t) => {
-    const spokes = spokesOf(t).map((s) => ({ ...s, hub: /TPL06/.test(t.id) ? 'Ar–X' : 'R–X' }));
+    const spokes = spokesOf(t);
     return {
       cards: [{
         key: t.id,
@@ -113,7 +118,7 @@ export const ORGANIC = {
   test: (t, { data }) => ({
     cards: [{
       key: t.id,
-      ...scene(data, shortId(t.id)),
+      ...scene(data, t),
       parts: [
         { key: 'do', label: 'What you do', node: <Rows rows={[['Add', t.reagents], ['How', t.conditions]]} /> },
         { key: 'see', label: 'What you see', node: <><Say>{t.visible_observation}</Say><Sub title="These give a result"><MolRow ids={short(t.positive_mol_ids)} limit={6} caption="name" /></Sub><Sub title="These do not change"><MolRow ids={short(t.negative_mol_ids)} limit={6} caption="name" /></Sub></> },
@@ -125,15 +130,16 @@ export const ORGANIC = {
 
   reason(g, { data }) {
     const id = shortId(g.id);
-    const drawn = drawnFor(id);
+    const drawn = drawnFor(g, data);
+    const rank = rankOf(g, data);
     return {
       cards: [{
         key: id,
-        ...scene(data, id),
+        ...scene(data, g),
         parts: only(
           { key: 'ask', label: 'The question', node: <Ask text={noMarks(g.board_question_asked)} marks={g.cbse_marks} /> },
-          { key: 'idea', label: 'The idea', node: <><Say>{g.simple_story}</Say><Extra id={id} /></> },
-          (RANKS[id] || drawn) && { key: 'drawn', label: RANKS[id]?.asks || 'See it drawn', node: <>{RANKS[id] && <Ranking id={id} ids={short(g.ranking_order_ids)} />}{drawn}</> },
+          { key: 'idea', label: 'The idea', node: <><Say>{g.simple_story}</Say><Extra card={g} /></> },
+          (rank || drawn) && { key: 'drawn', label: rank?.asks || 'See it drawn', node: <>{rank && <Ranking card={g} ids={short(g.ranking_order_ids)} />}{(isFirst(data) || !rank) && drawn}</> },
           { key: 'points', label: 'Write these points', node: <Numbered items={g.board_answer_points} /> },
           { key: 'slip', label: 'Don’t slip here', node: <Say>{g.common_slip}</Say> }
         ),
@@ -147,20 +153,20 @@ export const ORGANIC = {
       const id = shortId(q.id);
       return {
         key: id,
-        name: nameFor(data, id),
-        ...scene(data, id),
+        name: nameFor(data, id, q.title),
+        ...scene(data, q),
         parts: [
           { key: 'says', label: 'When the question says', node: <div className="ct-says"><Say>{upper(q.when_question_says)}</Say></div> },
-          { key: 'moves', label: 'Your moves, in order', node: <><Numbered items={q.simple_steps} />{!SCENES[data.code]?.[id] && <MolRow ids={short(q.linked_mol_ids)} />}<Extra id={id} /></> },
+          { key: 'moves', label: 'Your moves, in order', node: <><Numbered items={q.simple_steps} />{!SCENES[data.code]?.[id] && <MolRow ids={short(q.linked_mol_ids)} />}<Extra card={q} /></> },
           { key: 'eg', label: 'For example', node: <Say>{q.quick_example}</Say> },
         ],
       };
     }),
   }),
 
-  mechanism(m) {
+  mechanism(m, { data }) {
     const id = shortId(m.id);
-    const pic = PICTURE[id];
+    const pic = isFirst(data) ? PICTURE[id] : null;
     const box = m.stereochem_and_rate_box;
     return {
       noun: 'Part',
@@ -184,7 +190,7 @@ export const ORGANIC = {
         {
           key: 'why',
           name: pic?.name || 'Rate and outcome',
-          ...(pic && { fig: () => pic.node }),
+          ...(pic ? { fig: () => pic.node } : scene(data, m)),
           parts: [
             { key: 'rate', label: 'How fast it goes', node: <><Rule latex={box.rate_law} /><Say>{box.order}</Say></> },
             { key: 'end', label: 'What you end up with', node: <Say>{box.stereochemistry.replace(/^Not applicable \((.+)\)$/, (_, t) => `No change of shape to report: ${t}`)}</Say> },
@@ -249,7 +255,7 @@ export const ORGANIC = {
   orgtrap(t, { data }) {
     const id = shortId(t.id);
     const list = (word) => t.wrong_vs_right_steps.filter((s) => new RegExp(`^${word} move:`, 'i').test(s)).map((s) => upper(s.replace(/^\w+ move:\s*/i, ''))).join(' ');
-    return { cards: [{ key: id, ...scene(data, id), parts: trapParts(t, list, drawnFor(id)) }] };
+    return { cards: [{ key: id, ...scene(data, t), parts: trapParts(t, list, drawnFor(t, data)) }] };
   },
 
   orghidden: (list, { data }) => ({
@@ -259,12 +265,12 @@ export const ORGANIC = {
       const id = shortId(h.id);
       return {
         key: id,
-        name: nameFor(data, id),
-        ...scene(data, id),
+        name: nameFor(data, id, h.title),
+        ...scene(data, h),
         parts: only(
           { key: 'line', label: 'In simple words', node: <><Say>{h.simple_meaning}</Say><p className="gd-small"><T>{sourceLabel(h.source_location)}</T></p></> },
           ask ? deciding(ask, `Ans: ${answer} ${h.exact_board_answer}`, answer && <Say>{answer}</Say>) : { key: 'ask', label: 'How it is asked', node: <Say>{h.how_cbse_asks_it}</Say> },
-          { key: 'answer', label: 'The board answer', node: <><Board>{h.exact_board_answer}</Board>{drawnFor(id)}<Extra id={id} /></> }
+          { key: 'answer', label: 'The board answer', node: <><Board>{h.exact_board_answer}</Board>{drawnFor(h, data)}<Extra card={h} /></> }
         ),
       };
     }),
@@ -289,7 +295,7 @@ export const ORGANIC = {
     ],
   }),
 
-  orgcompare: (c) => ({
+  orgcompare: (c, { data }) => ({
     cards: [{
       key: c.id,
       across: true,
@@ -297,7 +303,7 @@ export const ORGANIC = {
       noInside: true,
       fig: () => <LookupTable title={c.title} columns={c.columns.map(plainCase)} rows={c.rows.map(([head, ...cells]) => [plainCase(head), ...cells])} />,
       parts: only(
-        shortId(c.id) === 'RC03' && { key: 'ladder', label: 'The ladder', node: <Ladder /> },
+        isFirst(data) && shortId(c.id) === 'RC03' && { key: 'ladder', label: 'The ladder', node: <Ladder /> },
         { key: 'line', label: 'The line that settles it', node: <Board>{c.board_killer_line}</Board> }
       ),
     }],

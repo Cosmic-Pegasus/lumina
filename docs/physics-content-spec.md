@@ -10,13 +10,14 @@ You produce three kinds of file per chapter, all JSON:
 | Practice | The question set, in 3 batches | `src/content/physics/<id>/practice.json` |
 | Diagrams | One small file per figure | `src/content/physics/<id>/diagrams/<ID>.json` |
 
-**The five rules that matter most**
+**The six rules that matter most**
 
 1. **Never write SVG.** Describe a diagram as a JSON scene. The app's drawing engine computes the geometry (Part B).
 2. **Write formulas in real LaTeX**, with stacked fractions, proper powers and subscripts. Never `sigma/(2*e0)` or `1.6 x 10^-19` (Part C).
 3. **One relation per working line.** Each step of a solution does one thing.
 4. **No graph inside a derivation** unless the board question itself asks to plot or sketch one.
-5. **Use only the field names listed here.** The app ignores anything else without any warning.
+5. **Draw only what must be seen.** A picture is there because the idea is visual and it earns marks. A graph is there only when the board prints that graph or asks for it. Never graph a question or its answer (Part A has the test).
+6. **Use only the field names listed here.** The app ignores anything else without any warning.
 
 ---
 
@@ -28,8 +29,34 @@ Do one step per reply. Wait for approval before the next.
 - the topics included, and the topics deleted from the syllabus that must never appear
 - every formula with an ID, a level (1, 2 or 3) and a priority
 - every derivation with its marks and level
-- every graph and every diagram with its ID, and for each diagram what it must show
+- every graph and every diagram with its ID, and for each one: what it must show, and one line on how it earns marks
 - the worked examples, case studies, traps and hidden NCERT lines you plan to use
+
+**Which pictures to plan.** Draw a picture only if both are true:
+
+1. The idea is something you *see*: a direction, a path, a shape, a circuit, rays, a level, a region.
+2. It earns marks: the exam asks for it, prints it, or a student goes wrong without it.
+
+Do not draw a graph of a formula because it exists, a figure for a question that is pure arithmetic, a flowchart of steps, or two pictures that say the same thing. Most chapters need 12 to 25 figures and 3 to 6 graphs. An idea that passes the test must have its picture, so go through this list:
+
+| Chapter | Figures worth drawing | Graphs the board asks for |
+|---|---|---|
+| 1 Electric Charges and Fields | Done | Done |
+| 2 Electrostatic Potential and Capacitance | Equipotential surfaces, potential due to a dipole, work in moving a charge, plates with a dielectric | $V$ and $E$ against $r$ (point charge, shell) |
+| 3 Current Electricity | Drift of electrons, cells in series and parallel, loops for Kirchhoff's rules, the balanced bridge | $V$ against $I$, resistivity against temperature |
+| 4 Moving Charges and Magnetism | Circular and helical path, field of a loop and a solenoid, force between wires, torque on a coil, galvanometer changed to ammeter and voltmeter | $B$ against $r$ for a thick wire |
+| 5 Magnetism and Matter | Field lines of a bar magnet, field lines through dia, para and ferro samples | Susceptibility against temperature |
+| 6 Electromagnetic Induction | Lenz's law with a moving magnet, motional emf in a rod on rails, two coils | Flux and emf against time |
+| 7 Alternating Current | Phasors for R, L, C and LCR, a transformer | $v$ and $i$ against $\omega t$, reactance against frequency, resonance |
+| 8 Electromagnetic Waves | $\vec{E}$, $\vec{B}$ and direction of travel at right angles | None beyond that wave |
+| 9 Ray Optics | Image formation in each case, refraction at a curved surface, total internal reflection, prism, microscope, telescope | Deviation against angle of incidence |
+| 10 Wave Optics | Huygens construction for reflection and refraction, double slit geometry, single slit | Intensity patterns |
+| 11 Dual Nature of Radiation and Matter | The photocell set-up | Photocurrent against intensity and voltage, stopping potential against frequency |
+| 12 Atoms | Alpha scattering, energy levels with the spectral series | Number scattered against angle |
+| 13 Nuclei | None needed | Binding energy per nucleon, potential energy of two nucleons |
+| 14 Semiconductor Electronics | Energy bands, p-n junction, half wave and full wave rectifier | Diode in forward and reverse bias, rectifier input and output |
+
+If a topic here has been removed from the current syllabus, leave it out.
 
 **Step 2. Notes, batches 1 to 8**, one batch per reply (Part D).
 
@@ -157,7 +184,7 @@ Colours also come from the engine, so the figure works in light and dark themes.
 
 - **World units, with y pointing up.** Not pixels.
 - **Angles are in degrees**, anticlockwise from the right: 0 right, 90 up, 180 left, −90 down.
-- **Any number may be a formula in quotes** using your `params`: `"-a"`, `"2*a"`, `"a*sin(th)"`. Allowed: `sin cos tan` (in degrees), `sqrt`, `abs`, `atan2(y, x)`, `min`, `max`, `pi`.
+- **Any number may be a formula in quotes** using your `params`: `"-a"`, `"2*a"`, `"a*sin(th)"`. Allowed: `sin cos tan` (in degrees), `sqrt`, `exp`, `abs`, `atan2(y, x)`, `min`, `max`, `pi`.
 - **Order matters.** An element can only refer to IDs that appear above it.
 - The file name is the ID plus `.json`.
 
@@ -521,7 +548,7 @@ Two lines that look equally right. One is wrong.
 
 These exist now: `rub`, `coulomb`, `spheres`, `addforces`, `corners`, `testcharge`, `quantised`, `frame`, `falloff`, `wave`, `lines:single`, `lines:dipole`, `dipole:axial`, `dipole:equator`, `dipole:short`, `torque`, `flux`, `gauss`, `cubes`, `cubes:corner`, `probe:wire`, `probe:sheet`, `probe:shell`, `probe:atom`, `sheets`, `medium`, `medium:4`, `tracks`, `uneven`, `ring`.
 
-They belong to Chapter 1. **Never invent a name.** For another chapter, leave `live` out and list, after the JSON, the ideas that would be clearer if they moved: what moves, what the student controls, and which formula changes with it. A developer builds those in `src/components/PhysicsV2/live/`.
+They belong to Chapter 1. **Never invent a name.** For another chapter, leave `live` out and list, after the JSON, the ideas that would be clearer if they moved: what moves, what the student controls, and which formula changes with it. A developer builds those in `src/features/physics/live/`.
 
 Never show the same picture on two pages in a row.
 
@@ -1069,16 +1096,18 @@ The app writes the four options itself, so only give the letter:
 **Visuals**
 - [ ] No SVG anywhere
 - [ ] Every `FIG`, `M` and `WE` ID used has a scene file
+- [ ] Every picture passes both parts of the test in Part A, and none is a graph of a question or an answer
+- [ ] Every idea in the chapter's row of the Part A table has its picture, if it is still in the syllabus
 - [ ] No graph in a derivation, unless the question asks for one
 - [ ] No practice figure gives away its answer
-
----
 
 **`show_first`**
 - [ ] Every item has one, and every derivation and example step has a `do` label of 6 words or fewer.
 - [ ] Every `ask` has real numbers, and every "=" was checked on both sides.
 - [ ] Every `keys` entry appears word for word in its definition.
 - [ ] Every `live` name is on the list in Part C2.
+
+---
 
 ## Part G. For the person running this (not the AI)
 

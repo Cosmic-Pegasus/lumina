@@ -37,6 +37,18 @@
   --hue-clear: rgba(210, 232, 245, 0.2);
   --o-oxygen: #ffa08a;
   --o-nitrogen: #a9c6ff;
+  /* figures from the chapter's own files */
+  --vesper-svg-bg: transparent;
+  --vesper-svg-border: transparent;
+  --vesper-svg-ink: var(--ink);
+  --vesper-svg-muted: var(--soft);
+  --vesper-svg-guide: var(--soft);
+  --vesper-svg-metal: color-mix(in srgb, var(--ink) 14%, var(--g));
+  --vesper-svg-force: var(--line);
+  --vesper-svg-field: var(--p-solute);
+  --vesper-svg-gauss: var(--p-solute);
+  --vesper-svg-pos: var(--p-cation);
+  --vesper-svg-neg: var(--p-solvent);
 }
 .gd[data-subject='chemistry'].is-paper {
   --positive: #0b5f46;
@@ -108,8 +120,10 @@
 
 /* ── Pictures sit straight on the page: no cards round them ── */
 .gd .wm, .gd .om-panel, .gd .om-player { padding: 0; border: 0; border-radius: 0; background: none; }
-.gd .om-rxs > .om-rx, .gd .ch-stack > .om-rx, .gd .om-chain .om-rx { padding: 12px 0; border: 0; border-radius: 0; background: none; }
+.gd .om-rxs > .om-rx, .gd .ch-stack > .om-rx, .gd .om-chain .om-rx { padding: 12px 6px; border: 0; border-radius: 0; background: none; }
 .gd .om-rxs { gap: 26px; }
+/* room at both ends, so a long name under a small molecule is not cut */
+.gd .om-rx { width: calc(100% + 12px); margin-inline: -6px; padding-inline: 6px; }
 .gd .wm-svg { max-width: 620px; margin: 0; }
 .gd .wm-says { font-size: 17px; }
 .gd .wm-chips button { min-height: 44px; font-size: 15.5px; border-radius: 999px; padding: 6px 16px; }

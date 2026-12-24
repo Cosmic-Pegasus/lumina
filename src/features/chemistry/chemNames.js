@@ -54,7 +54,14 @@ const NAMES = {
   },
 };
 
-const PEOPLE = /^(?:Henry|Raoult|Hoff|Dalton|Kelvin|Zaitsev|Grignard|Markovnikov|Lucas|Ziegler|Wurtz|Fittig|Finkelstein|Swarts|Sandmeyer|Friedel|Crafts|Williamson|Dow|Latimer|Mohr|Bohr|Wacker|Contact|Hund|Pauli)/;
+const PEOPLE = /^(?:Henry|Raoult|Hoff|Dalton|Kelvin|Zaitsev|Grignard|Markovnikov|Lucas|Ziegler|Wurtz|Fittig|Finkelstein|Swarts|Sandmeyer|Friedel|Crafts|Williamson|Dow|Latimer|Mohr|Bohr|Wacker|Contact|Hund|Pauli|Daniell|Nernst|Faraday|Kohlrausch|Arrhenius|Werner|Hofmann|Gabriel|Hinsberg|Tollens|Fehling|Benedict|Cannizzaro|Clemmensen|Wolff|Kishner|Rosenmund|Stephen|Etard|Gattermann|Koch|Hell|Volhard|Zelinsky|Kolbe|Reimer|Tiemann|Haworth|Fischer|Jahn|Teller)(?![a-z])/;
+/** "The Daniell cell" is in sentence case already, so its capitals are names. "Preparation of Phenol" is not. */
+const SMALL = /^(?:with|from|into|than|that|when|over|versus|under|their|does|using|through|between|against|during|about|only)$/;
+const isSentence = (t) => {
+  if (/[=(]/.test(t)) return false;
+  const rest = t.split(/[\s/()-]+/).slice(1);
+  return rest.filter((w) => /^[a-z]{4,}$/.test(w) && !SMALL.test(w)).length >= Math.max(1, rest.filter((w) => /^[A-Z][a-z]{2,}/.test(w)).length);
+};
 const OPEN = '\uE010';
 const SHUT = '\uE011';
 
@@ -64,7 +71,7 @@ export function tidyName(raw, keepCase = false) {
     .replace(/\$([^$]*)\$/g, (_, m) => `$${m.replace(/_(?:\{(?:\\text\{)?([^{}]*)\}*|\\text\{([^{}]*)\}|(\w))/g, (x, a, b, c) => `${OPEN}${a || b || c}${SHUT}`)}$`)
     .replace(/(?<=\w)_(?:\{([^}]*)\}|(\w))/g, (_, a, b) => `${OPEN}${a || b}${SHUT}`);
   const text = plainText(marked).replace(/Δ\s+/g, 'Δ').replace(/'/g, '’').replace(/\s*&\s*/g, ' and ');
-  const cased = keepCase ? text : text.split(/([\s/()-]+)/).map((w, i) => (i && !PEOPLE.test(w) && /^(?:[A-Z][a-z]{2,}[’a-z]*[,:;.?]?|Of|Is|At|To|In|By|As|On|Or|If|A|An|TO|BY)$/.test(w) ? w.toLowerCase() : w)).join('');
+  const cased = keepCase || isSentence(text) ? text : text.split(/([\s/()-]+)/).map((w, i) => (i && !PEOPLE.test(w) && /^(?:[A-Z][a-z]{2,}[’a-z]*[,:;.?]?|Of|Is|At|To|In|By|As|On|Or|If|A|An|TO|BY)$/.test(w) ? w.toLowerCase() : w)).join('');
   return cased.replaceAll(OPEN, '_{').replaceAll(SHUT, '}').trim();
 }
 

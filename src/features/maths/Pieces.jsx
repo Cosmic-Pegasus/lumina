@@ -174,6 +174,5 @@ export const whichLine = (s, { key = 'slip', label = 'Which line is right?', see
 
 /* ── Pictures ── */
 
-export const isFlow = (v) => v?.component === 'algebra_flow';
 export const visualCard = (v, more) => watch({ key: v.id, name: sayMath(v.title), picture: <Picture visual={v} />, words: v.build_up_stages, ...more });
 

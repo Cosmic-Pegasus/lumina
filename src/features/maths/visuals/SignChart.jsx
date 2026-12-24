@@ -1,11 +1,9 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Label, T, Tex } from '../MathBits';
-import { splitSource } from '../mathText';
 import { StageBar, part, useStages } from './Stages';
 import { useCalm } from '../../../utils/motion';
 
-const BEHAVE = { keep_positive: 'Keep as it is', flip_sign: 'Put a minus in front', 'Keep as is': 'Keep as it is', 'Flip sign': 'Put a minus in front', 'All three flip': 'Minus in front of all three', 'First keeps, next two flip': 'Keep the first, minus on the other two', 'First two keep, last flips': 'Keep the first two, minus on the last' };
 const sign = (x) => x.replace(/-/g, '−');
 const name = (label) => String(label).replace(/\s*\(.*?\)\s*$/, '').replace(/^\$|\$$/g, '');
 const tex = (label) => name(label).replace(/^[−-]?(\d+)\/(\d+)$/, '\\tfrac{$1}{$2}').replace('−', '-');
@@ -26,8 +24,8 @@ export default function SignChart({ visual }) {
 
   return (
     <figure ref={ref} className="mx-fig">
-      <div className="mx-tabs" role="group" aria-label="Choose an example">
-        {tracks.map((x, k) => <button key={x.track_id} type="button" aria-pressed={k === i} onClick={() => setI(k)}><T>{splitSource(x.title).title.replace(/^(?:Cubic Modulus|Linear Sum) /, '').replace(/^(\$\|x\^3 - x\|) = .*?\$ on/, '$1$ on')}</T></button>)}
+      <div className="mx-tabs" role="group" aria-label="Choose an example" hidden={tracks.length < 2}>
+        {tracks.map((x, k) => <button key={x.track_id} type="button" aria-pressed={k === i} onClick={() => setI(k)}><T>{x.title}</T></button>)}
       </div>
       <div className="mx-signs" style={{ '--n': n }}>
         <div className="mx-signs-line" aria-hidden="true">
@@ -53,13 +51,13 @@ export default function SignChart({ visual }) {
         </table>
       </div>
       <div className={`mx-signs-end ${s >= 2.7 ? 'is-on' : ''}`} aria-hidden={s < 2.7}>
-        <Label tone="good">So the bars open like this</Label>
+        <Label tone="good"><T>{t.result_label || 'So the bars open like this'}</T></Label>
         <ul>
           {t.intervals.map((v, k) => (
             <li key={k}>
               <Tex>{`[${tex(t.critical_points[k].label)},\\ ${tex(t.critical_points[k + 1].label)}]`}</Tex>
-              <span>{BEHAVE[v.behavior] || v.behavior}</span>
-              <Tex>{v.dropped_expr_latex}</Tex>
+              <span><T>{v.behavior}</T></span>
+              {v.dropped_expr_latex && <Tex>{v.dropped_expr_latex}</Tex>}
             </li>
           ))}
         </ul>

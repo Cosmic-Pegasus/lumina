@@ -9,12 +9,13 @@ import { Board, Line, Say, choice } from './Pieces';
 const ROUND = 10;
 /** Types whose questions can honestly be solved by the other's method are never offered against each other. */
 const ALIKE = { 'MATH12-CH07': [['FORM02', 'FORM10'], ['FORM04', 'FORM05'], ['FORM06', 'FORM07'], ['FORM08', 'FORM09'], ['FORM01', 'FORM03'], ['FORM02', 'FORM03'], ['FORM10', 'FORM13', 'FORM14'], ['FORM11', 'FORM12', 'FORM13'], ['FORM02', 'FORM04'], ['FORM03', 'FORM14'], ['FORM02', 'FORM08'], ['FORM01', 'FORM02'], ['FORM06', 'FORM02']] };
+const noMethod = (data, id) => data.meta.chapter_id === 'MATH12-CH07' && id === 'FORM15';
 const mix = (list) => list.map((x) => [Math.random(), x]).sort((a, b) => a[0] - b[0]).map((x) => x[1]);
 
 /** Every question of the chapter whose method is known. */
 function poolOf(data) {
   const out = [];
-  Object.values(data.forms).filter((f) => f.id !== 'FORM15').forEach((f) => {
+  Object.values(data.forms).filter((f) => !noMethod(data, f.id)).forEach((f) => {
     const s = f.show_first;
     if (!s) return;
     out.push({ form: f.id, q: s.pair.question_latex, first: s.worked.moves[0].example_latex, tip: s.pair.note });
@@ -26,7 +27,7 @@ function poolOf(data) {
 
 /** Ten questions with nothing to solve: only name the method. Different types come one after another. */
 function roundOf(pool, data) {
-  const alike = ALIKE[data.meta.chapter_id] || [];
+  const alike = ALIKE[data.meta.chapter_id] || data.meta.look_alikes || [];
   const picked = [];
   const byForm = {};
   mix(pool).forEach((x) => { (byForm[x.form] ??= []).push(x); });
@@ -35,7 +36,7 @@ function roundOf(pool, data) {
   }
   return picked.map((x) => {
     const near = alike.filter((g) => g.includes(x.form)).flat();
-    const others = mix(Object.keys(data.forms).filter((id) => id !== x.form && id !== 'FORM15' && !near.includes(id))).slice(0, 3);
+    const others = mix(Object.keys(data.forms).filter((id) => id !== x.form && !noMethod(data, id) && !near.includes(id))).slice(0, 3);
     return { ...x, options: mix([x.form, ...others]).map((id) => ({ id, text: data.forms[id].pattern_name })) };
   });
 }

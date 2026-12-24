@@ -137,7 +137,7 @@
 .mt-glance dd b { display: block; font-weight: 640; font-size: 19px; }
 
 /* ── Pictures sit straight on the page ── */
-.gd .mx-fig, .mt-twin, .mt-area { margin: 0; }
+.gd .mx-fig, .mt-area { margin: 0; }
 .gd .mx-tick { font-size: 13px; }
 .gd .mx-legend { font-size: 15.5px; }
 .gd .mx-map { padding: 6px 0; border-radius: 0; background: none; }
@@ -156,21 +156,13 @@
 .gd .mx-dial input:active { cursor: grabbing; }
 .gd .mx-dial input::-webkit-slider-thumb { width: 24px; height: 24px; border: 0; box-shadow: none; }
 .gd .mx-dial input::-moz-range-thumb { width: 24px; height: 24px; border: 0; box-shadow: none; }
-.mt-twin-say { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; font-size: 16px; }
-.mt-twin-say > span { min-width: 0; color: var(--tone); }
-.mt-twin-say b { flex: none; font-weight: 640; font-variant-numeric: tabular-nums; color: var(--c-c); }
-.mt-twin .mx-plot + .mt-twin-say { margin-top: 6px; }
-.mt-twin figcaption, .mt-area figcaption { color: var(--soft); font-size: 16px; line-height: 1.5; }
+.mt-area figcaption { color: var(--soft); font-size: 16px; line-height: 1.5; }
 .mt-area-say { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; margin-top: 8px; color: var(--soft); font-size: 18px; font-variant-numeric: tabular-nums; }
 .mt-area-say b { color: var(--ink); font-size: 27px; font-weight: 640; font-stretch: 90%; }
 .mt-area-say [class^='tone-'] { color: var(--tone); font-weight: 640; }
 @media (min-width: 820px) {
   .mt-again { display: none; }
   .is-inside .gd-fig > * { max-width: 1080px; margin: 0 auto; }
-  .is-inside .mt-twin { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 44px; align-items: end; max-width: none; }
-  .is-inside .mt-twin > .mt-twin-say.tone-a { grid-area: 1 / 2; margin: 0; }
-  .is-inside .mt-twin > .mx-plot { grid-row: 2; }
-  .is-inside .mt-twin > :is(label, figcaption) { grid-column: 1 / -1; }
 }
 
 /* ── Typing maths ── */
@@ -196,23 +188,14 @@
 .mt-verdict.is-ok b { color: var(--positive); }
 .mt-verdict.is-off { color: var(--negative); }
 
-/* ── The graph pad ── */
+/* ── A tool: controls on the left, what they make on the right ── */
 .mt-pad { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); gap: 0 72px; align-items: start; padding-top: clamp(20px, 4vh, 44px); padding-bottom: 150px; }
 .mt-pad h1, .mt-score h1 { font-size: clamp(36px, 4.4vw, 62px); font-weight: 680; line-height: 1; letter-spacing: -0.028em; }
 .mt-pad-side { position: sticky; top: calc(74px + clamp(20px, 4vh, 44px)); }
 .mt-pad-side > p:first-of-type { margin: 14px 0 26px; color: var(--soft); font-size: 17px; line-height: 1.5; }
 .mt-chips { display: flex; flex-wrap: wrap; gap: 0 20px; margin-top: 6px; font-size: 16px; }
-.mt-total { margin-top: 18px; padding-top: 18px; box-shadow: inset 0 1.5px var(--rule); font-size: 21px; }
-.mt-total .katex-display { margin: 0 !important; text-align: left; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; padding: 4px 0; }
-.mt-total .katex-display > .katex { text-align: left; }
-.mt-total strong { display: block; margin-top: 4px; font-size: 34px; font-weight: 660; font-stretch: 88%; line-height: 1.15; font-variant-numeric: tabular-nums; }
-.mt-total p { min-height: 1.5em; margin-top: 4px; color: var(--soft); font-size: 16px; line-height: 1.5; }
 .mt-tip { margin-top: 14px; font-family: var(--serif); font-size: 17.5px; line-height: 1.55; max-width: 32em; }
-.mt-pad-main > .mx-plot .mx-plot-box { cursor: ew-resize; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
 .mt-say .mx-im.is-tall, .gd-read .mx-im.is-tall { display: inline-block; max-width: 100%; padding: 5px 0; }
-.mt-pad-tools > div:first-child { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 40px; }
-.mt-pad-tools .mx-dial { grid-template-columns: minmax(0, 1fr) auto; gap: 0 14px; }
-.mt-pad-tools .mx-dial input { grid-column: 1 / -1; grid-row: 2; }
 .mt-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
 .mt-pad-main > section { margin-top: 40px; padding-top: 24px; box-shadow: inset 0 2.4px var(--line); }
 .mt-pad-main > section h2 { font-size: 25px; }
@@ -251,7 +234,6 @@
   .gd .mx-signs-line { height: 42px; }
   .gd .mx-signs-end { margin-top: 10px; }
   .gd .mx-signs-end li { padding: 4px 0; font-size: 15px; }
-  .mt-twin figcaption { display: none; }
 }
 @media (max-width: 819px) {
   .mt-ln, .gd-work .mt-ln { font-size: 19.5px; }
@@ -266,7 +248,6 @@
   .mt-why { padding-right: 0; }
   .mt-pad { display: block; padding-top: 14px; padding-bottom: 130px; }
   .mt-pad-side { position: static; margin-bottom: 22px; }
-  .mt-pad-tools > div:first-child { grid-template-columns: minmax(0, 1fr); }
   .mt-swap { gap: 0 22px; }
   .mt-input input { font-size: 18px; }
   .mt-keys { flex-wrap: nowrap; }

@@ -2,7 +2,7 @@
 import React from 'react';
 import { Help } from '../guided/Answers';
 import ChemGraph, { axisName } from './ChemGraph';
-import ChemScene from './scenes';
+import ChemScene, { hasScene } from './scenes';
 import { T } from './ChemBits';
 import { isGraph } from './ChemVisual';
 import { marksText, sourceLabel, splitAssertion, splitMcq, takeMarks } from './chemText';
@@ -105,7 +105,7 @@ export const formulaCard = (f, ctx, extra) => {
   };
 };
 
-const graphCards = (g, again, points) => ({
+const graphCards = (g, again, points, azeotrope) => ({
   cards: [{
     key: g.id,
     figLate: again,
@@ -113,7 +113,7 @@ const graphCards = (g, again, points) => ({
     noInside: again,
     fig: ({ shown }) => (again && shown < 2 ? <Blank x={axisName(g.x_axis)} y={axisName(g.y_axis)} /> : <ChemGraph graph={g} />),
     parts: only(
-      again && { key: 'draw', label: 'Draw it from memory', node: <Say>Copy the two axes on paper. Add the dashed ideal line, then the real curve, and mark the azeotrope.</Say> },
+      again && { key: 'draw', label: 'Draw it from memory', node: <Say>{azeotrope ? 'Copy the two axes on paper. Add the dashed ideal line, then the real curve, and mark the azeotrope.' : 'Copy the two axes on paper. Draw the curve and mark the points that matter.'}</Say> },
       { key: 'shape', label: again ? 'Now compare' : 'What it looks like', node: <Say>{g.simple_shape}</Say> },
       { key: 'tells', label: points ? 'Why it bends' : 'What it tells you', node: <>{g.slope_in_simple_words && !points && <Say>{g.slope_in_simple_words}</Say>}<Points items={points || g.key_points} /></> },
       boardParts(g.board_question_example)
@@ -129,7 +129,7 @@ export const PHYSICAL = {
     return {
       noun: 'Card',
       cards: [
-        { key: 'R', name: nameFor(ctx.data, 'strip-R', 'The gas constant'), raw: 'R (atm)', parts: [{ key: 'values', node: <Rows rows={gas.map((c) => [c.value.replace(/\s*\(=.*$/, ''), c.when_to_use])} /> }] },
+        ...(gas.length ? [{ key: 'R', name: nameFor(ctx.data, 'strip-R', 'The gas constant'), raw: 'R (atm)', parts: [{ key: 'values', node: <Rows rows={gas.map((c) => [c.value.replace(/\s*\(=.*$/, ''), c.when_to_use])} /> }] }] : []),
         ...rest.map((c) => ({ key: c.symbol, name: nameFor(ctx.data, 'strip-water', c.symbol), raw: c.symbol, parts: [{ key: 'values', node: <><ul className="ct-values">{c.value.split(/,\s+/).map((v) => <li key={v}><T>{v}</T></li>)}</ul><Say soft>{c.when_to_use}</Say></> }] })),
         ...stripCards([...p.unit_and_molar_mass_triggers, ...p.log_and_math_shortcuts], ctx.data),
       ].map(({ raw, ...c }) => (raw ? { ...c, ...stripCards([raw], ctx.data, true)[0], key: c.key, name: c.name, parts: c.parts } : c)),
@@ -167,7 +167,7 @@ export const PHYSICAL = {
     noun: 'Clue',
     cards: list.map((q) => ({
       key: q.id,
-      name: nameFor(ctx.data, q.id),
+      name: nameFor(ctx.data, q.id, q.title),
       ...figOf(q.visual_ref, ctx, q.id),
       parts: only(
         { key: 'says', label: 'When the question', node: <div className="ct-says"><Say>{q.when_question_says.replace(/^[A-Z]/, (c) => c.toLowerCase())}</Say></div> },
@@ -199,7 +199,7 @@ export const PHYSICAL = {
 
   reasons: (list, ctx) => ({
     noun: 'Question',
-    cards: list.map((r) => reasonCard({ key: r.id, name: nameFor(ctx.data, r.id), ...figOf(r.visual_ref, ctx, r.id), ask: r.question, idea: r.simple_why, points: r.board_answer_points, proof: r.data_proof_or_example })),
+    cards: list.map((r) => reasonCard({ key: r.id, name: nameFor(ctx.data, r.id, r.title), ...figOf(r.visual_ref, ctx, r.id), ask: r.question, idea: r.simple_why, points: r.board_answer_points, proof: r.data_proof_or_example })),
   }),
 
   derivation: (d, ctx) => ({
@@ -216,9 +216,9 @@ export const PHYSICAL = {
     }],
   }),
 
-  graph: ({ graph: g, again }) => graphCards(g, again),
+  graph: ({ graph: g, again }, { data }) => graphCards(g, again, null, data.chapterId === 'solutions'),
 
-  diagram: (d) => ({ cards: [{ key: d.id, across: true, figFirst: true, fig: () => <ChemScene id={d.id} />, parts: [{ key: 'rule', node: <Sub title="When you draw it in the exam">{d.exam_drawing_rule}</Sub> }] }] }),
+  diagram: (d) => ({ cards: [{ key: d.id, ...(hasScene(d.id) && { across: true, figFirst: true, fig: () => <ChemScene id={d.id} /> }), parts: [{ key: 'rule', node: <Sub title="When you draw it in the exam">{d.exam_drawing_rule}</Sub> }] }] }),
 
   case: (c, ctx) => caseCards(c, {
     ask: (q) => Number(/\[(\d)M\]/.exec(q.q_no)?.[1]) || null,
@@ -236,7 +236,7 @@ export const PHYSICAL = {
     noun: 'Line',
     cards: list.map((h) => ({
       key: h.id,
-      name: nameFor(ctx.data, h.id),
+      name: nameFor(ctx.data, h.id, h.title),
       ...figOf(h.visual_ref, ctx, h.id),
       parts: [
         { key: 'line', label: 'In simple words', node: <><Say>{h.simple_meaning}</Say><p className="gd-small"><T>{sourceLabel(h.source_location)}</T></p></> },
@@ -250,7 +250,7 @@ export const PHYSICAL = {
     noun: 'Question',
     cards: list.map((r) => ({
       key: r.id,
-      name: nameFor(ctx.data, r.id),
+      name: nameFor(ctx.data, r.id, r.title),
       parts: only(
         { key: 'ask', label: 'Guess first', node: <Ask text={r.twist_question} /> },
         { key: 'working', label: 'The working', node: <>{r.formula_latex && <div className="ct-start"><Written latex={r.formula_latex} /></div>}<Numbered items={r.steps} /></> },

@@ -26,6 +26,7 @@
 
 const FUNCS = {
   sqrt: Math.sqrt,
+  exp: Math.exp,
   abs: Math.abs,
   sin: (d) => Math.sin((d * Math.PI) / 180),
   cos: (d) => Math.cos((d * Math.PI) / 180),

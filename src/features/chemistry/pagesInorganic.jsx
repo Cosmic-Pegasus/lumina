@@ -126,7 +126,7 @@ export const INORGANIC = {
       const { side, rest } = pictures([q.visual_ref, q.linked_graph_id], ctx, q.id);
       return {
         key: q.id,
-        name: nameFor(ctx.data, q.id),
+        name: nameFor(ctx.data, q.id, q.title),
         ...side,
         parts: only(
           { key: 'says', label: 'When the question says', node: says.length > 1 ? <Points items={says} /> : <div className="ct-says"><Say>{says[0]}</Say></div> },
@@ -159,7 +159,7 @@ export const INORGANIC = {
       const { side, rest } = pictures([h.visual_ref, h.linked_graph_id], ctx, h.id);
       return {
         key: h.id,
-        name: nameFor(ctx.data, h.id),
+        name: nameFor(ctx.data, h.id, h.title),
         ...side,
         parts: [
           { key: 'line', label: 'In simple words', node: <><Say>{h.simple_meaning}</Say><p className="gd-small">{sourceLabel(h.source_location)}</p></> },
@@ -174,7 +174,7 @@ export const INORGANIC = {
     noun: 'Question',
     cards: list.map((r) => ({
       key: r.id,
-      name: nameFor(ctx.data, r.id),
+      name: nameFor(ctx.data, r.id, r.title),
       parts: [
         { key: 'ask', label: 'Guess first', node: <Ask text={r.twist_question} /> },
         { key: 'working', label: 'The working', node: <Numbered items={r.simple_steps} /> },

@@ -9,19 +9,11 @@ const R = W - 40;
 const TOP = 46;
 const LOW = 168;
 
-const bare = (t) => String(t).replace(/\$/g, '').replace(/−/g, '-');
-const amount = (node) => {
-  const v = bare(node).split('=')[1]?.replace(/\(.*$/, '').replace(/\\pi/g, 'pi').trim();
-  return tryCompile(v)?.(0) ?? 0;
-};
-const note = (node) => /\(([a-z]+)\)/.exec(node)?.[1] || '';
-
 /** x walks along the top line; t answers on the line below. You see whether the limits keep their order or swap. */
 function Map({ map, s }) {
-  const rule = /t = ([^)]+\)?.*?)\)?\$?\)?$/.exec(bare(map.title))?.[1].replace(/\\(cos|sin)\s*/g, '$1 ') || 'x';
-  const f = useMemo(() => tryCompile(rule.replace(/\)+$/, '')) || ((x) => x), [rule]);
-  const [a, b] = map.domain_nodes.map(amount);
-  const ts = map.codomain_nodes.map(amount);
+  const f = useMemo(() => tryCompile(map.rule_expr) || ((x) => x), [map.rule_expr]);
+  const [a, b] = map.x_limits;
+  const ts = [f(a), f(b)];
   const [lo, hi] = [Math.min(...ts), Math.max(...ts)];
   const [k, setK] = useState(0);
   const x = a + (b - a) * k;
@@ -32,7 +24,7 @@ function Map({ map, s }) {
   const show = (v) => (Math.abs(v - Math.PI) < 0.01 ? 'π' : (Math.round(v * 100) / 100).toString().replace('-', '−'));
   return (
     <div className={`mx-map ${s ? 'is-on' : ''}`}>
-      <Label><T>{map.heading || map.title.replace(/^Map [A-Z]: /, '').replace(/\((\$t[^)]*\$)\)|\$\(t = (.*)\)\$/, (_, p, q) => (p ? p : `$t = ${q}$`))}</T></Label>
+      <Label><T>{map.heading}</T></Label>
       <svg viewBox={`0 0 ${W} 214`} role="img" aria-label={`${down ? 'The limits swap order' : 'The limits keep their order'}`}>
         <text className="mx-map-n" x="4" y={TOP + 5}>x</text>
         <text className="mx-map-n" x="4" y={LOW + 5}>t</text>
@@ -56,8 +48,7 @@ function Map({ map, s }) {
         <input type="range" min="0" max="1" step="0.01" value={k} onChange={(e) => setK(Number(e.target.value))} aria-valuetext={`x is ${show(x)}, t is ${show(t)}`} />
         <output><Tex>{`t = ${t.toFixed(2)}`}</Tex></output>
       </label>
-      <p className={`mx-map-verdict ${down ? 'is-swap' : ''}`}><T>{map.verdict_badges.join('. ')}</T>.</p>
-      <span className="ev2-sr-only">{map.domain_nodes.map(note).join(', ')}</span>
+      <p className={`mx-map-verdict ${down ? 'is-swap' : ''}`}><T>{map.verdict}</T></p>
     </div>
   );
 }
@@ -66,7 +57,7 @@ export default function LimitMap({ visual }) {
   const { ref, s, stage, go } = useStages(visual.build_up_stages.length, 900);
   return (
     <figure ref={ref} className="mx-fig">
-      <div className="mx-panels">{visual.params.maps.map((m, i) => <Map key={m.map_id} map={m} s={s > i + 0.3 || stage === 0} />)}</div>
+      <div className="mx-panels">{visual.params.maps.map((m, i) => <Map key={i} map={m} s={s > i + 0.3 || stage === 0} />)}</div>
       <StageBar captions={visual.build_up_stages} stage={stage} go={go} />
     </figure>
   );

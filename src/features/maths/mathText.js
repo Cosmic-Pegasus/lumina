@@ -247,6 +247,15 @@ function english(tokens, i) {
 
 const LOUD = 'ALWAYS|NEVER|ONLY|BOTH|NOT|FIRST|SAME|DIVIDE|PLUS|MINUS|EXACT|IMMEDIATELY|ONE|ANY|BEFORE|EVERY|DO|TWICE|BOTTOM|TOP|MUST|NO|SUM';
 
+/** What every chapter needs: bold, formula numbers a student can tap, and marks said in words. */
+const marked = (s) => s
+  .replace(/\bMATH\d+-CH\d+-(?=[A-Z])/g, '')
+  .replace(/\*\*([^*]+)\*\*/g, (_, w) => STRONG(w))
+  .replace(/\bF(\d{2})\b/g, (_, a) => REF(`F${a}`))
+  .replace(/(\d(?:\.\d)?)M to (\d(?:\.\d)?)M\b/g, (_, a, b) => `${marksText(+a).replace(/ marks?/, '')} to ${marksText(+b)}`)
+  .replace(/-?\b(\d(?:\.\d)?)M\b/g, (_, a) => marksText(+a));
+
+/** The integrals file was written before maths had to be marked with $, so its text is read with more care. */
 const words = (s) =>
   s
     .replace(/\bMATH\d+-CH\d+-(?=[A-Z])/g, '')
@@ -309,8 +318,9 @@ const mathSpan = (m) => {
 
 const SPLIT = /(\$[^$]+\$|`[^`]+`(?!\s*[-–]\s*`))/g;
 
-export function tidy(raw) {
+export function tidy(raw, guess) {
   if (typeof raw !== 'string' || !raw) return raw;
+  if (!guess) return raw.split(SPLIT).map((p, i) => (i % 2 ? p : marked(p))).join('').trim();
   // ids and marks inside code marks are words; settle them before looking for maths
   const s = words(raw.replace(/`(F\d{2}|-?\d(?:\.\d)?M)`/g, '$1'))
     .split(SPLIT)
@@ -350,15 +360,15 @@ const ruleNames = (s) => s
   })
   .replace(/(^|[.!?]\s)(the|changing)(?= )/g, (_, b, w) => b + w[0].toUpperCase() + w.slice(1));
 
-const KEEP = new Set(['id', 'form_id', 'choose_form_id', 'formula_ids', 'linked_formula_ids', 'visual_ref', 'visual_refs', 'form_ids', 'linked_form_ids', 'linked_archetype_ids', 'archetype_id', 'component', 'tier', 'expr', 'style', 'sympy_expr', 'sympy_check', 'flow_type', 'type', 'kind', 'track_id', 'map_id', 'panel_id', 'signs', 'product_signs', 'sign', 'edges', 'chapter_id', 'schema_version', 'source_tag', 'ncert_ref', 'source_location', 'marks_band', 'marks_saved', 'penalty', 'pyq_freq', 'rule_id', 'sub_id']);
+const KEEP = new Set(['id', 'form_id', 'choose_form_id', 'formula_ids', 'linked_formula_ids', 'visual_ref', 'visual_refs', 'form_ids', 'linked_form_ids', 'linked_archetype_ids', 'archetype_id', 'component', 'tier', 'expr', 'rule_expr', 'tone', 'side', 'light', 'style', 'sympy_expr', 'sympy_check', 'flow_type', 'type', 'kind', 'track_id', 'map_id', 'panel_id', 'signs', 'product_signs', 'sign', 'edges', 'chapter_id', 'schema_version', 'source_tag', 'ncert_ref', 'source_location', 'marks_band', 'marks_saved', 'penalty', 'pyq_freq', 'rule_id', 'sub_id']);
 
-export function tidyDeep(o, key = '') {
+export function tidyDeep(o, guess, key = '') {
   if (typeof o === 'string') {
     if (KEEP.has(key)) return o;
-    return /latex$|^given_extracted$/.test(key) ? tidyLatex(o) : tidy(o);
+    return /latex$|^given_extracted$/.test(key) ? (guess ? tidyLatex(o) : o) : tidy(o, guess);
   }
-  if (Array.isArray(o)) return KEEP.has(key) ? o : o.map((x) => tidyDeep(x, key));
-  if (o && typeof o === 'object') return Object.fromEntries(Object.entries(o).map(([k, v]) => [k, KEEP.has(k) ? v : tidyDeep(v, k)]));
+  if (Array.isArray(o)) return KEEP.has(key) ? o : o.map((x) => tidyDeep(x, guess, key));
+  if (o && typeof o === 'object') return Object.fromEntries(Object.entries(o).map(([k, v]) => [k, KEEP.has(k) ? v : tidyDeep(v, guess, k)]));
   return o;
 }
 

@@ -75,7 +75,7 @@ function tidyOrganic(raw, names = {}) {
 }
 
 const MATHS_KEY = /_latex$|^(?:rate_law|given_extracted)$/;
-const SKIP_KEY = /^(?:id|\w+_ids?|smiles|formula|reactant|product|arrows|template(?:_refs?|_stage_ref)?|priority|pyq_freq|tier|chapter_id|schema_version|organic_mode|batch_id)$/;
+const SKIP_KEY = /^(?:id|\w+_ids?|smiles|formula|reactant|product|arrows|template(?:_refs?|_stage_ref)?|visual_refs?|resonance_refs|priority|pyq_freq|tier|chapter_id|schema_version|organic_mode|batch_id)$/;
 const PROSE_LATEX = /^(?:problem_statement_latex|question_latex)$/;
 
 export function tidyOrganicDeep(value, names, key = '') {
@@ -156,25 +156,35 @@ const PAIRS = {
 
 const chapterOf = (id) => /^CHEM\d+-CH\d+/.exec(id || '')?.[0];
 
+/** `reactions` in the file: one entry to an arrow. */
+const written = (card) => card.reactions?.map((r) => ({ from: r.from_mol_ids.map(shortId), to: r.to_mol_ids.map(shortId), times: r.times, reagents: r.reagents, conditions: r.conditions }));
+
 export function reactionsOf(card, data) {
-  const own = PAIRS[data.code]?.[shortId(card.id)];
+  const own = PAIRS[data.code]?.[shortId(card.id)] || written(card);
   if (own) return own;
   const from = (card.example_reactant_ids || card.reactant_ids || []).map(shortId);
   const to = (card.example_product_ids || card.product_ids || []).map(shortId);
   return from.length && to.length ? [{ from, to, reagents: card.reagents || card.reagent, conditions: card.conditions }] : [];
 }
 
+/**
+ * The tables below belong to haloalkanes, the first organic chapter. Every other chapter says the same things
+ * in its own file: `reactions`, `ranking_ask`, `ranking_ends`, `resonance_refs`, `heading` and `made_from`.
+ */
+const FIRST = 'CHEM12-CH06';
+export const isFirst = (data) => data.code === FIRST;
+
 /** The hydrolysis ladder: each rung with the heat it needs. */
 export const LADDER = { MOL30: '623 K, 300 atm', MOL33: '443 K', MOL35: '368 K', MOL36: 'warm water' };
 
 /** Rankings: which end wins, in the words of the question. */
-export const RANKS = {
+const RANKS = {
   G02: { asks: 'Which loses its chlorine most easily?', first: 'Slowest', last: 'Fastest', ladder: true },
   G03: { asks: 'Which halogen leaves fastest?', first: 'Fastest', last: 'Slowest' },
 };
 
 /** Resonance pictures drawn by the engine (organic/resonance.json) for the answers that lean on them. */
-export const RESONANCE = { G01: ['RES01'], G09: ['RES01'], G12: ['RES01'], G03: ['RES02', 'RES03'], QD05: ['RES01'], T05: ['RES01'], T13: ['RES02'] };
+const RESONANCE = { G01: ['RES01'], G09: ['RES01'], G12: ['RES01'], G03: ['RES02', 'RES03'], QD05: ['RES01'], T05: ['RES01'], T13: ['RES02'] };
 
 const rx = (from, to, reagents, conditions, times) => ({ from: [from], to: [to], reagents, conditions, times });
 
@@ -189,11 +199,11 @@ const sayTag = (tag, from) => {
 export const spokesOf = (t) =>
   t.params.spokes.map((s) => {
     const from = shortId(s.from_mol_id);
-    return { from: [from], to: [shortId(s.to_mol_id)], times: /^(?:Wurtz|Fittig)$/.test(s.reaction_tag) ? 2 : undefined, reagents: s.reagents, conditions: s.conditions, tag: sayTag(s.reaction_tag, from) };
+    return { hub: t.params.hub_label || (/TPL06/.test(t.id) ? 'Ar–X' : 'R–X'), from: [from], to: [shortId(s.to_mol_id)], times: s.times || (/^(?:Wurtz|Fittig)$/.test(s.reaction_tag) ? 2 : undefined), reagents: s.reagents, conditions: s.conditions, tag: sayTag(s.reaction_tag, from) };
   });
 
 /** What to draw beside an answer that talks about structures. */
-export const DRAWN = {
+const DRAWN = {
   G01: { mols: ['MOL30', 'MOL04'] },
   G04: { reactions: [rx('MOL17', 'MOL21', 'aq. KOH', '$\\text{S}_\\text{N}2$, inversion')] },
   G06: { reactions: [rx('MOL47', 'MOL48', 'O₂', 'light')] },
@@ -222,7 +232,7 @@ export const DRAWN = {
 };
 
 /** Unknown compounds: what each label is made from. [heading, made from, how many of it] */
-export const UNKNOWN = {
+const UNKNOWN = {
   ABC01: { A: ['A, the starting halide'], B: ['A gives B', 'A'], C: ['B gives C', 'B'], D: ['Two of A give D', 'A', 2] },
   ABC02: {
     X: ['X, the tertiary isomer'],
@@ -234,6 +244,21 @@ export const UNKNOWN = {
   },
   ABC03: { "R'-Br": ["R'–Br, the starting halide"], 'Wurtz-Dimer': ['Two of them join', "R'-Br", 2], D: ["R'–Br gives D", "R'-Br"], E: ['D gives E', 'D'] },
 };
+
+export const rankOf = (card, data) => {
+  if (isFirst(data)) return RANKS[shortId(card.id)] || null;
+  const [first, last] = card.ranking_ends || [];
+  return first && card.ranking_order_ids?.length > 1 ? { asks: card.ranking_ask, first, last } : null;
+};
+export const resonanceOf = (card, data) => (isFirst(data) ? RESONANCE[shortId(card.id)] : card.resonance_refs) || [];
+/** Reactions, structures or the ladder to put beside an answer. */
+export function drawnOf(card, data) {
+  if (isFirst(data)) return DRAWN[shortId(card.id)] || null;
+  if (card.reactions) return { reactions: written(card) };
+  return card.linked_mol_ids?.length ? { mols: card.linked_mol_ids.map(shortId) } : null;
+}
+export const chainOf = (card, step, data) =>
+  isFirst(data) ? UNKNOWN[shortId(card.id)]?.[step.label] || [step.label] : [step.heading || step.label, step.made_from, step.times];
 
 /* ── Chapter file → study path ────────────────────────────────────────── */
 
@@ -338,11 +363,13 @@ export function organicSteps({ data, l, n, add, chunk }) {
 
   if (l.organic_survival_strip) add('Warm-up', 'strip', 'orgstrip', 'Twelve ideas that carry the chapter', 'Read them once now. By the end of this level each one will make sense.', l.organic_survival_strip, 'Twelve key ideas');
   groups(l.common_name_vault, 3, 'Names and structures', 'names', 'names', 'Know the molecule', 'Look at the structure and say its name before you check.', (g) => names(g.map((x) => x.mol_id)).join(', '));
-  groups(l.reagent_gps, n === 1 ? 3 : 2, 'Reagents', 'reagents', 'reagents', n === 3 ? 'Two nitrites, two products' : n === 2 ? 'Ring or side chain?' : 'What each reagent does', n === 1 ? 'See the change, then say it back without looking.' : 'The condition over the arrow decides where the halogen lands.', (g) => g.map(reagentShort).join(', '));
+  groups(l.reagent_gps, n === 1 ? 3 : 2, 'Reagents', 'reagents', 'reagents', isFirst(data) && n === 3 ? 'Two nitrites, two products' : isFirst(data) && n === 2 ? 'Ring or side chain?' : 'What each reagent does', isFirst(data) && n > 1 ? 'The condition over the arrow decides where the halogen lands.' : 'See the change, then say it back without looking.', (g) => g.map(reagentShort).join(', '));
   (l.named_reactions_or_bio_cards || []).forEach((r) => card('Named reactions', 'named', r, marks(r)));
   (l.mechanisms || []).forEach((m) => card('Mechanisms', 'mechanism', m, marks(m)));
-  (l.template_visuals || []).filter((t) => t.template === 'energy_profile').forEach((t) => add('Mechanisms', `energy-${shortId(t.id)}`, 'energy', `Energy curves for $${SN}1$ and $${SN}2$`, 'Count the peaks and you have counted the steps.', t));
+  (l.template_visuals || []).filter((t) => isFirst(data) && t.template === 'energy_profile').forEach((t) => add('Mechanisms', `energy-${shortId(t.id)}`, 'energy', `Energy curves for $${SN}1$ and $${SN}2$`, 'Count the peaks and you have counted the steps.', t));
   (l.template_visuals || []).filter((t) => t.template === 'conversion_map').forEach((t) => card('Reaction maps', 'web', t, 'Every arrow you have learnt, on one page'));
+  (l.graphs || []).forEach((g) => card('Graphs', 'graph', { graph: g, title: g.title, id: g.id }, 'Look at the shape first, then ask what it tells you'));
+  (l.diagram_refs || []).forEach((d) => card('Diagrams to draw', 'diagram', d, 'Copy it once by hand'));
   (l.distinguishing_tests || []).forEach((t) => card('Tell them apart', 'test', t, marks(t)));
   (l.give_reason_and_ranking_chains || []).forEach((g) => card('Give reasons', 'reason', g, marks(g)));
   groups(l.question_decoder, 2, 'Decode the question', 'decoder', 'orgclue', 'Read the clue', 'Spot the wording and you already know your first move.', (_, i) => `Clues, part ${i + 1}`);

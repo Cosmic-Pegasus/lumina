@@ -70,7 +70,9 @@ export function parse(smiles) {
 /** Lower-case (aromatic) atoms → alternating double bonds, as a student draws them. */
 function kekulise(atoms, bonds) {
   const ring = bonds.filter((b) => b.aromatic);
-  const busy = new Set();
+  // O and S in a ring, and an N that already holds three bonds, give a lone pair instead of a double bond
+  const spare = (a, i) => a.aromatic && (bonds.some((b) => b.o === 2 && (b.a === i || b.b === i)) || /^[OS]$/.test(a.el) || (a.el === 'N' && !a.q && (a.h > 0 || bonds.filter((b) => b.a === i || b.b === i).length === 3)));
+  const busy = new Set(atoms.flatMap((a, i) => (spare(a, i) ? [i] : [])));
   const go = () => {
     const i = atoms.findIndex((a, k) => a.aromatic && !busy.has(k));
     if (i < 0) return true;
@@ -143,7 +145,7 @@ function pushArrows(step) {
       // the electrons travel with the atom that is part of the new place
       keeper = to.atom !== undefined ? to.atom : from.bond.find((x) => to.bond.includes(x));
       giver = from.bond.find((x) => x !== keeper);
-      if (!from.bond.includes(keeper)) throw new Error('arrow leaves its own bond');
+      if (!from.bond.includes(keeper)) throw new Error('an arrow from a bond ends on one of its own two atoms, or on a new bond that one of them makes: "to": {"bond": [2, 4]}');
     }
     if (to.bond) {
       const taker = to.bond.find((x) => x !== keeper);
@@ -198,7 +200,7 @@ function condensed(g, i, from) {
   const a = g.atoms[i];
   const kids = near(g, i).filter((n) => n.i !== from);
   if (!kids.length) return [label(a), a.h > 1 || a.el !== 'C' ? label(a, true) : label(a, true)];
-  if (kids.length === 1 && a.el === 'C') {
+  if (kids.length === 1 && a.el === 'C' && a.h === 2) {
     const k = g.atoms[kids[0].i];
     if (k.el === 'C' && k.h === 3 && a.h === 2) return ['C2H5', 'H5C2'];
     return [`CH2${label(k)}`, `${label(k, true)}CH2`];
@@ -240,7 +242,7 @@ function layoutPart(g, list, opt = {}) {
     put(i, from, deg, label(g.atoms[i], left), left && g.atoms[i].h > 0, len);
     const kids = near(g, i).filter((n) => n.i !== from && !(n.i in P));
     const flat = Math.abs(Math.cos(rad(deg))) > 0.9;
-    const turns = flat ? [deg, -90, 90] : [0, 180, deg];
+    const turns = flat ? [deg, -90, 90] : g.atoms[i].q > 0 && kids[0]?.o === 3 ? [deg] : [0, 180, deg]; // N₂⁺ stands straight up
     const rank = (n) => (n.o === 2 && g.atoms[n.i].el === 'O' ? 3 : 0) + (g.atoms[n.i].el === 'C' ? (near(g, n.i).length > 1 ? -1 : kids.some((k) => g.atoms[k.i].el !== 'C' && k.o === 1) ? 1 : 0) : 0);
     const sorted = [...kids].sort((a, b) => rank(a) - rank(b));
     if (!flat && sorted.length === 2 && sorted[1].o === 2) grow(sorted.pop().i, i, deg, 2);
@@ -274,7 +276,9 @@ function layoutPart(g, list, opt = {}) {
     };
     list.filter((i) => g.atoms[i].el !== 'H').forEach((i) => walk([i]));
     const chain = best.path;
-    P[chain[0]] = { x: 0, y: 0, t: label(g.atoms[chain[0]]), rev: false, el: g.atoms[chain[0]].el };
+    const head = g.atoms[chain[0]];
+    const turned = chain.length > 1 && head.el !== 'C' && head.h > 0; // HO– and H2N– at the left end
+    P[chain[0]] = { x: 0, y: 0, t: label(head, turned), rev: turned, el: head.el };
     chain.slice(1).forEach((i, k) => {
       const o = near(g, i).find((n) => n.i === chain[k]).o;
       put(i, chain[k], 0, label(g.atoms[i]), false, o > 1 ? BOND + 1 : BOND);
@@ -386,14 +390,17 @@ export function box(d) {
 
 /* ── Molecules ────────────────────────────────────────────────────────── */
 
-const RANK = { Br: 35, Cl: 17, O: 8, N: 7, C: 6, H: 1 };
+const RANK = { I: 53, Br: 35, Cl: 17, S: 16, F: 9, O: 8, N: 7, C: 6, H: 1 };
 
 /** A stereocentre in the standard view: two bonds in the page, one towards you, H away. */
-function stereoDrawing(g, ocl, name) {
+function stereoDrawing(g, ocl) {
   const centre = g.atoms.findIndex((a, i) => a.el === 'C' && a.h === 1 && near(g, i).length === 3);
   const arms = near(g, centre).map((n) => ({ ...n, set: near(g, n.i).filter((x) => x.i !== centre).map((x) => RANK[g.atoms[x.i].el]).sort((a, b) => b - a) }));
   arms.sort((a, b) => RANK[g.atoms[b.i].el] - RANK[g.atoms[a.i].el] || (b.set[0] || 1) - (a.set[0] || 1));
-  const R = /R\)/.test(name);
+  ocl.ensureHelperArrays(OCL.Molecule.cHelperCIP);
+  const hand = [...Array(ocl.getAtoms()).keys()].map((i) => ocl.getAtomCIPParity(i)).find((v) => v === 1 || v === 2);
+  if (!hand) throw new Error('no single R or S centre');
+  const R = hand === 1;
   // clockwise from the arm facing you: that arm, then right, then left (H behind) is R
   const [front, b, c] = arms.map((n) => condensed(g, n.i, centre));
   const el = (n) => g.atoms[n.i].el;
@@ -423,10 +430,103 @@ const transDrawing = () => ({
   bonds: [{ a: 0, b: 1, o: 2 }, { a: 0, b: 2, o: 1 }, { a: 0, b: 3, o: 1 }, { a: 1, b: 4, o: 1 }, { a: 1, b: 5, o: 1 }],
 });
 
+/** Room for every label, and rings that kept their shape: false when the flat layout has folded onto itself. */
+function clear(d) {
+  const rect = (a) => { const e = reach(a); return a.t ? [a.x - e.l, a.y - 8, a.x + e.r, a.y + 8] : [a.x - 6, a.y - 6, a.x + 6, a.y + 6]; };
+  const apart = d.atoms.every((a, i) => d.atoms.slice(i + 1).every((b) => {
+    const [p, q] = [rect(a), rect(b)];
+    return p[2] <= q[0] || q[2] <= p[0] || p[3] <= q[1] || q[3] <= p[1];
+  }));
+  return apart && d.bonds.every((b) => !b.c || Math.abs(Math.hypot(d.atoms[b.a].x - d.atoms[b.b].x, d.atoms[b.a].y - d.atoms[b.b].y) - SIDE) < 4);
+}
+
+/** One C=C with an H on each carbon, drawn flat so that cis and trans are plain to see. */
+function alkeneDrawing(smiles) {
+  const g = parse(smiles);
+  const mol = OCL.Molecule.fromSmiles(smiles);
+  mol.inventCoordinates();
+  const twin = g.bonds.filter((b) => b.o === 2 && [b.a, b.b].every((i) => g.atoms[i].el === 'C' && g.atoms[i].h === 1));
+  if (twin.length !== 1 || rings(g).length) throw new Error('not a simple alkene');
+  const [i, j] = [twin[0].a, twin[0].b];
+  const [m, n] = [[i, j], [j, i]].map(([c, other]) => near(g, c).find((k) => k.i !== other).i);
+  const at = (k) => [mol.getAtomX(k), mol.getAtomY(k)];
+  const side = (k) => Math.sign((at(j)[0] - at(i)[0]) * (at(k)[1] - at(i)[1]) - (at(j)[1] - at(i)[1]) * (at(k)[0] - at(i)[0]));
+  const low = side(m) === side(n) ? -38 : 38; // cis: both groups above
+  const [L, R] = [condensed(g, m, i)[1], condensed(g, n, j)[0]];
+  return {
+    atoms: [
+      { x: 0, y: 0, el: 'C', t: 'C' }, { x: 42, y: 0, el: 'C', t: 'C' },
+      { x: -24, y: low, el: g.atoms[m].el, t: L, rev: 1 }, { x: -24, y: -low, el: 'H', t: 'H' },
+      { x: 66, y: -38, el: g.atoms[n].el, t: R }, { x: 66, y: 38, el: 'H', t: 'H' },
+    ],
+    bonds: [{ a: 0, b: 1, o: 2 }, { a: 0, b: 2, o: 1 }, { a: 0, b: 3, o: 1 }, { a: 1, b: 4, o: 1 }, { a: 1, b: 5, o: 1 }],
+  };
+}
+
+/** Fused rings, sugars, amino acids, azo dyes, cis and trans: OpenChemLib finds the places, the look stays ours. */
+function generalDrawing(smiles) {
+  const mol = OCL.Molecule.fromSmiles(smiles);
+  mol.inventCoordinates();
+  mol.ensureHelperArrays(OCL.Molecule.cHelperRings);
+  const n = mol.getAtoms();
+  const all = [...Array(n).keys()];
+  const k = 47 / mol.getAverageBondLength();
+  const at = all.map((i) => [round(mol.getAtomX(i) * k), round(mol.getAtomY(i) * k)]);
+  const pairs = [...Array(mol.getBonds()).keys()].map((b) => ({ b, ends: [mol.getBondAtom(0, b), mol.getBondAtom(1, b)] }));
+  const ringSet = mol.getRingSet();
+  const loops = [...Array(ringSet.getSize()).keys()].map((i) => [...ringSet.getRingAtoms(i)]);
+  const atoms = all.map((i) => {
+    const [x, y] = at[i];
+    const el = mol.getAtomLabel(i);
+    const q = mol.getAtomCharge(i);
+    const h = mol.getAllHydrogens(i);
+    const mates = pairs.filter((p) => p.ends.includes(i)).map((p) => at[p.ends.find((e) => e !== i)]);
+    const pull = mates.reduce((t, m) => t + m[0] - x, 0);
+    const rev = h > 0 && pull > 8;
+    if (el === 'C' && mol.isRingAtom(i)) return { x, y, el, ...(q && { q, d: [0, -14] }) };
+    const t = label({ el, h }, rev);
+    return { x, y, el, t, ...(rev && { rev: 1 }), ...(q && { q }) };
+  });
+  // –CH₂–OH is written as one group
+  const gone = new Set();
+  atoms.forEach((a, i) => {
+    const mates = pairs.filter((p) => p.ends.includes(i)).map((p) => p.ends.find((e) => e !== i));
+    const tip = mates.find((m) => /^(?:OH|HO|NH2|H2N)$/.test(atoms[m].t || '') && pairs.filter((p) => p.ends.includes(m)).length === 1);
+    if (a.el !== 'C' || mol.getAllHydrogens(i) !== 2 || mates.length !== 2 || tip === undefined) return;
+    const left = at[mates.find((m) => m !== tip)][0] > a.x + 8;
+    const end = { el: mol.getAtomLabel(tip), h: mol.getAllHydrogens(tip) };
+    a.t = left ? `${label(end, true)}CH2` : `CH2${label(end)}`;
+    if (left) a.rev = 1; else delete a.rev;
+    gone.add(tip);
+  });
+  const bonds = pairs.filter(({ ends }) => !ends.some((e) => gone.has(e))).map(({ b, ends }) => {
+    const loop = loops.filter((l) => ends.every((e) => l.includes(e))).sort((x, y) => x.length - y.length)[0];
+    const c = loop && [0, 1].map((j) => round(loop.reduce((t, i) => t + at[i][j], 0) / loop.length));
+    const type = mol.getBondType(b);
+    const s = type === OCL.Molecule.cBondTypeUp ? 'wedge' : type === OCL.Molecule.cBondTypeDown ? 'hash' : null;
+    return { a: ends[0], b: ends[1], o: mol.getBondOrder(b), ...(c && !s && { c }), ...(s && { s }) };
+  });
+  const kept = all.filter((i) => !gone.has(i));
+  return { atoms: kept.map((i) => atoms[i]), bonds: bonds.map((b) => ({ ...b, a: kept.indexOf(b.a), b: kept.indexOf(b.b) })) };
+}
+
 function drawMolecule(m, ocl) {
-  const g = parse(m.smiles);
   if (/\(2E\)-but-2-ene/.test(m.iupac_name)) return transDrawing();
-  if (m.stereochem_required) return stereoDrawing(g, ocl, m.iupac_name);
+  const centres = (m.smiles.match(/@+/g) || []).length;
+  try {
+    if (!/[/\\]/.test(m.smiles) && centres < 2) {
+      const d = flatDrawing(m, ocl);
+      if (clear(d)) return d;
+    }
+    if (/[/\\]/.test(m.smiles) && !centres) return alkeneDrawing(m.smiles);
+  } catch { /* too large for the flat layout */ }
+  return generalDrawing(m.smiles);
+}
+
+function flatDrawing(m, ocl) {
+  const g = parse(m.smiles);
+  if (rings(g).some((l) => l.some((i) => g.atoms[i].el !== 'C'))) throw new Error('an atom other than carbon in a ring needs its letter');
+  if (m.stereochem_required || /@/.test(m.smiles)) return stereoDrawing(g, ocl);
   const P = {};
   parts(g).sort((a, b) => b.length - a.length).forEach((list, k) => {
     if (!k) return Object.assign(P, layoutPart(g, list));
@@ -479,6 +579,19 @@ function mechanismFrames(steps) {
       else {
         const taken = main.filter((m) => m !== t && near(g, by(g, t)).some((x) => g.atoms[x.i].map === m)).map((m) => Math.round((Math.atan2(pos[m].y - target.y, pos[m].x - target.x) * 180) / Math.PI + 360) % 360);
         deg = [0, 180, 270, 90].find((d) => !taken.some((x) => Math.abs(((x - d + 540) % 360) - 180) < 40));
+      }
+      deg ??= 270;
+      // CH₃–CH₂–Br is written in a line, but the attack comes from where CH₃ stands: that branch moves above the carbon
+      const kin = (m) => near(g, by(g, m)).map((x) => g.atoms[x.i].map);
+      const angle = (m) => (Math.atan2(pos[m].y - target.y, pos[m].x - target.x) * 180) / Math.PI;
+      const blocks = !ringTop && !isH && kin(t).find((m) => pos[m] && !last?.[m] && Math.abs(((angle(m) - deg + 900) % 360) - 180) < 40);
+      if (blocks) {
+        const up = kin(t).some((m) => m !== blocks && pos[m] && Math.abs(((angle(m) + 90 + 900) % 360) - 180) < 40) ? 1 : -1;
+        const branch = [blocks];
+        for (const m of branch) kin(m).forEach((x) => { if (x !== t && pos[x] && !branch.includes(x)) branch.push(x); });
+        const dx = target.x - pos[blocks].x;
+        const dy = target.y + up * 39 - pos[blocks].y;
+        branch.forEach((m) => (pos[m] = { ...pos[m], x: pos[m].x + dx, y: pos[m].y + dy }));
       }
       const left = Math.cos(rad(deg)) < -0.1;
       const a = g.atoms[by(g, n)];
@@ -537,8 +650,100 @@ function mechanismFrames(steps) {
   }
 }
 
+/** The frames for one mechanism: the hand-tuned layout when it works, else the open one. */
+function framesFor(steps) {
+  try {
+    // the tuned layout knows attackers of one atom only: OH⁻, NH₃, but not CN⁻ or C₂H₅OH
+    steps.forEach((s) => {
+      const g = parse(s.reactant);
+      const of = (m) => parts(g).find((l) => l.some((i) => g.atoms[i].map === m));
+      s.arrows.forEach(({ from, to }) => {
+        const [a, b] = [from.lone_pair ?? from.bond[0], to.atom ?? to.bond.find((m) => !from.bond?.includes(m)) ?? to.bond[0]].map(of);
+        if (a.join() !== b.join() && (from.bond || a.length > 1)) throw new Error('open layout');
+      });
+    });
+    const f = mechanismFrames(steps);
+    if (f.every((x) => clear(x.before) && clear(x.after))) return f;
+  } catch { /* a shape the tuned layout was not made for */ }
+  const f = openFrames(steps);
+  const i = f.findIndex((x) => !clear(x.before) || !clear(x.after));
+  if (i >= 0) throw new Error(`step ${i + 1} is too crowded to draw`);
+  return f;
+}
+
+/** Any other mechanism: every molecule is laid out on its own, and the one that attacks stands beside its target. */
+function openFrames(steps) {
+  const lay = (g, list) => (list.length === 1 ? { [list[0]]: { x: 0, y: 0, t: label(g.atoms[list[0]]), el: g.atoms[list[0]].el } } : layoutPart(g, list));
+  const boxOf = (a, p) => { const e = reach({ ...a, t: p.t }); return p.t ? [p.x - e.l - 5, p.y - 11, p.x + e.r + (a.q ? 14 : 0) + 5, p.y + 11] : [p.x - 8, p.y - 8, p.x + 8, p.y + 8]; };
+  const hits = (g, P, Q) => Object.entries(P).some(([i, p]) => p && Object.entries(Q).some(([j, q]) => {
+    if (!q) return false;
+    const [a, b] = [boxOf(g.atoms[i], p), boxOf(g.atoms[j], q)];
+    return a[0] < b[2] && b[0] < a[2] && a[1] < b[3] && b[1] < a[3];
+  }));
+  const shift = (P, dx, dy) => Object.fromEntries(Object.entries(P).map(([i, p]) => [i, p && { ...p, x: p.x + dx, y: p.y + dy }]));
+  /** Puts Q down, moving it on by (dx, dy) until nothing touches. */
+  const settle = (g, P, Q, dx, dy) => {
+    for (let k = 0; k < 40 && hits(g, P, Q); k += 1) Q = shift(Q, dx, dy);
+    return { ...P, ...Q };
+  };
+  const right = (P) => Math.max(...Object.values(P).filter(Boolean).map((p) => p.x));
+  const left = (P) => Math.min(...Object.values(P).filter(Boolean).map((p) => p.x));
+
+  return steps.map((step) => {
+    const g = parse(step.reactant);
+    const h = parse(step.product);
+    const by = (graph, m) => graph.atoms.findIndex((a) => a.map === m);
+    const groups = parts(g);
+    const partOf = (m) => groups.findIndex((l) => l.includes(by(g, m)));
+    // a double bond that takes a new atom is drawn as an arrow to that atom
+    const arrows = step.arrows.map((a) => {
+      const taker = a.from.bond && a.to.bond?.find((m) => !a.from.bond.includes(m));
+      return taker !== undefined && partOf(taker) !== partOf(a.from.bond[0]) ? { from: a.from, to: { atom: taker } } : a;
+    });
+    const push = arrows.find((a) => a.to.atom !== undefined && partOf(a.from.lone_pair ?? a.from.bond[0]) !== partOf(a.to.atom));
+    const home = push ? partOf(push.from.lone_pair !== undefined ? push.to.atom : push.from.bond[0]) : groups.reduce((b, l, k) => (l.length > groups[b].length ? k : b), 0);
+    let P = lay(g, groups[home]);
+    const rest = groups.map((_, k) => k).filter((k) => k !== home);
+    if (push) {
+      const k = partOf(push.from.lone_pair ?? push.to.atom);
+      rest.splice(rest.indexOf(k), 1);
+      const Q = lay(g, groups[k]);
+      if (push.from.lone_pair !== undefined) {
+        const [n, t] = [by(g, push.from.lone_pair), by(g, push.to.atom)];
+        const T = P[t];
+        // its free side faces the target
+        const mates = near(g, n).filter((x) => Q[x.i]).map((x) => Q[x.i].x - Q[n].x);
+        const from = mates.some((x) => x > 8) && !mates.some((x) => x < -8) ? 1 : -1;
+        const around = near(g, t).filter((x) => P[x.i]).map((x) => P[x.i]);
+        if (g.atoms[t].el === 'H') P = settle(g, P, shift(Q, T.x + from * 66 - Q[n].x, T.y - Q[n].y), from * 8, 0);
+        else {
+          const down = around.some((p) => p.y > T.y + 12) && !around.some((p) => p.y < T.y - 12) ? -1 : 1;
+          P = settle(g, P, shift(Q, T.x + from * 52 - Q[n].x, T.y + down * 58 - Q[n].y), 0, down * 8);
+        }
+      } else P = settle(g, P, shift(Q, right(P) + 66 - left(Q), 0), 8, 0);
+    }
+    rest.forEach((k) => { const Q = lay(g, groups[k]); P = settle(g, P, shift(Q, right(P) + 40 - left(Q), 0), 8, 0); });
+
+    // afterwards each new molecule stands where most of its atoms were
+    let N = {};
+    parts(h).sort((a, b) => b.length - a.length).forEach((list) => {
+      const Q = lay(h, list);
+      const pairs = list.filter((i) => Q[i] && P[by(g, h.atoms[i].map)] && h.atoms[i].el !== 'H').map((i) => [Q[i], P[by(g, h.atoms[i].map)]]);
+      const use = pairs.length ? pairs : list.filter((i) => Q[i] && P[by(g, h.atoms[i].map)]).map((i) => [Q[i], P[by(g, h.atoms[i].map)]]);
+      const mean = (k) => use.reduce((t, [q, p]) => t + p[k] - q[k], 0) / (use.length || 1);
+      const Q2 = shift(Q, mean('x'), mean('y'));
+      N = settle(h, N, Q2, Object.keys(N).length && right(Q2) < (left(N) + right(N)) / 2 ? -8 : 8, 0);
+    });
+    // every step sits in the middle of the stage
+    const [x0, y0, x1, y1] = [drawing(g, P), drawing(h, N)].map(box).reduce((a, b) => a.map((v, k) => Math[k < 2 ? 'min' : 'max'](v, b[k])));
+    const mid = (Q) => shift(Q, -(x0 + x1) / 2, -(y0 + y1) / 2);
+    const before = drawing(g, mid(P));
+    return { arrows: arrows.map((a) => curve(a, before, true)), before, after: drawing(h, mid(N)) };
+  });
+}
+
 /** One curly arrow over a drawing: from a lone pair or a bond, to an atom or a new bond. */
-function curve(arrow, d) {
+function curve(arrow, d, open = false) {
   const atom = (m) => d.atoms.find((a) => a.m === m);
   const V = (x, y) => ({ x, y });
   const mid = (a, b) => {
@@ -563,6 +768,8 @@ function curve(arrow, d) {
   let E;
   let C;
   let dots = null;
+  // a lone pair that moves into the level bond beside it starts on the far side and passes underneath
+  const under = f?.t && ends?.includes(f) && Math.abs(ends[0].y - ends[1].y) < 4 && !ringBond(to.bond);
   // where the arrow lands
   if (ends) {
     const c = ringBond(to.bond);
@@ -574,7 +781,7 @@ function curve(arrow, d) {
   if (f && !f.t) S = V(f.x + f.d[0] * 1.5, f.y + f.d[1] * 1.5);
   else if (f) {
     const aim = t || E;
-    const right = aim.x >= f.x - 1;
+    const right = aim.x >= f.x - 1 !== !!under;
     const r = reach(f);
     const x = right ? f.x + r.r + (f.q && right ? 13 : 6) : f.x - r.l - 6;
     S = V(x + (right ? 5 : -5), f.y + (f.q ? 2 : 0));
@@ -595,7 +802,12 @@ function curve(arrow, d) {
       }
     } else if (f) {
       const left = f.x < t.x;
-      E = V(t.x + (left ? -reach(t).l - 7 : reach(t).r + 7 + (t.q ? 6 : 0)), t.y);
+      if (open && Math.abs(f.y - t.y) > 20) E = V(t.x + (left ? -4 : 4), t.y + (f.y > t.y ? 15 : -15));
+      else E = V(t.x + (left ? -reach(t).l - 7 : reach(t).r + 7 + (t.q ? 6 : 0)), t.y);
+    } else if (open && !from.bond.includes(to.atom)) {
+      // a double bond reaches for an atom of another molecule
+      S = V(S.x, S.y - 7);
+      E = V(t.x + (S.x < t.x ? -reach(t).l - 7 : reach(t).r + 7), t.y);
     } else {
       // the bond's own pair hops onto the atom that leaves
       if (Math.abs(S.y - t.y) < 4) {
@@ -605,9 +817,13 @@ function curve(arrow, d) {
       } else {
         S = V(S.x + 4, S.y);
         E = V(t.x + reach(t).r + 5, t.y - 1);
-        C = V(E.x + 14, S.y - (S.y > t.y ? 0 : 4));
+        C = V(E.x + (open && t.q ? 36 : 14), S.y - (S.y > t.y ? 0 : 4)); // wide enough to pass a charge
       }
     }
+  }
+  if (under) {
+    E = V(E.x, f.y + 6);
+    C = V((S.x + E.x) / 2, f.y + 40);
   }
   const dist = Math.hypot(E.x - S.x, E.y - S.y);
   if (C) {
@@ -667,6 +883,11 @@ for (const chapter of CHAPTERS) {
         if (!s) fail(short, `OPSIN cannot read the name ${m.iupac_name}`);
         else if (idOf(s) !== code) fail(short, `the name ${m.iupac_name} is ${s}, the file says ${m.smiles}`);
       }
+      const hands = (t) => [...t.matchAll(/(?:^|[(,-])\d*([RS])(?=[,)])/g)].map((x) => x[1]);
+      const [said] = hands(m.iupac_name);
+      ocl.ensureHelperArrays(OCL.Molecule.cHelperCIP);
+      const centres = [...Array(ocl.getAtoms()).keys()].map((i) => ocl.getAtomCIPParity(i)).filter((v) => v === 1 || v === 2);
+      if (said && hands(m.iupac_name).length === 1 && centres.length === 1 && 'RS'[centres[0] - 1] !== said) fail(short, `the name says ${said}, the SMILES is ${'RS'[centres[0] - 1]}`);
       const d = drawMolecule(m, ocl);
       out.molecules[short] = { ...d, box: box(d) };
     } catch (e) {
@@ -699,7 +920,8 @@ for (const chapter of CHAPTERS) {
       pushArrows(s).forEach((w) => fail(`${id} step ${i + 1}`, w));
       if (i && idOf(s.reactant) !== idOf(m.steps[i - 1].product) && !idOf(m.steps[i - 1].product).includes(idOf(s.reactant))) console.log(`  note ${id} step ${i + 1}: starts from more or less than step ${i} ended with`);
     });
-    const frames = mechanismFrames(m.steps);
+    let frames;
+    try { frames = framesFor(m.steps); } catch (e) { fail(id, e.message); continue; }
     const swing = (f) => f.arrows.flatMap((a) => { const [x0, y0, x1, y1, x2, y2] = a.d.match(/-?[\d.]+/g).map(Number); const top = (p, q, r2) => p / 4 + q / 2 + r2 / 4; return [[top(x0, x1, x2) - 4, top(y0, y1, y2) - 4, top(x0, x1, x2) + 4, top(y0, y1, y2) + 4]]; });
     const all = frames.flatMap((f) => [box(f.before), box(f.after), ...swing(f)]);
     out.mechanisms[id] = { ...(extra[id] && { title: m.title, say: m.steps.map((x) => x.say) }), frames, box: [0, 1, 2, 3].map((k) => Math[k < 2 ? 'min' : 'max'](...all.map((b) => b[k]))) };

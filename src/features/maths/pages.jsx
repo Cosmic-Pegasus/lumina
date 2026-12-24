@@ -1,17 +1,18 @@
-/** A maths step as cards for guided/Cards.jsx: a real question first, the working beside it, the picture that shows why. */
+/** A maths step as cards for guided/Cards.jsx: a real question first, the working beside it, and a picture only where seeing helps. */
 import React from 'react';
 import { marksText, sourceLabel } from '../chemistry/chemText';
 import { Help } from '../guided/Answers';
 import { Note } from '../guided/bits';
 import Words from '../guided/Words';
 import CheckMine from './CheckMine';
-import { Board, Boxed, Line, paint, Points, Rule, Say, Sheet, Slip, Tally, Tries, Working, Written, choice, isFlow, isWords, only, visualCard, watch, whichLine } from './Pieces';
+import { Board, Boxed, Line, paint, Points, Rule, Say, Sheet, Slip, Tally, Tries, Working, Written, choice, isWords, only, visualCard, watch, whichLine } from './Pieces';
 import { T, shuffled } from './MathBits';
 import { short } from './mathPath';
 import { sayMath } from './mathText';
+import { Cut, Fold } from './visuals/Area';
 import Picture from './visuals/Picture';
-import Twin, { Area, FormulaPicture, hasTwin } from './visuals/Twin';
-import { compile, tryRead } from './visuals/expr';
+import { tryRead } from './visuals/expr';
+import { canDraw } from './visuals/kinds';
 import WarmPicture, { warmWords } from './visuals/warm';
 
 /** "∫… = …;\quad ∫… = …" → one statement to a line. One that starts at "=" belongs to the one before it. */
@@ -67,10 +68,9 @@ const works = (key, name, question, moves, { general, pair, first, after = [], l
 });
 
 /** A question type, from one solved question to the one that only looks like it. */
-function typeCards(s, { ids, pictures, data, id, name, spot }) {
+function typeCards(s, { ids, drawn, data, id, name, spot }) {
   const looks = (list) => list.map((l) => ({ q: l.question_latex, a: l.reveal_latex }));
   const ask = s.looks_like_ask || 'Which piece is t?';
-  const drawn = pictures.map((p) => data.visuals[p]).filter((v) => v && !isFlow(v));
   const n = s.not_this;
   return {
     noun: 'Page',
@@ -113,22 +113,14 @@ function typeChoice(e, data, level) {
   return [data.forms[e.form_id], ...shuffled(near, e.id).slice(0, 2)].map((f) => ({ id: f.id, text: f.pattern_name }));
 }
 
-/** The picture of a solved question: the answer over the question, or the area between its limits. Read from the sum the file checks itself with. */
-function proofOf(c) {
-  const f = tryRead(c?.input_expr)?.f;
-  if (!f) return null;
-  if (c.check_type === 'definite_integral') {
-    const [a, b, value] = [c.lower_limit, c.upper_limit, c.expected_expr].map((x) => compile(x)(0));
-    return { fig: () => <Area f={f} a={a} b={b} pi={/pi/.test(c.upper_limit)} />, check: <CheckMine value={value} />, say: 'The shaded area is the answer. Parts above the axis add, parts below take away.' };
-  }
-  const F = compile(c.expected_expr);
-  // stay where both curves exist
-  let [lo, hi] = [-5, 5];
-  const fine = (x) => Number.isFinite(f(x)) && Number.isFinite(F(x)) && Math.abs(f(x)) < 40;
-  while (lo < 0 && !fine(lo + 0.02)) lo += 0.05;
-  while (hi > lo + 1 && !fine(hi - 0.02)) hi -= 0.05;
-  if (!fine((lo + hi) / 2 + 0.013)) lo = 0.35; // broken at zero: keep to the right of it
-  return { fig: () => <Twin f={f} F={F} dom={[lo + 0.05, hi - 0.05]} />, check: <CheckMine f={f} />, say: 'Differentiating undoes integrating. So the slope of a right answer is the question again, at every x.' };
+/** A box to test the student's own answer, read from the sum the file checks itself with. */
+function checkOf(c) {
+  if (!c) return null;
+  const want = tryRead(c.expected_expr)?.f;
+  if (/^(?:definite_integral|value)$/.test(c.check_type)) return want ? <CheckMine value={want(0)} halve={c.check_type !== 'value'} /> : null;
+  if (c.check_type === 'expression') return want ? <CheckMine same={want} /> : null;
+  const f = c.check_type === 'integral' && tryRead(c.input_expr)?.f;
+  return f ? <CheckMine f={f} /> : null;
 }
 
 const paper = (tag) => sourceLabel(tag).replace(/,? ?(?:CBSE )?(?:PYQ|Board)? ?(?:pattern|Classic|High-Freq|Core|Standard|High-Frequency CBSE 5M)$/i, '');
@@ -148,13 +140,13 @@ const lost = (raw) => {
 const NUMBERED = { F24: '$P_0$, $P_1$ and $P_2$', F25: '$P_3$, and $P_4$ when it starts at $0$', F26: '$P_5$ and $P_6$', F27: '$P_7$' };
 
 const BUILD = {
-  warm(p, { data }) {
-    const words = warmWords(data.meta.chapter_id, p.id);
+  warm(p, { data, drawn: [v] }) {
+    const words = warmWords(data.meta.chapter_id, p.id) || v?.build_up_stages;
     const rest = [
       { key: 'rule', label: 'The line to remember', node: <><Rule latex={statements(p.identity_latex)} /><Help ask="When you need it"><Say>{p.when_needed}</Say></Help><Help ask="A quick way to be sure"><Say>{p.quick_check}</Say></Help></> },
       { key: 'try', label: 'Try these two', node: ({ still }) => <Tries items={p.show_first.examples.map((e) => ({ q: e.question_latex, a: e.answer_latex.map((l) => `= ${l}`), name: e.label }))} ask="Say it, then tap" still={still} /> },
     ];
-    return { cards: [words ? watch({ key: p.id, name: sayMath(p.title), picture: <WarmPicture chapter={data.meta.chapter_id} id={p.id} />, words, after: rest }) : { key: p.id, parts: rest }] };
+    return { cards: [words ? watch({ key: p.id, name: sayMath(p.title), picture: v ? <Picture visual={v} /> : <WarmPicture chapter={data.meta.chapter_id} id={p.id} />, words, after: rest }) : { key: p.id, parts: rest }] };
   },
 
   rules(p) {
@@ -168,13 +160,14 @@ const BUILD = {
     };
   },
 
-  formulas: (list, { data }) => ({
+  formulas: (list, { data, drawn: own }) => ({
     noun: 'Formula',
     cards: list.map((f) => {
       const id = short(f.id);
       const s = f.show_first;
-      const own = { F25: 'VIS07', F27: 'VIS06', F28: 'VIS11', F29: 'VIS12' }[id];
-      const drawn = data.meta.chapter_id === 'MATH12-CH07' && (hasTwin(id) ? <FormulaPicture id={id} /> : data.visuals[own] && <Picture visual={data.visuals[own]} />);
+      const v = own.find((x) => short(x.id) === short(f.visual_ref));
+      const Moving = data.meta.chapter_id === 'MATH12-CH07' && { F24: Cut, F26: Fold }[id];
+      const drawn = v ? <Picture visual={v} /> : Moving ? <Moving /> : null;
       const rule = s.rule_latex ? [s.rule_latex] : statements(f.formula_latex);
       return {
         key: id,
@@ -193,12 +186,11 @@ const BUILD = {
     }),
   }),
 
-  type: ({ form, ids, pictures }, { data }) => typeCards(form.show_first, { ids, pictures, data, id: form.id, name: sayMath(form.pattern_name), spot: form.what_you_see }),
-  method: ({ method: m, form, pictures }, { data }) => typeCards(m.show_first || form.show_first, { ids: m.formula_ids, pictures, data, id: m.id, name: sayMath(m.title), spot: form?.what_you_see }),
+  type: ({ form, ids }, { data, drawn }) => typeCards(form.show_first, { ids, drawn, data, id: form.id, name: sayMath(form.pattern_name), spot: form.what_you_see }),
+  method: ({ method: m, form }, { data, drawn }) => typeCards(m.show_first || form.show_first, { ids: m.formula_ids, drawn, data, id: m.id, name: sayMath(m.title), spot: form?.what_you_see }),
 
-  example({ example: e, pictures = [] }, { data, level }) {
-    const proof = proofOf(e.sympy_check);
-    const drawn = [short(e.visual_ref), ...pictures].filter((id, i, all) => all.indexOf(id) === i).map((id) => data.visuals[id]).filter((v) => v && !isFlow(v));
+  example({ example: e }, { data, level, drawn }) {
+    const check = checkOf(e.sympy_check);
     return {
       noun: 'Page',
       cards: only(
@@ -208,7 +200,7 @@ const BUILD = {
           noInside: true,
           figFirst: true,
           fig: ({ upto, shown }) => <Board latex={e.problem_statement_latex} done={shown > 2 ? e.final_answer_latex : null}><Tally earned={sum(e.steps, upto)} total={e.cbse_marks} /></Board>,
-          parts: [
+          parts: only(
             choice({
               label: 'Before you write: which type is it?', ask: 'Which type is it?', answer: e.form_id, seed: `${e.id}x`, options: typeChoice(e, data, level),
               before: <p className="gd-small mt-from">{paper(e.source_tag)}</p>,
@@ -216,17 +208,8 @@ const BUILD = {
             }),
             { key: 'write', label: 'Write the answer', lines: e.steps, node: ({ upto, still }) => <Sheet question={e.problem_statement_latex} steps={e.steps} upto={upto} still={still} /> },
             { key: 'end', label: 'Box the final answer', node: <><Boxed latex={e.final_answer_latex} /><Note title="The common slip"><Say>{e.common_slip}</Say></Note></> },
-          ],
-        },
-        proof && {
-          key: 'proof',
-          name: 'Is it right? Look and see',
-          figFirst: true,
-          fig: proof.fig,
-          parts: [
-            { key: 'why', label: 'What the picture says', node: <Say>{proof.say}</Say> },
-            { key: 'mine', label: 'Check your own answer', node: <><p className="gd-read">Solve it once more on paper, then type what you got. Any correct form is accepted.</p>{proof.check}</> },
-          ],
+            check && { key: 'mine', label: 'Check your own answer', node: <><p className="gd-read">Solve it once more on paper, then type what you got. Any correct form is accepted.</p>{check}</> }
+          ),
         },
         drawn.map((v) => visualCard(v))
       ),
@@ -260,10 +243,9 @@ const BUILD = {
     };
   },
 
-  choose(d, { data }) {
+  choose(d, { data, drawn }) {
     const ids = [...new Set(d.branch_options.map((b) => b.choose_form_id))];
     const nameOf = (id) => data.forms[id]?.pattern_name || id;
-    const extra = (d.pictures || []).map((id) => data.visuals[id]);
     return {
       noun: 'Question',
       cards: [
@@ -278,7 +260,7 @@ const BUILD = {
             after: <><Say>{b.show_first.tip}</Say><div className="gd-sub"><h3>Your first line</h3>{b.show_first.first_latex.map((l) => <Line key={l} latex={l} />)}</div><Help ask="Why this method wins"><Say>{b.why_this_wins}</Say></Help></>,
           })],
         })),
-        ...extra.filter((v) => !isFlow(v)).map((v) => visualCard(v)),
+        ...drawn.map((v) => visualCard(v)),
         {
           key: 'all', name: 'All of it at one glance', across: true,
           parts: [{ key: 'all', full: true, label: 'You see this, so you do that', node: <dl className="gd-pairs mt-pairs mt-glance">{d.branch_options.map((b, i) => <div key={i}><dt><Line latex={b.show_first.question_latex} /></dt><dd><b><T>{nameOf(b.choose_form_id)}</T></b><T>{b.show_first.tip}</T></dd></div>)}</dl> }],
@@ -304,7 +286,7 @@ const BUILD = {
             parts: only(
               { key: 'ask', label: 'Try it on paper first', node: <><p className="gd-read">{words ? 'Pick out what is given and what is asked.' : 'Write your own first line before you look.'}</p><Help ask="Read the case again"><Say>{c.scenario_setup}</Say></Help></> },
               { key: 'steps', label: 'Write the answer', lines: q.steps, node: ({ upto, still }) => <Sheet steps={q.steps} upto={upto} still={still} /> },
-              { key: 'end', label: 'Box the final answer', node: <><Boxed latex={q.direct_board_answer_latex} />{v && !isFlow(v) && <Help ask="See the idea behind it"><Picture visual={v} /></Help>}</> }
+              { key: 'end', label: 'Box the final answer', node: <><Boxed latex={q.direct_board_answer_latex} />{canDraw(v) && <Help ask="See the idea behind it"><Picture visual={v} /></Help>}</> }
             ),
           };
         }),
@@ -312,9 +294,8 @@ const BUILD = {
     };
   },
 
-  trap(t, { data }) {
+  trap(t, { drawn }) {
     const s = t.show_first;
-    const v = data.visuals[short(t.visual_ref)];
     return {
       noun: 'Page',
       cards: only(
@@ -326,28 +307,27 @@ const BUILD = {
             s.twin && { key: 'twin', label: 'Now try its twin', node: ({ still }) => <Tries items={[{ q: s.twin.question_latex, a: s.twin.answer_latex.map((l) => (s.twin.lead === false ? l : `= ${l}`)), name: s.twin.label }]} ask="Try it, then tap" still={still} /> }
           ),
         },
-        v && !isFlow(v) && visualCard(v)
+        drawn.map((v) => visualCard(v))
       ),
     };
   },
 
-  twists: (list, { data }) => ({
+  twists: (list, { drawn }) => ({
     noun: 'Twist',
     cards: list.flatMap((t) => {
       const s = t.show_first;
-      const v = data.visuals[short(t.visual_ref)];
+      const v = drawn.find((x) => short(x.id) === short(t.visual_ref));
       return only(
         works(t.id, 'Hidden in the textbook', s.question_latex, s.moves, {
           after: [{ key: 'keep', label: 'What to keep', node: <><Note><Say>{s.lesson}</Say></Note><Help ask="Where it is in the book"><p>{bookPlace(t.source_location)}</p><Say>{t.twist_summary}</Say></Help></> }],
         }),
-        v && !isFlow(v) && visualCard(v)
+        v && visualCard(v)
       );
     }),
   }),
 
-  race(r, { data }) {
+  race(r, { drawn }) {
     const s = r.show_first;
-    const v = data.visuals[short(r.visual_ref)];
     return {
       noun: 'Page',
       cards: only(
@@ -360,7 +340,7 @@ const BUILD = {
             { key: 'safe', full: true, label: 'When you may use it', node: <><Say>{s.safe}</Say><Say>{r.time_saved}</Say>{r.source && <p className="gd-small">Asked in {r.source.replace(/\s*\/\s*/g, ', ')}</p>}</> },
           ],
         },
-        v && !isFlow(v) && visualCard(v)
+        drawn.map((v) => visualCard(v))
       ),
     };
   },
@@ -413,7 +393,7 @@ const RECAP = {
   },
 };
 
-export const pagesOf = (step, data) => BUILD[step.kind](step.payload, { data, level: step.levelNum });
+export const pagesOf = (step, data) => BUILD[step.kind](step.payload, { data, level: step.levelNum, drawn: step.pictures.map((id) => data.visuals[id]) });
 /** What the student meets first in a step. */
 export const nameOfPage = (step, data) => pagesOf(step, data).cards[0].name || step.friendlyTitle;
 /** One name for the list of steps, and one for the page itself. */

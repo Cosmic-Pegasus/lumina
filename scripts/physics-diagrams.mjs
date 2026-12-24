@@ -1,13 +1,13 @@
 #!/usr/bin/env node
 /**
- * Physics diagram tool
+ * Diagram tool for physics and chemistry
  *
  *   node scripts/physics-diagrams.mjs lint              lint every spec (physics + layout checks)
  *   node scripts/physics-diagrams.mjs coverage          visual ids used in chapter JSON vs specs
  *   node scripts/physics-diagrams.mjs export [paper]    write static SVGs to diagram-export/
  *   node scripts/physics-diagrams.mjs fmt               reformat spec files compactly
  *
- * Specs live in src/content/physics/<chapter>/diagrams/<ID>.json
+ * Specs live in src/content/<physics or chemistry>/<chapter>/diagrams/<ID>.json
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -15,7 +15,7 @@ import { fileURLToPath } from 'node:url';
 import { lintSpec, compile, toSVGString } from '../src/features/physics/diagram/engine.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const PHYS = path.join(ROOT, 'src/content/physics');
+const HOMES = ['physics', 'chemistry'].map((subject) => path.join(ROOT, 'src/content', subject));
 const isSpec = (file) => path.basename(path.dirname(file)) === 'diagrams';
 
 function walk(dir, ext) {
@@ -28,7 +28,7 @@ function walk(dir, ext) {
 }
 
 function loadSpecs() {
-  return walk(PHYS, ['.json']).filter(isSpec).map((file) => {
+  return HOMES.flatMap((home) => walk(home, ['.json'])).filter(isSpec).map((file) => {
     try {
       return { file, spec: JSON.parse(fs.readFileSync(file, 'utf8')) };
     } catch (e) {
@@ -77,7 +77,7 @@ function collectRefs(node, out) {
 
 function cmdCoverage() {
   const specs = new Set(loadSpecs().filter((s) => s.spec).map((s) => s.spec.id.toUpperCase()));
-  for (const file of walk(PHYS, ['.json']).filter((f) => !isSpec(f))) {
+  for (const file of HOMES.flatMap((home) => walk(home, ['.json'])).filter((f) => !isSpec(f) && !/(?:structures|resonance)\.json$/.test(f))) {
     let data;
     try {
       data = JSON.parse(fs.readFileSync(file, 'utf8'));

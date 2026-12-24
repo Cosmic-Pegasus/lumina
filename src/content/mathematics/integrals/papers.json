@@ -188,9 +188,9 @@
         "step_2": "Multiply by $$ (x-1)(x-2) $$ to get: $$ x = A(x-2) + B(x-1) $$. Put $$ x = 1 $$ to get $$ 1 = A(-1) \\implies A = -1 $$. Put $$ x = 2 $$ to get $$ 2 = B(1) \\implies B = 2 $$.",
         "step_3": "Rewrite the integral: $$ \\int \\left( \\frac{-1}{x-1} + \\frac{2}{x-2} \\right) dx $$. Integrate to get $$ -\\log|x-1| + 2\\log|x-2| + C $$."
       },
-      "board_presentation_tip": "Show the substitution method (putting x=1, x=2) to find A and B clearly. Always use modulus signs `| |` for logarithmic integrals.",
+      "board_presentation_tip": "Show the substitution method (putting $$ x = 1 $$, then $$ x = 2 $$) to find $$ A $$ and $$ B $$ clearly. Always use modulus signs for logarithmic integrals.",
       "common_student_mistakes": [
-        "Solving for A and B incorrectly due to basic sign errors in the linear equations.",
+        "Solving for $$ A $$ and $$ B $$ incorrectly due to basic sign errors in the linear equations.",
         "Forgetting the modulus signs in the final logarithmic answer."
       ],
       "concept_trigger": "A rational function with a fully factorized denominator is the standard trigger for the Partial Fractions method.",
@@ -210,10 +210,10 @@
         "step_2": "$$ I = \\int_0^{\\pi/4} \\log\\left(1 + \\tan\\left(\\frac{\\pi}{4} - x\\right)\\right) dx $$. Expand the tangent: $$ I = \\int_0^{\\pi/4} \\log\\left(1 + \\frac{1 - \\tan x}{1 + \\tan x}\\right) dx $$.",
         "step_3": "Simplify the inside of the log: $$ I = \\int_0^{\\pi/4} \\log\\left(\\frac{1 + \\tan x + 1 - \\tan x}{1 + \\tan x}\\right) dx = \\int_0^{\\pi/4} \\log\\left(\\frac{2}{1 + \\tan x}\\right) dx $$. Using log properties, this splits into $$ \\int_0^{\\pi/4} (\\log 2 - \\log(1 + \\tan x)) dx $$. Add this back to the original $$ I $$ to get $$ 2I = \\int_0^{\\pi/4} \\log 2 dx $$, yielding $$ I = \\frac{\\pi}{8} \\log 2 $$."
       },
-      "board_presentation_tip": "State the definite integral property used explicitly. Adding the two equations (I + I = 2I) is the critical step that solves the problem.",
+      "board_presentation_tip": "State the definite integral property used explicitly. Adding the two equations ($$ I + I = 2I $$) is the critical step that solves the problem.",
       "common_student_mistakes": [
         "Expanding $$ \\tan(\\pi/4 - x) $$ incorrectly.",
-        "Forgetting to divide by 2 at the very end after calculating 2I."
+        "Forgetting to divide by 2 at the very end after calculating $$ 2I $$."
       ],
       "concept_trigger": "Integrals with limits $$ 0 $$ to $$ \\pi/4 $$ involving $$ \\tan $$ or $$ 0 $$ to $$ \\pi/2 $$ involving $$ \\sin/\\cos $$ are solved almost exclusively using the property $$ f(a-x) $$.",
       "time_to_solve_seconds": "360",
@@ -479,7 +479,7 @@
         "step_9": "$$ 2I = \\pi [\\tan^{-1} t]_{-1}^1 = \\pi (\\tan^{-1}(1) - \\tan^{-1}(-1)) = \\pi \\left( \\frac{\\pi}{4} - \\left(-\\frac{\\pi}{4}\\right) \\right) = \\pi \\left( \\frac{\\pi}{2} \\right) = \\frac{\\pi^2}{2} $$.",
         "step_10": "Therefore, $$ I = \\frac{\\pi^2}{4} $$."
       },
-      "board_presentation_tip": "The step where 'x' is removed by adding I and I is a hallmark 5-mark technique. Emphasize it. Also, show the limit change for 't' explicitly.",
+      "board_presentation_tip": "The step where $$ x $$ goes away when you add the two forms of $$ I $$ earns the most marks, so write it out in full. Also show the limit change for $$ t $$.",
       "common_student_mistakes": [
         "Failing to remove the 'x' in the numerator, which makes the integral impossible to solve via standard substitution.",
         "Incorrectly changing the limits of integration or ignoring the negative sign from $$ -\\sin x dx $$."
@@ -567,7 +567,7 @@
       },
       "board_presentation_tip": "Show the indefinite integral resolution first before applying the square brackets for limits to keep calculations clean.",
       "common_student_mistakes": [
-        "Evaluating the lower limit at 0 incorrectly as 0 instead of -1 (since $$ e^0 = 1 $$)."
+        "Evaluating the lower limit at 0 incorrectly as 0 instead of $$ -1 $$ (since $$ e^0 = 1 $$)."
       ],
       "concept_trigger": "Product of algebraic and exponential functions implies Integration by Parts (ILATE).",
       "time_to_solve_seconds": "60",
@@ -640,7 +640,7 @@
         "step_6": "For (iii): Find the total water leaked by substituting the stopping time ($$ t = 50 $$) into the volume function.",
         "step_7": "$$ V(50) = 200(50) - 2(50)^2 = 10000 - 2(2500) = 10000 - 5000 = 5000 $$ liters."
       },
-      "board_presentation_tip": "Ensure you correctly state why C=0 using the initial condition. For part (ii), explain that 'stops leaking' implies Rate=0, not Volume=0.",
+      "board_presentation_tip": "Ensure you correctly state why $$ C = 0 $$ using the initial condition. For part (ii), explain that “stops leaking” means the rate is 0, not the volume.",
       "common_student_mistakes": [
         "Setting the Volume function $$ V(t) = 0 $$ instead of the Rate function $$ R(t) = 0 $$ to find the stopping time.",
         "Arithmetic errors when squaring 50."

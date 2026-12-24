@@ -138,7 +138,7 @@ export default function ChemGraph({ graph }) {
       <div className="ch-graph-y">
         <span>
           <T>{axisName(graph.y_axis)}</T>
-          {graph.y_axis.unit && !/unitless/.test(graph.y_axis.unit) && <T>{`, ${graph.y_axis.unit}`}</T>}
+          {graph.y_axis.unit && !/unitless|^none$/i.test(graph.y_axis.unit) && <T>{`, ${graph.y_axis.unit}`}</T>}
         </span>
         <span className="ch-graph-read" aria-hidden="true">
           {readouts.map((r, i) => (
@@ -197,7 +197,7 @@ export default function ChemGraph({ graph }) {
       </div>
       <p className="ch-graph-x">
         <T>{axisName(graph.x_axis)}</T>
-        {graph.x_axis.unit && !/unitless|×|element|^group$/i.test(graph.x_axis.unit) && `, ${graph.x_axis.unit}`}
+        {graph.x_axis.unit && !/unitless|×|element|^(?:group|none)$/i.test(graph.x_axis.unit) && `, ${graph.x_axis.unit}`}
       </p>
       <div className="ch-graph-key">
         <ul className="ch-legend">

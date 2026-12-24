@@ -3,7 +3,7 @@ import React, { useState } from 'react';
 import { Choices, Help, Why } from '../../guided/Answers';
 import { T } from '../ChemBits';
 import { tidyName } from '../chemNames';
-import { RANKS, RESONANCE, UNKNOWN, shortId } from '../chemOrganic';
+import { chainOf, rankOf, resonanceOf, shortId } from '../chemOrganic';
 import { Say } from '../Pieces';
 import { Resonance } from './Mechanism';
 import { Mol, MolRow, Reaction, drawingsOf, nameOf, useChapter } from './Molecule';
@@ -16,8 +16,8 @@ export const Reactions = ({ list = [] }) => (list.length ? <div className="om-rx
 export const Picture = ({ id }) => SCENES[useChapter().code]?.[id] || null;
 
 /** Several structures in order, best first or last, with a word at each end. */
-export function Ranking({ id, ids }) {
-  const r = RANKS[id];
+export function Ranking({ card, ids }) {
+  const r = rankOf(card, useChapter());
   if (!r || ids.length < 2) return null;
   if (r.ladder) return <Ladder />;
   return (
@@ -32,9 +32,10 @@ export function Ranking({ id, ids }) {
   );
 }
 
-export function Extra({ id }) {
-  const { mechanisms } = drawingsOf(useChapter().chapterId);
-  return (RESONANCE[id] || []).map((r) => <Help key={r} ask={mechanisms[r].title}><Resonance id={r} /></Help>);
+export function Extra({ card }) {
+  const data = useChapter();
+  const { mechanisms } = drawingsOf(data.chapterId);
+  return resonanceOf(card, data).filter((r) => mechanisms[r]).map((r) => <Help key={r} ask={mechanisms[r].title}><Resonance id={r} /></Help>);
 }
 
 /** One arrow. The reagent stays hidden until the student has named it. */
@@ -105,17 +106,16 @@ export function MapQuiz({ spokes }) {
 /** Clue, deduction, and the reactions that prove it. */
 export function Chain({ card }) {
   const data = useChapter();
-  const plan = UNKNOWN[shortId(card.id)] || {};
   const byLabel = Object.fromEntries(card.chain_steps.map((s) => [s.label, s]));
   return (
     <ol className="om-chain">
       {card.chain_steps.map((s) => {
-        const [title, from, times] = plan[s.label] || [s.label];
+        const [title, from, times] = chainOf(card, s, data);
         const mol = shortId(s.mol_id);
         return (
           <li key={s.label}>
             <h3><T>{title}</T></h3>
-            {from
+            {byLabel[from]
               ? <Reaction from={[shortId(byLabel[from].mol_id)]} times={times} to={[mol]} reagents={s.reagents} conditions={s.conditions} />
               : <MolRow ids={[mol]} caption="both" />}
             <Say soft>{s.why}</Say>

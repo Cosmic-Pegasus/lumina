@@ -22,7 +22,7 @@ Colours come from the Vesper theme variables, so Night/Paper switching just work
 
 ## Workflow
 
-1. Create `src/content/physics/<chapter>/diagrams/<ID>.json`. The file name must be the ID, e.g. `electric-charges/diagrams/PHY12-CH01-FIG12.json`.
+1. Create `src/content/physics/<chapter>/diagrams/<ID>.json` (or `src/content/chemistry/…`: chemistry figures use the same tool). The file name must be the ID, e.g. `electric-charges/diagrams/PHY12-CH01-FIG12.json`.
 2. Run `node scripts/physics-diagrams.mjs lint`. This checks for:
    - broken references and bad expressions
    - a zero field where an arrow is requested
@@ -65,7 +65,7 @@ The app starts from the bare set-up and draws one more stage at each mention, so
 
 - **World units, y points UP**, origin wherever you like. Pick `world` so everything fits with a little margin. Aspect ratio is preserved, so angles on screen are exact.
 - **Angles are in degrees**, counter-clockwise from +x: 0 is right, 90 is up, 180 is left, −90 is down.
-- **Any number can be an expression** using `params`, e.g. `"-a"`, `"2*a"`, `"a*sin(th)"`. `sin`, `cos` and `tan` take degrees. Also available: `sqrt`, `abs`, `atan2(y, x)` (returns degrees), `min`, `max` and `pi`.
+- **Any number can be an expression** using `params`, e.g. `"-a"`, `"2*a"`, `"a*sin(th)"`. `sin`, `cos` and `tan` take degrees. Also available: `sqrt`, `exp`, `abs`, `atan2(y, x)` (returns degrees), `min`, `max` and `pi`.
 - Elements are processed **in order**: only reference ids defined *above*.
 
 ## Points (anywhere a point is expected)
@@ -158,7 +158,7 @@ Don't use the combining arrow character (E⃗). Many fonts render it as a box. U
 
 ## Prompt for your AI agent (paste this into the Gemini / Claude skill)
 
-> You create diagrams for Vesper, a CBSE Class 12 physics app. **You never output SVG, paths or pixel coordinates.** You output one JSON scene spec per diagram, following `src/data/Boards/Physics/diagrams/AUTHORING_GUIDE.md` exactly.
+> You create diagrams for Vesper, a CBSE Class 12 physics app. **You never output SVG, paths or pixel coordinates.** You output one JSON scene spec per diagram, following the guide above exactly.
 >
 > For each requested diagram ID:
 > 1. Read the blueprint row: title, must-show elements, exam drawing rule.

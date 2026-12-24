@@ -1,28 +1,17 @@
 import React, { useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
-import { Tex } from '../MathBits';
 import { Dial } from './Picture';
 import Plot, { Legend } from './Plot';
 import { StageBar, lerp, part, useStages } from './Stages';
-import { useCalm } from '../../../utils/motion';
 
 const { sin, cos, PI } = Math;
 
-/** What each picture says, part by part. */
+/** What each picture says, part by part. Other warm-ups name a picture of the chapter file. */
 const SAYS = {
-  P1: [
-      'This is $\\sin x$. Integrating it is easy.',
-      'Square it. The dips flip up, and no formula fits $\\sin^2 x$ directly.',
-      'Look again: it is a plain cosine wave sitting on the line $\\frac12$. That is why $\\sin^2 x = \\frac12 - \\frac12\\cos 2x$.',
-    ],
-  P2: ['Multiply two waves, $2\\sin 3x\\cos x$. The result looks uneven, and you cannot integrate a product directly.', 'It was two plain waves added together all along: $\\sin 4x + \\sin 2x$. Each one integrates in a single step.'],
-  P3: ['A power of $e$ with a log inside. It looks frightening and is not.', 'The number in front of the log hops up and becomes the power of $x$.', 'Now $e$ and $\\log$ undo each other. Only $x^3$ is left, and the power rule finishes it.'],
   P4: [
     'A square of side $x$, and the $x$ term drawn as two equal strips. Each strip is half of $b$ wide.',
     'Turn one strip and place it below. It is almost a bigger square. One corner is missing.',
     'The missing corner is half of $b$, squared. Add it to complete the square, then take it away again.',
   ],
-  P5: ['The top of $\\frac{x^2 + 1}{x - 1}$ has the bigger power, so the curve keeps climbing.', 'Divide and you get the line $x + 1$. The curve hugs it.', 'The gap is the leftover, $\\frac{2}{x - 1}$. Now both parts are easy to integrate.'],
   P6: ['Take $u = \\sin x - \\cos x$. It is below zero until $\\frac{\\pi}{4}$, then above.', 'A square root is never negative, so $\\sqrt{u^2}$ cannot be this dip.', 'Flip only the dip. That is $|u|$: write $-u$ before $\\frac{\\pi}{4}$ and $u$ after it.'],
 };
 
@@ -32,62 +21,6 @@ function Wave({ captions, view, draw, legend, label }) {
   return (
     <figure ref={ref} className="mx-fig">
       <Plot view={view} layers={draw(s)} label={label}><Legend rows={legend(s)} /></Plot>
-      <StageBar captions={captions} stage={stage} go={go} />
-    </figure>
-  );
-}
-
-const Squares = () => (
-  <Wave
-    label="The square of sine is a cosine wave lifted to one half"
-    view={{ x: [0, 2 * PI], y: [-1.1, 1.3], pi: true }}
-    captions={SAYS.P1}
-    draw={(s) => {
-      const k = part(s, 1.05, 1.9);
-      return [
-        { k: 'curve', f: () => 0.5, dom: [0, 2 * PI], tone: 'b', dash: true, p: part(s, 2, 2.5), read: false },
-        { k: 'area', f: (x) => sin(x) ** 2, g: () => 0.5, dom: [0, 2 * PI], tone: 'b', p: part(s, 2.3, 3) },
-        { k: 'curve', f: sin, dom: [0, 2 * PI], tone: 'q', dash: true, read: false, o: k },
-        { k: 'curve', f: (x) => lerp(sin(x), sin(x) ** 2, k), dom: [0, 2 * PI], tone: 'a', p: part(s, 0, 0.9), bold: true },
-      ];
-    }}
-    legend={(s) => [{ label: '$\\sin x$', tone: s > 1.5 ? 'q' : 'a', dash: s > 1.5 }, { label: '$\\sin^2 x$', tone: 'a', on: s > 1.5 }, { label: 'The middle line, $\\frac12$', tone: 'b', dash: true, on: s > 2.3 }]}
-  />
-);
-
-const TwoWaves = () => (
-  <Wave
-    label="One product of waves splits into two plain waves"
-    view={{ x: [0, 2 * PI], y: [-2.2, 2.2], pi: true }}
-    captions={SAYS.P2}
-    draw={(s) => {
-      const f = (x) => 2 * sin(3 * x) * cos(x);
-      const k = part(s, 1.05, 1.95);
-      return [
-        { k: 'curve', f, dom: [0, 2 * PI], tone: k ? 'q' : 'a', dash: k > 0, bold: !k, p: part(s, 0, 0.95), read: !k },
-        { k: 'curve', f: (x) => lerp(f(x), sin(4 * x), k), dom: [0, 2 * PI], tone: 'a', o: k ? 1 : 0 },
-        { k: 'curve', f: (x) => lerp(f(x), sin(2 * x), k), dom: [0, 2 * PI], tone: 'b', o: k ? 1 : 0, bold: true },
-      ];
-    }}
-    legend={(s) => [{ label: '$2\\sin 3x\\cos x$', tone: s > 1 ? 'q' : 'a', dash: s > 1 }, { label: '$\\sin 4x$', tone: 'a', on: s > 1.7 }, { label: '$\\sin 2x$', tone: 'b', on: s > 1.7 }]}
-  />
-);
-
-const HOPS = ['e^{\\,3\\log x}', 'e^{\\,\\log x^{3}}', 'x^{3}'];
-
-function Hop() {
-  const reduce = useCalm();
-  const captions = SAYS.P3;
-  const { ref, stage, go } = useStages(3, 500);
-  return (
-    <figure ref={ref} className="mx-fig">
-      <div className="mx-hopbox">
-        <AnimatePresence mode="wait" initial={false}>
-          <motion.span key={stage} initial={reduce ? false : { opacity: 0, y: 24, scale: 0.9 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={reduce ? { opacity: 0 } : { opacity: 0, y: -18, scale: 1.04 }} transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}>
-            <Tex>{HOPS[stage]}</Tex>
-          </motion.span>
-        </AnimatePresence>
-      </div>
       <StageBar captions={captions} stage={stage} go={go} />
     </figure>
   );
@@ -133,23 +66,6 @@ function Tiles() {
   );
 }
 
-const Divide = () => {
-  const f = (x) => (x * x + 1) / (x - 1);
-  return (
-    <Wave
-      label="A top-heavy fraction is a straight line plus a small leftover"
-      view={{ x: [0, 8], y: [0, 14] }}
-      captions={SAYS.P5}
-      draw={(s) => [
-        { k: 'area', f, g: (x) => x + 1, dom: [1.2, 8], tone: 'c', p: part(s, 2, 2.8) },
-        { k: 'curve', f: (x) => x + 1, dom: [0, 8], tone: 'b', p: part(s, 1, 1.8) },
-        { k: 'curve', f, dom: [1.12, 8], tone: 'a', p: part(s, 0, 0.9), bold: true },
-      ]}
-      legend={(s) => [{ label: '$\\frac{x^2+1}{x-1}$', tone: 'a' }, { label: 'Quotient, $x + 1$', tone: 'b', on: s > 1.5 }, { label: 'Leftover, $\\frac{2}{x-1}$', tone: 'c', kind: 'area', on: s > 2.5 }]}
-    />
-  );
-};
-
 const Flip = () => {
   const u = (x) => sin(x) - cos(x);
   const z = PI / 4;
@@ -172,7 +88,7 @@ const Flip = () => {
   );
 };
 
-const PICTURES = { 'MATH12-CH07': { P1: Squares, P2: TwoWaves, P3: Hop, P4: Tiles, P5: Divide, P6: Flip } };
+const PICTURES = { 'MATH12-CH07': { P4: Tiles, P6: Flip } };
 
 /** The words of a warm-up's picture, or nothing when it has none. */
 export const warmWords = (chapter, id) => (PICTURES[chapter]?.[id] ? SAYS[id] : null);

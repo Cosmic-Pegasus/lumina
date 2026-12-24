@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState, useLayoutEffect } from 'react';
 import { compile, lintSpec, roleColor, layoutLabel, FONTS } from './engine';
 import { isCalm } from '../../../utils/motion';
+import './diagram.css';
 
 const still = () => isCalm();
 

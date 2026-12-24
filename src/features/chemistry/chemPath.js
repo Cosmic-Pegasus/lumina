@@ -69,7 +69,7 @@ export function normalizeChemistry(content, chapterId) {
   });
 
   const branch = organic ? 'organic' : inorganic ? 'inorganic' : 'physical';
-  const copy = organic ? ORGANIC_COPY : inorganic ? INORGANIC_COPY : null;
+  const copy = organic ? ORGANIC_COPY : chapterId === 'd-and-f-block' ? INORGANIC_COPY : null;
   const tiers = Object.fromEntries(TIERS.map((id) => [id, { ...TIER_COPY[id], ...(copy && { promise: copy[id] }) }]));
   const data = { chapterId, branch, tiers, meta, levels, quick, formulas, titles, graphs, ...extras };
   data.stepsByLevel = { 1: levelSteps(data, 1), 2: levelSteps(data, 2), 3: levelSteps(data, 3) };

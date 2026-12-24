@@ -1,7 +1,7 @@
 import React from 'react';
 import { Disclosure, Eq, Label, Marks, Prose } from './ChemBits';
 import ChemGraph from './ChemGraph';
-import ChemScene, { CHEM_SCENES } from './scenes';
+import ChemScene, { hasScene } from './scenes';
 import { findGraph } from './chemPath';
 
 export const isGraph = (id) => /-GRF\d+$/.test(id || '');
@@ -15,7 +15,7 @@ export function Visual({ id, data, level, card }) {
   return <ChemScene id={id} card={card} />;
 }
 
-export const drawable = (id, data, level) => Boolean(id && (isGraph(id) ? findGraph(data, id, level) : CHEM_SCENES[id]));
+export const drawable = (id, data, level) => Boolean(id && (isGraph(id) ? findGraph(data, id, level) : hasScene(id)));
 
 /** Supporting pictures stay folded so the question keeps the screen. */
 export const PictureFold = ({ id, data, level, card, label = 'See the picture' }) =>

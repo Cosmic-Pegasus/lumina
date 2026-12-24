@@ -7,6 +7,8 @@
 /* ── Inorganic: permanganate violet, with dichromate orange beside it ── */
 
 .chem .katex { font-size: 1.08em; }
+/* a root sign is an svg too: rules for icons must not move or colour it */
+.chem .katex svg { margin: 0 !important; color: inherit !important; }
 /* With reduced motion every element gets a 0.01ms transition, and nested maths would then resize one layer per frame */
 .chem .katex, .chem .katex *, .chem .ch-eq, .chem .ch-eq *, .chem .mx-im, .chem .mx-im * { transition: none !important; }
 .ch-lvl { font-size: 0.68em; line-height: 0; font-variant-numeric: lining-nums; }
@@ -585,7 +587,7 @@
 .om-go:disabled { opacity: 0.55; cursor: default; }
 .om-go.is-quiet { background: none; border-color: var(--control); color: var(--ink); }
 .om-pips { display: flex; gap: 6px; }
-.om-pips button { width: 44px; height: 44px; border: 1px solid var(--border); border-radius: 50%; background: none; color: var(--muted); font-size: 14px; font-weight: 600; }
+.om-pips button { width: 44px; height: 44px; border: 1px solid var(--border); border-radius: 50%; padding: 0; text-align: center; background: none; color: var(--muted); font-size: 14px; font-weight: 600; }
 .om-pips button[aria-pressed='true'] { border-color: var(--accent); color: var(--accent); }
 .om-say { display: flex; align-items: baseline; justify-content: space-between; gap: 6px 18px; padding: 18px 22px 20px; border-top: 1px solid var(--rule); }
 

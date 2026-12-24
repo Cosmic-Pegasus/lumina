@@ -8,7 +8,8 @@ import physical from './physical';
 import inorganic from './inorganic';
 import organic from './organic';
 
-const ALL = { physical, inorganic, organic };
+/** Each set belongs to one chapter: another chapter's "Water …" line is about something else. */
+const ALL = { solutions: physical, 'd-and-f-block': inorganic, haloalkanes: organic };
 
 /**
  * Warm-up lines as cards, each with its moving picture, which is found by the opening words of the line.
@@ -18,7 +19,7 @@ export function stripCards(lines, data, pictureOnly = false) {
   const names = pictureOnly ? [] : stripNames(data);
   return lines.map((raw, i) => {
     const { name, text } = (data.branch === 'organic' ? named : splitNamed)(raw);
-    const [, Picture, instead] = ALL[data.branch].find(([test]) => test.test(raw)) || [];
+    const [, Picture, instead] = (ALL[data.chapterId] || []).find(([test]) => test.test(raw)) || [];
     const words = <Prose text={text} className="gd-read" />;
     return {
       key: raw,

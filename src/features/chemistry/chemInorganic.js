@@ -148,7 +148,7 @@ export function inorganicSteps({ data, l, n, add, chunk }) {
     add('Definitions', `defs-${i + 1}`, 'meanings', `Must-know definitions, part ${i + 1} of ${all.length}`, 'First what it means, then the line to write.', group, group.map((d) => d.term.replace(/\s*\(.*?\)/g, '').replace(/^(\S+ and) .*$/, '$1 more').replace(/ and more$/, '')).join(', '))
   );
   (l.master_lookup_tables || []).forEach((t) => card('Tables to know', 'table', t, 'Read it, then hide it and test yourself'));
-  (l.rule_cards || []).forEach((f) => card('Rules', 'rule', f, n === 1 ? 'Say what each symbol means before you move on' : 'The f-block version of a rule you already know'));
+  (l.rule_cards || []).forEach((f) => card('Rules', 'rule', f, n > 1 && data.chapterId === 'd-and-f-block' ? 'The f-block version of a rule you already know' : 'Say what each symbol means before you move on'));
   [...(l.give_reason_chains || [])].forEach((g) => card('Give reasons', 'why', g, asked(g)));
   (l.decision_trees || []).forEach((d) => card('Which way?', 'fork', d, 'Match the wording of the question, then answer'));
   (l.reaction_and_algorithm_cards || []).forEach((r) => card('Reactions', 'reaction', r, asked(r)));

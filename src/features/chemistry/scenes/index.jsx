@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { T, Tex } from '../ChemBits';
 import { DF_SCENES, openOn } from './dfblock';
+import Sketch, { hasSketch } from './Sketch';
 import { Arrow, Beaker, Dot, Dots, Ion, L, Panel, Panels, Scene, scatter, Svg, Switch } from './kit';
 
 /* ── M01 · Which units care about temperature ─────────────────────────── */
@@ -504,8 +505,12 @@ export const CHEM_SCENES = {
   ...DF_SCENES,
 };
 
+/** True when there is something to draw for this id. */
+export const hasScene = (id) => Boolean(CHEM_SCENES[id]) || hasSketch(id);
+
 /** A drawing by id. Unknown ids render nothing, so a new chapter works before its art exists. */
 export default function ChemScene({ id, card }) {
   const Drawing = CHEM_SCENES[id];
-  return Drawing ? <Drawing start={openOn(id, card)} /> : null;
+  if (Drawing) return <Drawing start={openOn(id, card)} />;
+  return hasSketch(id) ? <Sketch key={id} id={id} /> : null;
 }

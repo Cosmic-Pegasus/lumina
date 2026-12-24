@@ -127,6 +127,7 @@ export default function Plot({ view, layers, label, small = false, low = false, 
                 if (o <= 0.01 || (l.p ?? 1) <= 0) return null;
                 const cls = `tone-${l.tone || 'a'}`;
                 if (l.k === 'area') return <path key={i} className={`mx-area ${cls} ${l.net ? 'is-net' : ''}`} d={region(l)} opacity={o} />;
+                if (l.k === 'poly') return <path key={i} className={`mx-area ${cls}`} d={`M${l.points.map(([x, y]) => `${px(X(x))} ${px(Y(y))}`).join('L')}Z`} opacity={o} />;
                 if (l.k === 'v') return <line key={i} className={`mx-wall ${cls} ${l.solid ? 'is-solid' : ''}`} x1={X(l.x)} x2={X(l.x)} y1={l.to === undefined ? h - PAD.b : Y(0)} y2={l.to === undefined ? lerpY(h - PAD.b, PAD.t, l.p ?? 1) : Y(l.to)} opacity={o} />;
                 if (l.k === 'curve') return <path key={i} className={`mx-curve ${cls} ${l.dash ? 'is-dash' : ''} ${l.bold ? 'is-bold' : ''}`} d={line(l)} opacity={o} />;
                 return null;

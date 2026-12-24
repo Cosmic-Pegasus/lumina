@@ -32,7 +32,7 @@ function generic(g, s, _v, n = 3) {
   const late = Math.max(1, n - 1);
   const out = [];
   g.regions.forEach((r, i) => {
-    if (r.type === 'polygon') return;
+    if (r.type === 'polygon') { out.push({ k: 'poly', points: r.points, tone: TONES[i % 3], o: part(s, late, late + 0.8) }); return; }
     const c = owner(g, r.x_bounds);
     const step = part(s, late + (i / g.regions.length) * 0.7, late + ((i + 1) / g.regions.length) * 0.7 + 0.3);
     out.push({ k: 'area', f: c.f, g: r.type === 'between_curves' ? g.curves[1]?.f : undefined, dom: r.x_bounds, p: step, tone: g.regions.length > 1 ? TONES[i % 3] : c.tone });
@@ -45,11 +45,11 @@ function generic(g, s, _v, n = 3) {
 }
 
 /** f, its mirror twin, then both stacked into one easy shape. The heart of King's property. */
-const king = (stack) => (g, s) => {
+const king = (g, s) => {
   const [one, two, sum] = g.curves;
   const m = g.walls[0]?.x ?? (one.dom[0] + one.dom[1]) / 2;
   const turn = 1 - 2 * part(s, 1.1, 1.95);
-  const pile = stack ? part(s, 2.05, 2.8) : 0;
+  const pile = part(s, 2.05, 2.8);
   const swing = s < 1.95 ? (x, y) => [m + (x - m) * turn, y] : undefined;
   const flying = s > 1.05 ? 1 : 0;
   const out = [
@@ -61,17 +61,17 @@ const king = (stack) => (g, s) => {
       ? { k: 'curve', f: one.f, dom: one.dom, move: swing, tone: 'b', o: flying }
       : { k: 'curve', f: (x) => two.f(x) + pile * one.f(x), dom: two.dom, tone: pile > 0.99 ? 'c' : 'b', bold: pile > 0.5 },
   ];
-  if (sum && stack) out.push({ k: 'curve', f: sum.f, dom: sum.dom, tone: 'c', bold: true, o: part(s, 2.75, 3) });
+  if (sum) out.push({ k: 'curve', f: sum.f, dom: sum.dom, tone: 'c', bold: true, o: part(s, 2.75, 3) });
   g.points.forEach((d, i) => {
     const from = i ? 2.7 : 1.9;
-    out.push({ k: 'dot', x: d.coords[0], y: d.coords[1], o: part(s, from, from + 0.2) * (i === 0 && stack ? 1 - part(s, 2, 2.2) : 1), tone: 'q', label: labelOf(d.label) });
+    out.push({ k: 'dot', x: d.coords[0], y: d.coords[1], o: part(s, from, from + 0.2) * (i === 0 ? 1 - part(s, 2, 2.2) : 1), tone: 'q', label: labelOf(d.label) });
   });
   return out;
 };
 
 const slope = (f, x) => (f(x + 1e-4) - f(x - 1e-4)) / 2e-4;
 
-export const SCENES = {
+const CH07 = {
   // Every value of C is a correct answer until one point picks the curve
   VIS01: {
     legend: false,
@@ -114,22 +114,6 @@ export const SCENES = {
     },
     dial: { from: 1, until: 2, min: 1, max: 4, step: 0.05, start: 2.6, name: 'Move the wall $x$', show: (v, g) => `$A(x) = ${area(g.curves[0].f, 1, v).toFixed(2)}$` },
   },
-  VIS03: {
-    areas: ['neg', 'a'],
-    tones: ['a', 'a'],
-    draw(g, s) {
-      const [l, r] = g.curves;
-      return [
-        { k: 'area', f: l.f, dom: [-1, -5], tone: 'neg', p: part(s, 1, 1.8) },
-        { k: 'area', f: r.f, dom: [1, 5], tone: 'a', p: part(s, 2, 2.8) },
-        { k: 'v', x: 0, tone: 'neg', p: part(s, 0.7, 1) },
-        { k: 'curve', f: l.f, dom: l.dom, tone: 'a', p: part(s, 0, 0.6) },
-        { k: 'curve', f: r.f, dom: r.dom, tone: 'a', p: part(s, 0.4, 1) },
-        { k: 'dot', x: -5, y: 0, o: part(s, 1, 1.3), label: '$-5$', below: false },
-        { k: 'dot', x: -1, y: 0, o: part(s, 1, 1.3), label: '$-1$', below: false, side: 'c' },
-      ];
-    },
-  },
   VIS04: {
     equal: true,
     draw(g, s) {
@@ -161,80 +145,11 @@ export const SCENES = {
       ];
     },
   },
-  VIS07: { areas: ['c'], draw: king(true) },
-  VIS11: { areas: ['c'], draw: king(true) },
-  VIS13: { areas: ['c'], draw: king(true) },
-  VIS12: {
-    areas: ['neg'],
-    draw(g, s) {
-      const [one] = g.curves;
-      const base = king(false)(g, Math.min(s, 2)).filter((l) => l.k !== 'area');
-      return [
-        { k: 'area', f: one.f, dom: one.dom, tone: 'neg', p: part(s, 2, 2.8) },
-        ...base,
-      ];
-    },
-  },
-  VIS14: {
-    draw(g, s, _v, _n, i) {
-      const c = g.curves[0];
-      const mid = Math.PI / 2;
-      if (i === 0) {
-        const turn = 1 - 2 * part(s, 2.05, 2.7);
-        const fold = (x, y) => [mid + (x - mid) * turn, y];
-        return [
-          { k: 'area', f: c.f, dom: [0, mid], tone: 'a', p: part(s, 0.6, 1) },
-          { k: 'area', f: c.f, dom: [mid, Math.PI], tone: 'b', p: part(s, 0.6, 1), move: fold, o: 0.9 },
-          { k: 'v', x: mid, tone: 'q', p: part(s, 0.5, 0.9) },
-          { k: 'curve', f: c.f, dom: [0, mid], tone: 'a', p: part(s, 0, 0.5) },
-          { k: 'curve', f: c.f, dom: [mid, Math.PI], tone: 'a', p: part(s, 0.45, 0.95), move: s > 2 ? fold : undefined },
-          { k: 'dot', x: mid / 2, y: 0.12, o: part(s, 2.7, 2.95), tone: 'a', label: 'Twice this half', side: 'c' },
-        ];
-      }
-      const [l, r] = g.curves;
-      return [
-        { k: 'v', x: mid, tone: 'neg', p: part(s, 1.4, 1.7) },
-        { k: 'curve', f: l.f, dom: l.dom, tone: 'a', p: part(s, 1, 1.5) },
-        { k: 'curve', f: r.f, dom: r.dom, tone: 'neg', p: part(s, 1.5, 2) },
-        ...g.points.map((d) => ({ k: 'dot', x: d.coords[0], y: d.coords[1], tone: 'neg', o: part(s, 1.7, 2), label: '$t = 0$', below: false })),
-      ];
-    },
-  },
-  VIS15: {
-    tones: ['q', 'a'],
-    areas: ['a', 'b'],
-    draw(g, s) {
-      const f = g.curves[0].f;
-      const flip = 1 - 2 * part(s, 2.05, 2.8);
-      return [
-        { k: 'area', f, dom: [0, 0.5], tone: 'a', p: part(s, 1, 1.5) },
-        { k: 'area', f: (x) => f(x) * flip, dom: [0.5, 1.5], tone: flip > 0 ? 'neg' : 'b', p: part(s, 1.3, 1.9) },
-        { k: 'v', x: 0.5, tone: 'q', p: part(s, 0.7, 1) },
-        { k: 'curve', f, dom: [0, 1.5], tone: 'q', dash: true, read: false, o: part(s, 2, 2.3) },
-        { k: 'curve', f: (x) => (x < 0.5 ? f(x) : f(x) * flip), dom: [0, 1.5], tone: 'a', p: part(s, 0, 0.9), bold: s > 2.8 },
-        ...g.points.map((d) => ({ k: 'dot', x: d.coords[0], y: d.coords[1], o: part(s, 0.8, 1), label: `$${{ 0: '0', 0.5: '\\frac12', 1.5: '\\frac32' }[d.coords[0]] ?? d.coords[0]}$`, below: true })),
-      ];
-    },
-  },
-  VIS17: {
-    tones: ['a', 'c', 'b'],
-    areas: ['b'],
-    draw(g, s) {
-      const [full, odd, even] = g.curves;
-      const k = part(s, 1.05, 1.8);
-      const away = part(s, 2, 2.5);
-      return [
-        { k: 'area', f: odd.f, dom: [-2, 0], tone: 'neg', o: k * (1 - away) },
-        { k: 'area', f: odd.f, dom: [0, 2], tone: 'c', o: k * (1 - away) },
-        { k: 'area', f: even.f, dom: [0, 2], tone: 'b', p: part(s, 2.3, 2.9) },
-        { k: 'v', x: 0, tone: 'q', p: part(s, 0.7, 1) },
-        { k: 'curve', f: full.f, dom: full.dom, tone: 'a', dash: k > 0.1, read: false, p: part(s, 0, 0.9), o: 1 - 0.75 * k },
-        { k: 'curve', f: (x) => lerp(full.f(x), odd.f(x), k), dom: odd.dom, tone: 'c', o: k > 0 ? 1 - away * 0.8 : 0 },
-        { k: 'curve', f: (x) => lerp(full.f(x), even.f(x), k), dom: even.dom, tone: 'b', bold: true, o: k > 0 ? 1 : 0 },
-      ];
-    },
-  },
+  VIS07: { areas: ['c'], draw: king },
 };
+
+/** Scenes by a picture's whole id. Every other graph plays the plain way. */
+export const SCENES = Object.fromEntries(Object.entries(CH07).map(([id, scene]) => [`MATH12-CH07-${id}`, scene]));
 
 export const fallback = { draw: generic };
 export { nearPi };

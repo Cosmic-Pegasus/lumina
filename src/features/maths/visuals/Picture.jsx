@@ -1,10 +1,11 @@
 import React, { useMemo, useState } from 'react';
 import { Label, T } from '../MathBits';
-import { short } from '../mathPath';
 import LimitMap from './LimitMap';
 import Plot, { Legend } from './Plot';
 import { SCENES, fallback, readGraph } from './scenes';
 import SignChart from './SignChart';
+import { Ladder, ResultGrid, Rewrite } from './Boards';
+import { Arrows, Figure, Tree } from './Shapes';
 import { StageBar, useStages } from './Stages';
 
 const plain = (t) => String(t || '').replace(/[$\\{}\uE000-\uE003]/g, '');
@@ -21,7 +22,7 @@ export function Dial({ dial, v, set, show }) {
 
 function Graph({ visual }) {
   const { params: p, build_up_stages: captions } = visual;
-  const scene = SCENES[short(visual.id)] || fallback;
+  const scene = SCENES[visual.id] || fallback;
   const n = captions.length;
   const graphs = useMemo(() => (p.panels || [p]).map((g) => ({ ...readGraph(g), title: g.title })), [p]);
   const { ref, s, stage, go } = useStages(n, 1500);
@@ -29,8 +30,6 @@ function Graph({ visual }) {
   const [v, setV] = useState(dial?.start ?? 0);
   const live = dial && s >= dial.from + 0.9 && (dial.until === undefined || stage < dial.until);
   const tones = scene.tones || {};
-  // two graphs side by side each have their own words
-  const said = (kind, i, k) => { const w = visual.spoken?.[kind]; return (graphs.length > 1 ? w?.[i]?.[k] : w?.[k]); };
 
   return (
     <figure ref={ref} className="mx-fig">
@@ -39,8 +38,8 @@ function Graph({ visual }) {
           const layers = scene.draw(g, s, v, n, i);
           const done = s >= n - 0.15;
           const rows = scene.legend === false ? [] : [
-            ...g.curves.map((c, k) => ({ label: said('labels', i, k) || c.label, tone: tones[k] || c.tone, dash: c.dash && !scene.tones, on: s > 0.6 })),
-            ...g.regions.map((r, k) => ({ label: said('areas', i, k) || r.label, kind: 'area', tone: (Array.isArray(scene.areas?.[i]) ? scene.areas[i][k] : scene.areas?.[k]) || (g.regions.length > 1 ? 'abc'[k % 3] : 'a'), on: done })),
+            ...g.curves.map((c, k) => ({ label: c.label, tone: tones[k] || c.tone, dash: c.dash && !scene.tones, on: s > 0.6 })),
+            ...g.regions.map((r, k) => ({ label: r.label, kind: 'area', tone: (Array.isArray(scene.areas?.[i]) ? scene.areas[i][k] : scene.areas?.[k]) || (g.regions.length > 1 ? 'abc'[k % 3] : 'a'), on: done })),
           ].filter((r) => r.label);
           return (
             <div key={i} className="mx-panel">
@@ -58,7 +57,7 @@ function Graph({ visual }) {
   );
 }
 
-const KIND = { mafs_plot: Graph, sign_chart: SignChart, mapping_diagram: LimitMap };
+const KIND = { mafs_plot: Graph, sign_chart: SignChart, mapping_diagram: LimitMap, rewrite: Rewrite, ladder: Ladder, result_grid: ResultGrid, tree: Tree, arrow_diagram: Arrows, figure: Figure };
 
 export default function Picture({ visual, titled = false }) {
   const View = KIND[visual?.component];

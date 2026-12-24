@@ -1,13 +1,12 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { summaryPath } from '../../data/catalogue';
-import { ChartSpline, FileText, Shuffle, Sigma } from 'lucide-react';
+import { FileText, Shuffle, Sigma } from 'lucide-react';
 import { recordLastActivity } from '../../utils/resumeActivity';
 import { formatMinutes, pickCheer } from '../lesson/path';
 import CardStep from '../guided/Cards';
 import Frame from '../guided/Frame';
 import Lesson, { Bar, go } from '../guided/Lesson';
 import Levels from '../guided/Levels';
-import GraphPad from './GraphPad';
 import { FormulaBook } from './MathBits';
 import MathPractice from './MathPractice';
 import MathSheet from './MathSheet';
@@ -29,7 +28,7 @@ export default function MathStudio({ content, chapterId, papers }) {
 
   const [progress, setProgress] = useState(() => loadProgress(chapterId));
   const [picking, setPicking] = useState(!progress.tier);
-  const [view, setView] = useState('lesson'); // lesson, sheet, methods, pad, practice
+  const [view, setView] = useState('lesson'); // lesson, sheet, methods, practice
   const [target, setTarget] = useState(null); // a card opened from the sheet: { stepId, card, n }
   const [stepsOpen, setStepsOpen] = useState(false);
   const [toast, setToast] = useState(null);
@@ -108,7 +107,6 @@ export default function MathStudio({ content, chapterId, papers }) {
   const actions = [
     { key: 'sheet', label: 'Formula sheet', icon: Sigma },
     { key: 'methods', label: 'Which method?', icon: Shuffle },
-    { key: 'pad', label: 'Graph pad', icon: ChartSpline },
     questions.length > 0 && { key: 'practice', label: 'Practice', icon: FileText },
   ].filter((a) => a && a.key !== view).map((a) => ({ ...a, onClick: () => show(a.key) }));
   const frame = { subject: 'mathematics', title, backTo: '/subjects/mathematics/chapters', backLabel: 'Mathematics', actions };
@@ -118,7 +116,6 @@ export default function MathStudio({ content, chapterId, papers }) {
   const other = {
     sheet: () => <><MathSheet data={data} onOpen={openEntry} />{close}</>,
     methods: () => <MethodTrainer data={data} onOpen={openEntry} onClose={back} closeWords={backWords} />,
-    pad: () => <><GraphPad />{close}</>,
     practice: () => <MathPractice questions={questions} onClose={back} closeWords={backWords} />,
   }[view]?.();
 
@@ -138,7 +135,7 @@ export default function MathStudio({ content, chapterId, papers }) {
           return { id, ...data.tiers[id], time: `About ${formatMinutes(minutesLeft(steps))}`, steps: steps.length, done: steps.filter((s) => done.includes(s.id)).length, unavailable: !steps.length };
         })}
       >
-        <p>Every page starts with a real question. You write it one line at a time, then see on a curve why the answer is right.</p>
+        <p>Every page starts with a real question. You write it one line at a time, then check your own answer.</p>
       </Levels>
     );
   }

@@ -4,7 +4,8 @@
  */
 import { chunk, minutesLeft, shortLabel } from '../chemistry/chemPath';
 import { bandText, splitSource, tidyDeep } from './mathText';
-import { PLAIN_NAMES, PLAIN_SAYS } from './plainNames';
+import { canDraw } from './visuals/kinds';
+import { PLAIN_NAMES } from './plainNames';
 
 export { minutesLeft };
 
@@ -12,7 +13,7 @@ const LEVEL_KEYS = ['level_1_weak', 'level_2_moderate', 'level_3_topper'];
 
 export const TIERS = ['weak', 'moderate', 'topper'];
 export const TIER_COPY = {
-  weak: { name: 'Foundation', promise: 'Every formula, the nine question types asked most, and four answers written line by line.' },
+  weak: { name: 'Foundation', promise: 'Every formula, the question types asked most, and full answers written line by line.' },
   moderate: { name: 'Board-ready', promise: 'Pick the right method on sight, then finish 3-mark, 5-mark and case-study questions.' },
   topper: { name: 'Topper', promise: 'The traps, textbook twists and faster routes that decide the last few marks.' },
 };
@@ -32,10 +33,11 @@ export function normalizeMaths(raw, chapterId) {
   const forms = {};
   const visuals = {};
   let quick = null;
+  const guess = raw.some((b) => b.meta?.chapter_id === 'MATH12-CH07');
   raw.forEach((b) => {
     if (b.meta) meta = { ...meta, ...b.meta };
     const { batch_meta: _m, meta: _x, qa_audit: _q, ...rest } = b;
-    const clean = tidyDeep(rest);
+    const clean = tidyDeep(rest, guess);
     [...(clean.formulas || []), ...(clean.new_formulas || [])].forEach((f) => (formulas[short(f.id)] = f));
     (clean.forms || []).forEach((f) => (forms[f.id] = f));
     LEVEL_KEYS.forEach((k, i) => {
@@ -49,27 +51,13 @@ export function normalizeMaths(raw, chapterId) {
     if (clean.quick_revision) quick = clean.quick_revision;
   });
   rename({ meta, formulas, forms, levels });
-  [1, 2, 3].forEach((n) => (levels[n].visuals || []).forEach((v) => (visuals[short(v.id)] = { ...inPlainWords(v, meta.chapter_id), level: n })));
+  [1, 2, 3].forEach((n) => (levels[n].visuals || []).forEach((v) => (visuals[short(v.id)] = { ...v, level: n })));
   const data = { chapterId, meta, levels, formulas, forms, visuals, quick, tiers: TIER_COPY };
+  const seen = new Set(); // a picture is shown once, where it is first needed
+  const once = (id) => canDraw(visuals[id]) && !seen.has(id) && seen.add(id);
   data.stepsByLevel = { 1: levelSteps(data, 1), 2: levelSteps(data, 2), 3: levelSteps(data, 3) };
+  Object.values(data.stepsByLevel).flat().forEach((s) => { s.pictures = wanted(s).map(short).filter(once); });
   return data;
-}
-
-/** A picture with its captions, legend and headings in plain words. `spoken` legends are drawn in place of the file's own. */
-function inPlainWords(v, chapter) {
-  const mine = PLAIN_SAYS[chapter]?.[short(v.id)];
-  if (!mine) return v;
-  const p = v.params;
-  return {
-    ...v,
-    build_up_stages: mine.says,
-    spoken: { labels: mine.labels, areas: mine.areas },
-    params: {
-      ...p,
-      ...(mine.panels && { panels: p.panels.map((g, i) => ({ ...g, title: mine.panels[i] })) }),
-      ...(mine.maps && { maps: p.maps.map((m, i) => ({ ...m, heading: mine.maps[i][0], verdict_badges: mine.maps[i][1] })) }),
-    },
-  };
 }
 
 /** Swaps in the calm name of anything that has one. The file's own name stays in `full`. */
@@ -94,7 +82,10 @@ function rename(data) {
 
 const MINUTES = { warm: 2, rules: 3, formulas: 4, type: 4, example: 5, save: 3, choose: 3, method: 5, case: 8, trap: 2, twists: 4, race: 3, checks: 3, recap: 2 };
 
-/** Formulas that belong side by side. Ids missing from a chapter are skipped; the rest fall into threes. */
+/** The pictures a step names, in the order they would be shown. */
+const wanted = ({ payload: p }) => [].concat(p).flatMap((x) => [x.visual_ref, x.example?.visual_ref, ...(x.pictures || [])]).filter(Boolean);
+
+/** Formulas that belong side by side. A newer chapter names its own in meta.formula_groups; the rest fall into threes. */
 const FAMILIES = {
   'MATH12-CH07': [
     ['F01 F02 F03', 'Powers, 1/x and exponentials', 'The three you will use in almost every line.'],
@@ -112,10 +103,10 @@ const FAMILIES = {
   ],
 };
 
-function families(list, chapter) {
+function families(list, { chapter_id: chapter, formula_groups: groups }) {
   const left = new Map(list.map((f) => [short(f.id), f]));
   const out = [];
-  (FAMILIES[chapter] || []).forEach(([ids, title, sub]) => {
+  (FAMILIES[chapter] || (groups || []).map((g) => [g.formula_ids.map(short).join(' '), g.title, g.note])).forEach(([ids, title, sub]) => {
     const own = ids.split(' ').filter((id) => left.has(id)).map((id) => left.get(id));
     if (!own.length) return;
     own.forEach((f) => left.delete(short(f.id)));
@@ -136,13 +127,11 @@ function picturesFor(data, n, formId, own) {
 function levelSteps(data, n) {
   const l = data.levels[n];
   const steps = [];
-  const shown = new Set();
   const add = (stage, id, kind, title, subtitle, payload, label) =>
     steps.push({
       id: `L${n}-${id}`, kind, title, subtitle, payload, short: shortLabel(label || title), levelNum: n, stageId: `L${n}-${stage}`, stage,
       minutes: kind === 'example' && payload.example.cbse_marks > 3 ? 7 : MINUTES[kind] || 3,
     });
-  const chapter = data.meta.chapter_id;
   const examples = [...(l.worked_examples || [])];
   const take = (formId) => {
     const own = examples.filter((e) => e.form_id === formId);
@@ -152,17 +141,13 @@ function levelSteps(data, n) {
       add(n === 3 ? 'Long answers' : 'Question types', `ex-${short(e.id)}`, 'example', title, `${e.cbse_marks} marks. Write one line at a time, exactly as you would in the exam.`, { example: e });
     });
   };
-  const pictures = (formId, own) => {
-    const list = picturesFor(data, n, formId, own).filter((id, i) => i === 0 || !shown.has(id));
-    list.forEach((id) => shown.add(id));
-    return list;
-  };
+  const pictures = (formId, own) => picturesFor(data, n, formId, own);
 
   (l.micro_prereq_patch || []).forEach((p) => add('Warm-up', `warm-${p.id}`, 'warm', p.title, 'Class 11 algebra you will lean on. See it move first.', p));
   if (l.survival_strip) add('Warm-up', 'rules', 'rules', 'Golden rules', 'Four rules and four reflexes. They protect marks in every question.', l.survival_strip);
 
   const own = Object.values(data.formulas).filter((f) => f.tier === `L${n}`);
-  families(own, chapter).forEach((g) => add('Formulas', `f-${g.list.map((f) => short(f.id)).join('-')}`, 'formulas', g.title, g.sub, g.list));
+  families(own, data.meta).forEach((g) => add('Formulas', `f-${g.list.map((f) => short(f.id)).join('-')}`, 'formulas', g.title, g.sub, g.list));
 
   // Level 1: a question type, then one full answer of that type
   (l.form_decoder_l1 || []).forEach((d) => {
@@ -193,7 +178,7 @@ function levelSteps(data, n) {
     take(m.form_id);
     steps.slice(at).forEach((s) => { s.stage = 'Methods'; s.stageId = `L${n}-Methods`; });
   });
-  (l.case_study_blueprints || []).forEach((c) => add('Case studies', `case-${c.id}`, 'case', c.theme_title, 'Four short parts, 4 marks in all. Each part stands on its own.', c));
+  (l.case_study_blueprints || []).forEach((c) => add('Case studies', `case-${c.id}`, 'case', c.theme_title, 'Short parts, 4 marks in all. Each part stands on its own.', c));
 
   // Level 3
   (l.mcq_and_ar_landmines || []).forEach((t) => add('One-mark traps', `trap-${t.id}`, 'trap', t.title, 'Answer it first. Then see where most students fall.', t));
