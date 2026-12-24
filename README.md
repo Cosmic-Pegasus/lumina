@@ -74,7 +74,7 @@ There is nothing to switch on. A chapter whose `lesson.json` is empty shows a co
 
 - A new lesson needs nothing extra: once `lesson.json` is filled it gets a notes page, a questions page and a place in the sitemap. Empty chapters are kept out of search until then.
 - Titles and descriptions are in `src/data/seo.js`. The build stops if two pages have the same title.
-- The site's address is in `scripts/site-url.mjs`. A custom domain added in Vercel is picked up on the next deploy; elsewhere set `SITE_URL`.
+- The site's address, vesper.co.in, is in `scripts/site-url.mjs`. Another custom domain added in Vercel is picked up on the next deploy; elsewhere set `SITE_URL`.
 
 ## Animations
 
