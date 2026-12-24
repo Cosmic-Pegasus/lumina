@@ -2,6 +2,7 @@
   "cleanUrls": true,
   "trailingSlash": false,
   "redirects": [
+    { "source": "/(.*)", "has": [{ "type": "host", "value": "luminaassitapp.vercel.app" }], "destination": "https://vesper.co.in/$1", "permanent": true },
     { "source": "/subjects/english", "destination": "/subjects/english/dashboard", "permanent": true },
     { "source": "/subjects/english/:old(chapters|literature|unseen|writing|reading)", "destination": "/subjects/english/dashboard", "permanent": true },
     { "source": "/subjects/english/unseen/passage/:n", "destination": "/subjects/english/reading/passage-:n", "permanent": true },
