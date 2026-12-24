@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { Menu, Moon, Sun, X } from 'lucide-react';
 import { LIVE_SUBJECTS, soonAt, subjectOf } from '../data/catalogue';
 import Glyph from './Glyph';
+import Mark from './Mark';
 import NavLine from './NavLine';
 import useSiteTheme, { usePageSubject } from './useSiteTheme';
 import './site.css';
@@ -89,7 +90,7 @@ export default function Navbar({ pathname }) {
       >
         <NavLine aim={away ? null : over || here} pathname={pathname} />
         <div className="nv-bar">
-          <Link to="/" className="nv-logo" aria-label="Vesper home" />
+          <Link to="/" className="nv-logo" aria-label="Vesper home"><Mark id="bar" /><span>Vesper</span></Link>
 
           <nav className="nv-links" aria-label="Subjects" onPointerLeave={() => setOver(null)}>
             {LIVE_SUBJECTS.map((s) => (

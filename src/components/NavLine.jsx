@@ -1,6 +1,5 @@
 import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { smooth } from './journey/letters';
-import { draw, writeName } from './name';
 import { isCalm } from '../utils/motion';
 
 const { abs, sin, cos, exp, max, min, PI } = Math;
@@ -38,7 +37,7 @@ const PICTURES = {
 const FLAT = along((u) => [60 * u, 0], 8);
 
 /**
- * The line of the site bar. It comes in from the edge of the screen, writes the name of the site, runs under the subjects
+ * The line of the site bar. It comes in from the edge of the screen, carries the logo and the name, runs under the subjects
  * and ends as the lens of the search. Under the link in use, or the one a pointer is on, it becomes that subject's picture.
  * `aim` is that link's id. Nothing runs while it is at rest.
  */
@@ -56,10 +55,7 @@ export default function NavLine({ aim, pathname }) {
       const find = box('.nv-search');
       if (!logo?.width) return;
       const line = logo.bottom - 1;
-      const got = writeName(logo.left, line, logo.width);
-      const last = got.pts[got.pts.length - 1];
-      const tail = Array.from({ length: 12 }, (_, i) => [last[0] + (i + 1) * 2, line - (line - last[1]) * exp(-(i + 1) * 0.42)]);
-      const name = [[-4, line], [logo.left * 0.6, line], [logo.left * 0.86, line - 0.3], ...got.pts, ...tail];
+      const start = logo.right + 14;
       const word = find.width > 60;
       const r = word ? 8 : 8.5;
       const cx = word ? find.right - r - 2 : find.left + find.width / 2 + 2;
@@ -72,7 +68,7 @@ export default function NavLine({ aim, pathname }) {
         const b = a.getBoundingClientRect();
         if (b.width) links[a.dataset.subject || 'all'] = b.left + b.width / 2;
       });
-      setAt({ line, name: draw(name), dots: got.marks.map((m) => m.d), start: name[name.length - 1][0], end, lens, links });
+      setAt({ line, name: `M-4 ${n1(line)}H${n1(start)}`, start, end, lens, links });
     };
     fit();
     const ro = new ResizeObserver(fit);
@@ -126,7 +122,6 @@ export default function NavLine({ aim, pathname }) {
       {at && (
         <>
           <path className="nv-name" pathLength="1" d={at.name} />
-          {at.dots.map((d) => <path key={d} className="nv-star" d={d} />)}
           <path ref={run} className="nv-run" pathLength="1" />
           <path className="nv-lens" pathLength="1" d={at.lens} />
         </>
