@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import { LIVE_SUBJECTS, subjectOf } from '../data/catalogue';
 import { getRecentActivity } from '../utils/resumeActivity';
+import { play } from '../utils/sound';
 import useSiteTheme, { setPageSubject, usePageColour } from '../components/useSiteTheme';
 import { examFor, inDays } from '../components/exams';
 import HomeTitle from '../components/HomeTitle';
@@ -43,6 +44,7 @@ export default function HomePage() {
   useLayoutEffect(() => setPageSubject(subject), [subject]);
 
   const pick = (id) => {
+    if (id !== subject) play(id);
     setSubject(id);
     try {
       localStorage.setItem(KEY, id);

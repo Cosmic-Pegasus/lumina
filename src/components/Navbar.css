@@ -19,12 +19,15 @@
 .nv-line path { fill: none; stroke: var(--line); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; transition: stroke 420ms ease, stroke-dashoffset 700ms cubic-bezier(0.6, 0, 0.2, 1); }
 .nv-line .nv-name, .nv-line .nv-lens { stroke-dasharray: 1; animation: ln-draw 1000ms cubic-bezier(0.4, 0, 0.3, 1) backwards; }
 .nv-line .nv-lens { animation-delay: 1000ms; animation-duration: 600ms; }
-.nv-line .nv-dot { stroke-width: 3.2; animation: ln-show 160ms 940ms backwards; }
+.nv-line .nv-star { stroke: var(--ink); stroke-width: 6; animation: nm-star 620ms 960ms cubic-bezier(0.3, 1.3, 0.5, 1) backwards; }
+@keyframes nm-star { from { opacity: 0; transform: translateY(-14px); } }
 .nv-line .nv-run { stroke-dasharray: 1 2; animation: ln-draw 520ms 720ms ease-in-out backwards; }
 .nv.is-home .nv-run { stroke-dashoffset: 1; animation: none; }
 /* the name writes itself again, and the lens is drawn again, when a pointer comes to them */
 .nv:has(.nv-logo:hover) .nv-name { animation: nv-again 900ms cubic-bezier(0.4, 0, 0.3, 1); }
 .nv:has(.nv-search:hover) .nv-lens { animation: nv-lens 640ms cubic-bezier(0.4, 0, 0.3, 1); }
+.nv:has(.nv-logo:hover) .nv-star { animation: nv-star-again 620ms 760ms cubic-bezier(0.3, 1.3, 0.5, 1) backwards; }
+@keyframes nv-star-again { from { opacity: 0; transform: translateY(-14px); } }
 @keyframes nv-again { from { stroke-dashoffset: 1; } }
 @keyframes nv-lens { from { stroke-dashoffset: 1; } }
 .nv-logo { justify-self: start; width: 104px; height: 36px; transform: translateY(4px); }

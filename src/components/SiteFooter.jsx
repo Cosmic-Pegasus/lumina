@@ -2,11 +2,13 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { LIVE_SUBJECTS } from '../data/catalogue';
 import { setMotion, useCalm } from '../utils/motion';
+import SiteName from './SiteName';
 
 export default function SiteFooter() {
   const calm = useCalm();
   return (
     <footer className="ft">
+      <div className="wr ft-name"><SiteName /></div>
       <div className="wr">
         <p>Vesper, for CBSE Class 12</p>
         <nav aria-label="Footer">

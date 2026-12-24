@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import { write } from '../../components/journey/letters';
 import { isCalm } from '../../utils/motion';
+import { play } from '../../utils/sound';
 import { bend } from './line';
 import Portrait from './Portrait';
 import './creator.css';
@@ -73,6 +74,10 @@ export default function Signature() {
   }, []);
 
   const take = plan?.take;
+  useEffect(() => {
+    if (seen && take && !isCalm()) play('sign', { ms: Math.min(1600, take), unasked: true });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [seen]);
   useEffect(() => {
     if (!seen || drawing || !take) return undefined;
     // the face waits for the name, and on a phone until it has been scrolled to

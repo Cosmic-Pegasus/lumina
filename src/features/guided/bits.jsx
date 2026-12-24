@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Check, Copy } from 'lucide-react';
+import { play } from '../../utils/sound';
 
 /** Small pieces shared by the guided lessons. */
 
@@ -20,7 +21,7 @@ export function Ticks({ items = [] }) {
 /** A line the student ticks. A stroke is drawn through its box. */
 export function Tick({ on, onClick, children }) {
   return (
-    <button type="button" className="gd-tick" aria-pressed={on} onClick={onClick}>
+    <button type="button" className="gd-tick" aria-pressed={on} onClick={(e) => { if (!on) play('line'); onClick(e); }}>
       <svg viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M4 13C7 15 8 18 9.5 19.5C12 12 16 7 22 3" /></svg>
       <span>{children}</span>
     </button>

@@ -2,6 +2,7 @@ import React, { useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowLeft, Moon, Sun } from 'lucide-react';
 import useSiteTheme, { usePageColour } from '../../components/useSiteTheme';
+import SoundButton from '../../components/SoundButton';
 import '../../components/site.css';
 import './guided.css';
 
@@ -25,6 +26,7 @@ export default function Frame({ subject = 'english', title, backTo, backLabel, t
               const inside = <><Icon size={18} aria-hidden="true" /><span>{label}</span></>;
               return to ? <Link key={key} to={to} aria-label={label}>{inside}</Link> : <button key={key} type="button" aria-label={label} onClick={onClick}>{inside}</button>;
             })}
+            <SoundButton className={actions.length > 2 ? 'gd-wide' : ''} />
             <button type="button" onClick={toggle} aria-label={mode === 'paper' ? 'Use the dark page' : 'Use the light page'}>
               {mode === 'paper' ? <Moon size={18} aria-hidden="true" /> : <Sun size={18} aria-hidden="true" />}
             </button>

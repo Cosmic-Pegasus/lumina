@@ -146,8 +146,24 @@
 .ex > p { color: var(--soft); font-size: 14.5px; }
 .ex > p a { text-decoration: underline; text-underline-offset: 3px; }
 
-.ft { margin-top: 100px; box-shadow: inset 0 1px var(--rule); color: var(--soft); font-size: 15px; }
-.ft .wr { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 32px; padding-top: 22px; padding-bottom: 22px; }
+.ft-name { overflow: visible; }
+/* the line comes in from the left of the screen, writes the name and leaves on the right (SiteName.jsx) */
+.fn { position: relative; width: max-content; max-width: 100%; margin-left: 24px; }
+.fn svg { display: block; overflow: visible; }
+.fn path { fill: none; stroke: var(--line); stroke-width: 3.4; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1.01; opacity: 0; }
+.fn .fn-star { stroke: var(--ink); stroke-width: 11; stroke-dasharray: none; }
+.fn::before, .fn::after { content: ''; position: absolute; top: 66.3px; width: 100vw; height: 3.4px; background: var(--line); transform: scaleX(0); }
+.fn::before { right: calc(100% - 1px); transform-origin: left; }
+.fn::after { left: calc(100% - 1px); transform-origin: left; }
+.fn.is-seen path { opacity: 1; stroke-dashoffset: 0; animation: ln-draw var(--take) 260ms cubic-bezier(0.45, 0, 0.4, 1) backwards; }
+.fn.is-seen .fn-star { animation: nm-set 760ms calc(var(--take) + 300ms) cubic-bezier(0.3, 1.3, 0.5, 1) backwards; }
+.fn.is-seen::before, .fn.is-seen::after { transform: none; }
+.fn.is-seen::before { animation: fn-run 280ms linear backwards; }
+.fn.is-seen::after { animation: fn-run 620ms calc(var(--take) + 220ms) cubic-bezier(0.2, 0, 0.2, 1) backwards; }
+@keyframes fn-run { from { transform: scaleX(0); } }
+@keyframes nm-set { from { opacity: 0; transform: translateY(-34px); } }
+.ft { margin-top: 100px; overflow-x: clip; color: var(--soft); font-size: 15px; }
+.ft .wr:not(.ft-name) { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 32px; padding-top: 22px; padding-bottom: 22px; }
 .ft nav { display: flex; flex-wrap: wrap; gap: 0 22px; }
 .ft a { display: inline-flex; align-items: center; min-height: 44px; }
 .ft a:hover, .ft button:hover { color: var(--ink); }
