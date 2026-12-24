@@ -1,127 +1,22 @@
-import React, { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
+import React, { createContext, useContext, useState } from 'react';
+import { motion, useReducedMotion } from 'framer-motion';
 import { Check, X } from 'lucide-react';
-import { EqRows, Fit, Label, Tex } from '../chemistry/ChemBits';
-import { displayRows, printedLength } from '../chemistry/chemText';
-import { short } from './mathPath';
+import { Fit, Label, Tex } from '../chemistry/ChemBits';
+import { marksText, printedLength } from '../chemistry/chemText';
 
 export { Fit, Label, Tex };
-export { Disclosure, Reveal } from '../chemistry/ChemBits';
 
 export const EASE = [0.22, 1, 0.36, 1];
 
-/* ── A line of working ────────────────────────────────────────────────── */
+/* ── The chapter's formulas, so that "F14" in a sentence can be said by its name ── */
 
-const NARROW = '(max-width: 599px)';
-function useNarrow() {
-  const [narrow, setNarrow] = useState(() => window.matchMedia(NARROW).matches);
-  useEffect(() => {
-    const q = window.matchMedia(NARROW);
-    const on = () => setNarrow(q.matches);
-    q.addEventListener('change', on);
-    return () => q.removeEventListener('change', on);
-  }, []);
-  return narrow;
-}
-
-/** Reasons get their own row, and a line never turns inside a bracket. */
-const settle = (latex) =>
-  latex
-    .replace(/(?:\\ |\\quad)?\s*\\left\(\\text\{by \}(.*?)\\right\)/g, ';\\ \\text{by } $1')
-    .replace(/(^|[^{\w\\])(\([^(){}\\]{2,16}\))(?![\^_])/g, '$1{$2}');
-
-const LINE = ' \\\\[8pt] ';
-/** On a phone a long chain is one short row per "=", and a list is one row per item. */
-function phoneRows(rows) {
-  return rows.flatMap((r) => {
-    if (r.type !== 'eq') return [r];
-    const body = /^\\begin\{aligned\}(.*)\\end\{aligned\}$/s.exec(r.latex)?.[1];
-    if (body) {
-      const lines = body.split(LINE).map((x) => x.replace('&', ''));
-      return lines.some((x) => printedLength(x) > 30) ? lines.map((latex) => ({ type: 'eq', latex })) : [r];
-    }
-    const items = r.latex.split(/,\\ (?!d)/);
-    return items.length > 2 && printedLength(r.latex) > 26 && !r.latex.includes('=') ? items.map((latex) => ({ type: 'eq', latex })) : [r];
-  });
-}
-
-export function Eq({ latex, size = '' }) {
-  const narrow = useNarrow();
-  const rows = useMemo(() => (latex ? displayRows(settle(latex)) : []), [latex]);
-  if (!rows.length) return null;
-  return <div className={`ch-eqwrap ${size ? `is-${size}` : ''}`}><EqRows rows={narrow ? phoneRows(rows) : rows} /></div>;
-}
-
-/* ── Formula book: tap a formula anywhere, read it, put it back ───────── */
-
-const Book = createContext({ formulas: {}, open: () => {} });
-
-export function FormulaBook({ formulas, children }) {
-  const [ids, setIds] = useState(null);
-  const [host, setHost] = useState(null);
-  const from = useRef(null);
-  const open = useCallback((list) => {
-    from.current = document.activeElement;
-    setIds(list);
-  }, []);
-  const close = useCallback(() => {
-    setIds(null);
-    from.current?.focus?.({ preventScroll: true });
-  }, []);
-  const value = useMemo(() => ({ formulas, open }), [formulas, open]);
-  return (
-    <Book.Provider value={value}>
-      <div ref={setHost}>{children}</div>
-      {host && <Slip ids={ids} formulas={formulas} onClose={close} />}
-    </Book.Provider>
-  );
-}
-
-function Slip({ ids, formulas, onClose }) {
-  const reduce = useReducedMotion();
-  const ref = useRef(null);
-  useEffect(() => {
-    if (!ids) return undefined;
-    ref.current?.focus();
-    const key = (e) => {
-      if (e.key === 'Escape') onClose();
-      if (e.key === 'Tab') {
-        e.preventDefault();
-        ref.current?.focus();
-      }
-    };
-    window.addEventListener('keydown', key);
-    return () => window.removeEventListener('keydown', key);
-  }, [ids, onClose]);
-  return (
-    <AnimatePresence>
-      {ids && (
-        <motion.div className="mx-slip-back" onClick={onClose} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.18 }}>
-          <motion.div
-            className="mx-slip" role="dialog" aria-modal="true" aria-label="Formula" onClick={(e) => e.stopPropagation()}
-            initial={reduce ? false : { y: 60, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={reduce ? { opacity: 0 } : { y: 40, opacity: 0 }} transition={{ duration: 0.32, ease: EASE }}
-          >
-            <div className="mx-slip-list">
-              {ids.map((id) => formulas[id] && (
-                <section key={id}>
-                  <h3><T plain>{formulas[id].name}</T></h3>
-                  <Eq latex={formulas[id].formula_latex} />
-                  <p className="mx-soft"><T plain>{formulas[id].domain_or_condition}</T></p>
-                </section>
-              ))}
-            </div>
-            <button ref={ref} type="button" className="mx-slip-close" onClick={onClose}>Back to the step</button>
-          </motion.div>
-        </motion.div>
-      )}
-    </AnimatePresence>
-  );
-}
+const Book = createContext({});
+export const FormulaBook = ({ formulas, children }) => <Book.Provider value={formulas}>{children}</Book.Provider>;
 
 const number = (id) => Number(/\d+$/.exec(id)?.[0]);
 
 /** What a student calls a formula inside a sentence: its left side when that is small, else its name. */
-export function nickname(f) {
+function nickname(f) {
   const name = f.full || f.name;
   if (/King/.test(name)) return 'King’s property';
   if (/Parts/i.test(name)) return 'the by-parts formula';
@@ -132,43 +27,20 @@ export function nickname(f) {
   return `the ${name.replace(/\s*\(.*\)$/, '').toLowerCase()}`;
 }
 
-function Ref({ code, plain }) {
-  const { formulas, open } = useContext(Book);
+function Ref({ code }) {
+  const formulas = useContext(Book);
   const [a, b] = code.split('-');
   const ids = b ? Object.keys(formulas).filter((id) => number(id) >= number(a) && number(id) <= number(b)) : [a];
   if (!formulas[ids[0]]) return null;
-  const text = b ? 'the standard formulas' : nickname(formulas[a]);
-  if (plain) return <T plain>{text}</T>;
-  return (
-    <button type="button" className="mx-ref" onClick={() => open(ids)}>
-      <T plain>{text}</T>
-    </button>
-  );
-}
-
-/** Buttons that open the formulas a step leans on. */
-export function FormulaChips({ ids = [], label = 'Formulas you need here' }) {
-  const { formulas, open } = useContext(Book);
-  const list = [...new Set(ids.map(short))].filter((id) => formulas[id]);
-  if (!list.length) return null;
-  return (
-    <div className="mx-chips">
-      <Label>{label}</Label>
-      <ul>
-        {list.map((id) => (
-          <li key={id}><button type="button" onClick={() => open([id])}><T plain>{formulas[id].name.replace(/\s*\((?:\$P|Misc|NCERT|ILATE|parts).*\)$/, '')}</T></button></li>
-        ))}
-      </ul>
-    </div>
-  );
+  return <T>{b ? 'the standard formulas' : nickname(formulas[a])}</T>;
 }
 
 /* ── Text ─────────────────────────────────────────────────────────────── */
 
 const SPLIT = /(\$[^$]+\$|\uE000[^\uE001]*\uE001|\uE002[^\uE003]*\uE003)/;
 
-/** Words, maths, emphasis and formula links in one run. `plain` keeps links out of buttons and headings. */
-export function T({ children, plain = false }) {
+/** Words, maths, emphasis and formula names in one run. */
+export function T({ children }) {
   if (children === null || children === undefined) return null;
   const parts = String(children).split(SPLIT);
   // the comma after a symbol never starts the next line alone
@@ -178,7 +50,7 @@ export function T({ children, plain = false }) {
     if (!p) return null;
     if (i % 2 === 0) return <React.Fragment key={i}>{p.slice(tail(i - 1).length, p.length - head(i + 1).length)}</React.Fragment>;
     if (p[0] === '\uE000') return <strong key={i}>{p.slice(1, -1)}</strong>;
-    if (p[0] === '\uE002') return <Ref key={i} code={p.slice(1, -1)} plain={plain} />;
+    if (p[0] === '\uE002') return <Ref key={i} code={p.slice(1, -1)} />;
     const latex = p.slice(1, -1);
     const n = printedLength(latex);
     const tall = /frac/.test(latex) ? 'is-tall' : '';
@@ -204,11 +76,24 @@ export function Note({ label, tone = '', children }) {
   );
 }
 
-export const Moves = ({ items = [] }) => (
-  <ol className="mx-moves">
-    {items.map((t, i) => <li key={i}><Prose text={t} /></li>)}
-  </ol>
-);
+/** Marks earned so far, half a mark at a time. */
+export function Tally({ earned, total }) {
+  const halves = Math.round(total * 2);
+  const got = Math.round(earned * 2);
+  return (
+    <div className="mx-tally" role="status" aria-label={`${marksText(earned) || 'No marks'} of ${total} so far`}>
+      <span className="mx-tally-pips" aria-hidden="true">
+        {Array.from({ length: Math.ceil(total) }, (_, i) => (
+          <i key={i}>
+            <b className={got > i * 2 ? 'is-on' : ''} />
+            {halves > i * 2 + 1 && <b className={got > i * 2 + 1 ? 'is-on' : ''} />}
+          </i>
+        ))}
+      </span>
+      <span>{earned >= total ? `All ${marksText(total)}` : `${(marksText(earned) || '0').replace(/ marks?/, '')} of ${marksText(total)}`}</span>
+    </div>
+  );
+}
 
 /** Pick one. The right one lights up; a wrong pick is shown beside it, never scolded. */
 export function Choices({ options, answer, onPick, picked: held }) {
@@ -227,7 +112,7 @@ export function Choices({ options, answer, onPick, picked: held }) {
               animate={reduce || !state ? undefined : state === 'is-wrong' ? { x: [0, -6, 5, -3, 0] } : state === 'is-right' ? { scale: [1, 1.018, 1] } : {}}
               transition={{ duration: 0.36 }}
             >
-              <span><T plain>{o.text}</T></span>
+              <span><T>{o.text}</T></span>
               {state === 'is-right' && <Check size={18} strokeWidth={2.6} aria-label="This one" />}
               {state === 'is-wrong' && <X size={18} strokeWidth={2.6} aria-label="Your pick, not this one" />}
             </motion.button>

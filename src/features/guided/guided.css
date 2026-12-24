@@ -22,13 +22,6 @@
 .gd-tools svg { flex: none; }
 .gd-tools > *:hover { color: var(--ink); }
 .gd-line { display: block; width: 100%; height: 58px; border-radius: 10px; }
-.gd-thread { display: block; position: relative; width: 100%; height: 100%; }
-.gd-thread svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-.gd-thread path { fill: none; stroke: var(--line); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1 1.2; transition: stroke-dashoffset 420ms ease-out, opacity 60ms linear, stroke 420ms ease; }
-.gd-thread .is-now { transition: stroke-dashoffset 900ms 240ms cubic-bezier(0.4, 0, 0.2, 1), opacity 60ms 240ms linear, stroke 420ms ease; }
-.gd-thread .gd-thread-all { stroke: color-mix(in srgb, var(--ink) 26%, var(--g)); stroke-width: 1.4; stroke-dasharray: none; transition: stroke 200ms ease; }
-.gd-line:hover .gd-thread-all { stroke: var(--soft); }
-
 /* Along the bottom: back, and one button that names what comes next */
 .gd-foot { position: fixed; z-index: 10; left: 0; right: 0; bottom: 0; padding-bottom: env(safe-area-inset-bottom); background: var(--g); box-shadow: 0 -1px var(--rule); transition: background-color 420ms ease; }
 .gd-foot .gd-wr { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 24px; min-height: 84px; }
@@ -160,7 +153,7 @@
 .gd-start > h2 { margin: 28px 0 0; font-size: 25px; }
 .gd-levels { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .gd-levels button { display: flex; flex-direction: column; width: 100%; height: 100%; }
-.gd-levels .gd-thread { height: 74px; }
+.gd-levels .gd-thread { height: 74px; margin-top: 12px; }
 .gd-levels strong { display: block; margin-top: 16px; font-size: clamp(27px, 2.7vw, 38px); font-weight: 660; font-stretch: 86%; letter-spacing: -0.02em; line-height: 1.05; transition: font-stretch 380ms cubic-bezier(0.22, 1, 0.36, 1); }
 .gd-levels button:not(:disabled):hover strong { font-stretch: 98%; }
 .gd-levels button:not(:disabled):hover .gd-thread-all { stroke: var(--line); }
@@ -237,7 +230,7 @@
   .gd-hook { font-size: 17px; }
   .gd-art { height: 180px; margin-top: 10px; }
   .gd-levels { grid-template-columns: minmax(0, 1fr); gap: 34px; margin-top: 8px; }
-  .gd-levels .gd-thread { height: 54px; }
+  .gd-levels .gd-thread { height: 54px; margin-top: 0; }
   .gd-levels strong { margin-top: 8px; font-size: 30px; }
   .gd-promise { margin: 6px 0 12px; }
   .gd-all, .gd-recap { padding-top: 14px; padding-bottom: 130px; }

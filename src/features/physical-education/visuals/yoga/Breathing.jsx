@@ -6,7 +6,7 @@ import { Breath, Ills } from './Pose';
  * Air is a dotted line that moves. `in` and `out` name where it passes; the person faces us, so their right is on our left.
  * Steps follow the breathing card in the chapter file.
  */
-const KINDS = {
+export const KINDS = {
   surya: {
     tab: 'Surya Bhedhana', ills: 'O', key: 'Sun, so it heats. Right nostril in, left nostril out.', count: 'Repeat 3 to 5 times',
     steps: [['in', 'R', 'L', 'Close the left nostril. Breathe in through the right.'], ['hold', '', 'RL', 'Hold, with the chin lock and anal lock.'], ['out', 'L', 'R', 'Breathe out through the left. The next breath starts at the right again.']],
@@ -36,7 +36,7 @@ function Air({ way, dir, k, on, cool }) {
   return <path className={`yg-air is-${dir} ${cool ? 'is-cool' : ''}`} d={WAY[way]} strokeDashoffset={(dir === 'in' ? -1 : 1) * k * 130} opacity={Math.min(1, k * 6) * (k > 0.97 ? 0.35 : 1)} />;
 }
 
-function Player({ id }) {
+export function Breather({ id, bare = false }) {
   const p = KINDS[id];
   const { ref, s, stage, go } = useStages(p.steps.length, id === 'kapal' ? 1100 : id === 'anulom' ? 2600 : 2000);
   const i = Math.min(Math.max(0, Math.ceil(s) - 1), p.steps.length - 1); // a finished step stays on its own frame
@@ -79,7 +79,7 @@ function Player({ id }) {
         </svg>
       </div>
       <StageBar captions={p.steps.map((x) => x[3])} stage={stage} go={go} />
-      <dl className="yg-facts"><div><dt>Remember</dt><dd>{p.key}</dd></div><div><dt>{p.count}</dt><dd><Ills codes={p.ills} /></dd></div></dl>
+      {!bare && <dl className="yg-facts"><div><dt>Remember</dt><dd>{p.key}</dd></div><div><dt>{p.count}</dt><dd><Ills codes={p.ills} /></dd></div></dl>}
     </figure>
   );
 }
@@ -89,7 +89,7 @@ export function Breathing() {
   return (
     <div className="yg-group">
       <div className="mx-tabs" role="group" aria-label="Choose a pranayama">{Object.entries(KINDS).map(([x, p]) => <button key={x} type="button" aria-pressed={x === id} onClick={() => setId(x)}>{p.tab}</button>)}</div>
-      <Player key={id} id={id} />
+      <Breather key={id} id={id} />
     </div>
   );
 }

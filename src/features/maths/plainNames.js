@@ -133,3 +133,93 @@ export const PLAIN_NAMES = {
     VIS29: 'Two terms that cancel',
   },
 };
+
+/** What each picture says while it moves, one sentence or two for every part of the movement. */
+export const PLAIN_SAYS = {
+  'MATH12-CH07': {
+    VIS01: { says: [
+      'This is $y = x^4 - 6x$. The gold line shows its slope at $x = 1$.',
+      'Move the curve up or down. At $x = 1$ the slope stays the same, so every one of these is an answer. That is what $+C$ means.',
+      'One given point picks one curve. Slide $C$ until the curve passes through $(0, 3)$.',
+    ] },
+    VIS02: { says: [
+      'Here is a curve, with a wall at $x = a$ and another at $x = b$.',
+      'Shade from $a$ up to a moving wall. Each thin new strip is as tall as the curve, so the area grows at the rate $f(x)$.',
+      'Let the wall reach $b$. The whole area is $F(b) - F(a)$.',
+    ] },
+    VIS03: { says: [
+      '$y = \\frac{1}{x}$ has two branches. It breaks at $x = 0$.',
+      'From $-5$ to $-1$ the curve is below the axis, so this area counts as negative.',
+      'The matching area on the right is positive. We write $\\log|x|$ because it works on both sides. But never integrate across $x = 0$.',
+    ], labels: ['$y = \\frac{1}{x}$, left', '$y = \\frac{1}{x}$, right'], areas: ['$-\\log 5$', '$+\\log 5$'] },
+    VIS04: { says: [
+      '$y = \\sqrt{4 - x^2}$ is the top half of a circle of radius $2$.',
+      'From $0$ to $2$ we get a quarter of the circle. Its area is $\\frac{1}{4}\\pi(2)^2 = \\pi$, with no integration at all.',
+    ], areas: ['A quarter circle, area $\\pi$'] },
+    VIS05: { says: [
+      'The limits belong to $x$. When you change to $t$, each limit has to change too.',
+      'For $t = x^5 + 1$, $t$ grows as $x$ grows. The limits keep their order: $-1$ becomes $0$, and $1$ becomes $2$.',
+      'For $t = \\cos x$, $t$ falls as $x$ grows. The limits swap: $0$ becomes $1$, and $\\pi$ becomes $-1$. Put the smaller one below and write a minus sign in front.',
+    ], maps: [['$t = x^5 + 1$', ['Same order, nothing else changes']], ['$t = \\cos x$', ['The limits swap, so write a minus sign']]] },
+    VIS06: { says: [
+      'Both curves go from $-a$ to $a$. Compare the left side with the right side.',
+      'Odd: one side is below the axis and the other is above. Even: both sides are the same.',
+      'So the odd one adds up to $0$, and the even one is twice its right half.',
+    ], panels: ['Odd', 'Even'], labels: [['$\\sin^5 x\\cos^4 x$'], ['$\\sin^2 x$']], areas: [['Below', 'Above'], ['Left', 'Right']] },
+    VIS07: { says: [
+      'This is $\\frac{\\sin^4 x}{\\sin^4 x + \\cos^4 x}$ from $0$ to $\\frac{\\pi}{2}$. Its area is $I$, and it looks hard to find.',
+      'Flip it over the middle line. That puts $\\frac{\\pi}{2} - x$ in place of $x$, and the area is still $I$.',
+      'Stack the two. At every $x$ they add up to $1$, so together they fill a rectangle: $2I = \\frac{\\pi}{2}$, and $I = \\frac{\\pi}{4}$.',
+    ], labels: ['The question', 'Flipped over', 'Both together'], areas: ['$2I = \\frac{\\pi}{2}$'] },
+    VIS08: { says: [
+      'This is $|x - 1| + |x - 2| + |x - 5|$ from $0$ to $5$. It is made of straight pieces that meet at corners.',
+      'The corners are at $x = 1$ and $x = 2$, where something inside the bars becomes zero. Cut there.',
+      'Between two cuts the bars are gone: first $8 - 3x$, then $6 - x$, then $x + 2$. Integrate each piece and add.',
+    ], areas: ['$0$ to $1$', '$1$ to $2$', '$2$ to $5$'], labels: ['$8 - 3x$', '$6 - x$', '$x + 2$'] },
+    VIS09: { says: [
+      'Mark the two limits, and every place between them where something becomes zero.',
+      'In each gap, try one easy number. Write $+$ or $-$ for every row.',
+      'Read down each column. Plus means drop the bars. Minus means drop them and put a minus sign in front.',
+    ] },
+    VIS10: { says: [
+      '$\\sin x$ and $\\cos x$, from $0$ to $\\frac{\\pi}{2}$. They cross once.',
+      'They cross at $x = \\frac{\\pi}{4}$. Before it $\\cos x$ is higher. After it $\\sin x$ is higher.',
+      'So $|\\sin x - \\cos x|$ is $\\cos x - \\sin x$ before $\\frac{\\pi}{4}$, and $\\sin x - \\cos x$ after it. It is always the higher one minus the lower one.',
+    ], areas: ['$\\cos x - \\sin x$', '$\\sin x - \\cos x$'] },
+    VIS11: { says: [
+      'This is $\\frac{x \\sin x}{1 + \\cos^2 x}$ from $0$ to $\\pi$. The extra $x$ makes it lean to one side.',
+      'Flip it over the middle. The $x$ becomes $\\pi - x$, and the area is still $I$.',
+      'Add the two. The $x$ is gone and only $\\pi$ is left in front. This is the easy one, and its area is $2I$.',
+    ], labels: ['The question', 'Flipped over', 'Both together'], areas: ['$2I$'] },
+    VIS12: { says: [
+      'This is $\\log(\\sin x)$ from $0$ to $\\frac{\\pi}{2}$. The whole curve is below the axis.',
+      'Flip it over $x = \\frac{\\pi}{4}$ and it becomes $\\log(\\cos x)$. So both have the same area.',
+      'The area is below the axis, so the answer has to be negative: $I = -\\frac{\\pi}{2}\\log 2$.',
+    ], areas: ['$I = -\\frac{\\pi}{2}\\log 2$'] },
+    VIS13: { says: [
+      'This is $\\frac{\\cos^2 x}{1 + 2^x}$ from $-\\frac{\\pi}{2}$ to $\\frac{\\pi}{2}$. It is not even and not odd.',
+      'Put $-x$ for $x$. The curve flips over the $y$-axis and keeps the same area.',
+      'Add the two. The bottom $1 + 2^x$ cancels and only $\\cos^2 x$ is left. Its area is $2I$.',
+    ], labels: ['The question', 'Flipped over', 'Both together, $\\cos^2 x$'], areas: ['$2I$'] },
+    VIS14: { says: [
+      'This curve is the same on both sides of $\\frac{\\pi}{2}$.',
+      'But $t = \\tan x$ breaks at $\\frac{\\pi}{2}$. It is $0$ at the start and $0$ at the end, so using it from $0$ to $\\pi$ gives a false answer of $0$.',
+      'So fold first. Take twice the area from $0$ to $\\frac{\\pi}{2}$, where $\\tan x$ never breaks.',
+    ], panels: ['The question', '$t = \\tan x$'], labels: [['$\\frac{1}{\\cos^2 x + 4\\sin^2 x}$'], ['Before the break', 'After it']], areas: [['Twice this half']] },
+    VIS15: { says: [
+      'This is $x\\cos(\\pi x)$ from $0$ to $\\frac{3}{2}$. It crosses the axis at $\\frac{1}{2}$.',
+      'After $\\frac{1}{2}$ it dips below the axis.',
+      'The bars flip that dip upward. So integrate up to $\\frac{1}{2}$, then subtract the integral from $\\frac{1}{2}$ to $\\frac{3}{2}$.',
+    ], areas: ['Kept as it is', 'Flipped up'] },
+    VIS16: { says: [
+      'Mark every place where one of the two factors is zero.',
+      'Give each factor its own row of signs.',
+      'Multiply down each column. Two minus signs make a plus, so in $x\\sin(\\pi x)$ the sign does not change at $x = 0$.',
+    ] },
+    VIS17: { says: [
+      'This curve is uneven, and the limits are $-2$ and $2$.',
+      'Split it into two. The odd part has equal areas above and below the axis, so it gives $0$.',
+      'Only the even part is left. Take its right half and double it.',
+    ], labels: ['The question', 'Odd part', 'Even part'], areas: ['Double this half'] },
+  },
+};

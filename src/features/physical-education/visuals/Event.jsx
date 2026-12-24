@@ -8,7 +8,7 @@ import { fmt } from '../peText';
 /* ── One match, organised from nothing ────────────────────────────────── */
 
 const JOBS = ['Planning', 'Organising', 'Staffing', 'Directing', 'Controlling'];
-const SAY = [
+export const EVENT_SAYS = [
   '<Planning.> Nothing exists yet, only a drawing: which courts, which day, how much money.',
   '<Organising.> The plan becomes real. Courts are laid out, and every job gets an empty place on the chart.',
   '<Staffing.> The right people are chosen and trained, and they fill those empty places.',
@@ -66,7 +66,7 @@ export function EventScene() {
           <path className="pe-hand" d="M0 0V-13" transform={`rotate(${lerp(0, 150, part(s, 4, 4.4)) - 150 * part(s, 4.7, 4.95)})`} />
         </g>
       </svg>
-      <StageBar captions={SAY} stage={stage} go={go} />
+      <StageBar captions={EVENT_SAYS} stage={stage} go={go} />
     </figure>
   );
 }
@@ -76,12 +76,16 @@ export function EventScene() {
 const DOES = { Top: 'Decides the policy', Middle: 'Turns it into a plan', Lower: 'Does the work on the ground' };
 const CROWD = [1, 2, 5];
 
+const treesOf = (visual) => visual.spec.tiers.slice(0, 2);
+const peopleOf = (tree) => tree.committees.map((c) => /^([^:]+):\s*([^(]+?)\s*(?:\(([^)]*)\))?$/.exec(c)).filter(Boolean).map(([, level, who, role]) => ({ level, who, role }));
+const tiersOf = (tree) => peopleOf(tree).filter((p) => DOES[p.level]);
+export const levelSays = (visual) => tiersOf(treesOf(visual)[0]).map((p) => `\uE000${p.level} level.\uE001 ${DOES[p.level]}.`);
+
 export function Levels({ visual }) {
   const [at, setAt] = useState(0);
-  const trees = visual.spec.tiers.slice(0, 2);
-  const people = trees[at].committees.map((c) => /^([^:]+):\s*([^(]+?)\s*(?:\(([^)]*)\))?$/.exec(c)).filter(Boolean).map(([, level, who, role]) => ({ level, who, role }));
-  const tiers = people.filter((p) => DOES[p.level]);
-  const extra = people.filter((p) => !DOES[p.level]);
+  const trees = treesOf(visual);
+  const tiers = tiersOf(trees[at]);
+  const extra = peopleOf(trees[at]).filter((p) => !DOES[p.level]);
   const { ref, s, stage, go } = useStages(3, 900);
   return (
     <figure ref={ref} className="mx-fig pe-fig">
@@ -97,7 +101,7 @@ export function Levels({ visual }) {
         ))}
       </div>
       {extra.map((p) => <p key={p.who} className="mx-soft">{p.level}: {p.who.toLowerCase().replace('head boy/girl', 'the head boy or head girl')}, as sports secretary.</p>)}
-      <StageBar captions={tiers.map((p) => `\uE000${p.level} level.\uE001 ${DOES[p.level]}.`)} stage={stage} go={go} />
+      <StageBar captions={levelSays(visual)} stage={stage} go={go} />
     </figure>
   );
 }
@@ -126,7 +130,7 @@ export function Committees({ visual }) {
           <section key={p}>
             <h4>{columns[p + 1].replace('Pre-Event', 'Before').replace('During Event', 'During').replace('Post-Event', 'After')}</h4>
             <ul key={c.name}>
-              {duties.map((d, i) => <motion.li key={d} initial={reduce ? false : { opacity: 0, x: 14 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.28, delay: p * 0.12 + i * 0.04, ease: EASE }}><T plain>{d.replace(/PURCHASE/, 'Purchase').replace('medals req', 'medals requisition')}</T></motion.li>)}
+              {duties.map((d, i) => <motion.li key={d} initial={reduce ? false : { opacity: 0, x: 14 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.28, delay: p * 0.12 + i * 0.04, ease: EASE }}><T>{d.replace(/PURCHASE/, 'Purchase').replace('medals req', 'medals requisition')}</T></motion.li>)}
             </ul>
           </section>
         ))}

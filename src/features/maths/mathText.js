@@ -327,7 +327,7 @@ export function tidy(raw) {
         .join('');
     })
     .join('');
-  return out.replace(/\$\s*\$/g, '').replace(/ ([.,;)])/g, '$1').trim();
+  return ruleNames(out).replace(/\$\s*\$/g, '').replace(/ ([.,;)])/g, '$1').trim();
 }
 
 /** LaTeX fields only need their ids and separators cleaned. */
@@ -340,6 +340,15 @@ function tidyLatex(raw) {
     .replace(/\\\s*\\text\{---\s*\((\d)\)\}/g, '\\hspace{1.4em}($1)')
     .replace(/\bL1 (?=(?:formulas?|integration|pieces?)\b)/g, '');
 }
+
+/** NCERT numbers the properties of definite integrals. In a sentence they go by what they do. */
+const RULES = { 0: 'changing the letter', 1: 'the swap rule', 2: 'the splitting rule', 3: 'King’s property', 4: 'King’s property', 5: 'the folding rule', 6: 'the folding rule', 7: 'the even and odd rule' };
+const ruleNames = (s) => s
+  .replace(/(?:(?:King['’]s |Even\/odd |even\/odd )?(?:[Pp]roperty|[Rr]ule),?\s*)?\(?\$P_([0-7])(?:\/P_[0-7])?\$(?:\s*(?:\/|or|and)\s*\$P_([0-7])\$)?\)?/g, (m, a, b) => {
+    const name = b && RULES[b] !== RULES[a] ? `${RULES[a]} and ${RULES[b]}` : RULES[a];
+    return /^[^($]*\(/.test(m) && !/\)$/.test(m) ? m.replace(/\$P_.*$/, name) : `${name}${!/\(/.test(m) && /\)$/.test(m) ? ')' : ''}`;
+  })
+  .replace(/(^|[.!?]\s)(the|changing)(?= )/g, (_, b, w) => b + w[0].toUpperCase() + w.slice(1));
 
 const KEEP = new Set(['id', 'form_id', 'choose_form_id', 'formula_ids', 'linked_formula_ids', 'visual_ref', 'visual_refs', 'form_ids', 'linked_form_ids', 'linked_archetype_ids', 'archetype_id', 'component', 'tier', 'expr', 'style', 'sympy_expr', 'sympy_check', 'flow_type', 'type', 'kind', 'track_id', 'map_id', 'panel_id', 'signs', 'product_signs', 'sign', 'edges', 'chapter_id', 'schema_version', 'source_tag', 'ncert_ref', 'source_location', 'marks_band', 'marks_saved', 'penalty', 'pyq_freq', 'rule_id', 'sub_id']);
 
@@ -365,3 +374,29 @@ export function splitSource(title) {
   const m = /^(.*?)\s*\(((?:CBSE|NCERT)[^()]*)\)\s*$/.exec(title || '');
   return m ? { title: m[1], source: m[2] } : { title, source: null };
 }
+
+const RAISED = { 0: '⁰', 1: '¹', 2: '²', 3: '³', 4: '⁴', 5: '⁵', 6: '⁶', 7: '⁷', 8: '⁸', 9: '⁹', '+': '⁺', '−': '⁻', '-': '⁻' };
+
+/** "One over $x^2 - a^2$" as words with small raised letters, for headings and buttons: "One over x^{2} − a^{2}". See guided/Words.jsx. */
+export const sayMath = (text) => String(text || '').replace(/[\uE000-\uE003]/g, '').replace(/\$([^$]+)\$/g, (_, m) => {
+  const raised = m
+    .replace(/\\(?:left|right|displaystyle|textstyle)/g, '')
+    .replace(/\\(?:piece|partner|text)\{([^{}]*)\}/g, '$1')
+    .replace(/\^\{?\\prime\}?/g, '′').replace(/'/g, '′')
+    .replace(/\\int_\{?([^\s{}]+?)\}?\^\{?([^\s{}]+)\}?/g, 'the integral from $1 to $2 of ').replace(/\\int/g, '∫')
+    .replace(/\\pi/g, 'π').replace(/\\times/g, '×').replace(/\\cdot/g, '·').replace(/\\pm/g, '±').replace(/\\ne(?![a-z])/g, '≠').replace(/\\to/g, 'to')
+    .replace(/\\(log|sin|cos|tan|cot|sec)\b/g, ' $1 ').replace(/\\csc\b/g, ' cosec ')
+    .replace(/\\frac\s*\{([^{}]*)\}\{([^{}]*)\}/g, '$1/$2').replace(/\\frac(\d)(\d)/g, '$1/$2')
+    .replace(/\\[,;! ]/g, ' ')
+    .replace(/_(\w)/g, '_{$1}')
+    .replace(/\^(\w)/g, '^{$1}')
+    .replace(/-/g, '−')
+    .replace(/\s*([−+=≠])\s*(?![^{]*\})/g, ' $1 ').replace(/^\s*−\s*/, '−');
+  return raised
+    .replace(/\\sqrt\{((?:[^{}]|\{[^{}]*\})*)\}/g, (all, x) => { const y = x.replace(/\s+/g, ' ').trim(); return y.replace(/[{}^]/g, '').length > 1 ? `√(${y})` : `√${y}`; })
+    .replace(/([([,])\s*−\s+/g, '$1−').replace(/=\s*−\s+/g, '= −').replace(/([([])\s+/g, '$1').replace(/\s+([)\]^])/g, '$1').replace(/\^\{(\w+)\}\s*(?=[(a-z])/g, '^{$1} ')
+    .replace(/\s*\/\s*/g, '/').replace(/\{\s+|\s+\}/g, (x) => x.trim()).replace(/ {2,}/g, ' ').trim();
+}).replace(/ +([,.;)])/g, '$1').trim();
+
+/** The same as one plain string, for the page title and messages. */
+export const flat = (text) => sayMath(text).replace(/[_^]\{([^}]*)\}/g, (m, x) => (m[0] === '_' ? x : [...x].every((c) => RAISED[c]) ? [...x].map((c) => RAISED[c]).join('') : `^${x}`));

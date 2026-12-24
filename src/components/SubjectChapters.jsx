@@ -1,12 +1,12 @@
 import React, { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
-import { LIVE_SUBJECTS, outline, subjectOf } from '../data/catalogue';
+import { LIVE_SUBJECTS, firstLesson, subjectOf } from '../data/catalogue';
 import { getRecentActivity } from '../utils/resumeActivity';
 import useSiteTheme, { usePageColour } from './useSiteTheme';
 import { examFor, inDays } from './exams';
 import LineStage from './LineStage';
-import ChapterIndex from './ChapterIndex';
+import Chapters from './chapters/Chapters';
 import SubjectBar from './SubjectBar';
 import SiteFooter from './SiteFooter';
 import './site.css';
@@ -27,7 +27,7 @@ export default function SubjectChapters({ subject }) {
 
   const exam = examFor(subject);
   const last = getRecentActivity().find((r) => subjectOf(r.path) === subject);
-  const start = outline(subject).flatMap((g) => g.items)[0];
+  const start = firstLesson(subject);
 
   return (
     <div ref={page} className="sk pg has-bar" data-subject={subject} data-mode={mode}>
@@ -54,7 +54,7 @@ export default function SubjectChapters({ subject }) {
           <h2>{subject === 'english' ? 'Everything in English' : 'Chapters'}</h2>
           {subject !== 'english' && <p>Each lesson teaches one step at a time.</p>}
         </div>
-        <ChapterIndex subject={subject} />
+        <Chapters subject={subject} />
       </main>
       <SiteFooter />
       <SubjectBar active={subject} />

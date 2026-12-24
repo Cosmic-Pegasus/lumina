@@ -23,15 +23,17 @@ function path(strokes, p) {
 
 /**
  * The moving drawing of a chapter (or, with no `id`, of its subject). It draws itself after `wait` seconds, over `take`
- * seconds, then keeps moving. Moving a pointer across it winds it forwards or back.
+ * seconds, then keeps moving while it is `awake`. Moving a pointer across it winds it forwards or back.
  */
-export default function Drawing({ subject, id, wait = 0.5, take = 2.2, className = '' }) {
+export default function Drawing({ subject, id, wait = 0.5, take = 2.2, awake = true, className = '' }) {
   const still = useReducedMotion();
   const bold = useRef(null);
   const fine = useRef(null);
   const dots = useRef(null);
   const wound = useRef(0);
   const last = useRef(null);
+  const moves = useRef(awake);
+  const wake = useRef(null);
 
   // a layout effect, so the loop has stopped before the drawing is taken away
   useLayoutEffect(() => {
@@ -46,20 +48,34 @@ export default function Drawing({ subject, id, wait = 0.5, take = 2.2, className
       paint(STILL_AT, 1);
       return undefined;
     }
-    let raf;
-    let from;
+    let raf = 0;
+    let past = null;
+    let t = 0;
     let shown = 0;
     const step = (now) => {
-      from ??= now;
-      const t = (now - from) / 1000;
+      t += past === null ? 0 : Math.min(0.1, (now - past) / 1000);
+      past = now;
       shown += (wound.current - shown) * 0.12;
       // kept above zero, so winding back never runs out of drawing
       paint(600 + t + shown, clamp((t - wait) / take));
-      raf = requestAnimationFrame(step);
+      const rests = !moves.current && t > wait + take;
+      raf = rests ? 0 : requestAnimationFrame(step);
+      if (rests) past = null;
     };
-    raf = requestAnimationFrame(step);
-    return () => cancelAnimationFrame(raf);
+    wake.current = () => {
+      if (!raf) raf = requestAnimationFrame(step);
+    };
+    wake.current();
+    return () => {
+      wake.current = null;
+      cancelAnimationFrame(raf);
+    };
   }, [subject, id, still, wait, take]);
+
+  useLayoutEffect(() => {
+    moves.current = awake;
+    if (awake) wake.current?.();
+  }, [awake]);
 
   const wind = (e) => {
     if (last.current !== null) wound.current += Math.max(-40, Math.min(40, e.clientX - last.current)) * 0.012;

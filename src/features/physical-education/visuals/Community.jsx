@@ -10,6 +10,12 @@ import { fmt } from '../peText';
 const HOUSES = [['a', 92, 92], ['b', 238, 92], ['c', 92, 196], ['d', 238, 196]];
 const RIVALS = [[620, 104], [650, 142], [620, 180], [588, 142]];
 
+export const WALL_SAYS = [
+  '\uE000Intramural\uE001 means within the walls. Four houses of one school play each other. Every student can join.',
+  'The best from each house stand out. That is why intramurals are the selection base for the school team.',
+  '\uE000Extramural\uE001 means outside the walls. The chosen team meets other schools, and now the aim is peak performance.',
+];
+
 export function Walls() {
   const { ref, s, stage, go } = useStages(3, 1500);
   const inplay = part(s, 0.4, 1);
@@ -33,14 +39,7 @@ export function Walls() {
         }))}
         {RIVALS.map(([x, y], i) => <circle key={i} className="pe-person tone-q" cx={lerp(x, 468 + (i % 2) * 32, meet)} cy={lerp(y, 122 + Math.floor(i / 2) * 40, meet)} r="14" opacity={part(s, 1.4, 1.9)} />)}
       </svg>
-      <StageBar
-        captions={[
-          '\uE000Intramural\uE001 means within the walls. Four houses of one school play each other. Every student can join.',
-          'The best from each house stand out. That is why intramurals are the selection base for the school team.',
-          '\uE000Extramural\uE001 means outside the walls. The chosen team meets other schools, and now the aim is peak performance.',
-        ]}
-        stage={stage} go={go}
-      />
+      <StageBar captions={WALL_SAYS} stage={stage} go={go} />
     </figure>
   );
 }
@@ -98,9 +97,9 @@ export function Runs({ visual }) {
                 {on && (
                   <motion.div className="pe-lane-in" initial={reduce ? false : { height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.32, ease: EASE }}>
                     <div>
-                      <p className="pe-clue"><T plain>{fmt(clue)}</T></p>
-                      <p className="mx-p"><T plain>{fmt(purpose)}</T></p>
-                      <ul aria-label="Benefits">{names.map((x, k) => <li key={x} className={gives[k] ? 'is-yes' : ''}>{x}<span className="ev2-sr-only">{gives[k] ? ', yes' : ', not the main benefit'}</span></li>)}</ul>
+                      <p className="pe-clue"><T>{fmt(clue)}</T></p>
+                      <p className="mx-p"><T>{fmt(purpose)}</T></p>
+                      <ul aria-label="Benefits">{names.map((x, k) => <li key={x} className={gives[k] ? 'is-yes' : ''}>{x}<span className="sr-only">{gives[k] ? ', yes' : ', not the main benefit'}</span></li>)}</ul>
                     </div>
                   </motion.div>
                 )}

@@ -1,5 +1,5 @@
 /* Moving between pages: see travel.js */
-.journey-line { position: fixed; z-index: 96; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.journey-line { position: fixed; z-index: 300; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
 .journey-line path { fill: none; stroke-width: 4.5; stroke-linecap: round; stroke-linejoin: round; }
 
 /* While moving, the line is drawn above the pages, the bars stay where they are, and one ground lies under everything */
@@ -39,3 +39,25 @@ html.is-held::view-transition-group(*), html.is-held::view-transition-old(*), ht
 .is-gliding::view-transition-new(top), .is-gliding::view-transition-new(foot), .is-gliding::view-transition-group(top), .is-gliding::view-transition-group(foot) { animation: none; }
 .is-gliding::view-transition-group(word-0),.is-gliding::view-transition-group(word-1),.is-gliding::view-transition-group(word-2),.is-gliding::view-transition-group(word-3),.is-gliding::view-transition-group(word-4),.is-gliding::view-transition-group(word-5),.is-gliding::view-transition-group(word-6),.is-gliding::view-transition-group(word-7),.is-gliding::view-transition-group(word-8),.is-gliding::view-transition-group(word-9),.is-gliding::view-transition-group(word-10),.is-gliding::view-transition-group(word-11),.is-gliding::view-transition-group(word-12),.is-gliding::view-transition-group(word-13),.is-gliding::view-transition-group(word-14),.is-gliding::view-transition-group(word-15) { z-index: 9; }
 .is-gliding::view-transition-old(keep-sheet), .is-gliding::view-transition-new(keep-sheet) { height: 100%; object-fit: none; object-position: 0 0; overflow: clip; }
+
+/* Opening a chapter: its name is made by an act (acts.js) while the pages wait */
+.journey-line .journey-type { stroke: none; letter-spacing: 0; }
+.journey-line path { stroke: var(--now); }
+.journey-line .journey-charge { stroke-linecap: round; }
+.journey-line .journey-bond { stroke-width: 2.5; }
+.journey-line .journey-atom { stroke-width: 10; }
+.journey-line .journey-bars { stroke-width: 1.4; opacity: 0.75; }
+.journey-line .journey-trail { stroke-width: 1.6; opacity: 0.6; }
+.journey-line .journey-wheel { stroke-width: 3; }
+.journey-line .journey-laid { stroke-width: 3.5; }
+.journey-line .journey-runner { stroke-width: 4; }
+.journey-big { position: fixed; z-index: -1; left: max(20px, 7vw); top: 24vh; max-width: min(78vw, 1000px); font-size: clamp(40px, 6vw, 88px); font-weight: 700; line-height: 1; letter-spacing: -0.03em; visibility: hidden; pointer-events: none; }
+[data-written], [data-written] * { opacity: 0 !important; animation: none !important; transition: none !important; }
+.is-opening [data-picture] { view-transition-name: picture; }
+.is-opening::view-transition-group(picture) { animation-duration: calc(var(--go) * 0.7); }
+.is-opening::view-transition-old(picture), .is-opening::view-transition-new(picture) { animation: picture-goes calc(var(--go) * 0.7) both; height: 100%; object-fit: contain; }
+.is-opening::view-transition-new(picture) { animation-name: picture-comes; }
+@keyframes picture-goes { 0%, 60% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes picture-comes { 0%, 50% { opacity: 0; } 100% { opacity: 1; } }
+.is-opening::view-transition-group(line) { z-index: 9; }
+.is-opening::view-transition-old(bar), .is-opening::view-transition-old(thumbs) { animation-duration: calc(var(--go) * 0.25); }

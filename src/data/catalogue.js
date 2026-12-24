@@ -78,27 +78,28 @@ const CHEM_BRANCHES = [
   ['organic', 'Organic chemistry'],
 ];
 
-/** Every page of a subject in the order it is listed: [{ title, items: [{ name, to, done, note }] }]. */
-export function outline(subject) {
+/** Every chapter of a subject in syllabus order, written or not: [{ title, items: [{ id, name, to, ready, done, note }] }]. */
+export function syllabus(subject) {
+  const item = (folder) => (c) => {
+    const note = c.author || (/%$/.test(c.weightage) ? `${c.weightage} weightage` : c.weightage);
+    return { id: c.id, name: c.name, to: chapterPath(folder, c.id), ready: c.ready, done: stepsDone(subject, c.id), note };
+  };
   if (subject === 'english') {
-    const texts = (book, type) => ready('english').filter((c) => c.book === book && c.type === type).map((c) => ({ name: c.name, to: chapterPath('english', c.id), note: c.author }));
+    const texts = (book, type) => chapters.english.filter((c) => c.book === book && c.type === type).map(item('english'));
+    const formats = ALL_WRITING_UNITS.map((u) => ({ id: u.id, name: writingName(u), to: writingPath(u.id), ready: hasContent('writing', u.id), done: 0, note: `${u.marks} marks` }));
     return [
       { title: 'Flamingo prose', items: texts('Flamingo', 'Prose') },
       { title: 'Flamingo poems', items: texts('Flamingo', 'Poem') },
       { title: 'Vistas', items: texts('Vistas', 'Prose') },
-      {
-        title: 'Reading and writing',
-        items: [
-          ...ready('reading').map((c) => ({ name: c.name, to: chapterPath('reading', c.id), note: c.weightage })),
-          ...ALL_WRITING_UNITS.map((u) => ({ name: writingName(u), to: writingPath(u.id), note: `${u.marks} marks` })),
-        ],
-      },
+      { title: 'Reading and writing', items: [...chapters.reading.map(item('reading')), ...formats] },
     ];
   }
-  const items = (list) => list.map((c) => ({ name: c.name, to: chapterPath(subject, c.id), done: stepsDone(subject, c.id), note: /%$/.test(c.weightage) ? `${c.weightage} weightage` : c.weightage }));
-  if (subject !== 'chemistry') return [{ title: '', items: items(ready(subject)) }];
-  return CHEM_BRANCHES.map(([branch, title]) => ({ title, items: items(ready('chemistry').filter((c) => c.branch === branch)) }));
+  if (subject !== 'chemistry') return [{ title: '', items: chapters[subject].map(item(subject)) }];
+  return CHEM_BRANCHES.map(([branch, title]) => ({ title, items: chapters.chemistry.filter((c) => c.branch === branch).map(item('chemistry')) }));
 }
+
+/** The first lesson of a subject that is written. */
+export const firstLesson = (subject) => syllabus(subject).flatMap((g) => g.items).find((c) => c.ready);
 
 const folders = (subject) => (subject === 'english' ? ['english', 'reading'] : [subject]);
 

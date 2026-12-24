@@ -25,10 +25,11 @@ export function Fit({ as: Tag = 'div', className, least = 0.7, children }) {
       if (el.clientWidth === width) return;
       width = el.clientWidth;
       el.style.fontSize = '';
+      const own = parseFloat(getComputedStyle(el).fontSize);
       // brackets and roots do not shrink evenly, so measure again after each step
       for (let k = 1, i = 0; i < 4 && width && k > least && el.scrollWidth > el.clientWidth + 1; i += 1) {
         k = Math.max(least, k * (el.clientWidth / el.scrollWidth) * 0.985);
-        el.style.fontSize = `${k}em`;
+        el.style.fontSize = `${own * k}px`;
       }
     };
     fit();

@@ -7,9 +7,10 @@ import { coin, useWidth } from './tools';
 
 /**
  * A knock-out fixture you can play. Tap a team to send it through; the line behind it lights up.
+ * `titles` are full team names: they stand in the first column, and the matches keep the short numbers.
  * `rank` turns it into a demonstration: the stronger team (lower rank) always wins, and `names` relabels the slots.
  */
-export default function Bracket({ n: start = 11, pick = true, rank = null, names = null, play = false, stars = 0 }) {
+export default function Bracket({ n: start = 11, pick = true, rank = null, names = null, play = false, stars = 0, titles = null }) {
   const reduce = useReducedMotion();
   const [ref, w] = useWidth();
   const [n, setN] = useState(start);
@@ -58,9 +59,9 @@ export default function Bracket({ n: start = 11, pick = true, rank = null, names
   const gap = 22;
   const head = 34;
   const node = small ? 36 : 46;
-  const lead = names ? 50 : small ? 40 : 58;
+  const lead = titles ? (small ? 126 : 170) : names ? 50 : small ? 40 : 58;
   const col = b.rounds ? (w - lead - node / 2 - 2) / b.rounds : 0;
-  const x = (c) => (c ? lead + col * c : lead / 2);
+  const x = (c) => (c ? lead + col * c : titles ? 0 : lead / 2);
   const pos = {};
   b.cols[0].forEach((e, i) => { pos[e.id] = head + row / 2 + i * row + (i >= b.upper ? gap : 0); });
   b.cols.slice(1).forEach((c) => c.forEach((e) => { pos[e.id] = e.from.reduce((t, id) => t + pos[id], 0) / e.from.length; }));
@@ -82,7 +83,7 @@ export default function Bracket({ n: start = 11, pick = true, rank = null, names
               {b.cols.slice(1).flatMap((c, i) => c.flatMap((e) => e.from.map((id) => {
                 const mid = x(i + 1) - (e.through ? 0 : Math.min(col * 0.5, 34));
                 const live = teamIn(id) && teamIn(e.id) === teamIn(id);
-                const from = x(i) + (i ? node / 2 : 14);
+                const from = i ? x(i) + node / 2 : titles ? lead - 14 : x(i) + 14;
                 const to = x(i + 1) - node / 2;
                 return <path key={`${id}-${e.id}`} className={`pe-wire ${live ? 'is-live' : ''} ${e.through ? 'is-bye' : ''}`} d={e.through ? `M${from} ${pos[id]}H${to}` : `M${from} ${pos[id]}H${mid}V${pos[e.id]}H${to}`} />;
               })))}
@@ -97,15 +98,15 @@ export default function Bracket({ n: start = 11, pick = true, rank = null, names
               const m = matches.find((y) => y.from.includes(e.id));
               const canGo = t && m && m.from.every((id) => teamIn(id)) && !(first && e.bye);
               const out = m && won[m.id] && won[m.id] !== t;
-              const style = { left: x(i), top: pos[e.id] };
-              const text = t ? label(t) : e.no ? `M${e.no}` : '';
-              const cls = `pe-node ${first ? 'is-team' : ''} ${t ? `is-set tone-${tone(t)}` : ''} ${out ? 'is-out' : ''} ${e === last && t ? 'is-champ' : ''} ${canGo && !won[m.id] ? 'is-ready' : ''}`;
+              const style = { left: x(i), top: pos[e.id], maxWidth: first && titles ? lead - 18 : undefined };
+              const text = t ? (first && titles ? `${t}. ${titles[t - 1]}` : label(t)) : e.no ? `M${e.no}` : '';
+              const cls = `pe-node ${first ? 'is-team' : ''} ${first && titles ? 'is-named' : ''} ${t ? `is-set tone-${tone(t)}` : ''} ${out ? 'is-out' : ''} ${e === last && t ? 'is-champ' : ''} ${canGo && !won[m.id] ? 'is-ready' : ''}`;
               return (
                 <React.Fragment key={e.id}>
                   {canGo && !rank ? (
                     <button type="button" className={cls} style={style} onClick={() => send(e)} aria-label={`Team ${t} wins match ${m.no}`}>{text}</button>
                   ) : <span className={cls} style={style}>{text}</span>}
-                  {first && e.bye > 0 && <span className="pe-byetag" style={{ left: x(0) + 16 + (x(1) - x(0) - node / 2 - 16) / 2, top: pos[e.id] }}>{small ? `B${e.bye}` : `Bye ${e.bye}`}</span>}
+                  {first && e.bye > 0 && <span className="pe-byetag" style={{ left: titles ? (lead - 14 + x(1) - node / 2) / 2 : x(0) + 16 + (x(1) - x(0) - node / 2 - 16) / 2, top: pos[e.id] }}>{small ? `B${e.bye}` : `Bye ${e.bye}`}</span>}
                 </React.Fragment>
               );
             }))}
@@ -114,7 +115,7 @@ export default function Bracket({ n: start = 11, pick = true, rank = null, names
       </div>
       <div className="pe-foot">
         <p role="status">
-          {champ ? <><b>{names ? label(champ) : `Team ${champ}`} wins.</b> {n} teams, {n - 1} matches.</> : rank ? 'Watch the draw play out.' : <>{Object.keys(won).length} of {n - 1} matches played{next ? `. Next is match ${next.no}.` : ''}</>}
+          {champ ? <><b>{names ? label(champ) : titles ? titles[champ - 1] : `Team ${champ}`} wins.</b> {n} teams, {n - 1} matches.</> : rank ? 'Watch the draw play out.' : <>{Object.keys(won).length} of {n - 1} matches played{next ? `. Next is match ${next.no}.` : ''}</>}
         </p>
         <button type="button" className="mx-stage-next" onClick={() => { if (champ) setWon({}); setAuto(!champ || Boolean(rank)); }}>
           {champ ? <><RotateCcw size={15} aria-hidden="true" /> {rank ? 'Play again' : 'Clear'}</> : <><Play size={15} aria-hidden="true" /> Play it for me</>}

@@ -8,6 +8,9 @@
  *         across: the picture takes the whole width, and the parts stand under it in two columns.
  *         figLate: the picture would give the answer away, so it waits for the first choice.
  *         figFirst: on a phone it stands above the words. figWith: on a phone it stands in the part with this key.
+ *         figTop: on a phone it stands above the first heading, clear of the drawn line.
+ *         say: the button's words for going to this card, in place of its name.
+ *         begin: how many lines are there before the first tap, when the first part is one of lines.
  *   part: { key, label, node, full, lines, right }
  *         full: across both columns. lines: these are written one tap at a time.
  *         right: a choice has to be made, and this letter is right. node may be a function of { upto, still, got, pick }.
@@ -78,7 +81,7 @@ export default function CardStep({ step, path, pages, nameOf, sayLine = (l) => l
   const part = parts[shown - 1];
   const chosenOf = (c, p) => got[`${c}`] || (still ? p.right : undefined);
   const lines = parts.find((p) => p.lines)?.lines || [];
-  const written = still ? lines.length : upto[at] || 0;
+  const written = still ? lines.length : upto[at] || card.begin || 0;
   const waiting = part.right && !chosenOf(at, part);
   const figure = card.fig && !(card.figLate && parts[0].right && !chosenOf(at, parts[0])) ? card.fig({ upto: written, shown }) : null;
 
@@ -107,7 +110,7 @@ export default function CardStep({ step, path, pages, nameOf, sayLine = (l) => l
   } else if (at < cards.length - 1) {
     primary = waiting
       ? { long: 'Skip this one', tone: 'quiet', onClick: () => toCard(at + 1) }
-      : { ...sayNext(cards[at + 1].name), tone: 'card', onClick: (el) => toCard(at + 1, el) };
+      : { ...(cards[at + 1].say ? { long: cards[at + 1].say } : sayNext(cards[at + 1].name)), tone: 'card', onClick: (el) => toCard(at + 1, el) };
   } else if (waiting && !last) primary = { long: 'Skip this one', tone: 'quiet', onClick: (el) => onJump(step.index + 1, el) };
   else if (!last) {
     const name = nameOf(steps[step.index + 1]);
@@ -126,7 +129,7 @@ export default function CardStep({ step, path, pages, nameOf, sayLine = (l) => l
   const shownParts = parts.map((p, i) => {
     const state = { upto: written, still, got: chosenOf(at, p), pick: (letter) => setGot((g) => ({ ...g, [at]: letter })) };
     const node = typeof p.node === 'function' ? p.node(state) : p.node;
-    if (wide || i !== home) return { ...p, node };
+    if (wide || card.figTop || i !== home) return { ...p, node };
     return { ...p, node: card.figFirst || card.figWith ? <>{picture}{node}</> : <>{node}{picture}</> };
   });
 
@@ -152,6 +155,7 @@ export default function CardStep({ step, path, pages, nameOf, sayLine = (l) => l
         )}
       >
         <div key={at} {...(cards.length > 1 ? swipes((d) => toCard(at + d)) : {})}>
+          {!wide && card.figTop && picture}
           <Parts parts={shownParts} shown={shown} />
         </div>
       </Step>

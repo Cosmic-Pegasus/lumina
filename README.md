@@ -28,12 +28,15 @@ npm run dev
 src/
   main.jsx, App.jsx, routes.js   start-up and the list of pages
   pages/                         one file per page
-  components/                    the site around the lessons: navbar, footer, search, subject lists
+  components/                    the site around the lessons: navbar, footer, search, chapter lists
+    chapters/                    how each subject lists its chapters: bookshelf, circuit, molecule, protractor, running track
     journey/                     moving between pages as if they were one place, with the line carried along;
                                  glide.js does the same between the steps of a lesson
+      acts.js                    how a chapter opens in each subject (handwriting, charges, a carbon chain, rolling circles, runners)
+      letters.js                 the joined-up handwriting, one stroke per letter
   features/                      the lesson screens, one folder per subject
-    guided/                      the lesson frame of English, writing and physics: one line of handwriting, one loop per step
-    lesson/                      the lesson frame of the other subjects: steps and progress
+    guided/                      the lesson frame of every subject; lines.js draws the progress line of each one
+    lesson/                      reading a chapter as steps, and the words said between them
     coming-soon/                 the page a chapter shows until its lesson is written
     creator/                     the creator page: the line portrait, the line down the page, the suggestion sheet
     drawings/                    the moving drawing of every chapter, used by coming soon and search
@@ -55,7 +58,7 @@ Every chapter already has a folder in `src/content/` with empty files waiting in
 2. Paste it into that chapter's `lesson.json` and save.
 3. Do the same for the file beside it when you have the questions: `practice.json` for English, writing and physics, or `papers.json` for chemistry, maths and physical education.
 
-There is nothing to switch on. A chapter whose `lesson.json` is empty shows a coming-soon page with its own drawing (`src/features/drawings/scenes.js`); once it has content the lesson opens from the subject page, the home page and search. Put all the batches of a lesson in one list: `[ {batch 1}, {batch 2}, ... ]`.
+There is nothing to switch on. A chapter whose `lesson.json` is empty shows a coming-soon page with its own drawing (`src/features/drawings/scenes.js`); once it has content the lesson opens from the subject page and search. Put all the batches of a lesson in one list: `[ {batch 1}, {batch 2}, ... ]`.
 
 - Physics figures go in `src/content/physics/<chapter-id>/diagrams/`. Run `npm run check:diagrams` after adding them. In development, `/dev/physics-diagrams` shows them all.
 - After pasting an organic chemistry lesson, run `npm run check:molecules`. It checks the structures and draws them.

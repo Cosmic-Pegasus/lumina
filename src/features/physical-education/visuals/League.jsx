@@ -59,7 +59,7 @@ export function RoundRobin() {
 
 /* ── League, then knock-out ───────────────────────────────────────────── */
 
-export function Combination({ visual }) {
+function cup(visual) {
   const spec = visual.spec;
   const num = (t) => Number(/\d+/.exec(t)[0]);
   const semis = spec.stage_2.semifinals.map((m) => m.map(num));
@@ -70,6 +70,12 @@ export function Combination({ visual }) {
     `The top ${through.length} on points go through. The rest go home.`,
     `Stage 2. ${through.length} teams, a quick knock-out, ${spec.stage_2.matches} matches. Team ${champ} is the champion.`,
   ];
+  return { spec, semis, through, champ, captions };
+}
+export const cupSays = (visual) => cup(visual).captions;
+
+export function Combination({ visual }) {
+  const { spec, semis, through, champ, captions } = cup(visual);
   const { ref, s, stage, go } = useStages(3, 1500);
   const ring = (i) => { const a = (2 * Math.PI * i) / spec.teams - Math.PI / 2; return [142, 142].map((c, k) => c + 104 * [Math.cos(a), Math.sin(a)][k]); };
   const slot = through.map((_, i) => [372, 50 + i * 61]);
@@ -173,7 +179,7 @@ export function Staircase({ n: start = 6, pick = true, done = false }) {
       </div>
       {pick && (
         <div className="pe-foot">
-          <p role="status">{over ? <><b>Done.</b> <T plain>{`$${so.join(' + ')} = ${league(n).single}$`}</T> matches, with no bye anywhere.</> : <>Team {shown} meets everyone it has not met yet. Then Team {shown + 1} starts one step lower.</>}</p>
+          <p role="status">{over ? <><b>Done.</b> <T>{`$${so.join(' + ')} = ${league(n).single}$`}</T> matches, with no bye anywhere.</> : <>Team {shown} meets everyone it has not met yet. Then Team {shown + 1} starts one step lower.</>}</p>
           <button type="button" className="mx-stage-next" onClick={() => setShown(over ? 1 : shown + 1)}>{over ? <><RotateCcw size={15} aria-hidden="true" /> Build again</> : <>Next step <ArrowRight size={15} aria-hidden="true" /></>}</button>
         </div>
       )}
@@ -197,7 +203,7 @@ export function Tabular({ n: start = 6, pick = true, done = false }) {
   ];
   const { ref, s, stage, go } = useStages(4, 1300);
   const at = done ? 4 : s;
-  const size = Math.min(48, Math.floor((w || 300) / t.size));
+  const size = Math.min(44, Math.floor((w || 300) / t.size));
   const px = size * t.size;
   const reading = !done && stage === 3;
   const tones = 'abcd';
@@ -261,7 +267,7 @@ export function Ties() {
       <div className="pe-bars">
         {bars.map(([name, unit, a, b, tone]) => (
           <div key={name} className={`tone-${tone}`}>
-            <p><strong>{name} method</strong><span><T plain>{`$\\frac{${a}}{${b}} \\times 100 = ${pct(a, b)}\\%$`}</T></span></p>
+            <p><strong>{name} method</strong><span><T>{`$\\frac{${a}}{${b}} \\times 100 = ${pct(a, b)}\\%$`}</T></span></p>
             <div className="pe-bar"><motion.i initial={false} animate={{ scaleX: a / b }} transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }} /></div>
             <p className="mx-soft">{unit === 'points' ? `${a} points out of a possible ${b}. A win is 2, a draw is 1.` : `${a} wins from ${b} matches. A draw counts for nothing.`}</p>
           </div>

@@ -1,14 +1,21 @@
-import React, { useMemo, useState } from 'react';
-import { ArrowLeft, ArrowRight } from 'lucide-react';
-import { StepTransition } from '../lesson/StepParts';
+import React, { useEffect, useMemo, useState } from 'react';
 import { marksText } from '../chemistry/chemText';
-import { Disclosure, Note } from '../maths/MathBits';
-import { Choices, P, T, shuffled } from './PeBits';
+import { Note } from '../guided/bits';
+import { Bar, go } from '../guided/Lesson';
+import { Parts, Step, openPart, swipes } from '../guided/Step';
+import { Points, Say, choice } from '../guided/pieces';
+import { T } from '../maths/MathBits';
 import { Scene } from './visuals';
 import { posesIn } from './visuals/yoga/poses';
 
 const GROUPS = [['all', 'All'], [1, '1 mark'], [2, '2 marks'], [3, '3 marks'], [4, 'Case'], [5, '5 marks']];
-const KIND = { mcq: 'Pick one', assertion_reason: 'Assertion and reason', case_based: 'Case study' };
+const TIME = {
+  1: 'One mark, so about a minute. Write only the answer.',
+  2: 'Two marks, so about three minutes. Two clear points are enough.',
+  3: 'Three marks, so about five minutes. Three points, each under its own heading.',
+  4: 'Four marks for the whole case. Answer each part under its own number.',
+  5: 'Five marks, so about nine minutes. Write the headings first, then fill them.',
+};
 
 /** Markdown bold and typed maths, in the marks our text component reads. */
 const inline = (s) => String(s || '')
@@ -30,7 +37,7 @@ const Written = ({ text }) => (
     {parse(text).map((l, i) => (
       <div key={i} className={`${l.mark ? 'has-mark' : ''} ${l.deep ? 'is-deep' : ''}`}>
         {l.mark && <i aria-hidden="true">{l.mark === '•' ? '' : l.mark}</i>}
-        <p><T plain>{l.body}</T></p>
+        <p><T>{l.body}</T></p>
       </div>
     ))}
   </div>
@@ -44,73 +51,71 @@ function drawing(text) {
   if (!n || !/draw/i.test(text)) return null;
   if (/staircase/i.test(text)) return { name: 'staircase', n, pick: false, done: true };
   if (/cyclic/i.test(text)) return { name: 'cyclic', n, pick: false };
-  if (/tabular/i.test(text)) return { name: 'tabular', n, pick: false };
+  if (/tabular/i.test(text)) return { name: 'tabular', n, pick: false, done: true };
   if (/knock-?out/i.test(text)) return { name: 'bracket', n, pick: false };
   return null;
 }
 
-function Item({ q, fix }) {
-  const [picked, setPicked] = useState(false);
-  const pickable = Object.keys(q.options || {}).length > 0; // some files write an empty object, some null
-  const options = useMemo(() => {
-    const list = Object.entries(q.options || {}).map(([id, text]) => ({ id, text: inline(text) }));
-    return q.type === 'mcq' ? shuffled(list, q.id) : list;
-  }, [q]);
+/** "Given below are two statements" is only the instruction; the statements are what you read. */
+const linesOf = (q) => q.question.split(/\n+/)
+  .filter((l, i, all) => l.trim() && !(all.length > 1 && /^Given below/.test(l)))
+  .map((l) => inline(l.replace(/^(Assertion|Reason) \([AR]\):/, (m) => `**${m}**`)));
+
+function partsOf(q, fix) {
   const { explanation, key_points: points = [], final_answer: final } = q.answer;
+  const options = Object.entries(q.options || {}).map(([id, text]) => ({ id, text: inline(text) })); // some files write an empty object, some null
+  if (options.length) return [choice({ label: '', ask: 'Choose one', answer: q.correct_option, seed: q.type === 'mcq' && q.id, options, after: <Say>{inline(explanation)}</Say> })];
   const picture = drawing(q.question);
-  // "Given below are two statements" is only the instruction; the statements are what you read
-  const lines = q.question.split(/\n+/).filter((l, i, all) => l.trim() && !(all.length > 1 && /^Given below/.test(l)));
-  return (
-    <article className="ch-body cp-sheet">
-      <p className="ch-question-meta"><span>{KIND[q.type] || 'Written answer'}</span><span className="ch-marks">{marksText(q.marks)}</span></p>
-      <div className="mx-stack">
-        {lines.map((l) => <p key={l} className="pe-ask"><T plain>{inline(l.replace(/^(Assertion|Reason) \([AR]\):/, (m) => `**${m}**`))}</T></p>)}
-      </div>
-      {pickable && <Choices options={options} answer={q.correct_option} onPick={() => setPicked(true)} />}
-      {pickable && picked && <Note tone="accent" label="Why">{inline(explanation)}</Note>}
-      {!pickable && (
-        <Disclosure label="Write your answer, then check">
-          <div className="mx-stack">
-            <Written text={fix ? final.replace(fix[0], fix[1]) : final} />
-            {picture && <Scene {...picture} play />}
-            {points.length > 1 && <div className="pe-points"><span className="ch-label">What earns the marks</span><ul>{points.map((x) => <li key={x}><P>{inline(x)}</P></li>)}</ul></div>}
-          </div>
-        </Disclosure>
-      )}
-    </article>
-  );
+  return [
+    { key: 'ask', label: 'Try it on paper first', node: <p className="gd-read">{TIME[q.marks] || TIME[3]}</p> },
+    { key: 'answer', label: 'A full-marks answer', node: <Written text={fix ? final.replace(fix[0], fix[1]) : final} /> },
+    picture && { key: 'draw', label: picture.name === 'pose' ? 'See it move' : 'The drawing', node: <Scene {...picture} play /> },
+    points.length > 1 && { key: 'marks', label: 'What earns the marks', node: <Note><Points items={points.map(inline)} /></Note> },
+  ].filter(Boolean);
 }
 
-/** Practice, one question on screen at a time. `fixes` corrects a slip in a printed answer: { questionId: [find, replace] }. */
-export default function PePractice({ isPaper, title, questions, onClose, actions, fixes = {} }) {
+/** Practice, one question on the page at a time. `fixes` corrects a slip in a printed answer: { questionId: [find, replace] }. */
+export default function PePractice({ questions, onClose, closeWords, fixes = {} }) {
   const [group, setGroup] = useState('all');
   const [i, setI] = useState(0);
+  const [open, setOpen] = useState({});
+  const [picks, setPicks] = useState({});
   const list = useMemo(() => questions.filter((q) => group === 'all' || q.marks === group), [questions, group]);
   const q = list[i];
-  const go = (n) => {
-    setI(n);
-    window.scrollTo({ top: 0 });
-  };
+  const { id } = q;
+  const parts = useMemo(() => partsOf(q, fixes[q.id]), [q, fixes]);
+  const shown = Math.min(parts.length, open[id] || 1);
+  const waiting = parts[shown - 1].right && !picks[id];
+  useEffect(() => { window.scrollTo({ top: 0, behavior: 'instant' }); }, []);
+
+  const to = (n) => n >= 0 && n < list.length && go(n > i ? 1 : -1, () => setI(n));
+  let primary;
+  if (waiting) primary = i < list.length - 1 ? { long: 'Skip this one', tone: 'quiet', onClick: () => to(i + 1) } : { long: closeWords, tone: 'quiet', onClick: onClose };
+  else if (shown < parts.length) primary = { long: parts[shown].label, tone: 'reveal', fly: true, onClick: (el) => openPart(shown, () => setOpen({ ...open, [id]: shown + 1 }), el) };
+  else if (i < list.length - 1) primary = { long: 'Next question', tone: 'card', onClick: () => to(i + 1) };
+  else primary = { long: closeWords, tone: 'next', onClick: onClose };
+
   return (
-    <div className={`ev2-root ev2-calm is-zen cl-page ${isPaper ? 'is-paper' : ''}`}>
-      <header className="cl-top">
-        <button type="button" className="ev2-back cp-back" onClick={onClose}><ArrowLeft size={15} aria-hidden="true" /><span>Back to {title}</span></button>
-        {actions}
-      </header>
-      <main className="cp-main">
-        <h1>Practice</h1>
-        <div className="sc-switch cp-filter" role="group" aria-label="Filter by marks">
-          {GROUPS.filter(([id]) => id === 'all' || questions.some((x) => x.marks === id)).map(([id, text]) => (
-            <button key={id} type="button" aria-pressed={group === id} onClick={() => { setGroup(id); go(0); }}>{text}</button>
-          ))}
+    <>
+      <Step
+        id="practice"
+        className="has-fig"
+        title="Practice"
+        note={marksText(q.marks)}
+        aside={(
+          <>
+            <div className="mt-chips" role="group" aria-label="Filter by marks">
+              {GROUPS.filter(([g]) => g === 'all' || questions.some((x) => x.marks === g)).map(([g, text]) => <button key={g} type="button" aria-pressed={group === g} onClick={() => go(1, () => { setGroup(g); setI(0); })}>{text}</button>)}
+            </div>
+            <div className={`gd-fig pe-asked ${q.question.length > 260 ? 'is-long' : ''}`} key={id}>{linesOf(q).map((l) => <p key={l} className="gd-ask"><T>{l}</T></p>)}</div>
+          </>
+        )}
+      >
+        <div key={id} {...swipes((d) => to(i + d))}>
+          <Parts shown={shown} parts={parts.map((p) => ({ ...p, node: typeof p.node === 'function' ? p.node({ got: picks[id], pick: (k) => setPicks({ ...picks, [id]: k }) }) : p.node }))} />
         </div>
-        {q && <StepTransition stepKey={q.id} index={i} className="cp-step"><Item key={q.id} q={q} fix={fixes[q.id]} /></StepTransition>}
-        <nav className="cp-nav" aria-label="Questions">
-          <button type="button" disabled={i === 0} onClick={() => go(i - 1)}><ArrowLeft size={16} aria-hidden="true" /> Previous</button>
-          <span>{i + 1} of {list.length}</span>
-          <button type="button" className="is-next" onClick={() => (i + 1 < list.length ? go(i + 1) : onClose())}>{i + 1 < list.length ? <>Next <ArrowRight size={16} aria-hidden="true" /></> : 'Finish'}</button>
-        </nav>
-      </main>
-    </div>
+      </Step>
+      <Bar canBack onBack={() => (i > 0 ? to(i - 1) : onClose())} backLabel={i > 0 ? 'Back' : 'Close'} mid={`Question ${i + 1} of ${list.length}`} read={(i + shown / parts.length) / list.length} primary={primary} />
+    </>
   );
 }

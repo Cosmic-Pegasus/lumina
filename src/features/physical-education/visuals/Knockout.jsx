@@ -52,7 +52,7 @@ export function Elimination() {
       </div>
       <Readout items={[['Matches played', String(done)], ['Teams sent home', String(done)], ['Still in', String(n - done), over]]} />
       <div className="pe-foot">
-        <p role="status">{over ? <><b>One champion left.</b> {n - 1} teams had to lose, so there were <T plain>{`$${n} - 1 = ${n - 1}$`}</T> matches.</> : done ? 'One match, one team home. Every time.' : `Team ${up.a} meets Team ${up.b}. The loser goes home.`}</p>
+        <p role="status">{over ? <><b>One champion left.</b> {n - 1} teams had to lose, so there were <T>{`$${n} - 1 = ${n - 1}$`}</T> matches.</> : done ? 'One match, one team home. Every time.' : `Team ${up.a} meets Team ${up.b}. The loser goes home.`}</p>
         <div className="pe-btns">
           {over ? <button type="button" className="mx-stage-next" onClick={() => setDone(0)}><RotateCcw size={15} aria-hidden="true" /> Play again</button> : (
             <>
@@ -203,7 +203,7 @@ const P2 = ({ children }) => <p className="mx-p">{children}</p>;
 
 /* ── The six lines ────────────────────────────────────────────────────── */
 
-export function SixLines({ n: start = 11 }) {
+export function SixLines({ n: start = 11, pick = true }) {
   const [n, setN] = useState(start);
   const k = knockout(n);
   const half = (x, up) => (x % 2 ? `\\frac{${x}${up ? '+' : '-'}1}{2}` : `\\frac{${x}}{2}`);
@@ -217,17 +217,16 @@ export function SixLines({ n: start = 11 }) {
   ];
   return (
     <figure className="mx-fig pe-fig">
-      <div className="pe-tools"><Stepper value={n} set={setN} min={4} max={32} /></div>
+      {pick && <div className="pe-tools"><Stepper value={n} set={setN} min={4} max={32} /></div>}
       <ol className="mx-sheet pe-six">
         {lines.map(([label, ...v], i) => (
           <li key={label}>
             <span className="mx-line-n" aria-hidden="true">{i + 1}</span>
             <strong>{label}</strong>
-            <motion.span key={n} initial={{ clipPath: 'inset(-6px 100% -6px 0)' }} animate={{ clipPath: 'inset(-6px 0% -6px 0)' }} transition={{ duration: 0.45, delay: i * 0.09, ease: 'easeOut' }}>{v.map((x) => <span key={x}><T plain>{x}</T></span>)}</motion.span>
+            <motion.span key={n} initial={{ clipPath: 'inset(-6px 100% -6px 0)' }} animate={{ clipPath: 'inset(-6px 0% -6px 0)' }} transition={{ duration: 0.45, delay: i * 0.09, ease: 'easeOut' }}>{v.map((x) => <span key={x}><T>{x}</T></span>)}</motion.span>
           </li>
         ))}
       </ol>
-      <figcaption className="mx-soft">Change the number of teams. The six lines never change, only the numbers do.</figcaption>
     </figure>
   );
 }

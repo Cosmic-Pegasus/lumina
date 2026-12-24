@@ -4,7 +4,7 @@
  */
 import { chunk, minutesLeft, shortLabel } from '../chemistry/chemPath';
 import { bandText, splitSource, tidyDeep } from './mathText';
-import { PLAIN_NAMES } from './plainNames';
+import { PLAIN_NAMES, PLAIN_SAYS } from './plainNames';
 
 export { minutesLeft };
 
@@ -49,10 +49,27 @@ export function normalizeMaths(raw, chapterId) {
     if (clean.quick_revision) quick = clean.quick_revision;
   });
   rename({ meta, formulas, forms, levels });
-  [1, 2, 3].forEach((n) => (levels[n].visuals || []).forEach((v) => (visuals[short(v.id)] = { ...v, level: n })));
+  [1, 2, 3].forEach((n) => (levels[n].visuals || []).forEach((v) => (visuals[short(v.id)] = { ...inPlainWords(v, meta.chapter_id), level: n })));
   const data = { chapterId, meta, levels, formulas, forms, visuals, quick, tiers: TIER_COPY };
   data.stepsByLevel = { 1: levelSteps(data, 1), 2: levelSteps(data, 2), 3: levelSteps(data, 3) };
   return data;
+}
+
+/** A picture with its captions, legend and headings in plain words. `spoken` legends are drawn in place of the file's own. */
+function inPlainWords(v, chapter) {
+  const mine = PLAIN_SAYS[chapter]?.[short(v.id)];
+  if (!mine) return v;
+  const p = v.params;
+  return {
+    ...v,
+    build_up_stages: mine.says,
+    spoken: { labels: mine.labels, areas: mine.areas },
+    params: {
+      ...p,
+      ...(mine.panels && { panels: p.panels.map((g, i) => ({ ...g, title: mine.panels[i] })) }),
+      ...(mine.maps && { maps: p.maps.map((m, i) => ({ ...m, heading: mine.maps[i][0], verdict_badges: mine.maps[i][1] })) }),
+    },
+  };
 }
 
 /** Swaps in the calm name of anything that has one. The file's own name stays in `full`. */

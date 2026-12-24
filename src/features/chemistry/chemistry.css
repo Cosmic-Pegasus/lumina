@@ -4,159 +4,7 @@
    Everything is scoped under .chem and only re-colours the shared frame.
    ══════════════════════════════════════════════════════════════════════ */
 
-.chem .ev2-root {
-  --ground: #0f191f;
-  --surface: #15222a;
-  --raised: #1c2d37;
-  --active: #243843;
-  --border: #263a45;
-  --rule: #1f303a;
-  --control: #45606e;
-
-  --ink: #e9f0f3;
-  --muted: #b3c3cb;
-  --faint: #8b9fa9;
-
-  --accent: #6bb8e0;
-  --accent-ink: #08161e;
-  --accent-soft: rgba(107, 184, 224, 0.12);
-  --accent-line: rgba(107, 184, 224, 0.34);
-
-  --positive: #63c4a4;
-  --positive-bg: rgba(99, 196, 164, 0.11);
-  --negative: #ee8f84;
-  --negative-bg: rgba(238, 143, 132, 0.1);
-  --warning: #eeac62;
-  --warning-bg: rgba(238, 172, 98, 0.12);
-
-  --primary-btn-bg: #6bb8e0;
-  --primary-btn-ink: #08161e;
-
-  --font-display: 'Newsreader', Georgia, serif;
-  --font-serif: 'Newsreader', Georgia, serif;
-
-  /* particles */
-  --p-solvent: #5fa9d2;
-  --p-solute: #f0ae63;
-  --p-cation: #f0ae63;
-  --p-anion: #62c6b1;
-  --p-green: #8ccf86;
-  --p-whole: #93a8b4;
-  --p-ink: #0c161c;
-  --glass: #8fa8b5;
-  --liquid: rgba(107, 184, 224, 0.13);
-  --metal: #5b7482;
-  --cell: #d8746b;
-}
-
-.chem .ev2-root.is-paper {
-  --ground: #f3f7f8;
-  --surface: #ffffff;
-  --raised: #e8eff2;
-  --active: #dce7eb;
-  --border: #d5e0e5;
-  --rule: #e4ecef;
-  --control: #a9bcc5;
-
-  --ink: #14242d;
-  --muted: #445862;
-  --faint: #5c707a;
-
-  --accent: #17658f;
-  --accent-ink: #ffffff;
-  --accent-soft: rgba(23, 101, 143, 0.08);
-  --accent-line: rgba(23, 101, 143, 0.3);
-
-  --positive: #1b6c56;
-  --positive-bg: #e4f3ee;
-  --negative: #a83a30;
-  --negative-bg: #fbecea;
-  --warning: #8f5410;
-  --warning-bg: #fbf0e0;
-
-  --primary-btn-bg: #17658f;
-  --primary-btn-ink: #ffffff;
-
-  --p-solvent: #4a97c4;
-  --p-solute: #c8741b;
-  --p-cation: #b8650f;
-  --p-anion: #1d8070;
-  --p-green: #4d9950;
-  --p-whole: #5f7683;
-  --p-ink: #ffffff;
-  --glass: #6f8996;
-  --liquid: rgba(74, 151, 196, 0.15);
-  --metal: #8198a4;
-  --cell: #cf5a50;
-}
-
 /* ── Inorganic: permanganate violet, with dichromate orange beside it ── */
-
-.chem.is-inorganic .ev2-root {
-  --ground: #17131c;
-  --surface: #1f1a26;
-  --raised: #2a2333;
-  --active: #352c40;
-  --border: #392f45;
-  --rule: #2e2638;
-  --control: #6a5a7a;
-
-  --ink: #f2ecf4;
-  --muted: #c8bccf;
-  --faint: #a294ac;
-
-  --accent: #d592e2;
-  --accent-ink: #210d28;
-  --accent-soft: rgba(213, 146, 226, 0.11);
-  --accent-line: rgba(213, 146, 226, 0.36);
-  --primary-btn-bg: #d592e2;
-  --primary-btn-ink: #210d28;
-
-  --p-solvent: #c583d6;
-  --p-solute: #f0964a;
-  --p-cation: #f0964a;
-  --p-anion: #62c6b1;
-  --p-whole: #a596b1;
-  --p-ink: #1b1122;
-  --glass: #a698b2;
-  --liquid: rgba(213, 146, 226, 0.13);
-  --metal: #7b6c89;
-
-  --hue-clear: rgba(200, 220, 230, 0.16);
-}
-
-.chem.is-inorganic .ev2-root.is-paper {
-  --ground: #faf6f8;
-  --surface: #ffffff;
-  --raised: #f2eaf0;
-  --active: #e9dee7;
-  --border: #e4d9e2;
-  --rule: #eee5ec;
-  --control: #bba9ba;
-
-  --ink: #2a1a2f;
-  --muted: #5b4a61;
-  --faint: #6f5e75;
-
-  --accent: #7d2a8f;
-  --accent-ink: #ffffff;
-  --accent-soft: rgba(125, 42, 143, 0.07);
-  --accent-line: rgba(125, 42, 143, 0.3);
-  --primary-btn-bg: #7d2a8f;
-  --primary-btn-ink: #ffffff;
-
-  --p-solvent: #96409f;
-  --p-solute: #bf5a10;
-  --p-cation: #bf5a10;
-  --p-anion: #1d8070;
-  --p-whole: #7a6980;
-  --p-ink: #ffffff;
-  --glass: #8b7a92;
-  --liquid: rgba(125, 42, 143, 0.12);
-  --metal: #96859d;
-
-  --hue-clear: rgba(90, 130, 150, 0.14);
-}
 
 .chem .katex { font-size: 1.08em; }
 /* With reduced motion every element gets a 0.01ms transition, and nested maths would then resize one layer per frame */
@@ -168,28 +16,12 @@
 
 /* a computer has room to spare: a wider column, with lines of text still short enough to read */
 @media (min-width: 1100px) {
-  .chem .ev2-calm .ev2-guided-wrap, .chem .ev2-calm.ev2-root .ev2-guided-wrap { max-width: 900px; }
-  .chem .cp-main { max-width: 900px; }
   .chem .ch-prose { max-width: 76ch; }
-}
-@media (min-width: 1500px) {
-  .chem .ev2-calm .ev2-guided-wrap, .chem .ev2-calm.ev2-root .ev2-guided-wrap { max-width: 1000px; }
-  .chem .cp-main { max-width: 1000px; }
 }
 
 /* ── Frame adjustments ────────────────────────────────────────────────── */
 
-.chem .ev2-step-title { font-size: clamp(28px, 3.6vw, 38px); line-height: 1.12; }
-.chem .ev2-step-title .katex { font-size: 0.98em; }
-.chem .ev2-beat { padding: 28px 0; }
-.chem .ev2-beat-label { font-size: 14px; color: var(--ink); }
-.chem .ev2-beat-teaser-kicker { text-transform: none; letter-spacing: 0; font-size: 12.5px; font-weight: 500; }
-.chem .ev2-tl-step-text .katex { font-size: 1em; }
-.chem .ev2-beat-teaser-icon { animation: none; }
-
 /* ── Text ─────────────────────────────────────────────────────────────── */
-
-.ch-body { font-size: 16px; line-height: 1.7; color: var(--ink); }
 .ch-stack { display: flex; flex-direction: column; gap: 18px; }
 
 .ch-prose { margin: 0; max-width: 68ch; overflow-wrap: anywhere; }
@@ -432,30 +264,9 @@
 .sc-bar-l { font-variant-numeric: tabular-nums; }
 
 /* ── Landing: the burette and the three levels ────────────────────────── */
-
-.chem .cl-page { display: block; min-height: 100vh; }
-.cl-top { display: flex; align-items: center; justify-content: space-between; max-width: 1180px; margin: 0 auto; padding: 20px 32px; }
-.cl-lede { margin: 22px 0 0; font-size: 18px; line-height: 1.6; color: var(--muted); max-width: 38ch; }
-.cl-start { min-height: 56px; padding: 14px 30px; border: 0; border-radius: 14px; background: var(--primary-btn-bg); color: var(--primary-btn-ink); font-size: 17px; font-weight: 700; transition: transform 160ms var(--ease), filter 160ms ease; }
-.cl-start:hover { filter: brightness(1.08); }
-.cl-start:active { transform: scale(0.98); }
-.cl-resume { margin: 14px 0 0; font-size: 14.5px; line-height: 1.55; color: var(--faint); max-width: 40ch; }
-.cl-papers { margin-top: 26px; padding: 8px 0; border: 0; background: none; font-size: 15px; font-weight: 600; color: var(--accent); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; }
-.cl-papers:hover { text-decoration-thickness: 2px; }
 /* graduations: thirty small marks, a long one where each level ends */
 
 /* ── Past papers ──────────────────────────────────────────────────────── */
-
-.cp-back { border: 0; background: none; padding: 6px 0; }
-.cp-main { max-width: 760px; margin: 0 auto; padding: 20px 32px 72px; display: flex; flex-direction: column; gap: 22px; }
-.cp-main h1 { font-family: var(--font-display); font-weight: 400; font-size: clamp(38px, 5vw, 52px); line-height: 1; letter-spacing: -0.025em; }
-.cp-sheet { display: flex; flex-direction: column; gap: 18px; padding: 28px 32px; border: 1px solid var(--border); border-radius: 18px; background: var(--surface); }
-.cp-nav { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-.cp-nav span { font-size: 14px; color: var(--faint); font-variant-numeric: tabular-nums; }
-.cp-nav button { display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 10px 20px; border: 1px solid var(--border); border-radius: 12px; background: none; font-size: 15px; font-weight: 600; color: var(--ink); }
-.cp-nav button:hover:not(:disabled) { border-color: var(--accent); }
-.cp-nav button:disabled { opacity: 0.4; cursor: default; }
-.cp-nav .is-next { background: var(--primary-btn-bg); border-color: transparent; color: var(--primary-btn-ink); }
 
 /* ── Wider screens ────────────────────────────────────────────────────── */
 
@@ -472,8 +283,6 @@
 /* ── Phones ───────────────────────────────────────────────────────────── */
 
 @media (max-width: 639px) {
-  .cl-top { padding: 14px 18px; }
-  .cl-start { width: 100%; }
 
   /* panels become rows: drawing on the left, words on the right */
   .sc-panels.n-3 .sc-panel { display: grid; grid-template-columns: 132px minmax(0, 1fr); gap: 16px; align-items: center; }
@@ -486,9 +295,6 @@
   .ch-working li { grid-template-columns: 18px minmax(0, 1fr); }
   .ch-working .ch-marks { grid-column: 2; }
   .ch-symbols > div { grid-template-columns: 60px minmax(0, 1fr); }
-  .cp-main { padding: 10px 18px 56px; }
-  .cp-sheet { padding: 20px 18px; }
-  .cp-nav button { padding: 10px 14px; }
 }
 
 /* ── d- and f-block: real solution colours ────────────────────────────── */
@@ -685,74 +491,6 @@
 }
 
 /* ── Organic: the yellow-green of chlorine, with rose for moving electrons ── */
-
-.chem.is-organic .ev2-root {
-  --ground: #191a12;
-  --surface: #212317;
-  --raised: #2b2e1f;
-  --active: #383c28;
-  --border: #3b3f2b;
-  --rule: #2f3222;
-  --control: #6d7352;
-
-  --ink: #f1f3e4;
-  --muted: #c4c9ae;
-  --faint: #9ba183;
-
-  --accent: #d3d867;
-  --accent-ink: #1d1f0a;
-  --accent-soft: rgba(211, 216, 103, 0.1);
-  --accent-line: rgba(211, 216, 103, 0.36);
-  --primary-btn-bg: #d3d867;
-  --primary-btn-ink: #1d1f0a;
-
-  --p-solvent: #b9c25a;
-  --p-solute: #f27aa8;
-  --p-cation: #f27aa8;
-  --p-anion: #7fb9dd;
-  --p-whole: #a3a98c;
-  --p-ink: #1d1f0a;
-  --glass: #a3a98c;
-  --liquid: rgba(211, 216, 103, 0.12);
-  --metal: #80866a;
-
-  --o-oxygen: #f2937c;
-  --o-nitrogen: #8fb8ea;
-}
-
-.chem.is-organic .ev2-root.is-paper {
-  --ground: #f6f8ee;
-  --surface: #ffffff;
-  --raised: #ebefdb;
-  --active: #dfe5c8;
-  --border: #d9dfc3;
-  --rule: #e6ead6;
-  --control: #adb591;
-
-  --ink: #23260f;
-  --muted: #52573a;
-  --faint: #656b4b;
-
-  --accent: #56610f;
-  --accent-ink: #ffffff;
-  --accent-soft: rgba(86, 97, 15, 0.08);
-  --accent-line: rgba(86, 97, 15, 0.3);
-  --primary-btn-bg: #56610f;
-  --primary-btn-ink: #ffffff;
-
-  --p-solvent: #7d8a1e;
-  --p-solute: #c01e62;
-  --p-cation: #c01e62;
-  --p-anion: #2c6fa0;
-  --p-whole: #6f7656;
-  --p-ink: #ffffff;
-  --glass: #7f8666;
-  --liquid: rgba(86, 97, 15, 0.12);
-  --metal: #8f9675;
-
-  --o-oxygen: #b8391a;
-  --o-nitrogen: #2660a8;
-}
 
 /* structures */
 .om-svg { display: block; max-width: 100%; height: auto; }

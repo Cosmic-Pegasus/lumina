@@ -1,11 +1,15 @@
 import { flushSync } from 'react-dom';
 import { LIVE_SUBJECTS, subjectOf } from '../../data/catalogue';
 import { layLine, lineOnPage, underline } from './line';
+import { ACTS } from './acts';
+import { N, flat, mix, inOut, part, readDoor, readTitle, surface } from './stage';
 
 /**
  * Moving between pages as if they were one place. The next page already lies inside the word that was tapped, very small;
  * the camera flies into it until it fills the screen, and flies back out the same way. Pages on the same level lie side
  * by side. Neither page brings its own background: one ground lies under both, and changes colour on the way.
+ *
+ * Opening a chapter is more than a flight: each subject makes the chapter's name in its own way (acts.js).
  *
  * The browser's View Transitions take a picture of the old page and keep the new one live, so only two pictures move.
  */
@@ -30,6 +34,12 @@ function depth(path) {
   if (/^\/subjects\/[^/]+\/(chapters|dashboard)$/.test(path)) return 2;
   return path.endsWith('/practice') ? 4 : 3;
 }
+const chapter = (path) => path.replace(/\/notes$/, '');
+/** Whether this move opens a chapter ('in') or closes it back into its subject page ('out'), and in which subject. */
+function opening(from, to, back, tapped) {
+  if (depth(to) === 3 && (depth(from) < 3 || (depth(from) === 3 && !back && tapped && chapter(from) !== chapter(to)))) return ['in', subjectOf(to)];
+  return depth(from) === 3 && depth(to) === 2 ? ['out', subjectOf(from)] : [];
+}
 const order = (path) => LIVE_SUBJECTS.findIndex((s) => s.id === subjectOf(path));
 
 /** 'in', 'out', or for neighbours 1 (to the right) or -1. */
@@ -48,7 +58,7 @@ document.addEventListener('click', (e) => {
 export const tappedNow = () => (tapped && performance.now() - tapped.at < 400 && tapped.el.isConnected ? tapped.el : null);
 
 const words = (el) => el.textContent.trim().toLowerCase();
-const nameIn = (el) => el.querySelector('.ix-name, .sh-name, strong') || el;
+const nameIn = (el) => el.querySelector('.cw-name, .sh-name, strong') || el;
 const title = () => [...document.querySelectorAll('[data-title]')].find((h) => h.getBoundingClientRect().width > 0) || [...document.querySelectorAll('h1')].find((h) => h.getBoundingClientRect().width > 0);
 
 /** Where a text starts on the screen, its size, and whether it is on one line. */
@@ -59,7 +69,7 @@ function place(el) {
   const lines = [...range.getClientRects()].filter((r) => r.width > 1);
   const box = range.getBoundingClientRect();
   if (!lines.length || box.bottom < 0 || box.top > window.innerHeight) return null;
-  return { x: box.left, y: box.top, w: box.width, h: box.height, size: parseFloat(getComputedStyle(el).fontSize), single: box.height < lines[0].height * 1.6 };
+  return { x: box.left, y: box.top, w: box.width, h: box.height, size: parseFloat(getComputedStyle(el).fontSize), single: getComputedStyle(el).writingMode === 'horizontal-tb' && box.height < lines[0].height * 1.6 };
 }
 
 /** What is being looked at: the page, or the search screen over it. */
@@ -87,20 +97,52 @@ const inkOf = (el) => (el && getComputedStyle(el).getPropertyValue('--line').tri
 /** The link on this page that leads to `path`: where the page we came out of lies. */
 function doorTo(path, name) {
   const doors = [...document.querySelectorAll(`#root [data-to="${path}"], #root a[href="${path}"], #root a[href^="${path}?"]`)].filter((a) => !a.closest('.nv, .sbar, .ft') && a.getBoundingClientRect().width > 0);
-  const door = doors.find((a) => words(nameIn(a)) === name) || doors[0];
+  const door = doors.find((a) => words(nameIn(a)) === name) || doors.find((a) => a.closest('[data-i]')) || doors[0];
   if (!door) return null;
   const r = door.getBoundingClientRect();
   if (r.top < 64 || r.bottom > window.innerHeight - 8) window.scrollTo(0, window.scrollY + r.top - window.innerHeight * 0.45);
   return nameIn(door);
 }
 
+/** The moving drawing of a chapter on its subject page, which goes along to the chapter page. */
+function pictureOf(door) {
+  const li = door?.closest('[data-i]');
+  return li?.querySelector('.cw-art') || (li?.classList.contains('is-lit') && li.closest('.ch')?.querySelector('.pr-art, .tr-art')) || null;
+}
+
+/** Sets an act up. title is the chapter's name on its own page, door what was tapped on the other. → draw(t) */
+function prepare(act, line, { title, door, end, back }) {
+  const brush = surface(line.svg);
+  const set = brush.type(title);
+  const moves = title.home !== title.letters;
+  let settled = 0;
+  const type = Object.assign((i, p) => {
+    const l = title.letters[i];
+    const at = { x: l.x, y: l.y, k: 1, ...p };
+    if (settled) {
+      const h = title.home[i];
+      Object.assign(at, { x: mix(at.x, h.x, settled), y: mix(at.y, h.y, settled), k: mix(at.k, h.size / l.size, settled) });
+      if (h.x + h.w > title.edge) at.o = (at.o ?? 1) * (1 - settled); // cut off at the end of a narrow bar
+    }
+    set.set(i, at);
+  }, { g: set.g });
+  const draw = act({ title, door, end, back, line: line.path, pen: (name) => brush.add('path', name), brush, type, faint: end.faint !== false, w: window.innerWidth });
+  return (t) => {
+    settled = moves ? inOut(part(t, 0.72, 0.93)) : 0;
+    draw(t);
+  };
+}
+
 let running = null;
+const opened = new Set(); // chapters opened since the site loaded: the second time goes faster
 const painted = new Set(); // pages opened since the site loaded: the first time, a page takes longer to paint
 
 /** Moves from one page to the next. `swap` puts the next page in place, and is always called. */
 export async function travel({ from, to, back, swap, link }) {
   running?.skipTransition();
-  const way = heading(from, to, back);
+  const [opens, subject] = opening(from, to, back, link);
+  const way = opens || heading(from, to, back);
+  let scene = opens && ACTS[subject];
   const near = link && !link.closest('.nv, .sbar, .ft') ? link : null;
   const oldGround = ground();
   const oldTitle = title();
@@ -112,19 +154,37 @@ export async function travel({ from, to, back, swap, link }) {
   const line = layLine(oldLine || (a.w ? underline(a) : null), colours[0]);
   const marked = [];
   const played = [];
-  const mark = (el, name, value = '') => {
+  const mark = (el, attr, value = '') => {
     if (!el) return;
-    el.setAttribute(name, value);
-    marked.push([el, name]);
+    el.setAttribute(attr, value);
+    marked.push([el, attr]);
   };
-  const time = window.innerWidth < 820 ? 780 : 960;
+  let time = window.innerWidth < 820 ? 780 : 960;
+  // the name is drawn by the act, so on the page itself it waits unseen
+  let name = scene && way === 'out' ? readTitle(oldTitle) : null;
+  let door = scene && way === 'in' ? readDoor(near, a) : null;
+  let brief = null;
+  if (scene && way === 'out' && !name) scene = null;
+  if (name) {
+    brief = surface(line.svg).type(name);
+    const { home } = name;
+    home.forEach((l, i) => brief.set(i, { x: l.x, y: l.y, k: l.size / name.size, o: l.x + l.w > name.edge ? 0 : 1 }));
+    mark(oldTitle, 'data-written');
+  }
+  if (scene) {
+    time = scene.time(name?.letters.length || 16) * (window.innerWidth < 820 ? 0.9 : 1);
+    if (way === 'out') time *= 0.62; // on the way back the name is known already
+    else if (opened.has(chapter(to))) time *= 0.72;
+    mark(way === 'in' ? pictureOf(near) : document.querySelector('.gd-art, .cs-art'), 'data-picture');
+    root.classList.add('is-opening');
+  }
 
   root.classList.add('is-going', 'is-held');
   root.style.setProperty('--go', `${time}ms`);
   root.style.setProperty('--go-ground', oldGround.colour);
   root.style.setProperty('--go-under', oldGround.colour);
   oldGround.els.forEach((el) => mark(el, 'data-ground'));
-  const carries = way !== 1 && way !== -1 && a.single;
+  const carries = !scene && way !== 1 && way !== -1 && a.single;
   if (carries) mark(start, 'data-word');
 
   const oldTop = world().getBoundingClientRect().top;
@@ -147,6 +207,16 @@ export async function travel({ from, to, back, swap, link }) {
     newTop = world().getBoundingClientRect().top;
     joined = Boolean(carries && b?.single && (words(end).startsWith(words(start)) || words(start).startsWith(words(end))));
     if (joined) mark(end, 'data-word');
+    if (scene) {
+      if (way === 'in') {
+        name = b && readTitle(end);
+        if (name) mark(end, 'data-written');
+        else scene = null;
+      } else door = readDoor(end?.closest('a'), b || { x: window.innerWidth / 2, y: window.innerHeight * 0.6, w: 0, h: 0 });
+      document.querySelectorAll('[data-picture]').forEach((el) => el.removeAttribute('data-picture'));
+      const art = way === 'in' ? document.querySelector('.gd-art, .cs-art') : pictureOf(end);
+      if (scene) mark(art, 'data-picture');
+    }
     colours.push(inkOf(newGround.els[0]));
     document.querySelectorAll('.ln').forEach((el) => el.setAttribute('data-arrived', ''));
   });
@@ -168,7 +238,22 @@ export async function travel({ from, to, back, swap, link }) {
     const at = (top) => (dx, dy, s) => `translate(${dx}px, ${dy + top * s - newTop}px) scale(${s})`;
     const oldAt = at(oldTop);
     const newAt = at(newTop);
-    if (way === 1 || way === -1) {
+    if (scene) {
+      // the subject page goes, the stage is left to the name, and the chapter page comes round it
+      const [before, room] = way === 'in' ? ['old', 'new'] : ['new', 'old'];
+      const both = { direction: way === 'in' ? 'normal' : 'reverse', easing: 'linear' };
+      const ats = way === 'in' ? [oldAt, newAt] : [newAt, oldAt];
+      const come = name.home === name.letters ? 0.67 : 0.78; // a name played large goes to its place first
+      const c = door.x ? [door.x, door.y] : [door.at.x, door.at.y];
+      const [lx, ly, lk] = scene.leave;
+      const [ax, ay, ak] = scene.arrive;
+      const gone = ats[0](c[0] * (1 - lk) + lx, c[1] * (1 - lk) + ly, lk);
+      const coming = ats[1]((w / 2) * (1 - ak) + ax, h * 0.4 * (1 - ak) + ay, ak);
+      play(`::view-transition-${before}(world)`, [{ transform: ats[0](0, 0, 1), easing: 'cubic-bezier(0.5, 0, 0.7, 0.4)' }, { transform: gone, offset: 0.3 }, { transform: gone }], both);
+      play(`::view-transition-${before}(world)`, [{ opacity: 1, easing: 'ease-in' }, { opacity: 0.002, offset: 0.24 }, { opacity: 0.002 }], both);
+      play(`::view-transition-${room}(world)`, [{ transform: coming }, { transform: coming, offset: come, easing: 'cubic-bezier(0.2, 0.7, 0.2, 1)' }, { transform: ats[1](0, 0, 1) }], both);
+      play(`::view-transition-${room}(world)`, [{ opacity: 0.002 }, { opacity: 0.002, offset: come, easing: 'ease-out' }, { opacity: 1, offset: 0.95 }, { opacity: 1 }], both);
+    } else if (way === 1 || way === -1) {
       play('::view-transition-old(world)', { transform: [oldAt(0, 0, 1), oldAt(-way * w, 0, 1)] });
       play('::view-transition-new(world)', { transform: [newAt(way * w, 0, 1), newAt(0, 0, 1)] });
       play('::view-transition-new(world)', { opacity: [0.002, 1] }, { duration: 1 });
@@ -185,6 +270,19 @@ export async function travel({ from, to, back, swap, link }) {
     }
     const newLine = lineOnPage();
     const point = b?.w ? b : { x: w * 0.1, y: h * 0.3, w: w * 0.3, h: 0 };
+    let draw = null;
+    if (scene) {
+      const end = way === 'in' ? newLine : oldLine;
+      const last = name.rows[name.rows.length - 1];
+      let target = end || underline({ x: last.x0, y: last.y - name.size, w: last.x1 - last.x0, h: name.size * 1.2 });
+      if (end?.faint) target = flat(end[0][0], end[N - 1][0], end.reduce((sum, p) => sum + p[1], 0) / N); // the drawn thread itself is too fine to join
+      else if (end) target.faint = false;
+      const shut = way === 'in' ? oldLine : newLine;
+      if (!door.line && shut && !door.kind) door.line = shut;
+      brief?.g.remove();
+      draw = prepare(scene.act, line, { title: name, door, end: target, back: way === 'out' });
+      draw(way === 'in' ? 0 : 1);
+    }
     hold();
     await steady(painted.has(to) ? 2 : 7);
     painted.add(to);
@@ -194,7 +292,8 @@ export async function travel({ from, to, back, swap, link }) {
       p.currentTime = 0;
       p.play();
     });
-    line.bend(oldLine || underline(a.w ? a : point), newLine || underline(point), colours, time, !newLine || newLine.faint);
+    if (draw) line.act(draw, colours, time, way === 'out');
+    else line.bend(oldLine || underline(a.w ? a : point), newLine || underline(point), colours, time, !newLine || newLine.faint);
   } catch {
     // the browser gave the move up (a hidden tab, a second tap): the next page is simply there
   }
@@ -203,14 +302,19 @@ export async function travel({ from, to, back, swap, link }) {
   } catch {
     if (!swapped) swap();
   }
-  marked.forEach(([el, name]) => el.removeAttribute(name));
+  if (way === 'in' && opens) opened.add(chapter(to));
+  marked.forEach(([el, attr]) => el.removeAttribute(attr));
   played.forEach((p) => p.cancel()); // they would otherwise colour the first frame of the next move
   line.remove();
   if (running === move) {
     running = null;
-    root.classList.remove('is-going', 'is-held');
+    root.classList.remove('is-going', 'is-held', 'is-opening');
   }
 }
+
+/** A tap, a key or a turn of the wheel during a move means: enough, just open it. */
+const enough = () => root.classList.contains('is-opening') && !root.classList.contains('is-held') && running?.skipTransition();
+['pointerdown', 'keydown', 'wheel', 'touchmove'].forEach((what) => window.addEventListener(what, enough, { passive: true }));
 
 export const canTravel = () => Boolean(document.startViewTransition) && !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 

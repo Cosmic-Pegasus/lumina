@@ -32,7 +32,7 @@ export default function Levels({ subject = 'english', title, about, drawing, bac
             return (
               <li key={l.id} className={l.id === best ? 'is-best' : ''}>
                 <button type="button" disabled={l.unavailable} onClick={(e) => go('in', () => onSelect(l.id), e.currentTarget.querySelector('strong'))}>
-                  <Thread done={Array.from({ length: Math.max(3, l.steps) }, (_, i) => i < l.done)} />
+                  <Thread subject={subject} done={Array.from({ length: Math.max(3, l.steps) }, (_, i) => i < l.done)} />
                   <strong><Words text={l.name} /></strong>
                   <span className="gd-promise">{l.promise}</span>
                   <span className="gd-level-foot">

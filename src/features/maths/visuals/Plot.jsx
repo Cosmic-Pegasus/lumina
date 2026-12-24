@@ -13,7 +13,7 @@ const PI_NAMES = (k) => {
 };
 
 /** Marks along x: multiples of π when the curve lives on them, else round numbers. */
-function ticks([a, b], pi) {
+function ticks([a, b], pi, most = 7) {
   if (pi) {
     const q = Math.PI / 4;
     const step = (b - a) / q > 5 ? 2 : 1;
@@ -22,7 +22,7 @@ function ticks([a, b], pi) {
     return out;
   }
   const span = b - a;
-  const step = [0.5, 1, 2, 5].find((x) => span / x <= 7) || 10;
+  const step = [0.1, 0.2, 0.5, 1, 2, 5, 10, 20, 50, 100].find((x) => span / x <= most) || 10 ** Math.ceil(Math.log10(span / most));
   const out = [];
   for (let v = Math.ceil(a / step) * step; v <= b + 1e-9; v += step) out.push([v, String(Math.round(v * 10) / 10).replace('-', '−')]);
   return out;
@@ -34,7 +34,7 @@ const fmt = (v) => (Math.abs(v) < 0.005 ? '0' : v.toFixed(2)).replace('-', '−'
  * Axes, curves, shaded areas, lines and dots, all in the numbers of the chapter.
  * Each layer carries `p` (how much is drawn, 0–1) and `o` (how visible it is, 0–1).
  */
-export default function Plot({ view, layers, label, small = false, probe = true, children }) {
+export default function Plot({ view, layers, label, small = false, low = false, probe = true, onAt, children }) {
   const box = useRef(null);
   const clip = useId();
   const [w, setW] = useState(0);
@@ -47,7 +47,7 @@ export default function Plot({ view, layers, label, small = false, probe = true,
 
   const [x0, x1] = view.x;
   const [y0, y1] = view.y;
-  const h = view.equal ? Math.round(((w - PAD.l - PAD.r) * (y1 - y0)) / (x1 - x0)) + PAD.t + PAD.b : Math.round(Math.min(small ? 260 : 380, Math.max(small ? 190 : 230, w * 0.54)));
+  const h = low ? Math.round(Math.min(210, Math.max(150, w * 0.32))) : view.equal ? Math.round(((w - PAD.l - PAD.r) * (y1 - y0)) / (x1 - x0)) + PAD.t + PAD.b : Math.round(Math.min(small ? 260 : 380, Math.max(small ? 190 : 230, w * 0.54)));
   const X = (x) => PAD.l + ((x - x0) / (x1 - x0)) * (w - PAD.l - PAD.r);
   const Y = (y) => h - PAD.b - ((y - y0) / (y1 - y0)) * (h - PAD.t - PAD.b);
   const px = (v) => v.toFixed(1);
@@ -64,6 +64,7 @@ export default function Plot({ view, layers, label, small = false, probe = true,
       let gx = x;
       if (move) [gx, y] = move(x, y);
       const clamped = Math.max(y0 - (y1 - y0), Math.min(y1 + (y1 - y0), y));
+      if (prev !== null && (prev >= y1 && clamped <= y0 || prev <= y0 && clamped >= y1)) prev = null; // it ran off one edge and came back at the other
       d += `${prev === null ? 'M' : 'L'}${px(X(gx))} ${px(Y(clamped))}`;
       prev = clamped;
     }
@@ -93,6 +94,7 @@ export default function Plot({ view, layers, label, small = false, probe = true,
     const r = box.current.getBoundingClientRect();
     const x = x0 + ((e.clientX - r.left - PAD.l) / (w - PAD.l - PAD.r)) * (x1 - x0);
     setAt(x >= x0 && x <= x1 ? x : null);
+    onAt?.(Math.min(x1, Math.max(x0, x)), e);
   };
   const reads = at === null || !probe ? [] : curves.map((c) => ({ c, y: at >= c.dom[0] - 1e-6 && at <= c.dom[1] + 1e-6 ? c.f(at) : NaN })).filter((r) => Number.isFinite(r.y) && r.y >= y0 && r.y <= y1);
   const zeroX = x0 <= 0 && x1 >= 0;
@@ -111,7 +113,7 @@ export default function Plot({ view, layers, label, small = false, probe = true,
                 {!(v === 0 && zeroX && y0 < 0) && <text className="mx-tick" x={X(v)} y={h - 8} textAnchor="middle">{name}</text>}
               </g>
             ))}
-            {ticks(view.y).slice(0, 9).map(([v, name]) => (
+            {ticks(view.y, false, low ? 4 : 7).slice(0, 9).map(([v, name]) => (
               <g key={name}>
                 <line className="mx-grid" y1={Y(v)} y2={Y(v)} x1={PAD.l} x2={w - PAD.r} />
                 <text className="mx-tick" x={PAD.l - 8} y={Y(v) + 4} textAnchor="end">{name}</text>
@@ -149,7 +151,7 @@ export default function Plot({ view, layers, label, small = false, probe = true,
           const below = l.below ?? gy < 44;
           return (
             <span key={`${l.label}-${i}`} className={`mx-tag is-${side} ${below ? 'is-below' : ''} tone-${l.tone || 'q'}`} style={{ left: gx, top: gy }}>
-              <T plain>{l.label}</T>
+              <T>{l.label}</T>
             </span>
           );
         })}
@@ -174,7 +176,7 @@ export function Legend({ rows }) {
       {rows.map((r, i) => (
         <li key={i} className={`tone-${r.tone} ${r.on === false ? 'is-off' : ''}`}>
           <i className={r.kind === 'area' ? 'is-area' : r.dash ? 'is-dash' : ''} aria-hidden="true" />
-          <span><T plain>{r.label}</T></span>
+          <span><T>{r.label}</T></span>
         </li>
       ))}
     </ul>

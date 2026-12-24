@@ -4,7 +4,7 @@ import { Label, T, Tex } from '../MathBits';
 import { splitSource } from '../mathText';
 import { StageBar, part, useStages } from './Stages';
 
-const BEHAVE = { keep_positive: 'Keep as it is', flip_sign: 'Put a minus in front' };
+const BEHAVE = { keep_positive: 'Keep as it is', flip_sign: 'Put a minus in front', 'Keep as is': 'Keep as it is', 'Flip sign': 'Put a minus in front', 'All three flip': 'Minus in front of all three', 'First keeps, next two flip': 'Keep the first, minus on the other two', 'First two keep, last flips': 'Keep the first two, minus on the last' };
 const sign = (x) => x.replace(/-/g, '−');
 const name = (label) => String(label).replace(/\s*\(.*?\)\s*$/, '').replace(/^\$|\$$/g, '');
 const tex = (label) => name(label).replace(/^[−-]?(\d+)\/(\d+)$/, '\\tfrac{$1}{$2}').replace('−', '-');
@@ -26,7 +26,7 @@ export default function SignChart({ visual }) {
   return (
     <figure ref={ref} className="mx-fig">
       <div className="mx-tabs" role="group" aria-label="Choose an example">
-        {tracks.map((x, k) => <button key={x.track_id} type="button" aria-pressed={k === i} onClick={() => setI(k)}><T plain>{splitSource(x.title).title.replace(/^(?:Cubic Modulus|Linear Sum) /, '').replace(/^(\$\|x\^3 - x\|) = .*?\$ on/, '$1$ on')}</T></button>)}
+        {tracks.map((x, k) => <button key={x.track_id} type="button" aria-pressed={k === i} onClick={() => setI(k)}><T>{splitSource(x.title).title.replace(/^(?:Cubic Modulus|Linear Sum) /, '').replace(/^(\$\|x\^3 - x\|) = .*?\$ on/, '$1$ on')}</T></button>)}
       </div>
       <div className="mx-signs" style={{ '--n': n }}>
         <div className="mx-signs-line" aria-hidden="true">
@@ -40,7 +40,7 @@ export default function SignChart({ visual }) {
           <tbody>
             {rows.map((r, k) => (
               <tr key={k}>
-                <th scope="row"><T plain>{r.label}</T></th>
+                <th scope="row"><T>{r.label}</T></th>
                 {r.signs.map((g, c) => <td key={c}>{on(k, c) && <motion.span key={`${i}-${k}-${c}`} {...pop} className={g === '+' ? 'is-plus' : 'is-minus'}>{sign(g)}</motion.span>}</td>)}
               </tr>
             ))}

@@ -1,7 +1,7 @@
 import React, { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
-import { LIVE_SUBJECTS, outline } from '../../data/catalogue';
+import { LIVE_SUBJECTS, firstLesson } from '../../data/catalogue';
 import useSiteTheme, { usePageColour } from '../../components/useSiteTheme';
 import SubjectBar from '../../components/SubjectBar';
 import Drawing from '../drawings/Drawing';
@@ -30,7 +30,7 @@ export default function ComingSoon({ subject, id, name, note, lesson }) {
   const [mode] = useSiteTheme();
   const page = useRef(null);
   const live = LIVE_SUBJECTS.find((s) => s.id === subject);
-  const first = outline(subject).flatMap((g) => g.items)[0];
+  const first = firstLesson(subject);
   usePageColour(page, [subject, mode]);
   useEffect(() => {
     document.title = `${name}, coming soon, Lumina`;

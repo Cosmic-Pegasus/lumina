@@ -6,7 +6,6 @@ import { getRecentActivity } from '../utils/resumeActivity';
 import useSiteTheme, { setPageSubject, usePageColour } from '../components/useSiteTheme';
 import { examFor, inDays } from '../components/exams';
 import LineStage from '../components/LineStage';
-import ChapterIndex from '../components/ChapterIndex';
 import SubjectBar from '../components/SubjectBar';
 import TryLine from '../components/TryLine';
 import ExamLine from '../components/ExamLine';
@@ -54,7 +53,7 @@ export default function HomePage() {
     }
   };
 
-  // The bar and the swipe work from anywhere on the page, so bring the chapters into view if they are not
+  // The bar and the swipe work from anywhere on the page, so bring the subject into view if they are not
   const pickFromBar = (id) => {
     pick(id);
     if (window.scrollY > stage.current.offsetTop + 40) window.scrollTo({ top: stage.current.offsetTop - 64 });
@@ -106,14 +105,10 @@ export default function HomePage() {
       </div>
 
       <main className="wr">
-        <section className="ch" aria-labelledby="chapters-title">
-          <div key={subject} className="ch-swap">
-            <div className="ch-head">
-              <h2 id="chapters-title"><Link to={live.to} className="ch-open">{live.name} <ArrowRight size={22} aria-hidden="true" /></Link></h2>
-              {exam && <a href="#dates">Paper on {exam.label}, {inDays(exam.days)}</a>}
-            </div>
-            <ChapterIndex subject={subject} />
-          </div>
+        <section key={subject} className="hm-in" aria-label={live.name}>
+          <Link to={live.to} className="bt">Open <strong>{live.name}</strong> <ArrowRight size={18} aria-hidden="true" /></Link>
+          <p>{live.about}</p>
+          {exam && <a href="#dates">Paper on {exam.label}, {inDays(exam.days)}</a>}
         </section>
         <TryLine start={subject} />
         <ExamLine />

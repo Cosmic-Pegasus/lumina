@@ -32,7 +32,7 @@ function Map({ map, s }) {
   const show = (v) => (Math.abs(v - Math.PI) < 0.01 ? 'π' : (Math.round(v * 100) / 100).toString().replace('-', '−'));
   return (
     <div className={`mx-map ${s ? 'is-on' : ''}`}>
-      <Label><T plain>{map.title.replace(/^Map [A-Z]: /, '').replace(/\((\$t[^)]*\$)\)|\$\(t = (.*)\)\$/, (_, p, q) => (p ? p : `$t = ${q}$`))}</T></Label>
+      <Label><T>{map.heading || map.title.replace(/^Map [A-Z]: /, '').replace(/\((\$t[^)]*\$)\)|\$\(t = (.*)\)\$/, (_, p, q) => (p ? p : `$t = ${q}$`))}</T></Label>
       <svg viewBox={`0 0 ${W} 214`} role="img" aria-label={`${down ? 'The limits swap order' : 'The limits keep their order'}`}>
         <text className="mx-map-n" x="4" y={TOP + 5}>x</text>
         <text className="mx-map-n" x="4" y={LOW + 5}>t</text>
@@ -56,7 +56,7 @@ function Map({ map, s }) {
         <input type="range" min="0" max="1" step="0.01" value={k} onChange={(e) => setK(Number(e.target.value))} aria-valuetext={`x is ${show(x)}, t is ${show(t)}`} />
         <output><Tex>{`t = ${t.toFixed(2)}`}</Tex></output>
       </label>
-      <p className={`mx-map-verdict ${down ? 'is-swap' : ''}`}><T plain>{map.verdict_badges.join('. ')}</T>.</p>
+      <p className={`mx-map-verdict ${down ? 'is-swap' : ''}`}><T>{map.verdict_badges.join('. ')}</T>.</p>
       <span className="ev2-sr-only">{map.domain_nodes.map(note).join(', ')}</span>
     </div>
   );

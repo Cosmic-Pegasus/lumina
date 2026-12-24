@@ -13,6 +13,7 @@ export function turns(latex) {
     const c = latex[i];
     if (c === '\\') {
       const word = /^\\(?:[a-zA-Z]+|.)/.exec(latex.slice(i))[0];
+      if (word === '\\implies' && !depth && !bars) cut(i);
       if (word === '\\quad' && !depth && !bars) { cut(i + word.length); last = ''; }
       else if (!/^\\(?:left|right|[,;! ])$/.test(word)) last = word;
       i += word.length - 1;
@@ -21,7 +22,8 @@ export function turns(latex) {
     if ('{(['.includes(c)) depth += 1;
     else if ('})]'.includes(c)) depth -= 1;
     else if (c === '|') bars = 1 - bars;
-    else if (!depth && !bars && last && (c === '=' || ('+-'.includes(c) && !/^(?:[=+\-(<>]|\\(?:to|cdot|times|int|le|ge|ne|pm|div))$/.test(last) && !/^\+ C\b/.test(latex.slice(i))))) cut(i);
+    else if (c === ';' && !depth && !bars && last) { cut(i + 1); last = ''; continue; }
+    else if (!depth && !bars && last && (c === '=' || ('+-'.includes(c) && !/^(?:[=+\-(<>]|\\(?:to|cdot|times|int|le|ge|ne|pm|div|implies))$/.test(last) && !/^\+ C\b/.test(latex.slice(i))))) cut(i);
     if (c !== ' ') last = c;
   }
   cut(latex.length);

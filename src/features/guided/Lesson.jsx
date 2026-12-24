@@ -71,7 +71,7 @@ function AllSteps({ title, about, level, stages, itemsKey, done, now, minutesLef
 }
 
 /**
- * A lesson in progress. Holds the handwritten line along the top, the step on show, and the list of all steps.
+ * A lesson in progress. Holds the subject's drawn line along the top, the step on show, and the list of all steps.
  * The step itself is passed as children, and draws its own <Bar>.
  */
 export default function Lesson({
@@ -79,7 +79,7 @@ export default function Lesson({
   onSelectIndex, onChangeLevel, onReset, actions = [], stepsOpen, onStepsOpenChange, toast, onToastDone, showPath = true, children,
 }) {
   const items = useMemo(() => stages.flatMap((s) => s[itemsKey]), [stages, itemsKey]);
-  const tall = useMemo(() => {
+  const starts = useMemo(() => {
     let k = 0;
     return stages.map((s) => { const at = k; k += s[itemsKey].length; return at; });
   }, [stages, itemsKey]);
@@ -125,7 +125,7 @@ export default function Lesson({
         actions={actions}
         thread={showPath ? (
           <button type="button" className="gd-line" onClick={() => setOpen(!stepsOpen)} aria-expanded={Boolean(stepsOpen)} aria-label={`All steps. ${doneList.filter(Boolean).length} of ${items.length} done`}>
-            <Thread done={doneList} now={now} part={part} tall={tall} />
+            <Thread subject={subject} done={doneList} now={now} part={part} starts={starts} />
           </button>
         ) : null}
       >

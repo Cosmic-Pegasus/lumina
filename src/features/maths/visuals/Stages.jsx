@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useRef, useState } from 'react';
+import React, { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react';
 import { useReducedMotion } from 'framer-motion';
 import { ArrowRight, RotateCcw } from 'lucide-react';
 import { T } from '../MathBits';
@@ -10,6 +10,9 @@ export const part = (s, a, b) => {
 };
 export const lerp = (a, b, k) => a + (b - a) * k;
 
+/** On a guided page the main button moves the picture on, and the captions are written beside it: { stage }. `ms` slows every stage to a breath of that length. */
+export const Driven = createContext(null);
+
 /**
  * One number runs every picture: `s` goes 0 → 1 while the first caption plays, 1 → 2 for the second, and so on.
  * A picture is a pure function of s, so it can be stepped, replayed or shown finished.
@@ -20,8 +23,13 @@ export function useStages(count, ms = 1300) {
   const now = useRef(0);
   const [s, setS] = useState(0);
   const [stage, setStage] = useState(-1);
+  const { stage: driven, ms: slow } = useContext(Driven) || {};
+  const long = slow || ms;
+
+  useEffect(() => { if (driven !== undefined) setStage(driven); }, [driven]);
 
   useEffect(() => {
+    if (driven !== undefined) return undefined;
     const io = new IntersectionObserver(([e]) => {
       if (e.isIntersecting) {
         setStage((x) => Math.max(x, 0));
@@ -30,6 +38,7 @@ export function useStages(count, ms = 1300) {
     }, { threshold: 0.35 });
     io.observe(ref.current);
     return () => io.disconnect();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   useEffect(() => {
@@ -45,14 +54,14 @@ export function useStages(count, ms = 1300) {
     let start;
     const tick = (t) => {
       start ??= t;
-      const k = Math.min(1, (t - start) / (ms * (to - from)));
+      const k = Math.min(1, (t - start) / (long * (to - from)));
       now.current = from + (to - from) * k;
       setS(now.current);
       if (k < 1) raf = requestAnimationFrame(tick);
     };
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
-  }, [stage, reduce, ms]);
+  }, [stage, reduce, long]);
 
   const go = useCallback((n) => {
     if (n === 0) now.current = 0;
@@ -65,10 +74,11 @@ export function useStages(count, ms = 1300) {
 export function StageBar({ captions, stage, go }) {
   const n = captions.length;
   const last = stage >= n - 1;
+  const driven = useContext(Driven);
   return (
-    <div className="mx-stage">
+    <div className={`mx-stage ${driven ? `is-driven ${driven.stage < n - 1 ? 'is-going' : ''}` : ''}`}>
       <div className="mx-stage-says" aria-live="polite">
-        {captions.map((c, i) => <p key={i} className={i === stage ? 'is-on' : ''} aria-hidden={i !== stage}><T plain={i !== stage}>{c}</T></p>)}
+        {captions.map((c, i) => <p key={i} className={i === stage ? 'is-on' : ''} aria-hidden={i !== stage}><T>{c}</T></p>)}
       </div>
       {n > 1 && (
         <div className="mx-stage-go">

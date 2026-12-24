@@ -17,7 +17,7 @@ export function Breath({ kind, k = 1, from = 'normal' }) {
 
 export const Ills = ({ codes, on }) => (
   <ul className="yg-ills" aria-label="Listed for">
-    {Object.entries(ILLS).map(([c, name]) => <li key={c} className={`${codes.includes(c) ? 'is-yes' : ''} ${on === c ? 'is-now' : ''}`}>{name}<span className="ev2-sr-only">{codes.includes(c) ? ', yes' : ', no'}</span></li>)}
+    {Object.entries(ILLS).map(([c, name]) => <li key={c} className={`${codes.includes(c) ? 'is-yes' : ''} ${on === c ? 'is-now' : ''}`}>{name}<span className="sr-only">{codes.includes(c) ? ', yes' : ', no'}</span></li>)}
   </ul>
 );
 
@@ -128,7 +128,7 @@ export const Names = () => (
 
 /* ── The stick figure for the answer sheet ────────────────────────────── */
 
-const SKETCH = {
+export const SKETCH = {
   bhujangasana: ['Floor line first. Then a flat line for the legs.', 'Curve the body up from the navel, not from the hips.', 'Add the head, looking up.', 'Drop the arms straight to the floor beside the chest.', 'Two labels and the name underneath. That is the mark.'],
   tadasana: ['Floor line first. Then two straight legs, standing on the toes.', 'One straight line for the spine.', 'Add the head.', 'Take both arms up until the palms meet.', 'Two labels and the name underneath. That is the mark.'],
   ushtrasana: ['Floor line first. Then the shins flat and the thighs straight up.', 'Curve the body backward from the hips.', 'Add the head, dropped back.', 'Bring the arms down to the heels.', 'Two labels and the name underneath. That is the mark.'],
@@ -139,7 +139,7 @@ const LABELS = {
   ushtrasana: [['knN', 'thighs vertical', 104, -50], ['haN', 'palms on heels', -96, -40]],
 };
 
-function SketchPlayer({ id }) {
+export function SketchPlayer({ id }) {
   const pose = POSES[id];
   const { ref, s, stage, go } = useStages(5, 1100);
   const z = pose.z * 0.88;

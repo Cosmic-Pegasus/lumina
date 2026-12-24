@@ -1,11 +1,11 @@
-/* The yoga figure: orange top and blue legs, so a folded limb is never mistaken for another one. */
-.pe .ev2-root {
-  --yg-skin: #e3ab7f; --yg-skin-far: #a87a58; --yg-hair: #6d4334; --yg-line: #3a1f14;
-  --yg-top: #ff8152; --yg-top-far: #b8593a; --yg-leg: #6db7e2; --yg-leg-far: #41799a; --yg-mat: #2f5a51;
+/* The yoga figure: yellow top and blue legs, so a folded limb is never mistaken for another one. */
+.gd[data-subject='physical-education'] {
+  --yg-skin: #eeb48a; --yg-skin-far: #b27e5b; --yg-hair: #1c0803; --yg-line: #3a1f14;
+  --yg-top: #ffd566; --yg-top-far: #c1953a; --yg-leg: #7cc4f2; --yg-leg-far: #4a87b0; --yg-mat: #a4502c;
 }
-.pe .ev2-root.is-paper {
-  --yg-skin: #d79a6c; --yg-skin-far: #a5714b; --yg-hair: #4a2c21; --yg-line: #2c150c;
-  --yg-top: #d9542a; --yg-top-far: #a03c1c; --yg-leg: #2f7fb8; --yg-leg-far: #1f587f; --yg-mat: #bcd3ca;
+.gd[data-subject='physical-education'].is-paper {
+  --yg-skin: #c98455; --yg-skin-far: #985b35; --yg-hair: #3a190d; --yg-line: #2c150c;
+  --yg-top: #b53a0d; --yg-top-far: #82270a; --yg-leg: #1f6ba8; --yg-leg-far: #164a75; --yg-mat: #e08c68;
 }
 .yg-body path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
 .yg-body .yg-trunk { stroke: var(--yg-top); stroke-width: 27; }
@@ -31,8 +31,16 @@
 
 /* ── A pose in motion ─────────────────────────────────────────────────── */
 
-.yg-stage { position: relative; }
-.pe .yg-scene:not(:has(.pe-court)), .pe .yg-sketch { max-height: max(270px, 42vh); }
+.yg-stage { position: relative; isolation: isolate; }
+/* the sun behind the figure breathes with it: it swells on the way in and sinks on the way out */
+.yg-stage::before { content: ''; position: absolute; z-index: -1; left: 50%; top: 50%; height: 78%; aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; background: var(--sun); transition: transform var(--breath, 2600ms) cubic-bezier(0.4, 0, 0.4, 1); }
+/* Kapalbhati shows two things side by side, so no sun stands between them */
+.yg-stage:has(.yg-torso)::before { display: none; }
+/* a face up close fills its own sun */
+.yg-stage:has(.yg-bust)::before { height: 90%; }
+.yg-stage:has(.yg-breath.is-in)::before, .yg-stage:has(.yg-breath.is-hold)::before { transform: scale(1.16); }
+.yg-stage:has(.yg-breath.is-out)::before { transform: scale(0.84); }
+.pe .yg-scene:not(:has(.pe-court)), .pe .yg-sketch { max-height: max(270px, 56vh); }
 .yg-scene text, .yg-sketch text { fill: var(--ink); font: 600 15px var(--font-display); letter-spacing: 0; }
 .yg-breath { position: absolute; left: 14px; top: 12px; z-index: 1; margin: 0; display: flex; align-items: center; gap: 9px; font-size: 14.5px; font-weight: 600; color: var(--muted); }
 .yg-breath span { width: 30px; height: 30px; border-radius: 50%; display: grid; box-shadow: inset 0 0 0 1.5px var(--border); }
@@ -62,12 +70,13 @@
 .yg-picks button[aria-pressed='true'] { border-color: var(--accent); background: var(--accent-soft); color: var(--ink); }
 .yg-name { margin: 6px 0 -4px; color: var(--muted); font-size: 16px; }
 .yg-name b { margin-right: 8px; color: var(--ink); font: 600 22px/1.1 var(--font-display); }
+p + .yg-ills { margin-top: 14px; }
 .yg-facts { margin: 0; display: grid; gap: 12px 32px; }
 .yg-facts dt { margin-bottom: 4px; color: var(--faint); font-size: 14px; }
 .yg-facts dd { margin: 0; font-size: 16px; line-height: 1.55; }
 
 .yg-twins { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 12px; }
-.yg-twins figure { margin: 0; padding: 14px; border-radius: 14px; background: var(--panel); }
+.yg-twins figure { margin: 0; }
 .yg-twins .yg-still { max-width: 250px; margin-inline: auto; }
 .yg-twins figcaption { margin-top: 10px; display: grid; gap: 6px; }
 .yg-twins b { font: 600 16.5px/1.1 var(--font-display); overflow-wrap: anywhere; }
@@ -76,7 +85,7 @@
 /* ── Ten words ─── */
 
 .yg-words { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px; }
-.yg-words li { padding: 12px 10px; border-radius: 12px; background: var(--panel); display: grid; align-content: end; gap: 8px; text-align: center; }
+.yg-words li { display: grid; align-content: end; gap: 8px; text-align: center; }
 .yg-words .yg-still { max-width: 124px; margin-inline: auto; }
 .yg-words p { margin: 0; color: var(--muted); font-size: 15px; } .yg-words b { display: block; color: var(--ink); font: 700 18px/1.2 var(--font-display); }
 
@@ -154,11 +163,18 @@
   .yg-says { grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 28px; }
   .yg-facts { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
 }
+@media (min-width: 961px) {
+  .gd-step.is-across .yg-six { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .yg-words { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 26px 20px; }
+  .yg-words .yg-still { max-width: 170px; }
+  .pe .yg-scene.yg-lens { max-height: 42vh; }
+}
 @media (max-width: 719px) {
   .yg-picks { grid-template-columns: repeat(min(var(--n), 3), minmax(0, 1fr)); }
   .yg-picks:has(button:nth-child(4)) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .yg-breath { position: static; margin: 0 0 10px; }
   .yg-scene text, .yg-sketch text { font-size: 16.5px; }
-  .yg-twins { gap: 8px; } .yg-twins figure { padding: 10px 8px; }
+  .yg-twins { gap: 8px; }
 }
-.yg-quiz { max-width: 330px; padding: 14px; border-radius: 14px; background: var(--panel); }
+
+@media (prefers-reduced-motion: reduce) { .yg-stage::before { transition: none; } }
