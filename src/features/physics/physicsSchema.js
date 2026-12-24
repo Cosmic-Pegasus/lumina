@@ -85,17 +85,6 @@ export function visualIds(item) {
   return [...new Set(out.filter(Boolean))];
 }
 
-/** Turn "WRONG: …" / "RIGHT: …" lines into tagged parts. */
-export function splitWrongRight(lines) {
-  return (Array.isArray(lines) ? lines : [lines]).filter(Boolean).map((raw) => {
-    const s = String(raw);
-    const m = /^\s*(WRONG|RIGHT|CORRECT|INCORRECT)\s*[:\-–]\s*/i.exec(s);
-    if (!m) return { tone: null, text: s };
-    const tag = m[1].toUpperCase();
-    return { tone: tag === 'RIGHT' || tag === 'CORRECT' ? 'right' : 'wrong', text: s.slice(m[0].length) };
-  });
-}
-
 /* ── Step-wise figures in derivations ─────────────────────────────────── */
 
 export function diagramMaxStep(id) {

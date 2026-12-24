@@ -16,7 +16,7 @@ export const PHYSICS_TIER_COPY = {
     promise: 'Must-know definitions, the core formulas, five derivations and the key graphs. Enough for a safe pass.',
   },
   moderate: {
-    name: 'Board-Ready',
+    name: 'Board-ready',
     promise: 'Pick the right formula every time, write “give reason” answers and solve 4-mark case studies.',
   },
   topper: {
@@ -220,7 +220,7 @@ function stepsForLevel(data, lvl) {
         id: 'L1-strip',
         kind: 'strip',
         friendlyTitle: 'Units and constants',
-        shortTitle: 'Units & constants',
+        shortTitle: 'Units and constants',
         subtitle: 'A quick check before any formula. Most lost marks start with a wrong unit.',
         payload: { strip: l1.unit_math_survival_strip },
       });
@@ -250,8 +250,8 @@ function stepsForLevel(data, lvl) {
     concepts(l1.concepts, 'Core ideas');
     formulaSets(l1.survival_formula_card, 'Formulas');
     derivations(l1.derivations, 'Derivations');
-    graphs(l1.graphs, 'Graphs & diagrams');
-    diagramSets(l1.diagram_refs, 'Graphs & diagrams');
+    graphs(l1.graphs, 'Graphs and diagrams');
+    diagramSets(l1.diagram_refs, 'Graphs and diagrams');
     examples(l1.worked_examples, 'Worked examples');
   }
 
@@ -280,8 +280,8 @@ function stepsForLevel(data, lvl) {
       })
     );
     derivations(l2.derivations, 'Derivations');
-    graphs(l2.graphs, 'Graphs & diagrams');
-    diagramSets(l2.diagram_refs, 'Graphs & diagrams');
+    graphs(l2.graphs, 'Graphs and diagrams');
+    diagramSets(l2.diagram_refs, 'Graphs and diagrams');
     (l2.case_study_blueprints || []).forEach((cs, i) =>
       add('Case studies', {
         id: `L2-case-${cs.id || i}`,
@@ -339,8 +339,8 @@ function stepsForLevel(data, lvl) {
     );
     formulaSets(l3.formula_cards, 'Topper formulas');
     derivations(l3.derivations, 'Topper derivations');
-    graphs(l3.graphs, 'Graphs & diagrams');
-    diagramSets(l3.diagram_refs, 'Graphs & diagrams');
+    graphs(l3.graphs, 'Graphs and diagrams');
+    diagramSets(l3.diagram_refs, 'Graphs and diagrams');
     examples(l3.worked_examples, 'Topper numericals');
 
     const qr = data.qr;

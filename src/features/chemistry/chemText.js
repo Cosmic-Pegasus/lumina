@@ -246,6 +246,7 @@ function mixedSegments(latex) {
       after = `)${after}`;
       m = trimSpace(m.slice(0, -1));
     }
+    if (stop && m.endsWith(stop[1])) m = trimSpace(m.slice(0, -1));
     if (before) out.push({ type: 'text', value: before });
     // "(ethanol) + KCl": a sign beside words keeps its breathing space
     if (m) out.push({ type: 'math', value: m.replace(/^(?=[+=<>])/, '{}').replace(/([+=<>])$/, '$1{}') });

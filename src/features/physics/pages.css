@@ -1,0 +1,153 @@
+/* Physics lessons on the guided page (.gd). Colours come from .sk[data-subject='physics']; a picture is drawn
+   straight on the page, and the four colours inside it mean the same thing everywhere:
+   amber = field, green = force, rose = positive, blue = negative. */
+.gd[data-subject='physics'] {
+  --lumina-svg-bg: var(--g);
+  --lumina-svg-ink: var(--ink);
+  --lumina-svg-muted: var(--soft);
+  --lumina-svg-guide: var(--soft);
+  --lumina-svg-border: color-mix(in srgb, var(--ink) 26%, var(--g));
+  --lumina-svg-metal: color-mix(in srgb, var(--ink) 14%, var(--g));
+  --lumina-svg-force: var(--line);
+  --lumina-svg-field: #f5c264;
+  --lumina-svg-gauss: #f5c264;
+  --lumina-svg-pos: #ff9f9a;
+  --lumina-svg-neg: #8cc8ff;
+  --accent: var(--line);
+  --muted: var(--soft);
+  --faint: var(--soft);
+  --surface: var(--lift);
+  --raised: var(--lift);
+  --border: var(--rule);
+  --ground: var(--g);
+  --font-sans: 'Archivo', sans-serif;
+  --font-mono: 'Archivo', sans-serif;
+}
+.gd[data-subject='physics'].is-paper {
+  --lumina-svg-field: #8a5000;
+  --lumina-svg-gauss: #8a5000;
+  --lumina-svg-pos: #b3283a;
+  --lumina-svg-neg: #1b5c9e;
+}
+.gd [style*='#d9777f'], .gd [style*='rgb(217, 119, 127)'] { color: var(--lumina-svg-pos) !important; }
+.gd [style*='#6b9ec9'], .gd [style*='rgb(107, 158, 201)'] { color: var(--lumina-svg-neg) !important; }
+.gd [style*='#d6a65c'], .gd [style*='rgb(214, 166, 92)'] { color: var(--lumina-svg-field) !important; }
+.gd [style*='#5ec293'], .gd [style*='rgb(94, 194, 147)'] { color: var(--lumina-svg-force) !important; }
+
+/* ── Words with maths in them ── */
+/* a formula moves to the next line whole, and only breaks when it is wider than the line */
+.ph-im { display: inline-block; max-width: 100%; white-space: normal; }
+.ph-im .katex { font-size: 1.04em !important; }
+.ph-glue { white-space: nowrap; }
+.ph-prose + .ph-prose, .ph-prose-p + *, .ph-eqgroup + * { margin-top: 0.7em; }
+.ph-prose-blocks { min-width: 0; }
+.ph-eqgroup { display: grid; gap: 10px; margin-top: 0.7em; }
+.ph-eqline { min-width: 0; overflow: hidden; padding: 4px 0; }
+
+/* ── Lines of working ── */
+.px-ln { display: block; min-width: 0; max-width: 100%; overflow: hidden; padding: 4px 0; font-size: 21px; line-height: 1.35; }
+.px-ln.is-big { font-size: clamp(25px, 2.2vw, 31px); }
+.px-ln .katex-display { margin: 0 !important; padding: 0; text-align: left; overflow: visible; }
+.px-ln .katex-display > .katex { text-align: left; }
+.px-turn { display: inline-block; white-space: nowrap; padding: 3px 0; vertical-align: middle; }
+.px-turn.is-gap { margin-right: 1.1em; }
+.px-turn.is-near { margin-right: 0.4em; }
+.px-say { font-size: 19px; line-height: 1.5; }
+.px-say.is-tail { color: var(--soft); font-size: 17px; }
+.px-cases .px-say { font-size: 17px; line-height: 1.4; }
+.gd-choices .katex { font-size: 1.25em; }
+.px-head { margin-bottom: 18px; font-size: 25px; line-height: 1.15; }
+
+/* The box is ruled one side after another */
+.px-cases { margin-top: 14px; }
+.px-cases:first-child { margin-top: 0; }
+.px-cases > div { display: grid; grid-template-columns: minmax(0, 0.7fr) minmax(0, 1fr); gap: 20px; align-items: center; min-height: 54px; padding: 7px 0; box-shadow: inset 0 -1px var(--rule); }
+.px-cases > div:last-child { box-shadow: none; }
+.px-cases .px-ln { font-size: 18.5px; }
+.px-cases dt { color: var(--soft); }
+.gd-pairs .px-ln { padding-top: 0; font-size: 19px; }
+.px-form { margin-top: 12px; }
+.px-form .gd-small { margin: 0; }
+.gd-help .gd-ask { font-size: 20px; line-height: 1.45; }
+.px-slip > div { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 16px; align-items: center; padding: 6px 0; }
+.px-slip > div:first-child { color: var(--soft); }
+.px-slip > div:last-child svg { color: var(--line); }
+.px-traps li + li, .px-recall li + li { margin-top: 34px; }
+.px-traps h3, .px-recall h3 { margin-bottom: 10px; font-size: 20px; color: var(--ink); }
+.px-recall .gd-cover, .gd-sums .gd-cover { min-height: 76px; padding: 14px 24px; font-size: 16.5px; }
+.gd-numbered .ph-prose { font-family: var(--serif); font-size: 18.5px; line-height: 1.6; }
+
+/* ── The picture ── */
+.pl { width: 100%; margin: 0; }
+.pl > svg { display: block; width: 100%; height: auto; font-family: 'Archivo', sans-serif; user-select: none; }
+.pl-under { display: grid; gap: 8px; padding-top: 10px; }
+.pl-ctl { display: grid; gap: 8px; }
+.pl-read { display: grid; }
+.pl-read > span { display: block; min-width: 0; overflow: hidden; white-space: nowrap; padding: 3px 0; font-size: 17px; }
+.pl figcaption { min-height: 3em; font-size: 16px; line-height: 1.5; color: var(--soft); }
+.pl-slider { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 14px; font-size: 16px; }
+.pl-slider label, .pl-pick > span { color: var(--soft); }
+.pl-slider output { font-weight: 640; font-variant-numeric: tabular-nums; }
+.pl-slider input { grid-column: 1 / -1; -webkit-appearance: none; appearance: none; width: 100%; height: 44px; margin: -6px 0 -8px; background: none; cursor: grab; touch-action: pan-y; }
+.pl-slider input:active { cursor: grabbing; }
+.pl-slider input::-webkit-slider-runnable-track { height: 2.6px; border-radius: 2px; background: linear-gradient(var(--line), var(--line)) 0 / var(--at) 100% no-repeat color-mix(in srgb, var(--ink) 26%, var(--g)); }
+.pl-slider input::-moz-range-track { height: 2.6px; border-radius: 2px; background: color-mix(in srgb, var(--ink) 26%, var(--g)); }
+.pl-slider input::-moz-range-progress { height: 2.6px; border-radius: 2px; background: var(--line); }
+.pl-slider input::-webkit-slider-thumb { -webkit-appearance: none; width: 24px; height: 24px; margin-top: -10.7px; border: 0; border-radius: 50%; background: var(--line); transition: transform 160ms ease; }
+.pl-slider input::-moz-range-thumb { width: 24px; height: 24px; border: 0; border-radius: 50%; background: var(--line); }
+.pl-slider input:active::-webkit-slider-thumb { transform: scale(1.2); }
+.pl-pick { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 18px; font-size: 16px; }
+.pl-pick > div { display: flex; flex-wrap: wrap; gap: 0 20px; }
+.pl-pick button { position: relative; min-width: 28px; min-height: 44px; text-align: center; color: var(--soft); transition: color 160ms ease; }
+.pl-pick button::after { content: ''; position: absolute; left: 0; right: 0; bottom: 7px; height: 2.6px; background: var(--line); transform: scaleX(0); transform-origin: left; transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1); }
+.pl-pick button:hover { color: var(--ink); }
+.pl-pick button[aria-pressed='true'] { color: var(--ink); font-weight: 640; }
+.pl-pick button[aria-pressed='true']::after { transform: none; }
+.pl-btn { justify-self: start; min-height: 44px; font-weight: 600; text-decoration: underline; text-decoration-color: var(--line); text-decoration-thickness: 2px; text-underline-offset: 6px; }
+.pl-move { transition: transform 620ms cubic-bezier(0.22, 1, 0.36, 1); }
+.pl-move.is-slow { transition-duration: 900ms; }
+.pl-tint { transition: fill 700ms ease, stroke 700ms ease, fill-opacity 700ms ease; }
+.pl-in { animation: gd-show 500ms ease both; }
+.gd .lumina-physics-svg { max-width: none; border: 0; border-radius: 0; }
+.gd .pd-caption, .gd .pd-notes { padding: 10px 0 0; border: 0; font-size: 16px; line-height: 1.5; color: var(--soft); }
+.gd .pd-next { border: 0; }
+.gd .pv2-graph-wrap { padding: 0; border: 0; border-radius: 0; background: none; }
+.gd .pv2-graph-meta { margin-top: 6px; padding-top: 0; border: 0; }
+.gd .pv2-graph-legend { gap: 2px 24px; }
+.gd .pv2-legend-chip { padding: 0; border: 0; background: none; font-size: 15px; }
+
+@media (min-width: 820px) {
+  .gd-head .gd-fig :is(.pl > svg, .pd-figure > svg:only-of-type, .pv2-graph-svg) { max-height: max(170px, calc(100vh - 570px)); }
+  .gd-head .gd-fig .pd-figure > svg:only-of-type, .gd-head .gd-fig .pv2-graph-svg { max-height: max(230px, calc(100vh - 430px)); }
+  .gd-head .pd-figure:has(> .pd-next) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 16px; align-items: end; }
+  .gd-head .pd-figure:has(> .pd-next) > :not(svg) { grid-column: 1 / -1; }
+
+  /* inside the picture: nothing else is on show */
+  .is-inside .pl { display: grid; grid-template-columns: minmax(0, 2.1fr) minmax(280px, 1fr); gap: 56px; align-items: center; }
+  .is-inside .pl-under { gap: 22px; padding: 0; }
+  .is-inside .pl figcaption { font-size: 19px; }
+  .is-inside .pl-read > span { font-size: 19px; }
+  .gd-stage .is-inside .gd-fig :is(.pl > svg, .pd-figure > svg, .pv2-graph-svg) { max-height: calc(100vh - 210px); }
+}
+@media (min-width: 820px) and (max-width: 1100px) {
+  .is-inside .pl { gap: 32px; }
+}
+
+/* ── The formula sheet ── */
+.gd-sums .px-ln { font-size: 23px; }
+
+@media (max-width: 819px) {
+  .px-ln { font-size: 19px; }
+  .px-ln.is-big { font-size: 23px; }
+  /* the figure stays in sight while the lines are written, when the screen is tall enough */
+}
+@media (max-width: 819px) and (min-height: 740px) {
+  .gd-fig:has(+ .gd-work) .pd-notes { display: none; }
+}
+
+/* ── Practice ── */
+.gd-parts .gd-pips { margin-bottom: 26px; }
+.px-score { margin-top: 22px; font-size: 19px; color: var(--soft); }
+.px-score b { font-size: 27px; color: var(--ink); }
+.px-claims { margin-bottom: 22px; }
+.gd-cover.px-gap { min-height: 60px; margin-top: 8px; padding: 10px 22px; font-size: 16px; }

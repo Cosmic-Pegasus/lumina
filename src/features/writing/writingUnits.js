@@ -73,6 +73,10 @@ export function countWords(text = '') {
   return cleaned.split(/\s+/).filter(Boolean).length;
 }
 
+/** "Q3" and "~50 words", said in words. */
+export const slotName = (slot) => String(slot || 'Writing').replace(/^Q\s*(\d+)/, 'Question $1');
+export const aboutWords = (limit) => String(limit || '').replace(/^~\s*/, 'about ').replace(/(\d)\s*[-–]\s*(\d)/, '$1 to $2');
+
 export function parseWordTarget(wordLimitStr = '~50 words') {
   const rangeMatch = String(wordLimitStr).match(/(\d+)\s*[-–to]+\s*(\d+)/i);
   if (rangeMatch) {
@@ -93,12 +97,6 @@ export function getTierGoal(data, tierId) {
   if (tierId === 'weak') return data.level_1_weak?.goal || '';
   if (tierId === 'moderate') return data.level_2_moderate?.goal || '';
   return data.level_3_topper?.goal || '';
-}
-
-export function getUnlockedLevelNum(progress, selectedTier) {
-  const tierLevel = WRITING_TIER_PROFILES[selectedTier]?.levelNum || 1;
-  const highest = progress?.unlockedLevel || 1;
-  return Math.max(tierLevel, highest);
 }
 
 /**

@@ -312,7 +312,7 @@ E = \\frac{\\sigma}{2\\epsilon_0}
 
 **Electric Charges and Fields (`src/content/physics/electric-charges/`) is the finished template. Copy how it does things.**
 
-The older fields (definitions, full explanations, board answers) stay, word for word. On top of them, every item gets a `show_first` object. The app builds the page from `show_first` and keeps the long text one tap away. An item without `show_first` falls back to the old wordy page, so do not skip any.
+The older fields (definitions, full explanations, board answers) stay, word for word. On top of them, every item gets a `show_first` object. The app builds the page from `show_first` and keeps the long text one tap away. An item without `show_first` still opens, but it shows only its older fields, with no question to try first, so do not skip any.
 
 ### The rules
 

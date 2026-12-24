@@ -8,19 +8,19 @@ const STEP_COPY = {
     stage: 'Know the format',
     title: 'What this question asks',
     short: 'What it asks',
-    sub: 'How the marks are split, in one calm glance.',
+    sub: 'What it is, and where the marks are.',
   },
   'l1-blueprint': {
     stage: 'Know the format',
     title: 'The format, part by part',
     short: 'Format blueprint',
-    sub: 'Tap any part of the sheet to see exactly where it goes and why.',
+    sub: 'What goes where on the page, from top to bottom.',
   },
   'l1-templates': {
     stage: 'Write it right',
     title: 'Ready-to-use templates',
     short: 'Ready templates',
-    sub: 'Fill in the blanks and you already have a full-format answer.',
+    sub: 'Fill in the blanks and the format is already right.',
   },
   'l1-rules': {
     stage: 'Write it right',
@@ -48,7 +48,7 @@ const STEP_COPY = {
   },
   'l2-traps': {
     stage: 'Where marks are lost',
-    title: 'Traps to avoid',
+    title: 'Mistakes to avoid',
     short: 'Traps & check',
     sub: 'What not to write, and what to write instead.',
   },
@@ -62,19 +62,19 @@ const STEP_COPY = {
     stage: 'Topper writing',
     title: 'Upgrade your lines',
     short: 'Line upgrades',
-    sub: 'Try saying it better yourself, then tap to see the board phrasing.',
+    sub: 'Say it better in your head first, then look.',
   },
   'l3-hints': {
     stage: 'Exam-day ready',
     title: "Use the question's clues",
     short: 'Prompt clues',
-    sub: 'Every clue in the question is a content mark waiting for you.',
+    sub: 'Every clue in the question is a mark for content.',
   },
   'rev-recap': {
     stage: 'Exam-day ready',
     title: 'Last look before the exam',
     short: 'Final recap',
-    sub: 'The order, three reminders and a final check. That is all you need.',
+    sub: 'The order, three reminders and a final check.',
   },
 };
 

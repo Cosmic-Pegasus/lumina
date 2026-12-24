@@ -33,6 +33,13 @@ const PHYSICS_PRACTICE_PROFILES = {
   },
 };
 
+/** The files name graphs and figures by id. The student sees the picture itself, so the ids come out of the text. */
+const withoutIds = (x) => {
+  if (typeof x === 'string') return x.replace(/\s*\(`PHY\d+-[^`]*`\)/g, '').replace(/`PHY\d+-[^`]*GRF[^`]*`/g, 'the graph').replace(/`PHY\d+-[^`]*`/g, 'the figure');
+  if (Array.isArray(x)) return x.map(withoutIds);
+  return x && typeof x === 'object' ? Object.fromEntries(Object.entries(x).map(([k, v]) => [k, withoutIds(v)])) : x;
+};
+
 function isPhysicsPractice(content) {
   return (
     Array.isArray(content) &&
@@ -51,7 +58,7 @@ export function normalizePhysicsPractice(rawContent, chapterId = 'electric-charg
   let l2 = { tier_goal: '', items: [] };
   let l3 = { tier_goal: '', items: [] };
 
-  for (const batch of rawContent) {
+  for (const batch of withoutIds(rawContent)) {
     if (batch?.meta?.chapter_title) meta = { ...meta, ...batch.meta };
     if (batch?.level_1_weak?.items) l1 = batch.level_1_weak;
     if (batch?.level_2_moderate?.items) l2 = batch.level_2_moderate;

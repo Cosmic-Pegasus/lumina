@@ -4,7 +4,7 @@ const { sin, PI, min, max } = Math;
 const ease = (u) => (u < 0.5 ? 4 * u ** 3 : 1 - (2 - 2 * u) ** 3 / 2);
 
 const flat = (x0, x1, y) => Array.from({ length: N }, (_, i) => [x0 + ((x1 - x0) * i) / (N - 1), y]);
-const seen = (r) => r.width > 0 && r.bottom > 40 && r.top < window.innerHeight - 40;
+const seen = (r) => r.width > 0 && r.bottom > 24 && r.top < window.innerHeight - 40;
 
 /** The line on the page now, in screen points, or null when the page has none in view. */
 export function lineOnPage() {
@@ -17,6 +17,17 @@ export function lineOnPage() {
       const k = min(n.length / 2 - 1, i) * 2;
       return [box.left + n[k], box.top + n[k + 1]];
     });
+  }
+  const threads = [...document.querySelectorAll('.gd-thread-all')].filter((t) => seen(t.ownerSVGElement.getBoundingClientRect()));
+  if (threads.length) {
+    // a lesson's handwriting: the three levels of a chapter lie side by side and count as one line
+    const top = (t) => t.ownerSVGElement.getBoundingClientRect().top;
+    const all = threads.filter((t) => Math.abs(top(t) - top(threads[0])) < 2).flatMap((t) => {
+      const box = t.ownerSVGElement.getBoundingClientRect();
+      const n = t.getAttribute('d')?.match(/-?[\d.]+/g)?.map(Number) || [];
+      return Array.from({ length: Math.floor(n.length / 2) }, (_, i) => [box.left + n[i * 2], box.top + n[i * 2 + 1]]);
+    });
+    if (all.length > 1) return Object.assign(Array.from({ length: N }, (_, i) => all[Math.round((i / (N - 1)) * (all.length - 1))]), { faint: true });
   }
   const pen = document.querySelector('.cs-in')?.getBoundingClientRect();
   return pen && pen.top < window.innerHeight ? flat(-6, window.innerWidth + 6, (pen.top + pen.bottom) / 2) : null;
@@ -37,6 +48,7 @@ export function layLine(points, colour) {
   const draw = (pts) => path.setAttribute('d', `M${pts.map(([x, y]) => `${x.toFixed(1)} ${y.toFixed(1)}`).join('L')}`);
   path.style.stroke = colour;
   if (points) draw(points);
+  if (points?.faint) path.style.opacity = 0.2;
 
   return {
     /** Bends the line into its next shape. The front of it leads and a wave runs down the rest. */
@@ -52,7 +64,7 @@ export function layLine(points, colour) {
           return [from[i][0] + (x - from[i][0]) * e, from[i][1] + (y - from[i][1]) * e + swell * lift * sin(u * 15 - t * 11)];
         }));
         path.style.stroke = `color-mix(in srgb, ${colours[1]} ${(ease(t) * 100).toFixed(1)}%, ${colours[0]})`;
-        if (settles) path.style.opacity = min(1, (1 - t) * 4);
+        path.style.opacity = min(settles ? (1 - t) * 4 : 1, from.faint ? 0.2 + t * 6 : 1, 1);
         if (t < 1) raf = requestAnimationFrame(step);
       };
       raf = requestAnimationFrame(step);

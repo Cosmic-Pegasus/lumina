@@ -1,345 +1,176 @@
-import React, { useState, useEffect, useMemo, useRef, useCallback } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { PenTool, Sun, Moon } from 'lucide-react';
+import { PenLine, Sigma } from 'lucide-react';
 import { recordLastActivity } from '../../utils/resumeActivity';
 import { hasContent } from '../../utils/content';
-import { stripLevelPrefix, formatMinutes, pickCheer } from '../lesson/path';
-import LessonShell from '../lesson/LessonShell';
-import LevelPicker from '../lesson/LevelPicker';
-import PhysicsStepView from './PhysicsStepView';
+import { formatMinutes, pickCheer } from '../lesson/path';
+import Lesson, { Bar, go } from '../guided/Lesson';
+import Levels from '../guided/Levels';
+import Frame from '../guided/Frame';
+import FormulaSheet, { formulasIn } from './FormulaSheet';
+import PhysicsStep from './PhysicsStep';
+import { nameOfPage } from './pages';
 import {
-  PHYSICS_TIER_ORDER,
-  PHYSICS_TIER_COPY,
-  normalizePhysicsCalm,
-  buildPhysicsPath,
-  availableLevels,
-  stepsOfLevel,
-  minutesLeftIn,
-  loadPhysicsProgress,
-  savePhysicsProgress,
+  PHYSICS_TIER_ORDER, PHYSICS_TIER_COPY, availableLevels, buildPhysicsPath, loadPhysicsProgress, minutesLeftIn, normalizePhysicsCalm, savePhysicsProgress, stepsOfLevel,
 } from './physicsPath';
-import '../lesson/lesson.css';
-import '../lesson/path.css';
 import './physics.css';
-import './physicsSteps.css';
+import './pages.css';
 
-const UNLOCK_COPY = {
-  2: 'Pick the right formula every time, write “give reason” answers and solve 4-mark case studies.',
-  3: 'Sign traps, hidden NCERT lines, ratio twists and graph conversions, for the last few marks.',
-};
+const count = (list, one) => (list?.length ? `${list.length} ${one}${list.length > 1 ? 's' : ''}` : null);
 
-export default function PhysicsStudio({ content, chapterId = 'electric-charges' }) {
+/** A physics chapter: its first page, its steps, and the formula sheet, all in one place the camera moves over. */
+export default function PhysicsStudio({ content, chapterId }) {
   const navigate = useNavigate();
   const data = useMemo(() => normalizePhysicsCalm(content, chapterId), [content, chapterId]);
-  const practiceUrl = `/subjects/physics/chapters/${chapterId}/practice`;
-  const levelsAvailable = useMemo(() => availableLevels(data), [data]);
+  if (!data) throw new Error('This lesson is not in the format the app reads.');
+  const practiceUrl = hasContent('physics', chapterId, 'practice') ? `/subjects/physics/chapters/${chapterId}/practice` : null;
 
-  const [theme, setTheme] = useState(() => {
-    try {
-      return localStorage.getItem('lumina_ev2_theme') || 'dark';
-    } catch {
-      return 'dark';
-    }
-  });
   const [progress, setProgress] = useState(() => loadPhysicsProgress(chapterId));
-  const [showPicker, setShowPicker] = useState(() => !loadPhysicsProgress(chapterId).tier);
+  const [picking, setPicking] = useState(!progress.tier);
+  const [sheet, setSheet] = useState(false);
+  const [target, setTarget] = useState(null); // a card opened from the formula sheet: { stepId, card, n }
   const [stepsOpen, setStepsOpen] = useState(false);
-  const [unlockEvent, setUnlockEvent] = useState(null);
   const [toast, setToast] = useState(null);
-  const hasPractice = hasContent('physics', chapterId, 'practice');
-  const welcomedRef = useRef(false);
+  const welcomed = useRef(false);
+
+  const tier = progress.tier || 'weak';
+  const level = PHYSICS_TIER_ORDER.indexOf(tier) + 1;
+  const path = useMemo(() => buildPhysicsPath(data, tier), [data, tier]);
+  const at = Math.min(Math.max(0, progress.stepIndex || 0), Math.max(0, path.steps.length - 1));
+  const step = path.steps[at];
+  const done = progress.completedIds;
+  const levels = useMemo(() => availableLevels(data), [data]);
+  const hasFormulas = useMemo(() => formulasIn(data).length > 0, [data]);
+
+  useEffect(() => savePhysicsProgress(chapterId, progress), [chapterId, progress]);
 
   useEffect(() => {
-    const loaded = loadPhysicsProgress(chapterId);
-    setProgress(loaded);
-    setShowPicker(!loaded.tier);
-    welcomedRef.current = false;
-  }, [chapterId]);
-
-  const activeTier = progress.tier || 'weak';
-  const tierLevelNum = PHYSICS_TIER_ORDER.indexOf(activeTier) + 1;
-  const path = useMemo(() => buildPhysicsPath(data, activeTier), [data, activeTier]);
-  const safeIndex = Math.min(Math.max(0, progress.stepIndex || 0), Math.max(0, path.steps.length - 1));
-  const currentStep = path.steps[safeIndex];
-  const completedIds = progress.completedIds || [];
-  const nextLevelNum = tierLevelNum < 3 && levelsAvailable.includes(tierLevelNum + 1) ? tierLevelNum + 1 : null;
-  const chapterTitle = data?.meta?.chapter_title || 'Physics';
-
-  useEffect(() => {
-    if (!data) return;
     recordLastActivity({
       path: `/subjects/physics/chapters/${chapterId}/notes`,
-      title: chapterTitle,
+      title: data.meta.chapter_title,
       section: 'Physics Study',
-      detail: showPicker ? 'Guided study' : `Level ${tierLevelNum} · Step ${safeIndex + 1} of ${path.steps.length}`,
+      detail: picking ? 'Guided study' : `Level ${level} · Step ${at + 1} of ${path.steps.length}`,
     });
-  }, [data, chapterId, chapterTitle, showPicker, tierLevelNum, safeIndex, path.steps.length]);
+  }, [data, chapterId, picking, level, at, path.steps.length]);
 
+  // told once, to a student who comes back in the middle of a level
   useEffect(() => {
-    if (welcomedRef.current || showPicker || !currentStep || completedIds.length === 0) return;
-    welcomedRef.current = true;
-    setToast({
-      id: 'welcome',
-      kind: 'welcome',
-      title: 'Welcome back',
-      detail: `Picking up at “${currentStep.shortTitle || currentStep.friendlyTitle}”`,
-      duration: 3200,
-    });
-  }, [showPicker, currentStep, completedIds.length]);
-
+    if (welcomed.current) return;
+    welcomed.current = true;
+    if (picking || !step || !done.length) return;
+    setToast({ id: 'welcome', title: 'Welcome back', detail: `you were at “${nameOfPage(step, data)}”`, duration: 3200 });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
   const dismissToast = useCallback(() => setToast(null), []);
-  const dismissUnlock = useCallback(() => setUnlockEvent(null), []);
 
-  if (!data) throw new Error('This lesson is not in the format the app reads.');
-
-  const updateProgress = (updater) => {
-    setProgress((prev) => {
-      const next = typeof updater === 'function' ? updater(prev) : updater;
-      savePhysicsProgress(chapterId, next);
-      return next;
-    });
+  const openStep = (index, finished = false) => {
+    setTarget(null);
+    setProgress((p) => ({ ...p, stepIndex: index, completedIds: finished ? [...new Set([...p.completedIds, step.id])] : p.completedIds }));
   };
-
-  const toggleTheme = () => {
-    setTheme((prev) => {
-      const next = prev === 'paper' ? 'dark' : 'paper';
-      try {
-        localStorage.setItem('lumina_ev2_theme', next);
-      } catch {
-        // ignore
-      }
-      return next;
-    });
+  const openTier = (id, index) => {
+    const steps = buildPhysicsPath(data, id).steps;
+    const first = Math.max(0, steps.findIndex((s) => !done.includes(s.id)));
+    setTarget(null);
+    setPicking(false);
+    setProgress((p) => ({ ...p, tier: id, unlockedLevel: Math.max(p.unlockedLevel, PHYSICS_TIER_ORDER.indexOf(id) + 1), stepIndex: index ?? (p.tier === id ? p.stepIndex : first) }));
   };
+  const openFormula = (f, from) => go('in', () => {
+    const id = PHYSICS_TIER_ORDER[Math.max(progress.tier ? level : 1, f.level) - 1];
+    openTier(id, buildPhysicsPath(data, id).steps.findIndex((s) => s.id === f.stepId));
+    setTarget({ stepId: f.stepId, card: f.card, n: Date.now() });
+    setSheet(false);
+  }, from);
 
-  const scrollTop = () => window.scrollTo({ top: 0, behavior: 'smooth' });
-  const isPaper = theme === 'paper';
-
-  const handleSelectTier = (tierId) => {
-    const lvl = PHYSICS_TIER_ORDER.indexOf(tierId) + 1;
-    const tierPath = buildPhysicsPath(data, tierId);
-    const firstOpen = tierPath.steps.findIndex((s) => !completedIds.includes(s.id));
-    updateProgress((prev) => ({
-      ...prev,
-      tier: tierId,
-      unlockedLevel: Math.max(prev.unlockedLevel || 1, lvl),
-      stepIndex: prev.tier === tierId ? prev.stepIndex : Math.max(0, firstOpen),
-    }));
-    setShowPicker(false);
-    welcomedRef.current = true;
-    scrollTop();
-  };
-
-  const handleLevelUp = () => {
-    if (!nextLevelNum) return;
-    const targetTier = PHYSICS_TIER_ORDER[nextLevelNum - 1];
-    const newPath = buildPhysicsPath(data, targetTier);
-    const firstNewIdx = newPath.steps.findIndex((s) => s.levelNum === nextLevelNum);
-    updateProgress((prev) => {
-      const set = new Set(prev.completedIds || []);
-      if (currentStep) set.add(currentStep.id);
-      return {
-        ...prev,
-        tier: targetTier,
-        completedIds: Array.from(set),
-        unlockedLevel: Math.max(prev.unlockedLevel || 1, nextLevelNum),
-        stepIndex: firstNewIdx >= 0 ? firstNewIdx : prev.stepIndex,
-      };
-    });
-    setUnlockEvent({
-      id: Date.now(),
-      levelNum: nextLevelNum,
-      title: `Level ${nextLevelNum} unlocked`,
-      tierLabel: `Level ${nextLevelNum} · ${PHYSICS_TIER_COPY[targetTier].name}`,
-      subtitle: UNLOCK_COPY[nextLevelNum],
-      mode: 'study',
-    });
-    scrollTop();
-  };
-
-  const handleSelectStep = (idx) => {
-    updateProgress((prev) => ({ ...prev, stepIndex: idx }));
-    scrollTop();
-  };
-
-  const handleCompleteAndNext = () => {
-    if (!currentStep) return;
-    const nextCompleted = Array.from(new Set([...completedIds, currentStep.id]));
-    const isNew = !completedIds.includes(currentStep.id);
-    const isLast = safeIndex >= path.steps.length - 1;
-    const nextIndex = isLast ? Math.max(0, path.steps.findIndex((s) => !nextCompleted.includes(s.id))) : safeIndex + 1;
-    updateProgress((prev) => ({ ...prev, completedIds: nextCompleted, stepIndex: nextIndex }));
-
-    if (isNew) {
-      const stage = path.stages.find((s) => s.id === currentStep.stageId);
-      const stageDone = stage && stage.steps.every((s) => nextCompleted.includes(s.id));
-      const remaining = path.steps.filter((s) => !nextCompleted.includes(s.id)).length;
-      setToast(
-        stageDone && stage.steps.length > 1
-          ? {
-              id: Date.now(),
-              kind: 'milestone',
-              title: `${stripLevelPrefix(stage.label)} complete`,
-              detail: remaining > 0 ? `Nicely done. ${remaining} step${remaining === 1 ? '' : 's'} to go.` : 'Every step done.',
-              duration: 2600,
-            }
-          : { id: Date.now(), kind: 'check', title: pickCheer(nextCompleted.length), duration: 1500 }
-      );
+  const next = () => {
+    if (!done.includes(step.id)) {
+      const now = [...done, step.id];
+      const stage = path.stages.find((s) => s.id === step.stageId);
+      const togo = path.steps.filter((s) => !now.includes(s.id)).length;
+      const detail = togo ? `${togo} step${togo === 1 ? '' : 's'} to go` : 'level complete';
+      setToast({ id: Date.now(), title: stage.steps.length > 1 && stage.steps.every((s) => now.includes(s.id)) ? 'That part is done' : pickCheer(now.length), detail });
     }
-    scrollTop();
+    openStep(at + 1, true);
+  };
+  const levelUp = () => {
+    const id = PHYSICS_TIER_ORDER[level];
+    setProgress((p) => ({ ...p, completedIds: [...new Set([...p.completedIds, step.id])] }));
+    openTier(id, buildPhysicsPath(data, id).steps.findIndex((s) => s.levelNum === level + 1));
+    setToast({ id: Date.now(), title: `Level ${level + 1} is open.`, duration: 3200 });
   };
 
-  const handleFinish = () => {
-    if (currentStep && !completedIds.includes(currentStep.id)) {
-      updateProgress((prev) => ({ ...prev, completedIds: Array.from(new Set([...(prev.completedIds || []), currentStep.id])) }));
-    }
-    if (hasPractice) {
-      navigate(practiceUrl);
-    } else {
-      setToast({
-        id: Date.now(),
-        kind: 'milestone',
-        title: 'Chapter complete',
-        detail: 'Every level done. Come back to the exam-eve recap before the paper.',
-        duration: 3400,
-      });
-    }
-  };
-
-  const handleReset = () => updateProgress((prev) => ({ ...prev, completedIds: [], stepIndex: 0 }));
-
-  const themeButton = (
-    <button type="button" className="ev2-icon-btn" onClick={toggleTheme} aria-label="Switch reading theme">
-      {isPaper ? <Moon size={15} /> : <Sun size={15} />}
-    </button>
+  const openSheet = () => go('out', () => { setStepsOpen(false); setSheet(true); });
+  const closeSheet = () => go('in', () => setSheet(false));
+  const actions = [
+    hasFormulas && !sheet && { key: 'sheet', label: 'Formula sheet', icon: Sigma, onClick: openSheet },
+    practiceUrl && { key: 'practice', label: 'Practice', icon: PenLine, to: practiceUrl },
+  ].filter(Boolean);
+  const frame = { subject: 'physics', title: data.meta.chapter_title, backTo: '/subjects/physics/chapters', backLabel: 'Physics', actions };
+  const sheetPage = sheet && (
+    <>
+      <FormulaSheet data={data} onOpen={openFormula} />
+      <Bar onBack={closeSheet} backLabel="Close" mid="" primary={{ long: picking ? 'Choose a level' : 'Back to the lesson', tone: 'next', onClick: closeSheet }} />
+    </>
   );
 
-  /* ── Level picker ─────────────────────────────────────────────────── */
-  if (showPicker) {
-    const levels = PHYSICS_TIER_ORDER.map((tierId, i) => {
-      const lvl = i + 1;
-      const levelSteps = stepsOfLevel(data, lvl);
-      const done = levelSteps.filter((s) => completedIds.includes(s.id)).length;
-      const mins = minutesLeftIn(levelSteps, []);
-      return {
-        id: tierId,
-        levelNum: lvl,
-        name: PHYSICS_TIER_COPY[tierId].name,
-        promise: PHYSICS_TIER_COPY[tierId].promise,
-        timeLabel: levelSteps.length ? `${levelSteps.length} steps · ${lvl === 1 ? '' : '+ '}about ${formatMinutes(mins)}` : null,
-        started: done > 0,
-        finished: levelSteps.length > 0 && done === levelSteps.length,
-        pct: levelSteps.length ? Math.round((done / levelSteps.length) * 100) : 0,
-        unavailable: !levelsAvailable.includes(lvl) || levelSteps.length === 0,
-      };
-    });
-
-    const l1 = data.l1 || {};
-    const stats = [
-      { n: (l1.must_know_definitions || l1.concepts || []).length, label: l1.must_know_definitions ? 'definitions' : 'core ideas' },
-      { n: (l1.survival_formula_card || []).length, label: 'formulas' },
-      { n: (l1.derivations || []).length, label: 'derivations' },
-      { n: (l1.graphs || []).length, label: 'graphs' },
-      { n: (l1.worked_examples || []).length, label: 'solved examples' },
-    ].filter((s) => s.n > 0);
-
+  if (picking) {
+    if (sheet) return <Frame {...frame}>{sheetPage}</Frame>;
+    const { l1 } = data;
+    const inside = [count(l1?.must_know_definitions, 'definition'), count(l1?.survival_formula_card, 'formula'), count(l1?.derivations, 'derivation'), count(l1?.graphs, 'graph')].filter(Boolean);
     return (
-      <LevelPicker
-        paperTheme={isPaper}
-        backTo="/subjects/physics/chapters"
-        backLabel="Physics"
-        topActions={
-          <>
-            {hasPractice && (
-              <a
-                href={practiceUrl}
-                className="ev2-practice-btn"
-                onClick={(e) => {
-                  e.preventDefault();
-                  navigate(practiceUrl);
-                }}
-              >
-                <PenTool size={14} />
-                <span>Practice</span>
-              </a>
-            )}
-            {themeButton}
-          </>
-        }
-        eyebrow={['Physics', data.meta.syllabus_year ? `CBSE ${data.meta.syllabus_year}` : null].filter(Boolean).join(' · ')}
-        title={chapterTitle}
-        heading="Your path through this chapter"
-        intro="Three calm levels, each building on the last. One small step at a time, and everything you finish is saved."
-        levels={levels}
-        onSelect={handleSelectTier}
-        note="Level 1 alone covers what most of the paper asks from this chapter. The rest is for extra marks."
+      <Levels
+        {...frame}
+        about={data.meta.syllabus_year ? `Class 12 physics, ${data.meta.syllabus_year}` : 'Class 12 physics'}
+        drawing={chapterId}
+        heading="Three levels, each building on the last"
+        onSelect={(id) => openTier(id)}
+        levels={PHYSICS_TIER_ORDER.map((id, i) => {
+          const steps = stepsOfLevel(data, i + 1);
+          return { id, ...PHYSICS_TIER_COPY[id], time: `About ${formatMinutes(minutesLeftIn(steps))}`, steps: steps.length, done: steps.filter((s) => done.includes(s.id)).length, unavailable: !levels.includes(i + 1) || !steps.length };
+        })}
       >
-        {stats.length > 0 && (
-          <div className="ph-picker-stats" aria-label="What Level 1 covers">
-            {stats.map((s) => (
-              <div key={s.label} className="ph-picker-stat">
-                <span className="ph-picker-stat-n">{s.n}</span>
-                <span className="ph-picker-stat-l">{s.label}</span>
-              </div>
-            ))}
-          </div>
-        )}
-      </LevelPicker>
+        <p>Every page starts from a real question and a picture you can move. The rule comes after, when you can already see it.{inside.length > 1 ? ` Level 1 has ${inside.slice(0, -1).join(', ')} and ${inside[inside.length - 1]}.` : ''}</p>
+      </Levels>
     );
   }
 
-  /* ── Guided study ─────────────────────────────────────────────────── */
-  const doneInTier = path.steps.filter((s) => completedIds.includes(s.id)).length;
-  const finishAction = hasPractice
-    ? { tone: 'finish', long: 'Finish & practise', short: 'Practise', onClick: handleFinish }
-    : { tone: 'finish', long: 'Finish chapter', short: 'Finish', onClick: handleFinish };
+  const mine = target?.stepId === step.id ? target : null;
+  const end = level < 3 && levels.includes(level + 1)
+    ? { long: `Start level ${level + 1}`, tone: 'finish', onClick: (el) => go(1, levelUp, el) }
+    : { long: practiceUrl ? 'Practise this chapter' : 'Formula sheet', tone: 'finish', onClick: () => { setProgress((p) => ({ ...p, completedIds: [...new Set([...p.completedIds, step.id])] })); if (practiceUrl) navigate(practiceUrl); else openSheet(); } };
 
   return (
-    <LessonShell
-      paperTheme={isPaper}
-      onToggleTheme={toggleTheme}
-      backTo="/subjects/physics/chapters"
-      backLabel="Physics"
-      eyebrow="Physics · Guided study"
-      title={chapterTitle}
-      subtitle={data.meta.syllabus_year ? `CBSE ${data.meta.syllabus_year}` : undefined}
-      levelLabel={`Level ${tierLevelNum} · ${PHYSICS_TIER_COPY[activeTier].name}`}
+    <Lesson
+      {...frame}
+      about={PHYSICS_TIER_COPY[tier].name}
+      level={`level ${level}`}
       stages={path.stages}
-      itemsKey="steps"
-      completedIds={completedIds}
-      currentItemId={currentStep?.id}
-      currentItemIndex={safeIndex}
-      currentStageId={currentStep?.stageId}
-      currentLevelNum={currentStep?.levelNum || 1}
-      maxUnlockedLevelNum={Math.max(progress.unlockedLevel || 1, tierLevelNum)}
-      onSelectIndex={handleSelectStep}
-      onChangeLevel={() => setShowPicker(true)}
-      onReset={handleReset}
-      progressDone={doneInTier}
-      progressTotal={path.steps.length}
-      minutesLeft={minutesLeftIn(path.steps, completedIds)}
-      actions={hasPractice ? [{ key: 'practice', label: 'Practice', icon: PenTool, to: practiceUrl, emphasis: true }] : []}
-      stepsOpen={stepsOpen}
+      completedIds={done}
+      currentItemId={step.id}
+      minutesLeft={minutesLeftIn(path.steps, done)}
+      showPath={!sheet}
+      onSelectIndex={(i) => openStep(i)}
+      onChangeLevel={() => setPicking(true)}
+      onReset={() => { setTarget(null); setProgress((p) => ({ ...p, completedIds: [], stepIndex: 0 })); }}
+      stepsOpen={stepsOpen && !sheet}
       onStepsOpenChange={setStepsOpen}
-      sheetTitle={`Level ${tierLevelNum} · ${PHYSICS_TIER_COPY[activeTier].name}`}
       toast={toast}
       onToastDone={dismissToast}
-      unlockEvent={unlockEvent}
-      onUnlockDismiss={dismissUnlock}
     >
-      <PhysicsStepView
-        step={currentStep}
-        stepIndex={safeIndex}
-        path={path}
-        data={data}
-        completedIds={completedIds}
-        nextLevelNum={nextLevelNum}
-        finishAction={finishAction}
-        onPrev={() => handleSelectStep(Math.max(0, safeIndex - 1))}
-        onCompleteAndNext={handleCompleteAndNext}
-        onLevelUp={handleLevelUp}
-        onOpenSteps={() => setStepsOpen(true)}
-      />
-    </LessonShell>
+      {sheetPage}
+      {/* kept, only out of sight, so the student comes back to the same line */}
+      <div hidden={sheet}>
+        <PhysicsStep
+          key={`${step.id}-${mine?.n || ''}`}
+          step={step}
+          path={path}
+          data={data}
+          completedIds={done}
+          startCard={mine?.card}
+          end={end}
+          onNext={(from) => go(1, next, from)}
+          onJump={(index, from, finished) => go(index > at ? 1 : -1, () => openStep(index, finished), from)}
+        />
+      </div>
+    </Lesson>
   );
 }

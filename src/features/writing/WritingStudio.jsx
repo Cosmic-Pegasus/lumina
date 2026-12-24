@@ -1,53 +1,41 @@
 import React, { useState, useEffect, useMemo, useRef, useCallback } from 'react';
-import { useNavigate } from 'react-router-dom';
-import { Clock, PenTool, Sun, Moon } from 'lucide-react';
+import { PenLine, Timer } from 'lucide-react';
 import { recordLastActivity } from '../../utils/resumeActivity';
 import {
   normalizeWriting,
   buildWritingPath,
   loadWritingProgress,
   saveWritingProgress,
-  getUnlockedLevelNum,
   WRITING_TIER_PROFILES,
+  aboutWords,
+  slotName,
 } from './writingUnits';
 import { hasContent } from '../../utils/content';
 import { toCalmWritingPath, minutesLeftIn } from './writingPath';
-import { stripLevelPrefix, formatMinutes, pickCheer } from '../lesson/path';
-import LessonShell from '../lesson/LessonShell';
-import LevelPicker from '../lesson/LevelPicker';
-import WritingStepView from './WritingStepView';
-import QuickRecapModal from './QuickRecapModal';
-import '../lesson/lesson.css';
-import '../lesson/path.css';
-import './writing.css';
-import './writingSteps.css';
+import { formatMinutes, pickCheer } from '../lesson/path';
+import Lesson, { Bar, go } from '../guided/Lesson';
+import Levels from '../guided/Levels';
+import WritingStep from './WritingStep';
+import WritingRecap from './WritingRecap';
 
 const TIER_ORDER = ['weak', 'moderate', 'topper'];
 const TIER_COPY = {
   weak: { name: 'Foundation', promise: 'The exact format, a ready template and the rules that protect your marks.' },
-  moderate: { name: 'Board-Ready', promise: 'Every question type, full-mark past-paper answers and the traps to avoid.' },
+  moderate: { name: 'Board-ready', promise: 'Every question type, full-mark past-paper answers and the mistakes to avoid.' },
   topper: { name: 'Topper', promise: 'A word budget, sharper lines and using every clue in the question.' },
 };
 const LEVEL_DATA_KEY = { 1: 'level_1_weak', 2: 'level_2_moderate', 3: 'level_3_topper' };
 
 export default function WritingStudio({ rawData, skillId }) {
-  const navigate = useNavigate();
   const data = useMemo(() => normalizeWriting(rawData, skillId), [rawData, skillId]);
   const unitKey = data.unit_id || skillId;
   const practiceUrl = `/subjects/english/writing/${skillId}/practice`;
 
-  const [theme, setTheme] = useState(() => {
-    try {
-      return localStorage.getItem('lumina_ev2_theme') || 'dark';
-    } catch {
-      return 'dark';
-    }
-  });
   const [progress, setProgress] = useState(() => loadWritingProgress(unitKey));
   const [showOnboarding, setShowOnboarding] = useState(() => !loadWritingProgress(unitKey).tier);
   const [stepsOpen, setStepsOpen] = useState(false);
   const [recapOpen, setRecapOpen] = useState(false);
-  const [unlockEvent, setUnlockEvent] = useState(null);
+  const [ticks, setTicks] = useState({});
   const [toast, setToast] = useState(null);
   const hasPractice = hasContent('writing', skillId, 'practice');
   const welcomedRef = useRef(false);
@@ -60,7 +48,6 @@ export default function WritingStudio({ rawData, skillId }) {
   }, [unitKey]);
 
   const activeTier = progress.tier || 'weak';
-  const unlockedLevel = getUnlockedLevelNum(progress, activeTier);
   const path = useMemo(() => toCalmWritingPath(buildWritingPath(data, activeTier), data), [data, activeTier]);
   const safeIndex = Math.min(Math.max(0, progress.stepIndex || 0), Math.max(0, path.steps.length - 1));
   const currentStep = path.steps[safeIndex];
@@ -85,19 +72,20 @@ export default function WritingStudio({ rawData, skillId }) {
 
   // Gentle welcome back
   useEffect(() => {
-    if (welcomedRef.current || showOnboarding || !currentStep || completedIds.length === 0) return;
+    if (welcomedRef.current || !currentStep) return;
     welcomedRef.current = true;
+    if (showOnboarding || completedIds.length === 0) return;
     setToast({
       id: 'welcome',
       kind: 'welcome',
       title: 'Welcome back',
-      detail: `Picking up at “${currentStep.friendlyTitle}”`,
+      detail: `you were at “${currentStep.friendlyTitle}”`,
       duration: 3200,
     });
   }, [showOnboarding, currentStep, completedIds.length]);
 
   const dismissToast = useCallback(() => setToast(null), []);
-  const dismissUnlock = useCallback(() => setUnlockEvent(null), []);
+  const toggleTick = (key) => setTicks((t) => ({ ...t, [key]: !t[key] }));
 
   const updateProgress = (updater) => {
     setProgress((prev) => {
@@ -106,20 +94,6 @@ export default function WritingStudio({ rawData, skillId }) {
       return next;
     });
   };
-
-  const toggleTheme = () => {
-    setTheme((prev) => {
-      const next = prev === 'paper' ? 'dark' : 'paper';
-      try {
-        localStorage.setItem('lumina_ev2_theme', next);
-      } catch {
-        // ignore
-      }
-      return next;
-    });
-  };
-
-  const scrollTop = () => window.scrollTo({ top: 0, behavior: 'smooth' });
 
   const handleSelectTier = (tierId) => {
     const lvl = WRITING_TIER_PROFILES[tierId]?.levelNum || 1;
@@ -133,7 +107,6 @@ export default function WritingStudio({ rawData, skillId }) {
     }));
     setShowOnboarding(false);
     welcomedRef.current = true;
-    scrollTop();
   };
 
   const handleLevelUp = () => {
@@ -152,23 +125,11 @@ export default function WritingStudio({ rawData, skillId }) {
         stepIndex: firstNewIdx >= 0 ? firstNewIdx : prev.stepIndex,
       };
     });
-    setUnlockEvent({
-      id: Date.now(),
-      levelNum: nextLevelNum,
-      title: `Level ${nextLevelNum} unlocked`,
-      tierLabel: `Level ${nextLevelNum} · ${TIER_COPY[targetTier].name}`,
-      subtitle:
-        nextLevelNum === 2
-          ? 'Every way the board asks this question, full-mark answers and the traps to avoid.'
-          : 'A word budget, sharper lines and the topper’s final check.',
-      mode: 'study',
-    });
-    scrollTop();
+    setToast({ id: Date.now(), title: `Level ${nextLevelNum} is open.`, duration: 3200 });
   };
 
   const handleSelectStep = (idx) => {
     updateProgress((prev) => ({ ...prev, stepIndex: idx }));
-    scrollTop();
   };
 
   const handleCompleteAndNext = () => {
@@ -191,31 +152,18 @@ export default function WritingStudio({ rawData, skillId }) {
           ? {
               id: Date.now(),
               kind: 'milestone',
-              title: `${stripLevelPrefix(stage.label)} complete`,
-              detail: remaining > 0 ? `Lovely. ${remaining} step${remaining === 1 ? '' : 's'} to go.` : 'Every step done.',
+              title: 'That part is done',
+              detail: remaining > 0 ? `${remaining} step${remaining === 1 ? '' : 's'} to go` : 'every step done',
               duration: 2600,
             }
-          : { id: Date.now(), kind: 'check', title: pickCheer(nextCompleted.length), duration: 1500 }
+          : { id: Date.now(), kind: 'check', title: pickCheer(nextCompleted.length), detail: remaining > 0 ? `${remaining} step${remaining === 1 ? '' : 's'} to go` : 'level complete' }
       );
     }
-    scrollTop();
   };
 
-  const handleFinish = () => {
+  const finishStep = () => {
     if (currentStep && !completedIds.includes(currentStep.id)) {
       updateProgress((prev) => ({ ...prev, completedIds: Array.from(new Set([...(prev.completedIds || []), currentStep.id])) }));
-    }
-    if (hasPractice) {
-      navigate(practiceUrl);
-    } else {
-      setToast({
-        id: Date.now(),
-        kind: 'milestone',
-        title: 'Unit complete',
-        detail: 'You know this format. Open the 1-min recap before the exam.',
-        duration: 3200,
-      });
-      setRecapOpen(true);
     }
   };
 
@@ -223,150 +171,79 @@ export default function WritingStudio({ rawData, skillId }) {
     updateProgress((prev) => ({ ...prev, completedIds: [], stepIndex: 0 }));
   };
 
-  const isPaper = theme === 'paper';
+  const openRecap = (from) => go('out', () => setRecapOpen(true), from);
+  const closeRecap = (from) => go('in', () => setRecapOpen(false), from);
+  const { meta } = data;
+  const about = `${slotName(meta.board_question_slot)}, ${meta.marks_total || 4} marks${meta.word_limit ? `, ${aboutWords(meta.word_limit)}` : ''}`;
+  const actions = [
+    !recapOpen && { key: 'recap', label: 'One-minute recap', icon: Timer, onClick: () => openRecap() },
+    hasPractice && { key: 'practice', label: 'Practice', icon: PenLine, to: practiceUrl },
+  ].filter(Boolean);
+  const frame = { title: meta.unit_title || 'Writing', about, backTo: '/subjects/english/dashboard', backLabel: 'Writing skills', actions };
 
-  /* ── Level picker ─────────────────────────────────────────────────── */
-  if (showOnboarding) {
-    const { meta } = data;
-    const rubric = meta.rubric || [];
-    const marksTotal = meta.marks_total || 4;
+  if (showOnboarding && !recapOpen) {
     const levels = TIER_ORDER.map((tierId) => {
-      const profile = WRITING_TIER_PROFILES[tierId];
-      const lvl = profile.levelNum;
-      const tierPath = toCalmWritingPath(buildWritingPath(data, tierId), data);
-      const levelSteps = tierPath.steps.filter((s) => s.levelNum === lvl);
-      const done = levelSteps.filter((s) => completedIds.includes(s.id)).length;
-      const mins = minutesLeftIn(levelSteps, []);
+      const lvl = WRITING_TIER_PROFILES[tierId].levelNum;
+      const steps = toCalmWritingPath(buildWritingPath(data, tierId), data).steps.filter((s) => s.levelNum === lvl);
       return {
         id: tierId,
-        levelNum: lvl,
-        name: TIER_COPY[tierId].name,
-        promise: TIER_COPY[tierId].promise,
-        timeLabel: levelSteps.length ? (lvl === 1 ? `About ${formatMinutes(mins)}` : `+ about ${formatMinutes(mins)}`) : null,
-        started: done > 0,
-        finished: levelSteps.length > 0 && done === levelSteps.length,
-        pct: levelSteps.length ? Math.round((done / levelSteps.length) * 100) : 0,
-        unavailable: !data[LEVEL_DATA_KEY[lvl]] || levelSteps.length === 0,
+        ...TIER_COPY[tierId],
+        time: `About ${formatMinutes(minutesLeftIn(steps, []))}`,
+        steps: steps.length,
+        done: steps.filter((s) => completedIds.includes(s.id)).length,
+        unavailable: !data[LEVEL_DATA_KEY[lvl]] || steps.length === 0,
       };
     });
-
     return (
-      <>
-        <LevelPicker
-          paperTheme={isPaper}
-          backTo="/subjects/english/dashboard"
-          backLabel="English"
-          topActions={
-            <>
-              {hasPractice && (
-                <a
-                  href={practiceUrl}
-                  className="ev2-practice-btn"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    navigate(practiceUrl);
-                  }}
-                >
-                  <PenTool size={14} />
-                  <span>Practice</span>
-                </a>
-              )}
-              <button type="button" className="ev2-ctrl-btn" onClick={() => setRecapOpen(true)}>
-                <Clock size={14} />
-                <span>1-Min Recap</span>
-              </button>
-              <button type="button" className="ev2-icon-btn" onClick={toggleTheme} aria-label="Switch reading theme">
-                {isPaper ? <Moon size={15} /> : <Sun size={15} />}
-              </button>
-            </>
-          }
-          eyebrow={[meta.board_question_slot || 'Section B', `${marksTotal} marks`, meta.word_limit].filter(Boolean).join(' · ')}
-          title={meta.unit_title || 'Writing unit'}
-          heading="Your path through this question"
-          intro="Three short levels, each building on the last. Start where you feel comfortable; everything you finish is saved."
-          levels={levels}
-          onSelect={handleSelectTier}
-          note="You only need Level 1 to write a correct, full-format answer. The rest is for extra marks."
-        >
-          {rubric.length > 0 && (
-            <div className="ev2-calm-rubric" aria-label="How marks are given">
-              {rubric.map((r) => (
-                <div key={r.part} className="ev2-calm-rubric-cell">
-                  <span className="ev2-calm-rubric-marks ev2-mono">{r.marks}</span>
-                  <span className="ev2-calm-rubric-part">{r.part}</span>
-                </div>
-              ))}
-            </div>
-          )}
-        </LevelPicker>
-        <div className={`wr2-root wr2-embed ${isPaper ? 'is-paper' : ''}`}>
-          <QuickRecapModal open={recapOpen} onClose={() => setRecapOpen(false)} data={data} />
-        </div>
-      </>
+      <Levels {...frame} drawing={skillId} heading="Three levels, each building on the last" levels={levels} onSelect={handleSelectTier}>
+        <p>{data.level_1_weak?.quick_overview}</p>
+      </Levels>
     );
   }
 
-  /* ── Guided study ─────────────────────────────────────────────────── */
-  const doneInTier = path.steps.filter((s) => completedIds.includes(s.id)).length;
-  const finishAction = hasPractice
-    ? { tone: 'finish', long: 'Finish & practise', short: 'Practise', onClick: handleFinish }
-    : { tone: 'finish', long: 'Finish unit', short: 'Finish', onClick: handleFinish };
+  const end = nextLevelNum
+    ? { long: `Start level ${nextLevelNum}`, tone: 'finish', onClick: (el) => go(1, handleLevelUp, el) }
+    : { long: 'One-minute recap', tone: 'finish', onClick: (el) => go('out', () => { finishStep(); setRecapOpen(true); }, el) };
 
   return (
-    <>
-      <LessonShell
-        paperTheme={isPaper}
-        onToggleTheme={toggleTheme}
-        backTo="/subjects/english/dashboard"
-        backLabel="English"
-        eyebrow={`${data.meta.board_question_slot || 'Section B'} · ${data.meta.marks_total || 4} marks`}
-        title={data.meta.unit_title}
-        subtitle={data.meta.word_limit}
-        levelLabel={`Level ${tierLevelNum} · ${TIER_COPY[activeTier].name}`}
-        stages={path.stages}
-        itemsKey="steps"
-        completedIds={completedIds}
-        currentItemId={currentStep?.id}
-        currentItemIndex={safeIndex}
-        currentStageId={currentStep?.stageId}
-        currentLevelNum={currentStep?.levelNum || 1}
-        maxUnlockedLevelNum={Math.max(unlockedLevel, tierLevelNum)}
-        onSelectIndex={handleSelectStep}
-        onChangeLevel={() => setShowOnboarding(true)}
-        onReset={handleReset}
-        progressDone={doneInTier}
-        progressTotal={path.steps.length}
-        minutesLeft={minutesLeftIn(path.steps, completedIds)}
-        actions={[
-          { key: 'recap', label: '1-Min Recap', icon: Clock, onClick: () => setRecapOpen(true) },
-          hasPractice && { key: 'practice', label: 'Practice', icon: PenTool, to: practiceUrl, emphasis: true },
-        ].filter(Boolean)}
-        stepsOpen={stepsOpen}
-        onStepsOpenChange={setStepsOpen}
-        sheetTitle={`Level ${tierLevelNum} · ${TIER_COPY[activeTier].name}`}
-        toast={toast}
-        onToastDone={dismissToast}
-        unlockEvent={unlockEvent}
-        onUnlockDismiss={dismissUnlock}
-      >
-        <WritingStepView
+    <Lesson
+      {...frame}
+      level={`Level ${tierLevelNum}, ${TIER_COPY[activeTier].name}`}
+      stages={path.stages}
+      completedIds={completedIds}
+      currentItemId={currentStep?.id}
+      minutesLeft={minutesLeftIn(path.steps, completedIds)}
+      showPath={!recapOpen}
+      onSelectIndex={handleSelectStep}
+      onChangeLevel={() => setShowOnboarding(true)}
+      onReset={handleReset}
+      stepsOpen={stepsOpen}
+      onStepsOpenChange={setStepsOpen}
+      toast={toast}
+      onToastDone={dismissToast}
+    >
+      {recapOpen ? (
+        <>
+          <WritingRecap data={data} ticks={ticks} onToggle={toggleTick} />
+          <Bar onBack={closeRecap} backLabel="Close" mid="" primary={{ long: showOnboarding ? 'Choose a level' : 'Back to the lesson', tone: 'next', onClick: closeRecap }} />
+        </>
+      ) : (
+        <WritingStep
+          key={currentStep.id}
           step={currentStep}
-          stepIndex={safeIndex}
           path={path}
           data={data}
           completedIds={completedIds}
-          paperTheme={isPaper}
-          nextLevelNum={nextLevelNum}
-          finishAction={finishAction}
-          onPrev={() => handleSelectStep(Math.max(0, safeIndex - 1))}
-          onCompleteAndNext={handleCompleteAndNext}
-          onLevelUp={handleLevelUp}
-          onOpenSteps={() => setStepsOpen(true)}
+          ticks={ticks}
+          onToggle={toggleTick}
+          onNext={(from) => go(1, handleCompleteAndNext, from)}
+          onJump={(index, from) => go(index > safeIndex ? 1 : -1, () => {
+            if (safeIndex === path.steps.length - 1 && index < safeIndex - 1) finishStep();
+            handleSelectStep(index);
+          }, from)}
+          end={end}
         />
-      </LessonShell>
-      <div className={`wr2-root wr2-embed ${isPaper ? 'is-paper' : ''}`}>
-        <QuickRecapModal open={recapOpen} onClose={() => setRecapOpen(false)} data={data} />
-      </div>
-    </>
+      )}
+    </Lesson>
   );
 }

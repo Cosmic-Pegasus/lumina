@@ -1,35 +1,30 @@
 import React from 'react';
-import { Prose, T } from '../ChemBits';
+import { Help } from '../../guided/Answers';
+import { Prose } from '../ChemBits';
+import { stripNames, tidyName } from '../chemNames';
+import { splitNamed } from '../chemText';
+import { named } from '../chemOrganic';
 import physical from './physical';
 import inorganic from './inorganic';
 import organic from './organic';
 
 const ALL = { physical, inorganic, organic };
 
-/** The moving picture for a warm-up line, found by its opening words. A line with none stays as text. */
-export function WarmPicture({ branch, raw }) {
-  const Hit = ALL[branch].find(([test]) => test.test(raw))?.[1];
-  return Hit ? <Hit /> : null;
-}
-
-/** Short rules, each with its picture beside it, or under it on a phone. */
-export function WarmRules({ items = [], branch, split }) {
-  return (
-    <div className="wm-rules">
-      {items.map((raw, i) => {
-        const { name, text } = split(raw);
-        const picture = ALL[branch].find(([test]) => test.test(raw));
-        const instead = picture?.[2] === 'instead'; // the picture holds every word of the line, hidden until asked
-        return (
-          <section key={i} className={picture && !instead ? 'has-picture' : ''}>
-            <div>
-              {name && <h3><T>{name}</T></h3>}
-              {!instead && <Prose text={text} />}
-            </div>
-            {picture && <WarmPicture branch={branch} raw={raw} />}
-          </section>
-        );
-      })}
-    </div>
-  );
+/**
+ * Warm-up lines as cards, each with its moving picture, which is found by the opening words of the line.
+ * One picture ("instead") holds every word of its line, so the line itself stays folded.
+ */
+export function stripCards(lines, data, pictureOnly = false) {
+  const names = pictureOnly ? [] : stripNames(data);
+  return lines.map((raw, i) => {
+    const { name, text } = (data.branch === 'organic' ? named : splitNamed)(raw);
+    const [, Picture, instead] = ALL[data.branch].find(([test]) => test.test(raw)) || [];
+    const words = <Prose text={text} className="gd-read" />;
+    return {
+      key: raw,
+      name: names[i] || (name && tidyName(name)),
+      ...(Picture && { fig: () => <Picture /> }),
+      parts: [{ key: 'line', node: instead ? <><p className="gd-read">Say each one aloud, then tap to check it.</p><Help ask="Read the whole list">{words}</Help></> : words }],
+    };
+  });
 }

@@ -1,126 +1,78 @@
-import React, { useMemo, useState } from 'react';
-import { ArrowLeft, ArrowRight, Check, X } from 'lucide-react';
-import { StepTransition } from '../lesson/StepParts';
-import { Label, Marks, Note, Reveal, T } from './ChemBits';
-import { typeset } from './chemText';
+import React, { useEffect, useMemo, useState } from 'react';
+import { Bar, go } from '../guided/Lesson';
+import { Parts, Step, openPart, swipes } from '../guided/Step';
+import { T } from './ChemBits';
+import { marksText, typeset } from './chemText';
+import { Say, chosen } from './Pieces';
 
-const GROUPS = [
-  ['all', 'All'],
-  ['mcq', '1 mark'],
-  ['short', '2 marks'],
-  ['mid', '3 marks'],
-  ['long', '4 and 5 marks'],
-];
+const GROUPS = [['all', 'All'], ['mcq', '1 mark'], ['short', '2 marks'], ['mid', '3 marks'], ['long', '4 and 5 marks']];
 const groupOf = (q) => (q.marks <= 1 ? 'mcq' : q.marks === 2 ? 'short' : q.marks === 3 ? 'mid' : 'long');
 const blank = (s) => !s || /^(?:n\/?a|none)\.?$/i.test(String(s).trim());
 const lines = (s) => typeset(s).split('\n').map((x) => x.trim()).filter(Boolean);
+const yearOf = (q) => (/^\d/.test(q.year) ? `CBSE ${q.year}` : q.year.replace('SQP', 'Sample paper'));
 
 /** Typed answers, line by line; "Given:" and "Calculation:" become small headings. */
 const Lines = ({ text }) => (
-  <div className="ch-lines">
-    {lines(text).map((l, i) =>
-      /^[^.]{3,60}:$/.test(l) ? <strong key={i} className="cp-head"><T>{l.slice(0, -1)}</T></strong> : <p key={i} className="ch-prose"><T>{l}</T></p>
-    )}
+  <div className="ct-lines">
+    {lines(text).map((l, i) => (/^[^.]{3,60}:$/.test(l) ? <h3 key={i}><T>{l.slice(0, -1)}</T></h3> : <p key={i}><T>{l}</T></p>))}
   </div>
 );
 
-function Paper({ q }) {
-  const [picked, setPicked] = useState(null);
-  const options = q.quiz_mode?.options ? Object.entries(q.quiz_mode.options) : [];
+function partsOf(q) {
+  const options = q.quiz_mode?.options ? Object.values(q.quiz_mode.options) : [];
   const right = q.quiz_mode?.correct_option_if_mcq;
   const a = q.board_style_answer || {};
   const slip = q.examiner_intent_analysis?.common_student_mistake;
-
-  const solution = (
-    <>
-      {!options.length && (
-        <div className="ch-boardline">
-          <Label tone="accent">Board answer</Label>
-          <Lines text={a.structured_answer} />
-        </div>
-      )}
-      {q.marks > 1 && !blank(a.stepwise_marking_scheme_breakdown) && (
-        <Note label="How the marks are given">
-          <Lines text={a.stepwise_marking_scheme_breakdown} />
-        </Note>
-      )}
-      {!blank(slip) && <Note label="The common slip" tone="warn">{typeset(slip)}</Note>}
-    </>
-  );
-
-  return (
-    <article className="ch-body cp-sheet">
-      <p className="ch-question-meta">
-        <span>{/^\d/.test(q.year) ? `CBSE ${q.year}` : q.year.replace('SQP', 'Sample paper')}</span>
-        <Marks n={q.marks} />
-      </p>
-      <div className="cp-q"><Lines text={q.question_text} /></div>
-      {options.length > 0 ? (
-        <>
-          <ol className="ch-options is-live">
-            {options.map(([k, text]) => {
-              const state = picked ? (k === right ? 'is-right' : k === picked ? 'is-wrong' : 'is-off') : '';
-              return (
-                <li key={k}>
-                  <button type="button" className={state} disabled={Boolean(picked)} onClick={() => setPicked(k)}>
-                    <span>{k}</span>
-                    <span><T>{typeset(text)}</T></span>
-                    {state === 'is-right' && <Check size={16} aria-label="Correct answer" />}
-                    {state === 'is-wrong' && <X size={16} aria-label="Your answer, not correct" />}
-                  </button>
-                </li>
-              );
-            })}
-          </ol>
-          {picked && <div className="ch-stack" role="status"><p className="ch-prose is-lead">{picked === right ? 'Correct.' : 'Not this time. Read why, then move on.'}</p>{solution}</div>}
-        </>
-      ) : (
-        <Reveal prompt="Write your answer, then check">{solution}</Reveal>
-      )}
-    </article>
-  );
+  const ask = <div className={`gd-ask ct-ask ${q.question_text.length > 150 ? 'is-long' : ''}`}><Lines text={q.question_text} /></div>;
+  const lost = !blank(slip) && <Say>{typeset(slip)}</Say>;
+  if (options.length) return [chosen({ label: '', before: ask, ask: 'Choose one', options: options.map(typeset), right, after: lost })];
+  return [
+    { key: 'ask', label: 'The question', node: ask },
+    { key: 'answer', label: 'The board answer', node: <div className="gd-exact"><Lines text={a.structured_answer} /></div> },
+    !blank(a.stepwise_marking_scheme_breakdown) && { key: 'marks', label: 'How the marks are given', node: <Lines text={a.stepwise_marking_scheme_breakdown} /> },
+    lost && { key: 'slip', label: 'The common slip', node: lost },
+  ].filter(Boolean);
 }
 
-/** Past papers, one question on screen at a time. */
-export default function ChemPastPapers({ isPaper, title, questions, onClose, actions }) {
+/** Past papers, one question on the page at a time. What was open or picked stays while the page is open. */
+export default function ChemPastPapers({ questions, onClose, closeWords }) {
   const [group, setGroup] = useState('all');
   const [i, setI] = useState(0);
+  const [open, setOpen] = useState({});
+  const [picks, setPicks] = useState({});
   const list = useMemo(() => questions.filter((q) => group === 'all' || groupOf(q) === group), [questions, group]);
   const q = list[i];
-  const go = (n) => {
-    setI(n);
-    window.scrollTo({ top: 0 });
-  };
+  const parts = useMemo(() => partsOf(q), [q]);
+  const shown = Math.min(parts.length, open[q.question_id] || 1);
+  const waiting = parts[0].right && !picks[q.question_id];
+  useEffect(() => { window.scrollTo({ top: 0, behavior: 'instant' }); }, []);
+
+  const to = (n) => n >= 0 && n < list.length && go(n > i ? 1 : -1, () => setI(n));
+  let primary;
+  if (shown < parts.length) primary = { long: parts[shown].label, tone: 'reveal', fly: true, onClick: (el) => openPart(shown, () => setOpen({ ...open, [q.question_id]: shown + 1 }), el) };
+  else if (i < list.length - 1) primary = waiting ? { long: 'Skip this one', tone: 'quiet', onClick: () => to(i + 1) } : { long: 'Next question', tone: 'card', onClick: () => to(i + 1) };
+  else primary = { long: closeWords, tone: 'next', onClick: onClose };
 
   return (
-    <div className={`ev2-root ev2-calm is-zen cl-page ${isPaper ? 'is-paper' : ''}`}>
-      <header className="cl-top">
-        <button type="button" className="ev2-back cp-back" onClick={onClose}>
-          <ArrowLeft size={15} aria-hidden="true" />
-          <span>Back to {title}</span>
-        </button>
-        {actions}
-      </header>
-      <main className="cp-main">
-        <h1>Past papers</h1>
-        <div className="sc-switch cp-filter" role="group" aria-label="Filter by marks">
-          {GROUPS.filter(([id]) => id === 'all' || questions.some((x) => groupOf(x) === id)).map(([id, text]) => (
-            <button key={id} type="button" aria-pressed={group === id} onClick={() => { setGroup(id); go(0); }}>{text}</button>
-          ))}
-        </div>
-        {q && (
-          <StepTransition stepKey={q.question_id} index={i} className="cp-step">
-            <Paper q={q} />
-          </StepTransition>
+    <>
+      <Step
+        id="papers"
+        className="ct-papers"
+        title="Past papers"
+        note={`${yearOf(q)}, ${marksText(q.marks)}`}
+        aside={(
+          <div className="ct-filter" role="group" aria-label="Filter by marks">
+            {GROUPS.filter(([id]) => id === 'all' || questions.some((x) => groupOf(x) === id)).map(([id, text]) => (
+              <button key={id} type="button" aria-pressed={group === id} onClick={() => go(1, () => { setGroup(id); setI(0); })}>{text}</button>
+            ))}
+          </div>
         )}
-        <nav className="cp-nav" aria-label="Questions">
-          <button type="button" disabled={i === 0} onClick={() => go(i - 1)}><ArrowLeft size={16} aria-hidden="true" /> Previous</button>
-          <span>{i + 1} of {list.length}</span>
-          <button type="button" className="is-next" onClick={() => (i + 1 < list.length ? go(i + 1) : onClose())}>
-            {i + 1 < list.length ? <>Next <ArrowRight size={16} aria-hidden="true" /></> : 'Finish'}
-          </button>
-        </nav>
-      </main>
-    </div>
+      >
+        <div key={q.question_id} {...swipes((d) => to(i + d))}>
+          <Parts shown={shown} parts={parts.map((p) => ({ ...p, node: typeof p.node === 'function' ? p.node({ got: picks[q.question_id], pick: (k) => setPicks({ ...picks, [q.question_id]: k }) }) : p.node }))} />
+        </div>
+      </Step>
+      <Bar canBack onBack={() => (i > 0 ? to(i - 1) : onClose())} backLabel={i > 0 ? 'Back' : 'Close'} mid={`Question ${i + 1} of ${list.length}`} read={(i + shown / parts.length) / list.length} primary={primary} />
+    </>
   );
 }

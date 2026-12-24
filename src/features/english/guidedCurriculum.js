@@ -50,10 +50,10 @@ function buildLevel1Steps(data, pushStep) {
   const unitLabel = isPoem ? 'block' : 'scene';
   const unitPlural = isPoem ? 'stanza blocks' : 'scenes';
 
-  pushStep(1, 'l1-orient', isPoem ? 'Level 1 · Poem Overview' : 'Level 1 · Story Snapshot', {
+  pushStep(1, 'l1-orient', isPoem ? 'Level 1 · First look' : 'Level 1 · First look', {
     id: 'l1-snapshot',
     type: 'l1_snapshot',
-    title: isPoem ? 'In 20 Seconds & Poetic Form' : 'In 20 Seconds & Setting',
+    title: isPoem ? 'The poem in short' : 'The story in short',
     shortTitle: '20-Sec Snapshot',
     subtitle:
       data.level1?.goal ||
@@ -61,10 +61,10 @@ function buildLevel1Steps(data, pushStep) {
   });
 
   if (data.poetryText?.applicable && data.poetryText.lines?.length > 0) {
-    pushStep(1, 'l1-orient', 'Level 1 · Poem Overview', {
+    pushStep(1, 'l1-orient', 'Level 1 · First look', {
       id: 'l1-poem-text',
       type: 'l1_poem_text',
-      title: 'Read the Full Poem',
+      title: 'Read the whole poem',
       shortTitle: `Full Poem (${data.poetryText.lines.length} Lines)`,
       subtitle: `${data.poetryText.rhyme_and_form || 'Free verse'} · ${data.poetryText.total_lines || data.poetryText.lines.length} numbered lines. Filter by block or read continuously.`,
       poetryText: data.poetryText,
@@ -73,7 +73,7 @@ function buildLevel1Steps(data, pushStep) {
   }
 
   (data.walkthrough || []).forEach((scene) => {
-    pushStep(1, 'l1-walkthrough', isPoem ? 'Level 1 · Poem Line-by-Line' : 'Level 1 · Story Walkthrough', {
+    pushStep(1, 'l1-walkthrough', isPoem ? 'Level 1 · Line by line' : 'Level 1 · Scene by scene', {
       id: `l1-scene-${scene.scene_id}`,
       type: 'l1_scene',
       title: `${scene.scene_id}: ${scene.title}`,
@@ -86,23 +86,23 @@ function buildLevel1Steps(data, pushStep) {
   });
 
   if (data.whosWho?.length > 0) {
-    pushStep(1, 'l1-anchors', isPoem ? 'Level 1 · Figures & Facts' : 'Level 1 · People & Facts', {
+    pushStep(1, 'l1-anchors', isPoem ? 'Level 1 · People and facts' : 'Level 1 · People and facts', {
       id: 'l1-whoswho',
       type: 'l1_whoswho',
-      title: isPoem ? `Figures in the Poem (${data.whosWho.length})` : `Who's Who (${data.whosWho.length} Figures)`,
+      title: isPoem ? `Who is in the poem` : `Who is who`,
       shortTitle: isPoem ? 'Figures in Poem' : "Who's Who",
-      subtitle: 'Know every key figure and perspective in one crisp line.',
+      subtitle: 'Everyone who matters, in one line each.',
       figures: data.whosWho,
     });
   }
 
   if (data.mustRememberFacts?.length > 0) {
-    pushStep(1, 'l1-anchors', isPoem ? 'Level 1 · Figures & Facts' : 'Level 1 · People & Facts', {
+    pushStep(1, 'l1-anchors', isPoem ? 'Level 1 · People and facts' : 'Level 1 · People and facts', {
       id: 'l1-facts',
       type: 'l1_facts',
-      title: `Must-Remember Facts (${data.mustRememberFacts.length})`,
+      title: `Facts to remember (${data.mustRememberFacts.length})`,
       shortTitle: `${data.mustRememberFacts.length} Key Facts`,
-      subtitle: 'Lock in these exact numbers, names, and anchors before moving on.',
+      subtitle: 'Names, numbers and details the board likes to ask.',
       facts: data.mustRememberFacts,
     });
   }
@@ -115,12 +115,12 @@ function buildLevel2Steps(data, pushStep) {
   const themeCount = data.coreThemes?.length || 0;
   const hasTone = (data.toneAndMood || []).length > 0;
 
-  pushStep(2, 'l2-briefing', 'Level 2 · Exam Prep', {
+  pushStep(2, 'l2-briefing', 'Level 2 · Getting ready', {
     id: 'l2-briefing',
     type: 'level_briefing',
     briefingLevel: 2,
     newLabel: 'New',
-    title: "What's New in Level 2",
+    title: "What is new in level 2",
     shortTitle: "What's New (L2)",
     subtitle: data.level2?.goal || `Turn your ${isPoem ? 'poem' : 'story'} memory into 85%+ CBSE board marks.`,
     alreadyMastered: [
@@ -128,106 +128,106 @@ function buildLevel2Steps(data, pushStep) {
     ],
     unlockedItems: [
       {
-        label: hasTone ? 'Core Themes + Tone & Mood' : 'Core Themes + Scene Links',
+        label: hasTone ? 'Main themes, tone and mood' : 'Main themes, scene by scene',
         detail: hasTone
           ? `${themeCount} exam themes + ${data.toneAndMood.length} poetic tone cards mapped to exact lines.`
           : `${themeCount} exam themes mapped directly to chapter scenes.`,
       },
       {
-        label: isPoem ? 'Upgraded Figure Cards' : 'Upgraded Character Cards',
+        label: isPoem ? 'The people, in more depth' : 'The characters, in more depth',
         detail: 'Moves beyond 1-liners to exact NCERT quotes + what to write for marks.',
       },
       {
-        label: 'Devices & Symbols + Exam Lines',
+        label: 'Devices, symbols and lines to use',
         detail: `${data.devicesAndSymbols?.length || 0} craft cards with quotes and copy-paste board sentences.`,
       },
       {
-        label: 'CBSE Question Angles, Trap Shields & 2M Formula',
+        label: 'Board questions, common mistakes and the 2-mark answer',
         detail: 'Exact marking-scheme value points and a 40–50 word 2-mark template.',
       },
     ],
   });
 
   if (data.coreThemes?.length > 0) {
-    pushStep(2, 'l2-themes', hasTone ? 'Level 2 · Themes & Tone' : 'Level 2 · Themes & Characters', {
+    pushStep(2, 'l2-themes', hasTone ? 'Level 2 · Themes and tone' : 'Level 2 · Themes and characters', {
       id: 'l2-themes',
       type: 'l2_themes',
       newLabel: 'New',
-      title: `Core Themes (${data.coreThemes.length})`,
+      title: `Main themes (${data.coreThemes.length})`,
       shortTitle: 'Core Themes',
-      subtitle: 'Connect each block directly to CBSE thematic value points.',
+      subtitle: 'What the chapter is really about, and where it shows.',
       themes: data.coreThemes,
     });
   }
 
   if (hasTone) {
-    pushStep(2, 'l2-themes', 'Level 2 · Themes & Tone', {
+    pushStep(2, 'l2-themes', 'Level 2 · Themes and tone', {
       id: 'l2-tone',
       type: 'l2_tone',
       newLabel: 'New',
-      title: `Tone & Mood (${data.toneAndMood.length})`,
+      title: `Tone and mood (${data.toneAndMood.length})`,
       shortTitle: 'Tone & Mood',
-      subtitle: 'Poetic shifts examiners test directly in 6-mark extract questions.',
+      subtitle: 'How the feeling of the poem changes, line by line.',
       tones: data.toneAndMood,
     });
   }
 
   if (data.characterMarksCards?.length > 0) {
-    pushStep(2, 'l2-themes', hasTone ? 'Level 2 · Themes & Tone' : 'Level 2 · Themes & Characters', {
+    pushStep(2, 'l2-themes', hasTone ? 'Level 2 · Themes and tone' : 'Level 2 · Themes and characters', {
       id: 'l2-chars',
       type: 'l2_characters',
       newLabel: 'Upgraded',
-      title: isPoem ? `Figure Analysis (${data.characterMarksCards.length})` : `Character Marks Cards (${data.characterMarksCards.length})`,
+      title: isPoem ? `The people, for marks (${data.characterMarksCards.length})` : `The characters, for marks (${data.characterMarksCards.length})`,
       shortTitle: isPoem ? 'Figure Analysis' : 'Character Marks',
-      subtitle: 'Builds on Level 1 by adding exact NCERT quotes and exam points.',
+      subtitle: 'The quotes that prove each point, and what to write.',
       characters: data.characterMarksCards,
     });
   }
 
   if (data.devicesAndSymbols?.length > 0) {
-    pushStep(2, 'l2-craft', 'Level 2 · Devices & Symbols', {
+    pushStep(2, 'l2-craft', 'Level 2 · Devices and symbols', {
       id: 'l2-craft',
       type: 'l2_craft',
       newLabel: 'New',
-      title: `Devices & Symbols (${data.devicesAndSymbols.length})`,
+      title: `Devices and symbols (${data.devicesAndSymbols.length})`,
       shortTitle: 'Devices & Symbols',
-      subtitle: 'Each card gives you the quote, simple meaning, and a copy-paste exam sentence.',
+      subtitle: 'The quote, what it means, and a sentence you can use.',
       items: data.devicesAndSymbols,
     });
   }
 
   if (data.whatCbseAsks?.length > 0) {
-    pushStep(2, 'l2-exam', 'Level 2 · CBSE Angles & 2M', {
+    pushStep(2, 'l2-exam', 'Level 2 · In the exam', {
       id: 'l2-asks',
       type: 'l2_cbse_asks',
       newLabel: 'New',
-      title: `What CBSE Actually Asks (${data.whatCbseAsks.length})`,
+      title: `What the board asks (${data.whatCbseAsks.length})`,
       shortTitle: 'CBSE Question Angles',
-      subtitle: 'Hit these exact marking-scheme value points for every popular exam angle.',
+      subtitle: 'The questions that come up most, and the points that score.',
       asks: data.whatCbseAsks,
     });
   }
 
   if (data.sillyMistakes?.length > 0) {
-    pushStep(2, 'l2-exam', 'Level 2 · CBSE Angles & 2M', {
+    pushStep(2, 'l2-exam', 'Level 2 · In the exam', {
       id: 'l2-traps',
       type: 'l2_traps',
       newLabel: 'New',
-      title: `Silly Mistakes to Avoid (${data.sillyMistakes.length})`,
+      title: `Mistakes to avoid (${data.sillyMistakes.length})`,
       shortTitle: 'Trap Shields',
-      subtitle: 'See what loses marks vs. what to write instead.',
+      subtitle: 'What loses marks, and what to write instead.',
       traps: data.sillyMistakes,
     });
   }
 
   if (data.shortAnswer2m) {
-    pushStep(2, 'l2-exam', 'Level 2 · CBSE Angles & 2M', {
+    pushStep(2, 'l2-exam', 'Level 2 · In the exam', {
       id: 'l2-2m',
       type: 'l2_formula_2m',
       newLabel: 'New',
-      title: '2-Mark Short Answer Formula',
+      title: 'The 2-mark answer',
       shortTitle: '2-Mark Formula',
-      subtitle: `Write crisp ${data.shortAnswer2m.word_limit} answers hitting 2 clear value points.`,
+      subtitle: 'Short answers that make two clear points.',
       formulaData: data.shortAnswer2m,
     });
   }
@@ -237,12 +237,12 @@ function buildLevel3Steps(data, pushStep) {
   const insightCount = data.hiddenInsights?.length || 0;
   const wordCount = data.powerWords?.length || 0;
   const pairedNames = (data.crossChapters || []).map((c) => c.paired_chapter).filter(Boolean).join(', ');
-  pushStep(3, 'l3-briefing', 'Level 3 · Topper Mastery', {
+  pushStep(3, 'l3-briefing', 'Level 3 · Going further', {
     id: 'l3-briefing',
     type: 'level_briefing',
     briefingLevel: 3,
     newLabel: 'New',
-    title: "What's New in Level 3",
+    title: "What is new in level 3",
     shortTitle: "What's New (L3)",
     subtitle: data.level3?.goal || 'Push from 85% to 95–100% with topper-exclusive insights and formats.',
     alreadyMastered: [
@@ -250,19 +250,19 @@ function buildLevel3Steps(data, pushStep) {
     ],
     unlockedItems: [
       {
-        label: 'Key Exam Insights & Subtext',
+        label: 'Hidden insights',
         detail: `${insightCount} analytical angles examiners reward that go beyond surface plot.`,
       },
       {
-        label: `Useful Exam Words (${wordCount})`,
+        label: `${wordCount} stronger words`,
         detail: 'Upgraded vocabulary with model sentences for 5-mark answers.',
       },
       {
-        label: '5-Mark Long Answer Kit',
+        label: 'The 5-mark answer',
         detail: '3-paragraph analytical structure (120–150 words) + 5/5 scoring rubric.',
       },
       {
-        label: 'Creative Formats & Cross-Chapter Comparisons',
+        label: 'Creative formats and links to other chapters',
         detail: pairedNames
           ? `Writing format rules + paired tables vs. ${pairedNames}.`
           : 'Writing format blueprints + cross-chapter comparison tables.',
@@ -271,61 +271,61 @@ function buildLevel3Steps(data, pushStep) {
   });
 
   if (data.hiddenInsights?.length > 0) {
-    pushStep(3, 'l3-insights', 'Level 3 · Insights & Words', {
+    pushStep(3, 'l3-insights', 'Level 3 · Insights and words', {
       id: 'l3-insights',
       type: 'l3_insights',
       newLabel: 'New',
-      title: `Hidden Insights (${data.hiddenInsights.length})`,
+      title: `Hidden insights (${data.hiddenInsights.length})`,
       shortTitle: 'Hidden Insights',
-      subtitle: 'Subtext and narrative nuance that separate 95+ answers.',
+      subtitle: 'What most students miss, and examiners look for.',
       insights: data.hiddenInsights,
     });
   }
 
   if (data.powerWords?.length > 0) {
-    pushStep(3, 'l3-insights', 'Level 3 · Insights & Words', {
+    pushStep(3, 'l3-insights', 'Level 3 · Insights and words', {
       id: 'l3-words',
       type: 'l3_power_words',
       newLabel: 'New',
-      title: `Natural Power Words (${data.powerWords.length})`,
+      title: `Words that lift an answer (${data.powerWords.length})`,
       shortTitle: 'Power Words',
-      subtitle: 'Upgrade your phrasing naturally — test yourself before advancing.',
+      subtitle: 'Learn them, then hide the meanings and test yourself.',
       words: data.powerWords,
     });
   }
 
   if (data.longAnswer5m) {
-    pushStep(3, 'l3-writing', 'Level 3 · 5M & Formats', {
+    pushStep(3, 'l3-writing', 'Level 3 · Long answers', {
       id: 'l3-5m',
       type: 'l3_kit_5m',
       newLabel: 'New',
-      title: '5-Mark Long Answer Kit',
+      title: 'The 5-mark answer',
       shortTitle: '5-Mark Answer Kit',
-      subtitle: `3-paragraph analytical structure within ${data.longAnswer5m.word_limit}.`,
+      subtitle: 'Three paragraphs that build one argument.',
       kit: data.longAnswer5m,
     });
   }
 
   if (data.creativeFormats?.length > 0) {
-    pushStep(3, 'l3-writing', 'Level 3 · 5M & Formats', {
+    pushStep(3, 'l3-writing', 'Level 3 · Long answers', {
       id: 'l3-formats',
       type: 'l3_formats',
       newLabel: 'New',
-      title: `Creative Format Cards (${data.creativeFormats.length})`,
+      title: `Creative formats (${data.creativeFormats.length})`,
       shortTitle: 'Creative Formats',
-      subtitle: 'Creative writing blueprints with must-include elements and opening/closing lines.',
+      subtitle: 'What to include, how to open and how to close.',
       formats: data.creativeFormats,
     });
   }
 
   if (data.crossChapters?.length > 0) {
-    pushStep(3, 'l3-cross', 'Level 3 · Cross-Chapter', {
+    pushStep(3, 'l3-cross', 'Level 3 · Other chapters', {
       id: 'l3-cross',
       type: 'l3_cross',
       newLabel: 'New',
-      title: `Cross-Chapter Cards (${data.crossChapters.length})`,
+      title: `Links to other chapters (${data.crossChapters.length})`,
       shortTitle: 'Cross-Chapter Links',
-      subtitle: `Compare ${data.meta?.chapter_title || 'this chapter'} cleanly with Vistas and Flamingo pairings.`,
+      subtitle: 'Chapters the board likes to pair with this one.',
       comparisons: data.crossChapters,
     });
   }
@@ -374,15 +374,15 @@ export function buildGuidedPath(data, maxUnlockedTier = 'weak') {
       ? data.level2?.unlock_level_3_check || []
       : data.level3?.topper_ready_check || [];
 
-  pushStep(tierMeta.levelNum, `l${tierMeta.levelNum}-checkpoint`, `${tierMeta.shortName} · Checkpoint`, {
+  pushStep(tierMeta.levelNum, `l${tierMeta.levelNum}-checkpoint`, `${tierMeta.shortName} · Last check`, {
     id: `${tier}-checkpoint`,
     type: 'checkpoint',
     title:
       tier === 'weak'
-        ? 'A Quick Check Before Level 2'
+        ? 'A quick check before level 2'
         : tier === 'moderate'
-        ? 'A Quick Check Before Level 3'
-        : 'Final Mastery Check',
+        ? 'A quick check before level 3'
+        : 'Your last check',
     shortTitle: tier === 'topper' ? 'Mastery Check' : `Move to Level ${tierMeta.levelNum + 1}`,
     subtitle:
       tierMeta.nextTier
@@ -410,7 +410,7 @@ export function buildGuidedPath(data, maxUnlockedTier = 'weak') {
   // Locked future levels shown in rail so students understand the full roadmap
   const lockedLevels = [];
   if (tier === 'weak') {
-    lockedLevels.push({ levelNum: 2, label: 'Level 2 · Exam Prep' });
+    lockedLevels.push({ levelNum: 2, label: 'Level 2 · Getting ready' });
     lockedLevels.push({ levelNum: 3, label: 'Level 3 · Topper' });
   } else if (tier === 'moderate') {
     lockedLevels.push({ levelNum: 3, label: 'Level 3 · Topper' });

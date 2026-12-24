@@ -1,18 +1,15 @@
 import React, { useState, useEffect, useMemo, useRef, useCallback } from 'react';
-import { Link } from 'react-router-dom';
-import { ArrowLeft, Zap, PenTool } from 'lucide-react';
-import { useReducedMotion } from 'framer-motion';
-import '../lesson/lesson.css';
-import '../lesson/path.css';
+import { PenLine, Timer } from 'lucide-react';
+import useSiteTheme from '../../components/useSiteTheme';
 import { hasContent } from '../../utils/content';
 import { recordLastActivity } from '../../utils/resumeActivity';
 import { normalizeEnglish } from './normalizeEnglish';
 import { buildGuidedPath, TIER_PROFILES } from './guidedCurriculum';
-import { estimatePathMinutes, friendlyStepTitle, locateStep, pickCheer, stripLevelPrefix } from '../lesson/path';
-import GuidedOnboarding from './views/GuidedOnboarding';
-import GuidedPlayerView from './views/GuidedPlayerView';
-import RapidRevisionView from './views/RapidRevisionView';
-import LessonShell from '../lesson/LessonShell';
+import { estimatePathMinutes, friendlyStepTitle, locateStep, pickCheer } from '../lesson/path';
+import Lesson, { Bar, go } from '../guided/Lesson';
+import ChapterStart from './views/ChapterStart';
+import ChapterStep from './views/ChapterStep';
+import Recap from './views/Recap';
 
 function loadSavedState(storageKey) {
   try {
@@ -29,7 +26,6 @@ function GuidedLesson({ content, chapterId }) {
   const data = useMemo(() => normalizeEnglish(content), [content]);
   const storageKey = data ? `lumina-ev3-${data.unitId}` : 'lumina-ev3-default';
   const saved = useMemo(() => loadSavedState(storageKey), [storageKey]);
-  const reduceMotion = useReducedMotion();
 
   // Primary mode: 'guided' (step-by-step path) | 'revision' (1-Min Recap)
   const [mode, setMode] = useState(saved.mode === 'revision' ? 'revision' : 'guided');
@@ -37,10 +33,9 @@ function GuidedLesson({ content, chapterId }) {
   const [stepByTier, setStepByTier] = useState(saved.stepByTier || { weak: 0, moderate: 0, topper: 0 });
   const [completedSteps, setCompletedSteps] = useState(Array.isArray(saved.completedSteps) ? saved.completedSteps : []);
 
-  // Theme & focus
-  const [paperTheme, setPaperTheme] = useState(Boolean(saved.paperTheme));
-  const [mobileStepsOpen, setMobileStepsOpen] = useState(false);
-  const [unlockEvent, setUnlockEvent] = useState(null);
+  const [siteTheme] = useSiteTheme();
+  const paperTheme = siteTheme === 'paper';
+  const [stepsOpen, setStepsOpen] = useState(false);
   const [toast, setToast] = useState(null);
 
   // Saved state helpers
@@ -49,7 +44,8 @@ function GuidedLesson({ content, chapterId }) {
 
   const guidedPath = useMemo(() => buildGuidedPath(data, guidedTier || 'weak'), [data, guidedTier]);
 
-  const currentStepIndex = guidedTier ? stepByTier[guidedTier] || 0 : 0;
+  // clamped, as a chapter may have fewer steps than when it was last open
+  const currentStepIndex = guidedTier ? Math.min(Math.max(0, stepByTier[guidedTier] || 0), guidedPath.steps.length - 1) : 0;
 
   // Persist system progress & record resume activity
   useEffect(() => {
@@ -99,14 +95,13 @@ function GuidedLesson({ content, chapterId }) {
       id: 'welcome',
       kind: 'welcome',
       title: 'Welcome back',
-      detail: `Picking up at “${friendlyStepTitle(step)}”`,
+      detail: `you were at “${friendlyStepTitle(step)}”`,
       duration: 3200,
     });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [data]);
 
   const dismissToast = useCallback(() => setToast(null), []);
-  const dismissUnlock = useCallback(() => setUnlockEvent(null), []);
 
   if (!data) throw new Error('This lesson is not in the format the app reads.');
 
@@ -115,16 +110,19 @@ function GuidedLesson({ content, chapterId }) {
 
   // Guided handlers
   const handleSelectTier = (tierId) => {
+    if (!stepByTier[tierId]) {
+      // a level opened for the first time starts at the first step not done yet
+      const first = buildGuidedPath(data, tierId).steps.findIndex((s) => !completedSteps.includes(s.id));
+      setStepByTier((prev) => ({ ...prev, [tierId]: Math.max(0, first) }));
+    }
     setGuidedTier(tierId);
     setMode('guided');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   const setStepForCurrentTier = (nextIdx) => {
     if (!guidedTier) return;
     const clamped = Math.min(Math.max(0, nextIdx), Math.max(0, guidedPath.steps.length - 1));
     setStepByTier((prev) => ({ ...prev, [guidedTier]: clamped }));
-    window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
   };
 
   const handleCompleteAndNext = () => {
@@ -143,15 +141,15 @@ function GuidedLesson({ content, chapterId }) {
           ? {
               id: Date.now(),
               kind: 'milestone',
-              title: `${stripLevelPrefix(stage.label)} complete`,
-              detail: remaining > 1 ? `Lovely. ${remaining} steps to go in this level.` : 'Almost there. One last check.',
+              title: 'That part is done',
+              detail: remaining > 1 ? `${remaining} steps to go` : 'one last check',
               duration: 2600,
             }
           : {
               id: Date.now(),
               kind: 'check',
               title: pickCheer(nextCompleted.length),
-              detail: remaining > 0 ? `${remaining} step${remaining === 1 ? '' : 's'} to go` : 'Level complete',
+              detail: remaining > 0 ? `${remaining} step${remaining === 1 ? '' : 's'} to go` : 'level complete',
             }
       );
     }
@@ -175,26 +173,11 @@ function GuidedLesson({ content, chapterId }) {
       ...prev,
       [nextTierId]: typeof startAt === 'number' && startAt >= 0 ? startAt : 0,
     }));
-    if (nextProfile) {
-      setUnlockEvent({
-        id: Date.now(),
-        levelNum: nextProfile.levelNum,
-        title: `Level ${nextProfile.levelNum} Unlocked`,
-        tierLabel: nextProfile.name,
-        subtitle:
-          nextProfile.levelNum === 2
-            ? 'Character arcs, poetic craft, and CBSE answer templates are now ready.'
-            : 'Cross-chapter synthesis, top-mark phrasing, and examiner polish are now ready.',
-        mode: 'study',
-      });
-    }
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    setToast({ id: Date.now(), title: `Level ${nextProfile.levelNum} is open.`, duration: 3200 });
   };
 
-  const openRecap = () => {
-    setMode('revision');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
+  const openRecap = (from) => go('out', () => setMode('revision'), from);
+  const closeRecap = (from) => go('in', () => setMode('guided'), from);
 
   const changeLevel = () => {
     setMode('guided');
@@ -205,114 +188,62 @@ function GuidedLesson({ content, chapterId }) {
     setCheckedCriteria((prev) => (prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]));
   };
 
-  // Onboarding Screen when in guided mode and no tier chosen yet
   if (mode === 'guided' && !guidedTier) {
-    return (
-      <GuidedOnboarding
-        data={data}
-        practiceUrl={practiceUrl}
-        completedSteps={completedSteps}
-        paperTheme={paperTheme}
-        onSelectTier={handleSelectTier}
-        onOpenLibrary={openRecap}
-      />
-    );
+    return <ChapterStart data={data} drawing={chapterId} practiceUrl={practiceUrl} completedSteps={completedSteps} onSelectTier={handleSelectTier} onOpenRecap={() => openRecap()} />;
   }
 
   const activeTierProfile = TIER_PROFILES[guidedTier || 'weak'];
   const currentStep = guidedPath.steps[currentStepIndex];
-  const guidedDoneInTier = guidedPath.steps.filter((s) => completedSteps.includes(s.id)).length;
-  const minutesLeft = estimatePathMinutes(guidedPath.steps, data, completedSteps);
-  const levelLabel = mode === 'revision' ? '1-Min Recap' : activeTierProfile.name;
-
-  const shellActions = [
-    mode === 'revision'
-      ? { key: 'back', label: 'Back to path', icon: ArrowLeft, onClick: () => setMode('guided') }
-      : { key: 'recap', label: '1-Min Recap', icon: Zap, onClick: openRecap },
-    practiceUrl && { key: 'practice', label: 'Practice', icon: PenTool, to: `${practiceUrl}?level=${guidedTier || 'weak'}`, emphasis: true },
-  ].filter(Boolean);
+  const inRecap = mode === 'revision';
 
   return (
-    <>
-      <LessonShell
-        paperTheme={paperTheme}
-        onToggleTheme={() => setPaperTheme((p) => !p)}
-        backTo={backTo}
-        backLabel={meta.book || 'Literature'}
-        eyebrow={`${meta.book} · ${meta.genre ? meta.genre.charAt(0).toUpperCase() + meta.genre.slice(1) : 'Prose'}`}
-        title={meta.chapter_title}
-        subtitle={meta.author_or_poet}
-        levelLabel={levelLabel}
-        stages={guidedPath.stages}
-        itemsKey="steps"
-        completedIds={completedSteps}
-        currentItemId={currentStep?.id}
-        currentItemIndex={mode === 'guided' ? currentStepIndex : -1}
-        currentStageId={mode === 'guided' ? currentStep?.stageId : null}
-        currentLevelNum={currentStep?.levelNum || activeTierProfile.levelNum}
-        maxUnlockedLevelNum={activeTierProfile.levelNum}
-        onSelectIndex={(idx) => {
-          setMode('guided');
-          setStepForCurrentTier(idx);
-        }}
-        onChangeLevel={changeLevel}
-        progressDone={guidedDoneInTier}
-        progressTotal={guidedPath.steps.length}
-        minutesLeft={minutesLeft}
-        showPath={mode === 'guided'}
-        actions={shellActions}
-        stepsOpen={mobileStepsOpen}
-        onStepsOpenChange={setMobileStepsOpen}
-        sheetTitle={activeTierProfile.name}
-        toast={toast}
-        onToastDone={dismissToast}
-        unlockEvent={unlockEvent}
-        onUnlockDismiss={dismissUnlock}
-      >
-        {mode === 'revision' ? (
-          <RapidRevisionView
-            data={data}
-            checkedCriteria={checkedCriteria}
-            onToggleCriterion={toggleCriterion}
-            onResetChecklist={() => setCheckedCriteria([])}
-          />
-        ) : (
-          <GuidedPlayerView
-            data={data}
-            path={guidedPath}
-            practiceUrl={practiceUrl}
-            stepIndex={currentStepIndex}
-            completedSteps={completedSteps}
-            checkedCriteria={checkedCriteria}
-            onPrevStep={() => setStepForCurrentTier(currentStepIndex - 1)}
-            onJumpToStep={setStepForCurrentTier}
-            onCompleteAndNext={handleCompleteAndNext}
-            onLevelUp={handleLevelUp}
-            onToggleCriterion={toggleCriterion}
-            onOpenLibrary={openRecap}
-            onOpenSteps={() => setMobileStepsOpen(true)}
-          />
-        )}
-      </LessonShell>
-
-      {/* Phone bar while in the recap */}
-      {mode === 'revision' && (
-        <div className={`ev2-root ${paperTheme ? 'is-paper' : ''}`} style={{ minHeight: 0, display: 'contents' }}>
-          <nav className="ev2-mobile-bar" style={{ gridTemplateColumns: practiceUrl ? 'repeat(2, 1fr)' : '1fr' }} aria-label="Recap controls">
-            <button type="button" className="ev2-mobile-tab is-active" onClick={() => setMode('guided')}>
-              <ArrowLeft size={18} />
-              <span>Back to path</span>
-            </button>
-            {practiceUrl && (
-              <Link to={`${practiceUrl}?level=${guidedTier || 'weak'}`} className="ev2-mobile-tab" style={{ textDecoration: 'none' }}>
-                <PenTool size={18} />
-                <span>Practice</span>
-              </Link>
-            )}
-          </nav>
-        </div>
+    <Lesson
+      title={meta.chapter_title}
+      about={meta.author_or_poet}
+      level={activeTierProfile.name.replace(' · ', ', ')}
+      backTo={backTo}
+      backLabel={meta.book || 'English'}
+      stages={guidedPath.stages}
+      completedIds={completedSteps}
+      currentItemId={currentStep?.id}
+      minutesLeft={estimatePathMinutes(guidedPath.steps, data, completedSteps)}
+      showPath={!inRecap}
+      onSelectIndex={setStepForCurrentTier}
+      onChangeLevel={changeLevel}
+      actions={[
+        !inRecap && { key: 'recap', label: 'One-minute recap', icon: Timer, onClick: () => openRecap() },
+        practiceUrl && { key: 'practice', label: 'Practice', icon: PenLine, to: `${practiceUrl}?level=${guidedTier || 'weak'}` },
+      ].filter(Boolean)}
+      stepsOpen={stepsOpen}
+      onStepsOpenChange={setStepsOpen}
+      toast={toast}
+      onToastDone={dismissToast}
+    >
+      {inRecap ? (
+        <>
+          <Recap data={data} checked={checkedCriteria} onToggle={toggleCriterion} onReset={() => setCheckedCriteria([])} />
+          <Bar onBack={closeRecap} backLabel="Close" mid="" primary={{ long: guidedTier ? 'Back to the lesson' : 'Choose a level', tone: 'next', onClick: closeRecap }} />
+        </>
+      ) : (
+        <ChapterStep
+          key={currentStep.id}
+          data={data}
+          path={guidedPath}
+          practiceUrl={practiceUrl}
+          step={currentStep}
+          completedSteps={completedSteps}
+          checkedCriteria={checkedCriteria}
+          onJump={(index, from) => go(index > currentStepIndex ? 1 : -1, () => setStepForCurrentTier(index), from)}
+          onNext={(from) => go(1, handleCompleteAndNext, from)}
+          onLevelUp={(from) => go(1, () => handleLevelUp(activeTierProfile.nextTier), from)}
+          onToggleCriterion={toggleCriterion}
+          onFinish={(from) => go('out', () => {
+            if (!completedSteps.includes(currentStep.id)) setCompletedSteps([...completedSteps, currentStep.id]);
+            setMode('revision');
+          }, from)}
+        />
       )}
-    </>
+    </Lesson>
   );
 }
 

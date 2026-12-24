@@ -73,12 +73,6 @@ export function locateStep(path, step) {
   return { stage, position: Math.max(1, position), total: stage.steps.length };
 }
 
-/** Short noun used in "Scene 2 of 8" style labels. */
-export function stepUnitNoun(step, data) {
-  if (step?.type === 'l1_scene') return data?.isPoem ? 'Part' : 'Scene';
-  return 'Step';
-}
-
 const CHEERS = ['Nice work', 'Good going', 'One more done', 'Steady progress', 'Well read', 'You’re on track'];
 
 export function pickCheer(seed = 0) {

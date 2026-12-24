@@ -29,9 +29,11 @@ src/
   main.jsx, App.jsx, routes.js   start-up and the list of pages
   pages/                         one file per page
   components/                    the site around the lessons: navbar, footer, search, subject lists
-    journey/                     moving between pages as if they were one place, with the line carried along
+    journey/                     moving between pages as if they were one place, with the line carried along;
+                                 glide.js does the same between the steps of a lesson
   features/                      the lesson screens, one folder per subject
-    lesson/                      shared by all subjects: lesson frame, steps, progress, level picker
+    guided/                      the lesson frame of English, writing and physics: one line of handwriting, one loop per step
+    lesson/                      the lesson frame of the other subjects: steps and progress
     coming-soon/                 the page a chapter shows until its lesson is written
     creator/                     the creator page: the line portrait, the line down the page, the suggestion sheet
     drawings/                    the moving drawing of every chapter, used by coming soon and search

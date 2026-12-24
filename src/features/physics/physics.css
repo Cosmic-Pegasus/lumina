@@ -1,22 +1,4 @@
-/* ==========================================================================
-   Physics lessons
-   Warm Gaslight Night (#131210) & Archival Paper (#f8f5ef) themes.
-   Single brass accent (#dfa44d), focused one-card-at-a-time progression.
-   ========================================================================== */
-
-.pv2-mono {
-  font-family: var(--font-mono);
-  font-variant-numeric: tabular-nums;
-}
-
-/* Main Focus Workspace */
-
-.pv2-well {
-  background: var(--raised);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 16px;
-}
+/* Physics figures and graphs. How they sit on a lesson page is in pages.css. */
 
 /* Graph SVG styling */
 .pv2-graph-wrap {
@@ -59,10 +41,7 @@
   color: var(--ink);
 }
 
-/* ==========================================================================
-   Dual-Theme Inline Physics Visual Assets (.svg CSS Variables + Raster Images)
-   Matches Lumina Warm Gaslight Night (:root) and Archival Paper (.is-paper)
-   ========================================================================== */
+/* The colours a figure is drawn with, when no page sets its own */
 :root {
   --lumina-svg-bg: #1B1917;
   --lumina-svg-border: #2A2622;
@@ -105,10 +84,7 @@
   display: block;
 }
 
-
-/* ==========================================================================
-   Computed physics diagrams (diagram/PhysicsDiagram.jsx)
-   ========================================================================== */
+/* Figures worked out from their spec (diagram/PhysicsDiagram.jsx) */
 .pd-figure {
   margin: 0 auto;
   background: var(--lumina-svg-bg);
@@ -141,7 +117,6 @@
 @media (prefers-reduced-motion: reduce) {
   .pd-draw, .pd-pop, .is-seen .pd-draw, .is-seen .pd-pop { animation: none; stroke-dashoffset: 0; opacity: var(--pd-o, 1); }
 }
-
 
 /* Sentences that would be too small inside a phone-sized figure */
 .pd-notes { display: grid; gap: 4px; margin: 0; padding: 10px 14px 12px; list-style: none; border-top: 1px solid var(--lumina-svg-border); font-size: 14px; line-height: 1.5; color: var(--muted); }

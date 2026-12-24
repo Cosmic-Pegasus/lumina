@@ -1,20 +1,8 @@
 import React, { useEffect, useState } from 'react';
 import { Navigate, useParams } from 'react-router-dom';
-import '../features/lesson/lesson.css';
-import '../features/lesson/path.css';
-import '../features/lesson/practice.css';
 import EnglishPractice from '../features/english/practice/EnglishPractice';
 import PhysicsPractice from '../features/physics/PhysicsPractice';
-import { readTheme } from '../components/useSiteTheme';
 import { hasContent, loadContent } from '../utils/content';
-
-function Frame({ children }) {
-  return (
-    <div className={`ev2-root ev2-calm is-zen ${readTheme() === 'paper' ? 'is-paper' : ''}`} style={{ display: 'block' }}>
-      {children}
-    </div>
-  );
-}
 
 function Practice({ subjectId, chapterId }) {
   const [data, setData] = useState(null);
@@ -32,15 +20,7 @@ function Practice({ subjectId, chapterId }) {
   }, [subjectId, chapterId]);
 
   if (error) throw error; // the page guard in App offers a way out
-  if (!data) {
-    return (
-      <Frame>
-        <div className="ev2-prac-empty">
-          <p>Getting your practice ready…</p>
-        </div>
-      </Frame>
-    );
-  }
+  if (!data) return <div className="app-wait" />;
   return subjectId === 'physics' ? (
     <PhysicsPractice questionContent={data.questions} studyContent={data.study} chapterId={chapterId} />
   ) : (

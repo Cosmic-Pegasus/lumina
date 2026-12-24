@@ -74,7 +74,7 @@ function curveTone(c, others) {
 }
 
 const tidyLabel = (s) => String(s).replace(/\s*\((?:dashed )?reference\)/i, '').replace(/^(\S+ = [^[]*)\s*\[Line ([IVX]+)\]/, '$1 (line $2)');
-const caption = (axis) => String(axis.label_text).replace(/\s*\(left:.*\)$/, ' (0 is pure liquid 1, 1 is pure liquid 2)').replace(/\s*\(x₂: 0 → 1; x₁: 1 → 0\)$/, ', x₂');
+export const axisName = (axis) => String(axis.label_text).replace(/\s*\(left:.*\)$/, ' (0 is pure liquid 1, 1 is pure liquid 2)').replace(/\s*\(x₂: 0 → 1; x₁: 1 → 0\)$/, ', x₂');
 
 export default function ChemGraph({ graph }) {
   const box = useRef(null);
@@ -100,7 +100,7 @@ export default function ChemGraph({ graph }) {
   }, [graph]);
 
   const H = Math.round(Math.min(340, Math.max(250, width * 0.6)));
-  const named = typeof graph.x_axis.ticks[0] === 'string'; // elements along the bottom, not numbers
+  const named = typeof graph.x_axis.ticks[0] === 'string' && Number.isNaN(Number(graph.x_axis.ticks[0])); // elements along the bottom, not numbers
   const measured = Boolean(graph.curves[0].sample_points);
   const xTicks = graph.x_axis.ticks.map((t, i) => (named ? { v: graph.x_axis.min + i, label: t } : tickValue(t)));
   const rows = named ? Math.max(...xTicks.map((t) => t.label.split('/').length)) : 1;
@@ -137,7 +137,7 @@ export default function ChemGraph({ graph }) {
     <div className="ch-graph">
       <div className="ch-graph-y">
         <span>
-          <T>{caption(graph.y_axis)}</T>
+          <T>{axisName(graph.y_axis)}</T>
           {graph.y_axis.unit && !/unitless/.test(graph.y_axis.unit) && <T>{`, ${graph.y_axis.unit}`}</T>}
         </span>
         <span className="ch-graph-read" aria-hidden="true">
@@ -196,7 +196,7 @@ export default function ChemGraph({ graph }) {
         </svg>
       </div>
       <p className="ch-graph-x">
-        <T>{caption(graph.x_axis)}</T>
+        <T>{axisName(graph.x_axis)}</T>
         {graph.x_axis.unit && !/unitless|×|element|^group$/i.test(graph.x_axis.unit) && `, ${graph.x_axis.unit}`}
       </p>
       <div className="ch-graph-key">

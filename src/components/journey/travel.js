@@ -49,7 +49,7 @@ export const tappedNow = () => (tapped && performance.now() - tapped.at < 400 &&
 
 const words = (el) => el.textContent.trim().toLowerCase();
 const nameIn = (el) => el.querySelector('.ix-name, .sh-name, strong') || el;
-const title = () => [...document.querySelectorAll('h1')].find((h) => h.getBoundingClientRect().width > 0);
+const title = () => [...document.querySelectorAll('[data-title]')].find((h) => h.getBoundingClientRect().width > 0) || [...document.querySelectorAll('h1')].find((h) => h.getBoundingClientRect().width > 0);
 
 /** Where a text starts on the screen, its size, and whether it is on one line. */
 function place(el) {
@@ -86,7 +86,7 @@ const inkOf = (el) => (el && getComputedStyle(el).getPropertyValue('--line').tri
 
 /** The link on this page that leads to `path`: where the page we came out of lies. */
 function doorTo(path, name) {
-  const doors = [...document.querySelectorAll(`#root [data-to="${path}"], #root a[href="${path}"]`)].filter((a) => !a.closest('.nv, .sbar, .ft') && a.getBoundingClientRect().width > 0);
+  const doors = [...document.querySelectorAll(`#root [data-to="${path}"], #root a[href="${path}"], #root a[href^="${path}?"]`)].filter((a) => !a.closest('.nv, .sbar, .ft') && a.getBoundingClientRect().width > 0);
   const door = doors.find((a) => words(nameIn(a)) === name) || doors[0];
   if (!door) return null;
   const r = door.getBoundingClientRect();
@@ -194,7 +194,7 @@ export async function travel({ from, to, back, swap, link }) {
       p.currentTime = 0;
       p.play();
     });
-    line.bend(oldLine || underline(a.w ? a : point), newLine || underline(point), colours, time, !newLine);
+    line.bend(oldLine || underline(a.w ? a : point), newLine || underline(point), colours, time, !newLine || newLine.faint);
   } catch {
     // the browser gave the move up (a hidden tab, a second tap): the next page is simply there
   }

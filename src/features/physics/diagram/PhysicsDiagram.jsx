@@ -150,7 +150,7 @@ export default function PhysicsDiagram({ spec, step, showCaption = true, classNa
   if (!spec) return null;
   if (scene.error) {
     return import.meta.env.DEV ? (
-      <div className="pv2-well !py-2 !px-3 text-xs text-[var(--faint)]">
+      <div className="py-2 text-xs text-[var(--faint)]">
         Diagram {spec.id} failed: {scene.error}
       </div>
     ) : null;

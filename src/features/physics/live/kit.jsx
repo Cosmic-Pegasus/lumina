@@ -19,7 +19,7 @@ export const C = {
   bg: 'var(--lumina-svg-bg)',
 };
 
-/** \pos{} \neg{} \fld{} \frc{} in the data become inline colours; physicsShow.css swaps in the theme's shade. */
+/** \pos{} \neg{} \fld{} \frc{} in the data become inline colours; pages.css swaps in the theme's shade. */
 export const paint = (s) =>
   String(s)
     .replace(/\\pos(?=\{)/g, '\\textcolor{#d9777f}')
