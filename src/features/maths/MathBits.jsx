@@ -1,8 +1,9 @@
 import React, { createContext, useContext, useState } from 'react';
-import { motion, useReducedMotion } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { Check, X } from 'lucide-react';
 import { Fit, Label, Tex } from '../chemistry/ChemBits';
 import { marksText, printedLength } from '../chemistry/chemText';
+import { useCalm } from '../../utils/motion';
 
 export { Fit, Label, Tex };
 
@@ -97,7 +98,7 @@ export function Tally({ earned, total }) {
 
 /** Pick one. The right one lights up; a wrong pick is shown beside it, never scolded. */
 export function Choices({ options, answer, onPick, picked: held }) {
-  const reduce = useReducedMotion();
+  const reduce = useCalm();
   const [own, setOwn] = useState(null);
   const picked = held ?? own;
   const open = picked === null;

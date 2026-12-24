@@ -1,7 +1,8 @@
 import React, { useMemo, useState } from 'react';
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
+import { AnimatePresence, motion } from 'framer-motion';
 import { Check, Minus, Plus, RotateCcw } from 'lucide-react';
 import { EASE, T, shuffled } from '../maths/MathBits';
+import { useCalm } from '../../utils/motion';
 
 export { EASE, T };
 
@@ -39,7 +40,7 @@ export const Readout = ({ items }) => (
 
 /** items: [text, bin, why?]. The card flies into the bin you tap when it belongs there. */
 export function SortGame({ bins, items, seed = 's' }) {
-  const reduce = useReducedMotion();
+  const reduce = useCalm();
   const list = useMemo(() => shuffled(items.map(([text, bin, why], id) => ({ id, text, bin, why })), seed), [items, seed]);
   const [n, setN] = useState(0);
   const [miss, setMiss] = useState(null);

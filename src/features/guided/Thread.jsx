@@ -1,8 +1,9 @@
 import React, { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { asPath, drawLine, pointAt, runner, shake } from './lines';
 import './thread.css';
+import { isCalm } from '../../utils/motion';
 
-const calm = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const calm = () => isCalm();
 const ease = (t) => (t < 0.5 ? 4 * t ** 3 : 1 - (2 - 2 * t) ** 3 / 2);
 const START = [0];
 

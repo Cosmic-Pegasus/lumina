@@ -1,5 +1,5 @@
 import React, { useEffect, useRef } from 'react';
-import { useReducedMotion } from 'framer-motion';
+import { useCalm } from '../utils/motion';
 import { BOX, DETAILS, pointsOf, warmLines } from './lines';
 
 const LEAD = 34;
@@ -17,7 +17,7 @@ const ease = (t) => 1 - (1 - t) ** 3;
  * Moving a pointer across it plucks it like a string. Nothing runs while it is at rest.
  */
 export default function LineStage({ subject, stageRef, figRef, wordRef, holdRef }) {
-  const reduced = useReducedMotion();
+  const reduced = useCalm();
   const svg = useRef(null);
   const line = useRef(null);
   const details = useRef(null);

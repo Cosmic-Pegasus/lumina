@@ -28,9 +28,9 @@ npm run dev
 src/
   main.jsx, App.jsx, routes.js   start-up and the list of pages
   pages/                         one file per page
-  components/                    the site around the lessons: navbar, footer, search, chapter lists
+  components/                    the site around the lessons: navbar (NavLine.jsx is its line), footer, search, chapter lists
     chapters/                    how each subject lists its chapters: bookshelf, circuit, molecule, protractor, running track
-    journey/                     moving between pages as if they were one place, with the line carried along;
+    journey/                     moving between pages as if they were one place, with the line carried along; lens.js opens a page out of search;
                                  glide.js does the same between the steps of a lesson
       acts.js                    how a chapter opens in each subject (handwriting, charges, a carbon chain, rolling circles, runners)
       letters.js                 the joined-up handwriting, one stroke per letter
@@ -38,13 +38,13 @@ src/
     guided/                      the lesson frame of every subject; lines.js draws the progress line of each one
     lesson/                      reading a chapter as steps, and the words said between them
     coming-soon/                 the page a chapter shows until its lesson is written
-    creator/                     the creator page: the line portrait, the line down the page, the suggestion sheet
+    creator/                     the creator page: the line portrait, the line down the page, the suggestion sheet; Signature.jsx links to it from the home page
     drawings/                    the moving drawing of every chapter, used by coming soon and search
     english/  writing/  physics/  chemistry/  maths/  physical-education/
   content/                       the lessons themselves, as JSON
     <subject>/<chapter>/lesson.json, practice.json, papers.json
   data/                          chapters.js (the syllabus) and catalogue.js (subjects, links, search)
-  utils/                         loading content, last activity, maths text
+  utils/                         loading content, last activity, maths text; motion.js decides whether the site moves
 docs/                            how to write new content for each subject
 scripts/                         the two content checkers
 public/                          files served as they are
@@ -66,3 +66,7 @@ There is nothing to switch on. A chapter whose `lesson.json` is empty shows a co
 ## Put it online
 
 `netlify.toml` and `vercel.json` are ready for either host. Both send every address to `index.html`, so links to inner pages work.
+
+## Animations
+
+They play on every device, even one that asks for less motion, because the lessons teach with them. Such a student is told once and can turn them off, and anyone can do so in the footer. Code asks `isCalm()` or `useCalm()` from `src/utils/motion.js`, and css uses `[data-still]`; never use `prefers-reduced-motion`.

@@ -2,7 +2,9 @@ import { flushSync } from 'react-dom';
 import { LIVE_SUBJECTS, subjectOf } from '../../data/catalogue';
 import { layLine, lineOnPage, underline } from './line';
 import { ACTS } from './acts';
+import { focus, lensAt, look } from './lens';
 import { N, flat, mix, inOut, part, readDoor, readTitle, surface } from './stage';
+import { isCalm } from '../../utils/motion';
 
 /**
  * Moving between pages as if they were one place. The next page already lies inside the word that was tapped, very small;
@@ -140,10 +142,12 @@ const painted = new Set(); // pages opened since the site loaded: the first time
 /** Moves from one page to the next. `swap` puts the next page in place, and is always called. */
 export async function travel({ from, to, back, swap, link }) {
   running?.skipTransition();
-  const [opens, subject] = opening(from, to, back, link);
-  const way = opens || heading(from, to, back);
+  const found = document.querySelector('dialog[open] [aria-selected="true"]'); // leaving from the search screen
+  const [opens, subject] = found && depth(to) !== 3 ? [] : opening(found ? '/' : from, to, back, found || link);
+  const lens = found && !opens ? lensAt(found.closest('dialog')) : null;
+  const way = opens || (lens ? 'lens' : heading(from, to, back));
   let scene = opens && ACTS[subject];
-  const near = link && !link.closest('.nv, .sbar, .ft') ? link : null;
+  const near = found || (link && !link.closest('.nv, .sbar, .ft') ? link : null);
   const oldGround = ground();
   const oldTitle = title();
   const oldName = oldTitle && words(oldTitle);
@@ -159,7 +163,8 @@ export async function travel({ from, to, back, swap, link }) {
     el.setAttribute(attr, value);
     marked.push([el, attr]);
   };
-  let time = window.innerWidth < 820 ? 780 : 960;
+  let time = (window.innerWidth < 820 ? 780 : 960) * (lens ? 1.45 : 1);
+  if (lens) root.classList.add('is-looking');
   // the name is drawn by the act, so on the page itself it waits unseen
   let name = scene && way === 'out' ? readTitle(oldTitle) : null;
   let door = scene && way === 'in' ? readDoor(near, a) : null;
@@ -231,7 +236,7 @@ export async function travel({ from, to, back, swap, link }) {
     // while held, the next page lies unseen at its full size, so it is painted once and sharp
     const hold = () => played.forEach((p) => {
       p.pause();
-      if (p.effect.pseudoElement === '::view-transition-new(world)' && p.effect.getKeyframes()[0].transform) p.currentTime = time;
+      if (p.effect.pseudoElement === '::view-transition-new(world)' && (p.effect.getKeyframes()[0].transform || p.effect.getKeyframes()[0].clipPath)) p.currentTime = time;
     });
     play('::view-transition', { backgroundColor: [oldGround.colour, newGround.colour] });
     // both pictures hang from the top of the new page, however far each one is scrolled
@@ -253,6 +258,13 @@ export async function travel({ from, to, back, swap, link }) {
       play(`::view-transition-${before}(world)`, [{ opacity: 1, easing: 'ease-in' }, { opacity: 0.002, offset: 0.24 }, { opacity: 0.002 }], both);
       play(`::view-transition-${room}(world)`, [{ transform: coming }, { transform: coming, offset: come, easing: 'cubic-bezier(0.2, 0.7, 0.2, 1)' }, { transform: ats[1](0, 0, 1) }], both);
       play(`::view-transition-${room}(world)`, [{ opacity: 0.002 }, { opacity: 0.002, offset: come, easing: 'ease-out' }, { opacity: 1, offset: 0.95 }, { opacity: 1 }], both);
+    } else if (lens) {
+      // the lens of the search line goes to the name that was chosen, and the next page is seen through it
+      const { inside, outside } = look(lens, a, { w, h, oldTop, newTop });
+      play('::view-transition-old(world)', { transform: [oldAt(0, 0, 1), oldAt(0, 0, 1)] });
+      play('::view-transition-old(world)', { clipPath: outside }, { easing: 'linear' });
+      play('::view-transition-new(world)', { clipPath: inside }, { easing: 'linear' });
+      play('::view-transition-new(world)', { opacity: [0.002, 1] }, { duration: 1 });
     } else if (way === 1 || way === -1) {
       play('::view-transition-old(world)', { transform: [oldAt(0, 0, 1), oldAt(-way * w, 0, 1)] });
       play('::view-transition-new(world)', { transform: [newAt(way * w, 0, 1), newAt(0, 0, 1)] });
@@ -292,7 +304,8 @@ export async function travel({ from, to, back, swap, link }) {
       p.currentTime = 0;
       p.play();
     });
-    if (draw) line.act(draw, colours, time, way === 'out');
+    if (lens) line.act(focus(line, lens, a, newLine || underline(point), !newLine || newLine.faint, { w, h }), colours, time);
+    else if (draw) line.act(draw, colours, time, way === 'out');
     else line.bend(oldLine || underline(a.w ? a : point), newLine || underline(point), colours, time, !newLine || newLine.faint);
   } catch {
     // the browser gave the move up (a hidden tab, a second tap): the next page is simply there
@@ -308,15 +321,15 @@ export async function travel({ from, to, back, swap, link }) {
   line.remove();
   if (running === move) {
     running = null;
-    root.classList.remove('is-going', 'is-held', 'is-opening');
+    root.classList.remove('is-going', 'is-held', 'is-opening', 'is-looking');
   }
 }
 
 /** A tap, a key or a turn of the wheel during a move means: enough, just open it. */
-const enough = () => root.classList.contains('is-opening') && !root.classList.contains('is-held') && running?.skipTransition();
+const enough = (e) => !e.repeat && root.matches('.is-opening, .is-looking') && !root.classList.contains('is-held') && running?.skipTransition();
 ['pointerdown', 'keydown', 'wheel', 'touchmove'].forEach((what) => window.addEventListener(what, enough, { passive: true }));
 
-export const canTravel = () => Boolean(document.startViewTransition) && !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+export const canTravel = () => Boolean(document.startViewTransition) && !isCalm();
 
 /** Runs a React change at once, and tells anything lying over the page (the search screen) that the page has changed. */
 export function change(update) {

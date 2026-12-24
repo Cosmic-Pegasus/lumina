@@ -1,5 +1,5 @@
 import React, { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react';
-import { useReducedMotion } from 'framer-motion';
+import { useCalm } from '../../../utils/motion';
 import { ArrowRight, RotateCcw } from 'lucide-react';
 import { T } from '../MathBits';
 
@@ -18,7 +18,7 @@ export const Driven = createContext(null);
  * A picture is a pure function of s, so it can be stepped, replayed or shown finished.
  */
 export function useStages(count, ms = 1300) {
-  const reduce = useReducedMotion();
+  const reduce = useCalm();
   const ref = useRef(null);
   const now = useRef(0);
   const [s, setS] = useState(0);

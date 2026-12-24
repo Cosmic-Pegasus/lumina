@@ -1,12 +1,12 @@
 import React, { useEffect, useRef } from 'react';
-import { useReducedMotion } from 'framer-motion';
+import { useCalm } from '../../utils/motion';
 
 const REST = 86; // the width of a letter, in the font's own percent
 const letters = (el) => [...el.querySelectorAll('i')];
 
 /** The Instagram name in very large letters that widen under the pointer and give way beside it. */
 export default function Handle({ name, href }) {
-  const still = useReducedMotion();
+  const still = useCalm();
   const link = useRef(null);
   const centres = useRef([]);
 

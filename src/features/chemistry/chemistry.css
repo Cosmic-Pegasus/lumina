@@ -833,6 +833,4 @@
   .om-switch button { flex: 1 1 auto; padding: 6px 10px; }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .chem *, .chem *::before, .chem *::after { animation: none !important; transition-duration: 0.01ms !important; transition-delay: 0s !important; }
-}
+[data-still] .chem *, [data-still] .chem *::before, [data-still] .chem *::after { animation: none !important; transition-duration: 0.01ms !important; transition-delay: 0s !important; }

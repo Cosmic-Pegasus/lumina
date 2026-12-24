@@ -1,11 +1,12 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
+import { AnimatePresence, motion } from 'framer-motion';
 import { Play, RotateCcw, SkipForward } from 'lucide-react';
 import { StageBar, useStages } from '../../maths/visuals/Stages';
 import { BYE_PLACE, byeOrder, knockout } from '../fixtures';
 import { Disc, EASE, Readout, Stepper, Switch, T } from '../PeBits';
 import Bracket from './Bracket';
 import { coin } from './tools';
+import { useCalm } from '../../../utils/motion';
 
 const list = (n) => Array.from({ length: n }, (_, i) => i + 1);
 const s = (n, word) => `${n} ${word}${n === 1 ? '' : /(ch)$/.test(word) ? 'es' : 's'}`;
@@ -28,7 +29,7 @@ function results(n) {
 }
 
 export function Elimination() {
-  const reduce = useReducedMotion();
+  const reduce = useCalm();
   const [n, setN] = useState(8);
   const [done, setDone] = useState(0);
   const [run, setRun] = useState(false);
@@ -136,7 +137,7 @@ export function Halves() {
 /* ── Placing the byes ─────────────────────────────────────────────────── */
 
 export function Slots() {
-  const reduce = useReducedMotion();
+  const reduce = useCalm();
   const [n, setN] = useState(11);
   const k = knockout(n);
   const order = byeOrder(n);

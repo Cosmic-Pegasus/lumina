@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { useReducedMotion } from 'framer-motion';
+import { useCalm } from '../../utils/motion';
 import { ArrowUpRight, Send } from 'lucide-react';
 import { along, clamp, curve, ease, mixAt, smooth } from '../drawings/draw';
 
@@ -24,7 +24,7 @@ async function copy(text) {
  * plane that flies off. The site has no server, so the words are copied and the reader pastes them into a message.
  */
 export default function Suggest({ href, ready }) {
-  const still = useReducedMotion();
+  const still = useCalm();
   const [text, setText] = useState('');
   const [state, setState] = useState('write'); // write, away, sent, blocked
   const sheet = useRef(null);

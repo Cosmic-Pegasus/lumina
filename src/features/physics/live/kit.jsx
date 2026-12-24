@@ -4,7 +4,7 @@
  * Colours mean the same thing everywhere: amber = field, green = force, rose = positive, blue = negative.
  */
 import React, { useEffect, useId, useRef, useState } from 'react';
-import { useReducedMotion } from 'framer-motion';
+import { useCalm } from '../../../utils/motion';
 import { Fit, Tex } from '../../chemistry/ChemBits';
 
 export const C = {
@@ -56,7 +56,7 @@ function useSeen(ref) {
 
 /** Seconds since the picture appeared. Stops off screen, and holds `rest` when motion is turned off. */
 export function useClock(ref, rest = 1) {
-  const reduce = useReducedMotion();
+  const reduce = useCalm();
   const [t, setT] = useState(rest);
   useEffect(() => {
     if (reduce) {
@@ -91,7 +91,7 @@ export function useClock(ref, rest = 1) {
  * which shows what the slider does; one touch and it belongs to the reader.
  */
 export function useDial(ref, home, tour = []) {
-  const reduce = useReducedMotion();
+  const reduce = useCalm();
   const seen = useSeen(ref);
   const [v, setV] = useState(home);
   const held = useRef(false);
@@ -191,7 +191,7 @@ export const Dash = ({ d, c = C.soft, w = 1.3, o = 1 }) => <path d={d} fill="non
 
 /** A field line with a dot running along it, the way the field points. */
 export function Flow({ d, len = 120, i = 0, move = true, c = C.field, w = 1.5, o = 0.65 }) {
-  const reduce = useReducedMotion();
+  const reduce = useCalm();
   const dur = `${Math.max(1.4, len / 48).toFixed(2)}s`;
   const begin = `${((i * 0.37) % 1.5).toFixed(2)}s`;
   return (

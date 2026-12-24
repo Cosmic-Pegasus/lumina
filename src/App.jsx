@@ -1,10 +1,13 @@
 import { Component, lazy, Suspense, useEffect } from 'react';
+import { MotionConfig } from 'framer-motion';
 import { BrowserRouter as Router, Routes, Route, Navigate, useParams } from 'react-router-dom';
 import SearchModal from './components/search/SearchModal';
 import Navbar from './components/Navbar';
 import PageTransition from './components/journey/PageTransition';
 import { MOVED, PAGES, ROUTES, preloadOnIntent } from './routes';
 import { soonAt } from './data/catalogue';
+import { useCalm } from './utils/motion';
+import MotionNote from './components/MotionNote';
 
 const PhysicsDiagramLab = lazy(() => import('./pages/dev/PhysicsDiagramLab'));
 const HOME = '/';
@@ -68,9 +71,9 @@ function Page({ location }) {
 }
 
 /** Gentle wheel scrolling for a mouse. Phones and trackpads on touch devices already scroll well on their own. */
-function useSmoothWheel() {
+function useSmoothWheel(calm) {
   useEffect(() => {
-    if (!window.matchMedia('(pointer: fine) and (prefers-reduced-motion: no-preference)').matches) return undefined;
+    if (calm || !window.matchMedia('(pointer: fine)').matches) return undefined;
     let lenis;
     let raf;
     let gone = false;
@@ -88,28 +91,32 @@ function useSmoothWheel() {
       cancelAnimationFrame(raf);
       lenis?.destroy();
     };
-  }, []);
+  }, [calm]);
 }
 
 export default function App() {
-  useSmoothWheel();
+  const calm = useCalm();
+  useSmoothWheel(calm);
   useEffect(preloadOnIntent, []);
 
   return (
-    <Router>
-      <SearchModal />
-      <PageTransition>
-        {(location) => (
-          <>
-            <Navbar pathname={location.pathname} />
-            <PageGuard path={location.pathname}>
-              <Suspense fallback={<div className="app-wait" />}>
-                <Page location={location} />
-              </Suspense>
-            </PageGuard>
-          </>
-        )}
-      </PageTransition>
-    </Router>
+    <MotionConfig reducedMotion={calm ? 'always' : 'never'}>
+      <Router>
+        <SearchModal />
+        <PageTransition>
+          {(location) => (
+            <>
+              <Navbar pathname={location.pathname} />
+              <PageGuard path={location.pathname}>
+                <Suspense fallback={<div className="app-wait" />}>
+                  <Page location={location} />
+                </Suspense>
+              </PageGuard>
+            </>
+          )}
+        </PageTransition>
+        <MotionNote />
+      </Router>
+    </MotionConfig>
   );
 }

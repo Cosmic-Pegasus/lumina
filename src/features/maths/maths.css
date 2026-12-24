@@ -237,7 +237,5 @@
   .mx-tag { font-size: 13px; }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .mx-tag { animation: none; }
-  .mx-sheet li, .mx-tally-pips b { transition: none; }
-}
+[data-still] .mx-tag { animation: none; }
+[data-still] .mx-sheet li, [data-still] .mx-tally-pips b { transition: none; }

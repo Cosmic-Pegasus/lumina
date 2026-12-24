@@ -9,6 +9,7 @@ import useSiteTheme from '../useSiteTheme';
 import useString from './useString';
 import '../site.css';
 import './search.css';
+import { isCalm } from '../../utils/motion';
 
 const SHOWN = 6;
 
@@ -72,7 +73,7 @@ export default function SearchScreen({ onClose }) {
   const close = useCallback(() => setClosing(true), []);
   useEffect(() => {
     if (!closing) return undefined;
-    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const still = isCalm();
     const t = setTimeout(onClose, still ? 0 : 300);
     return () => clearTimeout(t);
   }, [closing, onClose]);

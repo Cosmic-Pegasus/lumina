@@ -1,10 +1,11 @@
 import React, { useMemo, useState, useRef } from 'react';
-import { motion, useReducedMotion } from 'framer-motion';
+import { motion } from 'framer-motion';
 import LatexText, { SafeInlineMath } from '../../components/LatexText';
 import { normalizeGraphSpec } from './physicsSchema';
 import { svgRuns } from './mathText';
 import { PhysicsText } from './PhysicsBits';
 import { useNarrow, useSeen } from './diagram/PhysicsDiagram';
+import { useCalm } from '../../utils/motion';
 
 /** SVG text with real subscripts/superscripts: "0.25 E0" → 0.25 E₀ (lowered 0), "1/r^2" → 1/r² (raised 2). */
 function SvgLabel({ text }) {
@@ -201,7 +202,7 @@ export default function PhysicsGraphPlot({ graph: rawGraph, compact = false }) {
   const svgRef = useRef(null);
   const narrow = useNarrow();
   const seen = useSeen(svgRef);
-  const reduce = useReducedMotion();
+  const reduce = useCalm();
   const [hoverX, setHoverX] = useState(null);
 
   const layout = useMemo(() => {

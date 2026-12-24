@@ -5,10 +5,12 @@ import { LIVE_SUBJECTS, subjectOf } from '../data/catalogue';
 import { getRecentActivity } from '../utils/resumeActivity';
 import useSiteTheme, { setPageSubject, usePageColour } from '../components/useSiteTheme';
 import { examFor, inDays } from '../components/exams';
+import HomeTitle from '../components/HomeTitle';
 import LineStage from '../components/LineStage';
 import SubjectBar from '../components/SubjectBar';
 import TryLine from '../components/TryLine';
 import ExamLine from '../components/ExamLine';
+import Signature from '../features/creator/Signature';
 import SiteFooter from '../components/SiteFooter';
 import '../components/site.css';
 
@@ -73,11 +75,9 @@ export default function HomePage() {
 
   return (
     <div ref={page} className="sk pg has-bar" data-subject={subject} data-mode={mode}>
+      <HomeTitle subject={subject} />
       <div className="wr hm-top">
-        <div>
-          <h1>Class 12, one line at a time.</h1>
-          <p>Pick a subject. Tap it again to go inside.</p>
-        </div>
+        <p>Pick a subject. Tap it again to go inside.</p>
         {recent.length > 0 && (
           <nav className="hm-resume" aria-label="Continue">
             {recent.slice(0, 2).map((r, i) => (
@@ -113,6 +113,7 @@ export default function HomePage() {
         <TryLine start={subject} />
         <ExamLine />
       </main>
+      <Signature />
       <SiteFooter />
       <SubjectBar active={subject} onPick={pickFromBar} />
     </div>

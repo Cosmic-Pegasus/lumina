@@ -20,7 +20,7 @@ export function smooth(p, fine = 5) {
 }
 
 export const LETTERS = {
-  a: [1.3, [[0, 0.16], [0.42, 0.8], [0.86, 0.94], [0.42, 0.98], [0.14, 0.46], [0.38, 0], [0.74, 0.42], [0.9, 0.98], [0.86, 0.3], [1.02, 0], [1.3, 0.2]]],
+  a: [1.3, [[0, 0.16], [0.52, 0.6], [0.88, 0.96], [0.46, 1], [0.13, 0.46], [0.38, 0], [0.74, 0.42], [0.9, 0.96], [0.86, 0.3], [1.02, 0], [1.3, 0.2]]],
   b: [1.12, [[0, 0.16], [0.42, 0.95], [0.66, 2], [0.46, 2.3], [0.3, 1.7], [0.28, 0.4], [0.5, 0], [0.86, 0.32], [0.8, 0.86], [0.64, 0.74], [0.82, 0.62], [1.12, 0.66]]],
   c: [0.95, [[0, 0.16], [0.4, 0.86], [0.76, 0.84], [0.48, 1], [0.16, 0.5], [0.44, 0], [0.95, 0.22]]],
   d: [1.34, [[0, 0.16], [0.42, 0.8], [0.82, 0.92], [0.42, 0.98], [0.14, 0.46], [0.38, 0], [0.76, 0.5], [0.98, 2.2], [0.9, 0.4], [1.06, 0], [1.34, 0.2]]],
@@ -34,7 +34,7 @@ export const LETTERS = {
   l: [0.92, [[0, 0.16], [0.5, 1], [0.76, 2.05], [0.54, 2.3], [0.36, 1.7], [0.38, 0.5], [0.58, 0], [0.92, 0.2]]],
   m: [1.86, [[0, 0.3], [0.2, 0.9], [0.32, 0.86], [0.33, 0.02], [0.44, 0.55], [0.7, 1], [0.86, 0.78], [0.88, 0.02], [1, 0.55], [1.26, 1], [1.44, 0.78], [1.44, 0.2], [1.58, 0], [1.86, 0.2]]],
   n: [1.3, [[0, 0.3], [0.2, 0.9], [0.32, 0.86], [0.33, 0.02], [0.44, 0.55], [0.72, 1], [0.9, 0.78], [0.9, 0.2], [1.04, 0], [1.3, 0.2]]],
-  o: [1.12, [[0, 0.1], [0.3, 0.62], [0.68, 0.98], [0.32, 0.9], [0.14, 0.42], [0.42, 0], [0.78, 0.4], [0.68, 0.94], [0.86, 0.8], [1.12, 0.62]]],
+  o: [1.12, [[0, 0.16], [0.48, 0.58], [0.72, 0.94], [0.42, 1], [0.13, 0.46], [0.42, 0], [0.82, 0.46], [0.66, 0.96], [0.84, 0.86], [1.12, 0.78]]],
   p: [1.15, [[0, 0.2], [0.28, 0.9], [0.34, 0.7], [0.26, -1], [0.3, 0.4], [0.6, 1], [0.88, 0.6], [0.62, 0.02], [0.38, 0.14], [0.7, 0], [1.15, 0.2]]],
   q: [1.3, [[0, 0.16], [0.42, 0.8], [0.84, 0.92], [0.42, 0.98], [0.14, 0.46], [0.38, 0.02], [0.76, 0.45], [0.88, 0.95], [0.82, -0.95], [0.96, -1.05], [1, -0.4], [1.3, 0.22]]],
   r: [1.05, [[0, 0.16], [0.28, 0.9], [0.36, 1.12], [0.46, 0.92], [0.74, 0.9], [0.66, 0.3], [0.78, 0], [1.05, 0.2]]],
@@ -91,24 +91,37 @@ const SLANT = 0.16;
  * Writes `word` into a space `w` wide starting at (x, y), with small letters `high` tall.
  * → { pts, ends: where in pts each letter ends, lifts: the points the pen gets to without ink, marks: [{ letter, at, d }] }
  */
-export function write(word, x, y, w, high) {
+export function write(word, x, y, w, high, fine = 7) {
   const all = [...word].map((c) => LETTERS[c] || PLAIN);
   const k = w / all.reduce((s, l) => s + l[0], 0);
-  const pts = [];
+  const runs = []; // what is written between two lifts of the pen
   const ends = [];
   const lifts = [];
-  const marks = [];
+  const extras = [];
   let left = 0;
+  let count = 0;
+  const put = ([a, b], from) => [x + (from + a) * k + b * SLANT * high * 0.8, y - b * high];
   all.forEach(([wide, p, ...extra], letter) => {
-    const put = ([a, b]) => [x + (left + a) * k + b * SLANT * high * 0.8, y - b * high];
-    if (p[0] === null) lifts.push(pts.length);
-    smooth(p.filter(Boolean), 7).forEach((q) => pts.push(put(q)));
-    ends.push(pts.length - 1);
-    extra.forEach(([a, b, c = a + 0.01, d = b]) => {
-      const [from, to] = [put([a, b]), put([c, d])];
-      marks.push({ letter, at: pts.length - 1, d: `M${from.map((v) => v.toFixed(1)).join(' ')}L${to.map((v) => v.toFixed(1)).join(' ')}` });
+    const lift = p[0] === null;
+    if (!letter || lift) {
+      if (letter) count += 1;
+      if (lift) lifts.push(count);
+      runs.push([]);
+    }
+    const run = runs[runs.length - 1];
+    // one curve runs through the joins, so a letter starts where the last one ended
+    p.filter(Boolean).slice(run.length ? 1 : 0).forEach((q) => {
+      if (run.length) count += fine;
+      run.push(put(q, left));
     });
+    ends.push(count);
+    extras.push([letter, left, extra]);
     left += wide;
   });
+  const pts = runs.flatMap((r) => smooth(r, fine));
+  const marks = extras.flatMap(([letter, from, extra]) => extra.map(([a, b, c = a + 0.01, d = b]) => {
+    const [p, q] = [put([a, b], from), put([c, d], from)];
+    return { letter, at: ends[letter], d: `M${p.map((v) => v.toFixed(1)).join(' ')}L${q.map((v) => v.toFixed(1)).join(' ')}` };
+  }));
   return { pts, ends, lifts, marks };
 }

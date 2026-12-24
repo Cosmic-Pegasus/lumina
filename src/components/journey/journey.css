@@ -61,3 +61,14 @@ html.is-held::view-transition-group(*), html.is-held::view-transition-old(*), ht
 @keyframes picture-comes { 0%, 50% { opacity: 0; } 100% { opacity: 1; } }
 .is-opening::view-transition-group(line) { z-index: 9; }
 .is-opening::view-transition-old(bar), .is-opening::view-transition-old(thumbs) { animation-duration: calc(var(--go) * 0.25); }
+
+/* Out of search: the next page comes through the magnifying glass (lens.js) */
+.is-looking .sh-line { visibility: hidden; }
+.journey-line .journey-shine { stroke-width: 3; }
+.is-looking::view-transition-group(line) { z-index: 9; }
+.is-looking::view-transition-group(word) { z-index: 8; }
+.is-looking::view-transition-new(bar), .is-looking::view-transition-new(thumbs) { animation-delay: calc(var(--go) * 0.55); animation-duration: calc(var(--go) * 0.4); animation-fill-mode: both; }
+.is-looking dialog[open] .sh-top input { view-transition-name: typed; }
+.is-looking::view-transition-group(typed) { z-index: 7; }
+.is-looking::view-transition-old(typed) { animation: typed-off calc(var(--go) * 0.3) ease both; }
+@keyframes typed-off { to { opacity: 0; } }

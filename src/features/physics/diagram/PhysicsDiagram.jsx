@@ -1,7 +1,8 @@
 import React, { useEffect, useMemo, useRef, useState, useLayoutEffect } from 'react';
 import { compile, lintSpec, roleColor, layoutLabel, FONTS } from './engine';
+import { isCalm } from '../../../utils/motion';
 
-const still = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const still = () => isCalm();
 
 /** Extent of what is drawn, so empty paper above and below can be cut away. */
 function drawnBox(scene) {

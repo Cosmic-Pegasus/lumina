@@ -1,5 +1,5 @@
 import React, { useEffect, useRef } from 'react';
-import { useReducedMotion } from 'framer-motion';
+import { useCalm } from '../../utils/motion';
 import { clamp, ease, mix } from '../drawings/draw';
 import { bend, leavesAt } from './line';
 
@@ -30,17 +30,18 @@ function sample(img, rows, cols) {
 /**
  * A face made of one line. It comes in from the left edge of the screen, runs back and forth through a circle, thick
  * where the picture is light and thin where it is dark, and leaves at the bottom. A pointer ripples it and carries a lens
- * that shows the photo underneath; `open` widens the lens to the whole circle.
+ * that shows the photo underneath; `open` widens the lens to the whole circle. With `aside` the line comes in at `enter`,
+ * as thick as the line it continues, and leaves on the right. Without `onToggle` it is only a picture.
  */
-export default function Portrait({ slotRef, open, onToggle, mode }) {
-  const still = useReducedMotion();
+export default function Portrait({ slotRef, open, onToggle, mode, aside = false, enter = -4 }) {
+  const still = useCalm();
   const canvas = useRef(null);
-  const live = useRef({ open: false, mode, wake: () => {} });
+  const live = useRef({ open: false, mode, enter, wake: () => {} });
 
   useEffect(() => {
-    Object.assign(live.current, { open, mode });
+    Object.assign(live.current, { open, mode, enter });
     live.current.wake();
-  }, [open, mode]);
+  }, [open, mode, enter]);
 
   useEffect(() => {
     const now = live.current;
@@ -61,7 +62,8 @@ export default function Portrait({ slotRef, open, onToggle, mode }) {
       el.width = round(a.width * dpr);
       el.height = round(a.height * dpr);
       const size = b.width;
-      const rows = round(min(100, max(58, size / 6.6)));
+      const lines = round(min(100, max(58, size / 6.6)));
+      const rows = aside ? lines - (lines % 2) + 1 : lines; // an odd number of rows ends on the right
       const cols = round(min(230, size / 2.6));
       box = { w: a.width, h: a.height, dpr, x: b.left - a.left, y: b.top - a.top, size, rows, cols, step: size / rows };
       box.out = leavesAt(b, a) - a.left;
@@ -85,16 +87,16 @@ export default function Portrait({ slotRef, open, onToggle, mode }) {
 
     const paint = (t) => {
       const { w, h, dpr, x, y, size, rows, cols, step, spans, cx } = box;
-      const { mode: theme, open: whole } = now;
+      const { open: whole } = now;
       const ink = getComputedStyle(el).color;
-      const dark = theme !== 'paper';
+      const dark = el.closest('[data-mode]')?.dataset.mode !== 'paper';
       g.setTransform(dpr, 0, 0, dpr, 0, 0);
       g.clearRect(0, 0, w, h);
       g.fillStyle = ink;
       g.strokeStyle = ink;
       g.lineCap = 'round';
       const thin = max(0.8, step * 0.12);
-      const done = still ? box.total : ease(t / DRAWN) * box.total;
+      const done = still ? box.total : mix(now.enter, box.total, ease(t / DRAWN));
       const sway = still ? 0 : sin(t * 0.7) * 0.35;
       const lift = step * (1.5 + s.tilt[1] * 1.6);
       const slide = step * (s.tilt[0] * 2.6 + sway);
@@ -102,10 +104,18 @@ export default function Portrait({ slotRef, open, onToggle, mode }) {
       // the way in
       g.lineWidth = thin;
       const top = y + step / 2;
-      g.beginPath();
-      g.moveTo(-4, top);
-      g.lineTo(min(done, spans[0].before - spans[0].half), top);
-      g.stroke();
+      const door = spans[0].before - spans[0].half;
+      const parts = aside && now.enter > 0 ? 24 : 1; // it thins out on its way when it carries on a thick line
+      for (let i = 0; i < parts; i += 1) {
+        const [a, b] = [mix(now.enter, door, i / parts), mix(now.enter, door, (i + 1) / parts)];
+        if (a > done) break;
+        if (parts > 1) g.lineWidth = mix(box.edge, thin, ease((i + 1) / parts));
+        g.beginPath();
+        g.moveTo(a, top);
+        g.lineTo(min(done, b), top);
+        g.stroke();
+      }
+      g.lineWidth = thin;
 
       for (let r = 0; r < rows; r += 1) {
         const { half, before } = spans[r];
@@ -160,7 +170,9 @@ export default function Portrait({ slotRef, open, onToggle, mode }) {
         const end = rows % 2 ? 1 : -1;
         const half = spans[rows - 1].half;
         const { out, edge } = box;
-        const way = bend([cx + end * half, last], [cx + end * (half + step * 4), last], [out, mix(last, h, 0.05)], [out, h + 1], 40);
+        const way = aside
+          ? bend([cx + half, last], [cx + half + size * 0.3, last], [mix(x + size, w, 0.3), last - step], [w + 4, last - step], 40)
+          : bend([cx + end * half, last], [cx + end * (half + step * 4), last], [out, mix(last, h, 0.05)], [out, h + 1], 40);
         for (let i = 1; i <= 40 * u; i += 1) {
           g.lineWidth = mix(thin, edge, ease(i / 30));
           g.beginPath();
@@ -295,12 +307,12 @@ export default function Portrait({ slotRef, open, onToggle, mode }) {
       hit.removeEventListener('pointerdown', onMove);
       now.wake = () => {};
     };
-  }, [still, slotRef]);
+  }, [still, slotRef, aside]);
 
   return (
     <>
       <canvas ref={canvas} className="cr-canvas" aria-hidden="true" />
-      <button ref={slotRef} type="button" className="cr-slot" onClick={onToggle} aria-pressed={open} aria-label="Bharat's portrait, drawn with one line. Show the photo" />
+      {onToggle ? <button ref={slotRef} type="button" className="cr-slot" onClick={onToggle} aria-pressed={open} aria-label="Bharat's portrait, drawn with one line. Show the photo" /> : <span ref={slotRef} className="cr-slot" />}
     </>
   );
 }

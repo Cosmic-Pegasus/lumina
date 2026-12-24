@@ -18,7 +18,7 @@ import { N, along, clamp, dots, drawn, evenly, flat, grains, inOut, mix, out, pa
 const { sin, cos, PI, min, max, ceil, hypot, floor } = Math;
 
 /** Bends one shape into another; the front leads and a wave runs down the rest. */
-function bend(from, to, t, swell = 18) {
+export function bend(from, to, t, swell = 18) {
   return to.map(([x, y], i) => {
     const u = i / (N - 1);
     const e = inOut(clamp(t * 1.28 - u * 0.28));
@@ -37,7 +37,7 @@ const spread = (title, gap) => {
 
 function english({ door, title, end, line, pen, type, faint }) {
   const { size, letters } = title;
-  const from = door.line || [...under(door.at)].reverse();
+  const from = door.kind === 'book' ? door.line : [...(door.line || under(door.at))].reverse(); // ends on the left, where the name starts
   const to = [...end].reverse();
   const way = []; // one path from the shelf, through the name, to the line of the chapter
   const cut = new Set();

@@ -1,6 +1,6 @@
 /** Moving pictures about charges and the forces between them. */
 import React, { useEffect, useRef, useState } from 'react';
-import { useReducedMotion } from 'framer-motion';
+import { useCalm } from '../../../utils/motion';
 import { Arrow, Ball, C, Dash, Pick, Say, Scene, Slider, sci, useClock, useDial } from './kit';
 
 const E = 1.6;
@@ -73,7 +73,7 @@ const tone = (q) => (q > 0 ? C.pos : q < 0 ? C.neg : C.soft);
 /** Two identical spheres touch, share, and part. */
 export function Spheres() {
   const ref = useRef(null);
-  const reduce = useReducedMotion();
+  const reduce = useCalm();
   const [set, pick] = useState(0);
   const [at, go] = useState(0);
   useEffect(() => {

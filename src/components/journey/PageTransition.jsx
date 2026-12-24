@@ -2,6 +2,7 @@ import { useLayoutEffect, useRef, useState } from 'react';
 import { useLocation, useNavigationType } from 'react-router-dom';
 import { subjectOf } from '../../data/catalogue';
 import { preload } from '../../routes';
+import { isCalm } from '../../utils/motion';
 import { canTravel, change, heading, tappedNow, travel } from './travel';
 import './journey.css';
 
@@ -57,7 +58,14 @@ export default function PageTransition({ children }) {
       clearTimeout(slow);
       link?.removeAttribute('data-waiting');
       if (id !== run.current) return;
-      if (!moved || type === 'REPLACE' || !canTravel()) swap();
+      if (!moved || type === 'REPLACE' || isCalm()) swap();
+      else if (!canTravel()) {
+        // an older browser cannot carry one page into the next, so there the page fades over
+        const page = document.getElementById('root');
+        await page.animate({ opacity: [1, 0] }, { duration: 150, easing: 'ease-in' }).finished.catch(() => {});
+        swap();
+        page.animate({ opacity: [0, 1] }, { duration: 320, easing: 'ease-out' });
+      }
       else await travel({ from: from.pathname, to: location.pathname, back, swap, link });
     })();
     // eslint-disable-next-line react-hooks/exhaustive-deps

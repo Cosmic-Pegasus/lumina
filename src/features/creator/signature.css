@@ -1,0 +1,30 @@
+/* The link to the creator's page, at the end of the home page */
+.sg { margin-top: 120px; }
+.pg .sg-link { position: relative; display: block; overflow: clip; --edge: 5px; }
+.pg .sg-link:focus-visible { outline-offset: -4px; }
+.sg-link > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.sg-link > svg path { fill: none; stroke: var(--line); stroke-width: var(--edge); stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1 2; stroke-dashoffset: 1; opacity: 0; transition: stroke 420ms ease; }
+.is-seen .sg-link > svg path { stroke-dashoffset: 0; opacity: 1; animation: ln-draw var(--take) var(--wait, 0ms) linear backwards, sg-on 1ms var(--wait, 0ms) backwards; }
+@keyframes sg-on { from { opacity: 0; } }
+.sg-link .wr { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 48px; padding-top: 30px; padding-bottom: 40px; }
+.sg-words { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: flex-start; }
+.sg-by { color: var(--soft); font-size: 20px; }
+.sg-name { width: min(84%, 500px); aspect-ratio: 3.05; margin-top: 8px; }
+.sg-link strong { margin-top: 30px; font-size: 24px; font-weight: 680; font-stretch: 92%; line-height: 1.2; letter-spacing: -0.012em; }
+.sg-why { max-width: 27em; margin-top: 8px; color: var(--soft); font-size: 18px; }
+.sg-go { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; margin-top: 18px; font-size: 19px; font-weight: 650; background: linear-gradient(var(--line), var(--line)) no-repeat 0 calc(100% - 7px) / 100% 2.5px; }
+.sg-go svg { transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1); }
+.sg-link:hover .sg-go { animation: sg-line 620ms cubic-bezier(0.5, 0, 0.2, 1); }
+@keyframes sg-line { from { background-size: 0 2.5px; } }
+.sg-link:hover .sg-go svg { transform: translateX(6px); }
+.pg .sg-link .cr-slot { display: block; width: min(36vw, 460px); cursor: pointer; }
+
+@media (max-width: 819px) {
+  .sg { margin-top: 76px; }
+  .pg .sg-link { --edge: 4px; }
+  .sg-link .wr { grid-template-columns: minmax(0, 1fr); gap: 34px; justify-items: center; padding-top: 10px; }
+  .sg-words { width: 100%; }
+  .sg-name { width: min(88%, 440px); }
+  .sg-link strong { font-size: 21px; }
+  .pg .sg-link .cr-slot { order: 0; width: min(80vw, 400px); }
+}

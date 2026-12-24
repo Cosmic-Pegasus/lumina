@@ -1,9 +1,10 @@
 import React, { useState } from 'react';
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
+import { AnimatePresence, motion } from 'framer-motion';
 import { Brain, HeartPulse, IndianRupee, Users } from 'lucide-react';
 import { StageBar, lerp, part, useStages } from '../../maths/visuals/Stages';
 import { EASE, T } from '../PeBits';
 import { fmt } from '../peText';
+import { useCalm } from '../../../utils/motion';
 
 /* ── Inside the walls, outside the walls ──────────────────────────────── */
 
@@ -76,7 +77,7 @@ export function Benefits({ visual }) {
 /* ── Five programmes, five lanes ──────────────────────────────────────── */
 
 export function Runs({ visual }) {
-  const reduce = useReducedMotion();
+  const reduce = useCalm();
   const { rows, top_strip_benefits: strip } = visual.spec;
   const [at, setAt] = useState(0);
   const names = strip.map((b) => parse(b)[1]);

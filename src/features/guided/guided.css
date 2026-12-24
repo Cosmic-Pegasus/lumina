@@ -238,9 +238,7 @@
   .gd-recap > section { display: block; margin-top: 34px; padding-top: 20px; }
   .gd-recap > section > h2 { margin-bottom: 12px; }
 }
-@media (prefers-reduced-motion: reduce) {
-  .gd, .gd *, .gd *::before, .gd *::after { animation-duration: 1ms !important; animation-delay: 0s !important; transition-duration: 1ms !important; }
-}
+[data-still] .gd, [data-still] .gd *, [data-still] .gd *::before, [data-still] .gd *::after { animation-duration: 1ms !important; animation-delay: 0s !important; transition-duration: 1ms !important; }
 
 /* The answer sheet: a page with its margin ruled, that stays on the desk from step to step */
 .gd-desk { max-width: 860px; }

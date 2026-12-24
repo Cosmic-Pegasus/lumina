@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { Menu, Moon, Sun, X } from 'lucide-react';
 import { LIVE_SUBJECTS, soonAt, subjectOf } from '../data/catalogue';
 import Glyph from './Glyph';
+import NavLine from './NavLine';
 import useSiteTheme, { usePageSubject } from './useSiteTheme';
 import './site.css';
 import './Navbar.css';
@@ -18,14 +19,23 @@ export default function Navbar({ pathname }) {
   const homeSubject = usePageSubject();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [past, setPast] = useState(false); // on the home page the subjects come into the bar once their own list has gone by
+  const [over, setOver] = useState(null);
   const rootRef = useRef(null);
   const toggleRef = useRef(null);
   const hidden = OWN_HEADER.some((r) => r.test(pathname)) && !soonAt(pathname);
 
-  useEffect(() => setOpen(false), [pathname]);
+  useEffect(() => {
+    setOpen(false);
+    setOver(null);
+  }, [pathname]);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 12);
+    const onScroll = () => {
+      setScrolled(window.scrollY > 12);
+      const list = document.querySelector('.st');
+      setPast(Boolean(list) && list.getBoundingClientRect().bottom < 80);
+    };
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
@@ -58,6 +68,13 @@ export default function Navbar({ pathname }) {
   };
 
   const current = (id) => (subjectOf(pathname) === id ? 'page' : undefined);
+  const away = pathname === '/' && !past;
+  const here = pathname === '/subjects' ? 'all' : subjectOf(pathname);
+  const point = (id) => ({
+    onPointerEnter: (e) => e.pointerType === 'mouse' && setOver(id),
+    onFocus: (e) => e.target.matches(':focus-visible') && setOver(id),
+    onBlur: () => setOver(null),
+  });
 
   return (
     <>
@@ -65,26 +82,22 @@ export default function Navbar({ pathname }) {
         ref={rootRef}
         data-mode={mode}
         data-subject={(pathname === '/' ? homeSubject : subjectOf(pathname)) || undefined}
-        className={`nv sk ${pathname === '/' ? 'is-home' : ''} ${scrolled ? 'is-scrolled' : ''} ${open ? 'is-open' : ''}`}
+        className={`nv sk ${away ? 'is-home' : ''} ${scrolled ? 'is-scrolled' : ''} ${open ? 'is-open' : ''}`}
         onBlur={(e) => {
           if (open && e.relatedTarget && !rootRef.current.contains(e.relatedTarget)) setOpen(false);
         }}
       >
+        <NavLine aim={away ? null : over || here} pathname={pathname} />
         <div className="nv-bar">
-          <Link to="/" className="nv-logo" aria-label="Lumina home">
-            <svg viewBox="0 0 34 20" width="34" height="20" aria-hidden="true">
-              <path d="M1 15h5C11 15 15 2 11.5 2S9 15 14 15s8-9 5.5-9-2.5 9 2.5 9 5-6 7.5-6 1.5 6 3.5 6" />
-            </svg>
-            Lumina
-          </Link>
+          <Link to="/" className="nv-logo" aria-label="Lumina home" />
 
-          <nav className="nv-links" aria-label="Subjects">
+          <nav className="nv-links" aria-label="Subjects" onPointerLeave={() => setOver(null)}>
             {LIVE_SUBJECTS.map((s) => (
-              <Link key={s.id} to={s.to} data-subject={s.id} aria-current={current(s.id)}>
+              <Link key={s.id} to={s.to} data-subject={s.id} aria-current={current(s.id)} {...point(s.id)}>
                 {s.tab || s.name}
               </Link>
             ))}
-            <Link to="/subjects" aria-current={pathname === '/subjects' ? 'page' : undefined}>
+            <Link to="/subjects" aria-current={pathname === '/subjects' ? 'page' : undefined} {...point('all')}>
               All subjects
             </Link>
           </nav>
@@ -92,12 +105,6 @@ export default function Navbar({ pathname }) {
           <div className="nv-actions">
             <button type="button" className="nv-search" onClick={search} aria-label="Search chapters" aria-keyshortcuts="Control+K" title="Search (Ctrl K)">
               <span>Search</span>
-              <svg viewBox="0 0 98 30" aria-hidden="true">
-                <path pathLength="1" d="M18.7 18.7A8 8 0 1 0 18.6 18.8C21 21.5 23 26 29 26H96" />
-              </svg>
-              <svg viewBox="0 0 30 30" aria-hidden="true">
-                <path pathLength="1" d="M18.7 18.7A8 8 0 1 0 18.6 18.8L25.5 25.5" />
-              </svg>
             </button>
             <button type="button" className="nv-icon" onClick={toggleTheme} aria-label={mode === 'paper' ? 'Use dark theme' : 'Use light theme'}>
               <span key={mode}>{mode === 'paper' ? <Moon size={19} strokeWidth={1.8} /> : <Sun size={19} strokeWidth={1.8} />}</span>
@@ -118,8 +125,8 @@ export default function Navbar({ pathname }) {
 
         {open && (
           <nav id="site-menu" className="nv-menu" aria-label="Site menu" data-lenis-prevent>
-            {LIVE_SUBJECTS.map((s) => (
-              <Link key={s.id} to={s.to} className="nv-big" data-subject={s.id} aria-current={current(s.id)}>
+            {LIVE_SUBJECTS.map((s, i) => (
+              <Link key={s.id} to={s.to} className="nv-big" style={{ '--i': i }} data-subject={s.id} aria-current={current(s.id)}>
                 {s.name}
                 <Glyph subject={s.id} />
               </Link>

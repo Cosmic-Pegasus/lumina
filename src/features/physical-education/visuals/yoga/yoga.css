@@ -177,4 +177,4 @@ p + .yg-ills { margin-top: 14px; }
   .yg-twins { gap: 8px; }
 }
 
-@media (prefers-reduced-motion: reduce) { .yg-stage::before { transition: none; } }
+[data-still] .yg-stage::before { transition: none; }

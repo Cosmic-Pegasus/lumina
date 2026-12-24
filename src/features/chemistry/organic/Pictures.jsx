@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { useReducedMotion } from 'framer-motion';
+import { useCalm } from '../../../utils/motion';
 import { Prose, T } from '../ChemBits';
 import { LADDER } from '../chemOrganic';
 import { AtomLabel, BondLine, Charge, Drawing, Mol, drawingsOf, nameOf, useChapter } from './Molecule';
@@ -9,7 +9,7 @@ const ease = (t) => 1 - (1 - t) ** 3;
 
 /** A number that glides to its target, or jumps when motion is reduced. */
 export function useGlide(target, ms = 800) {
-  const reduce = useReducedMotion();
+  const reduce = useCalm();
   const [v, setV] = useState(target);
   const now = useRef(target);
   useEffect(() => {

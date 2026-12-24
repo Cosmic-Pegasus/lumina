@@ -1,15 +1,16 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { motion, useReducedMotion } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { Check, X } from 'lucide-react';
 import { lerp } from '../../../maths/visuals/Stages';
 import { EASE, Switch } from '../../PeBits';
 import { Body, Still } from './Figure';
 import { ILLS, POSES, SEATED, STRIDE, UPRIGHT, posesIn } from './poses';
 import { blend, joints } from './rig';
+import { useCalm } from '../../../../utils/motion';
 
 /** Seconds since the picture came on screen. Stands still off screen and for people who ask for less motion. */
 export function useClock() {
-  const reduce = useReducedMotion();
+  const reduce = useCalm();
   const ref = useRef(null);
   const [t, setT] = useState(0.35);
   useEffect(() => {
@@ -36,7 +37,7 @@ export function useClock() {
 
 /** Glides to a new value instead of jumping. */
 function useGlide(to, ms = 700) {
-  const reduce = useReducedMotion();
+  const reduce = useCalm();
   const now = useRef(to);
   const [v, setV] = useState(to);
   useEffect(() => {

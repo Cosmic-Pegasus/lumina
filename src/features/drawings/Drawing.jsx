@@ -1,5 +1,5 @@
 import React, { useLayoutEffect, useRef } from 'react';
-import { useReducedMotion } from 'framer-motion';
+import { useCalm } from '../../utils/motion';
 import { H, W, clamp, ease, mixAt } from './draw';
 import { sceneFor } from './scenes';
 import './drawing.css';
@@ -26,7 +26,7 @@ function path(strokes, p) {
  * seconds, then keeps moving while it is `awake`. Moving a pointer across it winds it forwards or back.
  */
 export default function Drawing({ subject, id, wait = 0.5, take = 2.2, awake = true, className = '' }) {
-  const still = useReducedMotion();
+  const still = useCalm();
   const bold = useRef(null);
   const fine = useRef(null);
   const dots = useRef(null);

@@ -1,4 +1,5 @@
 import { flushSync } from 'react-dom';
+import { isCalm } from '../../utils/motion';
 
 /**
  * Moving about inside a lesson, with the same camera that moves between pages (see travel.js). Steps lie side by side,
@@ -12,7 +13,7 @@ const root = document.documentElement;
 const EASE = 'cubic-bezier(0.62, 0, 0.12, 1)';
 const MOST = 26; // things that may travel on their own at once
 
-const still = () => !document.startViewTransition || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const still = () => !document.startViewTransition || isCalm();
 const seen = (el) => {
   const r = el.getBoundingClientRect();
   return r.width > 0 && r.bottom > 0 && r.top < window.innerHeight && r.right > 0 && r.left < window.innerWidth;

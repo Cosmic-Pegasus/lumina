@@ -1,5 +1,5 @@
 import { useLayoutEffect, useRef } from 'react';
-import { useReducedMotion } from 'framer-motion';
+import { useCalm } from '../../utils/motion';
 
 const N = 120;
 
@@ -8,7 +8,7 @@ const N = 120;
  * `pluck(x, by)` strikes it at x; `slack` lets it sag. Nothing runs while it is at rest.
  */
 export default function useString({ boxRef, inputRef, pathRef, slack }) {
-  const reduced = useReducedMotion();
+  const reduced = useCalm();
   const st = useRef({ off: new Float32Array(N), vel: new Float32Array(N), raf: 0, sag: 0, x0: 0, x1: 1 });
   const wake = useRef(() => {});
 

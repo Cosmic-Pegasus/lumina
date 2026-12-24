@@ -1,9 +1,10 @@
 import React, { useState } from 'react';
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
+import { AnimatePresence, motion } from 'framer-motion';
 import { Tex } from '../MathBits';
 import { Dial } from './Picture';
 import Plot, { Legend } from './Plot';
 import { StageBar, lerp, part, useStages } from './Stages';
+import { useCalm } from '../../../utils/motion';
 
 const { sin, cos, PI } = Math;
 
@@ -75,7 +76,7 @@ const TwoWaves = () => (
 const HOPS = ['e^{\\,3\\log x}', 'e^{\\,\\log x^{3}}', 'x^{3}'];
 
 function Hop() {
-  const reduce = useReducedMotion();
+  const reduce = useCalm();
   const captions = SAYS.P3;
   const { ref, stage, go } = useStages(3, 500);
   return (

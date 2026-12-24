@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { useReducedMotion } from 'framer-motion';
+import { useCalm } from '../../../utils/motion';
 import { T } from '../MathBits';
 import { Dial } from './Picture';
 import { area, compile } from './expr';
@@ -25,7 +25,7 @@ export function viewOf(list, dom, { zero = true, pi = false } = {}) {
  * the lower one: that is all an integral says.
  */
 export default function Twin({ f, F, dom, pi, names, start }) {
-  const reduce = useReducedMotion();
+  const reduce = useCalm();
   const [x, setX] = useState(dom[0] + (dom[1] - dom[0]) * 0.02);
   const touched = useRef(false);
   const box = useRef(null);
@@ -75,7 +75,7 @@ export default function Twin({ f, F, dom, pi, names, start }) {
 
 /** The value of a definite integral, as the area it is. Above the axis counts up, below counts down. */
 export function Area({ f, a, b, pi, name, answer }) {
-  const reduce = useReducedMotion();
+  const reduce = useCalm();
   const [k, setK] = useState(reduce ? 1 : 0);
   useEffect(() => {
     if (reduce) return undefined;

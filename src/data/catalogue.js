@@ -137,12 +137,15 @@ const SEARCH_INDEX = [
   ...LIVE_SUBJECTS.flatMap((s) => comingSoon(s.id).map((c) => ({ id: `soon-${c.to}`, subject: s.id, title: c.name, note: `${s.name}, coming soon`, to: c.to }))),
 ];
 
+/** What students call a subject. */
+const ALSO = { mathematics: ['maths'], 'physical-education': ['pe', 'phys ed', 'sports'] };
+
 export function searchCatalogue(query, limit = 8) {
   const q = query.trim().toLowerCase();
   if (!q) return SEARCH_INDEX.filter((x) => x.first);
   const score = (x) => {
     const title = x.title.toLowerCase();
-    if (title.startsWith(q)) return 0;
+    if (title.startsWith(q) || (x.id === x.subject && ALSO[x.id]?.some((n) => n.startsWith(q)))) return 0;
     if (title.split(/[\s-]+/).some((w) => w.startsWith(q))) return 1;
     if (title.includes(q)) return 2;
     return x.note.toLowerCase().includes(q) ? 3 : 9;

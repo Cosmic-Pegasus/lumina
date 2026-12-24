@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { useReducedMotion } from 'framer-motion';
+import { useCalm } from '../../utils/motion';
 import { pointsOf } from '../../components/lines';
 import { LIVE_SUBJECTS } from '../../data/catalogue';
 import { mixAt, times } from '../drawings/draw';
@@ -87,7 +87,7 @@ function measure(pieces) {
  * name, until it reaches the sheet. It never undraws. `onEnd` is called once it arrives.
  */
 export default function Thread({ rootRef, mode, onEnd }) {
-  const still = useReducedMotion();
+  const still = useCalm();
   const [line, setLine] = useState(null);
   const svg = useRef(null);
   const shown = useRef(0);

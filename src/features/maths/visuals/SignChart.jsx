@@ -1,8 +1,9 @@
 import React, { useState } from 'react';
-import { motion, useReducedMotion } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { Label, T, Tex } from '../MathBits';
 import { splitSource } from '../mathText';
 import { StageBar, part, useStages } from './Stages';
+import { useCalm } from '../../../utils/motion';
 
 const BEHAVE = { keep_positive: 'Keep as it is', flip_sign: 'Put a minus in front', 'Keep as is': 'Keep as it is', 'Flip sign': 'Put a minus in front', 'All three flip': 'Minus in front of all three', 'First keeps, next two flip': 'Keep the first, minus on the other two', 'First two keep, last flips': 'Keep the first two, minus on the last' };
 const sign = (x) => x.replace(/-/g, '−');
@@ -11,7 +12,7 @@ const tex = (label) => name(label).replace(/^[−-]?(\d+)\/(\d+)$/, '\\tfrac{$1}
 
 /** Roots cut the line into boxes; each factor fills its row of signs; the last row says what to do with the bars. */
 export default function SignChart({ visual }) {
-  const reduce = useReducedMotion();
+  const reduce = useCalm();
   const [i, setI] = useState(0);
   const { ref, s, stage, go } = useStages(visual.build_up_stages.length, 1500);
   const { tracks } = visual.params;

@@ -114,9 +114,7 @@
   to { opacity: var(--pd-o, 1); }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .pd-draw, .pd-pop, .is-seen .pd-draw, .is-seen .pd-pop { animation: none; stroke-dashoffset: 0; opacity: var(--pd-o, 1); }
-}
+[data-still] .pd-draw, [data-still] .pd-pop, [data-still] .is-seen .pd-draw, [data-still] .is-seen .pd-pop { animation: none; stroke-dashoffset: 0; opacity: var(--pd-o, 1); }
 
 /* Sentences that would be too small inside a phone-sized figure */
 .pd-notes { display: grid; gap: 4px; margin: 0; padding: 10px 14px 12px; list-style: none; border-top: 1px solid var(--lumina-svg-border); font-size: 14px; line-height: 1.5; color: var(--muted); }

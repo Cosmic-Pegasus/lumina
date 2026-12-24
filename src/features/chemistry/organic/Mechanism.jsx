@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { useReducedMotion } from 'framer-motion';
+import { useCalm } from '../../../utils/motion';
 import { ArrowRight, Play, RotateCcw } from 'lucide-react';
 import { Marks, Prose, T } from '../ChemBits';
 import { AtomLabel, BondLine, Drawing, drawingsOf, useChapter } from './Molecule';
@@ -64,7 +64,7 @@ function Between({ f, t }) {
  */
 export function MechanismPlayer({ id, steps }) {
   const data = useChapter();
-  const reduce = useReducedMotion();
+  const reduce = useCalm();
   const m = drawingsOf(data.chapterId).mechanisms[id];
   const [i, setI] = useState(0);
   const [t, setT] = useState(0);

@@ -1,8 +1,9 @@
 import React, { useId, useLayoutEffect, useRef, useState } from 'react';
-import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
+import { motion, AnimatePresence } from 'framer-motion';
 import { Check, ChevronDown, Eye, X } from 'lucide-react';
 import { SafeInlineMath } from '../../components/LatexText';
 import { cleanLatex, displayRows, marksText, printedLength, proseBlocks, segments, sourceLabel, takeMarks } from './chemText';
+import { useCalm } from '../../utils/motion';
 
 const EASE = [0.22, 1, 0.36, 1];
 
@@ -258,7 +259,7 @@ export const Answer = ({ latex, text }) => (
 
 /** Nothing is given away until the student asks for it. */
 export function Reveal({ prompt = 'Show the answer', children }) {
-  const reduce = useReducedMotion();
+  const reduce = useCalm();
   const [open, setOpen] = useState(false);
   if (!open) {
     return (
@@ -277,7 +278,7 @@ export function Reveal({ prompt = 'Show the answer', children }) {
 
 /** Optional extra, closed by default: linked formulas, symbol tables, graphs. */
 export function Disclosure({ label, children, startOpen = false }) {
-  const reduce = useReducedMotion();
+  const reduce = useCalm();
   const [open, setOpen] = useState(startOpen);
   const id = useId();
   return (

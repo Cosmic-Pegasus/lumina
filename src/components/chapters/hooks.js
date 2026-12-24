@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { isCalm } from '../../utils/motion';
 
 const TOUCH = '(hover: none), (pointer: coarse)';
 
@@ -56,7 +57,7 @@ export function useGoing(target, draw, time = 700) {
   paint.current = draw;
   useLayoutEffect(() => {
     const from = at.current;
-    if (from === target || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    if (from === target || isCalm()) {
       at.current = target;
       paint.current(target, false);
       return undefined;

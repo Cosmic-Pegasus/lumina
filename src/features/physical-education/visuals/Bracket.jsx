@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { useReducedMotion } from 'framer-motion';
+import { useCalm } from '../../../utils/motion';
 import { Play, RotateCcw } from 'lucide-react';
 import { bracket, roundName } from '../fixtures';
 import { Stepper } from '../PeBits';
@@ -11,7 +11,7 @@ import { coin, useWidth } from './tools';
  * `rank` turns it into a demonstration: the stronger team (lower rank) always wins, and `names` relabels the slots.
  */
 export default function Bracket({ n: start = 11, pick = true, rank = null, names = null, play = false, stars = 0, titles = null }) {
-  const reduce = useReducedMotion();
+  const reduce = useCalm();
   const [ref, w] = useWidth();
   const [n, setN] = useState(start);
   const b = useMemo(() => bracket(n), [n]);

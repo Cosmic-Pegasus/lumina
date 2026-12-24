@@ -211,6 +211,4 @@
   .gd .df-table.df-table :is(th, td) { padding: 0; }
   .ct-filter { margin-top: 18px; }
 }
-@media (prefers-reduced-motion: reduce) {
-  .ct-uncovered, .ct-road, .ct-blank path { animation: none; }
-}
+[data-still] .ct-uncovered, [data-still] .ct-road, [data-still] .ct-blank path { animation: none; }

@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { useReducedMotion } from 'framer-motion';
+import { useCalm } from '../../../utils/motion';
 import { RotateCcw } from 'lucide-react';
 import { T } from '../ChemBits';
 
@@ -28,7 +28,7 @@ function useSeen(ref) {
 
 /** Runs 0 → 1 each time `turn` changes, once the picture has been seen. */
 function useRun(turn, seen, ms) {
-  const reduce = useReducedMotion();
+  const reduce = useCalm();
   const [t, setT] = useState(0);
   useEffect(() => {
     if (reduce) {

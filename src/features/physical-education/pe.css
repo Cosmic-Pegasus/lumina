@@ -543,6 +543,4 @@ button.pe-node:hover { transform: scale(1.12); }
 
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .pe-spot, .pe-stairs li, .pe-disc { transition: none; }
-}
+[data-still] .pe-spot, [data-still] .pe-stairs li, [data-still] .pe-disc { transition: none; }

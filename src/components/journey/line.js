@@ -8,6 +8,15 @@ const seen = (r) => r.width > 0 && r.bottom > 24 && r.top < window.innerHeight -
 
 /** The line on the page now, in screen points, or null when the page has none in view. */
 export function lineOnPage() {
+  const search = document.querySelector('dialog[open] .sh-line path');
+  if (search) {
+    // the search screen lies over the page: its line, with the lens it starts from
+    const far = search.getTotalLength();
+    return Array.from({ length: N }, (_, i) => {
+      const p = search.getPointAtLength((far * i) / (N - 1));
+      return [p.x, p.y];
+    });
+  }
   const path = document.querySelector('.ln-line');
   if (path) {
     const box = path.ownerSVGElement.getBoundingClientRect();

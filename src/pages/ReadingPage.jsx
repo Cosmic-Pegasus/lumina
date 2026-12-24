@@ -8,6 +8,7 @@ import { hasContent, loadContent } from '../utils/content';
 import { recordLastActivity } from '../utils/resumeActivity';
 import '../components/site.css';
 import './ReadingPage.css';
+import { isCalm } from '../utils/motion';
 
 const marks = (n) => `${n} ${n === 1 ? 'mark' : 'marks'}`;
 
@@ -78,7 +79,7 @@ function Passage({ content, path }) {
 
   const find = (n) => {
     setFound(n);
-    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const still = isCalm();
     text.current.querySelector(`[data-p="${n}"]`)?.scrollIntoView({ block: 'center', behavior: still ? 'auto' : 'smooth' });
   };
 

@@ -1,9 +1,10 @@
 import React, { useState } from 'react';
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
+import { AnimatePresence, motion } from 'framer-motion';
 import { ClipboardList, Megaphone, Truck, Wallet } from 'lucide-react';
 import { StageBar, lerp, part, useStages } from '../../maths/visuals/Stages';
 import { EASE, Switch, T } from '../PeBits';
 import { fmt } from '../peText';
+import { useCalm } from '../../../utils/motion';
 
 /* ── One match, organised from nothing ────────────────────────────────── */
 
@@ -112,7 +113,7 @@ const ICONS = { Technical: ClipboardList, Logistics: Truck, Finance: Wallet, Mar
 const ONE = { Technical: 'The match itself', Logistics: 'The people and the place', Finance: 'The money', Marketing: 'The publicity' };
 
 export function Committees({ visual }) {
-  const reduce = useReducedMotion();
+  const reduce = useCalm();
   const { columns, rows, footer_takeaway: traps } = visual.spec;
   const list = rows.map((r) => ({ name: fmt(r.label), cells: r.cells.map((c) => c.split(/;\s*/).map(fmt)) }));
   const [at, setAt] = useState(0);
