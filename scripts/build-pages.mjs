@@ -15,7 +15,7 @@ globalThis.document = { compatMode: 'CSS1Compat', documentElement: { classList: 
 const temp = path.resolve('node_modules/.vesper-server')
 
 await build({ logLevel: 'error', ssr: { noExternal: ['react-katex'] }, build: { ssr: 'src/entry-server.jsx', outDir: temp, emptyOutDir: true, copyPublicDir: false } })
-const { allPaths, dataFor, filesFor, headFor, render } = await import(pathToFileURL(path.join(temp, 'entry-server.js')))
+const { allPaths, dataFor, filesFor, headFor, imageFor, render } = await import(pathToFileURL(path.join(temp, 'entry-server.js')))
 
 const template = fs.readFileSync(path.join(out, 'index.html'), 'utf8')
 const manifest = JSON.parse(fs.readFileSync(path.join(out, '.vite/manifest.json'), 'utf8'))
@@ -68,10 +68,10 @@ function pageOf(route, body) {
     `<meta property="og:title" content="${esc(head.title.replace(' | Vesper', ''))}">`,
     head.description && `<meta property="og:description" content="${esc(head.description)}">`,
     head.index && `<meta property="og:url" content="${url}">`,
-    `<meta property="og:image" content="${SITE_URL}/images/share.png">`,
+    `<meta property="og:image" content="${SITE_URL}${imageFor(route)}">`,
     '<meta property="og:image:width" content="1200">',
     '<meta property="og:image:height" content="630">',
-    '<meta property="og:image:alt" content="Vesper, for CBSE Class 12">',
+    `<meta property="og:image:alt" content="${head.lesson ? `${esc(head.name)}, on Vesper` : 'Vesper, for CBSE Class 12'}">`,
     '<meta name="twitter:card" content="summary_large_image">',
     data && `<script type="application/ld+json">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>`,
     ...assetsFor(filesFor(route)),
@@ -105,7 +105,7 @@ write('404.html', pageOf('/404', await render('/404')))
 const listed = routes.filter((r) => headFor(r).index)
 write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${listed.map((r) => `  <url><loc>${SITE_URL}${r}</loc></url>`).join('\n')}
+${listed.map((r) => `  <url><loc>${SITE_URL}${r}</loc>${headFor(r).dates ? `<lastmod>${headFor(r).dates.updated}</lastmod>` : ''}</url>`).join('\n')}
 </urlset>
 `)
 write('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${SITE_URL}/sitemap.xml\n`)

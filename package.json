@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build --manifest && node scripts/build-pages.mjs",
+    "build": "node scripts/dates.mjs && vite build --manifest && node scripts/build-pages.mjs",
     "preview": "vite preview",
     "lint": "eslint .",
     "check:diagrams": "node scripts/physics-diagrams.mjs lint",

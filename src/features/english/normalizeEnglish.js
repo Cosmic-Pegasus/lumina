@@ -27,14 +27,32 @@ const LEVEL_RANK = {
   topper: 3,
 };
 
+/** Level 1 of a chapter written before schema 3: its title, theme and story, under today's names. */
+function fromFirstFormat({ chapter_meta: about, storyline_mastery: story = {}, theme_breakdown: theme = {}, unit_id: unit = '' }) {
+  return {
+    meta: {
+      chapter_title: about.chapter_name,
+      author_or_poet: about.author,
+      book: /VISTAS/.test(unit) ? 'Vistas' : 'Flamingo',
+      genre: /POE/.test(unit) ? 'poetry' : 'prose',
+    },
+    level1: {
+      quick_overview: theme.core_theme_explained_simply,
+      setting_and_background: theme.deeper_message,
+      key_facts: story.chapter_story_in_simple_bullets,
+    },
+  };
+}
+
 export function normalizeEnglish(rawContent) {
   if (!rawContent) return null;
   const merged = Array.isArray(rawContent)
     ? Object.assign({}, ...rawContent)
     : rawContent;
 
-  const meta = merged.meta || {};
-  const rawLevel1 = merged.level_1_weak || {};
+  const old = merged.chapter_meta ? fromFirstFormat(merged) : {};
+  const meta = merged.meta || old.meta || {};
+  const rawLevel1 = merged.level_1_weak || old.level1 || {};
   const rawLevel2 = merged.level_2_moderate || {};
   const rawLevel3 = merged.level_3_topper || {};
   const rawCard = merged.exam_morning_card || merged.quick_revision || {};

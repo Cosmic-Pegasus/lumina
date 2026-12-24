@@ -5,7 +5,7 @@ import SiteFooter from '../components/SiteFooter';
 import SubjectBar from '../components/SubjectBar';
 import useSiteTheme, { usePageColour } from '../components/useSiteTheme';
 import { LIVE_SUBJECTS, chapterOf } from '../data/catalogue';
-import { questionsPath } from '../data/seo';
+import { questionsPath, updatedOn } from '../data/seo';
 import { Built, Sections } from '../features/notes/Notes';
 import { builtFor } from '../features/notes/built';
 import { hasContent, loadContent, loadedContent } from '../utils/content';
@@ -71,6 +71,7 @@ function Page({ subject, chapter }) {
   if (error) throw error; // the page guard in App offers a way out
 
   const { View } = QUESTIONS[subject];
+  const updated = updatedOn(subject, chapter.id);
   return (
     <div ref={page} className="sk pg has-bar nt-page" data-subject={subject} data-mode={mode}>
       <main className="wr nt">
@@ -78,6 +79,7 @@ function Page({ subject, chapter }) {
           <Link to={live.to} className="sj-back"><ArrowLeft size={16} aria-hidden="true" /> {live.name}</Link>
           <h1>{chapter.name} questions and answers</h1>
           <p>Class 12 {live.name}. Cover the answer, write your own, then compare it with the one the board wants.</p>
+          {updated && <p className="nt-date">Updated {updated}</p>}
           <div className="sj-acts">
             <Link to={lesson} className="bt">Learn the chapter <ArrowRight size={18} aria-hidden="true" /></Link>
             {hasContent(subject, chapter.id, 'practice') && <Link to={path.replace(/questions$/, 'practice')} className="bt is-plain">Practise one at a time</Link>}

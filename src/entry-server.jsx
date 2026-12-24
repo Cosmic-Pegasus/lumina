@@ -1,5 +1,6 @@
 /** Turns an address into its finished page. Used only while the site is built, by scripts/build-pages.mjs. */
 import React from 'react';
+import fs from 'node:fs';
 import { PassThrough } from 'node:stream';
 import { renderToPipeableStream } from 'react-dom/server';
 import { StaticRouter } from 'react-router-dom/server';
@@ -49,6 +50,13 @@ export async function render(path) {
   });
 }
 
+/** The picture of a lesson's own opening page, for shared links and search results. Pages without one use the site's. */
+export function imageFor(path) {
+  const { lesson } = headFor(path);
+  const own = lesson && `/images/share/${lesson.replace('/', '-')}.png`;
+  return own && fs.existsSync(`public${own}`) ? own : '/images/share.png';
+}
+
 /** What search engines read about a page as data. Everything here is also on the page. */
 export function dataFor(path, site) {
   const head = headFor(path);
@@ -69,7 +77,8 @@ export function dataFor(path, site) {
   }
   if (['notes', 'questions', 'passage'].includes(head.kind)) {
     graph.push({
-      '@type': ['Article', 'LearningResource'], headline: head.title.replace(` | ${SITE}`, ''), description: head.description, url, mainEntityOfPage: url, inLanguage: 'en-IN', image: `${site}/images/share.png`,
+      '@type': ['Article', 'LearningResource'], headline: head.title.replace(` | ${SITE}`, ''), description: head.description, url, mainEntityOfPage: url, inLanguage: 'en-IN', image: site + imageFor(path),
+      ...(head.dates && { datePublished: `${head.dates.published}T00:00:00+05:30`, dateModified: `${head.dates.updated}T00:00:00+05:30` }),
       isAccessibleForFree: true, learningResourceType: head.kind === 'questions' ? 'Questions with answers' : head.kind === 'passage' ? 'Comprehension passage' : 'Notes', educationalLevel: 'Class 12',
       educationalAlignment: { '@type': 'AlignmentObject', alignmentType: 'educationalSubject', targetName: head.crumbs[1].name.replace('Class 12 ', '') },
       about: { '@type': 'Thing', name: head.name }, author: person, publisher: org,

@@ -1,6 +1,6 @@
 import React, { Suspense, startTransition, useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { questionsPath } from '../../data/seo';
+import { questionsPath, updatedOn } from '../../data/seo';
 import { nextTo } from '../../data/catalogue';
 import { later } from '../../utils/later';
 import { builtFor } from './built';
@@ -64,11 +64,13 @@ export default function Notes({ subject, id, title, path, content }) {
   const { View } = BODIES[subject];
   const asked = questionsPath(subject, id);
   const next = nextTo(path);
+  const updated = updatedOn(subject, id);
   return (
     <section className="nt gd-wr" aria-labelledby="notes">
       <header className="nt-head">
         <h2 id="notes">{title} notes</h2>
         <p>Everything in the chapter on one page.{asked && <> When you are ready, try the <Link to={asked}>questions with answers</Link>.</>}</p>
+        {updated && <p className="nt-date">Updated {updated}</p>}
       </header>
       {html ? <Built html={html} /> : open && <Suspense fallback={null}><div data-built=""><View content={content} id={id} /></div></Suspense>}
       {next && <p className="nt-next">Next in the syllabus: <Link to={next.to}>{next.name}</Link></p>}

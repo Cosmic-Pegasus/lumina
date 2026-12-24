@@ -1,4 +1,5 @@
 import { chapters } from './chapters';
+import dates from './dates.json';
 import { LIVE_SUBJECTS, chapterPath, soonAt, writingName, writingPath } from './catalogue';
 import { ALL_WRITING_UNITS } from '../features/writing/writingUnits';
 import { hasContent } from '../utils/content';
@@ -28,6 +29,14 @@ const CHEMISTRY = {
 /** The page of questions and answers for a chapter, or null when its lesson is not written. */
 export const questionsPath = (subject, id) =>
   (subject !== 'writing' && subject !== 'reading' && LIVE_SUBJECTS.some((s) => s.id === subject) && hasContent(subject, id) ? `/subjects/${subject}/chapters/${id}/questions` : null);
+
+/** When a lesson was published and last changed. scripts/dates.mjs keeps the list. */
+const datesOf = (subject, id) => dates[`${subject}/${id}`];
+/** "24 December 2026", as it is shown on the lesson's pages. */
+export const updatedOn = (subject, id) => {
+  const day = datesOf(subject, id)?.updated;
+  return day ? new Date(`${day}T00:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }) : null;
+};
 
 const shorten = (name) => name.replace(/^The d- and f-Block/, 'd and f Block');
 const home = { name: 'Home', path: '/' };
@@ -121,6 +130,11 @@ function find(path) {
 
 export function headFor(pathname) {
   const head = find(pathname.replace(/(.)\/$/, '$1'));
+  if (['notes', 'questions', 'passage'].includes(head.kind)) {
+    const [, , subject, area, id] = head.path.split('/');
+    head.lesson = `${area === 'chapters' ? subject : area}/${id}`;
+    head.dates = dates[head.lesson];
+  }
   return { ...head, title: head.title.includes(SITE) ? head.title : `${head.title} | ${SITE}` };
 }
 

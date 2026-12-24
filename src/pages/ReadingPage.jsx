@@ -5,6 +5,7 @@ import useSiteTheme, { usePageColour } from '../components/useSiteTheme';
 import SiteFooter from '../components/SiteFooter';
 import SubjectBar from '../components/SubjectBar';
 import { hasContent, loadContent, loadedContent } from '../utils/content';
+import { updatedOn } from '../data/seo';
 import { recordLastActivity } from '../utils/resumeActivity';
 import '../components/site.css';
 import './ReadingPage.css';
@@ -65,6 +66,7 @@ function Question({ q, help, onFind }) {
 }
 
 function Passage({ content, path }) {
+  const updated = updatedOn('reading', path.split('/').pop());
   const paper = content.find((b) => b.mode === 'generation');
   const breakdown = content.find((b) => b.mode === 'breakdown');
   if (!paper) throw new Error('This passage is not in the format the app reads.');
@@ -92,6 +94,7 @@ function Passage({ content, path }) {
           Read it once, then answer all {paper.questions.length} questions for {marks(total)}.
           {paper.passage_meta?.recommended_time_mins && ` Give yourself ${paper.passage_meta.recommended_time_mins} minutes.`}
         </p>
+        {updated && <p>Updated {updated}</p>}
       </header>
       <main className="wr rd">
         <article ref={text} className="rd-text" tabIndex={0} aria-label="Passage" data-lenis-prevent>

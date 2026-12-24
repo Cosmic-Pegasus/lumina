@@ -8,6 +8,7 @@
 .nt-head { padding: 44px 0 0; box-shadow: inset 0 1px var(--rule); }
 .nt .nt-head h2 { font-size: clamp(30px, 3.6vw, 50px); font-weight: 680; line-height: 1.02; }
 .nt-head p, .nt .nt-top > p { max-width: 60ch; margin-top: 14px; color: var(--soft); font-size: 18px; }
+.nt-head p.nt-date, .nt .nt-top > p.nt-date { margin-top: 8px; font-size: 15px; }
 
 .nt-in { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 0 64px; padding-top: 44px; }
 .nt-index { position: sticky; top: 98px; align-self: start; max-height: calc(100vh - 120px); overflow-y: auto; }

@@ -47,7 +47,7 @@ src/
   data/                          chapters.js (the syllabus), catalogue.js (subjects, links, search) and seo.js (what each page is called in search results)
   utils/                         loading content, last activity, maths text; motion.js decides whether the site moves
 docs/                            how to write new content for each subject
-scripts/                         the two content checkers, and build-pages.mjs, the last step of the build
+scripts/                         the two content checkers, and dates.mjs and build-pages.mjs, the first and last steps of the build
 public/                          files served as they are
 ```
 
@@ -73,6 +73,8 @@ There is nothing to switch on. A chapter whose `lesson.json` is empty shows a co
 `npm run build` renders each page and saves it with its own title, description, address and data, so Google reads the full notes without running the app. It also writes `sitemap.xml` and `robots.txt`.
 
 - A new lesson needs nothing extra: once `lesson.json` is filled it gets a notes page, a questions page and a place in the sitemap. Empty chapters are kept out of search until then.
+- `src/data/dates.json` holds the date each lesson last changed, shown on its page and in the sitemap. The build updates it; commit it with the lesson.
+- A lesson's own share picture is `public/images/share/<subject>-<chapter>.png`, a 1200 by 630 screenshot of its opening page. Without one, the site's picture is used.
 - Titles and descriptions are in `src/data/seo.js`. The build stops if two pages have the same title.
 - The site's address, vesper.co.in, is in `scripts/site-url.mjs`. Another custom domain added in Vercel is picked up on the next deploy; elsewhere set `SITE_URL`.
 
