@@ -47,7 +47,7 @@ function assetsFor(files) {
 // the page is written in the dark theme; a student who chose paper gets paper before anything is painted
 const THEME = `<script>try{if(localStorage.getItem('lumina_ev2_theme')==='paper'){var paper=new MutationObserver(function(){document.querySelectorAll('#root .sk:not([data-mode=paper])').forEach(function(e){e.dataset.mode='paper';if(e.classList.contains('gd'))e.classList.add('is-paper')})});paper.observe(document.body,{childList:true,subtree:true});addEventListener('DOMContentLoaded',function(){paper.disconnect()})}}catch(e){}</script>`
 // pages that open with a drawing or a small scene wait for the app, so they are not seen twice; if it never comes, they show
-const SHOWN = ['notes', 'questions', 'passage']
+const SHOWN = ['lesson', 'notes', 'questions', 'passage']
 const WAIT = '<style>#root[data-wait]{animation:wait-over 0s 4s both}@keyframes wait-over{from{visibility:hidden}to{visibility:visible}}</style><noscript><style>#root[data-wait]{animation:none}</style></noscript>'
 
 // each formula also carries its source code, which nobody reads and search engines would take for text

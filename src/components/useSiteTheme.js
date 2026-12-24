@@ -1,5 +1,4 @@
 import { useCallback, useEffect, useState } from 'react';
-import { play } from '../utils/sound';
 
 const KEY = 'lumina_ev2_theme'; // the same reading theme the lessons use
 const EVENT = 'site-theme';
@@ -25,7 +24,6 @@ export default function useSiteTheme() {
     } catch {
       // storage blocked: the page simply keeps its theme
     }
-    play(readTheme() === 'paper' ? 'light' : 'dark');
     window.dispatchEvent(new Event(EVENT));
   }, []);
   return [mode, toggle];

@@ -2,7 +2,6 @@ import React, { createContext, useCallback, useContext, useEffect, useLayoutEffe
 import { ArrowDown, ArrowLeft, ArrowRight, Check } from 'lucide-react';
 import { glide } from '../../components/journey/glide';
 import { formatMinutes, friendlyStepTitle, stripLevelPrefix } from '../lesson/path';
-import { play, toggleSound, useSound } from '../../utils/sound';
 import Frame from './Frame';
 import Thread from './Thread';
 import Words from './Words';
@@ -31,7 +30,6 @@ function AllSteps({ title, about, level, stages, itemsKey, done, now, minutesLef
   const total = stages.reduce((n, s) => n + s[itemsKey].length, 0);
   const finished = stages.reduce((n, s) => n + s[itemsKey].filter((i) => done.includes(i.id)).length, 0);
   const [sure, setSure] = useState(false);
-  const sound = useSound();
   return (
     <>
       <div className="gd-wr gd-all">
@@ -62,7 +60,6 @@ function AllSteps({ title, about, level, stages, itemsKey, done, now, minutesLef
         </div>
         <p className="gd-all-acts">
           {onChangeLevel && <button type="button" onClick={onChangeLevel}>Change level</button>}
-          <button type="button" onClick={toggleSound}>{sound ? 'Turn sounds off' : 'Turn sounds on'}</button>
           {onReset && finished > 0 && (
             <button type="button" onClick={() => (sure ? onReset() : setSure(true))}>{sure ? 'Tap again to clear every tick' : 'Start this again'}</button>
           )}
@@ -92,7 +89,6 @@ export default function Lesson({
 
   useEffect(() => {
     if (!toast) return undefined;
-    if (toast.id !== 'welcome') play('done');
     const t = setTimeout(() => onToastDone?.(), toast.duration || 2400);
     return () => clearTimeout(t);
   }, [toast, onToastDone]);
@@ -177,7 +173,7 @@ export function Bar({ canBack = true, onBack, backLabel = 'Back', mid, primary, 
           {toast ? <span key={toast.id}><b>{toast.title}{toast.detail && ','}</b> {toast.detail}</span> : openAll && mid && read !== null ? <button type="button" onClick={openAll}>{mid}</button> : <span>{mid}</span>}
         </p>
         {primary && (
-          <button type="button" className={`gd-go is-${primary.tone || 'next'}`} onClick={(e) => { play(down ? 'line' : 'page'); primary.onClick(e.currentTarget); }}>
+          <button type="button" className={`gd-go is-${primary.tone || 'next'}`} onClick={(e) => primary.onClick(e.currentTarget)}>
             {primary.fly && <span className="sr-only">{down ? 'Continue: ' : 'Next: '}</span>}
             <Words text={primary.long} />
             <Arrow size={19} aria-hidden="true" />

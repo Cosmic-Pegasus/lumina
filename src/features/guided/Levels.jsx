@@ -1,18 +1,19 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import Drawing from '../drawings/Drawing';
 import Frame from './Frame';
 import Thread from './Thread';
 import Words from './Words';
 import { go } from './Lesson';
-import Notes from '../notes/Notes';
+import { Scribble } from '../notes/Written';
 
 /**
  * Before a lesson starts: what it is about, and its three levels along one written line.
  * levels: [{ id, name, promise, time, steps, done, unavailable }]
- * notes: { subject, id, path, content } writes the whole chapter out below them.
+ * summary: the address of the page with the whole chapter on it at once.
  */
-export default function Levels({ subject = 'english', title, about, drawing, backTo, backLabel, actions, children, heading, levels, onSelect, notes }) {
+export default function Levels({ subject = 'english', title, about, drawing, backTo, backLabel, actions, children, heading, levels, onSelect, summary }) {
   const open = levels.filter((l) => !l.unavailable);
   const best = (open.find((l) => l.done < l.steps) || open[0])?.id;
   return (
@@ -23,6 +24,7 @@ export default function Levels({ subject = 'english', title, about, drawing, bac
             <h1 data-title={title}>{title}</h1>
             {about && <p className="gd-by">{about}</p>}
             <div className="gd-hook">{children}</div>
+            {summary && <Link to={summary} className="gd-quick"><Scribble /><strong>Quick summary</strong></Link>}
           </div>
           <Drawing subject={subject} id={drawing} className="gd-art" />
         </header>
@@ -47,7 +49,6 @@ export default function Levels({ subject = 'english', title, about, drawing, bac
           })}
         </ol>
       </div>
-      {notes && <Notes title={title} {...notes} />}
     </Frame>
   );
 }

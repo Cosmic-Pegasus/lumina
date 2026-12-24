@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { summaryPath } from '../../data/catalogue';
 import { FileText, NotebookText, PersonStanding, Shuffle, Trophy, Wind } from 'lucide-react';
 import { recordLastActivity } from '../../utils/resumeActivity';
 import { formatMinutes, pickCheer } from '../lesson/path';
@@ -135,7 +136,7 @@ export default function PeStudio({ content, chapterId, papers }) {
         {...frame}
         about="Class 12 physical education"
         drawing={chapterId}
-        notes={{ subject: 'physical-education', id: chapterId, path: `/subjects/physical-education/chapters/${chapterId}/notes`, content }}
+        summary={summaryPath('physical-education', chapterId)}
         heading="Three levels, each building on the last"
         onSelect={(id) => openTier(id)}
         levels={TIERS.map((id, i) => {

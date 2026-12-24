@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { summaryPath } from '../../data/catalogue';
 import { ChartSpline, FileText, Shuffle, Sigma } from 'lucide-react';
 import { recordLastActivity } from '../../utils/resumeActivity';
 import { formatMinutes, pickCheer } from '../lesson/path';
@@ -129,7 +130,7 @@ export default function MathStudio({ content, chapterId, papers }) {
         {...frame}
         about={unit ? `Class 12 maths, from the unit that carries ${unit} of your 80 marks` : 'Class 12 maths'}
         drawing={chapterId}
-        notes={{ subject: 'mathematics', id: chapterId, path: `/subjects/mathematics/chapters/${chapterId}/notes`, content }}
+        summary={summaryPath('mathematics', chapterId)}
         heading="Three levels, each building on the last"
         onSelect={(id) => openTier(id)}
         levels={TIERS.map((id, i) => {

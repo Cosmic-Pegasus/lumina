@@ -1,6 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { isCalm } from '../utils/motion';
-import { play } from '../utils/sound';
 import { draw, writeName } from './name';
 
 const W = 210;
@@ -18,9 +17,7 @@ export default function SiteName() {
   useEffect(() => {
     if (seen) return undefined;
     const io = new IntersectionObserver(([e]) => {
-      if (!e.isIntersecting) return;
-      setSeen(true);
-      play('sign', { ms: TAKE, unasked: true });
+      if (e.isIntersecting) setSeen(true);
     }, { threshold: 0.6 });
     io.observe(root.current);
     return () => io.disconnect();

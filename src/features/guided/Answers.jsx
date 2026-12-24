@@ -1,5 +1,4 @@
 import React, { useState } from 'react';
-import { play } from '../../utils/sound';
 
 /** Pieces for answering questions, shared by every guided subject. */
 
@@ -25,7 +24,7 @@ export function Choices({ label, options = [], picked, right, onPick, show = asT
         const good = Boolean(picked) && key === right;
         const bad = picked === key && !good;
         return (
-          <button key={key} type="button" className={good ? 'is-right' : bad ? 'is-wrong' : ''} aria-pressed={picked === key} aria-disabled={Boolean(picked)} onClick={() => { if (picked) return; play(key === right ? 'right' : 'wrong'); onPick(key, key === right); }}>
+          <button key={key} type="button" className={good ? 'is-right' : bad ? 'is-wrong' : ''} aria-pressed={picked === key} aria-disabled={Boolean(picked)} onClick={() => !picked && onPick(key, key === right)}>
             <span className="gd-letter">
               {key}
               {(good || bad) && <svg viewBox="0 0 40 40" aria-hidden="true"><path pathLength="1" d={good ? RING : CROSS} /></svg>}

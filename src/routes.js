@@ -16,6 +16,7 @@ export const PAGES = {
   subject: page(() => import('./pages/SubjectPage')),
   chapter: page(() => import('./pages/ChapterPage')),
   questions: page(() => import('./pages/QuestionsPage')),
+  summary: page(() => import('./pages/SummaryPage')),
   practice: page(() => import('./pages/PracticePage')),
   soon: page(() => import('./features/coming-soon/ComingSoon')),
   reading: page(() => import('./pages/ReadingPage')),
@@ -33,10 +34,12 @@ export const ROUTES = [
   ['/subjects/english/reading/:passageId', 'reading'],
   ['/subjects/english/writing/:skillId', 'writingUnit'],
   ['/subjects/english/writing/:skillId/practice', 'writingPractice'],
+  ['/subjects/english/writing/:skillId/summary', 'summary'],
   ['/subjects/:subjectId/chapters', 'subject'],
   ['/subjects/:subjectId/chapters/:chapterId', 'chapter'],
   ['/subjects/:subjectId/chapters/:chapterId/notes', 'chapter'],
   ['/subjects/:subjectId/chapters/:chapterId/questions', 'questions'],
+  ['/subjects/:subjectId/chapters/:chapterId/summary', 'summary'],
   ['/subjects/:subjectId/chapters/:chapterId/practice', 'practice'],
   ['/creator', 'creator'],
 ];
@@ -71,6 +74,11 @@ export async function preload(pathname) {
   if (name === 'questions') {
     const { subjectId, chapterId } = matchPath('/subjects/:subjectId/chapters/:chapterId/questions', pathname).params;
     if (questionsPath(subjectId, chapterId)) jobs.push(atMost(PAGES.questions.load().then((m) => Promise.all([m.loadQuestions(subjectId, chapterId), m.QUESTIONS[subjectId].load()])), 2500));
+  }
+  if (name === 'summary') {
+    const [, , subject, area, id] = pathname.split('/');
+    const folder = area === 'writing' ? area : subject;
+    if (hasContent(folder, id)) jobs.push(atMost(loadContent(folder, id), 1500), atMost(import('./features/notes/Notes').then((m) => m.BODIES[folder]?.load()), 1500));
   }
   const [, skill] = /^\/subjects\/english\/writing\/([^/]+)$/.exec(pathname) || [];
   if (skill) jobs.push(atMost(loadContent('writing', skill), 1500));

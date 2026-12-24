@@ -1,6 +1,6 @@
 import { chapters } from './chapters';
 import dates from './dates.json';
-import { LIVE_SUBJECTS, chapterPath, soonAt, writingName, writingPath } from './catalogue';
+import { LIVE_SUBJECTS, chapterPath, soonAt, summaryPath, writingName, writingPath } from './catalogue';
 import { ALL_WRITING_UNITS } from '../features/writing/writingUnits';
 import { hasContent } from '../utils/content';
 
@@ -42,6 +42,14 @@ const shorten = (name) => name.replace(/^The d- and f-Block/, 'd and f Block');
 const home = { name: 'Home', path: '/' };
 const crumbOf = (subject) => ({ name: `Class 12 ${say(subject)}`, path: LIVE_SUBJECTS.find((s) => s.id === subject).to });
 
+/** The lesson itself, one step at a time. The summary holds the notes, so the two pages have different names. */
+const lessonHead = (name, about, rest) => ({
+  kind: 'lesson', index: true, ...rest,
+  title: `${name} Class 12 ${name.length > 32 ? 'Step by Step' : 'Explained Step by Step'}`,
+  description: `${about}: a lesson in three levels, from the first idea to full board answers. One small step at a time, with questions to try as you go.`,
+});
+const summaryCrumb = (path) => ({ name: 'Quick summary', path });
+
 function chapterHead(subject, c, part) {
   const name = shorten(c.name);
   const n = chapters[subject].indexOf(c) + 1;
@@ -57,17 +65,23 @@ function chapterHead(subject, c, part) {
         : `Class 12 ${say(subject)} ${NUMBERED[subject]} ${n}, ${c.name}: important questions with step by step answers, sorted by marks, for the CBSE board exam.`,
     };
   }
+  const path = summaryPath(subject, c.id);
+  if (part !== 'summary') {
+    const about = subject === 'english' ? `${c.name} by ${c.author}, Class 12 English ${c.book}` : `Class 12 ${say(subject)} ${NUMBERED[subject]} ${n}, ${c.name}`;
+    return lessonHead(name, about, { name: c.name, subject, path: lesson, crumbs });
+  }
+  crumbs.push(summaryCrumb(path));
   if (subject === 'english') {
     const poem = c.type === 'Poem';
     return {
-      kind: 'notes', name: c.name, subject, path: lesson, index: true, crumbs,
+      kind: 'notes', name: c.name, subject, path, index: true, crumbs,
       title: poem ? `${name} Class 12 Summary, Explanation, Poetic Devices` : `${name} Class 12 Summary${long ? ' and Notes' : ', Notes and Word Meanings'}`,
       description: `${c.name} by ${c.author}, Class 12 English ${c.book}: ${poem ? 'a line by line explanation in simple English, poetic devices, themes and word meanings' : 'a scene by scene summary in simple English, characters, themes and word meanings'}, with answers for the CBSE board.`,
     };
   }
   const [holds, about] = subject === 'chemistry' ? CHEMISTRY[c.branch] : HOLDS[subject];
   return {
-    kind: 'notes', name: c.name, subject, path: lesson, index: true, crumbs,
+    kind: 'notes', name: c.name, subject, path, index: true, crumbs,
     title: `${name} Class 12 ${long ? 'Notes' : holds}`,
     description: `Class 12 ${say(subject)} ${NUMBERED[subject]} ${n}, ${c.name}: ${about}. Made for the CBSE board exam.`,
   };
@@ -120,8 +134,10 @@ function find(path) {
     const u = ALL_WRITING_UNITS.find((x) => x.id === item);
     if (!u) return hidden(path, 'This page is not here');
     const name = writingName(u);
-    if (part) return hidden(path, `${name} practice`);
-    return { kind: 'notes', name, subject: 'english', path: writingPath(u.id), index: true, title: WRITING[u.id], description: `${name} for Class 12 English: the CBSE format, templates to fill in, solved examples, how the ${u.marks} marks are given, and mistakes to avoid.`, crumbs: [home, crumbOf('english'), { name, path: writingPath(u.id) }] };
+    if (part === 'practice') return hidden(path, `${name} practice`);
+    const crumbs = [home, crumbOf('english'), { name, path: writingPath(u.id) }];
+    if (part !== 'summary') return lessonHead(name, `${name}, Class 12 English`, { name, subject: 'english', path: writingPath(u.id), crumbs });
+    return { kind: 'notes', name, subject: 'english', path: summaryPath('writing', u.id), index: true, title: WRITING[u.id], description: `${name} for Class 12 English: the CBSE format, templates to fill in, solved examples, how the ${u.marks} marks are given, and mistakes to avoid.`, crumbs: [...crumbs, summaryCrumb(summaryPath('writing', u.id))] };
   }
   const c = chapters.reading.find((x) => x.id === item);
   if (page !== 'reading' || !c) return hidden(path, 'This page is not here');
@@ -130,7 +146,7 @@ function find(path) {
 
 export function headFor(pathname) {
   const head = find(pathname.replace(/(.)\/$/, '$1'));
-  if (['notes', 'questions', 'passage'].includes(head.kind)) {
+  if (['lesson', 'notes', 'questions', 'passage'].includes(head.kind)) {
     const [, , subject, area, id] = head.path.split('/');
     head.lesson = `${area === 'chapters' ? subject : area}/${id}`;
     head.dates = dates[head.lesson];
@@ -143,12 +159,13 @@ export function allPaths() {
   const out = [...Object.keys(PAGES), ...LIVE_SUBJECTS.map((s) => s.to)];
   LIVE_SUBJECTS.forEach(({ id }) => chapters[id].forEach((c) => {
     out.push(chapterPath(id, c.id));
-    if (questionsPath(id, c.id)) out.push(questionsPath(id, c.id));
+    if (questionsPath(id, c.id)) out.push(summaryPath(id, c.id), questionsPath(id, c.id));
     if (hasContent(id, c.id, 'practice')) out.push(`/subjects/${id}/chapters/${c.id}/practice`);
   }));
   chapters.reading.forEach((c) => out.push(chapterPath('reading', c.id)));
   ALL_WRITING_UNITS.forEach((u) => {
     out.push(writingPath(u.id));
+    if (hasContent('writing', u.id)) out.push(summaryPath('writing', u.id));
     if (hasContent('writing', u.id, 'practice')) out.push(`${writingPath(u.id)}/practice`);
   });
   return out;

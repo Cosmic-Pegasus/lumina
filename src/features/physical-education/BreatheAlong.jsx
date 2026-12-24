@@ -1,6 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Pause, Play, Volume2, VolumeX } from 'lucide-react';
-import { play } from '../../utils/sound';
 import { Driven } from '../maths/visuals/Stages';
 import { Stepper } from './PeBits';
 import { Breather, KINDS } from './visuals/yoga/Breathing';
@@ -49,17 +48,7 @@ export default function BreatheAlong() {
     return () => clearInterval(t);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [on, i, round, id, over]);
-  // a bowl for every change of breath, so it can be followed with closed eyes. Kapalbhati is too quick for one
-  useEffect(() => {
-    if (!on || over || (id === 'kapal' && i > 0)) return;
-    play(mode === 'breath' && KINDS[id].steps[i][0] === 'out' ? 'out' : 'in');
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [on, i, round, id, over]);
-  useEffect(() => {
-    if (!over) return;
-    setOn(false);
-    play('done');
-  }, [over]);
+  useEffect(() => { if (over) setOn(false); }, [over]);
 
   // Kapalbhati is too quick to be spoken over
   const quiet = id === 'kapal' && (round > 1 || i > 1);

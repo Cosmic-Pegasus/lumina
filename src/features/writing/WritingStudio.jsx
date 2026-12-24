@@ -11,6 +11,7 @@ import {
   slotName,
 } from './writingUnits';
 import { hasContent } from '../../utils/content';
+import { summaryPath } from '../../data/catalogue';
 import { toCalmWritingPath, minutesLeftIn } from './writingPath';
 import { formatMinutes, pickCheer } from '../lesson/path';
 import Lesson, { Bar, go } from '../guided/Lesson';
@@ -195,7 +196,7 @@ export default function WritingStudio({ rawData, skillId }) {
       };
     });
     return (
-      <Levels {...frame} drawing={skillId} notes={{ subject: 'writing', id: skillId, path: `/subjects/english/writing/${skillId}`, content: rawData }} heading="Three levels, each building on the last" levels={levels} onSelect={handleSelectTier}>
+      <Levels {...frame} drawing={skillId} summary={summaryPath('writing', skillId)} heading="Three levels, each building on the last" levels={levels} onSelect={handleSelectTier}>
         <p>{data.level_1_weak?.quick_overview}</p>
       </Levels>
     );

@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { PenLine, Sigma } from 'lucide-react';
 import { recordLastActivity } from '../../utils/resumeActivity';
 import { hasContent } from '../../utils/content';
+import { summaryPath } from '../../data/catalogue';
 import { formatMinutes, pickCheer } from '../lesson/path';
 import Lesson, { Bar, go } from '../guided/Lesson';
 import Levels from '../guided/Levels';
@@ -121,7 +122,7 @@ export default function PhysicsStudio({ content, chapterId }) {
         {...frame}
         about={data.meta.syllabus_year ? `Class 12 physics, ${data.meta.syllabus_year}` : 'Class 12 physics'}
         drawing={chapterId}
-        notes={{ subject: 'physics', id: chapterId, path: `/subjects/physics/chapters/${chapterId}/notes`, content }}
+        summary={summaryPath('physics', chapterId)}
         heading="Three levels, each building on the last"
         onSelect={(id) => openTier(id)}
         levels={PHYSICS_TIER_ORDER.map((id, i) => {

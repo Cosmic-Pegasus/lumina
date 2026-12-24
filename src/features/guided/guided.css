@@ -189,7 +189,7 @@
 .gd-three { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 24px 36px; font-size: 19px; line-height: 1.45; }
 
 @media (max-width: 1100px) {
-  .gd-tools > * > span:not(:has(svg)) { display: none; }
+  .gd-tools > * > span { display: none; }
   .gd-step { gap: 0 48px; }
 }
 @media (max-width: 819px) {
@@ -198,7 +198,6 @@
   .gd-line { grid-row: 2; grid-column: 1 / -1; height: 40px; }
   .gd-top .gd-wr > span:empty { display: none; }
   .gd-tools { margin-right: -12px; gap: 0; }
-  .gd-tools > .gd-wide { display: none; } /* no room beside three tools; the list of steps has it too */
   .gd-foot .gd-wr { grid-template-columns: auto minmax(0, 1fr); gap: 0 18px; min-height: 76px; }
   .gd-prev { width: 48px; justify-content: center; margin-left: -10px; }
   .gd-prev span { display: none; }

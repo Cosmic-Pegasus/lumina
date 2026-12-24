@@ -7,6 +7,8 @@ const lessons = (n) => `${n} ${n === 1 ? 'lesson' : 'lessons'}`;
 
 export const chapterPath = (subject, id) => (subject === 'reading' ? `/subjects/english/reading/${id}` : `/subjects/${subject}/chapters/${id}/notes`);
 export const writingPath = (id) => `/subjects/english/writing/${id}`;
+/** The page with the whole lesson on it at once. */
+export const summaryPath = (folder, id) => `${folder === 'writing' ? writingPath(id) : `/subjects/${folder}/chapters/${id}`}/summary`;
 export const writingName = (u) => u.title.replace(/ \(.*\)/, '');
 
 /** The subjects, in the order a prism spreads them: least bent first. */

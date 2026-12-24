@@ -4,6 +4,7 @@ import { layLine, lineOnPage, underline } from './line';
 import { ACTS } from './acts';
 import { focus, lensAt, look } from './lens';
 import { N, flat, mix, inOut, part, readDoor, readTitle, surface } from './stage';
+import { PEN_IN, PEN_OUT, copyWritten, pen, readWritten } from './pen';
 import { isCalm } from '../../utils/motion';
 
 /**
@@ -29,14 +30,16 @@ async function steady(frames, limit = 800) {
 }
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 
-/** How deep a page lies: home, then the subjects, then lessons, then their practice. */
+/** How deep a page lies: home, then the subjects, then lessons, then their practice and summary. */
 function depth(path) {
   if (path === '/') return 0;
   if (path === '/subjects' || path === '/creator') return 1;
   if (/^\/subjects\/[^/]+\/(chapters|dashboard)$/.test(path)) return 2;
-  return path.endsWith('/practice') ? 4 : 3;
+  return /\/(practice|summary)$/.test(path) ? 4 : 3;
 }
-const chapter = (path) => path.replace(/\/notes$/, '');
+const chapter = (path) => path.replace(/\/(notes|summary)$/, '');
+/** Between a lesson and its own quick summary, which the pen opens and closes (pen.js). */
+const byPen = (from, to) => chapter(from) === chapter(to) && from.endsWith('/summary') !== to.endsWith('/summary');
 /** Whether this move opens a chapter ('in') or closes it back into its subject page ('out'), and in which subject. */
 function opening(from, to, back, tapped) {
   if (depth(to) === 3 && (depth(from) < 3 || (depth(from) === 3 && !back && tapped && chapter(from) !== chapter(to)))) return ['in', subjectOf(to)];
@@ -147,15 +150,19 @@ export async function travel({ from, to, back, swap, link }) {
   const lens = found && !opens ? lensAt(found.closest('dialog')) : null;
   const way = opens || (lens ? 'lens' : heading(from, to, back));
   let scene = opens && ACTS[subject];
+  let hand = !scene && !lens && (way === 'in' || way === 'out') && byPen(from, to);
+  const written = hand && way === 'out' ? readWritten() : null;
+  if (way === 'out' && !written) hand = false; // scrolled past the name: nothing to take back
   const near = found || (link && !link.closest('.nv, .sbar, .ft') ? link : null);
   const oldGround = ground();
   const oldTitle = title();
   const oldName = oldTitle && words(oldTitle);
-  const start = way === 'out' ? oldTitle : near && nameIn(near);
+  const start = way === 'out' ? oldTitle : hand ? doorTo(to) : near && nameIn(near);
+  if (hand && way === 'in' && !start) hand = false;
   const a = place(start) || { x: window.innerWidth / 2, y: window.innerHeight * 0.45, w: 0, h: 0, size: 0 };
   const oldLine = lineOnPage();
   const colours = [inkOf(oldGround.els[0])];
-  const line = layLine(oldLine || (a.w ? underline(a) : null), colours[0]);
+  const line = layLine(hand ? null : oldLine || (a.w ? underline(a) : null), colours[0]);
   const marked = [];
   const played = [];
   const mark = (el, attr, value = '') => {
@@ -189,7 +196,18 @@ export async function travel({ from, to, back, swap, link }) {
   root.style.setProperty('--go-ground', oldGround.colour);
   root.style.setProperty('--go-under', oldGround.colour);
   oldGround.els.forEach((el) => mark(el, 'data-ground'));
-  const carries = !scene && way !== 1 && way !== -1 && a.single;
+  let stand = null;
+  if (hand) {
+    time = way === 'in' ? PEN_IN : PEN_OUT;
+    root.style.setProperty('--go', `${time}ms`);
+    root.classList.add('is-penned');
+    if (written) {
+      stand = copyWritten(line, written);
+      stand(1);
+      mark(written.svg, 'data-written');
+    }
+  }
+  const carries = !scene && !hand && way !== 1 && way !== -1 && a.single;
   if (carries) mark(start, 'data-word');
 
   const oldTop = world().getBoundingClientRect().top;
@@ -265,6 +283,12 @@ export async function travel({ from, to, back, swap, link }) {
       play('::view-transition-old(world)', { clipPath: outside }, { easing: 'linear' });
       play('::view-transition-new(world)', { clipPath: inside }, { easing: 'linear' });
       play('::view-transition-new(world)', { opacity: [0.002, 1] }, { duration: 1 });
+    } else if (hand) {
+      // the pen makes this move; the page only changes under it
+      play('::view-transition-old(world)', { transform: [oldAt(0, 0, 1), oldAt(0, 0, 1)] });
+      play('::view-transition-new(world)', { transform: [newAt(0, 0, 1), newAt(0, 0, 1)] });
+      play('::view-transition-old(world)', { opacity: [1, 0] }, { delay: time * 0.2, duration: time * 0.36, easing: 'ease-in' });
+      play('::view-transition-new(world)', { opacity: [0.002, 1] }, { delay: time * 0.52, duration: time * 0.4, easing: 'ease-out' });
     } else if (way === 1 || way === -1) {
       play('::view-transition-old(world)', { transform: [oldAt(0, 0, 1), oldAt(-way * w, 0, 1)] });
       play('::view-transition-new(world)', { transform: [newAt(way * w, 0, 1), newAt(0, 0, 1)] });
@@ -283,6 +307,14 @@ export async function travel({ from, to, back, swap, link }) {
     const newLine = lineOnPage();
     const point = b?.w ? b : { x: w * 0.1, y: h * 0.3, w: w * 0.3, h: 0 };
     let draw = null;
+    if (hand) {
+      const under = way === 'in' ? a : b;
+      const there = written || readWritten();
+      if (under?.w && there) {
+        draw = pen(line, { under, written: there, name: stand });
+        draw(way === 'in' ? 0 : 1);
+      }
+    }
     if (scene) {
       const end = way === 'in' ? newLine : oldLine;
       const last = name.rows[name.rows.length - 1];
@@ -321,12 +353,12 @@ export async function travel({ from, to, back, swap, link }) {
   line.remove();
   if (running === move) {
     running = null;
-    root.classList.remove('is-going', 'is-held', 'is-opening', 'is-looking');
+    root.classList.remove('is-going', 'is-held', 'is-opening', 'is-looking', 'is-penned');
   }
 }
 
 /** A tap, a key or a turn of the wheel during a move means: enough, just open it. */
-const enough = (e) => !e.repeat && root.matches('.is-opening, .is-looking') && !root.classList.contains('is-held') && running?.skipTransition();
+const enough = (e) => !e.repeat && root.matches('.is-opening, .is-looking, .is-penned') && !root.classList.contains('is-held') && running?.skipTransition();
 if (!import.meta.env.SSR) ['pointerdown', 'keydown', 'wheel', 'touchmove'].forEach((what) => window.addEventListener(what, enough, { passive: true }));
 
 export const canTravel = () => Boolean(document.startViewTransition) && !isCalm();

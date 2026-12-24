@@ -4,9 +4,7 @@ import { Menu, Moon, Sun, X } from 'lucide-react';
 import { LIVE_SUBJECTS, soonAt, subjectOf } from '../data/catalogue';
 import Glyph from './Glyph';
 import NavLine from './NavLine';
-import SoundButton from './SoundButton';
 import useSiteTheme, { usePageSubject } from './useSiteTheme';
-import { play } from '../utils/sound';
 import './site.css';
 import './Navbar.css';
 
@@ -64,10 +62,6 @@ export default function Navbar({ pathname }) {
 
   if (hidden) return null;
 
-  const signName = () => {
-    play('sign', { ms: 760 });
-    setTimeout(() => play('star'), 900);
-  };
   const search = () => {
     setOpen(false);
     window.dispatchEvent(new CustomEvent('open-search'));
@@ -95,11 +89,11 @@ export default function Navbar({ pathname }) {
       >
         <NavLine aim={away ? null : over || here} pathname={pathname} />
         <div className="nv-bar">
-          <Link to="/" className="nv-logo" aria-label="Vesper home" onClick={signName} />
+          <Link to="/" className="nv-logo" aria-label="Vesper home" />
 
           <nav className="nv-links" aria-label="Subjects" onPointerLeave={() => setOver(null)}>
             {LIVE_SUBJECTS.map((s) => (
-              <Link key={s.id} to={s.to} data-subject={s.id} aria-current={current(s.id)} onClick={() => play(s.id)} {...point(s.id)}>
+              <Link key={s.id} to={s.to} data-subject={s.id} aria-current={current(s.id)} {...point(s.id)}>
                 {s.tab || s.name}
               </Link>
             ))}
@@ -112,7 +106,6 @@ export default function Navbar({ pathname }) {
             <button type="button" className="nv-search" onClick={search} aria-label="Search chapters" aria-keyshortcuts="Control+K" title="Search (Ctrl K)">
               <span>Search</span>
             </button>
-            <SoundButton className="nv-icon" size={19} />
             <button type="button" className="nv-icon" onClick={toggleTheme} aria-label={mode === 'paper' ? 'Use dark theme' : 'Use light theme'}>
               <span key={mode}>{mode === 'paper' ? <Moon size={19} strokeWidth={1.8} /> : <Sun size={19} strokeWidth={1.8} />}</span>
             </button>
@@ -133,7 +126,7 @@ export default function Navbar({ pathname }) {
         {open && (
           <nav id="site-menu" className="nv-menu" aria-label="Site menu" data-lenis-prevent>
             {LIVE_SUBJECTS.map((s, i) => (
-              <Link key={s.id} to={s.to} className="nv-big" style={{ '--i': i }} data-subject={s.id} aria-current={current(s.id)} onClick={() => play(s.id)}>
+              <Link key={s.id} to={s.to} className="nv-big" style={{ '--i': i }} data-subject={s.id} aria-current={current(s.id)}>
                 {s.name}
                 <Glyph subject={s.id} />
               </Link>

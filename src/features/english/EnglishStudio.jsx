@@ -189,7 +189,7 @@ function GuidedLesson({ content, chapterId }) {
   };
 
   if (mode === 'guided' && !guidedTier) {
-    return <ChapterStart data={data} content={content} drawing={chapterId} practiceUrl={practiceUrl} completedSteps={completedSteps} onSelectTier={handleSelectTier} onOpenRecap={() => openRecap()} />;
+    return <ChapterStart data={data} drawing={chapterId} practiceUrl={practiceUrl} completedSteps={completedSteps} onSelectTier={handleSelectTier} onOpenRecap={() => openRecap()} />;
   }
 
   const activeTierProfile = TIER_PROFILES[guidedTier || 'weak'];

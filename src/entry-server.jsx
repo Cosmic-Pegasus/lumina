@@ -20,7 +20,7 @@ const parts = (path) => path.split('/').slice(2); // [subject, area, id, part]
 /** The source files behind an address, so its own styles and code can start loading with it. */
 export function filesFor(path) {
   const [subject, area, id, part] = parts(path);
-  const PAGE = { home: 'HomePage', subjects: 'SubjectsPage', subject: 'SubjectPage', chapter: 'ChapterPage', questions: 'QuestionsPage', practice: 'PracticePage', reading: 'ReadingPage', writingUnit: 'WritingUnitPage', creator: 'CreatorPage', missing: 'MissingPage' };
+  const PAGE = { home: 'HomePage', subjects: 'SubjectsPage', subject: 'SubjectPage', chapter: 'ChapterPage', questions: 'QuestionsPage', summary: 'SummaryPage', practice: 'PracticePage', reading: 'ReadingPage', writingUnit: 'WritingUnitPage', creator: 'CreatorPage', missing: 'MissingPage' };
   const name = ROUTES.find(([p]) => matchPath(p, path))?.[1] || 'missing';
   const folder = area === 'chapters' ? subject : area;
   const written = id && hasContent(folder, id);
@@ -29,7 +29,7 @@ export function filesFor(path) {
   const files = [PAGE[name] ? `src/pages/${PAGE[name]}.jsx` : 'src/features/writing/WritingPractice.jsx'];
   const studio = { physics: 'physics/PhysicsStudio', chemistry: 'chemistry/ChemStudio', mathematics: 'maths/MathStudio', 'physical-education': 'physical-education/PeStudio', english: 'english/EnglishStudio' }[subject];
   if (name === 'chapter') files.push(`src/features/${studio}.jsx`);
-  if (['chapter', 'writingUnit', 'questions'].includes(name)) files.push(`src/features/notes/${NOTES[folder] || folder}.jsx`);
+  if (['summary', 'questions'].includes(name)) files.push(`src/features/notes/${NOTES[folder] || folder}.jsx`);
   if (written && part !== 'practice' && name !== 'questions') files.push(`src/content/${folder}/${id}/lesson.json`);
   return files;
 }
@@ -75,11 +75,11 @@ export function dataFor(path, site) {
     const items = head.kind === 'list' ? LIVE_SUBJECTS.map((s) => ({ name: s.name, to: s.to })) : syllabus(head.subject).flatMap((g) => g.items).filter((c) => c.ready);
     graph.push({ '@type': 'CollectionPage', name: head.title, description: head.description, url, inLanguage: 'en-IN', mainEntity: { '@type': 'ItemList', itemListElement: items.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, url: site + c.to })) } });
   }
-  if (['notes', 'questions', 'passage'].includes(head.kind)) {
+  if (['lesson', 'notes', 'questions', 'passage'].includes(head.kind)) {
     graph.push({
       '@type': ['Article', 'LearningResource'], headline: head.title.replace(` | ${SITE}`, ''), description: head.description, url, mainEntityOfPage: url, inLanguage: 'en-IN', image: site + imageFor(path),
       ...(head.dates && { datePublished: `${head.dates.published}T00:00:00+05:30`, dateModified: `${head.dates.updated}T00:00:00+05:30` }),
-      isAccessibleForFree: true, learningResourceType: head.kind === 'questions' ? 'Questions with answers' : head.kind === 'passage' ? 'Comprehension passage' : 'Notes', educationalLevel: 'Class 12',
+      isAccessibleForFree: true, learningResourceType: head.kind === 'questions' ? 'Questions with answers' : head.kind === 'passage' ? 'Comprehension passage' : head.kind === 'lesson' ? 'Lesson' : 'Notes', educationalLevel: 'Class 12',
       educationalAlignment: { '@type': 'AlignmentObject', alignmentType: 'educationalSubject', targetName: head.crumbs[1].name.replace('Class 12 ', '') },
       about: { '@type': 'Thing', name: head.name }, author: person, publisher: org,
     });

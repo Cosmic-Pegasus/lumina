@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, RotateCcw } from 'lucide-react';
-import { play } from '../utils/sound';
 
 const F = ({ a, b }) => <span className="tl-f"><span>{a}</span><span>{b}</span></span>;
 const V = ({ children }) => <i>{children}</i>;
@@ -86,7 +85,7 @@ export default function TryLine({ start }) {
               <button type="button" className="bt is-plain" onClick={() => setSeen(1)}><RotateCcw size={16} aria-hidden="true" /> Again</button>
             </>
           ) : (
-            <button type="button" className="bt" onClick={() => { play('line'); setSeen((n) => n + 1); }}>Next line</button>
+            <button type="button" className="bt" onClick={() => setSeen((n) => n + 1)}>Next line</button>
           )}
         </div>
       </div>
