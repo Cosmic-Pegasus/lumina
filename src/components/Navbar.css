@@ -19,14 +19,18 @@
 .nv-line path { fill: none; stroke: var(--line); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; transition: stroke 420ms ease, stroke-dashoffset 700ms cubic-bezier(0.6, 0, 0.2, 1); }
 .nv-line .nv-name, .nv-line .nv-lens { stroke-dasharray: 1; animation: ln-draw 1000ms cubic-bezier(0.4, 0, 0.3, 1) backwards; }
 .nv-line .nv-lens { animation-delay: 1000ms; animation-duration: 600ms; }
+.nv-line .nv-star { stroke: var(--ink); stroke-width: 6; animation: nm-star 620ms 960ms cubic-bezier(0.3, 1.3, 0.5, 1) backwards; }
+@keyframes nm-star { from { opacity: 0; transform: translateY(-14px); } }
 .nv-line .nv-run { stroke-dasharray: 1 2; animation: ln-draw 520ms 720ms ease-in-out backwards; }
 .nv.is-home .nv-run { stroke-dashoffset: 1; animation: none; }
 /* the name writes itself again, and the lens is drawn again, when a pointer comes to them */
+.nv:has(.nv-logo:hover) .nv-name { animation: nv-again 900ms cubic-bezier(0.4, 0, 0.3, 1); }
 .nv:has(.nv-search:hover) .nv-lens { animation: nv-lens 640ms cubic-bezier(0.4, 0, 0.3, 1); }
+.nv:has(.nv-logo:hover) .nv-star { animation: nv-star-again 620ms 760ms cubic-bezier(0.3, 1.3, 0.5, 1) backwards; }
+@keyframes nv-star-again { from { opacity: 0; transform: translateY(-14px); } }
+@keyframes nv-again { from { stroke-dashoffset: 1; } }
 @keyframes nv-lens { from { stroke-dashoffset: 1; } }
-.nv-logo { justify-self: start; display: flex; align-items: flex-end; gap: 9px; height: 44px; transform: translateY(4px); }
-.nv-logo .mk { height: 40px; margin-bottom: 2px; }
-.nv-logo span { padding-bottom: 8px; color: var(--ink); font-size: 25px; font-weight: 640; font-stretch: 88%; line-height: 1; letter-spacing: -0.025em; }
+.nv-logo { justify-self: start; width: 104px; height: 36px; transform: translateY(4px); }
 
 .nv-links { display: flex; gap: 4px; }
 .nv-links { transition: opacity 320ms ease, visibility 0s; }
@@ -55,9 +59,6 @@
 
 @media (min-width: 820px) and (max-width: 1099px) {
   .nv-bar { padding: 0 28px; gap: 14px; }
-  .nv-logo { gap: 8px; }
-  .nv-logo .mk { height: 36px; }
-  .nv-logo span { padding-bottom: 7px; font-size: 22px; }
   .nv-links { gap: 0; }
   .nv-links a { padding: 0 9px; font-size: 14.5px; }
   .nv-search span { display: none; }
@@ -66,9 +67,7 @@
 @media (max-width: 819px) {
   .nv-space { height: 60px; }
   .nv-bar { height: 60px; grid-template-columns: 1fr auto; padding: 0 8px 8px 20px; }
-  .nv-logo { height: 40px; }
-  .nv-logo .mk { height: 36px; }
-  .nv-logo span { padding-bottom: 7px; font-size: 23px; }
+  .nv-logo { width: 96px; height: 34px; }
   .nv-links, .nv-search span { display: none; }
   .nv .nv-search { width: 44px; margin: 0; }
   .nv-actions { gap: 0; }
