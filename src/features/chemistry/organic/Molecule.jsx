@@ -39,8 +39,8 @@ function place(a) {
 }
 
 /** A plus or a minus in a small ring, the way it is drawn by hand. */
-export const Charge = ({ x, y, q }) => (
-  <g className={`om-charge ${q > 0 ? 'is-plus' : 'is-minus'}`} transform={`translate(${n1(x)} ${n1(y)})`}>
+export const Charge = ({ x, y, q, fine }) => (
+  <g className={`om-charge ${q > 0 ? 'is-plus' : 'is-minus'}`} transform={fine ? `translate(${x.toFixed(2)} ${y.toFixed(2)})` : `translate(${n1(x)} ${n1(y)})`}>
     <circle r="5.4" />
     <path d={q > 0 ? 'M-2.8 0 H2.8 M0 -2.8 V2.8' : 'M-2.8 0 H2.8'} />
   </g>
@@ -70,15 +70,19 @@ export function BondLine({ a, b, o, c, s, opacity, className = '' }) {
   return <path className={`om-bond ${className}`} opacity={opacity} d={d} />;
 }
 
-/** A drawing at its natural size, shrinking only when the column is narrower. */
+/** A drawing at its natural size, shrinking only when the column is narrower. Another molecule melts over it (flow.js). */
 export function Drawing({ d, box = d.box, scale = 1.12, label, children, className = '' }) {
   const pad = 7;
   const w = box[2] - box[0] + pad * 2;
   const h = box[3] - box[1] + pad * 2;
   return (
     <svg className={`om-svg ${className}`} viewBox={`${n1(box[0] - pad)} ${n1(box[1] - pad)} ${n1(w)} ${n1(h)}`} style={{ width: n1(w * scale) }} role={label ? 'img' : undefined} aria-label={label} aria-hidden={label ? undefined : true}>
-      {d && d.bonds.map((b, i) => <BondLine key={i} {...b} a={d.atoms[b.a]} b={d.atoms[b.b]} />)}
-      {d && d.atoms.map((a, i) => (a.t || a.q ? <AtomLabel key={i} a={a} /> : null))}
+      {d && (
+        <g key={d.atoms.map((a) => (a.t || '') + Math.round(a.x)).join()}>
+          {d.bonds.map((b, i) => <BondLine key={i} {...b} a={d.atoms[b.a]} b={d.atoms[b.b]} />)}
+          {d.atoms.map((a, i) => (a.t || a.q ? <AtomLabel key={i} a={a} /> : null))}
+        </g>
+      )}
       {children}
     </svg>
   );

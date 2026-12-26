@@ -40,7 +40,7 @@
 .dr-metal { fill: #aab0ba; }
 .dr-seat { fill: none; stroke: #aab0ba; stroke-width: 3; stroke-linecap: round; }
 .dr-track { fill: color-mix(in srgb, var(--ink) 12%, var(--g)); }
-.dr-fill { fill: var(--line); transition: width 350ms ease; }
+.dr-fill { fill: var(--line); }
 .dr-bar { stroke: var(--g); stroke-width: 1.5; }
 .dr-bar.is-a { fill: #86b6e8; }
 .dr-bar.is-b { fill: #f0b45c; }
@@ -49,9 +49,9 @@
 .dr-tube-in.is-b { fill: var(--cation); }
 
 /* ions in water */
-.dr-level { transition: transform 700ms cubic-bezier(0.3, 0.9, 0.3, 1); }
+.dr-level { transition: transform 700ms cubic-bezier(0.45, 0, 0.15, 1); }
 .dr-cube { fill: color-mix(in srgb, var(--line) 14%, transparent); stroke: var(--line); stroke-width: 2.4; stroke-dasharray: 5 4; }
-.dr-ion { transition: transform 700ms cubic-bezier(0.3, 0.9, 0.3, 1); }
+.dr-ion { transition: transform 700ms cubic-bezier(0.45, 0, 0.15, 1); }
 .dr-ion.is-cation { fill: #f0a63c; }
 .dr-ion.is-anion { fill: #5fc49a; }
 .dr-reads { width: min(100%, 460px); margin: 0; }
@@ -61,10 +61,9 @@
 .dr-reads dd { margin: 0; font-weight: 600; font-variant-numeric: tabular-nums; }
 .dr-wire { fill: none; stroke: var(--line); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; transition: opacity 300ms ease; }
 .dr-plate { fill: #aab0ba; fill-opacity: 0.9; stroke: var(--g); stroke-width: 1; }
-.dr-plate.is-moving { transition: transform 600ms cubic-bezier(0.3, 0.9, 0.3, 1); }
+.dr-plate.is-moving { transition: transform 600ms cubic-bezier(0.45, 0, 0.15, 1); }
 .dr-rod.is-pt { fill: var(--zn); }
 .dr-rod.is-cu { fill: var(--cu); }
-.dr-rod { transition: width 600ms ease, x 600ms ease; }
 .dr-drift { animation: dr-drift 2.6s ease-in-out infinite alternate; }
 .dr-drift.is-right { --by: 10px; }
 @keyframes dr-drift { from { transform: none; } to { transform: translateX(var(--by, -10px)); } }
@@ -87,7 +86,6 @@
 .dr-ladder button:hover { background: color-mix(in srgb, var(--ink) 5%, transparent); }
 .dr-ladder button[aria-pressed='true'] { background: color-mix(in srgb, var(--line) 15%, transparent); }
 
-@media (prefers-reduced-motion: reduce) { .dr-in, .dr-oh, .dr-gas, .dr-drift, .dr-ball circle, .dr-ball text { animation: none !important; } }
 [data-still] :is(.dr-in, .dr-oh, .dr-gas, .dr-drift, .dr-ball circle, .dr-ball text) { animation: none !important; }
 
 /* complexes */
@@ -110,7 +108,7 @@
 .dr-lobe.is-on { opacity: 1; stroke: var(--ink); }
 
 /* bonding: what moves, what is caught, what is lit */
-.dr-moves { transition: transform 750ms cubic-bezier(0.3, 0.9, 0.3, 1); }
+.dr-moves { transition: transform 750ms cubic-bezier(0.45, 0, 0.15, 1); }
 .dr-ball.is-n circle { fill: #8fb4f2; }
 .dr-ball.is-s circle { fill: #e8cb55; }
 .dr-ball.is-solid circle { fill: #f4f5f7; stroke: #8a8f99; stroke-width: 1.4; transition: fill 500ms ease; }
@@ -131,7 +129,7 @@
 .dr-bond.is-new { stroke: var(--line); stroke-width: 3.6; }
 .dr-box { fill: transparent; stroke: var(--soft); stroke-width: 1.4; transition: fill 500ms 350ms ease, stroke 500ms 350ms ease; }
 .dr-box.is-used { fill: color-mix(in srgb, var(--cation) 18%, transparent); stroke: var(--cation); }
-.dr-pair { animation: dr-drop 480ms cubic-bezier(0.3, 0.9, 0.3, 1) backwards; }
+.dr-pair { animation: dr-drop 480ms cubic-bezier(0.45, 0, 0.15, 1) backwards; }
 .dr-pair .dr-spin { stroke: var(--cation); }
 @keyframes dr-drop { from { opacity: 0; transform: translateY(-34px); } }
 .dr-tint { transition: fill 600ms ease; }
@@ -145,6 +143,5 @@
 .dr-name { min-height: 3em; max-width: 24em; margin: 0; font-size: 20px; line-height: 1.5; text-align: center; white-space: pre-wrap; }
 .dr-name span { display: inline-block; white-space: pre; }
 .dr-name .is-on { color: var(--line); font-weight: 600; }
-@media (prefers-reduced-motion: reduce) { .dr-pair, .dr-settle, .dr-gone { animation-duration: 1ms !important; animation-delay: 0ms !important; } .dr-moves { transition: none; } }
 [data-still] :is(.dr-pair, .dr-settle, .dr-gone) { animation-duration: 1ms !important; animation-delay: 0ms !important; }
 [data-still] .dr-moves { transition: none; }

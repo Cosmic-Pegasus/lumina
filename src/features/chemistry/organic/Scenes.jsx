@@ -319,7 +319,7 @@ function Polarimeter() {
     <div className="ch-stack">
       <Switch options={LIGHT.map((l) => l.name)} value={k} onChange={setK} label="Sample in the tube" />
       <div className="om-panel">
-        <Scene box="0 10 346 128" label={`Lamp, Nicol prism, sample tube and dial. The dial reads ${LIGHT[k].turn ? (LIGHT[k].turn > 0 ? 'clockwise' : 'anticlockwise') : 'zero'}`}>
+        <Scene own box="0 10 346 128" label={`Lamp, Nicol prism, sample tube and dial. The dial reads ${LIGHT[k].turn ? (LIGHT[k].turn > 0 ? 'clockwise' : 'anticlockwise') : 'zero'}`}>
           <path className="om-guide" d="M36 66 H254" />
           <circle className="om-lamp" cx="24" cy="66" r="12" />
           {[0, 45, 90, 135].map((a) => <path key={a} className="om-wave" transform={`translate(60 66) rotate(${a})`} d="M-12 0 H12" />)}

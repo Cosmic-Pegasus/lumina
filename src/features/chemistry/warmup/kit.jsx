@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { useCalm } from '../../../utils/motion';
 import { RotateCcw } from 'lucide-react';
 import { T } from '../ChemBits';
+import { leaveGhost } from '../flow';
 
 /* Moving pictures for the warm-up. Each one plays once when it comes into view, then waits for the student. */
 
@@ -29,8 +30,9 @@ function useSeen(ref) {
 /** Runs 0 → 1 each time `turn` changes, once the picture has been seen. */
 function useRun(turn, seen, ms) {
   const reduce = useCalm();
-  const [t, setT] = useState(0);
+  const [{ t, of }, set] = useState({ t: 0, of: turn });
   useEffect(() => {
+    const setT = (v) => set({ t: v, of: turn });
     if (reduce) {
       setT(1);
       return undefined;
@@ -48,7 +50,7 @@ function useRun(turn, seen, ms) {
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
   }, [turn, seen, ms, reduce]);
-  return t;
+  return of === turn ? t : 0; // never one frame of the new case at its end
 }
 
 const Chips = ({ options, value, onChange, label }) => (
@@ -57,21 +59,24 @@ const Chips = ({ options, value, onChange, label }) => (
   </div>
 );
 
-export const Stage = ({ box = '0 0 360 150', label, children }) => <svg className="wm-svg" viewBox={box} role="img" aria-label={label}>{children}</svg>;
+export const Stage = ({ box = '0 0 360 150', label, own, children }) => <svg data-own={own ? '' : undefined} className="wm-svg" viewBox={box} role="img" aria-label={label}>{children}</svg>;
 
 /** One or more cases that play from start to end. `draw(t, i)` returns the drawing. */
 export function Play({ cases = [''], says, label, draw, box, ms = 1900, pick = 'Choose one', first = 0 }) {
   const ref = useRef(null);
   const [{ i, turn }, setRun] = useState({ i: first, turn: 0 });
   const t = useRun(turn, useSeen(ref), ms);
-  const go = (n) => setRun((r) => ({ i: n, turn: r.turn + 1 }));
+  const go = (n) => {
+    leaveGhost(ref.current.querySelector('.wm-stage > svg:not([data-ghost])')); // the last picture melts into the first of the new run
+    setRun((r) => ({ i: n, turn: r.turn + 1 }));
+  };
   return (
     <figure ref={ref} className="wm">
       <div className={`wm-top ${cases.length > 1 ? '' : 'is-bare'}`}>
         {cases.length > 1 && <Chips options={cases} value={i} onChange={go} label={pick} />}
         <button type="button" className="wm-again" onClick={() => go(i)} aria-label="Play again" title="Play again"><RotateCcw size={16} aria-hidden="true" /></button>
       </div>
-      <Stage box={box} label={label}>{draw(t, i)}</Stage>
+      <div className="wm-stage"><Stage own box={box} label={label}>{draw(t, i)}</Stage></div>
       <Says list={says} i={i} />
     </figure>
   );

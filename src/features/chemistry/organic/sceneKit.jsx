@@ -4,8 +4,9 @@ import { Label, Prose, T } from '../ChemBits';
 import { AtomLabel, BondLine, Drawing, drawingsOf, useChapter } from './Molecule';
 import { Switch } from './Pictures';
 
-export const Scene = ({ box, label, className = '', style, children }) => (
-  <svg className={`om-scene ${className}`} style={style} viewBox={box} role="img" aria-label={label}>{children}</svg>
+/** `own`: the scene glides by itself, frame by frame (flow.js leaves it alone). */
+export const Scene = ({ box, label, className = '', style, own, children }) => (
+  <svg data-own={own ? '' : undefined} className={`om-scene ${className}`} style={style} viewBox={box} role="img" aria-label={label}>{children}</svg>
 );
 
 export const Pair = ({ items, tall }) => (

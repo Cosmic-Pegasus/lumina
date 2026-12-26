@@ -56,7 +56,7 @@ function UmbrellaDrawing({ s }) {
   const X = { x: outX, y: C.y, el: 'Cl', t: 'Cl', ...(s > 0.75 && { q: -1 }) };
   const ts = Math.max(0, 1 - near * 4);
   return (
-    <svg className="om-scene" viewBox="10 10 320 142" role="img" aria-label={s < 0.25 ? 'OH⁻ lines up behind the carbon, opposite chlorine' : s > 0.75 ? 'The alcohol, turned inside out, and a free chloride ion' : 'The transition state: OH and Cl both half bonded to carbon'}>
+    <svg data-own="" className="om-scene" viewBox="10 10 320 142" role="img" aria-label={s < 0.25 ? 'OH⁻ lines up behind the carbon, opposite chlorine' : s > 0.75 ? 'The alcohol, turned inside out, and a free chloride ion' : 'The transition state: OH and Cl both half bonded to carbon'}>
       {/* a bond being made or broken is dashed, exactly as the board wants it */}
       <BondLine a={O} b={C} o={1} className={s < 0.9 ? 'is-partial' : ''} opacity={Math.min(1, s * 2.4)} />
       <BondLine a={C} b={X} o={1} className={s > 0.1 ? 'is-partial' : ''} opacity={Math.min(1, (1 - s) * 2.4)} />

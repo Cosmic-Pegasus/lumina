@@ -14,6 +14,7 @@ import { spoken } from './chemNames';
 import { TIERS, buildPath, loadProgress, minutesLeft, normalizeChemistry, saveProgress } from './chemPath';
 import { tidyDeep } from './chemInorganic';
 import { tidyOrganicDeep } from './chemOrganic';
+import Flowing from './Flowing';
 import { OrganicChapter } from './organic/Molecule';
 import { nameOfPage, pagesOf, withNames } from './pages';
 import './chemistry.css';
@@ -124,7 +125,7 @@ export default function ChemStudio({ content, chapterId, papers }) {
   ].filter(Boolean);
   const frame = { subject: 'chemistry', title, backTo: '/subjects/chemistry/chapters', backLabel: 'Chemistry', actions };
   const all = TIERS.flatMap((_, i) => data.stepsByLevel[i + 1]);
-  const inBranch = (page) => <OrganicChapter.Provider value={data}><div className={`chem is-${data.branch}`}>{page}</div></OrganicChapter.Provider>;
+  const inBranch = (page) => <OrganicChapter.Provider value={data}><Flowing className={`chem is-${data.branch}`}>{page}</Flowing></OrganicChapter.Provider>;
 
   const other = view === 'sheet' ? (
     <>

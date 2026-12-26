@@ -11,6 +11,5 @@
 .cn-shut { position: absolute; top: -4px; right: -6px; display: grid; place-items: center; width: 36px; height: 36px; padding: 0; border: 0; border-radius: 50%; background: none; color: inherit; opacity: 0.6; cursor: pointer; }
 .cn-shut:is(:hover, :focus-visible) { opacity: 1; background: color-mix(in srgb, var(--line, currentColor) 18%, transparent); }
 @keyframes cn-draw { from { clip-path: inset(-10px 100% -10px -10px); } to { clip-path: inset(-10px -10px -10px -10px); } }
-@media (prefers-reduced-motion: reduce) { .cn-card .om-svg { animation: none; } }
 [data-still] .cn-card .om-svg { animation: none; }
 @media print { .cn { text-decoration: none; } .cn-shut { display: none; } }

@@ -8,6 +8,5 @@
 .pw-pop b { font-weight: 680; }
 .pw-pop b::first-letter { text-transform: uppercase; }
 @keyframes pw-in { from { opacity: 0; transform: scale(0.95); } }
-@media (prefers-reduced-motion: reduce) { .pw-pop.is-in { animation: none; } }
 [data-still] .pw-pop.is-in { animation: none; }
 @media print { .pw { text-decoration: none; } }
