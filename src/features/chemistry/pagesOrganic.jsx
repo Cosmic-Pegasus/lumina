@@ -3,7 +3,7 @@ import React from 'react';
 import { T } from './ChemBits';
 import LookupTable from './LookupTable';
 import { LEAD, drawnOf, isFirst, named, plainCase, rankOf, reactionsOf, shortId, splitAsk, spokesOf } from './chemOrganic';
-import { sourceLabel, takeMarks } from './chemText';
+import { plainText, sourceLabel, takeMarks } from './chemText';
 import { nameFor, tidyName } from './chemNames';
 import { MechanismPlayer, MechanismStill } from './organic/Mechanism';
 import { Mol, MolRow, Reaction } from './organic/Molecule';
@@ -14,6 +14,9 @@ import ChemScene, { hasScene } from './scenes';
 import { stripCards } from './warmup';
 import { Ask, Board, Boxed, Cover, Given, Numbered, Points, Rows, Rule, Say, Sub, boardParts, chosen, lineParts, only } from './Pieces';
 import { caseCards, deciding, recapCard, trapParts } from './pagesPhysical';
+
+/** A heading is plain text, so a formula in it is written with small typed digits. */
+const titled = (s) => plainText(s.replace(/_\{?(\d+)\}?/g, (_, n) => [...n].map((c) => '₀₁₂₃₄₅₆₇₈₉'[c]).join('')));
 
 const short = (list) => (list || []).map(shortId);
 const upper = (s) => String(s || '').replace(LEAD, (c) => c.toUpperCase());
@@ -79,7 +82,7 @@ export const ORGANIC = {
       noInside: true,
       fig: () => <Reactions list={reactionsOf(r, data)} />,
       parts: only(
-        { key: 'what', label: 'What changes', node: <Say>{r.bond_swap_transform}</Say> },
+        { key: 'what', label: 'What changes', node: <><Say>{r.bond_swap_transform}</Say><Extra card={r} /></> },
         r.simple_memory_hook && { key: 'keep', label: 'Remember it as', node: <Say>{r.simple_memory_hook}</Say> },
         { key: 'care', label: 'Watch out', node: <Say>{r.selectivity_trap || r.selectivity_or_ambident_trap}</Say> }
       ),
@@ -94,7 +97,7 @@ export const ORGANIC = {
       noInside: true,
       fig: () => <Reactions list={reactionsOf(r, data)} />,
       parts: only(
-        { key: 'what', label: 'What changes', node: <Say>{r.bond_swap_cheat}</Say> },
+        { key: 'what', label: 'What changes', node: <><Say>{r.bond_swap_cheat}</Say><Extra card={r} /></> },
         { key: 'slip', label: 'Don’t slip here', node: <Say>{r.common_trap}</Say> },
         boardParts(r.board_example)
       ),
@@ -139,7 +142,7 @@ export const ORGANIC = {
         parts: only(
           { key: 'ask', label: 'The question', node: <Ask text={noMarks(g.board_question_asked)} marks={g.cbse_marks} /> },
           { key: 'idea', label: 'The idea', node: <><Say>{g.simple_story}</Say><Extra card={g} /></> },
-          (rank || drawn) && { key: 'drawn', label: rank?.asks || 'See it drawn', node: <>{rank && <Ranking card={g} ids={short(g.ranking_order_ids)} />}{(isFirst(data) || !rank) && drawn}</> },
+          (rank || drawn) && { key: 'drawn', label: rank ? titled(rank.asks) : 'See it drawn', node: <>{rank && <Ranking card={g} ids={short(g.ranking_order_ids)} />}{(isFirst(data) || !rank) && drawn}</> },
           { key: 'points', label: 'Write these points', node: <Numbered items={g.board_answer_points} /> },
           { key: 'slip', label: 'Don’t slip here', node: <Say>{g.common_slip}</Say> }
         ),

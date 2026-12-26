@@ -138,6 +138,8 @@
 .gd .ch-graph { font-size: 16px; }
 .gd .ch-graph-key { font-size: 15.5px; }
 .gd .om-scene { max-width: 560px; }
+.gd .om-scene.is-small { max-width: 300px; }
+.gd .om-scene.is-tiny { max-width: 190px; }
 .ct-stack { display: grid; gap: 30px; min-width: 0; }
 .gd-body > .gd-read + .ct-stack, .gd-note + .ct-stack, .ct-slip + .ct-stack { margin-top: 28px; }
 .gd-body > * + .om-rowwrap { margin-top: 24px; }

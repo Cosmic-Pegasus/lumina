@@ -514,8 +514,8 @@ function Shortcut({ start = 'hill' }) {
             <line className="ch-axis" x1="20" x2="366" y1="180" y2="180" /><line className="ch-axis" x1="20" x2="20" y1="10" y2="180" />
             <path className="ch-curve is-dashed tone-ref" d="M34 128 C110 128 120 22 190 22 S270 158 352 158" />
             <path className="ch-curve tone-total" d="M34 128 C80 128 92 84 126 84 S160 118 186 118 S222 92 248 92 S292 158 352 158" />
-            <L x={204} y={18} anchor="start" size={13} className="is-quiet">no catalyst</L><L x={126} y={76} size={13}>with Fe³⁺</L>
-            <L x={36} y={148} anchor="start" size={13} className="is-quiet">I⁻ + S₂O₈²⁻</L><L x={352} y={150} anchor="end" size={13} className="is-quiet">I₂ + SO₄²⁻</L>
+            <L x={204} y={18} anchor="start" size={13} className="is-quiet">no catalyst</L><L x={156} y={146} size={13}>with Fe³⁺</L>
+            <L x={36} y={148} anchor="start" size={13} className="is-quiet">I⁻ + S₂O₈²⁻</L><L x={352} y={176} anchor="end" size={13} className="is-quiet">I₂ + SO₄²⁻</L>
           </Svg>
           <ol className="df-loop">
             <li><Eqn>{'2\\text{Fe}^{3+} + 2\\text{I}^- \\rightarrow 2\\text{Fe}^{2+} + \\text{I}_2'}</Eqn></li>
@@ -703,7 +703,7 @@ export const DF_SCENES = {
 /** Which view a drawing opens on, so a card about pH never opens on the ore. */
 const OPEN_ON = {
   VS02: { G12: 2, DEF03: 2, R10: 2, R12: 2, T11: 2, WE07: 2, F04: 1, G07: 1, G08: 1, QD05: 1, M02: 1, CS01: 1 },
-  VS03: { T03: 'MnO₄⁻' },
+  VS03: { T03: 'MnO₄⁻', Sc: 'Sc³⁺' },
   VS04: { G02: 'zr', QD07: 'zr', T02: 'zr', LM02: 'an', M04: 'an', G10: 'an', G15: 'an', DT05: 'an', WE06: 'an' },
   VS05: {
     R02: 'ph', DT02: 'ph', T12: 'ph', R03: 'mn', R11: 'mn', WE03: 'mn', CS02: 'mn',

@@ -333,7 +333,7 @@ function stepsForLevel(data, lvl) {
         kind: 'conversion',
         friendlyTitle: gc.show_first?.name || gc.conversion_title,
         shortTitle: shorten(gc.show_first?.name || gc.conversion_title, 34),
-        subtitle: 'Same physics, a different axis. Watch the curve straighten out.',
+        subtitle: 'Same physics, a different axis. Watch how the shape changes.',
         payload: { conversion: gc },
       })
     );

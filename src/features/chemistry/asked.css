@@ -1,0 +1,54 @@
+/* A long equation shrinks to its column and never widens it. */
+.ct-lines, .cp-asked { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.6em; min-width: 0; }
+:is(.ct-lines, .cp-asked) > * { min-width: 0; margin: 0; }
+.cp-asked .ch-eqwrap { margin: 0; }
+:is(.cp-asked, .ct-lines) h3 { font: 650 16px/1.4 'Archivo', system-ui, sans-serif; }
+.ct-lines > h3:not(:first-child) { margin-top: 0.5em; }
+.cp-work .gd-inked { min-width: 0; }
+.ct-papers .ct-lines { font-family: var(--serif); }
+
+/* (a), (b), (i): the label hangs in its own column, so parts can be found at a glance */
+.cp-parts { display: grid; gap: 0.75em; margin: 0; padding: 0; list-style: none; }
+.cp-parts > li { display: grid; grid-template-columns: 2.1em minmax(0, 1fr); }
+.cp-parts > li > div { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.5em; min-width: 0; }
+.cp-parts p { margin: 0; }
+.cp-n { color: var(--soft); font-variant-numeric: tabular-nums; }
+.cp-parts .cp-parts { gap: 0.45em; }
+.cp-part-mark { color: var(--soft); font: 500 14.5px/1.4 'Archivo', system-ui, sans-serif; }
+
+.cp-quiet { color: var(--soft); font-size: 0.86em; }
+.cp-given { padding-top: 0.6em; border-top: 1px solid var(--rule); font-size: 0.92em; line-height: 1.7; }
+.cp-given b { margin-right: 0.4em; color: var(--soft); font: 600 15px/1 'Archivo', system-ui, sans-serif; }
+.cp-passage { display: grid; gap: 0.6em; margin-bottom: 0.4em !important; padding: 0.9em 1.1em; border-radius: 12px; background: color-mix(in srgb, var(--ink) 5%, transparent); font-size: 0.93em; line-height: 1.65; }
+.cp-passage p { margin: 0; }
+.cp-claims { display: grid; gap: 0.9em; }
+.cp-claims dt { color: var(--soft); font: 600 15px/1.5 'Archivo', system-ui, sans-serif; }
+.cp-claims dd { margin: 0; }
+.cp-points { display: grid; gap: 0.4em; padding-left: 1.1em; list-style: disc; }
+.cp-points .has-name { display: grid; grid-template-columns: 4.2em minmax(0, 1fr); margin-left: -1.1em; list-style: none; }
+.cp-points b { color: var(--soft); font: 600 15px/1.7 'Archivo', system-ui, sans-serif; }
+.cp-steps { display: grid; gap: 0.5em; padding-left: 1.4em; list-style: decimal; }
+.cp-steps li::marker { color: var(--soft); font-variant-numeric: tabular-nums; }
+.cp-steps p { margin: 0; }
+
+.cp-table { overflow-x: auto; }
+.cp-table table { border-collapse: collapse; width: 100%; font-size: 0.86em; font-variant-numeric: tabular-nums; }
+.cp-table :is(th, td) { padding: 9px 16px 9px 0; border-bottom: 1px solid var(--rule); text-align: left; white-space: nowrap; font-weight: 500; vertical-align: bottom; }
+.cp-table th { color: var(--soft); }
+.cp-unit { display: block; font-size: 0.88em; }
+.cp-columns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 24px; }
+.cp-columns ul { margin: 6px 0 0; padding: 0; list-style: none; }
+.cp-columns li { padding: 7px 0; border-top: 1px solid var(--rule); font-size: 0.92em; }
+.cp-or { display: flex; align-items: center; gap: 14px; color: var(--soft); font-size: 15px; }
+.cp-or::after { content: ''; flex: 1; height: 1px; background: var(--rule); }
+
+/* The structure or the reaction a question is about */
+.cp-mol { display: flex; margin-bottom: 20px; }
+.cp-mol.is-reaction { flex-wrap: wrap; align-items: center; gap: 12px 16px; }
+.cp-mol .om-svg { max-width: 100%; height: auto; }
+.cp-mol .om-arrow { flex: 0 1 170px; min-width: 120px; }
+.cp-unknown { color: var(--line); font-size: 34px; font-weight: 640; line-height: 1; }
+@media (max-width: 819px) {
+  .cp-parts > li { grid-template-columns: 1.9em minmax(0, 1fr); }
+  .cp-passage { padding: 0.8em 0.9em; }
+}

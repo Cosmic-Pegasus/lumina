@@ -1,0 +1,1054 @@
+[
+
+
+    {
+  "meta": {
+    "subject": "Chemistry",
+    "class": "12",
+    "chapter_name": "Aldehydes, Ketones and Carboxylic Acids",
+    "pyq_year_range": "2022-2026",
+    "total_questions": 32,
+    "difficulty_distribution": {
+      "easy": "34%",
+      "moderate": "41%",
+      "hard": "25%"
+    }
+  },
+  "questions": [
+    {
+      "question_id": "AKC-P-MCQ-01",
+      "year": "2026",
+      "question_type": "MCQ",
+      "marks": 1,
+      "tier": "L1",
+      "priority": "high",
+      "question_text": "Which of the following reactions is used to convert a ketone directly into a hydrocarbon?",
+      "if_graph_or_diagram_required": {
+        "required": false,
+        "diagram_description_for_rendering": ""
+      },
+      "board_style_answer": {
+        "structured_answer": "Step 1: Look for a reaction that turns the carbonyl group ($>\\text{C}=\\text{O}$) completely into a $-\\text{CH}_2-$ group.\nStep 2: Wolff-Kishner reduction treats a ketone with hydrazine ($\\text{NH}_2\\text{NH}_2$) and then heats it with $\\text{KOH}$ in ethylene glycol to give an alkane (hydrocarbon) and $\\text{N}_2$ gas.\nStep 3: Check the other choices: Reimer-Tiemann converts phenol to salicylaldehyde, Aldol condensation joins two carbonyl molecules, and Stephen reaction turns nitriles into aldehydes.",
+        "stepwise_marking_scheme_breakdown": "1 mark for selecting option (b).",
+        "final_answer_boxed": "(b) Wolff-Kishner reduction"
+      },
+      "examiner_intent_analysis": {
+        "concept_tested": "Deoxygenation of carbonyl compounds to hydrocarbons",
+        "why_this_question_is_asked": "Tests whether you instantly connect $>\\text{C}=\\text{O} \\rightarrow -\\text{CH}_2-$ with Wolff-Kishner (or Clemmensen) reduction instead of confusing it with other named reactions.",
+        "common_student_mistake": "Picking Stephen reaction because it also contains the idea of reduction.",
+        "trap_zone": "Stephen reaction reduces nitriles ($-\\text{CN}$) to aldehydes, not ketones to hydrocarbons."
+      },
+      "quiz_mode": {
+        "correct_option_if_mcq": "b",
+        "options": {
+          "a": "Reimer-Tiemann reaction",
+          "b": "Wolff-Kishner reduction",
+          "c": "Aldol condensation",
+          "d": "Stephen reaction"
+        },
+        "visible_after_attempt": true
+      }
+    },
+    {
+      "question_id": "AKC-P-MCQ-02",
+      "year": "2025",
+      "question_type": "MCQ",
+      "marks": 1,
+      "tier": "L1",
+      "priority": "high",
+      "question_text": "Which of the following aldehydes will undergo Cannizzaro reaction on heating with concentrated $\\text{NaOH}$?",
+      "if_graph_or_diagram_required": {
+        "required": false,
+        "diagram_description_for_rendering": ""
+      },
+      "board_style_answer": {
+        "structured_answer": "Step 1: Recall the strict rule for Cannizzaro reaction: the aldehyde must have zero $\\alpha$-hydrogen atoms (no $\\text{H}$ attached to the carbon right next to $-\\text{CHO}$).\nStep 2: Check the $\\alpha$-carbon in each option:\n- $(\\text{CH}_3)_2\\text{CH}-\\text{CHO}$ has $1$ $\\alpha$-$\\text{H}$.\n- $\\text{CH}_3-\\text{CH}_2-\\text{CHO}$ has $2$ $\\alpha$-$\\text{H}$ atoms.\n- $(\\text{CH}_3)_3\\text{C}-\\text{CHO}$ has three $-\\text{CH}_3$ groups on the $\\alpha$-carbon and $0$ $\\alpha$-$\\text{H}$ atoms.\n- $\\text{CH}_3-\\text{CH}(\\text{CH}_3)-\\text{CH}(\\text{CH}_3)-\\text{CHO}$ has $1$ $\\alpha$-$\\text{H}$.\nStep 3: Only $(\\text{CH}_3)_3\\text{C}-\\text{CHO}$ (2,2-dimethylpropanal) has zero $\\alpha$-hydrogens, so it undergoes self-oxidation and self-reduction (Cannizzaro reaction) to form an alcohol and a carboxylate salt.",
+        "stepwise_marking_scheme_breakdown": "1 mark for selecting option (c).",
+        "final_answer_boxed": "(c) $(\\text{CH}_3)_3\\text{C}-\\text{CHO}$"
+      },
+      "examiner_intent_analysis": {
+        "concept_tested": "Structural condition for Cannizzaro reaction",
+        "why_this_question_is_asked": "Checks whether you can count $\\alpha$-hydrogens on branched aldehydes rather than memorizing only $\\text{HCHO}$ and $\\text{C}_6\\text{H}_5\\text{CHO}$.",
+        "common_student_mistake": "Confusing the aldehyde hydrogen inside $-\\text{CHO}$ with an $\\alpha$-hydrogen, or picking $(\\text{CH}_3)_2\\text{CH}-\\text{CHO}$ by mistake.",
+        "trap_zone": "Even a single $\\alpha$-hydrogen makes an aldehyde undergo Aldol condensation instead of Cannizzaro reaction."
+      },
+      "quiz_mode": {
+        "correct_option_if_mcq": "c",
+        "options": {
+          "a": "$(\\text{CH}_3)_2\\text{CH}-\\text{CHO}$",
+          "b": "$\\text{CH}_3-\\text{CH}_2-\\text{CHO}$",
+          "c": "$(\\text{CH}_3)_3\\text{C}-\\text{CHO}$",
+          "d": "$\\text{CH}_3-\\text{CH}(\\text{CH}_3)-\\text{CH}(\\text{CH}_3)-\\text{CHO}$"
+        },
+        "visible_after_attempt": true
+      }
+    },
+    {
+      "question_id": "AKC-P-MCQ-03",
+      "year": "2025",
+      "question_type": "MCQ",
+      "marks": 1,
+      "tier": "L1",
+      "priority": "high",
+      "question_text": "$\\text{CH}_3\\text{CH}_2\\text{CHO}$ and $\\text{CH}_3\\text{CH}_2\\text{COOH}$ can be distinguished by:",
+      "if_graph_or_diagram_required": {
+        "required": false,
+        "diagram_description_for_rendering": ""
+      },
+      "board_style_answer": {
+        "structured_answer": "Step 1: Identify the two functional groups: $\\text{CH}_3\\text{CH}_2\\text{CHO}$ is an aldehyde (propanal) and $\\text{CH}_3\\text{CH}_2\\text{COOH}$ is a carboxylic acid (propanoic acid).\nStep 2: Add aqueous sodium bicarbonate ($\\text{NaHCO}_3$). Propanoic acid reacts to release brisk bubbles (effervescence) of $\\text{CO}_2$ gas:\n$\\text{CH}_3\\text{CH}_2\\text{COOH} + \\text{NaHCO}_3 \\rightarrow \\text{CH}_3\\text{CH}_2\\text{COONa} + \\text{H}_2\\text{O} + \\text{CO}_2\\uparrow$\nStep 3: Propanal does not react with $\\text{NaHCO}_3$. Neither compound has a $\\text{CH}_3\\text{CO}-$ group (so Iodoform fails for both), Hinsberg is for amines, and Lucas is for alcohols.",
+        "stepwise_marking_scheme_breakdown": "1 mark for selecting option (a).",
+        "final_answer_boxed": "(a) Sodium bicarbonate test"
+      },
+      "examiner_intent_analysis": {
+        "concept_tested": "Distinguishing carboxylic acids from aldehydes",
+        "why_this_question_is_asked": "Verifies the fastest single-step test for a $-\\text{COOH}$ group in board papers.",
+        "common_student_mistake": "Picking Iodoform test because propanal is an aldehyde.",
+        "trap_zone": "Only ethanal ($\\text{CH}_3\\text{CHO}$) among aldehydes gives the iodoform test; propanal does not."
+      },
+      "quiz_mode": {
+        "correct_option_if_mcq": "a",
+        "options": {
+          "a": "Sodium bicarbonate test",
+          "b": "Hinsberg test",
+          "c": "Iodoform test",
+          "d": "Lucas test"
+        },
+        "visible_after_attempt": true
+      }
+    },
+    {
+      "question_id": "AKC-P-MCQ-04",
+      "year": "2023",
+      "question_type": "MCQ",
+      "marks": 1,
+      "tier": "L1",
+      "priority": "high",
+      "question_text": "Which of the following carbonyl compounds is the most reactive in nucleophilic addition reactions (such as cyanohydrin formation with $\\text{HCN}$)?",
+      "if_graph_or_diagram_required": {
+        "required": false,
+        "diagram_description_for_rendering": ""
+      },
+      "board_style_answer": {
+        "structured_answer": "Step 1: In a nucleophilic addition reaction, an electron-rich group attacks the slightly positive carbonyl carbon ($\\text{C}^{\\delta+}=\\text{O}^{\\delta-}$).\nStep 2: Alkyl groups (like $-\\text{CH}_3$ or $-\\text{C}_2\\text{H}_5$) slow this attack in two ways: they physically crowd the carbon and they push electron density toward it ($+I$ effect), weakening its positive pull.\nStep 3: Methanal ($\\text{HCHO}$) has zero alkyl groups (only two tiny $-\\text{H}$ atoms), so it has the least crowding and the strongest positive charge on the carbonyl carbon. Reactivity order: $\\text{HCHO} > \\text{CH}_3\\text{CHO} > \\text{CH}_3\\text{COCH}_3 > \\text{CH}_3\\text{COC}_2\\text{H}_5$.",
+        "stepwise_marking_scheme_breakdown": "1 mark for selecting option (d).",
+        "final_answer_boxed": "(d) $\\text{HCHO}$"
+      },
+      "examiner_intent_analysis": {
+        "concept_tested": "Reactivity order of aldehydes and ketones towards nucleophilic addition",
+        "why_this_question_is_asked": "Tests both the crowding (steric) factor and electron-pushing ($+I$) factor on carbonyl reactivity.",
+        "common_student_mistake": "Choosing ketones or larger aldehydes thinking more carbons mean faster reaction.",
+        "trap_zone": "More alkyl groups always make a carbonyl compound less reactive, not more reactive."
+      },
+      "quiz_mode": {
+        "correct_option_if_mcq": "d",
+        "options": {
+          "a": "$\\text{CH}_3\\text{CHO}$",
+          "b": "$\\text{CH}_3\\text{COCH}_3$",
+          "c": "$\\text{CH}_3\\text{COC}_2\\text{H}_5$",
+          "d": "$\\text{HCHO}$"
+        },
+        "visible_after_attempt": true
+      }
+    },
+    {
+      "question_id": "AKC-P-MCQ-05",
+      "year": "2026",
+      "question_type": "MCQ",
+      "marks": 1,
+      "tier": "L2",
+      "priority": "high",
+      "question_text": "Identify the major organic product 'X' formed in the reaction shown below.",
+      "if_graph_or_diagram_required": {
+        "required": true,
+        "diagram_description_for_rendering": "Reaction prompt showing methyl 3-oxobutanoate (CC(=O)CC(=O)OC) treated with (i) NaBH4, (ii) H+ to give unknown product X (hide name)"
+      },
+      "visual": {
+        "kind": "structure",
+        "from_smiles": [
+          "CC(=O)CC(=O)OC"
+        ],
+        "reagents": "(i) NaBH₄, (ii) H⁺",
+        "conditions": "",
+        "hide_name": true
+      },
+      "board_style_answer": {
+        "structured_answer": "Step 1: Spot both functional groups in the starting molecule ($\\text{CH}_3-\\text{CO}-\\text{CH}_2-\\text{COOCH}_3$): a ketone group ($-\\text{CO}-$) and an ester group ($-\\text{COOCH}_3$).\nStep 2: Recall the selectivity of sodium borohydride ($\\text{NaBH}_4$): it is a mild reducing agent that reduces aldehydes and ketones to alcohols, but it cannot reduce esters or carboxylic acids.\nStep 3: Therefore, only the ketone group is reduced to a secondary alcohol ($-\\text{CH}(\\text{OH})-$), while the ester group ($-\\text{COOCH}_3$) stays untouched, giving $\\text{CH}_3-\\text{CH}(\\text{OH})-\\text{CH}_2-\\text{COOCH}_3$.",
+        "stepwise_marking_scheme_breakdown": "1 mark for selecting option (a).",
+        "final_answer_boxed": "(a) $\\text{CH}_3-\\text{CH}(\\text{OH})-\\text{CH}_2-\\text{COOCH}_3$"
+      },
+      "examiner_intent_analysis": {
+        "concept_tested": "Chemoselective reduction using sodium borohydride ($\\text{NaBH}_4$)",
+        "why_this_question_is_asked": "Directly tests NCERT Ex 8.17(viii) and the board rule distinguishing $\\text{NaBH}_4$ from $\\text{LiAlH}_4$.",
+        "common_student_mistake": "Reducing both the ketone and the ester to form a diol (option c), which happens with $\\text{LiAlH}_4$, not $\\text{NaBH}_4$.",
+        "trap_zone": "Assuming $\\text{NaBH}_4$ and $\\text{LiAlH}_4$ reduce the exact same functional groups."
+      },
+      "quiz_mode": {
+        "correct_option_if_mcq": "a",
+        "options": {
+          "a": "$\\text{CH}_3-\\text{CH}(\\text{OH})-\\text{CH}_2-\\text{COOCH}_3$",
+          "b": "$\\text{CH}_3-\\text{CO}-\\text{CH}_2-\\text{CH}_2\\text{OH}$",
+          "c": "$\\text{CH}_3-\\text{CH}(\\text{OH})-\\text{CH}_2-\\text{CH}_2\\text{OH}$",
+          "d": "$\\text{CH}_3-\\text{CH}(\\text{OH})-\\text{CH}_2-\\text{COOH}$"
+        },
+        "visible_after_attempt": true
+      }
+    },
+    {
+      "question_id": "AKC-P-MCQ-06",
+      "year": "2024",
+      "question_type": "MCQ",
+      "marks": 1,
+      "tier": "L2",
+      "priority": "medium",
+      "question_text": "Select the correct IUPAC name for the bifunctional carbonyl compound shown below.",
+      "if_graph_or_diagram_required": {
+        "required": true,
+        "diagram_description_for_rendering": "2D skeletal structure of 3-oxobutanal (CC(=O)CC=O) with name hidden for IUPAC naming"
+      },
+      "visual": {
+        "kind": "structure",
+        "smiles": "CC(=O)CC=O",
+        "hide_name": true
+      },
+      "board_style_answer": {
+        "structured_answer": "Step 1: Identify both groups in the 4-carbon chain: an aldehyde group ($-\\text{CHO}$) at one end and a ketone group ($>\\text{C}=\\text{O}$) inside the chain.\nStep 2: In IUPAC priority rules, the aldehyde group beats the ketone group. So the parent suffix is '-al' (butanal), and the aldehyde carbon gets number $1$.\nStep 3: Number the chain from the $-\\text{CHO}$ end: $\\text{C}1$ is $-\\text{CHO}$, $\\text{C}2$ is $-\\text{CH}_2-$, $\\text{C}3$ is $>\\text{C}=\\text{O}$, and $\\text{C}4$ is $-\\text{CH}_3$.\nStep 4: Name the ketone group at $\\text{C}3$ using the prefix 'oxo-' to get 3-oxobutanal.",
+        "stepwise_marking_scheme_breakdown": "1 mark for selecting option (c).",
+        "final_answer_boxed": "(c) 3-oxobutanal"
+      },
+      "examiner_intent_analysis": {
+        "concept_tested": "IUPAC nomenclature of compounds containing both aldehyde and ketone groups",
+        "why_this_question_is_asked": "Checks whether you know aldehyde has higher priority than ketone and use the prefix 'oxo-' for the secondary carbonyl group.",
+        "common_student_mistake": "Writing both suffixes together (1-oxobutanal-3-one) or numbering from the ketone end.",
+        "trap_zone": "Only one principal functional group can be used as the suffix; the lower-priority ketone must be written as 'oxo-'."
+      },
+      "quiz_mode": {
+        "correct_option_if_mcq": "c",
+        "options": {
+          "a": "1-oxobutanal-3-one",
+          "b": "1-oxobutanal",
+          "c": "3-oxobutanal",
+          "d": "3-oxobutanone"
+        },
+        "visible_after_attempt": true
+      }
+    },
+    {
+      "question_id": "AKC-P-MCQ-07",
+      "year": "2023",
+      "question_type": "MCQ",
+      "marks": 1,
+      "tier": "L2",
+      "priority": "high",
+      "question_text": "Which one of the following carboxylic acids has the lowest $\\text{p}K_a$ value?",
+      "if_graph_or_diagram_required": {
+        "required": false,
+        "diagram_description_for_rendering": ""
+      },
+      "board_style_answer": {
+        "structured_answer": "Step 1: Remember the rule: a lower $\\text{p}K_a$ value means a stronger acid.\nStep 2: Electron-withdrawing groups pull negative charge away from the carboxylate ion ($\\text{RCOO}^-$), making it more stable and the acid stronger. The NCERT withdrawing order is $-\\text{CF}_3 > -\\text{NO}_2 > -\\text{CN} > -\\text{F} > -\\text{Cl} > -\\text{Br} > -\\text{I}$.\nStep 3: Compare the substituents on $-\\text{CH}_2\\text{COOH}$: $-\\text{NO}_2$ withdraws electrons much more strongly than $-\\text{Cl}$, while $-\\text{CH}_3$ in $\\text{CH}_3\\text{COOH}$ pushes electrons and weakens the acid relative to $\\text{HCOOH}$.\nStep 4: Therefore, $\\text{O}_2\\text{N}-\\text{CH}_2-\\text{COOH}$ is the strongest acid here and has the lowest $\\text{p}K_a$ value.",
+        "stepwise_marking_scheme_breakdown": "1 mark for selecting option (b).",
+        "final_answer_boxed": "(b) $\\text{O}_2\\text{N}-\\text{CH}_2-\\text{COOH}$"
+      },
+      "examiner_intent_analysis": {
+        "concept_tested": "Substituent inductive effect on carboxylic acid strength and $\\text{p}K_a$",
+        "why_this_question_is_asked": "Combines two favourite CBSE checks in one MCQ: knowing lower $\\text{p}K_a$ means stronger acid, and ranking $-\\text{NO}_2$ above $-\\text{Cl}$.",
+        "common_student_mistake": "Picking $\\text{CH}_3\\text{COOH}$ (weakest acid) by thinking lower $\\text{p}K_a$ means weaker acid, or assuming chlorine pulls harder than nitro.",
+        "trap_zone": "Reversing the $\\text{p}K_a$ direction: $\\text{p}K_a = -\\log K_a$, so stronger acid always means smaller $\\text{p}K_a$."
+      },
+      "quiz_mode": {
+        "correct_option_if_mcq": "b",
+        "options": {
+          "a": "$\\text{CH}_3\\text{COOH}$",
+          "b": "$\\text{O}_2\\text{N}-\\text{CH}_2-\\text{COOH}$",
+          "c": "$\\text{Cl}-\\text{CH}_2-\\text{COOH}$",
+          "d": "$\\text{HCOOH}$"
+        },
+        "visible_after_attempt": true
+      }
+    },
+    {
+      "question_id": "AKC-P-MCQ-08",
+      "year": "CBSE pattern",
+      "question_type": "MCQ",
+      "marks": 1,
+      "tier": "L3",
+      "priority": "medium",
+      "question_text": "What is the major organic product formed when the alkylbenzene shown below is heated vigorously with alkaline $\\text{KMnO}_4$ followed by acidification ($\\text{H}_3\\text{O}^+$)?",
+      "if_graph_or_diagram_required": {
+        "required": true,
+        "diagram_description_for_rendering": "Reaction prompt showing tert-butylbenzene (CC(C)(C)c1ccccc1) treated with alkaline KMnO4-KOH, heat, then H3O+ (hide name)"
+      },
+      "visual": {
+        "kind": "structure",
+        "from_smiles": [
+          "CC(C)(C)c1ccccc1"
+        ],
+        "reagents": "(i) KMnO₄-KOH, Δ (ii) H₃O⁺",
+        "conditions": "",
+        "hide_name": true
+      },
+      "board_style_answer": {
+        "structured_answer": "Step 1: Identify the drawn compound: it is tert-butylbenzene, where a tertiary carbon bonded to three $-\\text{CH}_3$ groups is attached to the benzene ring.\nStep 2: Recall the NCERT condition for side-chain oxidation of alkylbenzenes: hot alkaline $\\text{KMnO}_4$ oxidises primary and secondary alkyl side chains to $-\\text{COOH}$ only if the benzylic carbon (the carbon directly attached to the ring) carries at least one hydrogen atom.\nStep 3: The benzylic carbon in tert-butylbenzene has zero hydrogens attached to it. Therefore, no oxidation occurs and the compound remains unchanged.",
+        "stepwise_marking_scheme_breakdown": "1 mark for selecting option (d).",
+        "final_answer_boxed": "(d) No reaction (compound remains unchanged)"
+      },
+      "examiner_intent_analysis": {
+        "concept_tested": "Benzylic hydrogen requirement in side-chain oxidation of alkylbenzenes",
+        "why_this_question_is_asked": "Tests a famous one-line NCERT exception (Section 8.7.2): any side-chain length gives benzoic acid except tertiary alkyl groups.",
+        "common_student_mistake": "Blindly applying the shortcut 'any alkylbenzene + $\\text{KMnO}_4$ gives benzoic acid' and choosing option (a).",
+        "trap_zone": "Forgetting that at least one benzylic $\\text{C}-\\text{H}$ bond is required to start the oxidation."
+      },
+      "quiz_mode": {
+        "correct_option_if_mcq": "d",
+        "options": {
+          "a": "Benzoic acid ($\\text{C}_6\\text{H}_5\\text{COOH}$)",
+          "b": "2-Methylpropanoic acid ($(\\text{CH}_3)_2\\text{CHCOOH}$)",
+          "c": "Phenol ($\\text{C}_6\\text{H}_5\\text{OH}$)",
+          "d": "No reaction (compound remains unchanged)"
+        },
+        "visible_after_attempt": true
+      }
+    },
+    {
+      "question_id": "AKC-P-AR-09",
+      "year": "2026",
+      "question_type": "Assertion-Reason",
+      "marks": 1,
+      "tier": "L1",
+      "priority": "high",
+      "question_text": "Assertion (A): All aliphatic aldehydes give a positive Fehling's test.\nReason (R): Aliphatic aldehydes are reduced by Fehling's reagent.",
+      "if_graph_or_diagram_required": {
+        "required": false,
+        "diagram_description_for_rendering": ""
+      },
+      "board_style_answer": {
+        "structured_answer": "Step 1: Check Assertion (A): Aliphatic aldehydes (like methanal, ethanal, propanal) react with hot Fehling's solution to give a red-brown precipitate of $\\text{Cu}_2\\text{O}$. So A is true.\nStep 2: Check Reason (R): Fehling's reagent is a mild oxidising agent. It oxidises the aliphatic aldehyde to a carboxylate ion ($\\text{RCOO}^-$), while $\\text{Cu}^{2+}$ itself gets reduced to $\\text{Cu}_2\\text{O}$:\n$\\text{R}-\\text{CHO} + 2\\text{Cu}^{2+} + 5\\text{OH}^- \\xrightarrow{\\Delta} \\text{RCOO}^- + \\text{Cu}_2\\text{O}\\downarrow + 3\\text{H}_2\\text{O}$\nStep 3: Because aldehydes are oxidised (not reduced) by Fehling's reagent, R is false.",
+        "stepwise_marking_scheme_breakdown": "1 mark for selecting option (c).",
+        "final_answer_boxed": "(c) A is true, but R is false."
+      },
+      "examiner_intent_analysis": {
+        "concept_tested": "Redox roles in Fehling's test",
+        "why_this_question_is_asked": "Catches students who rush past a single swapped word ('reduced' instead of 'oxidised').",
+        "common_student_mistake": "Choosing (a) because students memorize that aldehydes 'reduce Fehling's reagent' and misread 'are reduced by Fehling's reagent' as the same statement.",
+        "trap_zone": "Active vs passive wording: aldehydes reduce Fehling's reagent, which means aldehydes themselves are oxidised."
+      },
+      "quiz_mode": {
+        "correct_option_if_mcq": "c",
+        "options": {
+          "a": "Both A and R are true, and R is the correct explanation of A.",
+          "b": "Both A and R are true, but R is not the correct explanation of A.",
+          "c": "A is true, but R is false.",
+          "d": "A is false, but R is true."
+        },
+        "visible_after_attempt": true
+      }
+    },
+    {
+      "question_id": "AKC-P-AR-10",
+      "year": "2024",
+      "question_type": "Assertion-Reason",
+      "marks": 1,
+      "tier": "L1",
+      "priority": "high",
+      "question_text": "Assertion (A): Benzoic acid does not undergo Friedel-Crafts reaction.\nReason (R): The carboxyl group is deactivating and the catalyst aluminium chloride gets bonded to the carboxyl group.",
+      "if_graph_or_diagram_required": {
+        "required": false,
+        "diagram_description_for_rendering": ""
+      },
+      "board_style_answer": {
+        "structured_answer": "Step 1: Check Assertion (A): Benzoic acid fails both Friedel-Crafts alkylation and acylation. So A is true.\nStep 2: Check Reason (R): Two exact things stop the reaction: first, the $-\\text{COOH}$ group pulls electron density out of the benzene ring (strongly deactivating it); second, the Lewis acid catalyst anhydrous $\\text{AlCl}_3$ reacts and binds directly to the oxygen of the $-\\text{COOH}$ group, so the catalyst is used up.\nStep 3: Both statements are true and R directly explains A.",
+        "stepwise_marking_scheme_breakdown": "1 mark for selecting option (a).",
+        "final_answer_boxed": "(a) Both A and R are true, and R is the correct explanation of A."
+      },
+      "examiner_intent_analysis": {
+        "concept_tested": "Failure of Friedel-Crafts reaction in benzoic acid",
+        "why_this_question_is_asked": "Tests the exact two-part NCERT explanation that also appears repeatedly in 2M and 3M board questions.",
+        "common_student_mistake": "Thinking $-\\text{COOH}$ only directs to the meta position and assuming Friedel-Crafts still works at the meta carbon.",
+        "trap_zone": "While nitration and bromination work at the meta position on benzoic acid, Friedel-Crafts fails completely."
+      },
+      "quiz_mode": {
+        "correct_option_if_mcq": "a",
+        "options": {
+          "a": "Both A and R are true, and R is the correct explanation of A.",
+          "b": "Both A and R are true, but R is not the correct explanation of A.",
+          "c": "A is true, but R is false.",
+          "d": "A is false, but R is true."
+        },
+        "visible_after_attempt": true
+      }
+    },
+    {
+      "question_id": "AKC-P-AR-11",
+      "year": "2024",
+      "question_type": "Assertion-Reason",
+      "marks": 1,
+      "tier": "L2",
+      "priority": "high",
+      "question_text": "Assertion (A): The $\\text{p}K_a$ of ethanoic acid ($\\text{CH}_3\\text{COOH}$) is lower than that of $\\text{Cl}-\\text{CH}_2-\\text{COOH}$.\nReason (R): Chlorine shows an electron-withdrawing ($-I$) effect which increases the acidic character of $\\text{Cl}-\\text{CH}_2-\\text{COOH}$.",
+      "if_graph_or_diagram_required": {
+        "required": false,
+        "diagram_description_for_rendering": ""
+      },
+      "board_style_answer": {
+        "structured_answer": "Step 1: Check Reason (R): Chlorine pulls electrons away through sigma bonds ($-I$ effect), which spreads out the negative charge on the $\\text{ClCH}_2\\text{COO}^-$ ion and makes $\\text{ClCH}_2\\text{COOH}$ a stronger acid than $\\text{CH}_3\\text{COOH}$. So R is true.\nStep 2: Check Assertion (A): Remember that a stronger acid always has a smaller $\\text{p}K_a$ value. Since $\\text{ClCH}_2\\text{COOH}$ is stronger than $\\text{CH}_3\\text{COOH}$, $\\text{ClCH}_2\\text{COOH}$ has the lower $\\text{p}K_a$ ($2.86$), whereas $\\text{CH}_3\\text{COOH}$ has a higher $\\text{p}K_a$ ($4.76$).\nStep 3: Therefore, Assertion (A) is false and Reason (R) is true.",
+        "stepwise_marking_scheme_breakdown": "1 mark for selecting option (d).",
+        "final_answer_boxed": "(d) A is false, but R is true."
+      },
+      "examiner_intent_analysis": {
+        "concept_tested": "Inverse relationship between $\\text{p}K_a$ and acid strength",
+        "why_this_question_is_asked": "Specifically checks if you notice the swapped $\\text{p}K_a$ inequality when a true reason sits right underneath.",
+        "common_student_mistake": "Reading '$\\text{p}K_a$' as 'acidity' or '$K_a$' and picking option (a).",
+        "trap_zone": "Higher $K_a$ means stronger acid, but lower $\\text{p}K_a$ means stronger acid."
+      },
+      "quiz_mode": {
+        "correct_option_if_mcq": "d",
+        "options": {
+          "a": "Both A and R are true, and R is the correct explanation of A.",
+          "b": "Both A and R are true, but R is not the correct explanation of A.",
+          "c": "A is true, but R is false.",
+          "d": "A is false, but R is true."
+        },
+        "visible_after_attempt": true
+      }
+    },
+    {
+      "question_id": "AKC-P-AR-12",
+      "year": "2025",
+      "question_type": "Assertion-Reason",
+      "marks": 1,
+      "tier": "L2",
+      "priority": "medium",
+      "question_text": "Assertion (A): The solubility of aldehydes and ketones in water decreases with an increase in the size of the alkyl group.\nReason (R): Aldehydes and ketones have dipole-dipole interactions.",
+      "if_graph_or_diagram_required": {
+        "required": false,
+        "diagram_description_for_rendering": ""
+      },
+      "board_style_answer": {
+        "structured_answer": "Step 1: Check Assertion (A): Small aldehydes and ketones (like methanal, ethanal, and propanone) dissolve easily in water by forming hydrogen bonds with water. As the alkyl chain grows larger, water solubility drops sharply. So A is true.\nStep 2: Check Reason (R): Because $>\\text{C}=\\text{O}$ is polar, aldehyde and ketone molecules attract each other through dipole-dipole interactions. So R is also true.\nStep 3: Check whether R explains A: No. Dipole-dipole attraction explains why they boil higher than alkanes, not why water solubility drops. Solubility drops because the larger non-polar (water-repelling) alkyl chain overwhelms hydrogen bonding with water.",
+        "stepwise_marking_scheme_breakdown": "1 mark for selecting option (b).",
+        "final_answer_boxed": "(b) Both A and R are true, but R is not the correct explanation of A."
+      },
+      "examiner_intent_analysis": {
+        "concept_tested": "Physical properties: water solubility vs intermolecular forces of carbonyl compounds",
+        "why_this_question_is_asked": "Tests whether you separate the cause of boiling point (dipole-dipole forces) from the cause of solubility drop (growing hydrophobic alkyl chain).",
+        "common_student_mistake": "Picking (a) because both statements are familiar NCERT facts from Section 8.3.",
+        "trap_zone": "Two true textbook sentences placed together do not automatically form a cause-and-effect pair."
+      },
+      "quiz_mode": {
+        "correct_option_if_mcq": "b",
+        "options": {
+          "a": "Both A and R are true, and R is the correct explanation of A.",
+          "b": "Both A and R are true, but R is not the correct explanation of A.",
+          "c": "A is true, but R is false.",
+          "d": "A is false, but R is true."
+        },
+        "visible_after_attempt": true
+      }
+    },
+    {
+      "question_id": "AKC-P-AR-13",
+      "year": "2023",
+      "question_type": "Assertion-Reason",
+      "marks": 1,
+      "tier": "L3",
+      "priority": "medium",
+      "question_text": "Assertion (A): Acetic acid ($\\text{CH}_3\\text{COOH}$), but not formic acid ($\\text{HCOOH}$), can be halogenated in the presence of red phosphorus and $\\text{Cl}_2$.\nReason (R): Acetic acid is a weaker acid than formic acid.",
+      "if_graph_or_diagram_required": {
+        "required": false,
+        "diagram_description_for_rendering": ""
+      },
+      "board_style_answer": {
+        "structured_answer": "Step 1: Check Assertion (A): Treatment with $\\text{Cl}_2$ and red phosphorus followed by water is the Hell-Volhard-Zelinsky (HVZ) reaction, which replaces an $\\alpha$-hydrogen on a carboxylic acid with chlorine. Acetic acid has three $\\alpha$-hydrogens and reacts to give $\\text{ClCH}_2\\text{COOH}$, while formic acid ($\\text{HCOOH}$) has no $\\alpha$-carbon or $\\alpha$-hydrogen and does not react. So A is true.\nStep 2: Check Reason (R): The $-\\text{CH}_3$ group in acetic acid pushes electrons ($+I$ effect) and makes it weaker than formic acid. So R is also true.\nStep 3: Check whether R explains A: No. Acetic acid gives HVZ strictly because it possesses $\\alpha$-hydrogens, not because it is a weaker acid.",
+        "stepwise_marking_scheme_breakdown": "1 mark for selecting option (b).",
+        "final_answer_boxed": "(b) Both A and R are true, but R is not the correct explanation of A."
+      },
+      "examiner_intent_analysis": {
+        "concept_tested": "Structural requirement for Hell-Volhard-Zelinsky (HVZ) reaction vs acid strength",
+        "why_this_question_is_asked": "Checks whether you know the exact structural condition ($\\alpha$-$\\text{H}$) for HVZ rather than linking two unrelated true facts.",
+        "common_student_mistake": "Choosing (c) by forgetting that formic acid is stronger than acetic acid, or choosing (a) by linking acidity to HVZ.",
+        "trap_zone": "Formic acid ($\\text{HCOOH}$) has a hydrogen attached to the carbonyl carbon, NOT an $\\alpha$-carbon."
+      },
+      "quiz_mode": {
+        "correct_option_if_mcq": "b",
+        "options": {
+          "a": "Both A and R are true, and R is the correct explanation of A.",
+          "b": "Both A and R are true, but R is not the correct explanation of A.",
+          "c": "A is true, but R is false.",
+          "d": "A is false, but R is true."
+        },
+        "visible_after_attempt": true
+      }
+    },
+    {
+      "question_id": "AKC-P-AR-14",
+      "year": "2023",
+      "question_type": "Assertion-Reason",
+      "marks": 1,
+      "tier": "L3",
+      "priority": "medium",
+      "question_text": "Assertion (A): Bromination of benzoic acid in the presence of $\\text{FeBr}_3$ gives m-bromobenzoic acid.\nReason (R): The carboxyl group increases the electron density at the meta position of the benzene ring.",
+      "if_graph_or_diagram_required": {
+        "required": false,
+        "diagram_description_for_rendering": ""
+      },
+      "board_style_answer": {
+        "structured_answer": "Step 1: Check Assertion (A): The $-\\text{COOH}$ group is meta-directing, so treating benzoic acid with $\\text{Br}_2 / \\text{FeBr}_3$ gives m-bromobenzoic acid as the major product. So A is true.\nStep 2: Check Reason (R): The $-\\text{COOH}$ group is electron-withdrawing and deactivating. It pulls electron density away from the entire benzene ring—it never increases electron density anywhere on the ring. It simply pulls more strongly from the ortho and para positions, leaving the meta position slightly less electron-poor.\nStep 3: Therefore, A is true, but R is false.",
+        "stepwise_marking_scheme_breakdown": "1 mark for selecting option (c).",
+        "final_answer_boxed": "(c) A is true, but R is false."
+      },
+      "examiner_intent_analysis": {
+        "concept_tested": "Meta-directing deactivating effect of the $-\\text{COOH}$ group",
+        "why_this_question_is_asked": "Targets the most common conceptual misconception about meta-directors in Class 12 Organic Chemistry.",
+        "common_student_mistake": "Selecting (a) because students wrongly assume 'meta-directing' means 'donates electrons to the meta position'.",
+        "trap_zone": "Deactivating groups reduce electron density at all positions; meta is just the least deactivated site."
+      },
+      "quiz_mode": {
+        "correct_option_if_mcq": "c",
+        "options": {
+          "a": "Both A and R are true, and R is the correct explanation of A.",
+          "b": "Both A and R are true, but R is not the correct explanation of A.",
+          "c": "A is true, but R is false.",
+          "d": "A is false, but R is true."
+        },
+        "visible_after_attempt": true
+      }
+    },
+    {
+      "question_id": "AKC-P-2M-15",
+      "year": "2025",
+      "question_type": "2M",
+      "marks": 2,
+      "tier": "L1",
+      "priority": "high",
+      "question_text": "Answer the following:\n(a) Would you expect benzaldehyde ($\\text{C}_6\\text{H}_5\\text{CHO}$) to be more reactive or less reactive than propanal ($\\text{CH}_3\\text{CH}_2\\text{CHO}$) in nucleophilic addition reactions? Justify your answer.\n(b) Why is propanal more reactive than propanone ($\\text{CH}_3\\text{COCH}_3$) towards nucleophilic addition reactions?",
+      "if_graph_or_diagram_required": {
+        "required": false,
+        "diagram_description_for_rendering": ""
+      },
+      "board_style_answer": {
+        "structured_answer": "Step 1: Answer part (a) — Benzaldehyde is less reactive than propanal towards nucleophilic addition reactions.\nStep 2: Justify part (a) — In benzaldehyde, the $\\pi$-electrons of the benzene ring shift into the carbonyl group through resonance. This lowers the partial positive charge ($\\delta^+$) on the carbonyl carbon, making it a weaker target for an incoming nucleophile than the carbonyl carbon of propanal.\nStep 3: Answer part (b) — Propanal is more reactive than propanone for two reasons:\n- Electronic reason: Propanone has two electron-pushing methyl ($-\\text{CH}_3$) groups ($+I$ effect) that reduce the positive charge ($\\delta^+$) on the carbonyl carbon more than the single ethyl group in propanal.\n- Steric reason: Two alkyl groups in propanone crowd the carbonyl carbon more, blocking the incoming nucleophile compared to propanal (which has one small $-\\text{H}$ atom).",
+        "stepwise_marking_scheme_breakdown": "(a) 0.5 mark for stating 'less reactive' + 0.5 mark for resonance lowering the positive charge (electrophilicity) of carbonyl carbon.\n(b) 0.5 mark for electronic (+I) effect + 0.5 mark for steric hindrance (crowding).",
+        "final_answer_boxed": "(a) Less reactive (resonance lowers carbonyl $\\delta^+$); (b) Propanal has less steric crowding and smaller $+I$ electron release than propanone."
+      },
+      "examiner_intent_analysis": {
+        "concept_tested": "Resonance, inductive, and steric effects on carbonyl nucleophilic addition reactivity",
+        "why_this_question_is_asked": "Combines NCERT Solved Example 8.3 and the most repeated 2M reasoning pair from 2022-2025 CBSE papers.",
+        "common_student_mistake": "Writing only steric hindrance for part (b) and skipping the electronic $+I$ effect, or forgetting to state clearly 'less reactive' in part (a).",
+        "trap_zone": "CBSE marking schemes split part (b) strictly into 0.5M for steric crowding + 0.5M for electronic $+I$ effect—writing only one loses half a mark."
+      },
+      "quiz_mode": {
+        "visible_after_attempt": true
+      }
+    }
+  ]
+}
+,
+
+
+
+  {
+    "question_id": "AKC-P-2M-16",
+    "year": "2024",
+    "question_type": "2M",
+    "marks": 2,
+    "tier": "L1",
+    "priority": "high",
+    "question_text": "Write the balanced chemical equations when:\n(a) Butan-2-one is treated with $\\text{Zn}-\\text{Hg}$ and concentrated $\\text{HCl}$.\n(b) Pentan-3-one is treated with $\\text{H}_2\\text{N}-\\text{NH}_2$ followed by heating with $\\text{KOH}$ in ethylene glycol.",
+    "if_graph_or_diagram_required": {
+      "required": false,
+      "diagram_description_for_rendering": ""
+    },
+    "board_style_answer": {
+      "structured_answer": "Step 1: Part (a) is Clemmensen reduction, which replaces the carbonyl $>\\text{C}=\\text{O}$ group with $-\\text{CH}_2-$ in acidic medium to give butane:\n$\\text{CH}_3-\\text{CO}-\\text{CH}_2-\\text{CH}_3 + 4[\\text{H}] \\xrightarrow{\\text{Zn}-\\text{Hg} / \\text{conc. HCl}} \\text{CH}_3-\\text{CH}_2-\\text{CH}_2-\\text{CH}_3 + \\text{H}_2\\text{O}$\nStep 2: Part (b) is Wolff-Kishner reduction, which first forms a hydrazone and then loses $\\text{N}_2$ gas in hot basic medium to give pentane:\n$\\text{CH}_3\\text{CH}_2-\\text{CO}-\\text{CH}_2\\text{CH}_3 + \\text{H}_2\\text{N}-\\text{NH}_2 \\xrightarrow{-\\text{H}_2\\text{O}} \\text{CH}_3\\text{CH}_2-\\text{C}(=\\text{N}-\\text{NH}_2)-\\text{CH}_2\\text{CH}_3 \\xrightarrow{\\text{KOH / ethylene glycol, }\\Delta} \\text{CH}_3\\text{CH}_2\\text{CH}_2\\text{CH}_2\\text{CH}_3 + \\text{N}_2\\uparrow$",
+      "stepwise_marking_scheme_breakdown": "(a) 0.5 mark for correct Clemmensen conditions + 0.5 mark for butane and $\\text{H}_2\\text{O}$.\n(b) 0.5 mark for hydrazone formation / Wolff-Kishner conditions + 0.5 mark for pentane and $\\text{N}_2$.",
+      "final_answer_boxed": "(a) Butane ($\\text{CH}_3\\text{CH}_2\\text{CH}_2\\text{CH}_3$); (b) Pentane ($\\text{CH}_3\\text{CH}_2\\text{CH}_2\\text{CH}_2\\text{CH}_3$)"
+    },
+    "examiner_intent_analysis": {
+      "concept_tested": "Clemmensen reduction vs Wolff-Kishner reduction of ketones to alkanes",
+      "why_this_question_is_asked": "Tests the two guaranteed board reactions that completely remove the carbonyl oxygen to give an alkane with the same carbon count.",
+      "common_student_mistake": "Reducing the ketone only halfway to a secondary alcohol, or forgetting the byproduct $\\text{N}_2$ in Wolff-Kishner reduction.",
+      "trap_zone": "Both reactions keep the exact same number of carbons—do not drop a carbon atom."
+    },
+    "quiz_mode": {
+      "visible_after_attempt": true
+    }
+  },
+  {
+    "question_id": "AKC-P-2M-17",
+    "year": "CBSE pattern",
+    "question_type": "2M",
+    "marks": 2,
+    "tier": "L2",
+    "priority": "high",
+    "question_text": "Answer the following:\n(a) Write the stepwise mechanism of base-catalysed nucleophilic addition of $\\text{HCN}$ to a carbonyl compound ($>\\text{C}=\\text{O}$).\n(b) Why is a carboxylic acid a stronger acid than phenol?",
+    "if_graph_or_diagram_required": {
+      "required": false,
+      "diagram_description_for_rendering": ""
+    },
+    "board_style_answer": {
+      "structured_answer": "Step 1: Part (a) — Nucleophile generation: Pure $\\text{HCN}$ is a weak acid, so a base ($\\text{OH}^-$) pulls off $\\text{H}^+$ to generate the strong cyanide nucleophile ($:\\text{CN}^-$):\n$\\text{HCN} + \\text{OH}^- \\rightleftharpoons :\\text{CN}^- + \\text{H}_2\\text{O}$\nStep 2: Part (a) — Slow nucleophilic attack: $:\\text{CN}^-$ attacks the flat ($sp^2$) carbonyl carbon from above or below the plane, pushing the $\\pi$-bond electrons onto oxygen to form a tetrahedral ($sp^3$) alkoxide intermediate:\n$>\\text{C}=\\text{O} + :\\text{CN}^- \\xrightarrow{\\text{slow}} >\\text{C}(\\text{O}^-)(\\text{CN})$\nStep 3: Part (a) — Fast proton capture: The negatively charged oxygen picks up a proton ($\\text{H}^+$) from water (or $\\text{HCN}$) to give the neutral cyanohydrin:\n$>\\text{C}(\\text{O}^-)(\\text{CN}) + \\text{H}^+ \\xrightarrow{\\text{fast}} >\\text{C}(\\text{OH})(\\text{CN})$\nStep 4: Part (b) — Carboxylic acid vs phenol: When a carboxylic acid loses $\\text{H}^+$, it forms a carboxylate ion ($\\text{RCOO}^-$) with two equal resonance forms where the negative charge sits only on two electronegative oxygen atoms. When phenol loses $\\text{H}^+$, its phenoxide ion ($\\text{C}_6\\text{H}_5\\text{O}^-$) has unequal resonance forms that push the negative charge onto less electronegative ring carbon atoms. Because $\\text{RCOO}^-$ is better stabilized, carboxylic acids release $\\text{H}^+$ much more easily than phenol.",
+      "stepwise_marking_scheme_breakdown": "(a) 0.5 mark for slow perpendicular attack forming the tetrahedral alkoxide intermediate + 0.5 mark for fast protonation to cyanohydrin (including $\\text{CN}^-$ generation).\n(b) 0.5 mark for equivalent resonance of carboxylate ion on two O atoms + 0.5 mark for non-equivalent resonance of phenoxide ion on less electronegative C atoms.",
+      "final_answer_boxed": "(a) $\\text{CN}^-$ generation $\\rightarrow$ slow tetrahedral alkoxide $\\rightarrow$ fast protonation to cyanohydrin; (b) Equivalent O-centred resonance stabilizes $\\text{RCOO}^-$ better than phenoxide."
+    },
+    "examiner_intent_analysis": {
+      "concept_tested": "NCERT nucleophilic addition mechanism and carboxylate vs phenoxide resonance stability",
+      "why_this_question_is_asked": "Covers two high-frequency NCERT theory pillars: the mandatory carbonyl addition mechanism (2024 Q21) and NCERT Ex 8.20 (2025 Q8).",
+      "common_student_mistake": "Saying carboxylate ion has more resonance structures than phenoxide ion—it actually has fewer (2 vs 5), but they are equivalent and hold charge on oxygen.",
+      "trap_zone": "Quality of resonance (negative charge on electronegative O atoms) beats the raw count of resonance structures."
+    },
+    "quiz_mode": {
+      "visible_after_attempt": true
+    }
+  },
+  {
+    "question_id": "AKC-P-2M-18",
+    "year": "2023",
+    "question_type": "2M",
+    "marks": 2,
+    "tier": "L2",
+    "priority": "high",
+    "question_text": "Carry out the following conversions in not more than two steps:\n(a) Ethanenitrile ($\\text{CH}_3\\text{CN}$) to Propanone ($\\text{CH}_3\\text{COCH}_3$)\n(b) Benzaldehyde ($\\text{C}_6\\text{H}_5\\text{CHO}$) to 1-Phenylethanol ($\\text{C}_6\\text{H}_5\\text{CH}(\\text{OH})\\text{CH}_3$)",
+    "if_graph_or_diagram_required": {
+      "required": false,
+      "diagram_description_for_rendering": ""
+    },
+    "board_style_answer": {
+      "structured_answer": "Step 1: Part (a) — Count carbons: ethanenitrile has $2$ carbons and propanone has $3$, so add one $-\\text{CH}_3$ group using methyl magnesium bromide ($\\text{CH}_3\\text{MgBr}$) in dry ether, followed by acid hydrolysis:\n$\\text{CH}_3-\\text{C}\\equiv\\text{N} + \\text{CH}_3\\text{MgBr} \\xrightarrow{\\text{dry ether}} (\\text{CH}_3)_2\\text{C}=\\text{NMgBr} \\xrightarrow{\\text{H}_3\\text{O}^+} \\text{CH}_3-\\text{CO}-\\text{CH}_3 + \\text{NH}_3 + \\text{Mg}(\\text{OH})\\text{Br}$\nStep 2: Part (b) — Count carbons: benzaldehyde has $7$ carbons and 1-phenylethanol has $8$ (a secondary alcohol). Add $\\text{CH}_3\\text{MgBr}$ in dry ether to the $-\\text{CHO}$ group, then hydrolyse with dilute acid:\n$\\text{C}_6\\text{H}_5-\\text{CHO} + \\text{CH}_3\\text{MgBr} \\xrightarrow{\\text{dry ether}} \\text{C}_6\\text{H}_5-\\text{CH}(\\text{OMgBr})-\\text{CH}_3 \\xrightarrow{\\text{H}_3\\text{O}^+} \\text{C}_6\\text{H}_5-\\text{CH}(\\text{OH})-\\text{CH}_3 + \\text{Mg}(\\text{OH})\\text{Br}$",
+      "stepwise_marking_scheme_breakdown": "(a) 0.5 mark for $\\text{CH}_3\\text{MgBr}$ in dry ether + 0.5 mark for $\\text{H}_3\\text{O}^+$ hydrolysis to propanone.\n(b) 0.5 mark for $\\text{CH}_3\\text{MgBr}$ in dry ether + 0.5 mark for $\\text{H}_3\\text{O}^+$ workup to 1-phenylethanol.",
+      "final_answer_boxed": "(a) (i) $\\text{CH}_3\\text{MgBr} / \\text{dry ether}$, (ii) $\\text{H}_3\\text{O}^+$; (b) (i) $\\text{CH}_3\\text{MgBr} / \\text{dry ether}$, (ii) $\\text{H}_3\\text{O}^+$"
+    },
+    "examiner_intent_analysis": {
+      "concept_tested": "Carbon-chain extension using Grignard reagents on nitriles and aldehydes",
+      "why_this_question_is_asked": "Tests whether you use Grignard addition cleanly to add one carbon and form a ketone (from nitrile) or a secondary alcohol (from aldehyde).",
+      "common_student_mistake": "Omitting 'dry ether' or skipping the second acid-hydrolysis step ($\\text{H}_3\\text{O}^+$), which costs half a mark per conversion.",
+      "trap_zone": "Using $\\text{DIBAL-H}$ on $\\text{CH}_3\\text{CN}$ gives ethanal (an aldehyde), not propanone (a ketone)."
+    },
+    "quiz_mode": {
+      "visible_after_attempt": true
+    }
+  },
+  {
+    "question_id": "AKC-P-2M-19",
+    "year": "CBSE pattern",
+    "question_type": "2M",
+    "marks": 2,
+    "tier": "L3",
+    "priority": "medium",
+    "question_text": "Give plausible explanations for the following:\n(a) Cyclohexanone forms cyanohydrin in good yield, whereas the substituted cyclic ketone shown below does not.\n(b) During the preparation of esters from a carboxylic acid and an alcohol in the presence of an acid catalyst, water or the ester should be removed as soon as it is formed.",
+    "if_graph_or_diagram_required": {
+      "required": true,
+      "diagram_description_for_rendering": "2D skeletal structure of 2,2,6-trimethylcyclohexanone (CC1(C)CCCC(C)C1=O) with name hidden"
+    },
+    "visual": {
+      "kind": "structure",
+      "smiles": "CC1(C)CCCC(C)C1=O",
+      "hide_name": true
+    },
+    "board_style_answer": {
+      "structured_answer": "Step 1: Part (a) — Identify the drawn structure as 2,2,6-trimethylcyclohexanone. Notice that three bulky methyl ($-\\text{CH}_3$) groups sit right next to the carbonyl ($>\\text{C}=\\text{O}$) carbon.\nStep 2: Explain the failure — These three methyl groups create severe physical crowding (steric hindrance) around the carbonyl carbon, blocking the cyanide nucleophile ($\\text{CN}^-$) from approaching perpendicular to the carbonyl plane. Cyclohexanone has no such bulky groups next to $>\\text{C}=\\text{O}$, so $\\text{CN}^-$ adds easily.\nStep 3: Part (b) — Write the reversible esterification equilibrium:\n$\\text{R}-\\text{COOH} + \\text{R}'-\\text{OH} \\xrightleftharpoons{\\text{H}^+} \\text{R}-\\text{COOR}' + \\text{H}_2\\text{O}$\nStep 4: Explain removal — Because this reaction is reversible, letting water and ester stay together pushes the reaction backwards (hydrolysis of the ester back into acid and alcohol). Removing either water or the ester immediately shifts the equilibrium forward (Le Chatelier's principle) to maximize ester yield.",
+      "stepwise_marking_scheme_breakdown": "(a) 1 mark for identifying steric hindrance caused by the three bulky methyl groups adjacent to the carbonyl carbon.\n(b) 0.5 mark for stating that esterification is reversible + 0.5 mark for noting removal shifts equilibrium forward and prevents backward hydrolysis.",
+      "final_answer_boxed": "(a) Severe steric hindrance from three methyl groups blocks $\\text{CN}^-$ attack; (b) Shifts reversible equilibrium forward and prevents ester hydrolysis."
+    },
+    "examiner_intent_analysis": {
+      "concept_tested": "Steric hindrance in nucleophilic addition and Le Chatelier control of acid-catalysed esterification",
+      "why_this_question_is_asked": "Directly tests NCERT Back Exercise 8.18(i) and 8.18(iii), two classic conceptual topper checks.",
+      "common_student_mistake": "Blaming only the $+I$ electronic effect in part (a) without mentioning steric crowding, or failing to state that esterification is reversible in part (b).",
+      "trap_zone": "In 2,2,6-trimethylcyclohexanone, physical steric blocking around the carbonyl carbon is the decisive reason cyanohydrin formation fails."
+    },
+    "quiz_mode": {
+      "visible_after_attempt": true
+    }
+  },
+  {
+    "question_id": "AKC-P-3M-20",
+    "year": "2026",
+    "question_type": "3M",
+    "marks": 3,
+    "tier": "L1",
+    "priority": "high",
+    "question_text": "Give reasons for the following:\n(a) Carboxylic acids have higher boiling points than alcohols of comparable molecular masses.\n(b) Alpha ($\\alpha$) hydrogens of aldehydes and ketones are acidic in nature.\n(c) Nucleophilic addition of ammonia and its derivatives ($\\text{H}_2\\text{N}-\\text{Z}$) does not occur with the carbonyl group in strongly acidic medium.",
+    "if_graph_or_diagram_required": {
+      "required": false,
+      "diagram_description_for_rendering": ""
+    },
+    "board_style_answer": {
+      "structured_answer": "Step 1: Part (a) — Carboxylic acid molecules link tightly to each other through stronger, more extensive intermolecular hydrogen bonding, forming stable cyclic pairs (dimers) that do not break completely even in the vapour phase. Alcohols form weaker, open hydrogen-bonded chains, so carboxylic acids need more heat to boil.\nStep 2: Part (b) — The carbonyl group ($>\\text{C}=\\text{O}$) pulls electrons strongly from the adjacent $\\alpha$-carbon, weakening the $\\alpha-\\text{C}-\\text{H}$ bond. After losing an $\\alpha$-$\\text{H}^+$, the remaining negative ion (enolate ion) is stabilized by resonance, spreading the negative charge onto the electronegative oxygen atom:\n$-\\text{CH}_2^--\\text{CH}=\\text{O} \\leftrightarrow -\\text{CH}_2=\\text{CH}-\\text{O}^-$\nStep 3: Part (c) — Ammonia and its derivatives ($\\text{H}_2\\text{N}-\\text{Z}$) are basic nucleophiles that use the lone pair on nitrogen to attack the carbonyl carbon. In strongly acidic medium, excess $\\text{H}^+$ attaches to this lone pair to form a protonated salt ($^+\\text{H}_3\\text{N}-\\text{Z}$), which loses its lone pair and can no longer act as a nucleophile.",
+      "stepwise_marking_scheme_breakdown": "(a) 1 mark for stronger/more extensive intermolecular H-bonding forming dimers in carboxylic acids.\n(b) 0.5 mark for electron-withdrawing effect of $>\\text{C}=\\text{O}$ + 0.5 mark for resonance stabilization of the conjugate base (enolate ion).\n(c) 1 mark for protonation of $\\text{H}_2\\text{N}-\\text{Z}$ to $^+\\text{H}_3\\text{N}-\\text{Z}$ destroying its nucleophilic character.",
+      "final_answer_boxed": "(a) Cyclic H-bonded dimers; (b) $-I$ pull of $>\\text{C}=\\text{O}$ + enolate resonance; (c) Protonation of $\\text{H}_2\\text{N}-\\text{Z}$ removes its nucleophilic lone pair."
+    },
+    "examiner_intent_analysis": {
+      "concept_tested": "Carboxylic acid H-bonded dimers, $\\alpha$-H acidity, and pH control in $\\text{H}_2\\text{N}-\\text{Z}$ additions",
+      "why_this_question_is_asked": "High-yield 2026 3M staple testing three core NCERT conceptual reasons in one question.",
+      "common_student_mistake": "Saying carboxylic acids simply have 'higher molecular mass' in part (a), or forgetting to mention resonance stabilization of the enolate ion in part (b).",
+      "trap_zone": "Part (c) needs careful reading: a trace of weak acid helps activate $>\\text{C}=\\text{O}$, but a strongly acidic medium kills the nucleophile."
+    },
+    "quiz_mode": {
+      "visible_after_attempt": true
+    }
+  },
+  {
+    "question_id": "AKC-P-3M-21",
+    "year": "2026",
+    "question_type": "3M",
+    "marks": 3,
+    "tier": "L1",
+    "priority": "high",
+    "question_text": "Write the balanced chemical equations involved in the following named reactions:\n(a) Rosenmund reduction\n(b) Cannizzaro reaction\n(c) Hell-Volhard-Zelinsky (HVZ) reaction",
+    "if_graph_or_diagram_required": {
+      "required": false,
+      "diagram_description_for_rendering": ""
+    },
+    "board_style_answer": {
+      "structured_answer": "Step 1: Part (a) Rosenmund reduction — Hydrogenation of an acyl chloride (such as benzoyl chloride) over palladium supported on barium sulphate stops cleanly at the aldehyde stage:\n$\\text{C}_6\\text{H}_5\\text{COCl} + \\text{H}_2 \\xrightarrow{\\text{Pd}-\\text{BaSO}_4} \\text{C}_6\\text{H}_5\\text{CHO} + \\text{HCl}$\nStep 2: Part (b) Cannizzaro reaction — Two molecules of an aldehyde having zero $\\alpha$-hydrogens (such as benzaldehyde) undergo self-oxidation and self-reduction on heating with concentrated alkali to form one alcohol and one carboxylate salt:\n$2\\,\\text{C}_6\\text{H}_5\\text{CHO} + \\text{conc. NaOH} \\xrightarrow{\\Delta} \\text{C}_6\\text{H}_5\\text{CH}_2\\text{OH} + \\text{C}_6\\text{H}_5\\text{COONa}$\nStep 3: Part (c) Hell-Volhard-Zelinsky (HVZ) reaction — A carboxylic acid with an $\\alpha$-hydrogen (such as ethanoic acid) reacts with $\\text{Cl}_2$ or $\\text{Br}_2$ in the presence of a small amount of red phosphorus, followed by water, to give an $\\alpha$-halocarboxylic acid:\n$\\text{CH}_3\\text{COOH} + \\text{Cl}_2 \\xrightarrow{\\text{(i) Red P, (ii) H}_2\\text{O}} \\text{Cl}-\\text{CH}_2-\\text{COOH} + \\text{HCl}$",
+      "stepwise_marking_scheme_breakdown": "(a) 0.5 mark for $\\text{H}_2 / \\text{Pd}-\\text{BaSO}_4$ + 0.5 mark for balanced benzaldehyde and $\\text{HCl}$.\n(b) 0.5 mark for aldehyde without $\\alpha$-$\\text{H}$ and conc. $\\text{NaOH}/\\Delta$ + 0.5 mark for both alcohol and salt products.\n(c) 0.5 mark for $\\text{Cl}_2$ (or $\\text{Br}_2$) / red P and $\\text{H}_2\\text{O}$ + 0.5 mark for $\\alpha$-chloroethanoic acid.",
+      "final_answer_boxed": "(a) $\\text{C}_6\\text{H}_5\\text{CHO}$; (b) $\\text{C}_6\\text{H}_5\\text{CH}_2\\text{OH} + \\text{C}_6\\text{H}_5\\text{COONa}$; (c) $\\text{ClCH}_2\\text{COOH}$"
+    },
+    "examiner_intent_analysis": {
+      "concept_tested": "Exact reagents, conditions, and balanced equations for core Chapter 8 named reactions",
+      "why_this_question_is_asked": "Direct 2026 board question; named reactions are the highest-ROI guaranteed 3M block in organic chemistry.",
+      "common_student_mistake": "Writing 'dil. NaOH' instead of 'conc. NaOH' in Cannizzaro reaction, or using methanoic acid ($\\text{HCOOH}$) in HVZ reaction.",
+      "trap_zone": "Missing the catalyst poisoning support ($\\text{BaSO}_4$) in Rosenmund or 'red P' in HVZ causes immediate half-mark deductions."
+    },
+    "quiz_mode": {
+      "visible_after_attempt": true
+    }
+  },
+  {
+    "question_id": "AKC-P-3M-22",
+    "year": "2026",
+    "question_type": "3M",
+    "marks": 3,
+    "tier": "L2",
+    "priority": "high",
+    "question_text": "What happens when (write balanced chemical equations):\n(a) Propanenitrile is treated with phenyl magnesium bromide in dry ether followed by acid hydrolysis?\n(b) p-Fluorotoluene is treated with $\\text{CrO}_3$ in the presence of acetic anhydride at $273\\text{--}283\\text{ K}$ followed by hydrolysis with aqueous acid?\n(c) Phthalic acid is treated with $\\text{NH}_3$ followed by strong heating?",
+    "if_graph_or_diagram_required": {
+      "required": false,
+      "diagram_description_for_rendering": ""
+    },
+    "board_style_answer": {
+      "structured_answer": "Step 1: Part (a) — Phenyl magnesium bromide adds across the $-\\text{C}\\equiv\\text{N}$ bond of propanenitrile to form an imine salt, which hydrolyses in acid to give 1-phenylpropan-1-one (propiophenone):\n$\\text{CH}_3\\text{CH}_2\\text{CN} + \\text{C}_6\\text{H}_5\\text{MgBr} \\xrightarrow{\\text{dry ether}} \\text{CH}_3\\text{CH}_2\\text{C}(\\text{C}_6\\text{H}_5)=\\text{NMgBr} \\xrightarrow{\\text{H}_3\\text{O}^+} \\text{CH}_3\\text{CH}_2\\text{COC}_6\\text{H}_5 + \\text{NH}_3 + \\text{Mg}(\\text{OH})\\text{Br}$\nStep 2: Part (b) — $\\text{CrO}_3$ in acetic anhydride stops methyl oxidation at the aldehyde stage by trapping it as p-fluorobenzylidene diacetate, which hydrolyses in warm aqueous acid to p-fluorobenzaldehyde:\n$p\\text{-F}-\\text{C}_6\\text{H}_4-\\text{CH}_3 + \\text{CrO}_3 + 2\\,(\\text{CH}_3\\text{CO})_2\\text{O} \\xrightarrow{273\\text{--}283\\text{ K}} p\\text{-F}-\\text{C}_6\\text{H}_4-\\text{CH}(\\text{OCOCH}_3)_2 \\xrightarrow{\\text{H}_3\\text{O}^+, \\Delta} p\\text{-F}-\\text{C}_6\\text{H}_4-\\text{CHO}$\nStep 3: Part (c) — Phthalic acid reacts with $\\text{NH}_3$ to form ammonium phthalate, loses two molecules of water on heating to form phthalamide, and loses one molecule of $\\text{NH}_3$ on strong heating to form cyclic phthalimide:\n$o\\text{-C}_6\\text{H}_4(\\text{COOH})_2 + 2\\,\\text{NH}_3 \\rightarrow o\\text{-C}_6\\text{H}_4(\\text{COONH}_4)_2 \\xrightarrow{\\Delta, -2\\text{H}_2\\text{O}} o\\text{-C}_6\\text{H}_4(\\text{CONH}_2)_2 \\xrightarrow{\\text{strong heat}, -\\text{NH}_3} \\text{C}_6\\text{H}_4(\\text{CO})_2\\text{NH}$ (Phthalimide)",
+      "stepwise_marking_scheme_breakdown": "(a) 1 mark for correct ketone product (1-phenylpropan-1-one / propiophenone) and equation.\n(b) 1 mark for intermediate diacetate / final product p-fluorobenzaldehyde.\n(c) 1 mark for final product phthalimide (showing progression through ammonium phthalate and phthalamide).",
+      "final_answer_boxed": "(a) 1-Phenylpropan-1-one; (b) p-Fluorobenzaldehyde; (c) Phthalimide"
+    },
+    "examiner_intent_analysis": {
+      "concept_tested": "Nitrile-Grignard ketone synthesis, $\\text{CrO}_3/\\text{Ac}_2\\text{O}$ controlled aldehyde synthesis, and phthalimide cyclization",
+      "why_this_question_is_asked": "Exact 2026 3M question pulling three medium-high NCERT reactions from Sections 8.2.2, 8.2.3, and 8.9.2.",
+      "common_student_mistake": "Oxidizing p-fluorotoluene all the way to p-fluorobenzoic acid in part (b), or stopping at phthalamide instead of phthalimide on strong heating in part (c).",
+      "trap_zone": "'Strong heating' after phthalic acid + $\\text{NH}_3$ always signals loss of $\\text{NH}_3$ to close the 5-membered phthalimide ring."
+    },
+    "quiz_mode": {
+      "visible_after_attempt": true
+    }
+  },
+  {
+    "question_id": "AKC-P-3M-23",
+    "year": "2026",
+    "question_type": "3M",
+    "marks": 3,
+    "tier": "L2",
+    "priority": "high",
+    "question_text": "An organic compound (A) with molecular formula $\\text{C}_3\\text{H}_5\\text{N}$ on reaction with $\\text{C}_6\\text{H}_5\\text{MgBr}$ in dry ether followed by hydrolysis gives a compound (B). Compound (B) forms an orange-red precipitate with 2,4-DNP reagent and does not give the iodoform test. It neither reduces Tollens' or Fehling's reagent nor decolourises bromine water. On drastic oxidation with chromic acid, it gives a carboxylic acid (C) having molecular formula $\\text{C}_7\\text{H}_6\\text{O}_2$. Identify compounds (A), (B), and (C), and write the reaction of (A) with $\\text{C}_6\\text{H}_5\\text{MgBr}$ followed by hydrolysis to give (B).",
+    "if_graph_or_diagram_required": {
+      "required": false,
+      "diagram_description_for_rendering": ""
+    },
+    "board_style_answer": {
+      "structured_answer": "Step 1: Find compound (A) — The formula $\\text{C}_3\\text{H}_5\\text{N}$ reacting with a Grignard reagent followed by hydrolysis to give a carbonyl compound points directly to a 3-carbon nitrile: propanenitrile ($\\text{CH}_3\\text{CH}_2\\text{CN}$).\nStep 2: Find compound (B) — Adding $\\text{C}_6\\text{H}_5\\text{MgBr}$ to $\\text{CH}_3\\text{CH}_2\\text{CN}$ and hydrolysing produces 1-phenylpropan-1-one (propiophenone, $\\text{C}_6\\text{H}_5\\text{COCH}_2\\text{CH}_3$). Verify all clues:\n- 2,4-DNP (+): confirms carbonyl group.\n- Tollens' and Fehling's (-): confirms ketone.\n- Iodoform (-): confirms no $\\text{CH}_3\\text{CO}-$ group (it has an ethyl group instead).\n- Bromine water (-): confirms aromatic ring rather than an alkene.\nStep 3: Find compound (C) — Drastic chromic acid oxidation cleaves the ethyl ketone side chain to leave benzoic acid ($\\text{C}_6\\text{H}_5\\text{COOH}$, $\\text{C}_7\\text{H}_6\\text{O}_2$).\nStep 4: Write the reaction from (A) to (B):\n$\\text{CH}_3\\text{CH}_2-\\text{C}\\equiv\\text{N} + \\text{C}_6\\text{H}_5\\text{MgBr} \\xrightarrow{\\text{dry ether}} \\text{CH}_3\\text{CH}_2-\\text{C}(\\text{C}_6\\text{H}_5)=\\text{NMgBr} \\xrightarrow{\\text{H}_3\\text{O}^+} \\text{C}_6\\text{H}_5-\\text{CO}-\\text{CH}_2\\text{CH}_3 + \\text{NH}_3 + \\text{Mg}(\\text{OH})\\text{Br}$",
+      "stepwise_marking_scheme_breakdown": "0.5 mark each for identifying (A), (B), and (C) correctly (1.5 marks total) + 1.5 marks for the balanced reaction of (A) with $\\text{C}_6\\text{H}_5\\text{MgBr}$ in dry ether and $\\text{H}_3\\text{O}^+$ hydrolysis.",
+      "final_answer_boxed": "(A) $\\text{CH}_3\\text{CH}_2\\text{CN}$ (Propanenitrile); (B) $\\text{C}_6\\text{H}_5\\text{COCH}_2\\text{CH}_3$ (Propiophenone); (C) $\\text{C}_6\\text{H}_5\\text{COOH}$ (Benzoic acid)"
+    },
+    "examiner_intent_analysis": {
+      "concept_tested": "A $\\rightarrow$ B $\\rightarrow$ C organic structure deduction linking nitrile Grignard synthesis and chemical tests",
+      "why_this_question_is_asked": "Exact 2026 twist on NCERT Solved Example 8.4: swaps acetophenone for propiophenone so the iodoform test flips to negative.",
+      "common_student_mistake": "Jumping to acetophenone out of habit after seeing '$\\text{C}_7\\text{H}_6\\text{O}_2$' and ignoring both the $\\text{C}_3\\text{H}_5\\text{N}$ formula and the negative iodoform test.",
+      "trap_zone": "Always check the negative iodoform clue—acetophenone gives yellow $\\text{CHI}_3$, whereas propiophenone does not."
+    },
+    "quiz_mode": {
+      "visible_after_attempt": true
+    }
+  },
+  {
+    "question_id": "AKC-P-3M-24",
+    "year": "2024",
+    "question_type": "3M",
+    "marks": 3,
+    "tier": "L2",
+    "priority": "high",
+    "question_text": "(a) Give one simple chemical test to distinguish between each of the following pairs of compounds:\n(i) Phenol and Benzoic acid\n(ii) Propanal and Propanone\n(b) Which one of the following compounds is a stronger acid and why?\n$\\text{CH}_2\\text{FCH}_2\\text{CH}_2\\text{COOH}$ or $\\text{CH}_3\\text{CHFCH}_2\\text{COOH}$",
+    "if_graph_or_diagram_required": {
+      "required": false,
+      "diagram_description_for_rendering": ""
+    },
+    "board_style_answer": {
+      "structured_answer": "Step 1: Part (a)(i) Phenol vs Benzoic acid — Add aqueous sodium bicarbonate ($\\text{NaHCO}_3$) to both compounds:\n- Benzoic acid reacts with brisk effervescence of colourless $\\text{CO}_2$ gas ($\\text{C}_6\\text{H}_5\\text{COOH} + \\text{NaHCO}_3 \\rightarrow \\text{C}_6\\text{H}_5\\text{COONa} + \\text{H}_2\\text{O} + \\text{CO}_2\\uparrow$).\n- Phenol is too weak an acid to react and shows no effervescence.\nStep 2: Part (a)(ii) Propanal vs Propanone — Warm both with freshly prepared Tollens' reagent ($[\\text{Ag}(\\text{NH}_3)_2]^+\\text{OH}^-$):\n- Propanal forms a bright silver mirror ($\\text{Ag}\\downarrow$) on the inner wall of the test tube.\n- Propanone (a ketone) gives no silver mirror. (Heating with Fehling's solution to get red-brown $\\text{Cu}_2\\text{O}$ only with propanal is equally valid.)\nStep 3: Part (b) Stronger acid — $\\text{CH}_3\\text{CHFCH}_2\\text{COOH}$ (3-fluorobutanoic acid) is a stronger acid than $\\text{CH}_2\\text{FCH}_2\\text{CH}_2\\text{COOH}$ (4-fluorobutanoic acid).\nStep 4: Reason — The electron-withdrawing inductive ($-I$) effect decreases sharply as distance from the $-\\text{COOH}$ group increases. Because fluorine is closer to $-\\text{COOH}$ at $\\text{C}3$ ($\\beta$-position) in $\\text{CH}_3\\text{CHFCH}_2\\text{COOH}$ than at $\\text{C}4$ ($\\gamma$-position) in $\\text{CH}_2\\text{FCH}_2\\text{CH}_2\\text{COOH}$, it stabilizes the carboxylate ion more strongly.",
+      "stepwise_marking_scheme_breakdown": "(a)(i) 0.5 mark for reagent ($\\text{NaHCO}_3$) + 0.5 mark for contrasting observations.\n(a)(ii) 0.5 mark for reagent (Tollens' or Fehling's) + 0.5 mark for contrasting observations.\n(b) 0.5 mark for identifying $\\text{CH}_3\\text{CHFCH}_2\\text{COOH}$ + 0.5 mark for explaining distance dependence of the $-I$ effect.",
+      "final_answer_boxed": "(a)(i) Aq. $\\text{NaHCO}_3$ ($\\text{CO}_2$ with benzoic acid); (a)(ii) Tollens' reagent (silver mirror with propanal); (b) $\\text{CH}_3\\text{CHFCH}_2\\text{COOH}$ (closer $-\\text{F}$ gives stronger $-I$ effect)"
+    },
+    "examiner_intent_analysis": {
+      "concept_tested": "Distinguishing tests for acids/aldehydes and distance decay of inductive ($-I$) effect",
+      "why_this_question_is_asked": "Exact 2024 3M paper combining two NCERT Ex 8.13 distinctions and NCERT Intext 8.8(iii).",
+      "common_student_mistake": "Using $\\text{NaOH}$ to separate phenol and benzoic acid (both dissolve in $\\text{NaOH}$!), or forgetting to write the negative observation for the second compound.",
+      "trap_zone": "Always use weak base $\\text{NaHCO}_3$—never $\\text{NaOH}$—to tell a carboxylic acid apart from phenol."
+    },
+    "quiz_mode": {
+      "visible_after_attempt": true
+    }
+  },
+  {
+    "question_id": "AKC-P-3M-25",
+    "year": "2024",
+    "question_type": "3M",
+    "marks": 3,
+    "tier": "L3",
+    "priority": "high",
+    "question_text": "Write the structures and names of the major organic product(s) in each of the following chemoselective reactions:\n(a) The bifunctional carbonyl compound shown below warmed with Tollens' reagent.\n(b) $(\\text{CH}_3)_2\\text{C}=\\text{CH}-\\text{CO}-\\text{CH}_3 + \\text{NaOI} \\xrightarrow{\\Delta}$\n(c) 2-Formylbenzoic acid ($o\\text{-HOOC}-\\text{C}_6\\text{H}_4-\\text{CHO}$) treated with $\\text{NaCN} / \\text{HCl}$.",
+    "if_graph_or_diagram_required": {
+      "required": true,
+      "diagram_description_for_rendering": "Reaction prompt showing 4-oxocyclohexanecarbaldehyde (O=CC1CCC(=O)CC1) warmed with Tollens' reagent [Ag(NH3)2]+OH- (hide name)"
+    },
+    "visual": {
+      "kind": "structure",
+      "from_smiles": [
+        "O=CC1CCC(=O)CC1"
+      ],
+      "reagents": "[Ag(NH₃)₂]⁺OH⁻",
+      "conditions": "Warm",
+      "hide_name": true
+    },
+    "board_style_answer": {
+      "structured_answer": "Step 1: Part (a) — Identify the drawn reactant as 4-oxocyclohexanecarbaldehyde (it carries both an aldehyde $-\\text{CHO}$ and a ketone $>\\text{C}=\\text{O}$). Mild Tollens' reagent oxidises only the aldehyde group to a carboxylate ion while leaving the ring ketone untouched:\nProduct: 4-Oxocyclohexanecarboxylate ion ($\\text{O}=\\text{C}_6\\text{H}_9-\\text{COO}^-$) along with silver mirror ($2\\text{Ag}\\downarrow$).\nStep 2: Part (b) — Sodium hypoiodite ($\\text{NaOI}$, from $\\text{I}_2 / \\text{NaOH}$) runs the haloform reaction selectively on the methyl ketone ($-\\text{COCH}_3$) group without disturbing the $\\text{C}=\\text{C}$ double bond:\n$(\\text{CH}_3)_2\\text{C}=\\text{CH}-\\text{CO}-\\text{CH}_3 \\xrightarrow{\\text{NaOI}, \\Delta} (\\text{CH}_3)_2\\text{C}=\\text{CH}-\\text{COONa} + \\text{CHI}_3\\downarrow$\nProducts: Sodium 3-methylbut-2-enoate and iodoform ($\\text{CHI}_3$).\nStep 3: Part (c) — $\\text{NaCN} / \\text{HCl}$ supplies $\\text{HCN}$ for nucleophilic addition. Because the carboxyl carbon in $-\\text{COOH}$ does not undergo carbonyl addition, $\\text{HCN}$ adds selectively to the $-\\text{CHO}$ group to form a cyanohydrin:\nProduct: 2-(Cyano(hydroxy)methyl)benzoic acid ($o\\text{-HOOC}-\\text{C}_6\\text{H}_4-\\text{CH}(\\text{OH})\\text{CN}$).",
+      "stepwise_marking_scheme_breakdown": "(a) 1 mark for 4-oxocyclohexanecarboxylate ion (ketone intact).\n(b) 1 mark for $(\\text{CH}_3)_2\\text{C}=\\text{CH}-\\text{COONa} + \\text{CHI}_3$ ($\\text{C}=\\text{C}$ intact).\n(c) 1 mark for $o\\text{-HOOC}-\\text{C}_6\\text{H}_4-\\text{CH}(\\text{OH})\\text{CN}$ ($-\\text{COOH}$ intact).",
+      "final_answer_boxed": "(a) 4-Oxocyclohexanecarboxylate ion; (b) $(\\text{CH}_3)_2\\text{C}=\\text{CH}-\\text{COONa} + \\text{CHI}_3$; (c) $o\\text{-HOOC}-\\text{C}_6\\text{H}_4-\\text{CH}(\\text{OH})\\text{CN}$"
+    },
+    "examiner_intent_analysis": {
+      "concept_tested": "Chemoselectivity of Tollens' oxidation, haloform reaction, and cyanohydrin addition on bifunctional molecules",
+      "why_this_question_is_asked": "Exact 2024 3M set testing NCERT Ex 8.17(v), Ex 8.17(vi), and Section 8.4.3(iii) haloform selectivity.",
+      "common_student_mistake": "Breaking the $\\text{C}=\\text{C}$ double bond in part (b), reducing the ketone in part (a), or converting $-\\text{COOH}$ into a cyanohydrin in part (c).",
+      "trap_zone": "In bifunctional CBSE questions, every reagent hits strictly one functional group and leaves the second group untouched."
+    },
+    "quiz_mode": {
+      "visible_after_attempt": true
+    }
+  },
+  {
+    "question_id": "AKC-P-5M-26",
+    "year": "CBSE pattern",
+    "question_type": "5M",
+    "marks": 5,
+    "tier": "L1",
+    "priority": "high",
+    "question_text": "(a) An organic compound (X) with molecular formula $\\text{C}_5\\text{H}_{10}\\text{O}$ shows different properties depending on its structure. Write the structural formula and IUPAC name of (X) if it:\n(i) undergoes Cannizzaro reaction.\n(ii) reduces Tollens' reagent and contains a chiral carbon atom.\n(iii) fails Tollens' test, gives a positive iodoform test, and yields ethanoic acid and propanoic acid on vigorous oxidation.\n(b) Answer the following:\n(i) Write the structure of the 2,4-dinitrophenylhydrazone derivative of benzaldehyde.\n(ii) Arrange the following in increasing order of their reactivity towards $\\text{HCN}$: Di-tert-butyl ketone, Acetaldehyde, Acetone, Methyl tert-butyl ketone.",
+    "if_graph_or_diagram_required": {
+      "required": false,
+      "diagram_description_for_rendering": ""
+    },
+    "board_style_answer": {
+      "structured_answer": "Step 1: Part (a)(i) Cannizzaro isomer — Needs an aldehyde with zero $\\alpha$-hydrogens. Putting three $-\\text{CH}_3$ groups on the $\\alpha$-carbon gives $(\\text{CH}_3)_3\\text{C}-\\text{CHO}$ (2,2-dimethylpropanal).\nStep 2: Part (a)(ii) Chiral Tollens'-positive isomer — Needs an aldehyde whose $\\alpha$-carbon holds four different groups ($-\\text{H}$, $-\\text{CH}_3$, $-\\text{C}_2\\text{H}_5$, $-\\text{CHO}$): $\\text{CH}_3\\text{CH}_2\\text{CH}(\\text{CH}_3)\\text{CHO}$ (2-methylbutanal).\nStep 3: Part (a)(iii) Iodoform ketone isomer — Fails Tollens' (so ketone) and passes iodoform (so $\\text{CH}_3\\text{CO}-$ methyl ketone). Vigorous oxidation splitting into ethanoic acid (2 C) + propanoic acid (3 C) fixes the straight chain: $\\text{CH}_3\\text{CH}_2\\text{CH}_2\\text{COCH}_3$ (pentan-2-one).\nStep 4: Part (b)(i) 2,4-DNP derivative of benzaldehyde — Remove $\\text{H}_2\\text{O}$ between $\\text{C}_6\\text{H}_5\\text{CH}=\\text{O}$ and $\\text{H}_2\\text{N}-\\text{NH}-\\text{C}_6\\text{H}_3(2,4-(\\text{NO}_2)_2)$ to obtain:\n$\\text{C}_6\\text{H}_5-\\text{CH}=\\text{N}-\\text{NH}-\\text{C}_6\\text{H}_3(2,4-(\\text{NO}_2)_2)$\nStep 5: Part (b)(ii) Increasing reactivity towards $\\text{HCN}$ — Less bulky crowding and smaller $+I$ electron release give higher reactivity:\nDi-tert-butyl ketone $<$ Methyl tert-butyl ketone $<$ Acetone $<$ Acetaldehyde.",
+      "stepwise_marking_scheme_breakdown": "(a)(i), (ii), (iii) 1 mark each (0.5 mark structure + 0.5 mark IUPAC name).\n(b)(i) 1 mark for correct 2,4-dinitrophenylhydrazone structure of benzaldehyde.\n(b)(ii) 1 mark for exact increasing reactivity order.",
+      "final_answer_boxed": "(a) (i) 2,2-Dimethylpropanal, (ii) 2-Methylbutanal, (iii) Pentan-2-one; (b)(i) $\\text{C}_6\\text{H}_5\\text{CH}=\\text{NNHC}_6\\text{H}_3(\\text{NO}_2)_2$; (b)(ii) Di-tert-butyl ketone $<$ Methyl tert-butyl ketone $<$ Acetone $<$ Acetaldehyde"
+    },
+    "examiner_intent_analysis": {
+      "concept_tested": "Structural isomerism of $\\text{C}_5\\text{H}_{10}\\text{O}$ via diagnostic tests, 2,4-DNP condensation, and steric reactivity ranking",
+      "why_this_question_is_asked": "Combines the single most repeated 5M isomer block from 2022-2026 boards with NCERT Ex 8.5, 8.12, and 8.19.",
+      "common_student_mistake": "Drawing 3-methylbutan-2-one in part (a)(iii) (which does not give straight-chain propanoic acid), or writing decreasing order instead of increasing order in (b)(ii).",
+      "trap_zone": "Always verify the oxidation fragments in (a)(iii) and check whether the question asks for 'increasing' or 'decreasing' order."
+    },
+    "quiz_mode": {
+      "visible_after_attempt": true
+    }
+  },
+  {
+    "question_id": "AKC-P-5M-27",
+    "year": "CBSE pattern",
+    "question_type": "5M",
+    "marks": 5,
+    "tier": "L2",
+    "priority": "high",
+    "question_text": "(a) An aromatic compound (A) with molecular formula $\\text{C}_8\\text{H}_8\\text{O}$ gives a positive 2,4-DNP test and forms a yellow precipitate (B) on treatment with sodium hypoiodite ($\\text{I}_2 / \\text{NaOH}$). Compound (A) does not react with Tollens' or Fehling's reagent. On drastic oxidation with alkaline $\\text{KMnO}_4$ followed by acidification, it gives a carboxylic acid (C) ($\\text{C}_7\\text{H}_6\\text{O}_2$). Identify (A), (B), and (C) with their IUPAC names.\n(b) Carry out the following conversions (in not more than two steps each):\n(i) Benzoic acid to Benzaldehyde\n(ii) Benzene to m-Nitroacetophenone\n(iii) Propanone to Propene",
+    "if_graph_or_diagram_required": {
+      "required": false,
+      "diagram_description_for_rendering": ""
+    },
+    "board_style_answer": {
+      "structured_answer": "Step 1: Part (a) — Find (A), (B), and (C):\n- 2,4-DNP (+) and Tollens'/Fehling's (-) prove (A) is a ketone.\n- Yellow precipitate (B) with $\\text{NaOI}$ proves (A) is a methyl ketone ($-\\text{COCH}_3$), so (B) = $\\text{CHI}_3$ (triiodomethane / iodoform).\n- Drastic oxidation gives $\\text{C}_7\\text{H}_6\\text{O}_2$, so (C) = $\\text{C}_6\\text{H}_5\\text{COOH}$ (benzenecarboxylic acid / benzoic acid), so (A) = $\\text{C}_6\\text{H}_5\\text{COCH}_3$ (1-phenylethanone / acetophenone).\nStep 2: Part (b)(i) Benzoic acid to Benzaldehyde — Convert to benzoyl chloride, then apply Rosenmund reduction:\n$\\text{C}_6\\text{H}_5\\text{COOH} \\xrightarrow{\\text{SOCl}_2} \\text{C}_6\\text{H}_5\\text{COCl} \\xrightarrow{\\text{H}_2 / \\text{Pd}-\\text{BaSO}_4} \\text{C}_6\\text{H}_5\\text{CHO}$\nStep 3: Part (b)(ii) Benzene to m-Nitroacetophenone — Acylate benzene FIRST (since $-\\text{COCH}_3$ is meta-directing), then nitrate:\n$\\text{C}_6\\text{H}_6 + \\text{CH}_3\\text{COCl} \\xrightarrow{\\text{anhyd. AlCl}_3} \\text{C}_6\\text{H}_5\\text{COCH}_3 \\xrightarrow{\\text{conc. HNO}_3 / \\text{conc. H}_2\\text{SO}_4} m\\text{-O}_2\\text{N}-\\text{C}_6\\text{H}_4-\\text{COCH}_3$\nStep 4: Part (b)(iii) Propanone to Propene — Reduce ketone to secondary alcohol, then dehydrate:\n$\\text{CH}_3\\text{COCH}_3 \\xrightarrow{\\text{NaBH}_4} \\text{CH}_3\\text{CH}(\\text{OH})\\text{CH}_3 \\xrightarrow{\\text{conc. H}_2\\text{SO}_4, \\, 443\\text{ K}} \\text{CH}_3\\text{CH}=\\text{CH}_2 + \\text{H}_2\\text{O}$",
+      "stepwise_marking_scheme_breakdown": "(a) 2 marks total: 1 mark for (A) structure + IUPAC name, 0.5 mark for (B), 0.5 mark for (C).\n(b) 1 mark each for conversions (i), (ii), and (iii) (0.5 mark per step with correct reagents/conditions).",
+      "final_answer_boxed": "(a) A: 1-Phenylethanone, B: Triiodomethane ($\\text{CHI}_3$), C: Benzenecarboxylic acid; (b) (i) $\\text{SOCl}_2$ then $\\text{H}_2/\\text{Pd}-\\text{BaSO}_4$, (ii) Friedel-Crafts acylation then nitration, (iii) $\\text{NaBH}_4$ then conc. $\\text{H}_2\\text{SO}_4 / 443\\text{ K}$"
+    },
+    "examiner_intent_analysis": {
+      "concept_tested": "Aromatic methyl ketone detective chain and classic two-step NCERT organic conversions",
+      "why_this_question_is_asked": "Integrates NCERT Ex 8.4 (2025 Q11/13) with three highest-frequency 2-step conversions from 2026 Q16 and NCERT Ex 8.15.",
+      "common_student_mistake": "Nitrating benzene first in (b)(ii) (nitrobenzene fails Friedel-Crafts acylation), or using Clemmensen reduction in (b)(iii) (which gives propane, not propene).",
+      "trap_zone": "Order of substitution matters in (b)(ii): always run Friedel-Crafts acylation BEFORE nitration."
+    },
+    "quiz_mode": {
+      "visible_after_attempt": true
+    }
+  },
+  {
+    "question_id": "AKC-P-5M-28",
+    "year": "2026",
+    "question_type": "5M",
+    "marks": 5,
+    "tier": "L2",
+    "priority": "high",
+    "question_text": "(a) An organic compound (A) with molecular formula $\\text{C}_8\\text{H}_8\\text{O}$ forms a 2,4-DNP derivative, reduces Tollens' reagent, and undergoes Cannizzaro reaction. On vigorous oxidation with alkaline $\\text{KMnO}_4$ followed by acidification, it gives benzene-1,2-dicarboxylic acid. Identify compound (A) and write the balanced equation when it undergoes Cannizzaro reaction.\n(b) Write the major organic product formed when benzaldehyde reacts with acetophenone in the presence of dilute $\\text{NaOH}$ at $293\\text{ K}$ (followed by heating). Name the reaction.\n(c) Arrange the following compounds in increasing order of the property indicated:\n(i) $\\text{C}_6\\text{H}_5\\text{COOH}$, $\\text{O}_2\\text{N}-\\text{CH}_2-\\text{COOH}$, $\\text{CF}_3-\\text{COOH}$, $\\text{HCOOH}$ (acid strength)\n(ii) $\\text{CH}_3\\text{OCH}_3$, $\\text{CH}_3\\text{CH}_2\\text{CH}_3$, $\\text{CH}_3\\text{CH}_2\\text{OH}$, $\\text{CH}_3\\text{CHO}$ (boiling point)",
+    "if_graph_or_diagram_required": {
+      "required": false,
+      "diagram_description_for_rendering": ""
+    },
+    "board_style_answer": {
+      "structured_answer": "Step 1: Part (a) — Identify (A):\n- 2,4-DNP (+) and Tollens' (+) prove (A) is an aldehyde.\n- Cannizzaro (+) proves (A) has zero $\\alpha$-hydrogens, so $-\\text{CHO}$ is attached directly to the benzene ring.\n- Vigorous oxidation to benzene-1,2-dicarboxylic acid (phthalic acid) proves two ortho-groups on the benzene ring. Matching formula $\\text{C}_8\\text{H}_8\\text{O}$ gives (A) = 2-methylbenzaldehyde ($o\\text{-CH}_3-\\text{C}_6\\text{H}_4-\\text{CHO}$).\n- Cannizzaro equation:\n$2\\,(o\\text{-CH}_3-\\text{C}_6\\text{H}_4-\\text{CHO}) + \\text{conc. NaOH} \\xrightarrow{\\Delta} o\\text{-CH}_3-\\text{C}_6\\text{H}_4-\\text{CH}_2\\text{OH} + o\\text{-CH}_3-\\text{C}_6\\text{H}_4-\\text{COONa}$\n(Products: (2-methylphenyl)methanol and sodium 2-methylbenzoate.)\nStep 2: Part (b) — Cross-Aldol condensation: Benzaldehyde (no $\\alpha$-$\\text{H}$) condenses with acetophenone (has $\\alpha$-$\\text{H}$) in dilute $\\text{NaOH}$ to lose water and form 1,3-diphenylprop-2-en-1-one (benzalacetophenone):\n$\\text{C}_6\\text{H}_5\\text{CHO} + \\text{CH}_3\\text{COC}_6\\text{H}_5 \\xrightarrow{\\text{dil. NaOH, }293\\text{ K}} \\text{C}_6\\text{H}_5-\\text{CH}=\\text{CH}-\\text{CO}-\\text{C}_6\\text{H}_5 + \\text{H}_2\\text{O}$\nStep 3: Part (c)(i) Increasing acid strength — Strong $-I$ groups ($-\\text{CF}_3 > -\\text{NO}_2$) boost acidity far above $\\text{HCOOH}$ ($\\text{p}K_a = 3.75$) and $\\text{C}_6\\text{H}_5\\text{COOH}$ ($\\text{p}K_a = 4.19$):\n$\\text{C}_6\\text{H}_5\\text{COOH} < \\text{HCOOH} < \\text{O}_2\\text{N}-\\text{CH}_2-\\text{COOH} < \\text{CF}_3-\\text{COOH}$\nStep 4: Part (c)(ii) Increasing boiling point — Intermolecular forces rise from van der Waals (alkane) to weak dipole (ether) to stronger dipole-dipole (aldehyde) to intermolecular H-bonding (alcohol):\n$\\text{CH}_3\\text{CH}_2\\text{CH}_3 < \\text{CH}_3\\text{OCH}_3 < \\text{CH}_3\\text{CHO} < \\text{CH}_3\\text{CH}_2\\text{OH}$",
+      "stepwise_marking_scheme_breakdown": "(a) 1 mark for identifying 2-methylbenzaldehyde + 1 mark for balanced Cannizzaro equation.\n(b) 0.5 mark for 1,3-diphenylprop-2-en-1-one + 0.5 mark for naming Cross-Aldol condensation.\n(c)(i) 1 mark for exact increasing acid strength order; (c)(ii) 1 mark for exact increasing boiling point order.",
+      "final_answer_boxed": "(a) 2-Methylbenzaldehyde; (b) 1,3-Diphenylprop-2-en-1-one (Cross-Aldol); (c)(i) $\\text{C}_6\\text{H}_5\\text{COOH} < \\text{HCOOH} < \\text{O}_2\\text{NCH}_2\\text{COOH} < \\text{CF}_3\\text{COOH}$; (c)(ii) $\\text{CH}_3\\text{CH}_2\\text{CH}_3 < \\text{CH}_3\\text{OCH}_3 < \\text{CH}_3\\text{CHO} < \\text{CH}_3\\text{CH}_2\\text{OH}$"
+    },
+    "examiner_intent_analysis": {
+      "concept_tested": "Ortho-alkylbenzaldehyde deduction, Cross-Aldol condensation, acidity ranking, and boiling point ranking",
+      "why_this_question_is_asked": "Combines 2026 Q18 and Q16 staples; also covers the NCERT Ex 8.10 pattern (where $\\text{C}_9\\text{H}_{10}\\text{O}$ gives 2-ethylbenzaldehyde).",
+      "common_student_mistake": "Putting $\\text{C}_6\\text{H}_5\\text{COOH}$ as stronger than $\\text{HCOOH}$ in (c)(i), or drawing a phenylacetaldehyde isomer in (a) which fails Cannizzaro because it has $\\alpha$-hydrogens.",
+      "trap_zone": "Formic acid ($\\text{HCOOH}$) is stronger than benzoic acid ($\\text{C}_6\\text{H}_5\\text{COOH}$), and remember that aromatic aldehydes give Tollens' test—never Fehling's test."
+    },
+    "quiz_mode": {
+      "visible_after_attempt": true
+    }
+  },
+  {
+    "question_id": "AKC-P-5M-29",
+    "year": "2025",
+    "question_type": "5M",
+    "marks": 5,
+    "tier": "L3",
+    "priority": "high",
+    "question_text": "(a) An alkene (A) with molecular formula $\\text{C}_5\\text{H}_{10}$ on ozonolysis ($\\text{O}_3$, then $\\text{Zn} / \\text{H}_2\\text{O}$) gives a mixture of two compounds (B) and (C). Compound (B) gives a positive Fehling's test and reacts with $\\text{I}_2$ and $\\text{NaOH}$ to form a yellow precipitate. Compound (C) does not give Fehling's test but forms iodoform. Identify (A), (B), and (C) and write the ozonolysis equation.\n(b) An organic compound (P) with molecular formula $\\text{C}_8\\text{H}_{16}\\text{O}_2$ was hydrolysed with dilute $\\text{H}_2\\text{SO}_4$ to give a carboxylic acid (Q) and an alcohol (R). Oxidation of (R) with chromic acid produced (Q). Alcohol (R) on dehydration with concentrated $\\text{H}_2\\text{SO}_4$ gives but-1-ene. Identify (P), (Q), and (R) and write the balanced equations for the hydrolysis of (P) and dehydration of (R).",
+    "if_graph_or_diagram_required": {
+      "required": false,
+      "diagram_description_for_rendering": ""
+    },
+    "board_style_answer": {
+      "structured_answer": "Step 1: Part (a) — Identify (B) and (C): Only ethanal ($\\text{CH}_3\\text{CHO}$) gives BOTH Fehling's test (aliphatic aldehyde) and iodoform test ($\\text{CH}_3\\text{CO}-$), so (B) = $\\text{CH}_3\\text{CHO}$ (ethanal, 2 carbons). Since (A) has 5 carbons, (C) has $5 - 2 = 3$ carbons, fails Fehling's (ketone), and passes iodoform: (C) = $\\text{CH}_3\\text{COCH}_3$ (propanone).\nStep 2: Part (a) — Reconstruct alkene (A) by joining the carbonyl carbons of (B) and (C) with a $\\text{C}=\\text{C}$ double bond: (A) = $(\\text{CH}_3)_2\\text{C}=\\text{CH}-\\text{CH}_3$ (2-methylbut-2-ene).\nOzonolysis equation:\n$(\\text{CH}_3)_2\\text{C}=\\text{CH}-\\text{CH}_3 \\xrightarrow{\\text{(i) O}_3, \\text{ (ii) Zn} / \\text{H}_2\\text{O}} \\text{CH}_3\\text{CHO} + \\text{CH}_3\\text{COCH}_3$\nStep 3: Part (b) — Find symmetric ester (P): Because oxidation of alcohol (R) produces the exact same carboxylic acid (Q), both (Q) and (R) must have the same carbon skeleton and half the carbons of $\\text{C}_8\\text{H}_{16}\\text{O}_2$ ($4$ carbons each). Since (R) dehydrates to straight-chain but-1-ene, (R) = $\\text{CH}_3\\text{CH}_2\\text{CH}_2\\text{CH}_2\\text{OH}$ (butan-1-ol), (Q) = $\\text{CH}_3\\text{CH}_2\\text{CH}_2\\text{COOH}$ (butanoic acid), and (P) = $\\text{CH}_3\\text{CH}_2\\text{CH}_2\\text{COOC}_4\\text{H}_9$ (butyl butanoate).\nStep 4: Part (b) — Balanced equations:\n- Hydrolysis of (P): $\\text{CH}_3\\text{CH}_2\\text{CH}_2\\text{COOC}_4\\text{H}_9 + \\text{H}_2\\text{O} \\xrightarrow{\\text{dil. H}_2\\text{SO}_4} \\text{CH}_3\\text{CH}_2\\text{CH}_2\\text{COOH} + \\text{CH}_3\\text{CH}_2\\text{CH}_2\\text{CH}_2\\text{OH}$\n- Dehydration of (R): $\\text{CH}_3\\text{CH}_2\\text{CH}_2\\text{CH}_2\\text{OH} \\allowbreak\\xrightarrow{\\text{conc. H}_2\\text{SO}_4, \\, 443\\text{ K}} \\text{CH}_3\\text{CH}_2\\text{CH}=\\text{CH}_2 + \\text{H}_2\\text{O}$",
+      "stepwise_marking_scheme_breakdown": "(a) 2 marks: 1.5 marks for identifying (A), (B), (C) + 0.5 mark for ozonolysis equation.\n(b) 3 marks: 1.5 marks for identifying (P), (Q), (R) + 1.5 marks for balanced hydrolysis and dehydration equations.",
+      "final_answer_boxed": "(a) A: 2-Methylbut-2-ene, B: Ethanal, C: Propanone; (b) P: Butyl butanoate, Q: Butanoic acid, R: Butan-1-ol"
+    },
+    "examiner_intent_analysis": {
+      "concept_tested": "Alkene ozonolysis retrosynthesis and symmetric ester hydrolysis-oxidation loop",
+      "why_this_question_is_asked": "Covers both 5M topper detective chains repeated directly in 2025 Q19, 2023 Q27/28, and NCERT Ex 8.11.",
+      "common_student_mistake": "Writing branched isobutyl butanoate in part (b) (forgetting that but-1-ene requires straight-chain butan-1-ol), or drawing pent-2-ene in part (a).",
+      "trap_zone": "Whenever an ester hydrolyses to acid Q and alcohol R such that oxidizing R gives Q, split the ester's carbon count strictly in half."
+    },
+    "quiz_mode": {
+      "visible_after_attempt": true
+    }
+  },
+  {
+    "question_id": "AKC-P-5M-30",
+    "year": "CBSE pattern",
+    "question_type": "5M",
+    "marks": 5,
+    "tier": "L3",
+    "priority": "medium",
+    "question_text": "(a) A vinyl group ($-\\text{CH}=\\text{CH}_2$) directly attached to a carboxylic acid group should decrease acidity due to resonance, yet it actually increases acidity. Explain why.\n(b) Carry out the following conversions:\n(i) Bromobenzene to Benzoic acid\n(ii) Benzaldehyde to 3-Phenylpropan-1-ol\n(c) An organic compound (A) with molecular formula $\\text{C}_5\\text{H}_8\\text{O}_2$ is reduced to n-pentane with hydrazine followed by heating with $\\text{KOH}$ in ethylene glycol. Compound (A) forms a dioxime with hydroxylamine and gives positive Tollens' and iodoform tests. Identify (A) and write its balanced equation with Tollens' reagent.",
+    "if_graph_or_diagram_required": {
+      "required": false,
+      "diagram_description_for_rendering": ""
+    },
+    "board_style_answer": {
+      "structured_answer": "Step 1: Part (a) — In propenoic acid ($\\text{CH}_2=\\text{CH}-\\text{COOH}$), the carboxyl carbon is bonded directly to an $sp^2$-hybridised vinyl carbon. Because an $sp^2$ carbon has higher $s$-character and greater electronegativity than an $sp^3$ alkyl carbon, its electron-withdrawing inductive pull outweighs resonance donation and stabilizes the carboxylate anion, increasing acidity.\nStep 2: Part (b)(i) Bromobenzene to Benzoic acid — Form Grignard reagent, react with dry ice ($\\text{CO}_2$), and acidify:\n$\\text{C}_6\\text{H}_5\\text{Br} + \\text{Mg} \\xrightarrow{\\text{dry ether}} \\text{C}_6\\text{H}_5\\text{MgBr} \\xrightarrow{\\text{(i) CO}_2, \\text{ (ii) H}_3\\text{O}^+} \\text{C}_6\\text{H}_5\\text{COOH}$\nStep 3: Part (b)(ii) Benzaldehyde to 3-Phenylpropan-1-ol — Run Cross-Aldol condensation with ethanal to extend by 2 carbons, then reduce both $\\text{C}=\\text{C}$ and $-\\text{CHO}$ using catalytic hydrogenation:\n$\\text{C}_6\\text{H}_5\\text{CHO} + \\text{CH}_3\\text{CHO} \\xrightarrow{\\text{dil. NaOH, }\\Delta} \\text{C}_6\\text{H}_5-\\text{CH}=\\text{CH}-\\text{CHO} \\xrightarrow{\\text{H}_2 / \\text{Ni (excess)}} \\text{C}_6\\text{H}_5-\\text{CH}_2-\\text{CH}_2-\\text{CH}_2\\text{OH}$\nStep 4: Part (c) — Find bifunctional compound (A) ($\\text{C}_5\\text{H}_8\\text{O}_2$):\n- Wolff-Kishner reduction to n-pentane proves an unbranched 5-carbon chain.\n- Dioxime with $\\text{NH}_2\\text{OH}$ proves two carbonyl groups.\n- Tollens' (+) proves an aldehyde ($-\\text{CHO}$) at $\\text{C}1$; iodoform (+) proves a methyl ketone ($\\text{CH}_3\\text{CO}-$) at $\\text{C}4$.\n- Thus (A) = $\\text{CH}_3-\\text{CO}-\\text{CH}_2-\\text{CH}_2-\\text{CHO}$ (4-oxopentanal).\nStep 5: Part (c) — Balanced Tollens' reaction (oxidises only $-\\text{CHO}$, leaves ketone intact):\n$\\text{CH}_3\\text{COCH}_2\\text{CH}_2\\text{CHO} + 2[\\text{Ag}(\\text{NH}_3)_2]^+ + 3\\text{OH}^- \\xrightarrow{\\Delta} \\text{CH}_3\\text{COCH}_2\\text{CH}_2\\text{COO}^- + 2\\text{Ag}\\downarrow + 4\\text{NH}_3 + 2\\text{H}_2\\text{O}$",
+      "stepwise_marking_scheme_breakdown": "(a) 1 mark for higher electronegativity of directly attached $sp^2$-hybridised vinyl carbon stabilizing carboxylate ion.\n(b)(i) 1 mark for Grignard + $\\text{CO}_2$ / $\\text{H}_3\\text{O}^+$ route; (b)(ii) 1 mark for Cross-Aldol to cinnamaldehyde + excess $\\text{H}_2/\\text{Ni}$ reduction.\n(c) 1 mark for identifying 4-oxopentanal + 1 mark for balanced Tollens' equation.",
+      "final_answer_boxed": "(a) Higher electronegativity of $sp^2$ vinyl carbon; (b)(i) $\\text{Mg/dry ether}$, $\\text{CO}_2/\\text{H}_3\\text{O}^+$; (b)(ii) $\\text{CH}_3\\text{CHO}$/dil. $\\text{NaOH}/\\Delta$ then $\\text{H}_2/\\text{Ni}$; (c) 4-Oxopentanal ($\\text{CH}_3\\text{COCH}_2\\text{CH}_2\\text{CHO}$)"
+    },
+    "examiner_intent_analysis": {
+      "concept_tested": "Hybridization acidity trap, multi-step carbon-chain synthesis, and bifunctional dicarbonyl deduction",
+      "why_this_question_is_asked": "Combines three high-discrimination topper items from 2025 Q17, 2025 Q23 (NCERT Ex 8.15), and 2023 Q31(a).",
+      "common_student_mistake": "Using $\\text{NaBH}_4$ in (b)(ii) (which reduces only $-\\text{CHO}$ and leaves $\\text{C}=\\text{C}$ as 3-phenylprop-2-en-1-ol), or oxidising the ketone in part (c).",
+      "trap_zone": "To reduce both the $\\text{C}=\\text{C}$ double bond and the $-\\text{CHO}$ group of cinnamaldehyde in one step, you must use catalytic $\\text{H}_2 / \\text{Ni}$."
+    },
+    "quiz_mode": {
+      "visible_after_attempt": true
+    }
+  }
+,
+
+
+
+
+{
+  "questions_batch_3": [
+    {
+      "question_id": "AKC-P-CS-31",
+      "year": "2023",
+      "question_type": "Case-Based",
+      "marks": 4,
+      "tier": "L2",
+      "priority": "high",
+      "question_text": "Read the passage below and answer the questions that follow:\n\nThe carbon-oxygen double bond ($>\\text{C}=\\text{O}$) in aldehydes and ketones is strongly polar because oxygen pulls bonding electrons much harder than carbon. As a result, they readily undergo nucleophilic addition reactions with $\\text{HCN}$, $\\text{NaHSO}_3$, alcohols, Grignard reagents, and ammonia derivatives ($\\text{H}_2\\text{N}-\\text{Z}$). Aldehydes are easily oxidised even by mild oxidising agents like Tollens' and Fehling's reagents, whereas ketones resist mild oxidation. In contrast, the carbonyl group inside a carboxylic acid ($-\\text{COOH}$) does not undergo the typical nucleophilic addition reactions of aldehydes and ketones.\n\n(a) Name the final product formed when an aldehyde reacts with excess monohydric alcohol in the presence of dry $\\text{HCl}$ gas, and state the role of dry $\\text{HCl}$ gas. (1 mark)\n(b) Why do carboxylic acids fail to give the characteristic nucleophilic addition reactions of aldehydes and ketones? (1 mark)\n(c) Attempt EITHER option (i) OR option (ii): (2 marks)\n(i) Arrange $\\text{CH}_3\\text{CHO}$, $(\\text{CH}_3)_3\\text{C}-\\text{CO}-\\text{CH}_3$, and $\\text{CH}_3-\\text{CO}-\\text{CH}_3$ in increasing order of reactivity towards $\\text{CH}_3\\text{MgBr}$, and write the product when benzaldehyde reacts with semicarbazide ($\\text{H}_2\\text{NCONHNH}_2$) in weak acid.\nOR\n(ii) There are two $-\\text{NH}_2$ groups in semicarbazide ($\\text{H}_2\\text{N}-\\text{CO}-\\text{NH}-\\text{NH}_2$), yet only one participates in forming a semicarbazone. Explain why, and state what happens when ethanal is treated with saturated aqueous $\\text{NaHSO}_3$ followed by dilute $\\text{HCl}$.",
+      "if_graph_or_diagram_required": {
+        "required": false,
+        "diagram_description_for_rendering": ""
+      },
+      "board_style_answer": {
+        "structured_answer": "Step 1: Part (a) — Reaction with excess alcohol gives a gem-dialkoxy compound called an acetal ($\\text{R}-\\text{CH}(\\text{OR}')_2$, passing through a hemiacetal intermediate). Role of dry $\\text{HCl}$ gas: it protonates the carbonyl oxygen ($>\\text{C}=\\text{O}^+\\text{H}$), which increases the positive charge (electrophilicity) on the carbonyl carbon so the weak alcohol nucleophile can attack easily.\nStep 2: Part (b) — In a carboxylic acid ($\\text{R}-\\text{C}(=\\text{O})-\\text{OH}$), a lone pair of electrons on the $-\\text{OH}$ oxygen shifts into the $>\\text{C}=\\text{O}$ bond by resonance ($\\text{R}-\\text{C}(\\text{O}^-)=\\text{O}^+\\text{H}$). This lowers the partial positive charge ($\\delta^+$) on the carboxyl carbon, making it much less attractive to nucleophiles than the carbonyl carbon of aldehydes or ketones.\nStep 3: Part (c) Option (i) —\n- Increasing reactivity towards $\\text{CH}_3\\text{MgBr}$ (less steric crowding and smaller $+I$ electron release mean faster attack):\n$(\\text{CH}_3)_3\\text{C}-\\text{CO}-\\text{CH}_3 < \\text{CH}_3-\\text{CO}-\\text{CH}_3 < \\text{CH}_3\\text{CHO}$\n- Benzaldehyde + semicarbazide loses $\\text{H}_2\\text{O}$ to form benzaldehyde semicarbazone:\n$\\text{C}_6\\text{H}_5\\text{CHO} + \\text{H}_2\\text{N}-\\text{NH}-\\text{CO}-\\text{NH}_2 \\xrightarrow{\\text{H}^+} \\text{C}_6\\text{H}_5-\\text{CH}=\\text{N}-\\text{NH}-\\text{CO}-\\text{NH}_2 + \\text{H}_2\\text{O}$\nStep 4: Part (c) Option (ii) —\n- In semicarbazide ($\\text{H}_2\\text{N}-\\text{CO}-\\text{NH}-\\text{NH}_2$), the $-\\text{NH}_2$ group attached directly to the $>\\text{C}=\\text{O}$ group pulls its lone pair into resonance with the carbonyl group, so it is no longer free to attack. Only the distant terminal $-\\text{NH}_2$ (attached to $-\\text{NH}-$) keeps its lone pair free to attack aldehydes and ketones.\n- With saturated aqueous $\\text{NaHSO}_3$, ethanal forms a white crystalline water-soluble bisulphite addition compound ($\\text{CH}_3\\text{CH}(\\text{OH})(\\text{SO}_3\\text{Na})$); adding dilute $\\text{HCl}$ regenerates pure ethanal (used for separating and purifying aldehydes).",
+        "stepwise_marking_scheme_breakdown": "(a) 0.5 mark for 'acetal' + 0.5 mark for dry $\\text{HCl}$ protonating carbonyl oxygen to increase electrophilicity.\n(b) 1 mark for resonance donation from $-\\text{OH}$ lone pair reducing electrophilic character of carboxyl carbon.\n(c) Option (i): 1 mark for exact reactivity order + 1 mark for benzaldehyde semicarbazone structure.\nOR Option (ii): 1 mark for resonance using up the amide $-\\text{NH}_2$ lone pair + 1 mark for crystalline bisulphite adduct formation and aldehyde regeneration with dilute $\\text{HCl}$.",
+        "final_answer_boxed": "(a) Acetal; dry $\\text{HCl}$ increases carbonyl electrophilicity; (b) $-\\text{OH}$ resonance lowers carboxyl carbon $\\delta^+$; (c)(i) $(\\text{CH}_3)_3\\text{CCOCH}_3 < \\text{CH}_3\\text{COCH}_3 < \\text{CH}_3\\text{CHO}$ and $\\text{C}_6\\text{H}_5\\text{CH}=\\text{NNHCONH}_2$; (c)(ii) Amide $-\\text{NH}_2$ is tied up in resonance; $\\text{NaHSO}_3$ adduct purifies ethanal"
+      },
+      "examiner_intent_analysis": {
+        "concept_tested": "Acetal formation, carboxyl resonance deactivation, nucleophilic reactivity, semicarbazide selectivity, and $\\text{NaHSO}_3$ purification",
+        "why_this_question_is_asked": "Built directly on the 2023 CBSE Case Study (56/2/1 Q31) while sealing NCERT Ex 8.18(ii) semicarbazide selectivity and Section 8.4.1(b) bisulphite purification.",
+        "common_student_mistake": "Attaching the wrong $-\\text{NH}_2$ end of semicarbazide ($\\text{C}_6\\text{H}_5\\text{CH}=\\text{N}-\\text{CO}-\\text{NH}-\\text{NH}_2$) or naming the product 'hemiacetal' when excess alcohol is clearly stated.",
+        "trap_zone": "1 mole alcohol gives hemiacetal; excess alcohol gives acetal. Always condense the terminal $-\\text{NH}_2$ of semicarbazide, never the $-\\text{CONH}_2$ nitrogen."
+      },
+      "quiz_mode": {
+        "visible_after_attempt": true
+      }
+    },
+    {
+      "question_id": "AKC-P-CS-32",
+      "year": "CBSE pattern",
+      "question_type": "Case-Based",
+      "marks": 4,
+      "tier": "L3",
+      "priority": "medium",
+      "question_text": "Read the experimental data table below and answer the questions that follow:\n\nA chemistry student measured the acid dissociation constants ($\\text{p}K_a$ in water at $298\\text{ K}$) of six organic compounds:\n- Trifluoroacetic acid ($\\text{CF}_3\\text{COOH}$): $\\text{p}K_a = 0.23$\n- 4-Nitrobenzoic acid ($p\\text{-O}_2\\text{N}-\\text{C}_6\\text{H}_4-\\text{COOH}$): $\\text{p}K_a = 3.41$\n- Benzoic acid ($\\text{C}_6\\text{H}_5\\text{COOH}$): $\\text{p}K_a = 4.19$\n- 4-Methoxybenzoic acid ($p\\text{-CH}_3\\text{O}-\\text{C}_6\\text{H}_4-\\text{COOH}$): $\\text{p}K_a = 4.46$\n- Ethanoic acid ($\\text{CH}_3\\text{COOH}$): $\\text{p}K_a = 4.76$\n- Phenol ($\\text{C}_6\\text{H}_5\\text{OH}$): $\\text{p}K_a = 10.0$\n\nThe student also observed that benzoic acid dissolves readily in aqueous $\\text{NaHCO}_3$ with brisk gas evolution, but gives no alkylation product when treated with $\\text{CH}_3\\text{Cl}$ and anhydrous $\\text{AlCl}_3$.\n\n(a) Using the data above, explain why 4-nitrobenzoic acid ($\\text{p}K_a = 3.41$) is a stronger acid than 4-methoxybenzoic acid ($\\text{p}K_a = 4.46$). (1 mark)\n(b) Write the chemical reason why benzoic acid is stronger ($\\text{p}K_a = 4.19$) than ethanoic acid ($\\text{p}K_a = 4.76$). (1 mark)\n(c) Attempt EITHER option (i) OR option (ii): (2 marks)\n(i) Arrange benzoic acid, 4-nitrobenzoic acid, 3,4-dinitrobenzoic acid, and 4-methoxybenzoic acid in increasing order of acidic strength, and explain why $\\text{CF}_3\\text{COOH}$ has the lowest $\\text{p}K_a$ ($0.23$) in the table.\nOR\n(ii) Name the preferred reagent for reducing $-\\text{COOH}$ to $-\\text{CH}_2\\text{OH}$ selectively in a molecule that also contains an ester or nitro group (give reason), and write the balanced equation for decarboxylation of sodium benzoate with soda-lime.",
+      "if_graph_or_diagram_required": {
+        "required": false,
+        "diagram_description_for_rendering": ""
+      },
+      "board_style_answer": {
+        "structured_answer": "Step 1: Part (a) — A lower $\\text{p}K_a$ means a stronger acid. In 4-nitrobenzoic acid, the $-\\text{NO}_2$ group is a strong electron-withdrawing group ($-I$ and $-R$ effects) that pulls negative charge away and stabilizes the benzoate ion, lowering $\\text{p}K_a$ to $3.41$. In 4-methoxybenzoic acid, the $-\\text{OCH}_3$ group is an electron-donating group ($+R$ effect) that pushes electrons toward the ring and destabilizes the benzoate ion, raising $\\text{p}K_a$ to $4.46$.\nStep 2: Part (b) — In benzoic acid, the $-\\text{COOH}$ carbon is attached directly to an $sp^2$-hybridised phenyl carbon, which is more electronegative than the $sp^3$-hybridised methyl carbon in ethanoic acid. Meanwhile, the $-\\text{CH}_3$ group in ethanoic acid releases electrons ($+I$ effect) and destabilizes the acetate ion. Hence benzoic acid is stronger than ethanoic acid.\nStep 3: Part (c) Option (i) —\n- Increasing acidic strength (more electron-withdrawing $-\\text{NO}_2$ groups make the acid stronger, while electron-donating $-\\text{OCH}_3$ makes it weaker):\n4-Methoxybenzoic acid $<$ Benzoic acid $<$ 4-Nitrobenzoic acid $<$ 3,4-Dinitrobenzoic acid\n- Reason for $\\text{CF}_3\\text{COOH}$: Three highly electronegative fluorine atoms exert a very powerful combined $-I$ electron-withdrawing pull, strongly dispersing the negative charge on $\\text{CF}_3\\text{COO}^-$ and making proton loss very easy ($\\text{p}K_a = 0.23$).\nStep 4: Part (c) Option (ii) —\n- Preferred selective reagent: Diborane ($\\text{B}_2\\text{H}_6$ in ether, followed by $\\text{H}_3\\text{O}^+$). Unlike $\\text{LiAlH}_4$, diborane reduces $-\\text{COOH}$ to $-\\text{CH}_2\\text{OH}$ without easily reducing ester, nitro, or halo groups (and $\\text{NaBH}_4$ cannot reduce $-\\text{COOH}$ at all).\n- Soda-lime decarboxylation of sodium benzoate ($\\text{NaOH} + \\text{CaO}$ in $3:1$ ratio, heated):\n$\\text{C}_6\\text{H}_5\\text{COONa} + \\text{NaOH} \\xrightarrow{\\text{CaO}, \\, \\Delta} \\text{C}_6\\text{H}_6 + \\text{Na}_2\\text{CO}_3$",
+        "stepwise_marking_scheme_breakdown": "(a) 0.5 mark for $-\\text{NO}_2$ EWG stabilizing benzoate + 0.5 mark for $-\\text{OCH}_3$ EDG destabilizing benzoate.\n(b) 1 mark for greater electronegativity of $sp^2$ phenyl carbon compared to $sp^3$ electron-releasing methyl carbon.\n(c) Option (i): 1 mark for exact increasing acid order + 1 mark for strong $-I$ stabilization by three $\\text{F}$ atoms in $\\text{CF}_3\\text{COO}^-$.\nOR Option (ii): 1 mark for diborane ($\\text{B}_2\\text{H}_6$) + selectivity reason; 1 mark for balanced soda-lime decarboxylation giving benzene and $\\text{Na}_2\\text{CO}_3$.",
+        "final_answer_boxed": "(a) $-\\text{NO}_2$ stabilizes benzoate while $-\\text{OCH}_3$ destabilizes it; (b) More electronegative $sp^2$ phenyl carbon; (c)(i) 4-Methoxybenzoic $<$ Benzoic $<$ 4-Nitrobenzoic $<$ 3,4-Dinitrobenzoic acid; (c)(ii) Diborane ($\\text{B}_2\\text{H}_6$) and $\\text{C}_6\\text{H}_6 + \\text{Na}_2\\text{CO}_3$"
+      },
+      "examiner_intent_analysis": {
+        "concept_tested": "Quantitative $\\text{p}K_a$ analysis of substituted acids, $sp^2$ acidity, diborane chemoselectivity, and soda-lime decarboxylation",
+        "why_this_question_is_asked": "Tests NCERT Section 8.9.1 $\\text{p}K_a$ table data, Ex 8.12(iii) 3,4-dinitrobenzoic ranking, and the hidden NCERT Section 8.9.3 diborane selectivity rule.",
+        "common_student_mistake": "Writing $\\text{LiAlH}_4$ or $\\text{NaBH}_4$ instead of diborane ($\\text{B}_2\\text{H}_6$) in (c)(ii), or misreading a smaller $\\text{p}K_a$ as a weaker acid.",
+        "trap_zone": "Three-way reagent split for $-\\text{COOH}$: $\\text{NaBH}_4$ does not reduce it; $\\text{LiAlH}_4$ reduces it AND esters/nitro; $\\text{B}_2\\text{H}_6$ reduces $-\\text{COOH}$ while sparing esters, nitro, and halo groups."
+      },
+      "quiz_mode": {
+        "visible_after_attempt": true
+      }
+    }
+  ],
+  "chapter_pattern_analysis": {
+    "most_repeated_concepts": [
+      "Distinguishing tests (Tollens', Fehling's, Iodoform, and aq. NaHCO3)",
+      "Core named reactions (Cannizzaro, Aldol/Cross-Aldol, Rosenmund, Etard, Clemmensen, Wolff-Kishner, HVZ, Soda-lime decarboxylation)",
+      "Nucleophilic addition reactivity order (HCHO > RCHO > ArCHO > R2CO > bulky ketones)",
+      "Carboxylic acid strength and pKa substituent rankings (-CF3, -NO2, -F, -Cl, -OCH3, distance decay of -I)",
+      "Organic structure deduction chains (C5H10O isomers, C8H8O acetophenone/2-methylbenzaldehyde, C5H10 ozonolysis, C8H16O2 ester hydrolysis)",
+      "Two-step NCERT organic conversions and Friedel-Crafts failure of benzoic acid"
+    ],
+    "high_probability_2026_focus": [
+      "Chemoselective reagents on bifunctional substrates (NaBH4 sparing ester, Tollens' sparing ketone, NaOI sparing C=C, B2H6 sparing ester/nitro)",
+      "Nitrile-Grignard detective chains (propiophenone vs acetophenone negative iodoform twist)",
+      "Ortho-alkylbenzaldehyde Cannizzaro + phthalic acid oxidation chains",
+      "Assertion-Reason wording traps (Fehling's redox direction, pKa inversion, meta-deactivation, HVZ alpha-H requirement)",
+      "Hybridization acidity twist (vinyl/phenyl sp2 carbon attached to -COOH) and phthalic acid to phthalimide"
+    ],
+    "numerical_weightage_trend": "None (purely organic structure, synthesis, mechanism, and reasoning chapter; occasional empirical formula deduction in C5H10O problems)",
+    "case_based_trend": "Appears regularly (4M passage on carbonyl polarity/nucleophilic addition or quantitative pKa acid-strength data)",
+    "assertion_reason_trend": "One to two 1M Assertion-Reason questions every year targeting Fehling's/Tollens', pKa trends, Friedel-Crafts failure, solubility, and HVZ"
+  }
+}
+
+
+]

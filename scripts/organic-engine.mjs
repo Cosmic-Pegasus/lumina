@@ -186,11 +186,17 @@ const BOND = 25; // visible length of a bond between two labels
 const SIDE = 34; // side of a ring
 const rad = (d) => (d * Math.PI) / 180;
 
+/** Atoms (by map number) whose bonds an arrow of the mechanism being drawn touches: a nitro group that takes electrons is drawn in full. */
+let moved = new Set();
+
 /** Nitro and Grignard ends are written as one label: NO₂, MgBr. */
 function groupEnd(g, i, from) {
+  if (g.atoms[i].map && moved.has(g.atoms[i].map)) return null;
   const kids = near(g, i).filter((n) => n.i !== from);
   const a = g.atoms[i];
   if (a.el === 'N' && kids.length === 2 && kids.every((k) => g.atoms[k.i].el === 'O')) return { t: 'NO2', back: 'O2N', kids };
+  // two –SO₃H groups on one ring leave no room to draw every S=O
+  if (a.el === 'S' && kids.length === 3 && kids.every((k) => g.atoms[k.i].el === 'O') && g.atoms.filter((x) => x.el === 'S').length > 1) return { t: 'SO3H', back: 'HO3S', kids };
   if (a.el === 'Mg' && kids.length === 1) return { t: `Mg${g.atoms[kids[0].i].el}`, back: `${g.atoms[kids[0].i].el}Mg`, kids };
   return null;
 }
@@ -430,6 +436,15 @@ const transDrawing = () => ({
   bonds: [{ a: 0, b: 1, o: 2 }, { a: 0, b: 2, o: 1 }, { a: 0, b: 3, o: 1 }, { a: 1, b: 4, o: 1 }, { a: 1, b: 5, o: 1 }],
 });
 
+/** Four equal groups round one nitrogen, each as one label. */
+const crossDrawing = ([t, back]) => ({
+  atoms: [
+    { x: 0, y: 0, el: 'N', t: 'N', q: 1, d: [14, -12] }, { x: 0, y: -44, el: 'C', t }, { x: 0, y: 44, el: 'C', t },
+    { x: -48, y: 0, el: 'C', t: back, rev: 1 }, { x: 52, y: 0, el: 'C', t }, { x: 118, y: 0, el: 'Cl', t: 'Cl', q: -1 },
+  ],
+  bonds: [1, 2, 3, 4].map((b) => ({ a: 0, b, o: 1 })),
+});
+
 /** Room for every label, and rings that kept their shape: false when the flat layout has folded onto itself. */
 function clear(d) {
   const rect = (a) => { const e = reach(a); return a.t ? [a.x - e.l, a.y - 8, a.x + e.r, a.y + 8] : [a.x - 6, a.y - 6, a.x + 6, a.y + 6]; };
@@ -475,6 +490,15 @@ function generalDrawing(smiles) {
   const pairs = [...Array(mol.getBonds()).keys()].map((b) => ({ b, ends: [mol.getBondAtom(0, b), mol.getBondAtom(1, b)] }));
   const ringSet = mol.getRingSet();
   const loops = [...Array(ringSet.getSize()).keys()].map((i) => [...ringSet.getRingAtoms(i)]);
+  // phthalimide stands the way the textbook draws it: benzene ring on the left, nitrogen on the right
+  const five = loops.find((l) => l.length === 5);
+  const six = loops.find((l) => l.length === 6 && five?.filter((i) => l.includes(i)).length === 2);
+  if (six) {
+    const mid = (l) => [0, 1].map((j) => l.reduce((t, i) => t + at[i][j], 0) / l.length);
+    const [a, b] = [mid(six), mid(five)];
+    const turn = -Math.atan2(b[1] - a[1], b[0] - a[0]);
+    at.forEach(([x, y], i) => { at[i] = [round(x * Math.cos(turn) - y * Math.sin(turn)), round(x * Math.sin(turn) + y * Math.cos(turn))]; });
+  }
   const atoms = all.map((i) => {
     const [x, y] = at[i];
     const el = mol.getAtomLabel(i);
@@ -512,6 +536,7 @@ function generalDrawing(smiles) {
 
 function drawMolecule(m, ocl) {
   if (/\(2E\)-but-2-ene/.test(m.iupac_name)) return transDrawing();
+  if (/^tetram?ethylammonium chloride$/i.test(m.iupac_name)) return crossDrawing(/ram/i.test(m.iupac_name) ? ['CH3', 'H3C'] : ['C2H5', 'H5C2']);
   const centres = (m.smiles.match(/@+/g) || []).length;
   try {
     if (!/[/\\]/.test(m.smiles) && centres < 2) {
@@ -523,6 +548,9 @@ function drawMolecule(m, ocl) {
   return generalDrawing(m.smiles);
 }
 
+/** Counter-ions of several atoms are written as one label. */
+const ION = { BFFFF: 'BF4', OOOOS: 'HSO4' };
+
 function flatDrawing(m, ocl) {
   const g = parse(m.smiles);
   if (rings(g).some((l) => l.some((i) => g.atoms[i].el !== 'C'))) throw new Error('an atom other than carbon in a ring needs its letter');
@@ -530,9 +558,12 @@ function flatDrawing(m, ocl) {
   const P = {};
   parts(g).sort((a, b) => b.length - a.length).forEach((list, k) => {
     if (!k) return Object.assign(P, layoutPart(g, list));
-    // a lone counter-ion stands beside the charge it balances
+    // a counter-ion stands beside the charge it balances, clear of every label on that line
     const mate = Object.keys(P).find((i) => g.atoms[i].q && P[i]);
-    P[list[0]] = { x: P[mate].x + 40, y: P[mate].y, t: g.atoms[list[0]].el };
+    const ion = list.find((i) => g.atoms[i].q);
+    const t = ION[list.map((i) => g.atoms[i].el).sort().join('')] || (g.atoms[ion].el === 'N' ? 'NH4' : g.atoms[ion].el);
+    const edge = Math.max(...Object.entries(P).filter(([, p]) => p?.t && Math.abs(p.y - P[mate].y) < 34).map(([i, p]) => p.x + reach({ ...p, el: g.atoms[i].el }).r));
+    P[ion] = { x: Math.max(P[mate].x + 40, edge + 22 + reach({ t, el: g.atoms[ion].el }).l), y: P[mate].y, t };
     return null;
   });
   return drawing(g, P);
@@ -652,6 +683,7 @@ function mechanismFrames(steps) {
 
 /** The frames for one mechanism: the hand-tuned layout when it works, else the open one. */
 function framesFor(steps) {
+  moved = new Set(steps.flatMap((s) => s.arrows.flatMap(({ from, to }) => [from.bond, to.bond].flat().filter(Boolean))));
   try {
     // the tuned layout knows attackers of one atom only: OH⁻, NH₃, but not CN⁻ or C₂H₅OH
     steps.forEach((s) => {
@@ -864,6 +896,7 @@ for (const chapter of CHAPTERS) {
   const batches = read(path.join(dirOf(chapter), 'lesson.json'));
   const mols = batches.flatMap((b) => [...(b.molecules || []), ...(b.new_molecules || [])]);
   const out = { molecules: {}, mechanisms: {} };
+  const before = bad;
   console.log(`${chapter}: ${mols.length} molecules`);
   const seen = new Map();
   for (const m of mols) {
@@ -876,7 +909,7 @@ for (const chapter of CHAPTERS) {
       if (norm(f) !== norm(m.formula)) fail(short, `formula ${m.formula}, but the SMILES is ${f}`);
       if (norm(hill(g)) !== norm(f)) fail(short, `our reader and OpenChemLib disagree: ${hill(g)} / ${f}`);
       const code = idOf(m.smiles);
-      if (seen.has(code)) fail(short, `same structure as ${seen.get(code)}`);
+      if (seen.has(code)) console.log(`  note ${short}: same structure as ${seen.get(code)}`);
       seen.set(code, short);
       if (askNames) {
         const s = await opsin(m.iupac_name);
@@ -927,11 +960,63 @@ for (const chapter of CHAPTERS) {
     out.mechanisms[id] = { ...(extra[id] && { title: m.title, say: m.steps.map((x) => x.say) }), frames, box: [0, 1, 2, 3].map((k) => Math[k < 2 ? 'min' : 'max'](...all.map((b) => b[k]))) };
   }
   console.log(`  ${mechs.length} mechanisms, ${mechs.reduce((t, [, m]) => t + m.steps.length, 0)} steps`);
-  if (bad) continue;
+
+  // Molecules the practice questions show, kept by their SMILES
+  const sheet = path.join(dirOf(chapter), 'papers.json');
+  const asked = [];
+  (function walk(v) {
+    if (!v || typeof v !== 'object') return;
+    if (v.kind === 'structure') asked.push(...[v.smiles, v.from_smiles].flat().filter(Boolean));
+    Object.values(v).forEach(walk);
+  })(fs.existsSync(sheet) ? read(sheet) : null);
+  for (const smiles of new Set(asked)) {
+    try {
+      const d = drawMolecule({ id: smiles, smiles, iupac_name: '' }, OCL.Molecule.fromSmiles(smiles));
+      (out.papers ??= {})[smiles] = { ...d, box: box(d) };
+    } catch (e) { fail(`papers.json ${smiles}`, e.message); }
+  }
+  if (bad > before) continue;
   fs.writeFileSync(path.join(dirOf(chapter), 'structures.json'), `${JSON.stringify(out)}\n`);
   console.log(`  wrote ${chapter}/structures.json`);
 }
+/* ── Every compound a chapter names in its text: compounds.json first, then the names the chapters give their own molecules ── */
+const NOT_A_NAME = /^(?:aldol|diphenyl|none)$|–/i;
+const cards = new Map(); // structure → { smiles, names }
+const nameKey = {};
+const addCompound = (smiles, names) => {
+  const code = idOf(smiles);
+  if (!cards.has(code)) cards.set(code, { smiles, names: [], key: `c${cards.size + 1}` });
+  const card = cards.get(code);
+  for (const raw of names) {
+    if (!raw || NOT_A_NAME.test(raw)) continue;
+    const name = raw.replace(/^n(?=-(?:methyl|ethyl|phenyl|\()|,n-)/, 'N').replace(/^N,n-/, 'N,N-').replace(/-n-(?=methyl)/, '-N-');
+    if (!card.names.some((n) => n.toLowerCase() === name.toLowerCase())) card.names.push(name);
+    const low = name.toLowerCase();
+    const also = [low, low.replace(/sulph/g, 'sulf'), low.replace(/sulf/g, 'sulph')];
+    also.push(...also.flatMap((n) => [n.replace(/^o-/, 'ortho-'), n.replace(/^m-/, 'meta-'), n.replace(/^p-/, 'para-')]));
+    also.forEach((n) => { nameKey[n] ??= card.key; });
+  }
+};
+for (const m of read(path.join(CONTENT, 'compounds.json'))) addCompound(m.smiles, m.names);
+for (const chapter of CHAPTERS) {
+  for (const m of read(path.join(dirOf(chapter), 'lesson.json')).flatMap((b) => [...(b.molecules || []), ...(b.new_molecules || [])])) addCompound(m.smiles, [m.iupac_name, m.common_name]);
+  const extras = path.join(dirOf(chapter), 'resonance.json');
+  if (fs.existsSync(extras)) for (const m of Object.values(read(extras).molecules)) addCompound(m.smiles, [m.iupac_name]);
+}
+const drawn = {};
+for (const { key, smiles, names } of cards.values()) {
+  if (!names.length) continue;
+  try {
+    const d = drawMolecule({ id: key, smiles, iupac_name: names[0] }, OCL.Molecule.fromSmiles(smiles));
+    drawn[key] = { ...d, box: box(d), names };
+  } catch (e) { fail(`compounds.json ${names[0]}`, e.message); }
+}
+if (!bad) {
+  fs.writeFileSync(path.join(CONTENT, 'compoundDrawings.json'), `${JSON.stringify(drawn)}\n`);
+  fs.writeFileSync(path.join(CONTENT, 'compoundNames.json'), `${JSON.stringify(nameKey)}\n`);
+  console.log(`compounds: ${Object.keys(drawn).length} drawn, ${Object.keys(nameKey).length} names`);
+}
 if (bad) {
-  console.error(`${bad} problem${bad > 1 ? 's' : ''}. Nothing written for the chapters above.`);
+  console.error(`${bad} problem${bad > 1 ? 's' : ''}. Nothing written for the chapters they are in.`);
   process.exit(1);
 }

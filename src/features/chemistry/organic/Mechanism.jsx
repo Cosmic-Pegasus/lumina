@@ -174,7 +174,7 @@ export function Resonance({ id }) {
   const cells = [...m.frames.map((f) => ({ d: f.before, arrows: f.arrows })), { d: m.frames[last].after }];
   return (
     <div className="ch-stack">
-      <StillRow cells={cells} box={m.box} sign />
+      <StillRow cells={cells} box={[m.box[0] - 7, m.box[1], m.box[2], m.box[3]]} sign />
       <Prose text={m.say[last]} />
     </div>
   );

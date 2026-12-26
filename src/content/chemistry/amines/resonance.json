@@ -1,0 +1,505 @@
+{
+  "note": "Resonance forms, drawn by scripts/organic-engine.mjs. A card shows one through its resonance_refs.",
+  "RES01": {
+    "title": "Where does the lone pair of aniline go?",
+    "steps": [
+      {
+        "reactant": "[NH2:7][C:1]1=[CH:2][CH:3]=[CH:4][CH:5]=[CH:6]1",
+        "arrows": [
+          {
+            "from": {
+              "lone_pair": 7
+            },
+            "to": {
+              "bond": [
+                7,
+                1
+              ]
+            }
+          },
+          {
+            "from": {
+              "bond": [
+                1,
+                2
+              ]
+            },
+            "to": {
+              "atom": 2
+            }
+          }
+        ],
+        "product": "[NH2+:7]=[C:1]1[CH-:2][CH:3]=[CH:4][CH:5]=[CH:6]1",
+        "say": "Nitrogen shares its lone pair with the ring. Nitrogen turns positive and an ortho carbon turns negative."
+      },
+      {
+        "reactant": "[NH2+:7]=[C:1]1[CH-:2][CH:3]=[CH:4][CH:5]=[CH:6]1",
+        "arrows": [
+          {
+            "from": {
+              "lone_pair": 2
+            },
+            "to": {
+              "bond": [
+                2,
+                3
+              ]
+            }
+          },
+          {
+            "from": {
+              "bond": [
+                3,
+                4
+              ]
+            },
+            "to": {
+              "atom": 4
+            }
+          }
+        ],
+        "product": "[NH2+:7]=[C:1]1[CH:2]=[CH:3][CH-:4][CH:5]=[CH:6]1",
+        "say": "The negative charge moves to the para carbon."
+      },
+      {
+        "reactant": "[NH2+:7]=[C:1]1[CH:2]=[CH:3][CH-:4][CH:5]=[CH:6]1",
+        "arrows": [
+          {
+            "from": {
+              "lone_pair": 4
+            },
+            "to": {
+              "bond": [
+                4,
+                5
+              ]
+            }
+          },
+          {
+            "from": {
+              "bond": [
+                5,
+                6
+              ]
+            },
+            "to": {
+              "atom": 6
+            }
+          }
+        ],
+        "product": "[NH2+:7]=[C:1]1[CH:2]=[CH:3][CH:4]=[CH:5][CH-:6]1",
+        "say": "It ends on the other ortho carbon. With the two ways of drawing the ring, aniline has five forms. The lone pair is busy, so it is slow to pick up H⁺, and the ring is rich at ortho and para."
+      }
+    ]
+  },
+  "RES02": {
+    "title": "What does the acetyl group do to the lone pair?",
+    "steps": [
+      {
+        "reactant": "[CH3:11][C:9](=[O:10])[NH:7][C:1]1=[CH:2][CH:3]=[CH:4][CH:5]=[CH:6]1",
+        "arrows": [
+          {
+            "from": {
+              "lone_pair": 7
+            },
+            "to": {
+              "bond": [
+                7,
+                9
+              ]
+            }
+          },
+          {
+            "from": {
+              "bond": [
+                9,
+                10
+              ]
+            },
+            "to": {
+              "atom": 10
+            }
+          }
+        ],
+        "product": "[CH3:11][C:9]([O-:10])=[NH+:7][C:1]1=[CH:2][CH:3]=[CH:4][CH:5]=[CH:6]1",
+        "say": "The C=O group now takes a share of nitrogen’s lone pair, so less of it reaches the ring. The ring calms down, and bromine or nitro goes on only once, mostly at para."
+      }
+    ]
+  },
+  "RES03": {
+    "title": "Why does a benzene ring steady the diazonium ion?",
+    "steps": [
+      {
+        "reactant": "[N:8]#[N+:7][C:1]1=[CH:2][CH:3]=[CH:4][CH:5]=[CH:6]1",
+        "arrows": [
+          {
+            "from": {
+              "bond": [
+                7,
+                8
+              ]
+            },
+            "to": {
+              "atom": 8
+            }
+          },
+          {
+            "from": {
+              "bond": [
+                1,
+                2
+              ]
+            },
+            "to": {
+              "bond": [
+                1,
+                7
+              ]
+            }
+          }
+        ],
+        "product": "[N-:8]=[N+:7]=[C:1]1[CH+:2][CH:3]=[CH:4][CH:5]=[CH:6]1",
+        "say": "The ring sends electrons to the nitrogens, and an ortho carbon takes the positive charge."
+      },
+      {
+        "reactant": "[N-:8]=[N+:7]=[C:1]1[CH+:2][CH:3]=[CH:4][CH:5]=[CH:6]1",
+        "arrows": [
+          {
+            "from": {
+              "bond": [
+                3,
+                4
+              ]
+            },
+            "to": {
+              "bond": [
+                2,
+                3
+              ]
+            }
+          }
+        ],
+        "product": "[N-:8]=[N+:7]=[C:1]1[CH:2]=[CH:3][CH+:4][CH:5]=[CH:6]1",
+        "say": "The charge moves to the para carbon."
+      },
+      {
+        "reactant": "[N-:8]=[N+:7]=[C:1]1[CH:2]=[CH:3][CH+:4][CH:5]=[CH:6]1",
+        "arrows": [
+          {
+            "from": {
+              "bond": [
+                5,
+                6
+              ]
+            },
+            "to": {
+              "bond": [
+                4,
+                5
+              ]
+            }
+          }
+        ],
+        "product": "[N-:8]=[N+:7]=[C:1]1[CH:2]=[CH:3][CH:4]=[CH:5][CH+:6]1",
+        "say": "It ends on the other ortho carbon. The ring shares the charge, so this ion lasts in ice-cold water. An alkyl group has no ring to share with, so its diazonium ion breaks up at once."
+      }
+    ]
+  },
+  "RES04": {
+    "title": "What happens once aniline takes H⁺?",
+    "steps": [
+      {
+        "reactant": "[NH3+:7][C:1]1=[CH:2][CH:3]=[CH:4][CH:5]=[CH:6]1",
+        "arrows": [
+          {
+            "from": {
+              "bond": [
+                1,
+                2
+              ]
+            },
+            "to": {
+              "bond": [
+                2,
+                3
+              ]
+            }
+          },
+          {
+            "from": {
+              "bond": [
+                3,
+                4
+              ]
+            },
+            "to": {
+              "bond": [
+                4,
+                5
+              ]
+            }
+          },
+          {
+            "from": {
+              "bond": [
+                5,
+                6
+              ]
+            },
+            "to": {
+              "bond": [
+                6,
+                1
+              ]
+            }
+          }
+        ],
+        "product": "[NH3+:7][C:1]1[CH:2]=[CH:3][CH:4]=[CH:5][CH:6]=1",
+        "say": "Nitrogen has used its lone pair to hold H⁺, so it has nothing left to share. Only the two ring forms remain, against five for aniline. Aniline loses stability by taking H⁺, so it is a weak base."
+      }
+    ]
+  },
+  "RES05": {
+    "title": "Why is p-nitroaniline such a weak base?",
+    "steps": [
+      {
+        "reactant": "[NH2:7][C:1]1=[CH:2][CH:3]=[C:4]([N+:8](=[O:9])[O-:10])[CH:5]=[CH:6]1",
+        "arrows": [
+          {
+            "from": {
+              "lone_pair": 7
+            },
+            "to": {
+              "bond": [
+                7,
+                1
+              ]
+            }
+          },
+          {
+            "from": {
+              "bond": [
+                1,
+                2
+              ]
+            },
+            "to": {
+              "atom": 2
+            }
+          }
+        ],
+        "product": "[NH2+:7]=[C:1]1[CH-:2][CH:3]=[C:4]([N+:8](=[O:9])[O-:10])[CH:5]=[CH:6]1",
+        "say": "Nitrogen shares its lone pair with the ring, as in aniline."
+      },
+      {
+        "reactant": "[NH2+:7]=[C:1]1[CH-:2][CH:3]=[C:4]([N+:8](=[O:9])[O-:10])[CH:5]=[CH:6]1",
+        "arrows": [
+          {
+            "from": {
+              "lone_pair": 2
+            },
+            "to": {
+              "bond": [
+                2,
+                3
+              ]
+            }
+          },
+          {
+            "from": {
+              "bond": [
+                3,
+                4
+              ]
+            },
+            "to": {
+              "atom": 4
+            }
+          }
+        ],
+        "product": "[NH2+:7]=[C:1]1[CH:2]=[CH:3][C-:4]([N+:8](=[O:9])[O-:10])[CH:5]=[CH:6]1",
+        "say": "The negative charge reaches the para carbon, where the nitro group sits."
+      },
+      {
+        "reactant": "[NH2+:7]=[C:1]1[CH:2]=[CH:3][C-:4]([N+:8](=[O:9])[O-:10])[CH:5]=[CH:6]1",
+        "arrows": [
+          {
+            "from": {
+              "lone_pair": 4
+            },
+            "to": {
+              "bond": [
+                4,
+                8
+              ]
+            }
+          },
+          {
+            "from": {
+              "bond": [
+                8,
+                9
+              ]
+            },
+            "to": {
+              "atom": 9
+            }
+          }
+        ],
+        "product": "[NH2+:7]=[C:1]1[CH:2]=[CH:3][C:4](=[N+:8]([O-:9])[O-:10])[CH:5]=[CH:6]1",
+        "say": "The nitro group pulls the charge onto its own oxygen. The lone pair is held even more tightly, so it hardly picks up H⁺."
+      }
+    ]
+  },
+  "molecules": {
+    "nitromethane": {
+      "smiles": "C[N+](=O)[O-]",
+      "iupac_name": "nitromethane"
+    },
+    "menc": {
+      "smiles": "C[N+]#[C-]",
+      "iupac_name": "methyl isocyanide"
+    },
+    "kphth": {
+      "smiles": "[K+].O=C1[N-]C(=O)c2ccccc12",
+      "iupac_name": "potassium phthalimide"
+    },
+    "etphth": {
+      "smiles": "CCN1C(=O)c2ccccc2C1=O",
+      "iupac_name": "N-ethylphthalimide"
+    },
+    "tetrame": {
+      "smiles": "C[N+](C)(C)C.[Cl-]",
+      "iupac_name": "tetramethylammonium chloride"
+    },
+    "brnitro": {
+      "smiles": "Cc1ccc([N+](=O)[O-])cc1Br",
+      "iupac_name": "2-bromo-4-nitrotoluene"
+    },
+    "bramine": {
+      "smiles": "Cc1ccc(N)cc1Br",
+      "iupac_name": "3-bromo-4-methylaniline"
+    },
+    "brdiazo": {
+      "smiles": "N#[N+]c1ccc(C)c(Br)c1",
+      "iupac_name": "3-bromo-4-methylbenzenediazonium ion"
+    },
+    "brtol": {
+      "smiles": "Cc1ccccc1Br",
+      "iupac_name": "2-bromotoluene"
+    },
+    "etbr": {
+      "smiles": "CCBr",
+      "iupac_name": "bromoethane"
+    },
+    "nme2so2": {
+      "smiles": "CN(C)S(=O)(=O)c1ccccc1",
+      "iupac_name": "N,N-dimethylbenzenesulphonamide"
+    }
+  },
+  "FILM01": {
+    "title": "Watch the carbon chain jump to nitrogen",
+    "steps": [
+      {
+        "reactant": "[N-:4]([Br:8])[C:2](=[O:3])[CH3:1]",
+        "arrows": [
+          {
+            "from": {
+              "lone_pair": 4
+            },
+            "to": {
+              "bond": [
+                4,
+                2
+              ]
+            }
+          },
+          {
+            "from": {
+              "bond": [
+                2,
+                1
+              ]
+            },
+            "to": {
+              "bond": [
+                1,
+                4
+              ]
+            }
+          },
+          {
+            "from": {
+              "bond": [
+                4,
+                8
+              ]
+            },
+            "to": {
+              "atom": 8
+            }
+          }
+        ],
+        "product": "[N:4](=[C:2]=[O:3])[CH3:1].[Br-:8]",
+        "say": "Bromine has replaced one H on nitrogen and the base has taken the other, so nitrogen is negative. Now bromide leaves, and the CH₃ group jumps from carbon to nitrogen. Water and NaOH then take the C=O away as carbonate. That is why the amine has one carbon less."
+      }
+    ]
+  },
+  "FILM02": {
+    "title": "Watch ammonia attack",
+    "steps": [
+      {
+        "reactant": "[H:5][NH2:1].[CH3:4][CH2:2][Cl:3]",
+        "arrows": [
+          {
+            "from": {
+              "lone_pair": 1
+            },
+            "to": {
+              "atom": 2
+            }
+          },
+          {
+            "from": {
+              "bond": [
+                2,
+                3
+              ]
+            },
+            "to": {
+              "atom": 3
+            }
+          }
+        ],
+        "product": "[CH3:4][CH2:2][NH2+:1][H:5].[Cl-:3]",
+        "say": "Ammonia pushes its lone pair at the carbon, and chlorine leaves."
+      },
+      {
+        "reactant": "[CH3:4][CH2:2][NH2+:1][H:5].[NH3:6]",
+        "arrows": [
+          {
+            "from": {
+              "lone_pair": 6
+            },
+            "to": {
+              "atom": 5
+            }
+          },
+          {
+            "from": {
+              "bond": [
+                5,
+                1
+              ]
+            },
+            "to": {
+              "atom": 1
+            }
+          }
+        ],
+        "product": "[CH3:4][CH2:2][NH2:1].[H:5][NH3+:6]",
+        "say": "Another ammonia takes away one H⁺. The amine that is left still has a lone pair, so it can attack again. That is why you get a mixture unless ammonia is in large excess."
+      }
+    ]
+  }
+}

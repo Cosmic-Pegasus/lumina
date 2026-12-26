@@ -15,7 +15,7 @@ const COUNT = '(?:[1-9]\\d?)?';
 const GROUPED = `(?:${EL}${COUNT}|\\((?:${EL}${COUNT})+\\)${COUNT})`;
 const FORMULA = new RegExp(`(?<![A-Za-z\\\\_^{\\d.])(\\[)?((?:${GROUPED})+)(\\])?(\\^?\\d?[+-](?=$|[\\s,.;:)/\\]]))?(?![A-Za-z\\d])`, 'g');
 
-const KEEP_CAPS = /^(?:NCERT|CBSE|PYQ|PYQS|IUPAC|LMCT|SQP|MCQ|KOH|KCN|KNO|EDTA|PVC|III|VII|VIII|LHS|RHS|DDT|ROOR|ONO|COCH)$/;
+const KEEP_CAPS = /^(?:NCERT|CBSE|PYQ|PYQS|IUPAC|LMCT|SQP|MCQ|KOH|KCN|KNO|EDTA|PVC|III|VII|VIII|LHS|RHS|DDT|ROOR|ONO|COCH|HVZ|DNP|VBT|CFT|CFSE|PCC|DIBAL|EAS|RDS|SHE|EMF|TEMPO|MABXL|(?!ION$|NON$)[RXHCNOKIF]{3,})$/;
 const BOLD = (s) => `\uE000${s}\uE001`;
 
 function tidyPlain(text) {
@@ -76,7 +76,7 @@ export function tidyInorganic(raw) {
 }
 
 const MATHS_KEY = /(?:formula|equation|answer|result|step)_latex$|^(?:sym|given_extracted)$/;
-const SKIP_KEY = /^(?:id|visual_refs?|step_visual_ref|linked_\w+|style|marker_type|render_mode|plot_type|pyq_freq|priority|math_js_expr|domain|chapter_id|schema_version)$/;
+const SKIP_KEY = /^(?:id|question_id|diagram_id|visual_refs?|step_visual_ref|linked_\w+|style|marker_type|render_mode|plot_type|pyq_freq|priority|math_js_expr|domain|chapter_id|schema_version)$/;
 
 /** Every string a student will read, tidied once, when the chapter opens. */
 export function tidyDeep(value, key = '') {

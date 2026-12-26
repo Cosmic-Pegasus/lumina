@@ -267,7 +267,7 @@
         "title": "High-Yield NCERT E°, Atomisation Enthalpy and Ionisation Anomaly Table",
         "visual_ref": "CHEM12-CH04-VS02",
         "how_to_read_in_5_sec": "A more negative $E^\\circ$ means the metal loves losing electrons (easy to oxidise). A positive $E^\\circ$ means the higher ion loves grabbing electrons back (strong oxidising agent).",
-        "columns": ["Metal", "Δ_a H° (kJ mol⁻¹)", "E°(M²⁺/M) (V)", "E°(M³⁺/M²⁺) (V)", "Simple Board Anomaly Reason"],
+        "columns": ["Metal", "Δ_a H° (kJ mol⁻¹)", "E°(M²⁺/M) (V)", "E°(M³⁺/M²⁺) (V)", "Why it is unusual"],
         "rows": [
           ["V", "515", "-1.18", "-0.26", "Highest 3d Δ_a H°; V²⁺ stabilised by half-filled t₂g³ level"],
           ["Cr", "397", "-0.90", "-0.41", "High IE₂ (1592) breaks 3d⁵; Cr²⁺ reduces easily to Cr³⁺ (t₂g³)"],
@@ -1040,7 +1040,7 @@
         "plot_type": "multi_series_line",
         "x_axis": {
           "symbol": "Series Position",
-          "label_text": "Transition Metal Group Position (Group 4 to Group 11)",
+          "label_text": "Metals from group 4 to group 11",
           "unit": "element",
           "min": 1,
           "max": 8,
@@ -1048,7 +1048,7 @@
         },
         "y_axis": {
           "symbol": "M.p.",
-          "label_text": "Melting Point",
+          "label_text": "Melting point",
           "unit": "10³ K",
           "min": 1.0,
           "max": 4.0,
@@ -1056,7 +1056,7 @@
         },
         "curves": [
           {
-            "label": "3d Series (Ti to Cu)",
+            "label": "3d series (Ti to Cu)",
             "math_js_expr": "piecewise_linear(x)",
             "equation_latex": "\\text{M.p.}_{3d} \\propto \\text{unpaired } 3d + 4s\\text{ bonding } e^-",
             "domain": [1, 8],
@@ -1064,7 +1064,7 @@
             "sample_points": [[1, 1.94], [2, 2.02], [3, 2.18], [4, 1.52], [5, 1.81], [6, 1.77], [7, 1.73], [8, 1.36]]
           },
           {
-            "label": "4d Series (Zr to Ag)",
+            "label": "4d series (Zr to Ag)",
             "math_js_expr": "piecewise_linear(x)",
             "equation_latex": "\\text{M.p.}_{4d} > \\text{M.p.}_{3d}\\;(\\text{stronger } M\\text{–}M\\text{ bonds})",
             "domain": [1, 8],
@@ -1072,7 +1072,7 @@
             "sample_points": [[1, 2.13], [2, 2.75], [3, 2.89], [4, 2.55], [5, 2.71], [6, 2.24], [7, 1.83], [8, 1.23]]
           },
           {
-            "label": "5d Series (Hf to Au)",
+            "label": "5d series (Hf to Au)",
             "math_js_expr": "piecewise_linear(x)",
             "equation_latex": "\\text{M.p.}_{5d} > \\text{M.p.}_{4d} > \\text{M.p.}_{3d}\\;(\\text{W highest})",
             "domain": [1, 8],
@@ -1108,7 +1108,7 @@
         "plot_type": "multi_series_line",
         "x_axis": {
           "symbol": "Element",
-          "label_text": "3d Series Elements (with 4d and 5d Equivalents)",
+          "label_text": "3d metals, with the 4d and 5d ones below them",
           "unit": "element",
           "min": 1,
           "max": 10,
@@ -1116,7 +1116,7 @@
         },
         "y_axis": {
           "symbol": "Δ_a H°",
-          "label_text": "Enthalpy of Atomisation",
+          "label_text": "Enthalpy of atomisation",
           "unit": "kJ mol⁻¹",
           "min": 0,
           "max": 900,
@@ -1124,7 +1124,7 @@
         },
         "curves": [
           {
-            "label": "Series 1 (3d: Sc to Zn)",
+            "label": "3d series (Sc to Zn)",
             "math_js_expr": "piecewise_linear(x)",
             "equation_latex": "\\Delta_a H^\\circ_{3d}: \\text{Peak at V } (515),\\; \\text{Dip at Mn } (281),\\; \\text{Lowest at Zn } (126)",
             "domain": [1, 10],
@@ -1132,7 +1132,7 @@
             "sample_points": [[1, 326], [2, 473], [3, 515], [4, 397], [5, 281], [6, 416], [7, 425], [8, 430], [9, 339], [10, 126]]
           },
           {
-            "label": "Series 2 (4d: Y to Cd)",
+            "label": "4d series (Y to Cd)",
             "math_js_expr": "piecewise_linear(x)",
             "equation_latex": "\\Delta_a H^\\circ_{4d} > \\Delta_a H^\\circ_{3d}",
             "domain": [1, 10],
@@ -1140,7 +1140,7 @@
             "sample_points": [[1, 425], [2, 609], [3, 722], [4, 658], [5, 577], [6, 635], [7, 556], [8, 377], [9, 285], [10, 112]]
           },
           {
-            "label": "Series 3 (5d: La to Hg)",
+            "label": "5d series (La to Hg)",
             "math_js_expr": "piecewise_linear(x)",
             "equation_latex": "\\Delta_a H^\\circ_{5d} > \\Delta_a H^\\circ_{4d} > \\Delta_a H^\\circ_{3d}",
             "domain": [1, 10],
@@ -1176,7 +1176,7 @@
         "plot_type": "multi_series_line",
         "x_axis": {
           "symbol": "Element",
-          "label_text": "Transition Series Elements (Group 3 to Group 12)",
+          "label_text": "Metals from group 3 to group 12",
           "unit": "element",
           "min": 1,
           "max": 10,
@@ -1184,7 +1184,7 @@
         },
         "y_axis": {
           "symbol": "r",
-          "label_text": "Metallic Radius",
+          "label_text": "Metallic radius",
           "unit": "pm",
           "min": 120,
           "max": 190,
@@ -1192,7 +1192,7 @@
         },
         "curves": [
           {
-            "label": "3d Series (Sc to Zn)",
+            "label": "3d series (Sc to Zn)",
             "math_js_expr": "piecewise_linear(x)",
             "equation_latex": "r_{3d}: \\text{drops Sc}\\,(164) \\rightarrow \\text{Co/Ni}\\,(125),\\; \\text{rises at Cu/Zn}\\,(137)",
             "domain": [1, 10],
@@ -1200,7 +1200,7 @@
             "sample_points": [[1, 164], [2, 147], [3, 135], [4, 129], [5, 130], [6, 126], [7, 125], [8, 125], [9, 128], [10, 137]]
           },
           {
-            "label": "4d Series (Y to Cd)",
+            "label": "4d series (Y to Cd)",
             "math_js_expr": "piecewise_linear(x)",
             "equation_latex": "r_{4d}\\;(\\text{Zr} = 160\\,\\text{pm})",
             "domain": [1, 10],
@@ -1208,7 +1208,7 @@
             "sample_points": [[1, 180], [2, 160], [3, 146], [4, 139], [5, 136], [6, 134], [7, 134], [8, 137], [9, 144], [10, 151]]
           },
           {
-            "label": "5d Series (La to Hg)",
+            "label": "5d series (La to Hg)",
             "math_js_expr": "piecewise_linear(x)",
             "equation_latex": "r_{5d} \\approx r_{4d}\\;(\\text{Hf} = 159\\,\\text{pm due to lanthanoid contraction})",
             "domain": [1, 10],
@@ -1243,7 +1243,7 @@
         "plot_type": "discrete_trend_line",
         "x_axis": {
           "symbol": "Metal",
-          "label_text": "First Row Transition Metals (Ti to Zn)",
+          "label_text": "3d metals, Ti to Zn",
           "unit": "element",
           "min": 1,
           "max": 9,
@@ -1251,7 +1251,7 @@
         },
         "y_axis": {
           "symbol": "E°",
-          "label_text": "Standard Electrode Potential E°(M²⁺/M)",
+          "label_text": "Standard electrode potential E°(M²⁺/M)",
           "unit": "V",
           "min": -2.0,
           "max": 0.5,
@@ -1295,7 +1295,7 @@
         "plot_type": "discrete_trend_line",
         "x_axis": {
           "symbol": "Z",
-          "label_text": "Atomic Number (La to Lu)",
+          "label_text": "Atomic number, La to Lu",
           "unit": "unitless",
           "min": 57,
           "max": 71,
@@ -1303,7 +1303,7 @@
         },
         "y_axis": {
           "symbol": "r(Ln³⁺)",
-          "label_text": "Ionic Radius",
+          "label_text": "Ionic radius",
           "unit": "pm",
           "min": 80,
           "max": 112,
@@ -1311,7 +1311,7 @@
         },
         "curves": [
           {
-            "label": "Trivalent Lanthanoid Ions (Ln³⁺)",
+            "label": "Lanthanoid ions, Ln³⁺",
             "math_js_expr": "piecewise_linear(x)",
             "equation_latex": "r(\\text{Ln}^{3+}): \\text{La}^{3+}\\,(106\\,\\text{pm}) \\xrightarrow{\\text{smooth drop}} \\text{Lu}^{3+}\\,(85\\,\\text{pm})",
             "domain": [57, 71],

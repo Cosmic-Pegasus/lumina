@@ -397,12 +397,6 @@ button.pe-node:hover { transform: scale(1.12); }
 /* ── The answer sheet and practice ────────────────────────────────────── */
 .pe .mx-sheet li + li { border-top: 1px solid var(--rule); }
 
-.pe-written { display: grid; gap: 8px; font-size: 16.5px; line-height: 1.7; }
-.pe-written > div.has-mark { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 0 8px; }
-.pe-written > div.is-deep { margin-left: 30px; }
-.pe-written p { margin: 0; }
-.pe-written i { color: var(--accent); font: 700 15.5px/1.42 var(--font-display); }
-.pe-written i:empty { width: 7px; height: 7px; margin: 0.68em 0 0 4px; border-radius: 50%; background: var(--accent); }
 
 /* ── Rooms round the lesson ───────────────────────────────────────────── */
 
@@ -539,7 +533,6 @@ button.pe-node:hover { transform: scale(1.12); }
   .pe-bin strong { font-size: 16.5px; }
   .pe-bin > span { padding: 6px 8px; font-size: 14px; }
   .pe-sort-card { padding: 13px 18px; font-size: 17.5px; }
-  .pe-written > div.is-deep { margin-left: 16px; }
 
 }
 

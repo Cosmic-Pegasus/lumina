@@ -248,9 +248,13 @@ Length is set by one of these:
 | `polygon`, `polyline` | `points, style, fill` | any straight-sided shape |
 | `axes` | `origin, x_length, y_length, x_label, y_label` | coordinate axes |
 | `rect` | `region` | a panel frame |
+| `resistor`, `bulb`, `capacitor`, `key`, `rheostat` | `from, to, at, label, label_dir` | a circuit part in the middle of a wire from → to. `at` slides it along (0 to 1). A key is closed unless `"closed": false` |
+| `cell` | the same, plus `plus: "from"` or `"to"` | the long plate and the + go at the end named by `plus` |
+| `meter` | the same, plus `letter: "G"`, `"A"` or `"V"` | a circle with its letter |
+| `current` | `from, to, at, label` | an arrowhead sitting on a wire |
 | `text` | `at, text, font, size, anchor, role` | a short note. `font` is `"ui"` or `"math"` |
 
-**When this list is not enough.** There is no ready-made resistor, cell, lens, mirror, magnet, coil or diode yet, and the only fields the engine computes are electric. For a simple shape, build it from `segment`, `polyline`, `curve` and `ellipse`. For anything harder (a full circuit, a ray diagram, a solenoid field), do not fake it. Say "needs a new element type", name the shape, and describe what it must do. It can then be added to the engine once and reused.
+**When this list is not enough.** There is no ready-made lens, mirror, magnet, coil or diode yet, and the only fields the engine computes are electric. For a simple shape, build it from `segment`, `polyline`, `curve` and `ellipse`. Join circuit parts with `polyline` in the style `wire`. If later steps add a row underneath or a second panel, put `"grow": true` at the top of the file, so the set-up is not shown with a blank space. For anything harder (a ray diagram, a solenoid field), do not fake it. Say "needs a new element type", name the shape, and describe what it must do. It can then be added to the engine once and reused.
 
 ### B7. Labels
 

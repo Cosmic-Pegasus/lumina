@@ -1,286 +1,296 @@
-import React, { useState, useEffect, useMemo, useRef, useCallback } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { BookOpen } from 'lucide-react';
+import { summaryPath } from '../../../data/catalogue';
 import { recordLastActivity } from '../../../utils/resumeActivity';
-import { PRACTICE_TIER_PROFILES, normalizeEnglishPractice, buildPracticePath } from './normalizeEnglishPractice';
-import { stripLevelPrefix, formatMinutes, pickCheer } from '../../lesson/path';
-import useSiteTheme from '../../../components/useSiteTheme';
-import Lesson, { Bar, go, wayOn } from '../../guided/Lesson';
+import { formatMinutes, pickCheer } from '../../lesson/path';
+import { useWide } from '../../guided/Cards';
+import Lesson, { Bar, go } from '../../guided/Lesson';
 import Levels from '../../guided/Levels';
 import { openPart, slide, Step } from '../../guided/Step';
-import { Briefing, ExtractQuestions, isSubDone, LongAnswer, QuickCheck } from './Tasks';
+import { Choices, Why } from '../../guided/Answers';
+import { Scribble } from '../../notes/Written';
+import BoardLine from './BoardLine';
+import { Again, Numerals, Passage, Question, isOpen, linesFor, resultOf } from './Extract';
+import LevelEnd from './LevelEnd';
+import { About } from './Pieces';
+import Written, { Pair } from './Written';
+import { byYear, minutesFor, normalizeEnglishPractice } from './normalizeEnglishPractice';
+import { resultsOf } from './results';
+import './practice.css';
 
-const TIER_ORDER = ['weak', 'moderate', 'topper'];
-const TIER_COPY = {
-  weak: { name: 'Foundation', promise: 'Quick checks, one extract with hints, and short 2-mark answers.' },
-  moderate: { name: 'Board-ready', promise: 'Real board extracts, past-paper 2-mark questions and a 5-mark answer.' },
-  topper: { name: 'Topper', promise: 'Tricky inference extracts, trap questions and cross-chapter 5-markers.' },
+const NOUN = {
+  mcq: (n) => `${n} quick checks`, ncert: (n) => `${n} NCERT questions`, short: (n) => `${n} short answers`,
+  extract: (n) => (n > 1 ? `${n} extracts` : 'an extract'), long: (n) => (n > 1 ? `${n} long answers` : 'a long answer'),
+};
+const LIST = new Intl.ListFormat('en', { type: 'conjunction' });
+const TELL = { weak: 'With the points to write shown first.', moderate: 'The way the board asks them.', topper: 'Harder reading, and two chapters in one answer.' };
+/** "5 quick checks, 9 NCERT questions and an extract. With the points…" */
+const promise = (level) => {
+  const what = LIST.format(level.stages.map((s) => NOUN[s.id.split('-')[1]](s.tasks.length)));
+  const tell = level.id === 'topper' && !level.tasks.some((t) => t.paired) ? 'Harder reading and fuller answers.' : TELL[level.id];
+  return `${what[0].toUpperCase()}${what.slice(1)}. ${tell}`;
 };
 
-const STAGE = {
-  'l1-mcq': 'Quick checks', 'l1-extract': 'An extract, with hints', 'l1-short': 'Short answers',
-  'l2-briefing': 'Level 2', 'l2-extract': 'Board extracts', 'l2-short': 'Board short answers', 'l2-long': 'Long answers',
-  'l3-briefing': 'Level 3', 'l3-extract': 'A harder extract', 'l3-short': 'Harder short answers', 'l3-long': 'Harder long answers',
-};
+const LONG = (ask) => (ask.length > 260 ? 'is-longest' : ask.length > 120 ? 'is-longer' : '');
 
-function taskMinutes(task) {
-  if (!task) return 0;
-  if (task.type === 'mcq' || task.type === 'briefing') return 1;
-  if (task.type === 'extract') return Math.max(3, task.item?.sub_questions?.length || 4);
-  if (task.type === 'subjective') return task.marks === 5 ? 9 : 4;
-  return 2;
-}
-
-function taskCopy(task) {
-  if (task.type === 'mcq') return { name: 'Quick check', note: 'Pick one. You will see why straight away.' };
-  if (task.type === 'extract') return { name: 'Read, then answer', note: null };
-  if (task.type === 'subjective') return { name: task.marks === 5 ? 'Long answer, 5 marks' : 'Short answer, 2 marks', note: task.marks === 5 ? 'Plan three clear points, then compare with the model.' : 'Try it first, then compare with the model.' };
-  return { name: `New in level ${task.levelNum}`, note: 'What this level adds.' };
-}
-
-/** The path for a level, with every task named the way the student sees it. */
-function pathFor(data, tier) {
-  const path = buildPracticePath(data, tier);
-  const seen = {};
-  const tasks = path.tasks.map((t) => {
-    const { name, note } = taskCopy(t);
-    seen[t.stageId] = (seen[t.stageId] || 0) + 1;
-    const many = path.tasks.filter((x) => x.stageId === t.stageId).length > 1;
-    return { ...t, friendlyTitle: name, note, listName: many ? `${name.split(',')[0]} ${seen[t.stageId]}` : name };
-  });
-  const stages = path.stages.map((s) => ({ ...s, label: STAGE[s.id] || s.label, tasks: tasks.filter((t) => t.stageId === s.id) }));
-  return { ...path, tasks, stages };
-}
-
-function loadSavedPractice(storageKey) {
+function read(key) {
   try {
-    const raw = localStorage.getItem(storageKey);
-    return raw ? JSON.parse(raw) : {};
+    return JSON.parse(localStorage.getItem(key)) || {};
   } catch {
-    return {};
+    return {}; // storage blocked, or something else was saved there
   }
 }
 
+/** Letters choose an answer and Enter goes on, so a whole set can be done without the mouse. */
+function useKeys(on) {
+  useEffect(() => {
+    if (!on) return undefined;
+    const key = (e) => {
+      if (e.ctrlKey || e.metaKey || e.altKey || e.repeat || e.target.closest?.('textarea, input, select, [role="tablist"]')) return;
+      const at = 'abcd'.indexOf(e.key.toLowerCase()) >= 0 ? 'abcd'.indexOf(e.key.toLowerCase()) : '1234'.indexOf(e.key);
+      if (at >= 0) document.querySelectorAll('.gd-stage :is(.gd-choices, .pr-picks):not(.is-marked) button')[at]?.click();
+      else if (e.key === 'Enter' && !e.target.closest?.('a, button:not([aria-disabled="true"])')) {
+        e.preventDefault();
+        document.querySelector('.gd-go')?.click();
+      }
+    };
+    window.addEventListener('keydown', key);
+    return () => window.removeEventListener('keydown', key);
+  }, [on]);
+}
+
+/** Practice for one chapter: three levels, one question on the page at a time, and a marked paper at the end. */
 export default function EnglishPractice({ content, chapterId }) {
   const navigate = useNavigate();
-  const [searchParams] = useSearchParams();
-  const levelParam = searchParams.get('level');
-  const initialParamTier = TIER_ORDER.includes(levelParam) ? levelParam : null;
+  const [params] = useSearchParams();
+  const wide = useWide();
+  const data = useMemo(() => normalizeEnglishPractice(content), [content]);
+  const { meta, levels } = data;
+  const years = useMemo(() => byYear(data), [data]);
+  const key = `lumina-ev3-practice-${data.unitId}`;
+  const saved = useMemo(() => read(key), [key]);
 
-  const practiceData = useMemo(() => normalizeEnglishPractice(content), [content]);
-  const storageKey = practiceData ? `lumina-ev3-practice-${practiceData.unitId}` : 'lumina-ev3-practice-default';
-  const saved = useMemo(() => loadSavedPractice(storageKey), [storageKey]);
-
-  const [tier, setTier] = useState(initialParamTier || saved.tier || null);
-  const [taskByTier, setTaskByTier] = useState(saved.taskByTier || { weak: 0, moderate: 0, topper: 0 });
+  const has = (id) => levels.some((l) => l.id === id && l.tasks.length);
+  const [tier, setTier] = useState(() => [params.get('level'), saved.tier].find(has) || null);
+  const [places, setPlaces] = useState(saved.places || {}); // the question each level was left at, by its id
   const [completedTasks, setCompletedTasks] = useState(Array.isArray(saved.completedTasks) ? saved.completedTasks : []);
   const [mcqAnswers, setMcqAnswers] = useState(saved.mcqAnswers || {});
   const [extractStates, setExtractStates] = useState(saved.extractStates || {});
   const [subjectiveStates, setSubjectiveStates] = useState(saved.subjectiveStates || {});
-  const paperTheme = useSiteTheme()[0] === 'paper';
+  const [subAt, setSubAt] = useState(0);
+  const [ended, setEnded] = useState(false);
   const [stepsOpen, setStepsOpen] = useState(false);
   const [toast, setToast] = useState(null);
-  const [subIdx, setSubIdx] = useState(0);
-  const welcomedRef = useRef(false);
 
-  const practicePath = useMemo(() => pathFor(practiceData, tier || 'weak'), [practiceData, tier]);
-  const currentTaskIdx = tier ? taskByTier[tier] || 0 : 0;
-  const safeTaskIdx = Math.min(Math.max(0, currentTaskIdx), Math.max(0, practicePath.tasks.length - 1));
-  const activeTask = practicePath.tasks[safeTaskIdx];
-
-  useEffect(() => {
-    if (!practiceData?.meta?.chapter_title) return;
-    const tierInfo = tier ? PRACTICE_TIER_PROFILES[tier] : null;
-    recordLastActivity({
-      path: `/subjects/english/chapters/${chapterId}/practice${tier ? `?level=${tier}` : ''}`,
-      title: practiceData.meta.chapter_title,
-      section: 'Literature Practice',
-      detail: tierInfo
-        ? `${tierInfo.shortName} · Task ${safeTaskIdx + 1} of ${practicePath.tasks.length}`
-        : `${practiceData.meta.book || 'English'} · Practice`,
-    });
-  }, [practiceData, chapterId, tier, safeTaskIdx, practicePath.tasks.length]);
+  const level = levels.find((l) => l.id === tier) || levels.find((l) => l.tasks.length);
+  const { tasks, stages } = level;
+  const at = Math.max(0, tasks.findIndex((t) => t.id === places[level.id]));
+  const task = tasks[at];
+  const notes = `/subjects/english/chapters/${chapterId}/notes`;
 
   useEffect(() => {
     try {
-      localStorage.setItem(
-        storageKey,
-        JSON.stringify({ tier, taskByTier, completedTasks, mcqAnswers, extractStates, subjectiveStates, paperTheme })
-      );
+      localStorage.setItem(key, JSON.stringify({ tier, places, completedTasks, mcqAnswers, extractStates, subjectiveStates }));
     } catch {
-      // Ignore quota errors
+      // full or blocked: the answers last until the page closes
     }
-  }, [storageKey, tier, taskByTier, completedTasks, mcqAnswers, extractStates, subjectiveStates, paperTheme]);
-
-  // Gentle welcome back
+  }, [key, tier, places, completedTasks, mcqAnswers, extractStates, subjectiveStates]);
   useEffect(() => {
-    if (welcomedRef.current || !activeTask) return;
-    welcomedRef.current = true;
-    if (!tier || completedTasks.length === 0) return;
-    setToast({ id: 'welcome', kind: 'welcome', title: 'Welcome back', detail: 'carry on where you left off', duration: 2800 });
-  }, [tier, activeTask, completedTasks.length]);
+    recordLastActivity({
+      path: `/subjects/english/chapters/${chapterId}/practice${tier ? `?level=${tier}` : ''}`,
+      title: meta.chapter_title,
+      section: 'Literature Practice',
+      detail: tier ? `Level ${level.num} · Question ${at + 1} of ${tasks.length}` : `${meta.book || 'English'} · Practice`,
+    });
+  }, [chapterId, meta, tier, level.num, at, tasks.length]);
 
-  const dismissToast = useCallback(() => setToast(null), []);
+  const welcomed = useRef(false);
+  useEffect(() => {
+    if (welcomed.current) return;
+    welcomed.current = true;
+    if (tier && completedTasks.length) setToast({ id: 'welcome', title: 'Welcome back', detail: 'carry on where you left off', duration: 2800 });
+  }, [tier, completedTasks.length]);
+  const endToast = useCallback(() => setToast(null), []);
+  useKeys(Boolean(tier) && !stepsOpen);
 
-  if (!practiceData) return null;
-
-  const { meta } = practiceData;
-  const notesUrl = `/subjects/english/chapters/${chapterId}/notes`;
-
-  const setTaskIndex = (nextIdx) => {
-    if (!tier) return;
-    const clamped = Math.min(Math.max(0, nextIdx), Math.max(0, practicePath.tasks.length - 1));
-    setTaskByTier((prev) => ({ ...prev, [tier]: clamped }));
-    setSubIdx(0);
+  const open = (t, sub = 0) => {
+    setTier(levels.find((l) => l.num === t.level).id);
+    setPlaces((p) => ({ ...p, [levels.find((l) => l.num === t.level).id]: t.id }));
+    setSubAt(sub);
+    setEnded(false);
+  };
+  const begin = (id) => {
+    const next = levels.find((l) => l.id === id);
+    const left = next.tasks.find((t) => !completedTasks.includes(t.id));
+    setTier(id);
+    setSubAt(0);
+    setEnded(!left); // a finished level opens on its marked paper
+    if (left && !next.tasks.some((t) => t.id === places[id])) setPlaces((p) => ({ ...p, [id]: left.id }));
   };
 
-  const markDone = (task) => {
-    if (!task || completedTasks.includes(task.id)) return null;
-    const next = [...completedTasks, task.id];
-    setCompletedTasks(next);
-    return next;
-  };
-
-  const handleCompleteAndNext = () => {
-    const next = markDone(activeTask);
-    if (next) {
-      const stage = practicePath.stages.find((s) => s.id === activeTask.stageId);
-      const stageDone = stage && stage.tasks.every((t) => next.includes(t.id));
-      setToast(
-        stageDone && stage.tasks.length > 1
-          ? {
-              id: Date.now(),
-              kind: 'milestone',
-              title: 'That part is done',
-              
-              duration: 2400,
-            }
-          : { id: Date.now(), kind: 'check', title: pickCheer(next.length), duration: 1300 }
-      );
-    }
-    if (safeTaskIdx < practicePath.tasks.length - 1) setTaskIndex(safeTaskIdx + 1);
-  };
-
-  const handleLevelUp = (nextTierId) => {
-    markDone(activeTask);
-    const nextPath = buildPracticePath(practiceData, nextTierId);
-    const nextProfile = PRACTICE_TIER_PROFILES[nextTierId];
-    const startAt = nextPath.levelStartIndex?.[nextTierId];
-    setTier(nextTierId);
-    setSubIdx(0);
-    setTaskByTier((prev) => ({ ...prev, [nextTierId]: typeof startAt === 'number' && startAt >= 0 ? startAt : 0 }));
-    setToast({ id: Date.now(), title: `Level ${nextProfile.levelNum} is open.`, duration: 3200 });
-  };
-
-  const handleResetProgress = () => {
-    setCompletedTasks([]);
-    setMcqAnswers({});
-    setExtractStates({});
-    setSubjectiveStates({});
-    setTaskByTier({ weak: 0, moderate: 0, topper: 0 });
-  };
-
-  // Which levels actually have questions yet
-  const levelHasContent = (lvl) => {
-    const p = buildPracticePath(practiceData, TIER_ORDER[lvl - 1]);
-    return p.tasks.some((t) => t.levelNum === lvl && t.type !== 'briefing');
-  };
-
-  const frame = { title: meta.chapter_title, about: `Practice${meta.author_or_poet ? `, ${meta.author_or_poet}` : ''}`, backTo: notesUrl, backLabel: 'The lesson' };
+  const frame = { title: meta.chapter_title, about: 'Practice', backTo: notes, backLabel: 'The lesson' };
 
   if (!tier) {
-    const levels = TIER_ORDER.map((id) => {
-      const lvl = PRACTICE_TIER_PROFILES[id].levelNum;
-      const tasks = pathFor(practiceData, id).tasks.filter((t) => t.levelNum === lvl);
-      const questions = tasks.filter((t) => t.type !== 'briefing').length;
-      return {
-        id,
-        ...TIER_COPY[id],
-        time: `${questions} questions, about ${formatMinutes(tasks.reduce((n, t) => n + taskMinutes(t), 0))}`,
-        steps: tasks.length,
-        done: tasks.filter((t) => completedTasks.includes(t.id)).length,
-        unavailable: questions === 0,
-      };
-    });
+    const ncert = levels.flatMap((l) => l.tasks).filter((t) => t.stageId === 'l1-ncert');
+    const list = levels.map((l) => ({
+      id: l.id, name: l.name, promise: l.tasks.length ? promise(l) : '', steps: l.tasks.length, unavailable: !l.tasks.length,
+      time: `About ${formatMinutes(l.tasks.reduce((n, t) => n + minutesFor(t), 0))}`,
+      done: l.tasks.filter((t) => completedTasks.includes(t.id)).length,
+      again: 'See your marks',
+    }));
+    const visit = (t, el) => go('in', () => open(t), el);
     return (
-      <Levels {...frame} drawing={chapterId} heading="Choose where to practise" levels={levels} onSelect={setTier}>
-        <p>One question at a time. Answer, see why, move on. There is no timer, and a wrong answer shows you exactly why.</p>
+      <Levels
+        {...frame}
+        drawing={chapterId}
+        summary={summaryPath('english', chapterId)}
+        heading="Choose where to practise"
+        levels={list}
+        onSelect={begin}
+        quick={ncert.length > 0 && (
+          <button type="button" className="gd-quick" onClick={(e) => visit(ncert.find((t) => !completedTasks.includes(t.id)) || ncert[0], e.currentTarget)}>
+            <Scribble /><strong>NCERT questions</strong>
+          </button>
+        )}
+        after={years.length > 0 && <BoardLine years={years} done={completedTasks} onOpen={visit} />}
+      >
+        <p>One question at a time. Write your answer, see how the board would mark it, then move on. There is no timer.</p>
       </Levels>
     );
   }
 
-  const profile = PRACTICE_TIER_PROFILES[tier];
-  const { tasks, stages } = practicePath;
-  const nextTier = profile.nextTier && levelHasContent(PRACTICE_TIER_PROFILES[profile.nextTier].levelNum) ? profile.nextTier : null;
-  const stage = stages.find((s) => s.id === activeTask.stageId);
-  const place = stage.tasks.indexOf(activeTask) + 1;
-  const { type } = activeTask;
+  const markDone = () => {
+    if (completedTasks.includes(task.id)) return;
+    const next = [...completedTasks, task.id];
+    setCompletedTasks(next);
+    const stage = stages.find((s) => s.id === task.stageId);
+    const whole = stage.tasks.length > 1 && stage.tasks.every((t) => next.includes(t.id));
+    setToast({ id: Date.now(), title: whole ? 'That part is done' : pickCheer(next.length), duration: whole ? 2400 : 1300 });
+  };
+  const jump = (index, from) => go(index > at ? 1 : -1, () => open(tasks[index]), from);
+  const onward = (from) => go(1, () => { markDone(); open(tasks[at + 1]); }, from);
+  const finish = (from) => go(1, () => { markDone(); setEnded(true); }, from);
+  const reset = () => {
+    const ids = tasks.map((t) => t.id);
+    const without = (all) => Object.fromEntries(Object.entries(all).filter(([k]) => !ids.some((id) => k === id || k.startsWith(`${id}-`))));
+    setCompletedTasks((done) => done.filter((id) => !ids.includes(id)));
+    setMcqAnswers(without);
+    setExtractStates(without);
+    setSubjectiveStates(without);
+    open(tasks[0]);
+  };
 
-  const jump = (index, from) => go(index > safeTaskIdx ? 1 : -1, () => setTaskIndex(index), from);
-  const subs = type === 'extract' ? activeTask.item?.sub_questions || [] : [];
-  const sub = subs[subIdx];
-  const subKey = sub && `${activeTask.id}-${sub.sub_no}`;
-  const toSub = (n) => n !== subIdx && n >= 0 && n < subs.length && slide(n > subIdx ? 1 : -1, () => setSubIdx(n));
-  const longState = subjectiveStates[activeTask.id] || {};
+  const shell = {
+    ...frame,
+    level: `Level ${level.num}, ${level.name}`,
+    stages,
+    itemsKey: 'tasks',
+    completedIds: completedTasks,
+    currentItemId: ended ? null : task.id,
+    minutesLeft: tasks.filter((t) => !completedTasks.includes(t.id)).reduce((n, t) => n + minutesFor(t), 0),
+    onSelectIndex: (index) => open(tasks[index]),
+    onChangeLevel: () => { setTier(null); setEnded(false); },
+    onReset: reset,
+    actions: [{ key: 'study', label: 'The lesson', icon: BookOpen, to: notes }],
+    stepsOpen,
+    onStepsOpenChange: setStepsOpen,
+    toast,
+    onToastDone: endToast,
+  };
 
-  let primary;
-  if (type === 'extract' && sub && !sub.options?.length && !extractStates[subKey]?.revealed) {
-    primary = { long: 'Check the answer', tone: 'reveal', onClick: (el) => openPart(0, () => setExtractStates((prev) => ({ ...prev, [subKey]: { ...prev[subKey], revealed: true } })), el) };
-  } else if (subIdx < subs.length - 1) {
-    primary = { long: isSubDone(extractStates[subKey]) ? 'Next question' : 'Skip this one', tone: isSubDone(extractStates[subKey]) ? 'card' : 'quiet', onClick: () => toSub(subIdx + 1) };
-  } else if (type === 'subjective' && !longState.revealed) {
-    primary = { long: 'Model answer', tone: 'reveal', fly: true, onClick: (el) => openPart(2, () => setSubjectiveStates((prev) => ({ ...prev, [activeTask.id]: { ...longState, revealed: true } })), el) };
-  } else if (type === 'mcq' && !mcqAnswers[activeTask.id] && safeTaskIdx < tasks.length - 1) {
-    primary = { long: 'Skip this one', tone: 'quiet', onClick: () => jump(safeTaskIdx + 1) };
-  } else {
-    primary = wayOn({
-      items: tasks,
-      at: safeTaskIdx,
-      done: completedTasks,
-      onNext: (from) => go(1, handleCompleteAndNext, from),
-      onJump: (index, from) => go(-1, () => { markDone(activeTask); setTaskIndex(index); }, from),
-      end: nextTier
-        ? { long: `Start level ${PRACTICE_TIER_PROFILES[nextTier].levelNum}`, tone: 'finish', onClick: (from) => go(1, () => handleLevelUp(nextTier), from) }
-        : { long: 'Back to the lesson', tone: 'finish', onClick: () => { markDone(activeTask); navigate(notesUrl); } },
-    });
+  if (ended) {
+    const next = levels.find((l) => l.num > level.num && l.tasks.length);
+    return (
+      <Lesson {...shell}>
+        <LevelEnd level={level} results={resultsOf(tasks, { mcqAnswers, extractStates, subjectiveStates })} onOpen={(r, el) => go('in', () => open(r.task, r.sub), el)} />
+        <Bar
+          onBack={() => go(-1, () => open(tasks[tasks.length - 1]))}
+          mid={`Level ${level.num}, ${level.name}`}
+          read={1}
+          primary={next ? { long: `Start level ${next.num}`, tone: 'finish', onClick: (el) => go(1, () => begin(next.id), el) } : { long: 'Back to the lesson', tone: 'finish', onClick: () => navigate(notes) }}
+        />
+      </Lesson>
+    );
   }
 
+  const stage = stages.find((s) => s.id === task.stageId);
+  const place = stage.tasks.indexOf(task) + 1;
+  const { kind } = task;
+  const subs = kind === 'extract' ? task.subs : [];
+  const sub = subs[subAt];
+  const stateOf = (s) => extractStates[`${task.id}-${s.sub_no}`];
+  const subState = sub && stateOf(sub);
+  const setSub = (s, state) => setExtractStates((all) => ({ ...all, [`${task.id}-${s.sub_no}`]: state }));
+  const toSub = (n) => n !== subAt && n >= 0 && n < subs.length && slide(n > subAt ? 1 : -1, () => {
+    setSubAt(n);
+    if (!wide) document.querySelector('.pr-numerals')?.scrollIntoView({ block: 'start', behavior: 'instant' }); // the extract above it fills a phone
+  });
+  const answer = subjectiveStates[task.id];
+  const answered = kind === 'mcq' ? mcqAnswers[task.id] : kind === 'written' ? answer?.revealed : subs.some((s) => resultOf(stateOf(s)));
+
+  let primary;
+  if (kind === 'extract' && isOpen(sub) && !subState?.revealed) {
+    primary = { long: 'Check the answer', tone: 'reveal', onClick: (el) => openPart(0, () => setSub(sub, { ...subState, revealed: true }), el) };
+  } else if (subAt < subs.length - 1) {
+    const done = resultOf(subState);
+    primary = { long: done ? 'Next question' : 'Skip this one', tone: done ? 'card' : 'quiet', onClick: () => toSub(subAt + 1) };
+  } else if (kind === 'written' && !answer?.revealed) {
+    const model = level.num === 1 && task.steps.length ? 2 : 1; // the parts before it: the plan, if shown, and the sheet
+    primary = { long: 'Model answer', tone: 'reveal', fly: true, onClick: (el) => openPart(model, () => setSubjectiveStates((all) => ({ ...all, [task.id]: { ...answer, revealed: true } })), el) };
+  } else if (at === tasks.length - 1) {
+    primary = { long: 'See your marks', tone: 'finish', onClick: answered ? finish : (el) => go(1, () => setEnded(true), el) };
+  } else if (!answered) {
+    primary = { long: 'Skip this one', tone: 'quiet', onClick: () => jump(at + 1) };
+  } else {
+    const coming = tasks[at + 1];
+    primary = { long: coming.stageId === task.stageId ? 'Next question' : stages.find((s) => s.id === coming.stageId).label, tone: 'next', onClick: onward };
+  }
+
+  const where = `${stage.label}${stage.tasks.length > 1 ? `, ${place} of ${stage.tasks.length}` : ''}`;
+  const passage = kind === 'extract' && <Passage text={task.text} lines={linesFor(task.text, sub, subState)} />;
+  let about = null;
+  if (kind === 'written') about = <About task={task} marks={`${task.marks} marks`} note={`${task.words[0]} to ${task.words[1]} words${task.section ? `. ${task.section}` : ''}${task.format ? `. Write it as ${/^[aeiou]/.test(task.format) ? 'an' : 'a'} ${task.format}` : ''}`} />;
+
   return (
-    <Lesson
-      {...frame}
-      level={`Level ${profile.levelNum}, ${TIER_COPY[tier].name}`}
-      stages={stages}
-      itemsKey="tasks"
-      completedIds={completedTasks}
-      currentItemId={activeTask.id}
-      minutesLeft={tasks.filter((t) => !completedTasks.includes(t.id)).reduce((n, t) => n + taskMinutes(t), 0)}
-      onSelectIndex={setTaskIndex}
-      onChangeLevel={() => setTier(null)}
-      onReset={handleResetProgress}
-      actions={[{ key: 'study', label: 'The lesson', icon: BookOpen, to: notesUrl }]}
-      stepsOpen={stepsOpen}
-      onStepsOpenChange={setStepsOpen}
-      toast={toast}
-      onToastDone={dismissToast}
-    >
-      <React.Fragment key={activeTask.id}>
+    <Lesson {...shell}>
+      <React.Fragment key={task.id}>
         <Step
-          id={activeTask.id}
-          where={`${stripLevelPrefix(stage.label)}${stage.tasks.length > 1 ? `, ${place} of ${stage.tasks.length}` : ''}`}
-          title={activeTask.friendlyTitle}
-          note={activeTask.note}
-          aside={type === 'extract' && <blockquote className="gd-extract">{activeTask.item.extract_text}{activeTask.item.pyq_ref && <footer>{activeTask.item.pyq_ref}</footer>}</blockquote>}
+          id={task.id}
+          className={`pr-step is-${kind} ${LONG(kind === 'extract' ? '' : task.ask)}`}
+          where={where}
+          title={kind === 'extract' ? 'Read, then answer' : task.ask}
+          aside={(
+            <>
+              {about}
+              {task.paired && <Pair here={chapterId} name={meta.chapter_title} other={task.paired} />}
+              {kind === 'mcq' && <p className="pr-keys">Press A, B, C or D to answer, and Enter to go on.</p>}
+              {passage}
+              {kind === 'extract' && task.refs.length > 0 && <About task={task} marks={`${task.marks} marks`} />}
+            </>
+          )}
         >
-          {type === 'briefing' && <Briefing task={activeTask} />}
-          {type === 'mcq' && <QuickCheck q={activeTask.item} picked={mcqAnswers[activeTask.id]?.selected} onPick={(selected, isCorrect) => setMcqAnswers((prev) => ({ ...prev, [activeTask.id]: { selected, isCorrect } }))} />}
-          {type === 'extract' && <ExtractQuestions task={activeTask} at={subIdx} states={extractStates} onState={(key, state) => setExtractStates((prev) => ({ ...prev, [key]: state }))} onMove={toSub} />}
-          {type === 'subjective' && <LongAnswer task={activeTask} state={longState} onState={(state) => setSubjectiveStates((prev) => ({ ...prev, [activeTask.id]: state }))} />}
+          {kind === 'mcq' && (
+            <>
+              <Choices label={task.ask} options={task.options} picked={mcqAnswers[task.id]?.selected} right={task.right} onPick={(selected, isCorrect) => setMcqAnswers((all) => ({ ...all, [task.id]: { selected, isCorrect } }))} />
+              <Why picked={mcqAnswers[task.id]?.selected} right={task.right}><p className="gd-read">{task.why}</p></Why>
+            </>
+          )}
+          {kind === 'written' && <Written task={task} guide={level.num === 1} state={answer} onState={(state) => setSubjectiveStates((all) => ({ ...all, [task.id]: state }))} />}
+          {kind === 'extract' && (
+            <>
+              <Numerals subs={subs} at={subAt} stateOf={stateOf} onPick={toSub} />
+              <Question key={sub.sub_no} q={sub} state={subState} onState={(state) => setSub(sub, state)} onMove={(d) => toSub(subAt + d)}>
+                {!wide && <Again>{passage}</Again>}
+              </Question>
+            </>
+          )}
         </Step>
         <Bar
-          canBack={safeTaskIdx > 0 || subIdx > 0}
-          onBack={() => (subIdx > 0 ? toSub(subIdx - 1) : jump(safeTaskIdx - 1, document.querySelector('.gd-step h1')))}
-          mid={`Question ${safeTaskIdx + 1} of ${tasks.length}`}
-          read={subs.length ? (subIdx + 0.6) / subs.length : 0.6}
+          canBack={at > 0 || subAt > 0}
+          onBack={() => (subAt > 0 ? toSub(subAt - 1) : jump(at - 1, document.querySelector('.gd-step h1')))}
+          mid={`Question ${at + 1} of ${tasks.length}`}
+          read={subs.length ? (subAt + 0.6) / subs.length : answered ? 0.8 : 0.4}
           primary={primary}
         />
       </React.Fragment>

@@ -134,7 +134,7 @@ const MAKE = {
       },
       (s || triggers.length > 0) && {
         key: 'angles', label: 'Angles and directions',
-        node: s ? <><Cases rows={s.angles.map((r) => ({ if_latex: r.do.replace('°', '^\\circ'), then_latex: r.latex }))} label="Angles" /><div className="gd-sub"><Cases rows={s.signs} label="Directions" /></div></> : <Points items={triggers} />,
+        node: s ? <><Cases rows={s.angles?.map((r) => (r.do ? { if_latex: r.do.replace('°', '^\\circ'), then_latex: r.latex } : r))} label="Angles" /><div className="gd-sub"><Cases rows={s.signs} label="Directions" /></div></> : <Points items={triggers} />,
       },
     ].filter(Boolean) }] };
   },
@@ -236,7 +236,7 @@ const MAKE = {
   },
 
   diagrams: ({ diagrams }) => ({ noun: 'Diagram', cards: diagrams.map((d) => ({
-    key: d.id, name: plain(tidyPhysics(d.title)).replace(/&/g, 'and'), fig: () => <DrawnFigure id={d.id} />, figFirst: true,
+    key: d.id, name: plain(tidyPhysics(d.title)).replace(/&/g, 'and'), fig: firstPicture([d.id]) && (() => <DrawnFigure id={d.id} />), figFirst: true,
     parts: [{ key: 'marks', label: '', node: <><h2 className="px-head">To get full marks</h2><Points items={sentences(d.exam_drawing_rule)} /></> }],
   })) }),
 
@@ -353,7 +353,7 @@ const MAKE = {
       key: c.id, fig: drawable(a) && (() => <PhysicsGraphPlot graph={a} compact />), figFirst: true,
       parts: [
         c.show_first ? working('idea', c.show_first.lines, 'Change the axis') : { key: 'idea', label: 'Change the axis', node: <Say>{c.simple_explanation}</Say> },
-        drawable(b) && { key: 'after', label: 'The curve becomes a line', node: <PhysicsGraphPlot graph={b} compact /> },
+        drawable(b) && { key: 'after', label: /straight line/i.test(c.conversion_title) ? 'The curve becomes a line' : 'The new graph', node: <PhysicsGraphPlot graph={b} compact /> },
         ...boardParts(c.board_question_example),
       ].filter(Boolean),
     }] };

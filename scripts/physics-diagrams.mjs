@@ -86,7 +86,7 @@ function cmdCoverage() {
     }
     const refs = new Set();
     collectRefs(data, refs);
-    const diagramIds = [...refs].map((r) => r.split('@')[0]).filter((r) => /[-_](FIG|EX|WE|M)\d+/i.test(r));
+    const diagramIds = [...refs].map((r) => r.split('@')[0]).filter((r) => /[-_](Q?FIG|EX|WE|M)\d+/i.test(r));
     if (!diagramIds.length) continue;
     const uniq = [...new Set(diagramIds)].sort();
     const status = uniq.map((id) => {

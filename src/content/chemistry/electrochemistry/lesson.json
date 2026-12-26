@@ -1,0 +1,3335 @@
+[
+    {
+  "batch_meta": {
+    "chapter_id": "CHEM12-CH02",
+    "schema_version": "3.0-chem-phys",
+    "batch": 1,
+    "total_batches": 8,
+    "level_key": "level_1_weak",
+    "is_final": false
+  },
+  "meta": {
+    "chapter_id": "CHEM12-CH02",
+    "chapter_title": "Electrochemistry",
+    "syllabus_year": "2026-27",
+    "board_weightage": "9M",
+    "schema_version": "3.0-chem-phys"
+  },
+  "level_1_weak": {
+    "tier_goal": "Lock the constants, unit conversions, five 1M definitions, six numerical decoders, and highest-frequency laws and battery reactions needed to score reliably in this 9M chapter.",
+    "log_unit_survival_strip": {
+      "constants": [
+        {
+          "symbol": "R (gas constant)",
+          "value": "8.314 J K⁻¹ mol⁻¹",
+          "when_to_use": "Use in general Nernst and Gibbs energy relations $\\Delta_r G^\\circ = -RT\\ln K$."
+        },
+        {
+          "symbol": "F (Faraday constant)",
+          "value": "96487 C mol⁻¹ (exam shorthand: 96500 C mol⁻¹)",
+          "when_to_use": "Charge on $1\\,\\text{mol}$ of electrons; use $96500\\,\\text{C mol}^{-1}$ when stated in the paper."
+        },
+        {
+          "symbol": "2.303RT/F at 298 K",
+          "value": "0.059 V",
+          "when_to_use": "Room-temperature Nernst and $\\log K_c$ factor valid at $298\\,\\text{K}$ ($25^\\circ\\text{C}$)."
+        },
+        {
+          "symbol": "e (electron charge)",
+          "value": "1.6021 × 10⁻¹⁹ C",
+          "when_to_use": "Divide total charge $Q$ by $e$ to find the number of electrons flowing through a wire."
+        },
+        {
+          "symbol": "E° (SHE)",
+          "value": "0.00 V",
+          "when_to_use": "Reference potential of the standard hydrogen electrode ($1\\,\\text{bar}$ $\\text{H}_2$, $1\\,\\text{M}$ $\\text{H}^+$) at all temperatures."
+        }
+      ],
+      "unit_and_molar_mass_triggers": [
+        "Conductivity units: $1\\,\\text{S cm}^{-1} = 100\\,\\text{S m}^{-1}$; match cell constant $G^*$ units ($\\text{cm}^{-1}$ or $\\text{m}^{-1}$) before dividing by resistance $R$ in $\\Omega$.",
+        "Molar conductivity units: $1\\,\\text{S m}^2\\text{ mol}^{-1} = 10^4\\,\\text{S cm}^2\\text{ mol}^{-1}$; use $\\Lambda_m = \\frac{\\kappa \\times 1000}{M}$ strictly when $\\kappa$ is in $\\text{S cm}^{-1}$, or convert $c = 1000M\\,\\text{mol m}^{-3}$ for SI $\\text{S m}^{-1}$.",
+        "Gibbs energy units: $\\Delta_r G^\\circ = -nFE^\\circ_{\\text{cell}}$ gives $\\text{J mol}^{-1}$ because $\\text{C} \\times \\text{V} = \\text{J}$; divide by $1000$ to report $\\text{kJ mol}^{-1}$.",
+        "Electrolysis time: Convert minutes ($\\times 60$) or hours ($\\times 3600$) into seconds before computing $Q = It$.",
+        "Reaction quotient and molar masses: Omit pure solids and pure liquids (activity $= 1$) from $Q$ and enter gases in bar; common atomic masses are $\\text{Ca} = 40$, $\\text{Al} = 27$, $\\text{Ni} = 58.7$, $\\text{Cu} = 63.5$, $\\text{Zn} = 65.3$, $\\text{Ag} = 108\\,\\text{g mol}^{-1}$."
+      ],
+      "log_and_math_shortcuts": [
+        "Powers of ten: $\\log(10^x) = x$, so $\\log(0.001) = -3$ and $\\log(10^{-4}) = -4$.",
+        "Core prime logs: Memorise $\\log 2 = 0.3010$, $\\log 3 = 0.4771$, $\\log 5 = 0.6990$, and $\\log 4 = 2\\log 2 = 0.6020$.",
+        "Ratio and power rules: Use $\\log(a/b) = \\log a - \\log b$ and $\\log(a^m) = m\\log a$ before substituting values.",
+        "Fast antilog split for equilibrium constant: Split $\\log K_c$ into integer plus decimal; for $15.6 = 15 + 0.6$, write $K_c = \\text{antilog}(0.6) \\times 10^{15} \\approx 3.98 \\times 10^{15}$."
+      ]
+    },
+    "must_know_definitions": [
+      {
+        "id": "DEF01",
+        "term": "Cell potential and cell emf",
+        "verbatim_1m_definition": "Cell potential is the potential difference between the two electrodes of a galvanic cell ($E_{\\text{cathode}} - E_{\\text{anode}}$). It is called cell electromotive force (emf) when no current is drawn through the cell.",
+        "visual_ref": "CHEM12-CH02-FIG01",
+        "quick_data_check": "A standard Daniell cell ($1\\,\\text{M}$ $\\text{Zn}^{2+}$ and $1\\,\\text{M}$ $\\text{Cu}^{2+}$) has $E^\\circ_{\\text{cell}} = 0.34 - (-0.76) = 1.10\\,\\text{V}$ at open circuit."
+      },
+      {
+        "id": "DEF02",
+        "term": "Conductivity ($\\kappa$)",
+        "verbatim_1m_definition": "The inverse of resistivity ($\\kappa = 1/\\rho$). Physically, it is the conductance of a solution of unit length ($1\\,\\text{m}$ or $1\\,\\text{cm}$) and unit area of cross-section ($1\\,\\text{m}^2$ or $1\\,\\text{cm}^2$), that is, one unit volume of solution. SI unit: $\\text{S m}^{-1}$ (common: $\\text{S cm}^{-1}$).",
+        "visual_ref": "CHEM12-CH02-M02",
+        "quick_data_check": "For $0.100\\,\\text{M}$ $\\text{KCl}$ at $298.15\\,\\text{K}$, $\\kappa = 0.0129\\,\\text{S cm}^{-1} = 1.29\\,\\text{S m}^{-1}$."
+      },
+      {
+        "id": "DEF03",
+        "term": "Molar conductivity ($\\Lambda_m$)",
+        "verbatim_1m_definition": "The conductance of volume $V$ of a solution containing one mole of electrolyte kept between two electrodes of area of cross-section $A$ at unit distance apart ($\\Lambda_m = \\kappa / c$). Common unit: $\\text{S cm}^2\\text{ mol}^{-1}$.",
+        "visual_ref": "CHEM12-CH02-M01",
+        "quick_data_check": "For $0.100\\,\\text{M}$ $\\text{KCl}$ at $298.15\\,\\text{K}$, $\\Lambda_m = \\frac{0.0129 \\times 1000}{0.100} = 129.0\\,\\text{S cm}^2\\text{ mol}^{-1}$."
+      },
+      {
+        "id": "DEF04",
+        "term": "Limiting molar conductivity ($\\Lambda_m^\\circ$)",
+        "verbatim_1m_definition": "The molar conductivity of an electrolytic solution when its concentration approaches zero (infinite dilution, $c \\rightarrow 0$).",
+        "visual_ref": null,
+        "quick_data_check": "Extrapolating aqueous $\\text{KCl}$ data to $c^{1/2} = 0$ at $298\\,\\text{K}$ gives $\\Lambda_m^\\circ = 150.0\\,\\text{S cm}^2\\text{ mol}^{-1}$."
+      },
+      {
+        "id": "DEF05",
+        "term": "Fuel cell",
+        "verbatim_1m_definition": "A galvanic cell designed to convert the energy of combustion of fuels such as hydrogen, methane, or methanol directly into electrical energy continuously as long as reactants are supplied.",
+        "visual_ref": null,
+        "quick_data_check": "The $\\text{H}_2\\text{-O}_2$ fuel cell used in the Apollo space programme reaches about $70\\%$ efficiency compared to about $40\\%$ in thermal power plants."
+      }
+    ],
+    "question_decoder": [
+      {
+        "id": "QD01",
+        "title": "Non-standard cell emf at 298 K",
+        "visual_ref": null,
+        "when_question_says": "Calculate emf or cell potential at $298\\,\\text{K}$ with ion molarities other than $1\\,\\text{M}$, or gives cell notation $\\text{A} \\mid \\text{A}^{n+} \\parallel \\text{B}^{m+} \\mid \\text{B}$.",
+        "steps": [
+          "Write the balanced redox equation first to lock $n$ (least common multiple of transferred electrons).",
+          "Compute $E^\\circ_{\\text{cell}} = E^\\circ_{\\text{cathode}} - E^\\circ_{\\text{anode}}$ using reduction potentials without multiplying $E^\\circ$.",
+          "Substitute ion concentrations raised to their balanced powers into the $298\\,\\text{K}$ Nernst equation and omit solids."
+        ],
+        "formula_ids": [
+          "F01",
+          "F02"
+        ],
+        "data_example": {
+          "question": "Find $E_{\\text{cell}}$ at $298\\,\\text{K}$ for $\\text{Zn}(\\text{s}) \\mid \\text{Zn}^{2+}(0.1\\,\\text{M}) \\parallel \\text{Cu}^{2+}(0.01\\,\\text{M}) \\mid \\text{Cu}(\\text{s})$ given $E^\\circ_{\\text{cell}} = 1.10\\,\\text{V}$.",
+          "steps": [
+            "Balanced reaction: $\\text{Zn}(\\text{s}) + \\text{Cu}^{2+}(\\text{aq}) \\rightarrow \\text{Zn}^{2+}(\\text{aq}) + \\text{Cu}(\\text{s})$, so $n = 2$.",
+            "Quotient: $Q = \\frac{[\\text{Zn}^{2+}]}{[\\text{Cu}^{2+}]} = \\frac{0.1}{0.01} = 10$, so $\\log Q = 1$.",
+            "Nernst equation: $E_{\\text{cell}} = 1.10 - \\frac{0.059}{2}(1) = 1.10 - 0.0295 = 1.0705\\,\\text{V}$."
+          ],
+          "answer": "$E_{\\text{cell}} = 1.07\\,\\text{V}$."
+        }
+      },
+      {
+        "id": "QD02",
+        "title": "Gibbs energy, maximum work, and equilibrium constant",
+        "visual_ref": null,
+        "when_question_says": "Calculate $\\Delta_r G^\\circ$, maximum work, spontaneity, reaction feasibility, $\\log K_c$, or $K_c$.",
+        "steps": [
+          "Write the balanced equation to lock $n$ and compute $E^\\circ_{\\text{cell}} = E^\\circ_{\\text{cathode}} - E^\\circ_{\\text{anode}}$.",
+          "Compute $\\Delta_r G^\\circ = -nFE^\\circ_{\\text{cell}}$ in $\\text{J mol}^{-1}$, keep the minus sign, and divide by $1000$ for $\\text{kJ mol}^{-1}$.",
+          "Compute $\\log K_c = \\frac{nE^\\circ_{\\text{cell}}}{0.059}$ at $298\\,\\text{K}$; the reaction is spontaneous only if $E^\\circ_{\\text{cell}} > 0$ and $\\Delta_r G^\\circ < 0$."
+        ],
+        "formula_ids": [
+          "F01",
+          "F03",
+          "F04"
+        ],
+        "data_example": {
+          "question": "Calculate $\\Delta_r G^\\circ$ and $\\log K_c$ at $298\\,\\text{K}$ for the Daniell cell ($n = 2$, $E^\\circ_{\\text{cell}} = 1.10\\,\\text{V}$, $F = 96500\\,\\text{C mol}^{-1}$).",
+          "steps": [
+            "$\\Delta_r G^\\circ = -2 \\times 96500 \\times 1.10 = -212300\\,\\text{J mol}^{-1}$.",
+            "Convert to kilojoules: $\\Delta_r G^\\circ = -212.3\\,\\text{kJ mol}^{-1}$.",
+            "$\\log K_c = \\frac{2 \\times 1.10}{0.059} = \\frac{2.20}{0.059} = 37.29$."
+          ],
+          "answer": "$\\Delta_r G^\\circ = -212.3\\,\\text{kJ mol}^{-1}$ and $\\log K_c = 37.29$."
+        }
+      },
+      {
+        "id": "QD03",
+        "title": "Two-solution conductivity cell bridge",
+        "visual_ref": null,
+        "when_question_says": "Resistance of a cell filled with standard $\\text{KCl}$ (known $\\kappa$) is $R_1$, and the same cell with another solution gives $R_2$.",
+        "steps": [
+          "Lock the fixed cell constant from the calibration reading: $G^* = R_1\\kappa_1$.",
+          "Compute conductivity of the second solution using the same cell constant: $\\kappa_2 = G^* / R_2$.",
+          "Match units and compute molar conductivity: $\\Lambda_m = \\frac{1000\\kappa_2}{M}$ when $\\kappa_2$ is in $\\text{S cm}^{-1}$."
+        ],
+        "formula_ids": [
+          "F07",
+          "F08",
+          "F09"
+        ],
+        "data_example": {
+          "question": "A cell has $R = 100\\,\\Omega$ with $0.1\\,\\text{M}$ $\\text{KCl}$ ($\\kappa = 0.0129\\,\\text{S cm}^{-1}$) and $R = 1000\\,\\Omega$ with $0.01\\,\\text{M}$ electrolyte. Find $\\kappa$ and $\\Lambda_m$.",
+          "steps": [
+            "Cell constant: $G^* = 100 \\times 0.0129 = 1.29\\,\\text{cm}^{-1}$.",
+            "Conductivity: $\\kappa_2 = \\frac{1.29}{1000} = 1.29 \\times 10^{-3}\\,\\text{S cm}^{-1}$.",
+            "Molar conductivity: $\\Lambda_m = \\frac{1.29 \\times 10^{-3} \\times 1000}{0.01} = 129\\,\\text{S cm}^2\\text{ mol}^{-1}$."
+          ],
+          "answer": "$\\kappa = 1.29 \\times 10^{-3}\\,\\text{S cm}^{-1}$ and $\\Lambda_m = 129\\,\\text{S cm}^2\\text{ mol}^{-1}$."
+        }
+      },
+      {
+        "id": "QD04",
+        "title": "Weak electrolyte dissociation and Ka",
+        "visual_ref": null,
+        "when_question_says": "Conductivity or $\\Lambda_m$ of a weak acid ($\\text{CH}_3\\text{COOH}$, $\\text{HCOOH}$) or weak base ($\\text{NH}_4\\text{OH}$) is given and asks for $\\alpha$ or $K_a$.",
+        "steps": [
+          "Find $\\Lambda_m = \\frac{1000\\kappa}{M}$ if only conductivity $\\kappa$ is given.",
+          "Find $\\Lambda_m^\\circ$ via Kohlrausch ion sum or strong-electrolyte salt algebra.",
+          "Compute $\\alpha = \\Lambda_m / \\Lambda_m^\\circ$ and plug into $K_a = \\frac{c\\alpha^2}{1 - \\alpha}$ without dropping $(1 - \\alpha)$."
+        ],
+        "formula_ids": [
+          "F09",
+          "F11",
+          "F12",
+          "F13"
+        ],
+        "data_example": {
+          "question": "A $0.025\\,\\text{M}$ $\\text{HCOOH}$ solution has $\\Lambda_m = 46.1\\,\\text{S cm}^2\\text{ mol}^{-1}$ and $\\Lambda_m^\\circ = 404.2\\,\\text{S cm}^2\\text{ mol}^{-1}$. Find $\\alpha$ and $K_a$.",
+          "steps": [
+            "$\\alpha = \\frac{46.1}{404.2} = 0.114$.",
+            "$K_a = \\frac{0.025 \\times (0.114)^2}{1 - 0.114} = \\frac{3.249 \\times 10^{-4}}{0.886}$.",
+            "$K_a = 3.67 \\times 10^{-4}\\,\\text{mol L}^{-1}$."
+          ],
+          "answer": "$\\alpha = 0.114$ and $K_a = 3.67 \\times 10^{-4}\\,\\text{mol L}^{-1}$."
+        }
+      },
+      {
+        "id": "QD05",
+        "title": "Faraday charge and mass deposited",
+        "visual_ref": null,
+        "when_question_says": "Current $I$ passes for time $t$, or asks how many Faradays or coulombs reduce or oxidise $1\\,\\text{mol}$ of a species.",
+        "steps": [
+          "Convert time $t$ into seconds and compute total charge $Q = It$.",
+          "Write the electrode half-reaction to lock electrons $n$ per mole; charge for $1\\,\\text{mol}$ is $n\\,\\text{F} = n \\times 96500\\,\\text{C}$.",
+          "Compute deposited mass via $w = \\frac{M_{\\text{molar}}It}{nF}$ (or use equivalent-weight ratios for cells in series)."
+        ],
+        "formula_ids": [
+          "F14",
+          "F15",
+          "F16"
+        ],
+        "data_example": {
+          "question": "Find the mass of $\\text{Cu}$ ($63.5\\,\\text{g mol}^{-1}$) deposited when $2\\,\\text{A}$ passes through $\\text{CuSO}_4$ for $10\\,\\text{min}$ ($1\\,\\text{F} = 96500\\,\\text{C mol}^{-1}$).",
+          "steps": [
+            "Time and charge: $t = 10 \\times 60 = 600\\,\\text{s}$; $Q = 2 \\times 600 = 1200\\,\\text{C}$.",
+            "Cathode reaction: $\\text{Cu}^{2+} + 2e^- \\rightarrow \\text{Cu}$, so $n = 2$.",
+            "Mass: $w = \\frac{63.5 \\times 1200}{2 \\times 96500} = \\frac{76200}{193000} = 0.395\\,\\text{g}$."
+          ],
+          "answer": "$0.395\\,\\text{g}$ of $\\text{Cu}$."
+        }
+      },
+      {
+        "id": "QD06",
+        "title": "Products of electrolysis selection",
+        "visual_ref": "CHEM12-CH02-M03",
+        "when_question_says": "Predict products at cathode and anode for molten vs aqueous salts, inert $\\text{Pt}$ vs reactive $\\text{Cu}/\\text{Ag}$ electrodes, or dilute vs concentrated $\\text{H}_2\\text{SO}_4$.",
+        "steps": [
+          "Check the anode material first: a reactive metal anode ($\\text{Cu}$ or $\\text{Ag}$) oxidises and dissolves itself.",
+          "With inert $\\text{Pt}$ electrodes, the cathode reduces the species with higher $E^\\circ_{\\text{red}}$ and the anode oxidises the species with lower $E^\\circ_{\\text{red}}$.",
+          "Apply the two board exceptions: aqueous $\\text{Cl}^-$ beats $\\text{H}_2\\text{O}$ at the anode due to $\\text{O}_2$ overpotential, and concentrated $\\text{H}_2\\text{SO}_4$ oxidises $\\text{SO}_4^{2-}$ to $\\text{S}_2\\text{O}_8^{2-}$."
+        ],
+        "formula_ids": [
+          "F01"
+        ],
+        "data_example": {
+          "question": "Predict the cathode and anode products for aqueous $\\text{CuSO}_4$ with $\\text{Pt}$ electrodes versus $\\text{Cu}$ electrodes.",
+          "steps": [
+            "Cathode (both cases): $\\text{Cu}^{2+}$ ($E^\\circ = +0.34\\,\\text{V}$) beats $\\text{H}_2\\text{O}$ ($-0.83\\,\\text{V}$), so $\\text{Cu}(\\text{s})$ deposits.",
+            "Anode with inert $\\text{Pt}$: water oxidises to $\\text{O}_2(\\text{g})$ via $2\\text{H}_2\\text{O}(\\text{l}) \\rightarrow \\text{O}_2(\\text{g}) + 4\\text{H}^+(\\text{aq}) + 4e^-$.",
+            "Anode with reactive $\\text{Cu}$: the copper anode dissolves via $\\text{Cu}(\\text{s}) \\rightarrow \\text{Cu}^{2+}(\\text{aq}) + 2e^-$."
+          ],
+          "answer": "$\\text{Pt}$ electrodes: $\\text{Cu}$ at cathode, $\\text{O}_2$ at anode; $\\text{Cu}$ electrodes: $\\text{Cu}$ deposits at cathode and dissolves at anode."
+        }
+      }
+    ],
+    "reaction_and_law_cards_part_1": [
+      {
+        "id": "R01",
+        "title": "Kohlrausch law of independent migration of ions",
+        "pyq_freq": "HIGH",
+        "cbse_marks": 2,
+        "visual_ref": null,
+        "linked_graph_id": "CHEM12-CH02-GRF01",
+        "one_line_board_definition": "Limiting molar conductivity ($\\Lambda_m^\\circ$) of an electrolyte is the sum of the individual limiting molar conductivity contributions of its cation and anion.",
+        "quick_rows": [
+          {
+            "label": "Law equation",
+            "detail": "$\\Lambda_m^\\circ = \\nu_+\\lambda_+^\\circ + \\nu_-\\lambda_-^\\circ$, where $\\nu_+$ and $\\nu_-$ are ion counts per formula unit."
+          },
+          {
+            "label": "Application 1 (weak electrolyte)",
+            "detail": "Find $\\Lambda_m^\\circ$ of weak electrolytes indirectly: $\\Lambda_m^\\circ(\\text{HAc}) = \\Lambda_m^\\circ(\\text{HCl}) + \\Lambda_m^\\circ(\\text{NaAc}) - \\Lambda_m^\\circ(\\text{NaCl})$ ($\\text{HAc}$ is $\\text{CH}_3\\text{COOH}$)."
+          },
+          {
+            "label": "Application 2 (alpha and Ka)",
+            "detail": "Find degree of dissociation $\\alpha = \\Lambda_m / \\Lambda_m^\\circ$ and dissociation constant $K_a = \\frac{c\\alpha^2}{1 - \\alpha}$."
+          },
+          {
+            "label": "Stoichiometric ion check",
+            "detail": "For $\\text{CaCl}_2$: $\\Lambda_m^\\circ = \\lambda_{\\text{Ca}^{2+}}^\\circ + 2\\lambda_{\\text{Cl}^-}^\\circ = 119.0 + 2(76.3) = 271.6\\,\\text{S cm}^2\\text{ mol}^{-1}$."
+          }
+        ],
+        "memory_hook": "Add the two strong salts that carry your weak ions, then subtract the spectator salt.",
+        "common_trap": "Forgetting to multiply $\\lambda^\\circ$ by ion stoichiometry, such as $2$ for $\\text{Cl}^-$ in $\\text{CaCl}_2$ or $2$ and $3$ in $\\text{Al}_2(\\text{SO}_4)_3$."
+      },
+      {
+        "id": "R02",
+        "title": "Faraday's laws of electrolysis and charge shortcuts",
+        "pyq_freq": "HIGH",
+        "cbse_marks": 2,
+        "visual_ref": null,
+        "linked_graph_id": null,
+        "one_line_board_definition": "First law: mass of chemical reaction at an electrode is directly proportional to electricity passed ($Q = It$); second law: same electricity liberates substances in proportion to their chemical equivalent weights ($M/n$).",
+        "quick_rows": [
+          {
+            "label": "First law formula",
+            "detail": "$w = ZIt = \\frac{M_{\\text{molar}}It}{nF}$ with $1\\,\\text{F} = 96487 \\approx 96500\\,\\text{C mol}^{-1}$."
+          },
+          {
+            "label": "Second law (series cells)",
+            "detail": "When identical charge $Q$ passes through cells in series: $\\frac{w_1}{w_2} = \\frac{E_1}{E_2} = \\frac{M_1/n_1}{M_2/n_2}$."
+          },
+          {
+            "label": "Metal reduction shortcuts (1 mol)",
+            "detail": "$\\text{Ag}^+ \\rightarrow \\text{Ag}$ needs $1\\,\\text{F}$; $\\text{Cu}^{2+} \\rightarrow \\text{Cu}$ needs $2\\,\\text{F}$; $\\text{Al}^{3+} \\rightarrow \\text{Al}$ needs $3\\,\\text{F}$."
+          },
+          {
+            "label": "Redox ion shortcuts (1 mol)",
+            "detail": "$\\text{MnO}_4^- \\rightarrow \\text{MnO}_2$ needs $3\\,\\text{F}$; $\\text{MnO}_4^- \\rightarrow \\text{Mn}^{2+}$ needs $5\\,\\text{F}$; $\\text{Cr}_2\\text{O}_7^{2-} \\rightarrow 2\\text{Cr}^{3+}$ needs $6\\,\\text{F}$."
+          },
+          {
+            "label": "Oxidation shortcuts (1 mol)",
+            "detail": "$1\\,\\text{mol H}_2\\text{O} \\rightarrow \\frac{1}{2}\\text{O}_2$ needs $2\\,\\text{F}$; $1\\,\\text{mol FeO} \\rightarrow \\frac{1}{2}\\text{Fe}_2\\text{O}_3$ needs $1\\,\\text{F}$."
+          }
+        ],
+        "memory_hook": "Faradays per mole equal the total oxidation-state change per formula unit.",
+        "common_trap": "Using $3\\,\\text{F}$ instead of $6\\,\\text{F}$ for $1\\,\\text{mol}$ of $\\text{Cr}_2\\text{O}_7^{2-}$ (two $\\text{Cr}$ atoms drop from $+6$ to $+3$)."
+      },
+      {
+        "id": "R04",
+        "title": "Lead storage battery (discharge and recharge)",
+        "pyq_freq": "HIGH",
+        "cbse_marks": 3,
+        "visual_ref": null,
+        "linked_graph_id": null,
+        "one_line_board_definition": "A rechargeable secondary battery used in automobiles and inverters, built with a spongy lead anode, a lead grid packed with $\\text{PbO}_2$ as cathode, and $38\\%$ aqueous $\\text{H}_2\\text{SO}_4$ electrolyte.",
+        "quick_rows": [
+          {
+            "label": "Anode (discharge)",
+            "detail": "$\\text{Pb}(\\text{s}) + \\text{SO}_4^{2-}(\\text{aq}) \\rightarrow \\text{PbSO}_4(\\text{s}) + 2e^-$."
+          },
+          {
+            "label": "Cathode (discharge)",
+            "detail": "$\\text{PbO}_2(\\text{s}) + \\text{SO}_4^{2-}(\\text{aq}) + 4\\text{H}^+(\\text{aq}) + 2e^-$ $\\rightarrow \\text{PbSO}_4(\\text{s}) + 2\\text{H}_2\\text{O}(\\text{l})$."
+          },
+          {
+            "label": "Overall discharge",
+            "detail": "$\\text{Pb}(\\text{s}) + \\text{PbO}_2(\\text{s}) + 2\\text{H}_2\\text{SO}_4(\\text{aq})$ $\\rightarrow 2\\text{PbSO}_4(\\text{s}) + 2\\text{H}_2\\text{O}(\\text{l})$ (acid density drops)."
+          },
+          {
+            "label": "Overall recharge",
+            "detail": "$2\\text{PbSO}_4(\\text{s}) + 2\\text{H}_2\\text{O}(\\text{l})$ $\\rightarrow \\text{Pb}(\\text{s}) + \\text{PbO}_2(\\text{s}) + 2\\text{H}_2\\text{SO}_4(\\text{aq})$ ($\\text{H}_2\\text{SO}_4$ regenerated)."
+          },
+          {
+            "label": "Recharge electrode conversion",
+            "detail": "External reverse current converts $\\text{PbSO}_4(\\text{s})$ back to $\\text{Pb}$ on the discharge-anode and to $\\text{PbO}_2$ on the discharge-cathode."
+          }
+        ],
+        "memory_hook": "Both electrodes turn into white $\\text{PbSO}_4$ during discharge and split back into $\\text{Pb}$ and $\\text{PbO}_2$ on recharge.",
+        "common_trap": "Writing $\\text{Pb}$ and $\\text{PbO}_2$ as products of discharge instead of $\\text{PbSO}_4$, or stating that acid density rises during discharge."
+      },
+      {
+        "id": "R05",
+        "title": "Hydrogen-oxygen fuel cell",
+        "pyq_freq": "HIGH",
+        "cbse_marks": 2,
+        "visual_ref": "CHEM12-CH02-M04",
+        "linked_graph_id": null,
+        "one_line_board_definition": "A continuous galvanic cell that oxidises $\\text{H}_2$ and reduces $\\text{O}_2$ across porous carbon electrodes with $\\text{Pt}$ or $\\text{Pd}$ catalysts in concentrated aqueous $\\text{NaOH}$ to form water.",
+        "quick_rows": [
+          {
+            "label": "Anode reaction",
+            "detail": "$2\\text{H}_2(\\text{g}) + 4\\text{OH}^-(\\text{aq}) \\rightarrow 4\\text{H}_2\\text{O}(\\text{l}) + 4e^-$."
+          },
+          {
+            "label": "Cathode reaction",
+            "detail": "$\\text{O}_2(\\text{g}) + 2\\text{H}_2\\text{O}(\\text{l}) + 4e^- \\rightarrow 4\\text{OH}^-(\\text{aq})$."
+          },
+          {
+            "label": "Overall reaction",
+            "detail": "$2\\text{H}_2(\\text{g}) + \\text{O}_2(\\text{g}) \\rightarrow 2\\text{H}_2\\text{O}(\\text{l})$ (condensed vapour supplied drinking water in the Apollo space programme)."
+          },
+          {
+            "label": "Other fuel-cell fuels",
+            "detail": "Methane ($\\text{CH}_4$) and methanol ($\\text{CH}_3\\text{OH}$)."
+          },
+          {
+            "label": "Three board advantages",
+            "detail": "High efficiency (about $70\\%$ versus $40\\%$ in thermal plants), pollution-free product (water), and continuous operation while reactants are fed."
+          }
+        ],
+        "memory_hook": "Alkaline $\\text{NaOH}$ medium means write $\\text{OH}^-$ (not $\\text{H}^+$) in both half-reactions.",
+        "common_trap": "Writing acidic $\\text{H}^+$ half-reactions for the NCERT $\\text{H}_2\\text{-O}_2$ fuel cell instead of the alkaline $\\text{OH}^-$ reactions."
+      }
+    ]
+  }
+},
+
+{
+  "batch_meta": {
+    "chapter_id": "CHEM12-CH02",
+    "schema_version": "3.0-chem-phys",
+    "batch": 2,
+    "total_batches": 8,
+    "level_key": "level_1_weak",
+    "is_final": false
+  },
+  "level_1_weak": {
+    "reaction_and_law_cards_part_2": [
+      {
+        "id": "R06",
+        "title": "Primary batteries: dry cell and mercury cell",
+        "pyq_freq": "HIGH",
+        "cbse_marks": 3,
+        "visual_ref": null,
+        "linked_graph_id": null,
+        "one_line_board_definition": "Primary batteries run the redox reaction only once and cannot be recharged; the Leclanche dry cell powers clocks at about $1.5\\,\\text{V}$, while the mercury cell powers hearing aids and watches at a steady $1.35\\,\\text{V}$.",
+        "quick_rows": [
+          {
+            "label": "Dry cell setup",
+            "detail": "Zinc cup anode, graphite rod surrounded by $\\text{MnO}_2$ plus carbon black cathode, and moist $\\text{NH}_4\\text{Cl} + \\text{ZnCl}_2$ electrolyte paste."
+          },
+          {
+            "label": "Dry cell reactions",
+            "detail": "Anode: $\\text{Zn}(\\text{s}) \\rightarrow \\text{Zn}^{2+} + 2e^-$. Cathode: $\\text{MnO}_2 + \\text{NH}_4^+ + e^- \\rightarrow \\text{MnO}(\\text{OH}) + \\text{NH}_3$ ($\\text{Mn}$ reduces $+4 \\rightarrow +3$; $\\text{NH}_3$ forms $[\\text{Zn}(\\text{NH}_3)_4]^{2+}$)."
+          },
+          {
+            "label": "Mercury cell setup",
+            "detail": "Zinc-mercury amalgam $\\text{Zn}(\\text{Hg})$ anode, paste of $\\text{HgO}$ and carbon cathode, and $\\text{KOH} + \\text{ZnO}$ electrolyte paste."
+          },
+          {
+            "label": "Mercury cell half-reactions",
+            "detail": "Anode: $\\text{Zn}(\\text{Hg}) + 2\\text{OH}^- \\rightarrow \\text{ZnO}(\\text{s}) + \\text{H}_2\\text{O} + 2e^-$. Cathode: $\\text{HgO}(\\text{s}) + \\text{H}_2\\text{O} + 2e^- \\rightarrow \\text{Hg}(\\text{l}) + 2\\text{OH}^-$."
+          },
+          {
+            "label": "Mercury cell overall and voltage",
+            "detail": "$\\text{Zn}(\\text{Hg}) + \\text{HgO}(\\text{s}) \\rightarrow \\text{ZnO}(\\text{s}) + \\text{Hg}(\\text{l})$. Voltage stays constant at $1.35\\,\\text{V}$ because no solution ion concentration changes during use."
+          }
+        ],
+        "memory_hook": "Dry cell uses $\\text{NH}_4\\text{Cl}$ and fades near $1.5\\,\\text{V}$; mercury cell has zero ions in its overall equation and holds $1.35\\,\\text{V}$.",
+        "common_trap": "Writing $\\text{Mn}_2\\text{O}_3$ instead of $\\text{MnO}(\\text{OH})$ in the dry cell cathode reaction, or confusing the dry cell with a rechargeable secondary cell."
+      }
+    ],
+    "survival_formula_card_part_1": [
+      {
+        "id": "F01",
+        "title": "Standard cell potential",
+        "priority": "HIGH",
+        "visual_ref": "CHEM12-CH02-FIG02",
+        "linked_graph_id": null,
+        "exam_formula_latex": "E^\\circ_{\\text{cell}} = E^\\circ_{\\text{cathode}} - E^\\circ_{\\text{anode}}",
+        "formal_board_form": [
+          {
+            "label": "IUPAC cell notation form",
+            "formula_latex": "E^\\circ_{\\text{cell}} = E^\\circ_{\\text{right}} - E^\\circ_{\\text{left}}",
+            "when_required": "Write when the question gives galvanic cell notation with anode on the left and cathode on the right."
+          }
+        ],
+        "symbols_table": [
+          {
+            "sym": "E^\\circ_{\\text{cell}}",
+            "means": "Standard emf of the galvanic cell at $1\\,\\text{M}$ and $298\\,\\text{K}$",
+            "unit": "V"
+          },
+          {
+            "sym": "E^\\circ_{\\text{cathode}}",
+            "means": "Standard reduction potential of the reduction (right) half-cell",
+            "unit": "V"
+          },
+          {
+            "sym": "E^\\circ_{\\text{anode}}",
+            "means": "Standard reduction potential of the oxidation (left) half-cell",
+            "unit": "V"
+          }
+        ],
+        "when_to_use": "Use to calculate standard emf from Table 2.1 reduction potentials, or to test reaction spontaneity ($E^\\circ_{\\text{cell}} > 0$ is spontaneous).",
+        "stoichiometry_sign_rule": "Always substitute standard reduction potentials. Never multiply $E^\\circ$ by stoichiometric coefficients when balancing electrons because electrode potential is an intensive property.",
+        "board_example": {
+          "source_tag": "NCERT 2.2.1",
+          "question_latex": "Calculate $E^\\circ_{\\text{cell}}$ for the Daniell cell $\\text{Zn}(\\text{s}) \\mid \\text{Zn}^{2+}(1\\,\\text{M}) \\parallel \\text{Cu}^{2+}(1\\,\\text{M}) \\mid \\text{Cu}(\\text{s})$. Given $E^\\circ_{\\text{Cu}^{2+}/\\text{Cu}} = +0.34\\,\\text{V}$ and $E^\\circ_{\\text{Zn}^{2+}/\\text{Zn}} = -0.76\\,\\text{V}$.",
+          "steps": [
+            "Identify cathode (right) as $\\text{Cu}^{2+}/\\text{Cu}$ and anode (left) as $\\text{Zn}^{2+}/\\text{Zn}$.",
+            "Write $E^\\circ_{\\text{cell}} = E^\\circ_{\\text{cathode}} - E^\\circ_{\\text{anode}}$.",
+            "Substitute: $E^\\circ_{\\text{cell}} = 0.34 - (-0.76) = +1.10\\,\\text{V}$."
+          ],
+          "final_answer_latex": "E^\\circ_{\\text{cell}} = +1.10\\,\\text{V}"
+        }
+      },
+      {
+        "id": "F02",
+        "title": "Nernst equation for a galvanic cell",
+        "priority": "HIGH",
+        "visual_ref": null,
+        "linked_graph_id": null,
+        "exam_formula_latex": "E_{\\text{cell}} = E^\\circ_{\\text{cell}} - \\frac{0.059}{n}\\log Q",
+        "formal_board_form": [
+          {
+            "label": "General temperature form",
+            "formula_latex": "E_{\\text{cell}} = E^\\circ_{\\text{cell}} - \\frac{2.303RT}{nF}\\log Q",
+            "when_required": "Write for formula credit in derivations or whenever $T \\neq 298\\,\\text{K}$."
+          },
+          {
+            "label": "Reaction quotient",
+            "formula_latex": "Q = \\frac{[\\text{C}]^c[\\text{D}]^d}{[\\text{A}]^a[\\text{B}]^b}",
+            "when_required": "Write for $a\\text{A} + b\\text{B} \\rightarrow c\\text{C} + d\\text{D}$ with each aqueous ion raised to its balanced coefficient."
+          }
+        ],
+        "symbols_table": [
+          {
+            "sym": "E_{\\text{cell}}",
+            "means": "Cell potential at the given non-standard concentrations",
+            "unit": "V"
+          },
+          {
+            "sym": "E^\\circ_{\\text{cell}}",
+            "means": "Standard cell emf at $1\\,\\text{M}$ and $1\\,\\text{bar}$",
+            "unit": "V"
+          },
+          {
+            "sym": "n",
+            "means": "Moles of electrons transferred in the balanced redox equation",
+            "unit": "dimensionless"
+          },
+          {
+            "sym": "Q",
+            "means": "Reaction quotient (product ions over reactant ions)",
+            "unit": "dimensionless"
+          }
+        ],
+        "when_to_use": "Use to calculate cell emf whenever ion concentrations differ from $1\\,\\text{M}$ or gas pressures differ from $1\\,\\text{bar}$ at $298\\,\\text{K}$.",
+        "stoichiometry_sign_rule": "The factor $0.059\\,\\text{V}$ holds only at $298\\,\\text{K}$. Raise every aqueous ion concentration to its balanced coefficient and omit pure solids and pure liquids (activity $= 1$).",
+        "board_example": {
+          "source_tag": "NCERT Example 2.1",
+          "question_latex": "Calculate $E_{\\text{cell}}$ at $298\\,\\text{K}$ for $\\text{Mg}(\\text{s}) + 2\\text{Ag}^+(0.0001\\,\\text{M}) \\rightarrow \\text{Mg}^{2+}(0.130\\,\\text{M}) + 2\\text{Ag}(\\text{s})$ given $E^\\circ_{\\text{cell}} = 3.17\\,\\text{V}$.",
+          "steps": [
+            "From the balanced equation, $n = 2$ and $Q = \\frac{[\\text{Mg}^{2+}]}{[\\text{Ag}^+]^2}$.",
+            "Compute $Q = \\frac{0.130}{(10^{-4})^2} = 1.30 \\times 10^7$, so $\\log Q = 7.114$.",
+            "Substitute: $E_{\\text{cell}} = 3.17 - \\frac{0.059}{2}(7.114) = 3.17 - 0.21 = 2.96\\,\\text{V}$."
+          ],
+          "final_answer_latex": "E_{\\text{cell}} = 2.96\\,\\text{V}"
+        }
+      },
+      {
+        "id": "F04",
+        "title": "Gibbs energy and maximum electrical work",
+        "priority": "HIGH",
+        "visual_ref": null,
+        "linked_graph_id": null,
+        "exam_formula_latex": "\\Delta_r G^\\circ = -nFE^\\circ_{\\text{cell}}",
+        "formal_board_form": [
+          {
+            "label": "Non-standard Gibbs energy",
+            "formula_latex": "\\Delta_r G = -nFE_{\\text{cell}}",
+            "when_required": "Use when concentrations are non-standard and $E_{\\text{cell}}$ is known."
+          },
+          {
+            "label": "Equilibrium constant link",
+            "formula_latex": "\\Delta_r G^\\circ = -2.303RT\\log K_c",
+            "when_required": "Use when $K_c$ is given or asked alongside $\\Delta_r G^\\circ$."
+          }
+        ],
+        "symbols_table": [
+          {
+            "sym": "\\Delta_r G^\\circ",
+            "means": "Standard Gibbs energy change of the cell reaction",
+            "unit": "J mol⁻¹ or kJ mol⁻¹"
+          },
+          {
+            "sym": "n",
+            "means": "Moles of electrons transferred in the balanced cell equation",
+            "unit": "dimensionless"
+          },
+          {
+            "sym": "F",
+            "means": "Faraday constant ($96487 \\approx 96500$)",
+            "unit": "C mol⁻¹"
+          },
+          {
+            "sym": "E^\\circ_{\\text{cell}}",
+            "means": "Standard cell emf",
+            "unit": "V"
+          }
+        ],
+        "when_to_use": "Use to calculate $\\Delta_r G^\\circ$, maximum reversible work ($W_{\\max} = -\\Delta_r G^\\circ = nFE^\\circ_{\\text{cell}}$), or spontaneity of a redox reaction.",
+        "stoichiometry_sign_rule": "The minus sign is mandatory so a spontaneous cell ($E^\\circ_{\\text{cell}} > 0$) gives $\\Delta_r G^\\circ < 0$. Because $\\Delta_r G^\\circ$ is extensive, it scales with $n$. Output is in $\\text{J mol}^{-1}$; divide by $1000$ for $\\text{kJ mol}^{-1}$.",
+        "board_example": {
+          "source_tag": "NCERT Example 2.3",
+          "question_latex": "Calculate $\\Delta_r G^\\circ$ for $\\text{Zn}(\\text{s}) + \\text{Cu}^{2+}(\\text{aq}) \\rightarrow \\text{Zn}^{2+}(\\text{aq}) + \\text{Cu}(\\text{s})$ given $E^\\circ_{\\text{cell}} = 1.1\\,\\text{V}$ and $F = 96487\\,\\text{C mol}^{-1}$.",
+          "steps": [
+            "From the balanced cell reaction, $n = 2$.",
+            "Compute $\\Delta_r G^\\circ = -2 \\times 96487 \\times 1.1 = -212271.4\\,\\text{J mol}^{-1}$.",
+            "Divide by $1000$ to convert to kilojoules: $-212.27\\,\\text{kJ mol}^{-1}$."
+          ],
+          "final_answer_latex": "\\Delta_r G^\\circ = -212.27\\,\\text{kJ mol}^{-1}"
+        }
+      },
+      {
+        "id": "F06",
+        "title": "Resistance, resistivity, and conductance",
+        "priority": "MEDIUM",
+        "visual_ref": null,
+        "linked_graph_id": null,
+        "exam_formula_latex": "R = \\rho\\frac{l}{A}, \\quad \\kappa = \\frac{1}{\\rho}, \\quad G = \\frac{1}{R}",
+        "formal_board_form": [
+          {
+            "label": "Conductance via conductivity",
+            "formula_latex": "G = \\frac{1}{R} = \\kappa\\frac{A}{l}",
+            "when_required": "Use when linking conductance $G$, resistance $R$, and conductivity $\\kappa$ directly."
+          }
+        ],
+        "symbols_table": [
+          {
+            "sym": "R",
+            "means": "Electrical resistance of the electrolyte column",
+            "unit": "Ω"
+          },
+          {
+            "sym": "\\rho",
+            "means": "Resistivity (specific resistance) of the solution",
+            "unit": "Ω cm or Ω m"
+          },
+          {
+            "sym": "G",
+            "means": "Conductance ($1/R$, measured in siemens)",
+            "unit": "S or Ω⁻¹"
+          },
+          {
+            "sym": "\\kappa",
+            "means": "Conductivity ($1/\\rho$)",
+            "unit": "S cm⁻¹ or S m⁻¹"
+          },
+          {
+            "sym": "l, A",
+            "means": "Column length and cross-sectional area ($A = \\pi r^2$)",
+            "unit": "cm, cm² or m, m²"
+          }
+        ],
+        "when_to_use": "Use when a question gives the length $l$, diameter or area $A$, and resistance $R$ of a cylindrical solution column to find $\\rho$ and $\\kappa$.",
+        "stoichiometry_sign_rule": "Keep $l$ and $A$ in matching length units ($\\text{cm}$ with $\\text{cm}^2$, or $\\text{m}$ with $\\text{m}^2$). Always halve a given diameter ($r = d/2$) before calculating $A = \\pi r^2$.",
+        "board_example": {
+          "source_tag": "NCERT Example 2.5",
+          "question_latex": "A column of $0.05\\,\\text{M}$ $\\text{NaOH}$ of diameter $1\\,\\text{cm}$ and length $50\\,\\text{cm}$ has resistance $5.55 \\times 10^3\\,\\Omega$. Calculate its resistivity $\\rho$ and conductivity $\\kappa$.",
+          "steps": [
+            "Radius $r = 0.5\\,\\text{cm}$, so $A = 3.14 \\times (0.5)^2 = 0.785\\,\\text{cm}^2$.",
+            "Resistivity: $\\rho = \\frac{RA}{l} = \\frac{5.55 \\times 10^3 \\times 0.785}{50} = 87.135\\,\\Omega\\,\\text{cm}$.",
+            "Conductivity: $\\kappa = \\frac{1}{87.135} = 0.01148\\,\\text{S cm}^{-1}$."
+          ],
+          "final_answer_latex": "\\rho = 87.135\\,\\Omega\\,\\text{cm},\\; \\kappa = 0.01148\\,\\text{S cm}^{-1}"
+        }
+      },
+      {
+        "id": "F07",
+        "title": "Cell constant of a conductivity cell",
+        "priority": "HIGH",
+        "visual_ref": "CHEM12-CH02-M02",
+        "linked_graph_id": null,
+        "exam_formula_latex": "G^* = R\\kappa",
+        "formal_board_form": [
+          {
+            "label": "Geometric definition",
+            "formula_latex": "G^* = \\frac{l}{A} = R\\kappa",
+            "when_required": "Write when defining cell constant or deriving its dimension ($\\text{length}^{-1}$)."
+          }
+        ],
+        "symbols_table": [
+          {
+            "sym": "G^*",
+            "means": "Cell constant fixed by the cell geometry ($l/A$)",
+            "unit": "cm⁻¹ or m⁻¹"
+          },
+          {
+            "sym": "R",
+            "means": "Measured resistance of the standard solution in the cell",
+            "unit": "Ω"
+          },
+          {
+            "sym": "\\kappa",
+            "means": "Known conductivity of the standard solution (usually $\\text{KCl}$)",
+            "unit": "S cm⁻¹ or S m⁻¹"
+          }
+        ],
+        "when_to_use": "Use as step 1 whenever one conductivity cell is calibrated with a standard $\\text{KCl}$ solution before measuring an unknown electrolyte.",
+        "stoichiometry_sign_rule": "The cell constant $G^*$ stays constant for a given cell regardless of electrolyte, concentration, or temperature. Its unit follows $\\kappa$: $\\text{S cm}^{-1}$ gives $\\text{cm}^{-1}$ and $\\text{S m}^{-1}$ gives $\\text{m}^{-1}$.",
+        "board_example": {
+          "source_tag": "NCERT Exercise 2.9",
+          "question_latex": "The resistance of a conductivity cell containing $0.001\\,\\text{M}$ $\\text{KCl}$ at $298\\,\\text{K}$ is $1500\\,\\Omega$. Find the cell constant if $\\kappa = 0.146 \\times 10^{-3}\\,\\text{S cm}^{-1}$.",
+          "steps": [
+            "Write $G^* = R\\kappa$.",
+            "Substitute: $G^* = 1500\\,\\Omega \\times 0.146 \\times 10^{-3}\\,\\text{S cm}^{-1}$.",
+            "Evaluate ($\\Omega \\cdot \\text{S} = 1$): $G^* = 0.219\\,\\text{cm}^{-1}$."
+          ],
+          "final_answer_latex": "G^* = 0.219\\,\\text{cm}^{-1}"
+        }
+      }
+    ]
+  }
+}
+,
+
+{
+  "batch_meta": {
+    "chapter_id": "CHEM12-CH02",
+    "schema_version": "3.0-chem-phys",
+    "batch": 3,
+    "total_batches": 8,
+    "level_key": "level_1_weak",
+    "is_final": false
+  },
+  "level_1_weak": {
+    "survival_formula_card_part_2": [
+      {
+        "id": "F08",
+        "title": "Conductivity from cell constant and bridge",
+        "priority": "HIGH",
+        "visual_ref": null,
+        "linked_graph_id": null,
+        "exam_formula_latex": "\\kappa = \\frac{G^*}{R}",
+        "formal_board_form": [
+          {
+            "label": "Balanced Wheatstone bridge resistance",
+            "formula_latex": "R_2 = \\frac{R_1 R_4}{R_3}",
+            "when_required": "Use when three known bridge resistances $R_1$, $R_3$, and $R_4$ are given to find the unknown cell resistance $R_2$ before computing $\\kappa$."
+          }
+        ],
+        "symbols_table": [
+          {
+            "sym": "\\kappa",
+            "means": "Conductivity of the electrolytic solution",
+            "unit": "S cm⁻¹ or S m⁻¹"
+          },
+          {
+            "sym": "G^*",
+            "means": "Cell constant fixed by electrode geometry ($l/A$)",
+            "unit": "cm⁻¹ or m⁻¹"
+          },
+          {
+            "sym": "R",
+            "means": "Measured resistance of the solution in the cell",
+            "unit": "Ω"
+          }
+        ],
+        "when_to_use": "Use as step 2 of a conductivity-cell bridge problem after locking $G^*$ from a standard $\\text{KCl}$ reading, or whenever $G^*$ and $R$ are given directly.",
+        "stoichiometry_sign_rule": "The unit of $\\kappa$ always follows $G^*$: $\\text{cm}^{-1}$ gives $\\text{S cm}^{-1}$ and $\\text{m}^{-1}$ gives $\\text{S m}^{-1}$. Convert using $1\\,\\text{S cm}^{-1} = 100\\,\\text{S m}^{-1}$.",
+        "board_example": {
+          "source_tag": "NCERT Example 2.4",
+          "question_latex": "A conductivity cell with cell constant $G^* = 129\\,\\text{m}^{-1}$ shows resistance $R = 520\\,\\Omega$ when filled with $0.02\\,\\text{M}$ $\\text{KCl}$. Calculate its conductivity $\\kappa$.",
+          "steps": [
+            "Write the conductivity relation $\\kappa = \\frac{G^*}{R}$.",
+            "Substitute values: $\\kappa = \\frac{129\\,\\text{m}^{-1}}{520\\,\\Omega}$.",
+            "Evaluate: $\\kappa = 0.248\\,\\text{S m}^{-1} = 2.48 \\times 10^{-3}\\,\\text{S cm}^{-1}$."
+          ],
+          "final_answer_latex": "\\kappa = 0.248\\,\\text{S m}^{-1}"
+        }
+      },
+      {
+        "id": "F09",
+        "title": "Molar conductivity",
+        "priority": "HIGH",
+        "visual_ref": null,
+        "linked_graph_id": null,
+        "exam_formula_latex": "\\Lambda_m = \\frac{\\kappa \\times 1000}{M}",
+        "formal_board_form": [
+          {
+            "label": "SI concentration form",
+            "formula_latex": "\\Lambda_m = \\frac{\\kappa}{c}",
+            "when_required": "Use when $\\kappa$ is in $\\text{S m}^{-1}$ and concentration is converted to $c = 1000M$ in $\\text{mol m}^{-3}$."
+          },
+          {
+            "label": "Unit conversion relation",
+            "formula_latex": "1\\,\\text{S m}^2\\text{ mol}^{-1} = 10^4\\,\\text{S cm}^2\\text{ mol}^{-1}",
+            "when_required": "Use when converting molar conductivity between SI and common CGS-litre units."
+          }
+        ],
+        "symbols_table": [
+          {
+            "sym": "\\Lambda_m",
+            "means": "Molar conductivity of the electrolyte solution",
+            "unit": "S cm² mol⁻¹ or S m² mol⁻¹"
+          },
+          {
+            "sym": "\\kappa",
+            "means": "Conductivity of the solution",
+            "unit": "S cm⁻¹ or S m⁻¹"
+          },
+          {
+            "sym": "M",
+            "means": "Molarity of the solution",
+            "unit": "mol L⁻¹"
+          },
+          {
+            "sym": "c",
+            "means": "SI molar concentration ($1000M$)",
+            "unit": "mol m⁻³"
+          }
+        ],
+        "when_to_use": "Use whenever conductivity $\\kappa$ and molarity $M$ of an electrolyte are known to find molar conductivity $\\Lambda_m$.",
+        "stoichiometry_sign_rule": "Never plug $\\kappa$ in $\\text{S m}^{-1}$ into $\\frac{\\kappa \\times 1000}{M}$; that causes a $100\\times$ error. Use $\\times 1000$ strictly with $\\kappa$ in $\\text{S cm}^{-1}$, or convert $c = 1000M$ for SI.",
+        "board_example": {
+          "source_tag": "NCERT Exercise 2.8",
+          "question_latex": "The conductivity of $0.20\\,\\text{M}$ $\\text{KCl}$ at $298\\,\\text{K}$ is $0.0248\\,\\text{S cm}^{-1}$. Calculate its molar conductivity.",
+          "steps": [
+            "Confirm $\\kappa$ is in $\\text{S cm}^{-1}$, so $\\Lambda_m = \\frac{\\kappa \\times 1000}{M}$ applies directly.",
+            "Substitute: $\\Lambda_m = \\frac{0.0248 \\times 1000}{0.20} = \\frac{24.8}{0.20}$.",
+            "Evaluate with unit: $\\Lambda_m = 124\\,\\text{S cm}^2\\text{ mol}^{-1}$."
+          ],
+          "final_answer_latex": "\\Lambda_m = 124\\,\\text{S cm}^2\\text{ mol}^{-1}"
+        }
+      },
+      {
+        "id": "F11",
+        "title": "Kohlrausch law of independent migration",
+        "priority": "HIGH",
+        "visual_ref": null,
+        "linked_graph_id": null,
+        "exam_formula_latex": "\\Lambda_m^\\circ = \\nu_+\\lambda_+^\\circ + \\nu_-\\lambda_-^\\circ",
+        "formal_board_form": [
+          {
+            "label": "Three-salt weak-acid combination",
+            "formula_latex": "\\Lambda_m^\\circ(\\text{HAc}) = \\Lambda_m^\\circ(\\text{HCl}) + \\Lambda_m^\\circ(\\text{NaAc}) - \\Lambda_m^\\circ(\\text{NaCl})",
+            "when_required": "Use when $\\Lambda_m^\\circ$ values of strong electrolytes are given instead of individual ion conductivities ($\\text{HAc}$ is $\\text{CH}_3\\text{COOH}$)."
+          }
+        ],
+        "symbols_table": [
+          {
+            "sym": "\\Lambda_m^\\circ",
+            "means": "Limiting molar conductivity of the electrolyte at infinite dilution",
+            "unit": "S cm² mol⁻¹"
+          },
+          {
+            "sym": "\\nu_+, \\nu_-",
+            "means": "Number of cations and anions per formula unit",
+            "unit": "dimensionless"
+          },
+          {
+            "sym": "\\lambda_+^\\circ, \\lambda_-^\\circ",
+            "means": "Limiting molar conductivities of the cation and anion",
+            "unit": "S cm² mol⁻¹"
+          }
+        ],
+        "when_to_use": "Use to compute $\\Lambda_m^\\circ$ of any electrolyte from ion $\\lambda^\\circ$ data, or $\\Lambda_m^\\circ$ of a weak electrolyte ($\\text{CH}_3\\text{COOH}$, $\\text{NH}_4\\text{OH}$, $\\text{H}_2\\text{O}$) from three strong salts.",
+        "stoichiometry_sign_rule": "Multiply each ion's $\\lambda^\\circ$ by its stoichiometric count in the formula, such as $2\\lambda_{\\text{Al}^{3+}}^\\circ + 3\\lambda_{\\text{SO}_4^{2-}}^\\circ$ for $\\text{Al}_2(\\text{SO}_4)_3$. Verify that spectator ions cancel in three-salt algebra.",
+        "board_example": {
+          "source_tag": "NCERT Example 2.7",
+          "question_latex": "Calculate $\\Lambda_m^\\circ$ for $\\text{CaCl}_2$ given $\\lambda_{\\text{Ca}^{2+}}^\\circ = 119.0\\,\\text{S cm}^2\\text{ mol}^{-1}$ and $\\lambda_{\\text{Cl}^-}^\\circ = 76.3\\,\\text{S cm}^2\\text{ mol}^{-1}$.",
+          "steps": [
+            "Write ion dissociation: $\\text{CaCl}_2 \\rightarrow \\text{Ca}^{2+} + 2\\text{Cl}^-$, so $\\nu_+ = 1$ and $\\nu_- = 2$.",
+            "Apply Kohlrausch law: $\\Lambda_m^\\circ(\\text{CaCl}_2) = 119.0 + 2(76.3)$.",
+            "Add terms: $\\Lambda_m^\\circ(\\text{CaCl}_2) = 119.0 + 152.6 = 271.6\\,\\text{S cm}^2\\text{ mol}^{-1}$."
+          ],
+          "final_answer_latex": "\\Lambda_m^\\circ(\\text{CaCl}_2) = 271.6\\,\\text{S cm}^2\\text{ mol}^{-1}"
+        }
+      },
+      {
+        "id": "F12",
+        "title": "Degree of dissociation",
+        "priority": "HIGH",
+        "visual_ref": null,
+        "linked_graph_id": null,
+        "exam_formula_latex": "\\alpha = \\frac{\\Lambda_m}{\\Lambda_m^\\circ}",
+        "formal_board_form": [],
+        "symbols_table": [
+          {
+            "sym": "\\alpha",
+            "means": "Degree of dissociation of the weak electrolyte",
+            "unit": "dimensionless"
+          },
+          {
+            "sym": "\\Lambda_m",
+            "means": "Molar conductivity at concentration $c$",
+            "unit": "S cm² mol⁻¹"
+          },
+          {
+            "sym": "\\Lambda_m^\\circ",
+            "means": "Limiting molar conductivity at infinite dilution",
+            "unit": "S cm² mol⁻¹"
+          }
+        ],
+        "when_to_use": "Use after finding $\\Lambda_m$ and $\\Lambda_m^\\circ$ of a weak electrolyte to get the fraction dissociated before calculating $K_a$.",
+        "stoichiometry_sign_rule": "Keep $\\Lambda_m$ and $\\Lambda_m^\\circ$ in the same unit before dividing. Because $\\alpha$ is strictly between $0$ and $1$, any value above $1$ signals a unit or $\\times 1000$ error.",
+        "board_example": {
+          "source_tag": "NCERT Intext 2.9",
+          "question_latex": "The molar conductivity of $0.025\\,\\text{M}$ methanoic acid is $46.1\\,\\text{S cm}^2\\text{ mol}^{-1}$. Calculate $\\alpha$ given $\\lambda_{\\text{H}^+}^\\circ = 349.6$ and $\\lambda_{\\text{HCOO}^-}^\\circ = 54.6\\,\\text{S cm}^2\\text{ mol}^{-1}$.",
+          "steps": [
+            "Compute $\\Lambda_m^\\circ(\\text{HCOOH}) = 349.6 + 54.6 = 404.2\\,\\text{S cm}^2\\text{ mol}^{-1}$.",
+            "Apply $\\alpha = \\frac{\\Lambda_m}{\\Lambda_m^\\circ} = \\frac{46.1}{404.2}$.",
+            "Evaluate: $\\alpha = 0.114$."
+          ],
+          "final_answer_latex": "\\alpha = 0.114"
+        }
+      },
+      {
+        "id": "F14",
+        "title": "Electrical charge and Faraday relation",
+        "priority": "HIGH",
+        "visual_ref": null,
+        "linked_graph_id": null,
+        "exam_formula_latex": "Q = I \\times t",
+        "formal_board_form": [
+          {
+            "label": "Charge per mole of electrode species",
+            "formula_latex": "Q_{1\\,\\text{mol}} = nF",
+            "when_required": "Use when asked for Faradays or coulombs required to reduce or oxidise $1\\,\\text{mol}$ of a species."
+          },
+          {
+            "label": "Number of electrons flowing",
+            "formula_latex": "N_e = \\frac{Q}{e}",
+            "when_required": "Use when asked for the count of electrons passing through a wire ($e = 1.6021 \\times 10^{-19}\\,\\text{C}$)."
+          }
+        ],
+        "symbols_table": [
+          {
+            "sym": "Q",
+            "means": "Quantity of electrical charge passed",
+            "unit": "C"
+          },
+          {
+            "sym": "I",
+            "means": "Steady electric current",
+            "unit": "A"
+          },
+          {
+            "sym": "t",
+            "means": "Time of current flow",
+            "unit": "s"
+          },
+          {
+            "sym": "F",
+            "means": "Faraday constant ($N_A e = 96487 \\approx 96500$)",
+            "unit": "C mol⁻¹"
+          },
+          {
+            "sym": "n",
+            "means": "Moles of electrons transferred per mole of species",
+            "unit": "dimensionless"
+          }
+        ],
+        "when_to_use": "Use to convert current and time into coulombs $Q$, count electrons flowing through a wire, or find Faradays and coulombs for redox stoichiometry.",
+        "stoichiometry_sign_rule": "Always convert minutes ($\\times 60$) or hours ($\\times 3600$) into seconds before computing $Q = It$. Check whether the question specifies $96500\\,\\text{C mol}^{-1}$ or $96487\\,\\text{C mol}^{-1}$.",
+        "board_example": {
+          "source_tag": "NCERT Intext 2.10",
+          "question_latex": "If a current of $0.5\\,\\text{A}$ flows through a metallic wire for $2\\,\\text{hours}$, how many electrons flow through the wire?",
+          "steps": [
+            "Convert time to seconds: $t = 2 \\times 3600 = 7200\\,\\text{s}$.",
+            "Calculate total charge: $Q = 0.5 \\times 7200 = 3600\\,\\text{C}$.",
+            "Divide by electron charge: $N_e = \\frac{3600}{1.6021 \\times 10^{-19}} = 2.247 \\times 10^{22}$."
+          ],
+          "final_answer_latex": "N_e = 2.247 \\times 10^{22}\\,\\text{electrons}"
+        }
+      }
+    ]
+  }
+}
+,
+
+
+{
+  "batch_meta": {
+    "chapter_id": "CHEM12-CH02",
+    "schema_version": "3.0-chem-phys",
+    "batch": 4,
+    "total_batches": 8,
+    "level_key": "level_1_weak",
+    "is_final": false
+  },
+  "level_1_weak": {
+    "derivations": [
+      {
+        "id": "D01",
+        "title": "Nernst equation for a galvanic cell at 298 K",
+        "cbse_marks": 3,
+        "pyq_freq": "HIGH",
+        "board_question_asked": "Derive the Nernst equation for the Daniell cell at $298\\,\\text{K}$ and generalise it for $a\\text{A} + b\\text{B} \\xrightarrow{ne^-} c\\text{C} + d\\text{D}$.",
+        "visual_refs": [
+          "CHEM12-CH02-FIG01"
+        ],
+        "diagram_checklist": [
+          "Draw the $\\text{Zn}$ anode ($-$) in $\\text{ZnSO}_4(\\text{aq})$ on the left and the $\\text{Cu}$ cathode ($+$) in $\\text{CuSO}_4(\\text{aq})$ on the right.",
+          "Connect both electrolyte beakers internally with an inverted U-shaped salt bridge.",
+          "Mark electron flow from $\\text{Zn}$ to $\\text{Cu}$ and conventional current from $\\text{Cu}$ to $\\text{Zn}$."
+        ],
+        "steps": [
+          {
+            "step_no": 1,
+            "board_exam_step_latex": "E_{\\text{Cu}^{2+}/\\text{Cu}} = E^\\circ_{\\text{Cu}^{2+}/\\text{Cu}} - \\frac{RT}{2F}\\ln\\frac{1}{[\\text{Cu}^{2+}]}",
+            "step_visual_ref": "CHEM12-CH02-FIG01",
+            "cbse_marks": 0.5
+          },
+          {
+            "step_no": 2,
+            "board_exam_step_latex": "E_{\\text{Zn}^{2+}/\\text{Zn}} = E^\\circ_{\\text{Zn}^{2+}/\\text{Zn}} - \\frac{RT}{2F}\\ln\\frac{1}{[\\text{Zn}^{2+}]}",
+            "step_visual_ref": null,
+            "cbse_marks": 0.5
+          },
+          {
+            "step_no": 3,
+            "board_exam_step_latex": "E_{\\text{cell}} = E^\\circ_{\\text{cell}} - \\frac{RT}{2F}\\left(\\ln\\frac{1}{[\\text{Cu}^{2+}]} - \\ln\\frac{1}{[\\text{Zn}^{2+}]}\\right)",
+            "step_visual_ref": null,
+            "cbse_marks": 0.5
+          },
+          {
+            "step_no": 4,
+            "board_exam_step_latex": "E_{\\text{cell}} = E^\\circ_{\\text{cell}} - \\frac{RT}{2F}\\ln\\frac{[\\text{Zn}^{2+}]}{[\\text{Cu}^{2+}]}",
+            "step_visual_ref": null,
+            "cbse_marks": 0.5
+          },
+          {
+            "step_no": 5,
+            "board_exam_step_latex": "\\frac{2.303RT}{F} = \\frac{2.303(8.314)(298)}{96487} = 0.059\\,\\text{V}",
+            "step_visual_ref": null,
+            "cbse_marks": 0.5
+          },
+          {
+            "step_no": 6,
+            "board_exam_step_latex": "E_{\\text{cell}} = E^\\circ_{\\text{cell}} - \\frac{0.059}{n}\\log\\frac{[\\text{C}]^c[\\text{D}]^d}{[\\text{A}]^a[\\text{B}]^b}",
+            "step_visual_ref": null,
+            "cbse_marks": 0.5
+          }
+        ],
+        "final_box": {
+          "formula_latex": "E_{\\text{cell}} = E^\\circ_{\\text{cell}} - \\frac{0.059}{n}\\log\\frac{[\\text{C}]^c[\\text{D}]^d}{[\\text{A}]^a[\\text{B}]^b}",
+          "si_unit": "V",
+          "condition": "Valid at $298\\,\\text{K}$ ($25^\\circ\\text{C}$) with pure solids and pure liquids taken as unity."
+        },
+        "mistakes_to_avoid": [
+          "Flipping the quotient to reactant over product while keeping a minus sign before $\\frac{0.059}{n}$.",
+          "Forgetting to convert natural log $\\ln$ to base-10 $\\log$ using $2.303$."
+        ],
+        "exam_tips": [
+          "Always start with reduction potentials for both half-cells before taking $E_{\\text{cathode}} - E_{\\text{anode}}$.",
+          "Show $R = 8.314\\,\\text{J K}^{-1}\\text{ mol}^{-1}$, $T = 298\\,\\text{K}$, and $F = 96487\\,\\text{C mol}^{-1}$ explicitly to lock full step marks."
+        ]
+      }
+    ],
+    "graphs": [
+      {
+        "id": "CHEM12-CH02-GRF01",
+        "title": "Molar conductivity vs square root of concentration",
+        "plot_type": "comparison_curve",
+        "x_axis": {
+          "symbol": "√c",
+          "label_text": "Square root of concentration",
+          "unit": "(mol L⁻¹)¹/²",
+          "min": 0,
+          "max": 0.45,
+          "ticks": [
+            0,
+            0.1,
+            0.2,
+            0.3,
+            0.4
+          ]
+        },
+        "y_axis": {
+          "symbol": "Λm",
+          "label_text": "Molar conductivity",
+          "unit": "S cm² mol⁻¹",
+          "min": 0,
+          "max": 420,
+          "ticks": [
+            0,
+            100,
+            200,
+            300,
+            400
+          ]
+        },
+        "curves": [
+          {
+            "label": "KCl (strong electrolyte)",
+            "math_js_expr": "150 - 90 * x",
+            "equation_latex": "\\Lambda_m = \\Lambda_m^\\circ - Ac^{1/2}",
+            "domain": [
+              0.02,
+              0.35
+            ],
+            "style": "solid"
+          },
+          {
+            "label": "KCl extrapolation to c = 0",
+            "math_js_expr": "150 - 90 * x",
+            "equation_latex": "\\Lambda_m^\\circ = 150\\,\\text{S cm}^2\\text{ mol}^{-1}",
+            "domain": [
+              0,
+              0.02
+            ],
+            "style": "dashed"
+          },
+          {
+            "label": "CH₃COOH (weak electrolyte)",
+            "math_js_expr": "390.5 * ((-0.0000178 + Math.sqrt(0.0000178 * 0.0000178 + 4 * 0.0000178 * x * x)) / (2 * x * x))",
+            "equation_latex": "K_a = \\frac{c\\Lambda_m^2}{\\Lambda_m^\\circ(\\Lambda_m^\\circ - \\Lambda_m)}",
+            "domain": [
+              0.001,
+              0.4
+            ],
+            "style": "solid"
+          }
+        ],
+        "simple_shape": "Strong electrolyte ($\\text{KCl}$) gives a gentle downward straight line, whereas weak electrolyte ($\\text{CH}_3\\text{COOH}$) rises steeply almost parallel to the y-axis near $c = 0$.",
+        "slope_in_simple_words": "For a strong electrolyte, the straight-line slope is $-A$ and the y-intercept at $c^{1/2} = 0$ gives $\\Lambda_m^\\circ$ directly.",
+        "key_points": [
+          "Extrapolating the $\\text{KCl}$ line to $c^{1/2} = 0$ hits $\\Lambda_m^\\circ = 150\\,\\text{S cm}^2\\text{ mol}^{-1}$.",
+          "The steep left arm of $\\text{CH}_3\\text{COOH}$ reflects a sharp jump in degree of dissociation $\\alpha$ on dilution.",
+          "Because the weak-electrolyte curve runs almost parallel to the y-axis, $\\Lambda_m^\\circ$ cannot be read graphically and needs Kohlrausch law."
+        ],
+        "critical_markers": [
+          {
+            "x": 0,
+            "y": 150,
+            "label": "Intercept = Λ°m (KCl)",
+            "marker_type": "intercept"
+          },
+          {
+            "x": 0.2,
+            "y": 132,
+            "label": "Slope = -A (KCl)",
+            "marker_type": "slope_point"
+          },
+          {
+            "x": 0.002,
+            "y": 328.4,
+            "label": "Steep rise (CH₃COOH)",
+            "marker_type": "asymptote"
+          }
+        ],
+        "board_question_example": {
+          "question_latex": "From the $\\Lambda_m$ vs $c^{1/2}$ plot, identify which curve represents $\\text{KCl}$ and which represents $\\text{CH}_3\\text{COOH}$, and state how $\\Lambda_m^\\circ$ is found for each.",
+          "steps": [
+            "The straight line with gentle negative slope represents the strong electrolyte $\\text{KCl}$; extrapolate it to $c^{1/2} = 0$ to read $\\Lambda_m^\\circ$ from the y-intercept.",
+            "The steeply rising curve represents the weak electrolyte $\\text{CH}_3\\text{COOH}$; since it approaches the y-axis almost vertically, find $\\Lambda_m^\\circ$ using Kohlrausch law."
+          ],
+          "final_answer_latex": "\\text{Linear: KCl (extrapolate)};\\; \\text{Steep curve: CH}_3\\text{COOH (Kohlrausch law)}"
+        }
+      }
+    ],
+    "worked_examples": [
+      {
+        "id": "WE01",
+        "archetype_id": "A02",
+        "title": "Standard 1:2 Nernst emf calculation",
+        "source_tag": "CBSE 2026 [56/5/3 Q22]",
+        "cbse_marks": 3,
+        "formula_ids": [
+          "F01",
+          "F02"
+        ],
+        "requires_diagram": false,
+        "visual_mode": "none",
+        "visual_refs": [],
+        "problem_statement_latex": "Calculate the emf of the cell $\\text{Zn}(\\text{s}) \\mid \\text{Zn}^{2+}(0.1\\,\\text{M}) \\parallel \\text{Ag}^+(0.01\\,\\text{M}) \\mid \\text{Ag}(\\text{s})$ at $298\\,\\text{K}$. Given $E^\\circ_{\\text{Zn}^{2+}/\\text{Zn}} = -0.76\\,\\text{V}$, $E^\\circ_{\\text{Ag}^+/\\text{Ag}} = +0.80\\,\\text{V}$, and $\\log 10 = 1$.",
+        "given_extracted": "E^\\circ_{\\text{Zn}^{2+}/\\text{Zn}} = -0.76\\,\\text{V},\\; E^\\circ_{\\text{Ag}^+/\\text{Ag}} = +0.80\\,\\text{V},\\; [\\text{Zn}^{2+}] = 0.1\\,\\text{M},\\; [\\text{Ag}^+] = 0.01\\,\\text{M},\\; T = 298\\,\\text{K}",
+        "steps": [
+          {
+            "step_no": 1,
+            "board_exam_step_latex": "\\text{Zn} + 2\\text{Ag}^+ \\rightarrow \\text{Zn}^{2+} + 2\\text{Ag},\\; n = 2",
+            "step_visual_ref": null,
+            "cbse_marks": 0.5
+          },
+          {
+            "step_no": 2,
+            "board_exam_step_latex": "E^\\circ_{\\text{cell}} = 0.80 - (-0.76) = +1.56\\,\\text{V}",
+            "step_visual_ref": null,
+            "cbse_marks": 0.5
+          },
+          {
+            "step_no": 3,
+            "board_exam_step_latex": "E_{\\text{cell}} = E^\\circ_{\\text{cell}} - \\frac{0.059}{2}\\log\\frac{[\\text{Zn}^{2+}]}{[\\text{Ag}^+]^2}",
+            "step_visual_ref": null,
+            "cbse_marks": 0.5
+          },
+          {
+            "step_no": 4,
+            "board_exam_step_latex": "E_{\\text{cell}} = 1.56 - 0.0295\\log\\frac{0.1}{(0.01)^2}",
+            "step_visual_ref": null,
+            "cbse_marks": 0.5
+          },
+          {
+            "step_no": 5,
+            "board_exam_step_latex": "\\log\\frac{0.1}{10^{-4}} = \\log(10^3) = 3",
+            "step_visual_ref": null,
+            "cbse_marks": 0.5
+          },
+          {
+            "step_no": 6,
+            "board_exam_step_latex": "E_{\\text{cell}} = 1.56 - 0.0885 = 1.4715\\,\\text{V}",
+            "step_visual_ref": null,
+            "cbse_marks": 0.5
+          }
+        ],
+        "final_answer_latex": "E_{\\text{cell}} = 1.47\\,\\text{V}",
+        "common_slip": "Forgetting to square $[\\text{Ag}^+]$ in the quotient, or doubling $E^\\circ_{\\text{Ag}^+/\\text{Ag}}$ to $+1.60\\,\\text{V}$."
+      },
+      {
+        "id": "WE02",
+        "archetype_id": "A05",
+        "title": "Two-step conductivity cell constant bridge",
+        "source_tag": "NCERT Example 2.4",
+        "cbse_marks": 3,
+        "formula_ids": [
+          "F07",
+          "F08",
+          "F09"
+        ],
+        "requires_diagram": false,
+        "visual_mode": "none",
+        "visual_refs": [],
+        "problem_statement_latex": "Resistance of a conductivity cell filled with $0.1\\,\\text{mol L}^{-1}$ $\\text{KCl}$ solution is $100\\,\\Omega$. If the resistance of the same cell filled with $0.02\\,\\text{mol L}^{-1}$ $\\text{KCl}$ solution is $520\\,\\Omega$, calculate the conductivity and molar conductivity of $0.02\\,\\text{mol L}^{-1}$ $\\text{KCl}$. Given conductivity of $0.1\\,\\text{mol L}^{-1}$ $\\text{KCl} = 1.29\\,\\text{S m}^{-1}$.",
+        "given_extracted": "R_1 = 100\\,\\Omega,\\; \\kappa_1 = 1.29\\,\\text{S m}^{-1},\\; R_2 = 520\\,\\Omega,\\; M_2 = 0.02\\,\\text{mol L}^{-1}",
+        "steps": [
+          {
+            "step_no": 1,
+            "board_exam_step_latex": "G^* = R_1\\kappa_1 = 100 \\times 1.29 = 129\\,\\text{m}^{-1}",
+            "step_visual_ref": null,
+            "cbse_marks": 0.5
+          },
+          {
+            "step_no": 2,
+            "board_exam_step_latex": "\\kappa_2 = \\frac{G^*}{R_2} = \\frac{129}{520} = 0.248\\,\\text{S m}^{-1}",
+            "step_visual_ref": null,
+            "cbse_marks": 0.5
+          },
+          {
+            "step_no": 3,
+            "board_exam_step_latex": "\\kappa_2 = 2.48 \\times 10^{-3}\\,\\text{S cm}^{-1}",
+            "step_visual_ref": null,
+            "cbse_marks": 0.5
+          },
+          {
+            "step_no": 4,
+            "board_exam_step_latex": "c_2 = 1000 \\times 0.02 = 20\\,\\text{mol m}^{-3}",
+            "step_visual_ref": null,
+            "cbse_marks": 0.5
+          },
+          {
+            "step_no": 5,
+            "board_exam_step_latex": "\\Lambda_m = \\frac{0.248}{20} = 1.24 \\times 10^{-2}\\,\\text{S m}^2\\text{ mol}^{-1}",
+            "step_visual_ref": null,
+            "cbse_marks": 0.5
+          },
+          {
+            "step_no": 6,
+            "board_exam_step_latex": "\\Lambda_m = 124\\,\\text{S cm}^2\\text{ mol}^{-1}",
+            "step_visual_ref": null,
+            "cbse_marks": 0.5
+          }
+        ],
+        "final_answer_latex": "\\kappa = 0.248\\,\\text{S m}^{-1},\\; \\Lambda_m = 124\\,\\text{S cm}^2\\text{ mol}^{-1}",
+        "common_slip": "Plugging $\\kappa = 0.248\\,\\text{S m}^{-1}$ directly into $\\frac{1000\\kappa}{M}$ instead of matching $\\text{S cm}^{-1}$ or converting $c = 20\\,\\text{mol m}^{-3}$."
+      },
+      {
+        "id": "WE03",
+        "archetype_id": "A07",
+        "title": "Faraday first law mass of nickel deposited",
+        "source_tag": "NCERT Exercise 2.15",
+        "cbse_marks": 2,
+        "formula_ids": [
+          "F14",
+          "F15"
+        ],
+        "requires_diagram": false,
+        "visual_mode": "none",
+        "visual_refs": [],
+        "problem_statement_latex": "A solution of $\\text{Ni}(\\text{NO}_3)_2$ is electrolysed between platinum electrodes using a current of $5\\,\\text{A}$ for $20\\,\\text{minutes}$. What mass of $\\text{Ni}$ is deposited at the cathode? (Atomic mass of $\\text{Ni} = 58.7\\,\\text{g mol}^{-1}$, $1\\,\\text{F} = 96500\\,\\text{C mol}^{-1}$)",
+        "given_extracted": "I = 5\\,\\text{A},\\; t = 20\\,\\text{min},\\; M_{\\text{Ni}} = 58.7\\,\\text{g mol}^{-1},\\; F = 96500\\,\\text{C mol}^{-1}",
+        "steps": [
+          {
+            "step_no": 1,
+            "board_exam_step_latex": "t = 20 \\times 60 = 1200\\,\\text{s},\\; Q = 5 \\times 1200 = 6000\\,\\text{C}",
+            "step_visual_ref": null,
+            "cbse_marks": 0.5
+          },
+          {
+            "step_no": 2,
+            "board_exam_step_latex": "\\text{Ni}^{2+}(\\text{aq}) + 2e^- \\rightarrow \\text{Ni}(\\text{s}),\\; n = 2",
+            "step_visual_ref": null,
+            "cbse_marks": 0.5
+          },
+          {
+            "step_no": 3,
+            "board_exam_step_latex": "w = \\frac{M_{\\text{Ni}} Q}{nF} = \\frac{58.7 \\times 6000}{2 \\times 96500}",
+            "step_visual_ref": null,
+            "cbse_marks": 0.5
+          },
+          {
+            "step_no": 4,
+            "board_exam_step_latex": "w = \\frac{352200}{193000} = 1.825\\,\\text{g}",
+            "step_visual_ref": null,
+            "cbse_marks": 0.5
+          }
+        ],
+        "final_answer_latex": "w_{\\text{Ni}} = 1.825\\,\\text{g}",
+        "common_slip": "Using $20\\,\\text{min}$ directly in $Q = It$ without multiplying by $60$, or taking $n = 1$ instead of $n = 2$ for $\\text{Ni}^{2+}$."
+      }
+    ],
+    "diagram_refs": [
+      {
+        "id": "CHEM12-CH02-FIG01",
+        "title": "The Daniell galvanic cell",
+        "render_mode": "diagram_file",
+        "build_up_steps": [
+          "Draw two side-by-side beakers: a grey $\\text{Zn}$ rod in colourless $\\text{ZnSO}_4(\\text{aq})$ on the left and a reddish-brown $\\text{Cu}$ rod in pale blue $\\text{CuSO}_4(\\text{aq})$ on the right.",
+          "Connect both electrolytes internally with an inverted U-shaped salt bridge to maintain electrical neutrality.",
+          "Close the external wire through a voltmeter and draw opposite arrows showing electron flow from $\\text{Zn}$ to $\\text{Cu}$ and conventional current from $\\text{Cu}$ to $\\text{Zn}$ ($E^\\circ = 1.10\\,\\text{V}$)."
+        ],
+        "exam_drawing_rule": "Keep the anode ($\\text{Zn}$, negative) strictly on the left and the cathode ($\\text{Cu}$, positive) on the right, and always draw opposite arrows for electron flow and conventional current."
+      },
+      {
+        "id": "CHEM12-CH02-FIG02",
+        "title": "Standard hydrogen electrode (SHE)",
+        "render_mode": "diagram_file",
+        "build_up_steps": [
+          "Draw a beaker containing $1.00\\,\\text{M}$ $\\text{H}^+(\\text{aq})$ acid solution with a submerged outer glass jacket.",
+          "Place a thin inner glass tube carrying a sealed $\\text{Pt}$ wire attached to a square platinum foil coated with finely divided platinum black.",
+          "Add the side inlet for pure $\\text{H}_2(\\text{g})$ at $1\\,\\text{bar}$ and rising gas bubbles escaping around the foil ($E^\\circ = 0.00\\,\\text{V}$)."
+        ],
+        "exam_drawing_rule": "Label all three standard conditions explicitly for full marks: $\\text{H}_2(\\text{g})$ at $1\\,\\text{bar}$, $1.00\\,\\text{M}$ $\\text{H}^+(\\text{aq})$, and platinum foil coated with finely divided platinum black."
+      },
+      {
+        "id": "CHEM12-CH02-FIG03",
+        "title": "Galvanic vs electrolytic cell reversal",
+        "render_mode": "diagram_file",
+        "build_up_steps": [
+          "Show galvanic mode ($E_{\\text{ext}} < 1.1\\,\\text{V}$) on the left with $\\text{Zn}$ as anode ($-$) dissolving, $\\text{Cu}$ as cathode ($+$) gaining mass, and electrons moving left to right.",
+          "Mark the centre balance badge at $E_{\\text{ext}} = 1.1\\,\\text{V}$ where current $I = 0$ and the reaction stops.",
+          "Show electrolytic mode ($E_{\\text{ext}} > 1.1\\,\\text{V}$) on the right where the external source forces electrons from $\\text{Cu}$ to $\\text{Zn}$, flipping $\\text{Cu}$ to anode ($+$) and $\\text{Zn}$ to cathode ($-$)."
+        ],
+        "exam_drawing_rule": "Keep oxidation at the anode and reduction at the cathode in both modes while clearly flipping electrode polarity between galvanic (anode $-$) and electrolytic (anode $+$) panels."
+      }
+    ]
+  }
+}
+,
+
+{
+  "batch_meta": {
+    "chapter_id": "CHEM12-CH02",
+    "schema_version": "3.0-chem-phys",
+    "batch": 5,
+    "total_batches": 8,
+    "level_key": "level_2_moderate",
+    "is_final": false
+  },
+  "level_2_moderate": {
+    "tier_goal": "Master equilibrium constants, single-electrode potentials, weak-acid dissociation, Faraday mass stoichiometry, electrolysis product selection, corrosion, and the top six board reasoning questions.",
+    "formula_cards": [
+      {
+        "id": "F03",
+        "title": "Equilibrium constant from standard cell potential",
+        "priority": "HIGH",
+        "visual_ref": null,
+        "linked_graph_id": null,
+        "exam_formula_latex": "\\log K_c = \\frac{n E^\\circ_{\\text{cell}}}{0.059}",
+        "formal_board_form": [
+          {
+            "label": "General temperature form",
+            "formula_latex": "E^\\circ_{\\text{cell}} = \\frac{2.303 R T}{n F} \\log K_c",
+            "when_required": "Write when temperature is not $298\\,\\text{K}$ or when deriving from the Nernst equation."
+          },
+          {
+            "label": "Gibbs energy link",
+            "formula_latex": "\\Delta_r G^\\circ = -2.303 R T \\log K_c",
+            "when_required": "Use when $\\Delta_r G^\\circ$ is given directly instead of $E^\\circ_{\\text{cell}}$."
+          }
+        ],
+        "symbols_table": [
+          {
+            "sym": "K_c",
+            "means": "Equilibrium constant of the cell reaction",
+            "unit": "dimensionless"
+          },
+          {
+            "sym": "n",
+            "means": "Moles of electrons transferred in the balanced equation",
+            "unit": "dimensionless"
+          },
+          {
+            "sym": "E^\\circ_{\\text{cell}}",
+            "means": "Standard cell potential at $298\\,\\text{K}$",
+            "unit": "V"
+          }
+        ],
+        "when_to_use": "Use when a question asks for $\\log K_c$ or $K_c$ from $E^\\circ_{\\text{cell}}$, or gives $K_c$ to find $E^\\circ_{\\text{cell}}$ at $298\\,\\text{K}$.",
+        "stoichiometry_sign_rule": "At equilibrium, $E_{\\text{cell}} = 0$ and $Q = K_c$, so $K_c$ relates strictly to $E^\\circ_{\\text{cell}}$, never to $E_{\\text{cell}}$. Doubling the balanced equation doubles $n$ and doubles $\\log K_c$, which squares $K_c$.",
+        "board_example": {
+          "source_tag": "NCERT Example 2.2",
+          "question_latex": "Calculate the equilibrium constant of $\\text{Cu(s)} + 2\\text{Ag}^+(\\text{aq}) \\rightarrow \\text{Cu}^{2+}(\\text{aq}) + 2\\text{Ag(s)}$ given $E^\\circ_{\\text{cell}} = 0.46\\,\\text{V}$ at $298\\,\\text{K}$.",
+          "steps": [
+            "From the balanced cell reaction, $n = 2$.",
+            "Apply $\\log K_c = \\frac{n E^\\circ_{\\text{cell}}}{0.059}$.",
+            "$\\log K_c = \\frac{2 \\times 0.46}{0.059} = 15.593$.",
+            "$K_c = \\text{antilog}(15.593) = 3.92 \\times 10^{15}$."
+          ],
+          "final_answer_latex": "K_c = 3.92 \\times 10^{15}"
+        }
+      },
+      {
+        "id": "F05",
+        "title": "Single electrode Nernst equation",
+        "priority": "HIGH",
+        "visual_ref": null,
+        "linked_graph_id": null,
+        "exam_formula_latex": "E_{\\text{M}^{n+}/\\text{M}} = E^\\circ_{\\text{M}^{n+}/\\text{M}} - \\frac{0.059}{n} \\log \\frac{1}{[\\text{M}^{n+}]}",
+        "formal_board_form": [
+          {
+            "label": "General reduction half-cell",
+            "formula_latex": "E = E^\\circ - \\frac{2.303 R T}{n F} \\log \\frac{[\\text{Red}]}{[\\text{Ox}]}",
+            "when_required": "Use for multi-ion half-cells like $\\text{Cr}_2\\text{O}_7^{2-}/\\text{Cr}^{3+}$ or when $T \\neq 298\\,\\text{K}$."
+          },
+          {
+            "label": "Hydrogen electrode at 1 bar",
+            "formula_latex": "E_{\\text{H}^+/\\text{H}_2} = -0.059\\,\\text{pH}",
+            "when_required": "Use when $\\text{pH}$ of the solution in contact with a hydrogen electrode at $1\\,\\text{bar}$ is given."
+          }
+        ],
+        "symbols_table": [
+          {
+            "sym": "E_{\\text{M}^{n+}/\\text{M}}",
+            "means": "Electrode reduction potential at given ion molarity",
+            "unit": "V"
+          },
+          {
+            "sym": "E^\\circ_{\\text{M}^{n+}/\\text{M}}",
+            "means": "Standard reduction potential at $1\\,\\text{M}$ and $298\\,\\text{K}$",
+            "unit": "V"
+          },
+          {
+            "sym": "n",
+            "means": "Electrons gained in the reduction half-reaction",
+            "unit": "dimensionless"
+          },
+          {
+            "sym": "[\\text{M}^{n+}]",
+            "means": "Molar concentration of the aqueous metal ion",
+            "unit": "mol L⁻¹"
+          }
+        ],
+        "when_to_use": "Use when a question asks for the electrode potential of a single half-cell, such as a metal rod in its salt or a hydrogen electrode at a given $\\text{pH}$.",
+        "stoichiometry_sign_rule": "Always write the half-cell as reduction ($\\text{Ox} + n e^- \\rightarrow \\text{Red}$). Pure solid metal has activity $1$ in the numerator. Decreasing $[\\text{M}^{n+}]$ makes $E$ more negative.",
+        "board_example": {
+          "source_tag": "NCERT Intext 2.4",
+          "question_latex": "Calculate the potential of a hydrogen electrode in contact with a solution whose $\\text{pH}$ is $10$ at $298\\,\\text{K}$.",
+          "steps": [
+            "Write reduction: $\\text{H}^+(\\text{aq}) + e^- \\rightarrow \\frac{1}{2}\\text{H}_2(\\text{g})$, so $n = 1$ and $E^\\circ = 0\\,\\text{V}$.",
+            "Since $\\text{pH} = 10$, $[\\text{H}^+] = 10^{-10}\\,\\text{M}$.",
+            "$E = 0 - \\frac{0.059}{1} \\log \\frac{1}{10^{-10}} = -0.059 \\times 10$.",
+            "$E = -0.59\\,\\text{V}$."
+          ],
+          "final_answer_latex": "E = -0.59\\,\\text{V}"
+        }
+      },
+      {
+        "id": "F10",
+        "title": "Strong electrolyte dilution law",
+        "priority": "MEDIUM",
+        "visual_ref": null,
+        "linked_graph_id": "CHEM12-CH02-GRF01",
+        "exam_formula_latex": "\\Lambda_m = \\Lambda_m^\\circ - A c^{1/2}",
+        "formal_board_form": [],
+        "symbols_table": [
+          {
+            "sym": "\\Lambda_m",
+            "means": "Molar conductivity at concentration $c$",
+            "unit": "S cm² mol⁻¹"
+          },
+          {
+            "sym": "\\Lambda_m^\\circ",
+            "means": "Limiting molar conductivity (y-intercept at $c^{1/2} = 0$)",
+            "unit": "S cm² mol⁻¹"
+          },
+          {
+            "sym": "A",
+            "means": "Constant fixed by electrolyte charge type, solvent, and temperature",
+            "unit": "S cm² mol⁻¹ (mol L⁻¹)⁻¹/²"
+          },
+          {
+            "sym": "c",
+            "means": "Molar concentration of the strong electrolyte",
+            "unit": "mol L⁻¹"
+          }
+        ],
+        "when_to_use": "Use when interpreting straight-line $\\Lambda_m$ versus $c^{1/2}$ graphs of strong electrolytes like $\\text{KCl}$ or $\\text{NaCl}$ to identify intercept $\\Lambda_m^\\circ$ and slope $-A$.",
+        "stoichiometry_sign_rule": "The slope is negative ($-A$) because interionic drag lowers $\\Lambda_m$ as concentration rises. Electrolytes of the same charge type (1-1 like $\\text{NaCl}$, 2-1 like $\\text{CaCl}_2$, 2-2 like $\\text{MgSO}_4$) have the same value of $A$ in a given solvent and temperature.",
+        "board_example": {
+          "source_tag": "NCERT Example 2.6",
+          "question_latex": "For aqueous $\\text{KCl}$ at $298\\,\\text{K}$, $\\Lambda_m$ is $148.61\\,\\text{S cm}^2\\,\\text{mol}^{-1}$ at $c^{1/2} = 0.01407$ and $147.09\\,\\text{S cm}^2\\,\\text{mol}^{-1}$ at $c^{1/2} = 0.03145\\,(\\text{mol L}^{-1})^{1/2}$. Find $A$.",
+          "steps": [
+            "Match $\\Lambda_m = \\Lambda_m^\\circ - A c^{1/2}$ to $y = b + m x$, so slope $= -A$.",
+            "$-A = \\frac{147.09 - 148.61}{0.03145 - 0.01407} = \\frac{-1.52}{0.01738}$.",
+            "$-A = -87.46$, giving $A = 87.46\\,\\text{S cm}^2\\,\\text{mol}^{-1}/(\\text{mol L}^{-1})^{1/2}$."
+          ],
+          "final_answer_latex": "A = 87.46\\,\\text{S cm}^2\\,\\text{mol}^{-1}/(\\text{mol L}^{-1})^{1/2}"
+        }
+      },
+      {
+        "id": "F13",
+        "title": "Dissociation constant of a weak electrolyte",
+        "priority": "HIGH",
+        "visual_ref": null,
+        "linked_graph_id": null,
+        "exam_formula_latex": "K_a = \\frac{c \\alpha^2}{1 - \\alpha}",
+        "formal_board_form": [
+          {
+            "label": "Direct molar conductivity form",
+            "formula_latex": "K_a = \\frac{c \\Lambda_m^2}{\\Lambda_m^\\circ (\\Lambda_m^\\circ - \\Lambda_m)}",
+            "when_required": "Use to compute $K_a$ directly from $\\Lambda_m$ and $\\Lambda_m^\\circ$ without an intermediate $\\alpha$ step."
+          }
+        ],
+        "symbols_table": [
+          {
+            "sym": "K_a",
+            "means": "Dissociation constant of the weak acid or weak base",
+            "unit": "mol L⁻¹"
+          },
+          {
+            "sym": "c",
+            "means": "Molar concentration of the weak electrolyte",
+            "unit": "mol L⁻¹"
+          },
+          {
+            "sym": "\\alpha",
+            "means": "Degree of dissociation ($\\Lambda_m / \\Lambda_m^\\circ$)",
+            "unit": "dimensionless"
+          },
+          {
+            "sym": "\\Lambda_m^\\circ",
+            "means": "Limiting molar conductivity found via Kohlrausch law",
+            "unit": "S cm² mol⁻¹"
+          }
+        ],
+        "when_to_use": "Use in the final step of weak-acid ($\\text{CH}_3\\text{COOH}$, $\\text{HCOOH}$) or weak-base ($\\text{NH}_4\\text{OH}$) numericals after finding $\\Lambda_m$, $\\Lambda_m^\\circ$, and $\\alpha$.",
+        "stoichiometry_sign_rule": "Never drop $(1 - \\alpha)$ in the denominator because CBSE weak-acid problems routinely have $\\alpha$ around $0.10$ to $0.13$, where ignoring $\\alpha$ introduces a $12\\%$ error. The unit of $K_a$ matches $c$ ($\\text{mol L}^{-1}$).",
+        "board_example": {
+          "source_tag": "NCERT Intext 2.9",
+          "question_latex": "Molar conductivity of $0.025\\,\\text{mol L}^{-1}$ methanoic acid is $46.1\\,\\text{S cm}^2\\,\\text{mol}^{-1}$. Find $K_a$ given $\\lambda^\\circ(\\text{H}^+) = 349.6$ and $\\lambda^\\circ(\\text{HCOO}^-) = 54.6\\,\\text{S cm}^2\\,\\text{mol}^{-1}$.",
+          "steps": [
+            "$\\Lambda_m^\\circ = 349.6 + 54.6 = 404.2\\,\\text{S cm}^2\\,\\text{mol}^{-1}$.",
+            "$\\alpha = \\frac{46.1}{404.2} = 0.114$.",
+            "$K_a = \\frac{0.025 \\times (0.114)^2}{1 - 0.114} = \\frac{3.25 \\times 10^{-4}}{0.886}$.",
+            "$K_a = 3.67 \\times 10^{-4}\\,\\text{mol L}^{-1}$."
+          ],
+          "final_answer_latex": "K_a = 3.67 \\times 10^{-4}\\,\\text{mol L}^{-1}"
+        }
+      },
+      {
+        "id": "F15",
+        "title": "Faraday first law mass deposited",
+        "priority": "HIGH",
+        "visual_ref": null,
+        "linked_graph_id": null,
+        "exam_formula_latex": "w = \\frac{M_{\\text{molar}} I t}{n F}",
+        "formal_board_form": [
+          {
+            "label": "Electrochemical equivalent form",
+            "formula_latex": "w = Z I t = Z Q",
+            "when_required": "Use when electrochemical equivalent $Z = \\frac{M_{\\text{molar}}}{n F}$ is explicitly mentioned."
+          }
+        ],
+        "symbols_table": [
+          {
+            "sym": "w",
+            "means": "Mass of substance deposited or liberated at the electrode",
+            "unit": "g"
+          },
+          {
+            "sym": "M_{\\text{molar}}",
+            "means": "Molar mass of the deposited metal or evolved gas",
+            "unit": "g mol⁻¹"
+          },
+          {
+            "sym": "I",
+            "means": "Steady electric current passed through the cell",
+            "unit": "A"
+          },
+          {
+            "sym": "t",
+            "means": "Time of electrolysis converted into seconds",
+            "unit": "s"
+          },
+          {
+            "sym": "n",
+            "means": "Moles of electrons transferred per mole of species formed",
+            "unit": "dimensionless"
+          },
+          {
+            "sym": "F",
+            "means": "Faraday constant ($96487$ or $96500$)",
+            "unit": "C mol⁻¹"
+          }
+        ],
+        "when_to_use": "Use whenever current $I$ and time $t$ (or charge $Q$) are given to find mass deposited, or when mass deposited is given to find $I$ or $t$.",
+        "stoichiometry_sign_rule": "Convert minutes ($\\times 60$) or hours ($\\times 3600$) into seconds before multiplying. Match $n$ strictly to $1\\,\\text{mol}$ of the species in $M_{\\text{molar}}$: $n = 2$ for $\\text{Cu}^{2+} \\rightarrow \\text{Cu}$, $n = 3$ for $\\text{Al}^{3+} \\rightarrow \\text{Al}$, and $n = 4$ per mole of $\\text{O}_2$.",
+        "board_example": {
+          "source_tag": "NCERT Example 2.10",
+          "question_latex": "A solution of $\\text{CuSO}_4$ is electrolysed for $10$ minutes with a current of $1.5\\,\\text{A}$. Find the mass of $\\text{Cu}$ deposited ($M = 63\\,\\text{g mol}^{-1}$, $F = 96487\\,\\text{C mol}^{-1}$).",
+          "steps": [
+            "Convert time: $t = 10 \\times 60 = 600\\,\\text{s}$.",
+            "Charge passed: $Q = I t = 1.5 \\times 600 = 900\\,\\text{C}$.",
+            "Cathode reaction: $\\text{Cu}^{2+} + 2e^- \\rightarrow \\text{Cu(s)}$, so $n = 2$.",
+            "$w = \\frac{63 \\times 900}{2 \\times 96487} = 0.2938\\,\\text{g}$."
+          ],
+          "final_answer_latex": "w = 0.2938\\,\\text{g}"
+        }
+      }
+    ],
+    "reaction_and_law_cards": [
+      {
+        "id": "R03",
+        "title": "Products of electrolysis matrix (inert vs active electrodes)",
+        "pyq_freq": "HIGH",
+        "cbse_marks": 2,
+        "visual_ref": "CHEM12-CH02-M03",
+        "linked_graph_id": null,
+        "one_line_board_definition": "Electrolysis products depend on electrolyte state, concentration, electrode reactivity, $E^\\circ$ values, and kinetic overpotential.",
+        "quick_rows": [
+          {
+            "label": "Selection rule",
+            "detail": "Reactive metal anode ($\\text{Cu}$, $\\text{Ag}$) dissolves itself. With inert $\\text{Pt}$: cathode reduces higher $E^\\circ_{\\text{red}}$; anode oxidises lower $E^\\circ_{\\text{red}}$, except aqueous $\\text{Cl}^-$ beats $\\text{H}_2\\text{O}$ due to $\\text{O}_2$ overpotential."
+          },
+          {
+            "label": "Molten NaCl (Pt)",
+            "detail": "Cathode: $\\text{Na}^+ + e^- \\rightarrow \\text{Na(l)}$. Anode: $\\text{Cl}^- \\rightarrow \\frac{1}{2}\\text{Cl}_2(\\text{g}) + e^-$."
+          },
+          {
+            "label": "Aqueous NaCl / brine (Pt)",
+            "detail": "Cathode: $\\text{H}_2\\text{O(l)} + e^- \\rightarrow \\frac{1}{2}\\text{H}_2(\\text{g}) + \\text{OH}^-(\\text{aq})$. Anode: $\\text{Cl}^-(\\text{aq}) \\rightarrow \\frac{1}{2}\\text{Cl}_2(\\text{g}) + e^-$ ($\\text{pH}$ rises as $\\text{NaOH}$ forms; very dilute $\\text{NaCl}$ gives $\\text{H}_2$ and $\\text{O}_2$)."
+          },
+          {
+            "label": "Dilute H2SO4 (Pt)",
+            "detail": "Cathode: $2\\text{H}^+ + 2e^- \\rightarrow \\text{H}_2(\\text{g})$. Anode: $2\\text{H}_2\\text{O(l)} \\rightarrow \\text{O}_2(\\text{g}) + 4\\text{H}^+(\\text{aq}) + 4e^-$ ($\\text{pH}$ stays constant)."
+          },
+          {
+            "label": "Concentrated H2SO4 (Pt)",
+            "detail": "Cathode: $\\text{H}_2(\\text{g})$. Anode: $2\\text{SO}_4^{2-}(\\text{aq}) \\rightarrow \\text{S}_2\\text{O}_8^{2-}(\\text{aq}) + 2e^-$."
+          },
+          {
+            "label": "Aq. CuSO4 (Pt vs Cu)",
+            "detail": "Both deposit $\\text{Cu(s)}$ at cathode. Inert $\\text{Pt}$ anode gives $\\text{O}_2(\\text{g})$; active $\\text{Cu}$ anode dissolves: $\\text{Cu(s)} \\rightarrow \\text{Cu}^{2+}(\\text{aq}) + 2e^-$."
+          },
+          {
+            "label": "Aq. AgNO3 (Pt vs Ag)",
+            "detail": "Both deposit $\\text{Ag(s)}$ at cathode. Inert $\\text{Pt}$ anode gives $\\text{O}_2(\\text{g})$; active $\\text{Ag}$ anode dissolves: $\\text{Ag(s)} \\rightarrow \\text{Ag}^+(\\text{aq}) + e^-$."
+          },
+          {
+            "label": "Aq. CuCl2 (Pt)",
+            "detail": "Cathode: $\\text{Cu}^{2+} + 2e^- \\rightarrow \\text{Cu(s)}$. Anode: $2\\text{Cl}^- \\rightarrow \\text{Cl}_2(\\text{g}) + 2e^-$."
+          }
+        ],
+        "memory_hook": "Check electrode first (active anode dissolves); with $\\text{Pt}$, high $E^\\circ$ wins cathode, low $E^\\circ$ wins anode, with $\\text{Cl}^-$ overpotential and conc. $\\text{H}_2\\text{SO}_4$ as the two board exceptions.",
+        "common_trap": "Writing $\\text{Na(s)}$ at the cathode for aqueous $\\text{NaCl}$, or forgetting that an $\\text{Ag}$ anode dissolves instead of releasing $\\text{O}_2$."
+      },
+      {
+        "id": "R07",
+        "title": "Corrosion of iron and its prevention",
+        "pyq_freq": "MEDIUM",
+        "cbse_marks": 3,
+        "visual_ref": "CHEM12-CH02-M05",
+        "linked_graph_id": null,
+        "one_line_board_definition": "Rusting of iron is an electrochemical phenomenon in which stressed or impure iron spots act as tiny galvanic cells in moist air.",
+        "quick_rows": [
+          {
+            "label": "Anode (oxidation)",
+            "detail": "$2\\text{Fe(s)} \\rightarrow 2\\text{Fe}^{2+}(\\text{aq}) + 4e^-$ ($E^\\circ_{\\text{Fe}^{2+}/\\text{Fe}} = -0.44\\,\\text{V}$)."
+          },
+          {
+            "label": "Cathode (reduction)",
+            "detail": "$\\text{O}_2(\\text{g}) + 4\\text{H}^+(\\text{aq}) + 4e^- \\rightarrow 2\\text{H}_2\\text{O(l)}$ ($E^\\circ = +1.23\\,\\text{V}$; $\\text{H}^+$ comes from dissolved $\\text{CO}_2$ forming $\\text{H}_2\\text{CO}_3$)."
+          },
+          {
+            "label": "Overall cell reaction",
+            "detail": "$2\\text{Fe(s)} + \\text{O}_2(\\text{g}) + 4\\text{H}^+(\\text{aq}) \\rightarrow 2\\text{Fe}^{2+}(\\text{aq}) + 2\\text{H}_2\\text{O(l)}$ ($E^\\circ_{\\text{cell}} = +1.67\\,\\text{V}$)."
+          },
+          {
+            "label": "Atmospheric rust step",
+            "detail": "$2\\text{Fe}^{2+}(\\text{aq}) + 2\\text{H}_2\\text{O(l)} + \\frac{1}{2}\\text{O}_2(\\text{g}) \\rightarrow \\text{Fe}_2\\text{O}_3(\\text{s}) + 4\\text{H}^+(\\text{aq})$, yielding hydrated ferric oxide rust $\\text{Fe}_2\\text{O}_3 \\cdot x\\text{H}_2\\text{O}$."
+          },
+          {
+            "label": "Prevention methods",
+            "detail": "Barrier coating (paint, bisphenol), metallic coating ($\\text{Sn}$, $\\text{Zn}$), and sacrificial anode ($\\text{Mg}$ or $\\text{Zn}$ blocks with lower $E^\\circ$ than $\\text{Fe}$)."
+          }
+        ],
+        "memory_hook": "Iron loses electrons at anode ($-0.44\\,\\text{V}$), moist acidic oxygen grabs them at cathode ($+1.23\\,\\text{V}$), giving $E^\\circ_{\\text{cell}} = 1.67\\,\\text{V}$ and rust $\\text{Fe}_2\\text{O}_3 \\cdot x\\text{H}_2\\text{O}$.",
+        "common_trap": "Writing $\\text{Fe}_2\\text{O}_3$ directly at the anode instead of first oxidising $\\text{Fe}$ to $\\text{Fe}^{2+}$, or picking a metal with higher $E^\\circ$ than $\\text{Fe}$ as a sacrificial anode."
+      },
+      {
+        "id": "R08",
+        "title": "Nickel-cadmium cell and electrochemical series rules",
+        "pyq_freq": "MEDIUM",
+        "cbse_marks": 2,
+        "visual_ref": "CHEM12-CH02-M07",
+        "linked_graph_id": null,
+        "one_line_board_definition": "The nickel-cadmium battery is a long-life rechargeable secondary cell, and the electrochemical series ranks redox couples against SHE ($0.00\\,\\text{V}$) to predict oxidising power, reducing power, and displacement.",
+        "quick_rows": [
+          {
+            "label": "Ni-Cd cell note",
+            "detail": "Secondary cell with longer life than the lead storage battery, though more expensive to manufacture."
+          },
+          {
+            "label": "Ni-Cd overall discharge",
+            "detail": "$\\text{Cd(s)} + 2\\text{Ni(OH)}_3(\\text{s}) \\rightarrow \\text{CdO(s)} + 2\\text{Ni(OH)}_2(\\text{s}) + \\text{H}_2\\text{O(l)}$ (NCERT tests only this overall discharge equation)."
+          },
+          {
+            "label": "Oxidising power rule",
+            "detail": "More positive $E^\\circ$ means stronger oxidising agent on the left and more stable reduced form. Strongest oxidising agent is $\\text{F}_2$ ($+2.87\\,\\text{V}$); weakest reducing agent is $\\text{F}^-$."
+          },
+          {
+            "label": "Reducing power rule",
+            "detail": "More negative $E^\\circ$ means stronger reducing agent on the right and higher metal reactivity. Strongest reducing agent in water is $\\text{Li}$ ($-3.05\\,\\text{V}$); weakest oxidising agent is $\\text{Li}^+$."
+          },
+          {
+            "label": "Displacement rule",
+            "detail": "Only metals with $E^\\circ < 0$ displace $\\text{H}_2$ from dilute acids; metal A displaces metal B from its salt only if $E^\\circ_{\\text{A}} < E^\\circ_{\\text{B}}$."
+          }
+        ],
+        "memory_hook": "Top of Table 2.1 ($+2.87\\,\\text{V}$, $\\text{F}_2$) grabs electrons best (oxidiser); bottom ($-3.05\\,\\text{V}$, $\\text{Li}$) gives electrons best (reducer).",
+        "common_trap": "Calling $\\text{Li}^+$ the strongest reducing agent instead of $\\text{Li}$ metal, or attempting to memorise out-of-NCERT Ni-Cd half-reactions."
+      }
+    ],
+    "formula_decision_tree": [
+      {
+        "id": "DT01",
+        "situation_title": "Choosing the right galvanic cell formula",
+        "visual_ref": null,
+        "branches": [
+          {
+            "label": "Single electrode or pH potential",
+            "when_question_says": "Find the potential of one metal electrode in its ion solution, or a hydrogen electrode at a given $\\text{pH}$.",
+            "use_formula_latex": "E = E^\\circ - \\frac{0.059}{n} \\log \\frac{1}{[\\text{M}^{n+}]}",
+            "why_this_one": "Only one half-cell is present, so write its reduction reaction and use $E_{\\text{H}^+/\\text{H}_2} = -0.059\\,\\text{pH}$ for hydrogen at $1\\,\\text{bar}$.",
+            "data_example": "At $\\text{pH} = 10$, $E_{\\text{H}^+/\\text{H}_2} = -0.059(10) = -0.59\\,\\text{V}$.",
+            "formula_id": "F05"
+          },
+          {
+            "label": "Full cell emf at non-1 M concentration",
+            "when_question_says": "Calculate emf at $298\\,\\text{K}$ for a cell notation with molarities other than $1\\,\\text{M}$ or gas pressure not equal to $1\\,\\text{bar}$.",
+            "use_formula_latex": "E_{\\text{cell}} = E^\\circ_{\\text{cell}} - \\frac{0.059}{n} \\log Q",
+            "why_this_one": "Balance electrons first to lock $n$, compute $E^\\circ_{\\text{cathode}} - E^\\circ_{\\text{anode}}$, and raise aqueous ions to their stoichiometric powers in $Q$.",
+            "data_example": "For $\\text{Zn}(0.1\\,\\text{M}) / \\text{Ag}^+(0.01\\,\\text{M})$, $n = 2$, $Q = 10^3$, $E = 1.56 - 0.0885 = 1.47\\,\\text{V}$.",
+            "formula_id": "F02"
+          },
+          {
+            "label": "Gibbs energy, max work, or storage check",
+            "when_question_says": "Find $\\Delta_r G^\\circ$, maximum electrical work, or whether solution B can be stored safely in vessel A.",
+            "use_formula_latex": "\\Delta_r G^\\circ = -n F E^\\circ_{\\text{cell}}",
+            "why_this_one": "Spontaneity requires $E^\\circ_{\\text{cell}} > 0$ and $\\Delta_r G^\\circ < 0$; safe storage requires a non-spontaneous reaction ($E^\\circ_{\\text{cell}} < 0$).",
+            "data_example": "Daniell cell ($n = 2$, $E^\\circ = 1.1\\,\\text{V}$): $\\Delta_r G^\\circ = -212.27\\,\\text{kJ mol}^{-1}$.",
+            "formula_id": "F04"
+          },
+          {
+            "label": "Equilibrium constant or reverse emf",
+            "when_question_says": "Find $\\log K_c$ or $K_c$ from $E^\\circ_{\\text{cell}}$, or calculate $E^\\circ_{\\text{cell}}$ when $K_c$ is given.",
+            "use_formula_latex": "\\log K_c = \\frac{n E^\\circ_{\\text{cell}}}{0.059}",
+            "why_this_one": "At equilibrium $E_{\\text{cell}} = 0$ and $Q = K_c$, so $K_c$ connects directly to $E^\\circ_{\\text{cell}}$.",
+            "data_example": "For $\\text{Cu}/2\\text{Ag}^+$ ($n = 2$, $E^\\circ = 0.46\\,\\text{V}$), $\\log K_c = 15.59$ and $K_c = 3.92 \\times 10^{15}$.",
+            "formula_id": "F03"
+          }
+        ]
+      },
+      {
+        "id": "DT02",
+        "situation_title": "Choosing the right conductance and Kohlrausch formula",
+        "visual_ref": null,
+        "branches": [
+          {
+            "label": "Column geometry l and diameter given",
+            "when_question_says": "Resistance $R$ of a cylindrical solution column of length $l$ and diameter $d$ is given; find $\\rho$, $\\kappa$, and $\\Lambda_m$.",
+            "use_formula_latex": "\\rho = \\frac{R A}{l},\\; \\kappa = \\frac{1}{\\rho}",
+            "why_this_one": "Use $r = d/2$ and $A = \\pi r^2$ to get resistivity and conductivity directly, then apply $\\Lambda_m = \\frac{1000 \\kappa}{M}$.",
+            "data_example": "$d = 1\\,\\text{cm}$, $l = 50\\,\\text{cm}$, $R = 5550\\,\\Omega$ gives $A = 0.785\\,\\text{cm}^2$ and $\\rho = 87.14\\,\\Omega\\,\\text{cm}$.",
+            "formula_id": "F06"
+          },
+          {
+            "label": "Same cell calibrated with KCl",
+            "when_question_says": "Resistance of a cell with standard $\\text{KCl}$ (known $\\kappa_1$) is $R_1$, and the same cell with an unknown solution gives $R_2$.",
+            "use_formula_latex": "G^* = R_1 \\kappa_1,\\; \\kappa_2 = \\frac{G^*}{R_2}",
+            "why_this_one": "Cell constant $G^*$ stays fixed for the cell, bridging the calibration reading to the second solution before computing $\\Lambda_m$.",
+            "data_example": "$R_1 = 100\\,\\Omega$, $\\kappa_1 = 1.29\\,\\text{S m}^{-1}$ gives $G^* = 129\\,\\text{m}^{-1}$; at $R_2 = 520\\,\\Omega$, $\\kappa_2 = 0.248\\,\\text{S m}^{-1}$.",
+            "formula_id": "F07"
+          },
+          {
+            "label": "Limiting molar conductivity via ions or salts",
+            "when_question_says": "Calculate $\\Lambda_m^\\circ$ of a weak electrolyte or salt from ionic $\\lambda^\\circ$ values or three strong electrolytes.",
+            "use_formula_latex": "\\Lambda_m^\\circ = \\nu_+ \\lambda_+^\\circ + \\nu_- \\lambda_-^\\circ",
+            "why_this_one": "Weak electrolytes cannot be extrapolated graphically, so Kohlrausch independent ion sum or three-salt algebra is required.",
+            "data_example": "$\\Lambda_m^\\circ(\\text{CH}_3\\text{COOH}) = 425.9 + 91.0 - 126.4 = 390.5\\,\\text{S cm}^2\\,\\text{mol}^{-1}$.",
+            "formula_id": "F11"
+          },
+          {
+            "label": "Weak electrolyte degree of dissociation and Ka",
+            "when_question_says": "Conductivity or $\\Lambda_m$ of a weak acid at molarity $c$ is given; find $\\alpha$ and $K_a$.",
+            "use_formula_latex": "\\alpha = \\frac{\\Lambda_m}{\\Lambda_m^\\circ},\\; K_a = \\frac{c \\alpha^2}{1 - \\alpha}",
+            "why_this_one": "First find $\\alpha = \\Lambda_m / \\Lambda_m^\\circ$, then keep $(1 - \\alpha)$ in the denominator for exact $K_a$.",
+            "data_example": "For $0.025\\,\\text{M}$ methanoic acid with $\\alpha = 0.114$, $K_a = 3.67 \\times 10^{-4}\\,\\text{mol L}^{-1}$.",
+            "formula_id": "F13"
+          }
+        ]
+      },
+      {
+        "id": "DT03",
+        "situation_title": "Choosing the right electrolysis formula",
+        "visual_ref": null,
+        "branches": [
+          {
+            "label": "Faradays or coulombs for a redox change",
+            "when_question_says": "How many Faradays or coulombs are needed to oxidise or reduce $1\\,\\text{mol}$ (or a given mass) of a species?",
+            "use_formula_latex": "Q = n F = n \\times 96500\\,\\text{C}",
+            "why_this_one": "Count electrons $n$ in the balanced half-reaction per mole of target species; each mole of electrons equals $1\\,\\text{F}$.",
+            "data_example": "$1\\,\\text{mol}$ $\\text{Cr}_2\\text{O}_7^{2-} \\rightarrow 2\\text{Cr}^{3+}$ needs $6\\,\\text{F} = 579000\\,\\text{C}$.",
+            "formula_id": "F14"
+          },
+          {
+            "label": "Single cell with current and time",
+            "when_question_says": "Steady current $I$ passes for time $t$; find mass $w$ deposited or number of electrons $N_e$.",
+            "use_formula_latex": "w = \\frac{M_{\\text{molar}} I t}{n F}",
+            "why_this_one": "Convert $t$ to seconds to get $Q = I t$, then apply Faraday first law (or $N_e = Q / 1.602 \\times 10^{-19}$ for electrons).",
+            "data_example": "$I = 5\\,\\text{A}$ for $20\\,\\text{min}$ ($1200\\,\\text{s}$) in $\\text{Ni(NO}_3)_2$ ($n = 2$) deposits $1.825\\,\\text{g}$ of $\\text{Ni}$.",
+            "formula_id": "F15"
+          },
+          {
+            "label": "Multiple cells connected in series",
+            "when_question_says": "Two or three electrolytic cells are in series and mass deposited in one cell is given; find time and other masses.",
+            "use_formula_latex": "\\frac{w_1}{w_2} = \\frac{M_1 / n_1}{M_2 / n_2}",
+            "why_this_one": "Identical charge $Q$ flows through every cell in series, so find $Q$ from the known cell and apply Faraday second law.",
+            "data_example": "With $1.45\\,\\text{g}$ $\\text{Ag}$ ($n = 1$) in series, $\\text{Cu}$ ($n = 2$) deposits $0.426\\,\\text{g}$.",
+            "formula_id": "F16"
+          }
+        ]
+      }
+    ],
+    "give_reason_pairs_part_1": [
+      {
+        "id": "GR01",
+        "title": "Conductivity falls while molar conductivity rises on dilution",
+        "question": "Why does conductivity ($\\kappa$) decrease on dilution, whereas molar conductivity ($\\Lambda_m$) increases for both strong and weak electrolytes?",
+        "visual_ref": "CHEM12-CH02-M01",
+        "simple_why": "Diluting spreads ions apart so each unit volume holds fewer ions (lowering $\\kappa$), yet the total volume containing one mole grows faster than $\\kappa$ falls (raising $\\Lambda_m = \\kappa V$).",
+        "data_proof_or_example": "For aqueous $\\text{KCl}$ from $1.00\\,\\text{M}$ to $0.01\\,\\text{M}$, $\\kappa$ falls from $0.1113$ to $0.00141\\,\\text{S cm}^{-1}$, while $\\Lambda_m$ rises from $111.3$ to $141.0\\,\\text{S cm}^2\\,\\text{mol}^{-1}$.",
+        "board_answer_points": [
+          {
+            "point_text": "Conductivity ($\\kappa$) is the conductance of one unit volume of solution; on dilution, the number of ions per unit volume decreases, so $\\kappa$ decreases.",
+            "cbse_marks": 1
+          },
+          {
+            "point_text": "Molar conductivity ($\\Lambda_m = \\kappa V$) increases because the increase in total volume $V$ containing one mole of electrolyte more than compensates for the drop in $\\kappa$.",
+            "cbse_marks": 1
+          }
+        ],
+        "linked_ids": ["DEF02", "DEF03", "F09"]
+      },
+      {
+        "id": "GR02",
+        "title": "Steep vs gradual rise in molar conductivity on dilution",
+        "question": "Why does $\\Lambda_m$ of $\\text{CH}_3\\text{COOH}$ rise steeply on dilution (preventing graphical extrapolation of $\\Lambda_m^\\circ$), while $\\Lambda_m$ of $\\text{KCl}$ rises gradually?",
+        "visual_ref": null,
+        "simple_why": "Strong electrolytes are already fully dissociated so dilution only reduces drag between ions, whereas weak electrolytes break into far more ions at low concentration, shooting the curve nearly parallel to the y-axis.",
+        "data_proof_or_example": "For $\\text{KCl}$, $\\Lambda_m$ vs $c^{1/2}$ is a straight line hitting $\\Lambda_m^\\circ = 150.0\\,\\text{S cm}^2\\,\\text{mol}^{-1}$, while $\\text{CH}_3\\text{COOH}$ climbs sharply toward $390.5\\,\\text{S cm}^2\\,\\text{mol}^{-1}$ without a clean intercept.",
+        "board_answer_points": [
+          {
+            "point_text": "Strong electrolytes ($\\text{KCl}$) are completely dissociated; dilution only reduces interionic attraction, giving a gentle linear increase that extrapolates cleanly to $\\Lambda_m^\\circ$.",
+            "cbse_marks": 1
+          },
+          {
+            "point_text": "Weak electrolytes ($\\text{CH}_3\\text{COOH}$) show a sharp rise in degree of dissociation ($\\alpha$) and total number of ions at low concentration, making the curve nearly parallel to the y-axis so $\\Lambda_m^\\circ$ is found using Kohlrausch law.",
+            "cbse_marks": 1
+          }
+        ],
+        "linked_ids": ["F10", "F11", "R01", "CHEM12-CH02-GRF01"]
+      },
+      {
+        "id": "GR03",
+        "title": "Constant cell potential of a mercury cell",
+        "question": "Why does a mercury cell deliver a constant cell potential ($1.35\\,\\text{V}$) throughout its useful life, unlike a dry cell?",
+        "visual_ref": null,
+        "simple_why": "Cell voltage changes during use only if the concentration of dissolved ions in the overall reaction changes; the mercury cell overall equation contains only pure solids and liquid mercury.",
+        "data_proof_or_example": "Overall reaction: $\\text{Zn(Hg)} + \\text{HgO(s)} \\rightarrow \\text{ZnO(s)} + \\text{Hg(l)}$ has no dissolved ion term in the Nernst quotient $Q$.",
+        "board_answer_points": [
+          {
+            "point_text": "The overall cell reaction is $\\text{Zn(Hg)} + \\text{HgO(s)} \\rightarrow \\text{ZnO(s)} + \\text{Hg(l)}$.",
+            "cbse_marks": 0.5
+          },
+          {
+            "point_text": "It does not involve any ion in solution whose concentration can change during the lifetime of the cell, so its potential stays steady at $1.35\\,\\text{V}$.",
+            "cbse_marks": 0.5
+          }
+        ],
+        "linked_ids": ["R06", "F02"]
+      },
+      {
+        "id": "GR04",
+        "title": "Using alternating current instead of direct current for resistance",
+        "question": "Why is alternating current (AC) used instead of direct current (DC) to measure the resistance of an ionic solution?",
+        "visual_ref": "CHEM12-CH02-M02",
+        "simple_why": "One-way direct current drives electrolysis at the electrodes and alters solution concentration, whereas rapidly reversing alternating current prevents net chemical change.",
+        "data_proof_or_example": "A conductivity Wheatstone bridge uses an audio-frequency AC oscillator ($550$ to $5000\\,\\text{Hz}$) with platinized $\\text{Pt}$ electrodes.",
+        "board_answer_points": [
+          {
+            "point_text": "Passing direct current (DC) causes electrolysis, which changes the composition and ionic concentration of the solution.",
+            "cbse_marks": 0.5
+          },
+          {
+            "point_text": "Using alternating current (AC) prevents electrolysis and keeps the concentration constant during measurement.",
+            "cbse_marks": 0.5
+          }
+        ],
+        "linked_ids": ["F07", "F08"]
+      },
+      {
+        "id": "GR05",
+        "title": "Chlorine over oxygen at anode in aqueous NaCl electrolysis",
+        "question": "Why does electrolysis of aqueous $\\text{NaCl}$ liberate $\\text{Cl}_2$ at the anode instead of $\\text{O}_2$, even though $E^\\circ_{\\text{O}_2/\\text{H}_2\\text{O}}$ ($1.23\\,\\text{V}$) is lower than $E^\\circ_{\\text{Cl}_2/\\text{Cl}^-}$ ($1.36\\,\\text{V}$)?",
+        "visual_ref": "CHEM12-CH02-M03",
+        "simple_why": "Water is thermodynamically easier to oxidise, but oxygen gas formation is kinetically sluggish and demands extra push voltage (overpotential), allowing chloride ions to oxidise first.",
+        "data_proof_or_example": "At the anode, $\\text{Cl}^- \\rightarrow \\frac{1}{2}\\text{Cl}_2 + e^-$ ($1.36\\,\\text{V}$) beats $2\\text{H}_2\\text{O} \\rightarrow \\text{O}_2 + 4\\text{H}^+ + 4e^-$ ($1.23\\,\\text{V}$ plus oxygen overpotential).",
+        "board_answer_points": [
+          {
+            "point_text": "Although water has a lower standard electrode potential ($1.23\\,\\text{V}$ vs $1.36\\,\\text{V}$), oxidation of water to $\\text{O}_2$ is kinetically slow.",
+            "cbse_marks": 0.5
+          },
+          {
+            "point_text": "Because of the extra potential required, called overpotential (overvoltage) of oxygen, oxidation of $\\text{Cl}^-$ to $\\text{Cl}_2$ is preferred at the anode.",
+            "cbse_marks": 0.5
+          }
+        ],
+        "linked_ids": ["R03"]
+      },
+      {
+        "id": "GR06",
+        "title": "Advantages of fuel cells over thermal plants and ordinary batteries",
+        "question": "Why are fuel cells preferred over thermal power plants and ordinary primary or secondary batteries?",
+        "visual_ref": null,
+        "simple_why": "Fuel cells convert combustion energy directly into electricity without wasteful heat-to-steam steps, emit only water, and run continuously while fuel is fed.",
+        "data_proof_or_example": "The Apollo $\\text{H}_2\\text{-O}_2$ fuel cell operated at about $70\\%$ efficiency versus about $40\\%$ in thermal plants and supplied drinking water to astronauts.",
+        "board_answer_points": [
+          {
+            "point_text": "Fuel cells have much higher efficiency (about $70\\%$ compared to about $40\\%$ in thermal power plants).",
+            "cbse_marks": 1
+          },
+          {
+            "point_text": "They are pollution-free (forming water) and run continuously as long as reactants are supplied, unlike primary cells that die or secondary cells needing recharge.",
+            "cbse_marks": 1
+          }
+        ],
+        "linked_ids": ["DEF05", "R05"]
+      }
+    ]
+  }
+}
+,
+
+{
+  "batch_meta": {
+    "chapter_id": "CHEM12-CH02",
+    "schema_version": "3.0-chem-phys",
+    "batch": 6,
+    "total_batches": 8,
+    "level_key": "level_2_moderate",
+    "is_final": false
+  },
+  "level_2_moderate": {
+    "give_reason_pairs_part_2": [
+      {
+        "id": "GR07",
+        "title": "Why galvanised iron resists rusting even when scratched",
+        "question": "Why does iron not rust even if the zinc coating is scratched in a galvanised pipe, or why are magnesium blocks attached to buried iron pipes?",
+        "visual_ref": "CHEM12-CH02-M06",
+        "simple_why": "Because zinc and magnesium lose electrons more readily than iron, they sacrifice themselves as the anode while keeping exposed iron cathodic and unoxidised.",
+        "data_proof_or_example": "$E^\\circ_{\\text{Mg}^{2+}/\\text{Mg}} = -2.36\\,\\text{V}$ and $E^\\circ_{\\text{Zn}^{2+}/\\text{Zn}} = -0.76\\,\\text{V}$ are both more negative than $E^\\circ_{\\text{Fe}^{2+}/\\text{Fe}} = -0.44\\,\\text{V}$.",
+        "board_answer_points": [
+          {
+            "point_text": "Zinc ($E^\\circ = -0.76\\,\\text{V}$) or magnesium ($E^\\circ = -2.36\\,\\text{V}$) has a more negative standard reduction potential than iron ($E^\\circ = -0.44\\,\\text{V}$).",
+            "cbse_marks": 0.5
+          },
+          {
+            "point_text": "Therefore, $\\text{Zn}$ or $\\text{Mg}$ acts as a sacrificial anode and gets oxidised preferentially, keeping the iron cathodic and protected from rusting.",
+            "cbse_marks": 0.5
+          }
+        ],
+        "linked_ids": ["R07", "R08"]
+      },
+      {
+        "id": "GR08",
+        "title": "Why equilibrium constant links to standard cell potential",
+        "question": "Why is the equilibrium constant ($K_c$) of a cell reaction related to $E^\\circ_{\\text{cell}}$ and not to $E_{\\text{cell}}$?",
+        "visual_ref": null,
+        "simple_why": "Once a galvanic cell reaches chemical equilibrium, its voltage drops to zero, so only the fixed standard potential $E^\\circ_{\\text{cell}}$ remains non-zero to encode $K_c$.",
+        "data_proof_or_example": "At equilibrium, $E_{\\text{cell}} = 0$ gives $E^\\circ_{\\text{cell}} = \\frac{0.059}{n}\\log K_c$ at $298\\,\\text{K}$.",
+        "board_answer_points": [
+          {
+            "point_text": "At chemical equilibrium, the cell potential $E_{\\text{cell}}$ becomes zero and no net current flows.",
+            "cbse_marks": 0.5
+          },
+          {
+            "point_text": "$E^\\circ_{\\text{cell}}$ remains a fixed non-zero constant for the cell at a given temperature and satisfies $E^\\circ_{\\text{cell}} = \\frac{2.303 R T}{n F}\\log K_c$.",
+            "cbse_marks": 0.5
+          }
+        ],
+        "linked_ids": ["F02", "F03", "D02"]
+      },
+      {
+        "id": "GR09",
+        "title": "Why pH rises in aqueous NaCl but stays constant in dilute H2SO4",
+        "question": "Why does the $\\text{pH}$ of aqueous $\\text{NaCl}$ increase during electrolysis, whereas the $\\text{pH}$ of dilute $\\text{H}_2\\text{SO}_4$ remains unchanged?",
+        "visual_ref": "CHEM12-CH02-M03",
+        "simple_why": "Electrolysing aqueous $\\text{NaCl}$ produces hydroxide ions at the cathode, while electrolysing dilute $\\text{H}_2\\text{SO}_4$ regenerates $\\text{H}^+$ at the anode at the exact rate it is consumed at the cathode.",
+        "data_proof_or_example": "In aqueous $\\text{NaCl}$, $\\text{NaOH}$ accumulates in solution; in dilute $\\text{H}_2\\text{SO}_4$, $4\\text{H}^+$ consumed at the cathode equals $4\\text{H}^+$ released at the anode.",
+        "board_answer_points": [
+          {
+            "point_text": "In aqueous $\\text{NaCl}$, cathode reduction ($\\text{H}_2\\text{O(l)} + e^- \\rightarrow \\frac{1}{2}\\text{H}_2(\\text{g}) + \\text{OH}^-(\\text{aq})$) produces $\\text{OH}^-$ ions ($\\text{NaOH}$), increasing $\\text{pH}$.",
+            "cbse_marks": 1
+          },
+          {
+            "point_text": "In dilute $\\text{H}_2\\text{SO}_4$, $4\\text{H}^+$ produced at the anode ($2\\text{H}_2\\text{O} \\rightarrow \\text{O}_2 + 4\\text{H}^+ + 4e^-$) equals $4\\text{H}^+$ consumed at the cathode ($4\\text{H}^+ + 4e^- \\rightarrow 2\\text{H}_2$), keeping $[\\text{H}^+]$ and $\\text{pH}$ constant.",
+            "cbse_marks": 1
+          }
+        ],
+        "linked_ids": ["R03"]
+      },
+      {
+        "id": "GR10",
+        "title": "Why copper sulphate cannot sit in a zinc pot and copper resists HCl",
+        "question": "Why can copper sulphate solution not be stored in a zinc pot, and why does copper not dissolve in dilute $\\text{HCl}$?",
+        "visual_ref": "CHEM12-CH02-M07",
+        "simple_why": "Zinc sits below copper in the reduction potential series so it spontaneously reacts with $\\text{Cu}^{2+}$, whereas copper sits above hydrogen so $\\text{H}^+$ cannot oxidise copper.",
+        "data_proof_or_example": "$E^\\circ_{\\text{Zn}^{2+}/\\text{Zn}} = -0.76\\,\\text{V} < E^\\circ_{\\text{H}^+/\\text{H}_2} = 0.00\\,\\text{V} < E^\\circ_{\\text{Cu}^{2+}/\\text{Cu}} = +0.34\\,\\text{V}$.",
+        "board_answer_points": [
+          {
+            "point_text": "Since $E^\\circ_{\\text{Zn}^{2+}/\\text{Zn}}$ ($-0.76\\,\\text{V}$) is lower than $E^\\circ_{\\text{Cu}^{2+}/\\text{Cu}}$ ($+0.34\\,\\text{V}$), zinc spontaneously displaces copper ($E^\\circ_{\\text{cell}} = +1.10\\,\\text{V}$) and corrodes the pot.",
+            "cbse_marks": 1
+          },
+          {
+            "point_text": "Since $E^\\circ_{\\text{Cu}^{2+}/\\text{Cu}}$ ($+0.34\\,\\text{V}$) is positive, $\\text{H}^+$ ions cannot oxidise $\\text{Cu}$, so copper does not displace $\\text{H}_2$ from dilute $\\text{HCl}$.",
+            "cbse_marks": 1
+          }
+        ],
+        "linked_ids": ["F01", "F04", "R08"]
+      },
+      {
+        "id": "GR11",
+        "title": "Why a galvanic cell stops immediately when the salt bridge is removed",
+        "question": "Why is a salt bridge necessary in a galvanic cell, and what happens if it is removed?",
+        "visual_ref": "CHEM12-CH02-FIG01",
+        "simple_why": "Without a salt bridge, positive charge piles up in the anode beaker and negative charge piles up in the cathode beaker, instantly choking off electron flow.",
+        "data_proof_or_example": "In a Daniell cell, inert ions from the salt bridge balance accumulating $\\text{Zn}^{2+}$ on the left and depleted $\\text{Cu}^{2+}$ on the right.",
+        "board_answer_points": [
+          {
+            "point_text": "The salt bridge completes the internal electrical circuit between the two half-cells and maintains electrical neutrality by supplying inert ions.",
+            "cbse_marks": 0.5
+          },
+          {
+            "point_text": "Removing the salt bridge breaks the internal circuit and stops charge balance, causing current flow to stop and $E_{\\text{cell}}$ to drop to zero.",
+            "cbse_marks": 0.5
+          }
+        ],
+        "linked_ids": ["DEF01", "D01", "CHEM12-CH02-FIG01"]
+      },
+      {
+        "id": "GR12",
+        "title": "Active vs inert anode in AgNO3 and acid density drop in lead battery",
+        "question": "Why do electrolysis products of aqueous $\\text{AgNO}_3$ differ for $\\text{Ag}$ versus $\\text{Pt}$ electrodes, and why does electrolyte density fall during lead storage battery discharge?",
+        "visual_ref": null,
+        "simple_why": "An active silver anode dissolves instead of letting water oxidise to oxygen, and discharging a lead storage battery converts dense sulphuric acid into water.",
+        "data_proof_or_example": "Lead discharge: $\\text{Pb} + \\text{PbO}_2 + 2\\text{H}_2\\text{SO}_4 \\rightarrow 2\\text{PbSO}_4 + 2\\text{H}_2\\text{O}$.",
+        "board_answer_points": [
+          {
+            "point_text": "Platinum is inert so water oxidises at the anode to evolve $\\text{O}_2$, whereas silver is a reactive electrode that oxidises itself ($\\text{Ag(s)} \\rightarrow \\text{Ag}^+(\\text{aq}) + e^-$).",
+            "cbse_marks": 1
+          },
+          {
+            "point_text": "During discharge of a lead storage battery, $\\text{H}_2\\text{SO}_4$ is consumed and $\\text{H}_2\\text{O}$ is formed, reducing the concentration and density of the electrolyte.",
+            "cbse_marks": 1
+          }
+        ],
+        "linked_ids": ["R03", "R04"]
+      }
+    ],
+    "derivations": [
+      {
+        "id": "D02",
+        "title": "Relation between standard cell potential, equilibrium constant, and Gibbs energy",
+        "cbse_marks": 2,
+        "pyq_freq": "HIGH",
+        "board_question_asked": "Derive the relationship between $E^\\circ_{\\text{cell}}$, equilibrium constant $K_c$, and standard Gibbs energy $\\Delta_r G^\\circ$ for a galvanic cell reaction.",
+        "visual_refs": [],
+        "diagram_checklist": [],
+        "steps": [
+          {
+            "step_no": 1,
+            "board_exam_step_latex": "E_{\\text{cell}} = E^\\circ_{\\text{cell}} - \\frac{2.303 R T}{n F}\\log Q",
+            "step_visual_ref": null,
+            "cbse_marks": 0.5
+          },
+          {
+            "step_no": 2,
+            "board_exam_step_latex": "E_{\\text{cell}} = 0,\\; Q = K_c \\Rightarrow E^\\circ_{\\text{cell}} = \\frac{2.303 R T}{n F}\\log K_c",
+            "step_visual_ref": null,
+            "cbse_marks": 0.5
+          },
+          {
+            "step_no": 3,
+            "board_exam_step_latex": "\\Delta_r G^\\circ = -n F E^\\circ_{\\text{cell}}",
+            "step_visual_ref": null,
+            "cbse_marks": 0.5
+          },
+          {
+            "step_no": 4,
+            "board_exam_step_latex": "\\Delta_r G^\\circ = -2.303 R T \\log K_c = -R T \\ln K_c",
+            "step_visual_ref": null,
+            "cbse_marks": 0.5
+          }
+        ],
+        "final_box": {
+          "formula_latex": "\\Delta_r G^\\circ = -n F E^\\circ_{\\text{cell}} = -2.303 R T \\log K_c",
+          "si_unit": "J mol⁻¹",
+          "condition": "Holds at constant temperature $T$; at $298\\,\\text{K}$, $\\log K_c = \\frac{n E^\\circ_{\\text{cell}}}{0.059}$."
+        },
+        "mistakes_to_avoid": [
+          "Leaving out the minus sign in $\\Delta_r G^\\circ = -n F E^\\circ_{\\text{cell}}$.",
+          "Setting $E^\\circ_{\\text{cell}} = 0$ instead of $E_{\\text{cell}} = 0$ at chemical equilibrium."
+        ],
+        "exam_tips": [
+          "Explicitly state both equilibrium conditions ($E_{\\text{cell}} = 0$ and $Q = K_c$) to secure the second $0.5\\,\\text{M}$ step.",
+          "Show the cancellation of $n F$ clearly when substituting $E^\\circ_{\\text{cell}}$ into $\\Delta_r G^\\circ$."
+        ]
+      },
+      {
+        "id": "D03",
+        "title": "Molar conductivity formula and weak electrolyte dissociation constant",
+        "cbse_marks": 2,
+        "pyq_freq": "MEDIUM",
+        "board_question_asked": "Derive $\\Lambda_m = \\frac{\\kappa \\times 1000}{M}$ and express the dissociation constant $K_a$ of a weak electrolyte in terms of $\\Lambda_m$ and $\\Lambda_m^\\circ$.",
+        "visual_refs": [],
+        "diagram_checklist": [],
+        "steps": [
+          {
+            "step_no": 1,
+            "board_exam_step_latex": "V = \\frac{1000}{M}\\;\\text{cm}^3\\,\\text{mol}^{-1}",
+            "step_visual_ref": null,
+            "cbse_marks": 0.5
+          },
+          {
+            "step_no": 2,
+            "board_exam_step_latex": "\\Lambda_m = \\kappa V = \\frac{\\kappa \\times 1000}{M}\\;\\text{S cm}^2\\,\\text{mol}^{-1}",
+            "step_visual_ref": null,
+            "cbse_marks": 0.5
+          },
+          {
+            "step_no": 3,
+            "board_exam_step_latex": "\\alpha = \\frac{\\Lambda_m}{\\Lambda_m^\\circ},\\; K_a = \\frac{c\\alpha^2}{1 - \\alpha}",
+            "step_visual_ref": null,
+            "cbse_marks": 0.5
+          },
+          {
+            "step_no": 4,
+            "board_exam_step_latex": "K_a = \\frac{c\\Lambda_m^2}{\\Lambda_m^\\circ(\\Lambda_m^\\circ - \\Lambda_m)}",
+            "step_visual_ref": null,
+            "cbse_marks": 0.5
+          }
+        ],
+        "final_box": {
+          "formula_latex": "K_a = \\frac{c\\Lambda_m^2}{\\Lambda_m^\\circ(\\Lambda_m^\\circ - \\Lambda_m)}",
+          "si_unit": "mol L⁻¹",
+          "condition": "Valid for a weak 1-1 electrolyte (such as $\\text{CH}_3\\text{COOH}$) with $c$ in $\\text{mol L}^{-1}$ and $\\kappa$ in $\\text{S cm}^{-1}$."
+        },
+        "mistakes_to_avoid": [
+          "Dropping $(1 - \\alpha)$ in the denominator when substituting $\\alpha = \\Lambda_m / \\Lambda_m^\\circ$.",
+          "Writing $\\text{S m}^{-1}$ inside $\\Lambda_m = \\frac{1000\\kappa}{M}$ instead of $\\text{S cm}^{-1}$."
+        ],
+        "exam_tips": [
+          "State $l = 1\\,\\text{cm}$ and $A = V$ before writing $\\Lambda_m = \\kappa V$ so the link to $\\Lambda_m = \\kappa A / l$ is clear.",
+          "Simplify $\\Lambda_m^{\\circ 2}(1 - \\frac{\\Lambda_m}{\\Lambda_m^\\circ})$ neatly to $\\Lambda_m^\\circ(\\Lambda_m^\\circ - \\Lambda_m)$."
+        ]
+      }
+    ],
+    "case_study_blueprints": [
+      {
+        "id": "CS01",
+        "theme_title": "Conductance measurement and dilution trends in electrolytes (4M)",
+        "scenario_setup": "A student measures the resistance of aqueous $\\text{KCl}$ at $298\\,\\text{K}$ using a platinized platinum conductivity cell on a Wheatstone bridge fed by an audio-frequency AC oscillator ($550$ to $5000\\,\\text{Hz}$). Three readings are recorded: at $1.00\\,\\text{M}$ ($\\kappa = 0.1113\\,\\text{S cm}^{-1}$, $\\Lambda_m = 111.3\\,\\text{S cm}^2\\,\\text{mol}^{-1}$), at $0.10\\,\\text{M}$ ($\\kappa = 0.0129\\,\\text{S cm}^{-1}$, $\\Lambda_m = 129.0\\,\\text{S cm}^2\\,\\text{mol}^{-1}$), and at $0.01\\,\\text{M}$ ($\\kappa = 0.00141\\,\\text{S cm}^{-1}$, $\\Lambda_m = 141.0\\,\\text{S cm}^2\\,\\text{mol}^{-1}$).",
+        "visual_refs": ["CHEM12-CH02-GRF01"],
+        "linked_formula_ids": ["F07", "F09", "F10", "F11", "F12"],
+        "solved_sub_questions": [
+          {
+            "q_no": "(i) [1M]",
+            "question": "Why does the setup use an AC oscillator instead of a DC battery?",
+            "steps": [
+              "Passing direct current (DC) causes electrolysis at the electrodes.",
+              "Electrolysis alters the ionic composition and concentration of the solution, whereas AC prevents net electrolysis."
+            ],
+            "direct_board_answer": "AC prevents electrolysis so the composition and concentration of the ionic solution remain unchanged."
+          },
+          {
+            "q_no": "(ii) [1M]",
+            "question": "If $\\Lambda_m^\\circ(\\text{KCl}) = 150.0\\,\\text{S cm}^2\\,\\text{mol}^{-1}$, calculate the apparent degree of dissociation ($\\alpha$) of $0.01\\,\\text{M}$ $\\text{KCl}$.",
+            "steps": [
+              "Read $\\Lambda_m = 141.0\\,\\text{S cm}^2\\,\\text{mol}^{-1}$ at $0.01\\,\\text{M}$ from the passage.",
+              "Compute $\\alpha = \\frac{\\Lambda_m}{\\Lambda_m^\\circ} = \\frac{141.0}{150.0} = 0.94$."
+            ],
+            "direct_board_answer": "$\\alpha = 0.94$."
+          },
+          {
+            "q_no": "(iii) [2M]",
+            "question": "If the student repeats the experiment with aqueous $\\text{CH}_3\\text{COOH}$ instead of $\\text{KCl}$, state one similarity and one difference in the dilution trends.",
+            "steps": [
+              "Similarity: For both electrolytes, conductivity ($\\kappa$) decreases and molar conductivity ($\\Lambda_m$) increases on dilution.",
+              "Difference: $\\Lambda_m$ rises gently and linearly versus $c^{1/2}$ for $\\text{KCl}$, whereas it rises steeply for $\\text{CH}_3\\text{COOH}$ due to increasing $\\alpha$, so $\\Lambda_m^\\circ$ cannot be extrapolated graphically."
+            ],
+            "direct_board_answer": "Similarity: $\\kappa$ decreases and $\\Lambda_m$ increases on dilution for both. Difference: $\\Lambda_m$ rises linearly for $\\text{KCl}$ (extrapolatable) but steeply for $\\text{CH}_3\\text{COOH}$ (needs Kohlrausch law)."
+          },
+          {
+            "q_no": "(iii) OR [2M]",
+            "question": "If aqueous $\\text{HCl}$ replaces $\\text{KCl}$ at the same concentration, will $\\Lambda_m$ be higher or lower? Justify.",
+            "steps": [
+              "Both $\\text{HCl}$ and $\\text{KCl}$ are strong 1-1 electrolytes sharing the same $\\text{Cl}^-$ anion.",
+              "The $\\text{H}^+$ ion is much smaller and has far greater ionic mobility than $\\text{K}^+$ ($\\lambda^\\circ_{\\text{H}^+} = 349.6$ vs $\\lambda^\\circ_{\\text{K}^+} = 73.5\\,\\text{S cm}^2\\,\\text{mol}^{-1}$)."
+            ],
+            "direct_board_answer": "Higher, because $\\text{H}^+$ has much smaller size and higher ionic mobility than $\\text{K}^+$."
+          }
+        ]
+      },
+      {
+        "id": "CS02",
+        "theme_title": "Galvanic reversal, commercial batteries, and selective electrolysis (4M)",
+        "scenario_setup": "Galvanic cells such as the Daniell cell ($1.1\\,\\text{V}$), dry cells, mercury cells, and rechargeable lead storage batteries convert spontaneous redox energy into electricity. Applying an external opposing potential larger than the cell emf reverses the reactions, turning the device into an electrolytic cell used in electroplating and industrial chemical manufacture.",
+        "visual_refs": ["CHEM12-CH02-FIG03"],
+        "linked_formula_ids": ["F01", "F02", "F04"],
+        "solved_sub_questions": [
+          {
+            "q_no": "(i) [1M]",
+            "question": "What happens to the direction of electron flow and electrode reactions in a standard Daniell cell when an opposing external voltage of $1.5\\,\\text{V}$ is applied?",
+            "steps": [
+              "Here $E_{\\text{ext}} = 1.5\\,\\text{V} > 1.1\\,\\text{V}$, so the cell functions as an electrolytic cell.",
+              "Electrons reverse direction from $\\text{Cu}$ to $\\text{Zn}$, $\\text{Cu}$ dissolves at the anode, and $\\text{Zn}$ deposits at the cathode."
+            ],
+            "direct_board_answer": "It acts as an electrolytic cell: electrons flow from $\\text{Cu}$ to $\\text{Zn}$, $\\text{Cu}$ dissolves at the anode, and $\\text{Zn}$ deposits at the cathode."
+          },
+          {
+            "q_no": "(ii) [1M]",
+            "question": "Why does a mercury cell deliver a constant $1.35\\,\\text{V}$ throughout its life unlike a dry cell?",
+            "steps": [
+              "Write the overall mercury cell equation: $\\text{Zn(Hg)} + \\text{HgO(s)} \\rightarrow \\text{ZnO(s)} + \\text{Hg(l)}$.",
+              "No dissolved ion appears in this overall reaction, so concentration cannot change during use."
+            ],
+            "direct_board_answer": "Its overall reaction involves no ion in solution whose concentration can change during its lifetime."
+          },
+          {
+            "q_no": "(iii) [2M]",
+            "question": "Predict the products at cathode and anode during electrolysis using platinum electrodes of (a) aqueous $\\text{CuCl}_2$ and (b) concentrated $\\text{H}_2\\text{SO}_4$.",
+            "steps": [
+              "In aqueous $\\text{CuCl}_2$: $\\text{Cu}^{2+}$ ($+0.34\\,\\text{V}$) reduces over $\\text{H}_2\\text{O}$ at cathode, and $\\text{Cl}^-$ oxidises to $\\text{Cl}_2$ at anode due to $\\text{O}_2$ overpotential.",
+              "In concentrated $\\text{H}_2\\text{SO}_4$: $\\text{H}^+$ reduces to $\\text{H}_2$ at cathode, and $2\\text{SO}_4^{2-} \\rightarrow \\text{S}_2\\text{O}_8^{2-} + 2e^-$ occurs at anode."
+            ],
+            "direct_board_answer": "(a) Cathode: $\\text{Cu(s)}$, Anode: $\\text{Cl}_2(\\text{g})$. (b) Cathode: $\\text{H}_2(\\text{g})$, Anode: $\\text{S}_2\\text{O}_8^{2-}(\\text{aq})$."
+          },
+          {
+            "q_no": "(iii) OR [2M]",
+            "question": "Write the overall recharging reaction of a lead storage battery and state how electrolyte density changes during recharging.",
+            "steps": [
+              "Reverse the discharge equation: $2\\text{PbSO}_4(\\text{s}) + 2\\text{H}_2\\text{O(l)} \\rightarrow \\text{Pb(s)} + \\text{PbO}_2(\\text{s}) + 2\\text{H}_2\\text{SO}_4(\\text{aq})$.",
+              "Because $\\text{H}_2\\text{SO}_4$ is regenerated and water is consumed, electrolyte density increases."
+            ],
+            "direct_board_answer": "$2\\text{PbSO}_4(\\text{s}) + 2\\text{H}_2\\text{O(l)} \\rightarrow \\text{Pb(s)} + \\text{PbO}_2(\\text{s}) + 2\\text{H}_2\\text{SO}_4(\\text{aq})$; density increases as $\\text{H}_2\\text{SO}_4$ is regenerated."
+          }
+        ]
+      }
+    ],
+    "worked_examples": [
+      {
+        "id": "WE04",
+        "archetype_id": "A02",
+        "title": "Six-electron Nernst cell emf with negative log sign flip",
+        "source_tag": "CBSE 2025 (3M)",
+        "cbse_marks": 3,
+        "formula_ids": ["F01", "F02"],
+        "requires_diagram": false,
+        "visual_mode": "none",
+        "visual_refs": [],
+        "problem_statement_latex": "Calculate the emf of the cell $\\text{Al(s)} \\mid \\text{Al}^{3+}(0.001\\,\\text{M}) \\parallel \\text{Ni}^{2+}(0.1\\,\\text{M}) \\mid \\text{Ni(s)}$ at $298\\,\\text{K}$. Given: $E^\\circ_{\\text{Al}^{3+}/\\text{Al}} = -1.66\\,\\text{V}$, $E^\\circ_{\\text{Ni}^{2+}/\\text{Ni}} = -0.25\\,\\text{V}$, $\\log 10 = 1$.",
+        "given_extracted": "E^\\circ_{\\text{Al}^{3+}/\\text{Al}} = -1.66\\,\\text{V},\\; E^\\circ_{\\text{Ni}^{2+}/\\text{Ni}} = -0.25\\,\\text{V},\\; [\\text{Al}^{3+}] = 10^{-3}\\,\\text{M},\\; [\\text{Ni}^{2+}] = 10^{-1}\\,\\text{M}",
+        "steps": [
+          {
+            "step_no": 1,
+            "board_exam_step_latex": "2\\text{Al} + 3\\text{Ni}^{2+} \\rightarrow 2\\text{Al}^{3+} + 3\\text{Ni},\\; n = 6",
+            "step_visual_ref": null,
+            "cbse_marks": 0.5
+          },
+          {
+            "step_no": 2,
+            "board_exam_step_latex": "E^\\circ_{\\text{cell}} = -0.25 - (-1.66) = +1.41\\,\\text{V}",
+            "step_visual_ref": null,
+            "cbse_marks": 0.5
+          },
+          {
+            "step_no": 3,
+            "board_exam_step_latex": "E_{\\text{cell}} = E^\\circ_{\\text{cell}} - \\frac{0.059}{6}\\log\\frac{[\\text{Al}^{3+}]^2}{[\\text{Ni}^{2+}]^3}",
+            "step_visual_ref": null,
+            "cbse_marks": 0.5
+          },
+          {
+            "step_no": 4,
+            "board_exam_step_latex": "Q = \\frac{(10^{-3})^2}{(10^{-1})^3} = \\frac{10^{-6}}{10^{-3}} = 10^{-3}",
+            "step_visual_ref": null,
+            "cbse_marks": 0.5
+          },
+          {
+            "step_no": 5,
+            "board_exam_step_latex": "E_{\\text{cell}} = 1.41 - \\frac{0.059}{6}(-3)",
+            "step_visual_ref": null,
+            "cbse_marks": 0.5
+          },
+          {
+            "step_no": 6,
+            "board_exam_step_latex": "E_{\\text{cell}} = 1.41 + 0.0295 = 1.44\\,\\text{V}",
+            "step_visual_ref": null,
+            "cbse_marks": 0.5
+          }
+        ],
+        "final_answer_latex": "E_{\\text{cell}} = 1.44\\,\\text{V}",
+        "common_slip": "Forgetting to square $[\\text{Al}^{3+}]$ and cube $[\\text{Ni}^{2+}]$, or subtracting $0.0295$ instead of adding it after $\\log(10^{-3}) = -3$."
+      },
+      {
+        "id": "WE05",
+        "archetype_id": "A04",
+        "title": "Standard Gibbs energy and equilibrium constant of a six-electron cell",
+        "source_tag": "CBSE 2025 (3M)",
+        "cbse_marks": 3,
+        "formula_ids": ["F01", "F03", "F04"],
+        "requires_diagram": false,
+        "visual_mode": "none",
+        "visual_refs": [],
+        "problem_statement_latex": "Calculate $\\Delta_r G^\\circ$ and $\\log K_c$ at $298\\,\\text{K}$ for $2\\text{Cr(s)} + 3\\text{Cd}^{2+}(\\text{aq}) \\rightarrow 2\\text{Cr}^{3+}(\\text{aq}) + 3\\text{Cd(s)}$. Given: $E^\\circ_{\\text{Cr}^{3+}/\\text{Cr}} = -0.74\\,\\text{V}$, $E^\\circ_{\\text{Cd}^{2+}/\\text{Cd}} = -0.40\\,\\text{V}$, $1\\,\\text{F} = 96500\\,\\text{C mol}^{-1}$.",
+        "given_extracted": "E^\\circ_{\\text{Cr}^{3+}/\\text{Cr}} = -0.74\\,\\text{V},\\; E^\\circ_{\\text{Cd}^{2+}/\\text{Cd}} = -0.40\\,\\text{V},\\; F = 96500\\,\\text{C mol}^{-1}",
+        "steps": [
+          {
+            "step_no": 1,
+            "board_exam_step_latex": "\\text{Anode: Cr},\\; \\text{Cathode: Cd},\\; n = 6",
+            "step_visual_ref": null,
+            "cbse_marks": 0.5
+          },
+          {
+            "step_no": 2,
+            "board_exam_step_latex": "E^\\circ_{\\text{cell}} = -0.40 - (-0.74) = +0.34\\,\\text{V}",
+            "step_visual_ref": null,
+            "cbse_marks": 0.5
+          },
+          {
+            "step_no": 3,
+            "board_exam_step_latex": "\\Delta_r G^\\circ = -6 \\times 96500 \\times 0.34",
+            "step_visual_ref": null,
+            "cbse_marks": 0.5
+          },
+          {
+            "step_no": 4,
+            "board_exam_step_latex": "\\Delta_r G^\\circ = -196860\\,\\text{J mol}^{-1} = -196.86\\,\\text{kJ mol}^{-1}",
+            "step_visual_ref": null,
+            "cbse_marks": 0.5
+          },
+          {
+            "step_no": 5,
+            "board_exam_step_latex": "\\log K_c = \\frac{6 \\times 0.34}{0.059} = \\frac{2.04}{0.059}",
+            "step_visual_ref": null,
+            "cbse_marks": 0.5
+          },
+          {
+            "step_no": 6,
+            "board_exam_step_latex": "\\log K_c = 34.58",
+            "step_visual_ref": null,
+            "cbse_marks": 0.5
+          }
+        ],
+        "final_answer_latex": "\\Delta_r G^\\circ = -196.86\\,\\text{kJ mol}^{-1},\\; \\log K_c = 34.58",
+        "common_slip": "Multiplying $E^\\circ_{\\text{Cd}^{2+}/\\text{Cd}}$ by $3$ and $E^\\circ_{\\text{Cr}^{3+}/\\text{Cr}}$ by $2$, or forgetting the negative sign in $\\Delta_r G^\\circ$."
+      },
+      {
+        "id": "WE06",
+        "archetype_id": "A06",
+        "title": "Weak acid Kohlrausch chain for molar conductivity, alpha, and Ka",
+        "source_tag": "NCERT Examples 2.8 and 2.9 (3M)",
+        "cbse_marks": 3,
+        "formula_ids": ["F09", "F11", "F12", "F13"],
+        "requires_diagram": false,
+        "visual_mode": "none",
+        "visual_refs": [],
+        "problem_statement_latex": "Conductivity of $0.001028\\,\\text{mol L}^{-1}$ acetic acid is $4.95 \\times 10^{-5}\\,\\text{S cm}^{-1}$. Calculate $\\Lambda_m^\\circ(\\text{CH}_3\\text{COOH})$, $\\Lambda_m$, $\\alpha$, and $K_a$ given $\\Lambda_m^\\circ$ of $\\text{HCl}$, $\\text{CH}_3\\text{COONa}$, and $\\text{NaCl}$ are $425.9$, $91.0$, and $126.4\\,\\text{S cm}^2\\,\\text{mol}^{-1}$.",
+        "given_extracted": "c = 0.001028\\,\\text{M},\\; \\kappa = 4.95 \\times 10^{-5}\\,\\text{S cm}^{-1},\\; \\Lambda_m^\\circ(\\text{HCl, NaAc, NaCl}) = 425.9,\\; 91.0,\\; 126.4",
+        "steps": [
+          {
+            "step_no": 1,
+            "board_exam_step_latex": "\\Lambda_m^\\circ = 425.9 + 91.0 - 126.4 = 390.5\\,\\text{S cm}^2\\,\\text{mol}^{-1}",
+            "step_visual_ref": null,
+            "cbse_marks": 0.5
+          },
+          {
+            "step_no": 2,
+            "board_exam_step_latex": "\\Lambda_m = \\frac{4.95 \\times 10^{-5} \\times 1000}{0.001028}",
+            "step_visual_ref": null,
+            "cbse_marks": 0.5
+          },
+          {
+            "step_no": 3,
+            "board_exam_step_latex": "\\Lambda_m = 48.15\\,\\text{S cm}^2\\,\\text{mol}^{-1}",
+            "step_visual_ref": null,
+            "cbse_marks": 0.5
+          },
+          {
+            "step_no": 4,
+            "board_exam_step_latex": "\\alpha = \\frac{48.15}{390.5} = 0.1233",
+            "step_visual_ref": null,
+            "cbse_marks": 0.5
+          },
+          {
+            "step_no": 5,
+            "board_exam_step_latex": "K_a = \\frac{0.001028 \\times (0.1233)^2}{1 - 0.1233}",
+            "step_visual_ref": null,
+            "cbse_marks": 0.5
+          },
+          {
+            "step_no": 6,
+            "board_exam_step_latex": "K_a = 1.78 \\times 10^{-5}\\,\\text{mol L}^{-1}",
+            "step_visual_ref": null,
+            "cbse_marks": 0.5
+          }
+        ],
+        "final_answer_latex": "\\alpha = 0.1233,\\; K_a = 1.78 \\times 10^{-5}\\,\\text{mol L}^{-1}",
+        "common_slip": "Approximating $1 - \\alpha \\approx 1$ when $\\alpha = 0.1233$, which drops the final $K_a$ from $1.78 \\times 10^{-5}$ to $1.56 \\times 10^{-5}\\,\\text{mol L}^{-1}$."
+      }
+    ]
+  }
+}
+,
+{
+  "batch_meta": {
+    "chapter_id": "CHEM12-CH02",
+    "schema_version": "3.0-chem-phys",
+    "batch": 7,
+    "total_batches": 8,
+    "level_key": "level_3_topper",
+    "is_final": false
+  },
+  "level_3_topper": {
+    "tier_goal": "Eliminate subtle sign, stoichiometry, and overpotential mark-bleeds, lock every hidden NCERT and Exemplar trap, and master parameter-scaling and ranking twists for full marks in Electrochemistry.",
+    "stoichiometry_and_sign_landmines": [
+      {
+        "id": "LM01",
+        "title": "Multiplying standard electrode potential by stoichiometric coefficients",
+        "visual_ref": null,
+        "wrong_vs_right_steps": [
+          "Wrong: For $\\text{Zn(s)} + 2\\text{Ag}^+\\text{(aq)} \\rightarrow \\text{Zn}^{2+}\\text{(aq)} + 2\\text{Ag(s)}$, multiplying $E^\\circ_{\\text{Ag}^+/\\text{Ag}} = +0.80\\,\\text{V}$ by $2$ to get $+1.60\\,\\text{V}$.",
+          "Right: Keep $E^\\circ_{\\text{Ag}^+/\\text{Ag}} = +0.80\\,\\text{V}$ unchanged because $E^\\circ$ is intensive, and put $n = 2$ only in $\\Delta_r G^\\circ = -nFE^\\circ_{\\text{cell}}$ and the Nernst factor $\\frac{0.059}{n}$."
+        ],
+        "exact_rule": "Standard electrode potential $E^\\circ$ is an intensive property and never changes when a half-reaction is multiplied by any number. Only $n$ scales $\\Delta_r G^\\circ$ and $\\log K_c$.",
+        "data_example": {
+          "question": "Calculate $E^\\circ_{\\text{cell}}$ for $\\text{Zn(s)} + 2\\text{Ag}^+\\text{(aq)} \\rightarrow \\text{Zn}^{2+}\\text{(aq)} + 2\\text{Ag(s)}$ given $E^\\circ_{\\text{Zn}^{2+}/\\text{Zn}} = -0.76\\,\\text{V}$ and $E^\\circ_{\\text{Ag}^+/\\text{Ag}} = +0.80\\,\\text{V}$.",
+          "wrong_way": "$E^\\circ_{\\text{cell}} = 2(+0.80) - (-0.76) = +2.36\\,\\text{V}$ (wrong because $E^\\circ$ was doubled).",
+          "right_way": "$E^\\circ_{\\text{cell}} = +0.80 - (-0.76) = +1.56\\,\\text{V}$, and $n = 2$ enters $\\Delta_r G^\\circ = -2(96500)(1.56) = -301.08\\,\\text{kJ}\\,\\text{mol}^{-1}$."
+        },
+        "linked_ids": [
+          "F01",
+          "F04",
+          "WE01"
+        ]
+      },
+      {
+        "id": "LM02",
+        "title": "Confusing electrode name with polarity sign across cell types",
+        "visual_ref": "CHEM12-CH02-FIG03",
+        "wrong_vs_right_steps": [
+          "Wrong: Assuming the anode is always negative and the cathode is always positive in both galvanic and electrolytic cells.",
+          "Right: Fix the reaction first (oxidation at anode, reduction at cathode), then assign sign by cell type: galvanic has anode $(-)$ and cathode $(+)$, while electrolytic has anode $(+)$ and cathode $(-)$."
+        ],
+        "exact_rule": "Anode always means oxidation and cathode always means reduction in every electrochemical cell. Polarity reverses between galvanic mode (anode negative, cathode positive) and electrolytic mode (anode positive, cathode negative).",
+        "data_example": {
+          "question": "In a Daniell cell ($E^\\circ_{\\text{cell}} = 1.10\\,\\text{V}$), identify the anode, cathode, and electron direction when an opposing potential $E_{\\text{ext}} = 1.5\\,\\text{V}$ is applied.",
+          "wrong_way": "Keeping Zn as the negative anode and sending electrons from Zn to Cu even though $E_{\\text{ext}} > 1.10\\,\\text{V}$.",
+          "right_way": "The cell works as an electrolytic cell: electrons flow from Cu to Zn, Cu dissolves at the anode $(+)$, and $\\text{Zn}^{2+}$ deposits as Zn at the cathode $(-)$."
+        },
+        "linked_ids": [
+          "QD06",
+          "R03",
+          "F01"
+        ]
+      },
+      {
+        "id": "LM03",
+        "title": "Using SI conductivity inside the 1000 molar conductivity formula or diameter as radius",
+        "visual_ref": null,
+        "wrong_vs_right_steps": [
+          "Wrong: Substituting $\\kappa$ in $\\text{S}\\,\\text{m}^{-1}$ directly into $\\Lambda_m = \\frac{1000\\kappa}{M}$, or using column diameter $d$ directly in $A = \\pi r^2$.",
+          "Right: Use $\\Lambda_m = \\frac{1000\\kappa}{M}$ strictly with $\\kappa$ in $\\text{S}\\,\\text{cm}^{-1}$ ($1\\,\\text{S}\\,\\text{cm}^{-1} = 100\\,\\text{S}\\,\\text{m}^{-1}$). For $\\kappa$ in $\\text{S}\\,\\text{m}^{-1}$, convert $c = 1000M\\,\\text{mol}\\,\\text{m}^{-3}$ and compute $\\Lambda_m = \\frac{\\kappa}{c}$. Always halve diameter to get $r = d/2$."
+        ],
+        "exact_rule": "Match length units before dividing: $\\Lambda_m = \\frac{1000\\kappa}{M}$ requires $\\kappa$ in $\\text{S}\\,\\text{cm}^{-1}$, while $\\Lambda_m = \\frac{\\kappa}{1000M}$ requires $\\kappa$ in $\\text{S}\\,\\text{m}^{-1}$ ($1\\,\\text{S}\\,\\text{m}^2\\,\\text{mol}^{-1} = 10^4\\,\\text{S}\\,\\text{cm}^2\\,\\text{mol}^{-1}$).",
+        "data_example": {
+          "question": "Calculate $\\Lambda_m$ of $0.02\\,\\text{mol}\\,\\text{L}^{-1}$ $\\text{KCl}$ whose conductivity is $\\kappa = 0.248\\,\\text{S}\\,\\text{m}^{-1}$.",
+          "wrong_way": "$\\Lambda_m = \\frac{0.248 \\times 1000}{0.02} = 12400\\,\\text{S}\\,\\text{cm}^2\\,\\text{mol}^{-1}$ ($100$ times too large because $\\kappa$ was in $\\text{S}\\,\\text{m}^{-1}$).",
+          "right_way": "Convert $\\kappa = \\frac{0.248}{100} = 2.48 \\times 10^{-3}\\,\\text{S}\\,\\text{cm}^{-1}$, so $\\Lambda_m = \\frac{2.48 \\times 10^{-3} \\times 1000}{0.02} = 124\\,\\text{S}\\,\\text{cm}^2\\,\\text{mol}^{-1}$ (or $\\frac{0.248}{20} = 1.24 \\times 10^{-2}\\,\\text{S}\\,\\text{m}^2\\,\\text{mol}^{-1}$)."
+        },
+        "linked_ids": [
+          "F06",
+          "F09",
+          "WE02"
+        ]
+      },
+      {
+        "id": "LM04",
+        "title": "Missing stoichiometric powers or including pure solids in the Nernst quotient",
+        "visual_ref": null,
+        "wrong_vs_right_steps": [
+          "Wrong: Writing $Q = \\frac{[\\text{Zn}^{2+}]}{[\\text{Ag}^+]}$ without squaring $[\\text{Ag}^+]$, dropping $[\\text{H}^+]^{14}$ in dichromate, or including $[\\text{Zn(s)}]$ or $[\\text{H}_2\\text{O(l)}]$.",
+          "Right: Raise every aqueous ion concentration to its exact balanced stoichiometric coefficient and omit all pure solids and pure liquids (activity equals $1$)."
+        ],
+        "exact_rule": "In $Q = \\frac{[\\text{C}]^c[\\text{D}]^d}{[\\text{A}]^a[\\text{B}]^b}$, include only aqueous ions and gases (as partial pressure in bar), each raised to its balanced coefficient, and set pure solids and pure liquids to $1$.",
+        "data_example": {
+          "question": "Evaluate the reaction quotient $Q$ for $\\text{Zn(s)} + 2\\text{Ag}^+(0.01\\,\\text{M}) \\rightarrow \\text{Zn}^{2+}(0.1\\,\\text{M}) + 2\\text{Ag(s)}$.",
+          "wrong_way": "$Q = \\frac{0.1}{0.01} = 10$, giving $\\log Q = 1$ (omitted the power $2$ on $[\\text{Ag}^+]$).",
+          "right_way": "$Q = \\frac{[\\text{Zn}^{2+}]}{[\\text{Ag}^+]^2} = \\frac{0.1}{(0.01)^2} = \\frac{0.1}{10^{-4}} = 10^3$, giving $\\log Q = 3$."
+        },
+        "linked_ids": [
+          "F02",
+          "F05",
+          "WE01",
+          "WE04"
+        ]
+      },
+      {
+        "id": "LM05",
+        "title": "Reversing the overpotential reason during aqueous NaCl electrolysis",
+        "visual_ref": null,
+        "wrong_vs_right_steps": [
+          "Wrong: Writing that $\\text{Cl}^-$ is oxidised to $\\text{Cl}_2$ at the anode because $\\text{Cl}^-$ has a higher oxidation potential than water.",
+          "Right: State that water ($E^\\circ_{\\text{O}_2/\\text{H}_2\\text{O}} = +1.23\\,\\text{V}$) is thermodynamically easier to oxidise than $\\text{Cl}^-$ ($E^\\circ_{\\text{Cl}_2/\\text{Cl}^-} = +1.36\\,\\text{V}$), but $\\text{Cl}_2$ evolves because oxygen evolution needs extra overpotential."
+        ],
+        "exact_rule": "At an inert anode, the couple with lower $E^\\circ_{\\text{red}}$ is thermodynamically favoured. Water ($+1.23\\,\\text{V}$) beats $\\text{Cl}^-$ ($+1.36\\,\\text{V}$) thermodynamically, so $\\text{Cl}_2$ wins only because of the overpotential of $\\text{O}_2$.",
+        "data_example": {
+          "question": "Why does electrolysis of concentrated aqueous $\\text{NaCl}$ liberate $\\text{Cl}_2\\text{(g)}$ instead of $\\text{O}_2\\text{(g)}$ at the platinum anode?",
+          "wrong_way": "Writing that $\\text{Cl}^-$ has a higher oxidation potential (or lower reduction potential) than $\\text{H}_2\\text{O}$.",
+          "right_way": "Although $E^\\circ_{\\text{O}_2/\\text{H}_2\\text{O}} (+1.23\\,\\text{V}) < E^\\circ_{\\text{Cl}_2/\\text{Cl}^-} (+1.36\\,\\text{V})$, oxidation of water is kinetically slow and requires extra overpotential, so $\\text{Cl}^-\\text{(aq)} \\rightarrow \\frac{1}{2}\\text{Cl}_2\\text{(g)} + e^-$ is preferred."
+        },
+        "linked_ids": [
+          "R03",
+          "GR05",
+          "T02"
+        ]
+      },
+      {
+        "id": "LM06",
+        "title": "Missing the minus sign or joule-to-kilojoule conversion in Gibbs energy",
+        "visual_ref": null,
+        "wrong_vs_right_steps": [
+          "Wrong: Writing $\\Delta_r G^\\circ = +nFE^\\circ_{\\text{cell}}$ for a spontaneous cell, or reporting $\\text{J}\\,\\text{mol}^{-1}$ directly as $\\text{kJ}\\,\\text{mol}^{-1}$ without dividing by $1000$.",
+          "Right: Apply $\\Delta_r G^\\circ = -nFE^\\circ_{\\text{cell}}$ so every spontaneous cell ($E^\\circ_{\\text{cell}} > 0$) gives $\\Delta_r G^\\circ < 0$, then divide $\\text{J}\\,\\text{mol}^{-1}$ by $1000$ for $\\text{kJ}\\,\\text{mol}^{-1}$."
+        ],
+        "exact_rule": "Spontaneous cells ($E^\\circ_{\\text{cell}} > 0$) always have negative $\\Delta_r G^\\circ = -nFE^\\circ_{\\text{cell}}$. Because $\\text{C} \\times \\text{V} = \\text{J}$, the raw product is in $\\text{J}\\,\\text{mol}^{-1}$ and must be divided by $1000$ for $\\text{kJ}\\,\\text{mol}^{-1}$.",
+        "data_example": {
+          "question": "Calculate $\\Delta_r G^\\circ$ in $\\text{kJ}\\,\\text{mol}^{-1}$ for the Daniell cell ($n = 2$, $E^\\circ_{\\text{cell}} = +1.10\\,\\text{V}$, $F = 96487\\,\\text{C}\\,\\text{mol}^{-1}$).",
+          "wrong_way": "$\\Delta_r G^\\circ = 2 \\times 96487 \\times 1.10 = +212271.4\\,\\text{kJ}\\,\\text{mol}^{-1}$ (wrong sign and missing $\\div 1000$).",
+          "right_way": "$\\Delta_r G^\\circ = -2 \\times 96487 \\times 1.10 = -212271.4\\,\\text{J}\\,\\text{mol}^{-1} = -212.27\\,\\text{kJ}\\,\\text{mol}^{-1}$."
+        },
+        "linked_ids": [
+          "F04",
+          "D02",
+          "WE05"
+        ]
+      }
+    ],
+    "hidden_ncert_goldmines": [
+      {
+        "id": "T01",
+        "title": "Exact role of an inert electrode in a half-cell",
+        "source_location": "NCERT Section 2.2.1 (p. 35) and Exemplar Q5",
+        "visual_ref": null,
+        "simple_meaning": "An inert electrode like Pt or Au does not participate in the reaction; it conducts electrons and provides a surface for either oxidation or reduction, never a full redox reaction on one electrode.",
+        "how_cbse_asks_it": "1M MCQ contrasting 'oxidation or reduction' with 'redox reaction' on a single inert electrode.",
+        "data_example_or_mcq": "MCQ: Which statement is not correct about an inert electrode in a cell? (a) It does not participate in the cell reaction. (b) It provides surface either for oxidation or for reduction reaction. (c) It provides surface for conduction of electrons. (d) It provides surface for redox reaction.",
+        "exact_board_answer": "Option D. A single half-cell electrode provides a surface for either oxidation or reduction alone, not a combined redox reaction.",
+        "linked_ids": [
+          "DEF01",
+          "F01"
+        ]
+      },
+      {
+        "id": "T02",
+        "title": "Assertion-Reason trap on aqueous NaCl anode overpotential",
+        "source_location": "NCERT Section 2.5.1 (p. 53) and CBSE 2025 [56/4/1 Q13]",
+        "visual_ref": "CHEM12-CH02-M03",
+        "simple_meaning": "Aqueous $\\text{NaCl}$ gives $\\text{H}_2$ at the cathode and $\\text{Cl}_2$ at the anode, not because $\\text{Cl}^-$ has a higher oxidation potential than $\\text{H}_2\\text{O}$, but because oxygen evolution needs overpotential.",
+        "how_cbse_asks_it": "1M Assertion-Reason pairing the true products of aqueous NaCl electrolysis with a false claim about oxidation potential.",
+        "data_example_or_mcq": "A: Electrolysis of aqueous $\\text{NaCl}$ gives $\\text{H}_2$ at cathode and $\\text{Cl}_2$ at anode. R: Chlorine has a higher oxidation potential than $\\text{H}_2\\text{O}$.",
+        "exact_board_answer": "Option C. Assertion is true, but Reason is false because $E^\\circ_{\\text{Cl}_2/\\text{Cl}^-} (+1.36\\,\\text{V}) > E^\\circ_{\\text{O}_2/\\text{H}_2\\text{O}} (+1.23\\,\\text{V})$, so water has the higher oxidation potential and $\\text{Cl}_2$ wins only due to overpotential of $\\text{O}_2$.",
+        "linked_ids": [
+          "R03",
+          "GR05",
+          "LM05"
+        ]
+      },
+      {
+        "id": "T03",
+        "title": "Anode product switch in very dilute aqueous NaCl",
+        "source_location": "NCERT Section 2.5.1 (p. 53) and CBSE 2026 [56/3/1 Q10]",
+        "visual_ref": null,
+        "simple_meaning": "Concentrated aqueous $\\text{NaCl}$ evolves $\\text{Cl}_2$ at the Pt anode, but in very dilute aqueous $\\text{NaCl}$ the Nernst concentration shift makes $\\text{Cl}^-$ harder to oxidise, so water oxidises to $\\text{O}_2$.",
+        "how_cbse_asks_it": "1M MCQ specifying 'very dilute aqueous NaCl' to test concentration dependence from Nernst over memorised brine products.",
+        "data_example_or_mcq": "MCQ: On electrolysis of very dilute aqueous $\\text{NaCl}$ using platinum electrodes, the gases liberated at the cathode and anode are: (a) $\\text{H}_2$ and $\\text{Cl}_2$ (b) $\\text{H}_2$ and $\\text{O}_2$ (c) $\\text{Na}$ and $\\text{Cl}_2$ (d) $\\text{O}_2$ and $\\text{H}_2$.",
+        "exact_board_answer": "Option B. Water reduces to $\\text{H}_2$ at the cathode, and at very low $[\\text{Cl}^-]$ water oxidises to $\\text{O}_2$ at the anode.",
+        "linked_ids": [
+          "R03",
+          "QD06"
+        ]
+      },
+      {
+        "id": "T04",
+        "title": "Daniell cell reversal when opposing potential exceeds 1.1 V",
+        "source_location": "NCERT Section 2.1 (Fig. 2.2, p. 32) and CBSE 2024 [56/4/1 Q16]",
+        "visual_ref": "CHEM12-CH02-FIG03",
+        "simple_meaning": "When $E_{\\text{ext}} > 1.1\\,\\text{V}$ opposes a Daniell cell, electrons reverse from Cu to Zn and the device functions as an electrolytic cell rather than a galvanic cell.",
+        "how_cbse_asks_it": "1M Assertion-Reason pairing the true reversed electron flow with the false claim that the cell still acts as a galvanic cell.",
+        "data_example_or_mcq": "A: In a Daniell cell ($E^\\circ_{\\text{cell}} = 1.1\\,\\text{V}$), when $E_{\\text{ext}} > 1.1\\,\\text{V}$, electrons flow from Cu to Zn. R: The cell acts like a galvanic cell.",
+        "exact_board_answer": "Option C. Assertion is true, but Reason is false because applying $E_{\\text{ext}} > 1.1\\,\\text{V}$ drives the non-spontaneous reverse reaction, making it an electrolytic cell.",
+        "linked_ids": [
+          "LM02",
+          "CS02"
+        ]
+      },
+      {
+        "id": "T05",
+        "title": "Factors controlling electrolytic versus metallic conductivity",
+        "source_location": "NCERT Section 2.4 (pp. 42-43) and Exemplar Q7",
+        "visual_ref": null,
+        "simple_meaning": "Electrolytic conductivity depends on electrolyte nature, ion size and solvation, solvent nature and viscosity, concentration, and increases with temperature (whereas metallic conductance decreases with temperature).",
+        "how_cbse_asks_it": "1M MCQ hiding 'does not depend on solvation' among valid conductivity factors, or swapping the temperature trend of metals and electrolytes.",
+        "data_example_or_mcq": "MCQ: Which statement about the conductivity of an electrolytic solution is not correct? (a) It depends on the size of ions produced. (b) It depends on the viscosity of the solvent. (c) It increases with increase in temperature. (d) It does not depend on the solvation of ions.",
+        "exact_board_answer": "Option D. Solvation increases the effective size of hydrated ions and lowers mobility, so electrolytic conductivity does depend on solvation.",
+        "linked_ids": [
+          "DEF02",
+          "GR01"
+        ]
+      },
+      {
+        "id": "T06",
+        "title": "Why single electrode potential rises with ion concentration",
+        "source_location": "NCERT Section 2.3 (p. 36) and Exemplar Q64",
+        "visual_ref": null,
+        "simple_meaning": "By Nernst equation $E_{\\text{M}^{n+}/\\text{M}} = E^\\circ_{\\text{M}^{n+}/\\text{M}} + \\frac{0.059}{n}\\log[\\text{M}^{n+}]$, raising $[\\text{M}^{n+}]$ increases $E$ for every metal electrode regardless of whether $E^\\circ$ is positive or negative.",
+        "how_cbse_asks_it": "1M Assertion-Reason where both statements are true facts, testing if students mistakenly pick Option A.",
+        "data_example_or_mcq": "A: $E_{\\text{Ag}^+/\\text{Ag}}$ increases with increase in concentration of $\\text{Ag}^+$ ions. R: $E^\\circ_{\\text{Ag}^+/\\text{Ag}}$ has a positive value.",
+        "exact_board_answer": "Option B. Both Assertion and Reason are true, but Reason does not explain Assertion because $E = E^\\circ + 0.059\\log[\\text{Ag}^+]$ increases with $[\\text{Ag}^+]$ regardless of the sign of $E^\\circ$.",
+        "linked_ids": [
+          "F05",
+          "GC01"
+        ]
+      },
+      {
+        "id": "T07",
+        "title": "Hidden NCERT line on why copper dissolves in nitric acid",
+        "source_location": "NCERT Section 2.2.1 (p. 35)",
+        "visual_ref": null,
+        "simple_meaning": "Because $E^\\circ_{\\text{Cu}^{2+}/\\text{Cu}} = +0.34\\,\\text{V} > 0$, $\\text{H}^+$ cannot oxidise Cu in $\\text{HCl}$; in $\\text{HNO}_3$, copper is oxidised by nitrate ions ($\\text{NO}_3^-$), not by $\\text{H}^+$.",
+        "how_cbse_asks_it": "1M MCQ or 1M short answer testing the oxidising species responsible for dissolving Cu in nitric acid.",
+        "data_example_or_mcq": "MCQ: Copper does not dissolve in dilute $\\text{HCl}$, yet it dissolves in $\\text{HNO}_3$. Which species oxidises copper in $\\text{HNO}_3$? (a) $\\text{H}^+$ ion (b) $\\text{NO}_3^-$ ion (c) $\\text{H}_2\\text{O}$ molecule (d) $\\text{OH}^-$ ion.",
+        "exact_board_answer": "Option B. Hydrogen ions cannot oxidise Cu ($E^\\circ_{\\text{Cu}^{2+}/\\text{Cu}} = +0.34\\,\\text{V} > 0$), so nitrate ion ($E^\\circ_{\\text{NO}_3^-/\\text{NO}} = +0.96\\,\\text{V}$) oxidises Cu in $\\text{HNO}_3$.",
+        "linked_ids": [
+          "R08",
+          "GR10"
+        ]
+      },
+      {
+        "id": "T08",
+        "title": "Inverted Assertion-Reason on mercury cell steady voltage",
+        "source_location": "NCERT Section 2.6.1 (p. 55) and Exemplar Q60",
+        "visual_ref": null,
+        "simple_meaning": "The overall mercury cell reaction $\\text{Zn(Hg)} + \\text{HgO(s)} \\rightarrow \\text{ZnO(s)} + \\text{Hg(l)}$ involves no ions in solution, which is the exact reason it delivers a constant $1.35\\,\\text{V}$ throughout its life.",
+        "how_cbse_asks_it": "1M Assertion-Reason negating the assertion ('does not give a steady potential') while stating the true NCERT reason.",
+        "data_example_or_mcq": "A: Mercury cell does not give a steady potential. R: In the cell reaction, ions are not involved in solution.",
+        "exact_board_answer": "Option D. Assertion is false, but Reason is true because having no solution ions in the overall reaction is precisely why a mercury cell maintains a steady $1.35\\,\\text{V}$.",
+        "linked_ids": [
+          "R06",
+          "GR03"
+        ]
+      }
+    ],
+    "ranking_and_scaling_twists": [
+      {
+        "id": "TW01",
+        "title": "Doubling the cell equation: what stays fixed and what scales",
+        "twist_question": "When $\\text{Zn(s)} + \\text{Cu}^{2+}\\text{(aq)} \\rightarrow \\text{Zn}^{2+}\\text{(aq)} + \\text{Cu(s)}$ is doubled to $2\\text{Zn(s)} + 2\\text{Cu}^{2+}\\text{(aq)} \\rightarrow 2\\text{Zn}^{2+}\\text{(aq)} + 2\\text{Cu(s)}$, how do $E^\\circ_{\\text{cell}}$, $\\Delta_r G^\\circ$, and $K_c$ change?",
+        "visual_ref": null,
+        "formula_latex": "\\Delta_r G^\\circ = -nFE^\\circ,\\; \\log K_c = \\frac{nE^\\circ}{0.059}",
+        "steps": [
+          "Doubling the balanced cell equation doubles the electrons transferred from $n = 2$ to $n = 4$.",
+          "$E^\\circ_{\\text{cell}}$ is an intensive parameter (joules per coulomb), so it remains unchanged at $+1.10\\,\\text{V}$.",
+          "$\\Delta_r G^\\circ = -nFE^\\circ_{\\text{cell}}$ is an extensive property proportional to $n$, so it doubles from $-2FE^\\circ_{\\text{cell}}$ to $-4FE^\\circ_{\\text{cell}}$.",
+          "Because $\\log K_c = \\frac{nE^\\circ_{\\text{cell}}}{0.059}$ doubles, the equilibrium constant $K_c$ is squared ($K_c' = K_c^2$)."
+        ],
+        "realistic_number_check": "At $n = 2$ and $E^\\circ_{\\text{cell}} = 1.10\\,\\text{V}$: $\\Delta_r G^\\circ = -212.27\\,\\text{kJ}\\,\\text{mol}^{-1}$ and $\\log K_c = 37.29$. At $n = 4$: $E^\\circ_{\\text{cell}} = 1.10\\,\\text{V}$, $\\Delta_r G^\\circ = -424.54\\,\\text{kJ}\\,\\text{mol}^{-1}$, and $\\log K_c' = 74.58$ ($K_c' = K_c^2$).",
+        "final_result_latex": "E^\\circ\\text{ same},\\; \\Delta_r G^\\circ\\text{ doubles},\\; K_c \\rightarrow K_c^2",
+        "formula_ids": [
+          "F01",
+          "F03",
+          "F04"
+        ]
+      },
+      {
+        "id": "TW02",
+        "title": "Ranking oxidising power, reducing power, and ion stability from four electrode potentials",
+        "twist_question": "Given $E^\\circ_{\\text{MnO}_4^-/\\text{Mn}^{2+}} = +1.51\\,\\text{V}$, $E^\\circ_{\\text{Cl}_2/\\text{Cl}^-} = +1.36\\,\\text{V}$, $E^\\circ_{\\text{Cr}_2\\text{O}_7^{2-}/\\text{Cr}^{3+}} = +1.33\\,\\text{V}$, and $E^\\circ_{\\text{Cr}^{3+}/\\text{Cr}} = -0.74\\,\\text{V}$, identify the strongest oxidising agent, strongest reducing agent, and increasing order of reducing power.",
+        "visual_ref": null,
+        "formula_latex": "\\text{Higher } E^\\circ \\Rightarrow \\text{stronger oxidant}",
+        "steps": [
+          "Separate each reduction couple into its oxidised form (left side) and reduced form (right side).",
+          "Higher $E^\\circ$ means stronger oxidising power on the left, so $\\text{MnO}_4^-$ ($+1.51\\,\\text{V}$) is the strongest oxidising agent.",
+          "Lower (more negative) $E^\\circ$ means stronger reducing power on the right, so $\\text{Cr}$ ($-0.74\\,\\text{V}$) is the strongest reducing agent.",
+          "The most stable reduced ion sits on the right of the highest $E^\\circ$ couple ($\\text{Mn}^{2+}$), while the most stable oxidised ion sits on the left of the lowest $E^\\circ$ couple ($\\text{Cr}^{3+}$)."
+        ],
+        "realistic_number_check": "Ordering $E^\\circ$ from highest to lowest ($+1.51 > +1.36 > +1.33 > -0.74\\,\\text{V}$) gives oxidising power $\\text{MnO}_4^- > \\text{Cl}_2 > \\text{Cr}_2\\text{O}_7^{2-} > \\text{Cr}^{3+}$ and increasing reducing power $\\text{Mn}^{2+} < \\text{Cl}^- < \\text{Cr}^{3+} < \\text{Cr}$.",
+        "final_result_latex": "\\text{Mn}^{2+} < \\text{Cl}^- < \\text{Cr}^{3+} < \\text{Cr}",
+        "formula_ids": [
+          "F01"
+        ]
+      },
+      {
+        "id": "TW03",
+        "title": "Predicting how ion concentration shifts move cell emf",
+        "twist_question": "For $\\text{Mg(s)} \\mid \\text{Mg}^{2+} \\parallel \\text{Cu}^{2+} \\mid \\text{Cu(s)}$ starting at $1.0\\,\\text{M}$ each, how does $E_{\\text{cell}}$ change if (i) $[\\text{Mg}^{2+}]$ drops to $0.1\\,\\text{M}$, (ii) $[\\text{Cu}^{2+}]$ rises to $10\\,\\text{M}$, or (iii) both double to $2.0\\,\\text{M}$?",
+        "visual_ref": null,
+        "formula_latex": "E_{\\text{cell}} = E^\\circ_{\\text{cell}} - \\frac{0.059}{2}\\log\\frac{[\\text{Mg}^{2+}]}{[\\text{Cu}^{2+}]}",
+        "steps": [
+          "Write the Nernst quotient $Q = \\frac{[\\text{Anode ion}]}{[\\text{Cathode ion}]} = \\frac{[\\text{Mg}^{2+}]}{[\\text{Cu}^{2+}]}$ with $n = 2$.",
+          "Because the Nernst term $-\\frac{0.059}{2}\\log Q$ carries a minus sign, lowering $Q$ below $1$ makes $\\log Q$ negative and increases $E_{\\text{cell}}$.",
+          "Decreasing anode $[\\text{Mg}^{2+}]$ or increasing cathode $[\\text{Cu}^{2+}]$ lowers $Q$, so both (i) and (ii) raise $E_{\\text{cell}}$.",
+          "When numerator and denominator share the same power ($1$), multiplying both concentrations by $2$ keeps $Q = 1$ ($\\log 1 = 0$), leaving $E_{\\text{cell}}$ unchanged."
+        ],
+        "realistic_number_check": "In both (i) and (ii), $Q = 0.1$, so $E_{\\text{cell}} = E^\\circ_{\\text{cell}} - 0.0295(-1) = E^\\circ_{\\text{cell}} + 0.0295\\,\\text{V}$ (increases). In (iii), $Q = 2.0 / 2.0 = 1$, so $E_{\\text{cell}} = E^\\circ_{\\text{cell}}$ (unchanged).",
+        "final_result_latex": "\\text{(i), (ii) increase; (iii) unchanged}",
+        "formula_ids": [
+          "F02"
+        ]
+      },
+      {
+        "id": "TW04",
+        "title": "Dilution multiplier identification and Kohlrausch stoichiometry",
+        "twist_question": "On equal dilution, $\\Lambda_m$ of electrolyte A increases $25$ times while $\\Lambda_m$ of B increases $1.5$ times. Identify A and B, calculate $\\Lambda_m^\\circ$ for $\\text{Al}_2(\\text{SO}_4)_3$ (given $\\lambda^\\circ_{\\text{Al}^{3+}} = 189$, $\\lambda^\\circ_{\\text{SO}_4^{2-}} = 160\\,\\text{S}\\,\\text{cm}^2\\,\\text{mol}^{-1}$), and write the Kohlrausch combination for $\\text{H}_2\\text{O}$.",
+        "visual_ref": null,
+        "formula_latex": "\\Lambda_m^\\circ = \\nu_+\\lambda_+^\\circ + \\nu_-\\lambda_-^\\circ",
+        "steps": [
+          "A strong electrolyte is already completely ionised, so dilution lowers interionic drag only slightly ($1.5\\times$ means B is strong). A weak electrolyte dissociates sharply on dilution ($25\\times$ means A is weak).",
+          "For $\\text{Al}_2(\\text{SO}_4)_3 \\rightarrow 2\\text{Al}^{3+} + 3\\text{SO}_4^{2-}$, multiply each ionic conductivity by its exact count ($\\nu_+ = 2$, $\\nu_- = 3$).",
+          "Compute $\\Lambda_m^\\circ(\\text{Al}_2(\\text{SO}_4)_3) = 2(189) + 3(160) = 378 + 480 = 858\\,\\text{S}\\,\\text{cm}^2\\,\\text{mol}^{-1}$.",
+          "For pure water ($\\text{H}^+ + \\text{OH}^-$), combine three strong electrolytes: $\\Lambda_m^\\circ(\\text{H}_2\\text{O}) = \\Lambda_m^\\circ(\\text{HCl}) + \\Lambda_m^\\circ(\\text{NaOH}) - \\Lambda_m^\\circ(\\text{NaCl})$."
+        ],
+        "realistic_number_check": "Check multipliers: $2 \\times 189 = 378$ and $3 \\times 160 = 480$, giving $858\\,\\text{S}\\,\\text{cm}^2\\,\\text{mol}^{-1}$. Check water ion cancellation: $(\\text{H}^+ + \\text{Cl}^-) + (\\text{Na}^+ + \\text{OH}^-) - (\\text{Na}^+ + \\text{Cl}^-) = \\text{H}^+ + \\text{OH}^-$.",
+        "final_result_latex": "\\text{A weak, B strong; } 858\\,\\text{S}\\,\\text{cm}^2\\,\\text{mol}^{-1}",
+        "formula_ids": [
+          "F10",
+          "F11"
+        ]
+      }
+    ]
+  }
+}
+,
+
+{
+  "batch_meta": {
+    "chapter_id": "CHEM12-CH02",
+    "schema_version": "3.0-chem-phys",
+    "batch": 8,
+    "total_batches": 8,
+    "level_key": "level_3_topper",
+    "is_final": true
+  },
+  "level_3_topper": {
+    "formula_cards": [
+      {
+        "id": "F16",
+        "title": "Faraday's second law for series cells",
+        "priority": "MEDIUM",
+        "visual_ref": null,
+        "linked_graph_id": null,
+        "exam_formula_latex": "\\frac{w_1}{w_2} = \\frac{M_1 / n_1}{M_2 / n_2}",
+        "formal_board_form": [
+          {
+            "label": "Equivalent weight ratio",
+            "formula_latex": "\\frac{w_1}{w_2} = \\frac{E_1}{E_2}",
+            "when_required": "When stating Faraday's second law or comparing two cells in series for 1M."
+          },
+          {
+            "label": "Mole ratio for equal charge",
+            "formula_latex": "\\frac{\\text{mol}_1}{\\text{mol}_2} = \\frac{n_2}{n_1}",
+            "when_required": "When MCQs ask for the molar ratio of metals or gases deposited by identical charge."
+          }
+        ],
+        "symbols_table": [
+          {
+            "sym": "w_1, w_2",
+            "means": "Masses of substances liberated in cells 1 and 2",
+            "unit": "g"
+          },
+          {
+            "sym": "M_1, M_2",
+            "means": "Molar masses of substances 1 and 2",
+            "unit": "g mol⁻¹"
+          },
+          {
+            "sym": "n_1, n_2",
+            "means": "Electrons transferred per mole of each substance",
+            "unit": "dimensionless"
+          },
+          {
+            "sym": "E_1, E_2",
+            "means": "Chemical equivalent weights ($M / n$)",
+            "unit": "g eq⁻¹"
+          }
+        ],
+        "when_to_use": "Use when two or more electrolytic cells are connected in series so the exact same quantity of electricity $Q$ passes through every cell.",
+        "stoichiometry_sign_rule": "Write each cathode or anode half-reaction first to lock $n_1$ and $n_2$ ($\\text{Ag}^+$ uses $n = 1$, $\\text{Cu}^{2+}$ and $\\text{Zn}^{2+}$ use $n = 2$, $\\text{Al}^{3+}$ uses $n = 3$). Never apply this ratio to cells wired in parallel.",
+        "board_example": {
+          "source_tag": "CBSE pattern (2M)",
+          "question_latex": "Two electrolytic cells containing aqueous $\\text{AgNO}_3$ and $\\text{CuSO}_4$ are connected in series. If $1.08\\,\\text{g}$ of $\\text{Ag}$ is deposited in the first cell, calculate the mass of $\\text{Cu}$ deposited in the second cell. (Atomic masses: $\\text{Ag} = 108$, $\\text{Cu} = 63.5\\,\\text{g}\\,\\text{mol}^{-1}$.)",
+          "steps": [
+            "Identify electron counts: $\\text{Ag}^+ + e^- \\rightarrow \\text{Ag}$ ($n_1 = 1$) and $\\text{Cu}^{2+} + 2e^- \\rightarrow \\text{Cu}$ ($n_2 = 2$).",
+            "Compute equivalent weights: $E_{\\text{Ag}} = 108 / 1 = 108$ and $E_{\\text{Cu}} = 63.5 / 2 = 31.75$.",
+            "Apply Faraday's second law: $w_{\\text{Cu}} = 1.08 \\times \\frac{31.75}{108} = 0.01 \\times 31.75 = 0.3175\\,\\text{g}$."
+          ],
+          "final_answer_latex": "w_{\\text{Cu}} = 0.3175\\,\\text{g}"
+        }
+      }
+    ],
+    "graph_conversions": [
+      {
+        "id": "GC01",
+        "conversion_title": "Linearising the half-cell Nernst equation for Mg²⁺/Mg",
+        "simple_explanation": "Plotting electrode potential $E$ directly against $[\\text{Mg}^{2+}]$ gives a curved logarithmic graph whose standard potential $E^\\circ$ and slope are hard to extract. Rewriting $-\\frac{0.059}{2}\\log\\frac{1}{[\\text{Mg}^{2+}]}$ as $+0.0295\\log[\\text{Mg}^{2+}]$ converts the curve into a straight line against $\\log[\\text{Mg}^{2+}]$ with positive slope $+0.0295\\,\\text{V}$ and y-intercept $E^\\circ = -2.36\\,\\text{V}$. If the x-axis is plotted as $\\log(1/[\\text{Mg}^{2+}])$ instead, the slope flips to $-0.0295\\,\\text{V}$ with the same y-intercept.",
+        "input_formula_latex": "E = E^\\circ - \\frac{0.059}{2}\\log\\frac{1}{[\\text{Mg}^{2+}]}",
+        "converted_formula_latex": "E = E^\\circ + 0.0295\\log[\\text{Mg}^{2+}]",
+        "before_graph_spec": {
+          "id": "CHEM12-CH02-GC01-BEFORE",
+          "title": "Electrode potential vs Mg²⁺ concentration (curved)",
+          "plot_type": "line",
+          "x_axis": {
+            "symbol": "[Mg²⁺]",
+            "label_text": "Magnesium ion concentration",
+            "unit": "mol L⁻¹",
+            "min": 0,
+            "max": 1,
+            "ticks": [
+              0,
+              0.2,
+              0.4,
+              0.6,
+              0.8,
+              1
+            ]
+          },
+          "y_axis": {
+            "symbol": "E",
+            "label_text": "Electrode potential",
+            "unit": "V",
+            "min": -2.44,
+            "max": -2.34,
+            "ticks": [
+              -2.44,
+              -2.42,
+              -2.4,
+              -2.38,
+              -2.36,
+              -2.34
+            ]
+          },
+          "curves": [
+            {
+              "label": "Mg²⁺/Mg at 298 K",
+              "math_js_expr": "-2.36 + 0.0295 * Math.log10(x)",
+              "equation_latex": "E = -2.36 + 0.0295\\log[\\text{Mg}^{2+}]",
+              "domain": [
+                0.01,
+                1
+              ],
+              "style": "solid"
+            }
+          ],
+          "simple_shape": "Smooth concave-down logarithmic curve rising rapidly at low concentration and flattening near $1.0\\,\\text{M}$.",
+          "slope_in_simple_words": "Slope changes at every concentration, so neither $n$ nor $E^\\circ$ can be read cleanly from a constant gradient.",
+          "key_points": [
+            "At $[\\text{Mg}^{2+}] = 1.0\\,\\text{M}$, $E$ equals $E^\\circ = -2.36\\,\\text{V}$.",
+            "Tenfold dilution from $1.0\\,\\text{M}$ to $0.1\\,\\text{M}$ lowers $E$ by $0.0295\\,\\text{V}$."
+          ],
+          "critical_markers": [
+            {
+              "x": 0.01,
+              "y": -2.419,
+              "label": "0.01 M: -2.419 V",
+              "marker_type": "point"
+            },
+            {
+              "x": 0.1,
+              "y": -2.3895,
+              "label": "0.1 M: -2.390 V",
+              "marker_type": "point"
+            },
+            {
+              "x": 1,
+              "y": -2.36,
+              "label": "1.0 M: E° = -2.36 V",
+              "marker_type": "point"
+            }
+          ],
+          "board_question_example": {
+            "question_latex": "How does $E_{\\text{Mg}^{2+}/\\text{Mg}}$ change when $[\\text{Mg}^{2+}]$ drops from $1.0\\,\\text{M}$ to $0.01\\,\\text{M}$ at $298\\,\\text{K}$?",
+            "steps": [
+              "Apply $E = -2.36 + 0.0295\\log(0.01) = -2.36 + 0.0295(-2)$.",
+              "Evaluate: $E = -2.36 - 0.059 = -2.419\\,\\text{V}$ (decreases by $0.059\\,\\text{V}$)."
+            ],
+            "final_answer_latex": "E = -2.419\\,\\text{V}"
+          }
+        },
+        "after_graph_spec": {
+          "id": "CHEM12-CH02-GC01-AFTER",
+          "title": "Linearised Nernst plot: E vs log[Mg²⁺]",
+          "plot_type": "line",
+          "x_axis": {
+            "symbol": "log[Mg²⁺]",
+            "label_text": "Log of magnesium ion concentration",
+            "unit": "dimensionless",
+            "min": -3,
+            "max": 1,
+            "ticks": [
+              -3,
+              -2,
+              -1,
+              0,
+              1
+            ]
+          },
+          "y_axis": {
+            "symbol": "E",
+            "label_text": "Electrode potential",
+            "unit": "V",
+            "min": -2.46,
+            "max": -2.3,
+            "ticks": [
+              -2.46,
+              -2.42,
+              -2.38,
+              -2.34,
+              -2.3
+            ]
+          },
+          "curves": [
+            {
+              "label": "Linearised Mg²⁺/Mg",
+              "math_js_expr": "-2.36 + 0.0295 * x",
+              "equation_latex": "y = -2.36 + 0.0295x",
+              "domain": [
+                -3,
+                1
+              ],
+              "style": "solid"
+            }
+          ],
+          "simple_shape": "Straight line sloping upward from left to right with a non-zero y-intercept.",
+          "slope_in_simple_words": "Constant positive slope $+\\frac{0.059}{2} = +0.0295\\,\\text{V}$ and y-intercept directly equal to $E^\\circ = -2.36\\,\\text{V}$.",
+          "key_points": [
+            "Matches $y = c + mx$ with $c = E^\\circ_{\\text{Mg}^{2+}/\\text{Mg}}$ and $m = +0.0295\\,\\text{V}$.",
+            "Swapping x-axis to $\\log(1/[\\text{Mg}^{2+}])$ reverses slope to $-0.0295\\,\\text{V}$ while keeping intercept $E^\\circ$."
+          ],
+          "critical_markers": [
+            {
+              "x": -2,
+              "y": -2.419,
+              "label": "log[Mg²⁺] = -2",
+              "marker_type": "point"
+            },
+            {
+              "x": 0,
+              "y": -2.36,
+              "label": "Intercept = E° (-2.36 V)",
+              "marker_type": "intercept"
+            },
+            {
+              "x": 1,
+              "y": -2.3305,
+              "label": "Slope = +0.0295 V",
+              "marker_type": "slope"
+            }
+          ],
+          "board_question_example": {
+            "question_latex": "State the slope and y-intercept of the straight-line plot of $E_{\\text{Mg}^{2+}/\\text{Mg}}$ against $\\log[\\text{Mg}^{2+}]$ at $298\\,\\text{K}$.",
+            "steps": [
+              "Compare $E = E^\\circ + \\frac{0.059}{2}\\log[\\text{Mg}^{2+}]$ with $y = c + mx$.",
+              "Read intercept $c = E^\\circ_{\\text{Mg}^{2+}/\\text{Mg}} = -2.36\\,\\text{V}$ and slope $m = +0.0295\\,\\text{V}$."
+            ],
+            "final_answer_latex": "m = +0.0295\\,\\text{V},\\; c = -2.36\\,\\text{V}"
+          }
+        },
+        "board_question_example": {
+          "question_latex": "For the $\\text{Mg}^{2+}/\\text{Mg}$ electrode at $298\\,\\text{K}$, predict the shape and sign of slope when $E$ is plotted against (i) $\\log[\\text{Mg}^{2+}]$ and (ii) $\\log(1/[\\text{Mg}^{2+}])$.",
+          "steps": [
+            "Write $E = E^\\circ + \\frac{0.059}{2}\\log[\\text{Mg}^{2+}]$: straight line with positive slope $+0.0295\\,\\text{V}$ and intercept $E^\\circ$.",
+            "Write $E = E^\\circ - \\frac{0.059}{2}\\log(1/[\\text{Mg}^{2+}])$: straight line with negative slope $-0.0295\\,\\text{V}$ and identical intercept $E^\\circ$."
+          ],
+          "final_answer_latex": "\\text{(i) }+0.0295\\,\\text{V},\\; \\text{(ii) }-0.0295\\,\\text{V}"
+        },
+        "visual_refs": []
+      },
+      {
+        "id": "GC02",
+        "conversion_title": "Converting molar conductivity vs c into the Debye-Huckel-Onsager plot vs c¹/²",
+        "simple_explanation": "Against raw molarity $c$, both strong and weak electrolytes curve upward on dilution, making extrapolation to $c = 0$ unreliable. Changing the x-axis to $c^{1/2}$ linearises strong electrolytes ($\\Lambda_m = \\Lambda_m^\\circ - Ac^{1/2}$) so you can read $\\Lambda_m^\\circ$ at the y-intercept and $-A$ as the slope, while weak electrolytes stay sharply curved near the y-axis and require Kohlrausch law.",
+        "input_formula_latex": "\\Lambda_m = \\frac{\\kappa \\times 1000}{c}",
+        "converted_formula_latex": "\\Lambda_m = \\Lambda_m^\\circ - A c^{1/2}",
+        "before_graph_spec": {
+          "id": "CHEM12-CH02-GC02-BEFORE",
+          "title": "Molar conductivity vs raw concentration c (both curved)",
+          "plot_type": "line",
+          "x_axis": {
+            "symbol": "c",
+            "label_text": "Concentration",
+            "unit": "mol L⁻¹",
+            "min": 0,
+            "max": 0.16,
+            "ticks": [
+              0,
+              0.04,
+              0.08,
+              0.12,
+              0.16
+            ]
+          },
+          "y_axis": {
+            "symbol": "Λm",
+            "label_text": "Molar conductivity",
+            "unit": "S cm² mol⁻¹",
+            "min": 0,
+            "max": 420,
+            "ticks": [
+              0,
+              100,
+              200,
+              300,
+              400
+            ]
+          },
+          "curves": [
+            {
+              "label": "KCl (strong)",
+              "math_js_expr": "150 - 90 * Math.sqrt(x)",
+              "equation_latex": "\\Lambda_m = 150 - 90\\sqrt{c}",
+              "domain": [
+                0.001,
+                0.16
+              ],
+              "style": "solid"
+            },
+            {
+              "label": "CH₃COOH (weak)",
+              "math_js_expr": "390.5 * ((-1.78e-5 + Math.sqrt(3.1684e-10 + 7.12e-5 * x)) / (2 * x))",
+              "equation_latex": "\\Lambda_m = \\Lambda_m^\\circ\\alpha(c)",
+              "domain": [
+                0.0001,
+                0.16
+              ],
+              "style": "solid"
+            }
+          ],
+          "simple_shape": "Both $\\text{KCl}$ and $\\text{CH}_3\\text{COOH}$ bend upward as $c$ decreases, so neither gives a straight line against $c$.",
+          "slope_in_simple_words": "Gradient is non-constant for both electrolytes, preventing linear extrapolation of $\\text{KCl}$ to $c = 0$.",
+          "key_points": [
+            "Even the strong electrolyte $\\text{KCl}$ curves because $\\Lambda_m$ varies with $c^{1/2}$, not $c$.",
+            "Weak acid $\\text{CH}_3\\text{COOH}$ shoots upward near $c = 0$ as degree of dissociation $\\alpha$ increases."
+          ],
+          "critical_markers": [
+            {
+              "x": 0.04,
+              "y": 132,
+              "label": "KCl curved vs c",
+              "marker_type": "point"
+            },
+            {
+              "x": 0.001,
+              "y": 48.74,
+              "label": "CH₃COOH sharp rise",
+              "marker_type": "point"
+            }
+          ],
+          "board_question_example": {
+            "question_latex": "Why is $\\Lambda_m$ of a strong electrolyte plotted against $c^{1/2}$ rather than $c$?",
+            "steps": [
+              "Strong electrolytes obey $\\Lambda_m = \\Lambda_m^\\circ - Ac^{1/2}$, which is curved against $c$.",
+              "Plotting against $c^{1/2}$ turns the relation into a straight line for clean extrapolation to $\\Lambda_m^\\circ$."
+            ],
+            "final_answer_latex": "\\Lambda_m = \\Lambda_m^\\circ - A c^{1/2}"
+          }
+        },
+        "after_graph_spec": {
+          "id": "CHEM12-CH02-GC02-AFTER",
+          "title": "Linearised plot: Λm vs c¹/² for KCl and CH₃COOH",
+          "plot_type": "line",
+          "x_axis": {
+            "symbol": "c¹/²",
+            "label_text": "Square root of concentration",
+            "unit": "(mol L⁻¹)¹/²",
+            "min": 0,
+            "max": 0.45,
+            "ticks": [
+              0,
+              0.1,
+              0.2,
+              0.3,
+              0.4
+            ]
+          },
+          "y_axis": {
+            "symbol": "Λm",
+            "label_text": "Molar conductivity",
+            "unit": "S cm² mol⁻¹",
+            "min": 0,
+            "max": 420,
+            "ticks": [
+              0,
+              100,
+              200,
+              300,
+              400
+            ]
+          },
+          "curves": [
+            {
+              "label": "KCl (strong)",
+              "math_js_expr": "150 - 90 * x",
+              "equation_latex": "\\Lambda_m = 150 - 90 c^{1/2}",
+              "domain": [
+                0.02,
+                0.4
+              ],
+              "style": "solid"
+            },
+            {
+              "label": "KCl extrapolation",
+              "math_js_expr": "150 - 90 * x",
+              "equation_latex": "\\Lambda_m^\\circ = 150",
+              "domain": [
+                0,
+                0.02
+              ],
+              "style": "dashed"
+            },
+            {
+              "label": "CH₃COOH (weak)",
+              "math_js_expr": "390.5 * ((-1.78e-5 + Math.sqrt(3.1684e-10 + 7.12e-5 * x * x)) / (2 * x * x))",
+              "equation_latex": "\\Lambda_m = \\Lambda_m^\\circ\\alpha",
+              "domain": [
+                0.002,
+                0.4
+              ],
+              "style": "solid"
+            }
+          ],
+          "simple_shape": "Straight line with gentle downward slope for strong electrolyte $\\text{KCl}$; steep asymptotic curve hugging the y-axis for weak electrolyte $\\text{CH}_3\\text{COOH}$.",
+          "slope_in_simple_words": "Strong electrolyte has constant negative slope $-A$ and clean y-intercept $\\Lambda_m^\\circ$; weak electrolyte cannot be extrapolated to the y-axis.",
+          "key_points": [
+            "Extrapolating the $\\text{KCl}$ line to $c^{1/2} = 0$ gives $\\Lambda_m^\\circ = 150\\,\\text{S}\\,\\text{cm}^2\\,\\text{mol}^{-1}$.",
+            "Constant $A$ depends on solvent, temperature, and electrolyte charge type (1-1, 2-1, 2-2)."
+          ],
+          "critical_markers": [
+            {
+              "x": 0,
+              "y": 150,
+              "label": "Intercept = Λ°m (150)",
+              "marker_type": "intercept"
+            },
+            {
+              "x": 0.2,
+              "y": 132,
+              "label": "Slope = -A (KCl)",
+              "marker_type": "slope"
+            },
+            {
+              "x": 0.01,
+              "y": 133.6,
+              "label": "CH₃COOH: cannot extrapolate",
+              "marker_type": "asymptote"
+            }
+          ],
+          "board_question_example": {
+            "question_latex": "From a linear $\\Lambda_m$ vs $c^{1/2}$ plot of $\\text{KCl}$, what physical quantities are represented by the y-intercept and slope?",
+            "steps": [
+              "Match $\\Lambda_m = \\Lambda_m^\\circ - Ac^{1/2}$ to $y = c + mx$.",
+              "The y-intercept at $c^{1/2} = 0$ equals $\\Lambda_m^\\circ$, and the slope equals $-A$."
+            ],
+            "final_answer_latex": "\\text{Intercept} = \\Lambda_m^\\circ,\\; \\text{Slope} = -A"
+          }
+        },
+        "board_question_example": {
+          "question_latex": "Given two curves X (straight line with small negative slope) and Y (steep curve parallel to the y-axis) on a $\\Lambda_m$ vs $c^{1/2}$ plot, identify which is strong and how $\\Lambda_m^\\circ$ is found for each.",
+          "steps": [
+            "X is a strong electrolyte because it follows $\\Lambda_m = \\Lambda_m^\\circ - Ac^{1/2}$; find its $\\Lambda_m^\\circ$ by extrapolating the straight line to $c^{1/2} = 0$.",
+            "Y is a weak electrolyte whose $\\alpha$ rises steeply on dilution; find its $\\Lambda_m^\\circ$ indirectly using Kohlrausch law of independent migration of ions."
+          ],
+          "final_answer_latex": "\\text{X strong (extrapolate); Y weak (Kohlrausch)}"
+        },
+        "visual_refs": [
+          "CHEM12-CH02-GRF01"
+        ]
+      }
+    ],
+    "worked_examples": [
+      {
+        "id": "WE07",
+        "archetype_id": "A03",
+        "title": "Multi-ion acidic dichromate half-cell Nernst potential",
+        "source_tag": "CBSE 2025 [56/1/1 Q31B(b)] (3M)",
+        "cbse_marks": 3,
+        "formula_ids": [
+          "F05"
+        ],
+        "requires_diagram": false,
+        "visual_mode": "none",
+        "visual_refs": [],
+        "problem_statement_latex": "Calculate the electrode potential at $298\\,\\text{K}$ for a half-cell containing $0.01\\,\\text{M}$ $\\text{K}_2\\text{Cr}_2\\text{O}_7\\text{(aq)}$, $0.01\\,\\text{M}$ $\\text{Cr}^{3+}\\text{(aq)}$, and $1.0 \\times 10^{-4}\\,\\text{M}$ $\\text{H}^+\\text{(aq)}$. Given: $\\text{Cr}_2\\text{O}_7^{2-} + 14\\text{H}^+ + 6e^- \\rightarrow 2\\text{Cr}^{3+} + 7\\text{H}_2\\text{O}$, $E^\\circ = 1.33\\,\\text{V}$, $\\log 10 = 1$.",
+        "given_extracted": "[\\text{Cr}_2\\text{O}_7^{2-}] = 10^{-2}\\,\\text{M},\\; [\\text{Cr}^{3+}] = 10^{-2}\\,\\text{M},\\; [\\text{H}^+] = 10^{-4}\\,\\text{M},\\; E^\\circ = 1.33\\,\\text{V},\\; n = 6",
+        "steps": [
+          {
+            "step_no": 1,
+            "board_exam_step_latex": "n = 6,\\; [\\text{H}_2\\text{O(l)}] = 1",
+            "step_visual_ref": null,
+            "cbse_marks": 0.5
+          },
+          {
+            "step_no": 2,
+            "board_exam_step_latex": "E = E^\\circ - \\frac{0.059}{6}\\log\\frac{[\\text{Cr}^{3+}]^2}{[\\text{Cr}_2\\text{O}_7^{2-}][\\text{H}^+]^{14}}",
+            "step_visual_ref": null,
+            "cbse_marks": 0.5
+          },
+          {
+            "step_no": 3,
+            "board_exam_step_latex": "Q = \\frac{(10^{-2})^2}{(10^{-2})(10^{-4})^{14}} = \\frac{10^{-4}}{10^{-58}}",
+            "step_visual_ref": null,
+            "cbse_marks": 0.5
+          },
+          {
+            "step_no": 4,
+            "board_exam_step_latex": "Q = 10^{54} \\Rightarrow \\log Q = 54",
+            "step_visual_ref": null,
+            "cbse_marks": 0.5
+          },
+          {
+            "step_no": 5,
+            "board_exam_step_latex": "E = 1.33 - \\frac{0.059}{6}(54) = 1.33 - 0.531",
+            "step_visual_ref": null,
+            "cbse_marks": 0.5
+          },
+          {
+            "step_no": 6,
+            "board_exam_step_latex": "E = 0.799\\,\\text{V} \\approx 0.80\\,\\text{V}",
+            "step_visual_ref": null,
+            "cbse_marks": 0.5
+          }
+        ],
+        "final_answer_latex": "E = 0.799\\,\\text{V} \\approx 0.80\\,\\text{V}",
+        "common_slip": "Omitting the exponent $14$ on $[\\text{H}^+]$ or putting $[\\text{Cr}^{3+}]^2$ in the denominator flips the sign of $\\log Q$ and produces an answer above $1.33\\,\\text{V}$."
+      },
+      {
+        "id": "WE08",
+        "archetype_id": "A08",
+        "title": "Faraday's second law for three cells connected in series",
+        "source_tag": "NCERT Back Ex 2.16 (5M)",
+        "cbse_marks": 5,
+        "formula_ids": [
+          "F14",
+          "F15",
+          "F16"
+        ],
+        "requires_diagram": false,
+        "visual_mode": "none",
+        "visual_refs": [],
+        "problem_statement_latex": "Three electrolytic cells A, B, and C containing solutions of $\\text{ZnSO}_4$, $\\text{AgNO}_3$, and $\\text{CuSO}_4$, respectively, are connected in series. A steady current of $1.5\\,\\text{A}$ was passed until $1.45\\,\\text{g}$ of $\\text{Ag}$ deposited in cell B. How long did the current flow, and what masses of $\\text{Cu}$ and $\\text{Zn}$ were deposited? (Atomic masses: $\\text{Ag} = 108$, $\\text{Cu} = 63.5$, $\\text{Zn} = 65.3\\,\\text{g}\\,\\text{mol}^{-1}$; $1\\,\\text{F} = 96500\\,\\text{C}\\,\\text{mol}^{-1}$.)",
+        "given_extracted": "I = 1.5\\,\\text{A},\\; w_{\\text{Ag}} = 1.45\\,\\text{g},\\; M_{\\text{Ag}} = 108,\\; M_{\\text{Cu}} = 63.5,\\; M_{\\text{Zn}} = 65.3,\\; F = 96500\\,\\text{C}\\,\\text{mol}^{-1}",
+        "steps": [
+          {
+            "step_no": 1,
+            "board_exam_step_latex": "\\text{Ag}^+ + e^- \\rightarrow \\text{Ag}\\; (n = 1)",
+            "step_visual_ref": null,
+            "cbse_marks": 0.5
+          },
+          {
+            "step_no": 2,
+            "board_exam_step_latex": "Q = \\frac{1.45 \\times 96500}{108} = 1295.6\\,\\text{C}",
+            "step_visual_ref": null,
+            "cbse_marks": 0.5
+          },
+          {
+            "step_no": 3,
+            "board_exam_step_latex": "t = \\frac{Q}{I} = \\frac{1295.6}{1.5} = 863.7\\,\\text{s}",
+            "step_visual_ref": null,
+            "cbse_marks": 1
+          },
+          {
+            "step_no": 4,
+            "board_exam_step_latex": "\\text{Cu}^{2+} + 2e^- \\rightarrow \\text{Cu}\\; (n = 2)",
+            "step_visual_ref": null,
+            "cbse_marks": 0.5
+          },
+          {
+            "step_no": 5,
+            "board_exam_step_latex": "w_{\\text{Cu}} = \\frac{63.5 \\times 1295.6}{2 \\times 96500} = 0.426\\,\\text{g}",
+            "step_visual_ref": null,
+            "cbse_marks": 1
+          },
+          {
+            "step_no": 6,
+            "board_exam_step_latex": "\\text{Zn}^{2+} + 2e^- \\rightarrow \\text{Zn}\\; (n = 2)",
+            "step_visual_ref": null,
+            "cbse_marks": 0.5
+          },
+          {
+            "step_no": 7,
+            "board_exam_step_latex": "w_{\\text{Zn}} = \\frac{65.3 \\times 1295.6}{2 \\times 96500} = 0.438\\,\\text{g}",
+            "step_visual_ref": null,
+            "cbse_marks": 1
+          }
+        ],
+        "final_answer_latex": "t = 863.7\\,\\text{s},\\; w_{\\text{Cu}} = 0.426\\,\\text{g},\\; w_{\\text{Zn}} = 0.438\\,\\text{g}",
+        "common_slip": "Using $n = 1$ instead of $n = 2$ for $\\text{Cu}^{2+}$ and $\\text{Zn}^{2+}$ doubles both deposited masses; always write each metal's reduction equation before substituting."
+      }
+    ]
+  },
+  "quick_revision": {
+    "top_5_formulas": [
+      "F01: $E^\\circ_{\\text{cell}} = E^\\circ_{\\text{cathode}} - E^\\circ_{\\text{anode}}$ using reduction potentials only (intensive, never multiply by coefficients).",
+      "F02: $E_{\\text{cell}} = E^\\circ_{\\text{cell}} - \\frac{0.059}{n}\\log Q$ at $298\\,\\text{K}$ (hydrogen half-cell shortcut: $E_{\\text{H}^+/\\text{H}_2} = -0.059\\,\\text{pH}$).",
+      "F04: $\\Delta_r G^\\circ = -nFE^\\circ_{\\text{cell}} = -2.303RT\\log K_c$ and $\\log K_c = \\frac{nE^\\circ_{\\text{cell}}}{0.059}$ ($1\\,\\text{F} = 96487 \\approx 96500\\,\\text{C}\\,\\text{mol}^{-1}$).",
+      "F09: $G^* = R\\kappa$, $\\kappa = G^*/R$, $\\Lambda_m = \\frac{\\kappa\\,(\\text{S}\\,\\text{cm}^{-1}) \\times 1000}{M}$, $\\alpha = \\frac{\\Lambda_m}{\\Lambda_m^\\circ}$, and $K_a = \\frac{c\\alpha^2}{1 - \\alpha}$.",
+      "F15: $Q = It$, $w = \\frac{M_{\\text{molar}}It}{nF}$, and series cells obey $\\frac{w_1}{w_2} = \\frac{M_1/n_1}{M_2/n_2}$."
+    ],
+    "top_3_laws_or_derivations": [
+      "R01: Kohlrausch law ($\\Lambda_m^\\circ = \\nu_+\\lambda_+^\\circ + \\nu_-\\lambda_-^\\circ$) finds $\\Lambda_m^\\circ$ and $K_a$ of weak electrolytes whose $\\Lambda_m$ vs $c^{1/2}$ curve cannot be extrapolated.",
+      "R02: Faraday's laws link charge $Q = It$ to electrode deposition ($w \\propto Q$ and $w_1/w_2 = E_1/E_2$); aq. $\\text{NaCl}$ with Pt evolves $\\text{H}_2$ and $\\text{Cl}_2$ ($\\text{O}_2$ overpotential).",
+      "D01: Nernst derivation ($E_{\\text{cathode}} - E_{\\text{anode}}$ at $298\\,\\text{K}$) and equilibrium link ($E_{\\text{cell}} = 0 \\Rightarrow \\log K_c = \\frac{nE^\\circ_{\\text{cell}}}{0.059}$)."
+    ],
+    "top_5_examiner_traps": [
+      "Multiplying standard reduction potential $E^\\circ$ by stoichiometric coefficients when balancing electrons (-1M).",
+      "Plugging $\\kappa$ in $\\text{S}\\,\\text{m}^{-1}$ into $\\Lambda_m = \\frac{1000\\kappa}{M}$ or forgetting to halve diameter in $A = \\pi r^2$ (-1M).",
+      "Dropping stoichiometric exponents such as $[\\text{Ag}^+]^2$ or $[\\text{H}^+]^{14}$ or including pure solids in Nernst $Q$ (-1M).",
+      "Reporting positive $\\Delta_r G^\\circ$ for a spontaneous cell or forgetting to divide $\\text{J}\\,\\text{mol}^{-1}$ by $1000$ for $\\text{kJ}\\,\\text{mol}^{-1}$ (-0.5M).",
+      "Attributing $\\text{Cl}_2$ evolution in aq. $\\text{NaCl}$ to higher oxidation potential instead of $\\text{O}_2$ overpotential, or leaving time in minutes in $Q = It$ (-0.5M)."
+    ]
+  },
+  "qa_audit": {
+    "is_final": true
+  }
+}
+
+
+
+]

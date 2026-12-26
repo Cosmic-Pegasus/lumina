@@ -7,6 +7,7 @@ import CardStep from '../guided/Cards';
 import Lesson, { Bar, go } from '../guided/Lesson';
 import Levels from '../guided/Levels';
 import Frame from '../guided/Frame';
+import { paperSet } from './Asked';
 import ChemPastPapers from './ChemPastPapers';
 import ChemSheet, { sheetOf } from './ChemSheet';
 import { spoken } from './chemNames';
@@ -21,10 +22,10 @@ import './pages.css';
 const HOOK = {
   physical: 'Every page puts a picture you can move beside the line you write in the exam. Numericals are solved one line at a time.',
   inorganic: 'Every page puts the colours and the electrons beside the line you write in the exam. Each equation is written out the whole width of the page.',
-  organic: 'Every page puts the molecule in front of you. You name it, push its electrons, and guess the reagent before you see it.',
+  organic: 'Every page puts the molecule in front of you. You name it, push its electrons, and guess the reagent before you see it. Tap any underlined compound name to see its structure.',
 };
 
-/** A chemistry chapter: its first page, its steps, its sheet and its past papers, all in one place the camera moves over. */
+/** A chemistry chapter: its first page, its steps, its sheet and its practice questions, all in one place the camera moves over. */
 export default function ChemStudio({ content, chapterId, papers }) {
   const data = useMemo(() => {
     const d = normalizeChemistry(content, chapterId);
@@ -48,11 +49,12 @@ export default function ChemStudio({ content, chapterId, papers }) {
   const at = step.index;
   const { done } = progress;
   const title = data.meta.chapter_title || 'Chemistry';
+  const sheet = useMemo(() => paperSet(papers), [papers]);
   const questions = useMemo(() => {
-    const list = papers?.questions || [];
+    const list = sheet?.questions || [];
     if (data.branch === 'organic') return tidyOrganicDeep(list, {});
     return data.branch === 'inorganic' ? tidyDeep(list) : list;
-  }, [papers, data.branch]);
+  }, [sheet, data.branch]);
 
   useEffect(() => { if (progress.tier) saveProgress(chapterId, progress); }, [chapterId, progress]);
 
@@ -118,7 +120,7 @@ export default function ChemStudio({ content, chapterId, papers }) {
   const { name: sheetName } = useMemo(() => sheetOf(data), [data]);
   const actions = [
     view !== 'sheet' && { key: 'sheet', label: sheetName, icon: data.branch === 'physical' ? Sigma : FlaskConical, onClick: () => show('sheet') },
-    view !== 'papers' && questions.length > 0 && { key: 'papers', label: 'Past papers', icon: FileText, onClick: () => show('papers') },
+    view !== 'papers' && questions.length > 0 && { key: 'papers', label: 'Practice', icon: FileText, onClick: () => show('papers') },
   ].filter(Boolean);
   const frame = { subject: 'chemistry', title, backTo: '/subjects/chemistry/chapters', backLabel: 'Chemistry', actions };
   const all = TIERS.flatMap((_, i) => data.stepsByLevel[i + 1]);
@@ -129,7 +131,7 @@ export default function ChemStudio({ content, chapterId, papers }) {
       <ChemSheet data={data} run={all.filter((s) => done.includes(s.id)).length / all.length} onOpen={openEntry} />
       <Bar onBack={back} backLabel="Close" mid="" primary={{ long: backWords, tone: 'next', onClick: back }} />
     </>
-  ) : view === 'papers' ? <ChemPastPapers questions={questions} onClose={back} closeWords={backWords} /> : null;
+  ) : view === 'papers' ? <ChemPastPapers questions={questions} analysis={sheet?.chapter_pattern_analysis} chapterId={chapterId} onClose={back} closeWords={backWords} /> : null;
 
   if (picking) {
     if (other) return <Frame {...frame}>{inBranch(other)}</Frame>;
@@ -156,7 +158,7 @@ export default function ChemStudio({ content, chapterId, papers }) {
   const mine = target?.stepId === step.id ? target : null;
   const end = level < 3 && data.stepsByLevel[level + 1].length
     ? { long: `Start level ${level + 1}`, tone: 'finish', onClick: (el) => go(1, levelUp, el) }
-    : { long: questions.length ? 'Try the past papers' : sheetName, tone: 'finish', onClick: () => { markDone(); show(questions.length ? 'papers' : 'sheet'); } };
+    : { long: questions.length ? 'Practise with real questions' : sheetName, tone: 'finish', onClick: () => { markDone(); show(questions.length ? 'papers' : 'sheet'); } };
 
   return (
     <Lesson

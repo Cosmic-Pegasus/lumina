@@ -111,7 +111,7 @@ export function Combination({ visual }) {
         })}
       </svg>
       <StageBar captions={captions} stage={stage} go={go} />
-      {spec.real_world_tag && <p className="mx-soft">Seen on television: the FIFA World Cup. In the textbook version, 8 groups play a league and the top 2 of each enter a 16-team knock-out.</p>}
+      {spec.real_world_tag && <p className="mx-soft">Seen on television: the FIFA World Cup. Since 2026, 48 teams play a league in 12 groups, and 32 of them enter the knock-out.</p>}
     </figure>
   );
 }

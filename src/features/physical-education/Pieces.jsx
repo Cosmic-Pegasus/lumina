@@ -13,22 +13,14 @@ import { EVENT_SAYS, levelSays } from './visuals/Event';
 import { cupSays } from './visuals/League';
 import { Breather, KINDS } from './visuals/yoga/Breathing';
 import { Still } from './visuals/yoga/Figure';
-import { Ills, PosePlayer, SKETCH, SketchPlayer } from './visuals/yoga/Pose';
+import { Ills, PoseFacts, PosePlayer, SKETCH, SketchPlayer } from './visuals/yoga/Pose';
 import { POSES } from './visuals/yoga/poses';
 
 /* ── Pictures as cards ── */
 
-/** What is worth writing down about a pose once you have moved through it. */
-const PoseFacts = ({ id, avoid }) => (
-  <dl className="gd-rows is-stacked">
-    <div><dt>Write it for</dt><dd><Ills codes={POSES[id].ills} /></dd></div>
-    {avoid?.[id] && <div><dt>Not safe with</dt><dd>{avoid[id].join(', ')}</dd></div>}
-  </dl>
-);
-
-export const poseCard = (id, { avoid, after = [], ...more } = {}) => watch({
+export const poseCard = (id, { after = [], ...more } = {}) => watch({
   key: id, name: POSES[id].name, label: POSES[id].en, picture: <PosePlayer id={id} bare />, words: POSES[id].frames.map((f) => f.say),
-  after: [{ key: 'for', label: 'When to write it', node: <PoseFacts id={id} avoid={avoid} /> }, ...after], ...more,
+  after: [{ key: 'for', label: 'What to write', node: <PoseFacts id={id} className="gd-rows is-stacked" /> }, ...after], ...more,
 });
 
 const breathCard = (id) => watch({
@@ -68,9 +60,9 @@ const PLAY = {
 };
 
 /** Any scene by its name → the cards that show it. `after`: parts that belong to the picture. */
-export function sceneCards(name, { n, visual, data, title, after = [], fixed }) {
+export function sceneCards(name, { n, visual, title, after = [], fixed }) {
   if (name === 'pose') return [poseCard(n, { after })];
-  if (name === 'poses') return n.map((id) => poseCard(id, { avoid: data?.avoid }));
+  if (name === 'poses') return n.map((id) => poseCard(id));
   if (name === 'breathing') return Object.keys(KINDS).map(breathCard);
   if (name === 'sketch') return (n ? [n] : Object.keys(SKETCH)).map(sketchCard);
   if (TOLD[name] && visual !== null) {

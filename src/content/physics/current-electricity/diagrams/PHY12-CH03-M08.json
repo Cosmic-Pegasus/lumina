@@ -1,0 +1,19 @@
+{
+  "id": "PHY12-CH03-M08",
+  "title": "Two cells in parallel, one reversed",
+  "alt": "Two cells side by side between B1 and B2: 12 volt with 2 ohm and its positive plate at B1, and 4 volt with 2 ohm and its positive plate at B2.",
+  "size": [640, 322],
+  "world": {"x": [0, 10], "y": [1, 5.6]},
+  "elements": [
+    {"type": "polyline", "points": [[2, 4.6], [2, 2.2]], "style": "wire"},
+    {"type": "polyline", "points": [[8, 4.6], [8, 2.2]], "style": "wire"},
+    {"type": "cell", "from": [2, 4.6], "to": [4.9, 4.6], "label": "12 V", "plus": "from", "label_dir": 90},
+    {"type": "resistor", "from": [4.9, 4.6], "to": [8, 4.6], "label": "2 Ω", "label_dir": 90},
+    {"type": "cell", "from": [2, 2.2], "to": [4.9, 2.2], "label": "4 V", "plus": "to", "label_dir": 90},
+    {"type": "resistor", "from": [4.9, 2.2], "to": [8, 2.2], "label": "2 Ω", "label_dir": 90},
+    {"type": "polyline", "points": [[2, 3.4], [0.9, 3.4]], "style": "wire"},
+    {"type": "polyline", "points": [[8, 3.4], [9.1, 3.4]], "style": "wire"},
+    {"type": "point", "at": [2, 3.4], "label": "B_1", "label_dir": 0},
+    {"type": "point", "at": [8, 3.4], "label": "B_2", "label_dir": 180}
+  ]
+}

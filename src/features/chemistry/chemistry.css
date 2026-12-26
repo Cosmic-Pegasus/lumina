@@ -166,6 +166,8 @@
 .ch-tick { fill: var(--faint); font: 500 12px var(--font-sans); font-variant-numeric: tabular-nums; }
 .ch-curve { fill: none; stroke: var(--tone); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
 .ch-curve.is-dashed { stroke-dasharray: 6 6; stroke-width: 2; }
+.ch-beyond { fill: var(--tone); opacity: 0.3; }
+.ch-limit { stroke: var(--ink); stroke-width: 1.6; stroke-dasharray: 5 4; }
 .ch-probe { stroke: var(--accent-line); }
 .ch-probe-dot { fill: var(--tone); }
 .ch-mark { fill: var(--surface); stroke: var(--accent); stroke-width: 2.4; }
@@ -306,6 +308,7 @@
 .chem .hue-vanadium { --hue: #4f9e6a; }
 .chem .hue-violet { --hue: #7a68c4; }
 .chem .hue-pink { --hue: #f0bccb; }
+.chem .hue-red { --hue: #c9484b; }
 .chem .hue-faintpink { --hue: #f6dbe2; }
 .chem .hue-iron { --hue: #e3b63c; }
 .chem .hue-cobalt { --hue: #dc6a88; }
@@ -547,6 +550,16 @@
   .om-draw { gap: 4px; }
   .om-times { font-size: 16px; }
 }
+@container (min-width: 440px) and (max-width: 560px) { .om-rx-in { --mid: 112px; } }
+/* two wide molecules on a phone: the reaction reads downwards, so nothing is cut or has to be scrolled */
+@container (max-width: 400px) {
+  .om-rx-in.is-long { grid-template-columns: minmax(0, 1fr); min-width: 0; gap: 12px; }
+  .om-rx-in.is-long .om-arrow { display: grid; grid-template-columns: minmax(0, 1fr) 2px minmax(0, 1fr); gap: 14px; align-items: center; min-height: 46px; font-size: 14px; }
+  .om-rx-in.is-long .om-over { text-align: right; }
+  .om-rx-in.is-long .om-under { text-align: left; font-size: 13px; }
+  .om-rx-in.is-long .om-arrow i { width: 2px; height: 100%; margin: 0; }
+  .om-rx-in.is-long .om-arrow i::after { right: -4px; top: auto; bottom: -5px; border: 5px solid transparent; border-top: 9px solid var(--accent); border-bottom: 0; }
+}
 
 .om-tags { display: flex; flex-wrap: wrap; gap: 8px; }
 .om-tags button { min-height: 42px; padding: 8px 15px; border: 1px solid var(--border); border-radius: 11px; background: none; color: var(--muted); font-size: 14px; font-weight: 600; transition: border-color 140ms ease, background-color 140ms ease, color 140ms ease; }
@@ -654,9 +667,9 @@
 .om-quad { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
 .om-trio > *, .om-quad > * { min-width: 0; text-align: center; }
 .om-bars { margin: 10px 0 0; padding: 0; list-style: none; display: grid; gap: 10px; }
-.om-bars li { display: grid; grid-template-columns: 92px minmax(0, 1fr) 54px; align-items: center; gap: 12px; font-size: 15px; }
+.om-bars li { display: grid; grid-template-columns: 104px minmax(0, 1fr) 68px; align-items: center; gap: 12px; font-size: 15px; }
 .om-bars i { height: 12px; border-radius: 4px; background: var(--control); }
-.om-bars strong { text-align: right; font-variant-numeric: tabular-nums; }
+.om-bars strong { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .om-bars .is-top i { background: var(--accent); }
 .om-note text.is-key { fill: var(--accent); }
 .om-note text.is-bad { fill: var(--p-solute); }
@@ -706,6 +719,25 @@
 .om-share { fill: color-mix(in srgb, var(--p-solute) 24%, transparent); }
 .om-visit { fill: color-mix(in srgb, var(--p-solute) 24%, transparent); }
 .om-visit.is-met { fill: color-mix(in srgb, var(--p-solute) 60%, transparent); }
+.om-scene.is-wide { max-width: 560px; }
+.om-pairs.is-tall { grid-template-columns: minmax(0, 1fr); }
+.om-scene.is-tiny { max-width: 190px; margin: 0 auto; }
+.om-stage-of { transition: opacity 700ms ease; }
+.om-milk { fill: #f1efe6; opacity: 0.86; }
+.om-oil { fill: color-mix(in srgb, #d8b24a 55%, transparent); }
+.om-silver { fill: none; stroke: #aeb8c2; stroke-width: 7; stroke-linecap: round; }
+.om-bubble { fill: none; stroke: var(--p-anion); stroke-width: 1.5; animation: om-rise 2.2s linear calc(var(--i) * -0.55s) infinite; }
+@keyframes om-rise { from { transform: translateY(0); opacity: 0; } 15% { opacity: 1; } 85% { opacity: 1; } to { transform: translateY(-64px); opacity: 0; } }
+.om-smell { fill: none; stroke: var(--p-solute); stroke-width: 2; stroke-linecap: round; animation: om-waft 2.4s ease-in-out infinite alternate; }
+@keyframes om-waft { from { transform: translateY(3px); opacity: 0.45; } to { transform: translateY(-4px); opacity: 1; } }
+.om-cut { fill: none; stroke: var(--p-solute); stroke-width: 3.4; stroke-linecap: round; }
+.om-inball.is-low { font-size: 10.5px; }
+.om-inball.is-plus { font-size: 17px; fill: var(--p-solute); }
+.om-huge text { fill: var(--ink); font: 600 26px var(--font-sans); text-anchor: middle; }
+.om-huge.is-less text { font-size: 18px; }
+.om-huge text.is-br { fill: var(--accent); }
+.om-slide { transition: transform 700ms cubic-bezier(0.3, 0.7, 0.2, 1), opacity 500ms ease; }
+@media (prefers-reduced-motion: reduce) { .om-bubble, .om-smell { animation: none; } .om-slide, .om-stage-of { transition: none; } }
 
 /* ── Warm-up: moving pictures ─────────────────────────────────────────── */
 .wm { min-width: 0; margin: 0; padding: 14px 16px 16px; border: 1px solid var(--border); border-radius: 16px; background: var(--surface); display: flex; flex-direction: column; gap: 10px; }

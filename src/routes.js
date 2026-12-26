@@ -71,6 +71,10 @@ export async function preload(pathname) {
     const { subjectId, chapterId } = matchPath('/subjects/:subjectId/chapters/:chapterId/*', pathname).params;
     if (hasContent(subjectId, chapterId)) jobs.push(atMost(loadContent(subjectId, chapterId), 1500), STUDIOS[subjectId]?.load());
   }
+  if (name === 'practice') {
+    const { subjectId, chapterId } = matchPath('/subjects/:subjectId/chapters/:chapterId/practice', pathname).params;
+    jobs.push(atMost(Promise.all(['practice', 'lesson'].map((p) => loadContent(subjectId, chapterId, p))), 1500));
+  }
   if (name === 'questions') {
     const { subjectId, chapterId } = matchPath('/subjects/:subjectId/chapters/:chapterId/questions', pathname).params;
     if (questionsPath(subjectId, chapterId)) jobs.push(atMost(PAGES.questions.load().then((m) => Promise.all([m.loadQuestions(subjectId, chapterId), m.QUESTIONS[subjectId].load()])), 2500));
@@ -79,6 +83,7 @@ export async function preload(pathname) {
     const [, , subject, area, id] = pathname.split('/');
     const folder = area === 'writing' ? area : subject;
     if (hasContent(folder, id)) jobs.push(atMost(loadContent(folder, id), 1500), atMost(import('./features/notes/Notes').then((m) => m.BODIES[folder]?.load()), 1500));
+    if (folder === 'english') jobs.push(PAGES.summary.load().then((m) => m.Exam.load()), atMost(loadContent(folder, id, 'practice'), 1500));
   }
   const [, skill] = /^\/subjects\/english\/writing\/([^/]+)$/.exec(pathname) || [];
   if (skill) jobs.push(atMost(loadContent('writing', skill), 1500));

@@ -9,7 +9,9 @@
     "preview": "vite preview",
     "lint": "eslint .",
     "check:diagrams": "node scripts/physics-diagrams.mjs lint",
-    "check:molecules": "node scripts/organic-engine.mjs"
+    "check:molecules": "node scripts/organic-engine.mjs",
+    "check:pe": "node scripts/check-pe.mjs",
+    "voice": "node scripts/voice.mjs"
   },
   "dependencies": {
     "framer-motion": "^12.34.0",

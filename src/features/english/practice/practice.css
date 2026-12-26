@@ -1,0 +1,185 @@
+/* English practice: the question on the left, a ruled sheet on the right, and a teacher's pen. Built on guided.css. */
+
+/* The question is the page */
+html:has(.pr-step) { scrollbar-gutter: stable; } /* the page does not jump sideways as an answer opens */
+.gd-step.pr-step .gd-head h1 { font-size: clamp(30px, 3.1vw, 46px); line-height: 1.1; letter-spacing: -0.02em; text-wrap: pretty; overflow-wrap: break-word; }
+.gd-step.pr-step.is-longer .gd-head h1 { font-size: clamp(24px, 2.05vw, 30px); font-weight: 640; font-stretch: 92%; line-height: 1.22; letter-spacing: -0.012em; }
+.gd-step.pr-step.is-longest .gd-head h1 { font-size: clamp(20px, 1.6vw, 23px); font-weight: 600; font-stretch: 96%; line-height: 1.34; letter-spacing: -0.005em; }
+.gd-step.pr-step.is-extract .gd-head h1 { font-size: clamp(26px, 2.2vw, 32px); }
+.gd-step.pr-step.is-extract { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 72px; }
+.pr-step.is-mcq .gd-choices { margin-top: -8px; }
+.pr-step.is-mcq .gd-choices button { min-height: 72px; font-size: 19.5px; }
+
+.pr-about { margin-top: 20px; color: var(--soft); font-size: 16.5px; line-height: 1.5; }
+.pr-about .gd-text-btn { margin-top: 4px; font-size: 16px; }
+.pr-key { display: flex; align-items: center; gap: 9px; margin-top: 8px !important; color: var(--ink); font-weight: 600; }
+.pr-star { flex: none; width: 21px; height: 21px; overflow: visible; }
+.pr-star path { fill: none; stroke: var(--line); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1 1.2; animation: gd-write 900ms 500ms cubic-bezier(0.4, 0, 0.3, 1) backwards; }
+.pr-asked { max-width: 34em; padding-bottom: 6px; }
+.pr-asked h3 { margin: 12px 0 4px; }
+.pr-asked p + p { margin-top: 8px; }
+.pr-asked p { color: var(--ink); }
+.pr-keys { display: none; margin-top: 20px; color: var(--soft); font-size: 15.5px; }
+@media (hover: hover) and (pointer: fine) and (min-width: 820px) { .pr-keys { display: block; } }
+
+/* Two chapters in one question */
+.pr-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; max-width: 420px; margin-top: 18px; }
+.pr-pair figure { margin: 0; }
+.pr-pair .dw { height: clamp(84px, 14vh, 122px); }
+.pr-pair .dw-bold { stroke-width: 2.6; }
+.pr-pair .dw-fine { stroke-width: 1; }
+.pr-pair .dw-dots { stroke-width: 7; }
+.pr-pair figcaption { margin-top: 8px; font-size: 15px; font-weight: 600; text-align: center; }
+
+/* The answer sheet: every line of writing stands on a ruled line */
+.pr-sheet { --lh: 34px; --margin: 44px; position: relative; padding: calc(var(--lh) * 0.6) 24px calc(var(--lh) * 0.7) calc(var(--margin) + 18px); border-radius: 4px; background: var(--lift); font-family: var(--serif); font-size: 18.5px; line-height: var(--lh); }
+.pr-sheet::before { content: ''; position: absolute; left: var(--margin); top: 0; bottom: 0; width: 1.6px; background: var(--line); transform-origin: top; animation: pr-rule 700ms 200ms cubic-bezier(0.5, 0, 0.2, 1) backwards; }
+@keyframes pr-rule { from { transform: scaleY(0); } }
+.pr-sheet > :is(textarea, p) { margin-left: calc(-18px - var(--margin)); margin-right: -24px; padding: 0 24px 0 calc(var(--margin) + 18px); background-image: linear-gradient(transparent calc(var(--lh) - 1.2px), var(--rule) calc(var(--lh) - 1.2px)); background-size: 100% var(--lh); }
+.pr-sheet > p { min-height: var(--lh); overflow-wrap: anywhere; }
+.pr-sheet textarea { position: relative; display: block; width: calc(100% + var(--margin) + 42px); min-height: calc(var(--lh) * var(--rows)); border: 0; border-radius: 0; resize: none; overflow: hidden; field-sizing: content; background-color: transparent; color: var(--ink); caret-color: var(--line); font: inherit; line-height: var(--lh); }
+.pr-sheet textarea::placeholder { color: var(--soft); opacity: 1; }
+.gd .pr-sheet textarea:focus-visible { outline: none; }
+.pr-sheet { transition: box-shadow 220ms ease; }
+.pr-sheet:focus-within { box-shadow: 0 0 0 1.6px var(--line); }
+.pr-sheet + .gd-help .gd-text-btn, .pr-under + .gd-help .gd-text-btn { margin-top: 8px; }
+.gd-ask + .pr-sheet, .pr-statements + .pr-sheet { margin-top: 26px; }
+
+/* A loop for every word */
+.pr-under { scroll-margin-bottom: 110px; } /* clear of the bar */
+.pr-count { padding-top: 14px; }
+.pr-count > div { position: relative; height: 40px; }
+.pr-count svg { position: absolute; left: 0; top: 0; width: 100%; height: 40px; overflow: visible; }
+.pr-count path { fill: none; stroke: color-mix(in srgb, var(--ink) 30%, var(--g)); stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; }
+.pr-count .pr-written { transition: clip-path 360ms cubic-bezier(0.3, 0.6, 0.3, 1); }
+.pr-count .pr-written path { stroke: var(--line); stroke-width: 2.4; }
+.pr-count i { position: absolute; left: 0; top: 9px; width: 24px; height: 26px; margin-left: -6px; transition: transform 360ms cubic-bezier(0.3, 0.6, 0.3, 1); }
+.pr-count i svg { width: 24px; height: 26px; }
+.pr-count i path { fill: var(--ink); stroke: var(--g); stroke-width: 1.2; paint-order: stroke; }
+.pr-count p { margin-top: 6px; color: var(--soft); font-size: 15.5px; font-variant-numeric: tabular-nums; transition: color 300ms ease; }
+.pr-count.is-good p { color: var(--ink); font-weight: 600; }
+
+.pr-steps li { max-width: 36em; }
+.pr-steps b, .pr-marking b { display: block; font-weight: 640; }
+.pr-steps small { float: right; margin-left: 16px; color: var(--line); font-size: 15px; }
+.gd-help .pr-steps { font-family: 'Archivo', system-ui, sans-serif; }
+
+/* Marking: the score is written beside the points, and ringed when nothing is missing */
+.pr-marking { display: grid; grid-template-columns: minmax(0, 1fr) 150px; gap: 0 32px; align-items: start; }
+.pr-mark { position: sticky; top: 110px; padding-top: 4px; text-align: center; color: var(--soft); font-size: 15px; }
+.pr-mark svg { display: block; width: 100%; height: 104px; margin-bottom: 8px; overflow: visible; }
+.pr-mark path { fill: none; stroke: var(--line); stroke-linecap: round; stroke-linejoin: round; }
+.pr-num { stroke-width: 4; animation: gd-show 260ms ease backwards; }
+.pr-mark .pr-ring { stroke-width: 3.2; vector-effect: non-scaling-stroke; stroke-dasharray: 1 1.2; animation: gd-write 720ms 160ms cubic-bezier(0.4, 0, 0.3, 1) backwards; }
+.pr-mark.is-full { color: var(--ink); font-weight: 600; }
+
+/* The extract, and the pen that finds the proof in it */
+.pr-passage { margin-top: 20px; font-size: 18.5px; line-height: 1.68; }
+.pr-passage mark { padding-bottom: 2px; color: inherit; background: linear-gradient(var(--line), var(--line)) 0 100% / 100% 2.6px no-repeat; animation: gd-under 900ms 260ms cubic-bezier(0.5, 0, 0.2, 1) backwards; }
+.pr-numerals { display: flex; margin: -8px 0 26px -9px !important; }
+.pr-numerals li { position: relative; flex: 0 1 68px; }
+.pr-numerals li + li::before { content: ''; position: absolute; z-index: 0; right: calc(50% + 20px); left: calc(-50% + 20px); top: 50%; height: 1.4px; background: color-mix(in srgb, var(--ink) 26%, var(--g)); }
+.pr-numerals button { position: relative; display: grid; place-items: center; width: 100%; height: 48px; font-family: var(--serif); font-size: 19px; color: var(--soft); transition: color 200ms ease; }
+.pr-numerals button:is(:hover, [aria-current]) { color: var(--ink); }
+.pr-numerals [aria-current] { font-weight: 600; }
+.pr-numerals svg { position: absolute; left: calc(50% - 22px); top: 2px; width: 44px; height: 44px; overflow: visible; }
+.pr-numerals path { fill: none; stroke: var(--line); stroke-width: 2.4; stroke-linecap: round; stroke-dasharray: 1 1.2; animation: gd-write 560ms 120ms cubic-bezier(0.4, 0, 0.3, 1) backwards; }
+.pr-numerals .is-right button { color: var(--line); font-weight: 600; }
+.pr-numerals .is-again button { text-decoration: line-through; text-decoration-thickness: 2px; text-decoration-color: var(--soft); }
+.pr-numerals .is-right + li::before { background: var(--line); height: 2.4px; }
+.gd .pr-kind { margin: 0 0 10px; }
+.gd-ask.has-gap { line-height: 1.6; }
+
+/* A gap that the answer is written into */
+.pr-gap { display: inline-block; min-width: 4.6em; height: 1.1em; margin: 0 0.12em; vertical-align: -0.12em; box-shadow: inset 0 -2px color-mix(in srgb, var(--ink) 55%, var(--g)); }
+.pr-gap.is-filled { display: inline; min-width: 0; box-shadow: none; }
+.pr-gap.is-filled > span { font-family: var(--serif); font-weight: 500; color: var(--line); padding-bottom: 2px; background: linear-gradient(var(--line), var(--line)) 0 100% / 100% 2.4px no-repeat; -webkit-box-decoration-break: slice; animation: gd-under 800ms 200ms cubic-bezier(0.5, 0, 0.2, 1) backwards, gd-ink 700ms 160ms ease backwards; }
+.pr-analogy { display: grid; gap: 14px; }
+.pr-analogy > span { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 6px 20px; align-items: baseline; }
+.pr-analogy i { font-style: normal; font-size: 15.5px; font-weight: 400; color: var(--soft); }
+
+/* Words to choose inside the sentence */
+.pr-picks { white-space: normal; }
+.pr-picks i { margin: 0 0.4em; font-style: normal; font-weight: 400; color: var(--soft); }
+.gd .pr-picks button { display: inline-block; position: relative; margin: 3px 0; padding: 4px 14px 5px; border-radius: 22px; font-weight: 600; line-height: 1.3; box-shadow: inset 0 0 0 1.6px color-mix(in srgb, var(--ink) 42%, var(--g)); transition: box-shadow 200ms ease, color 260ms ease; }
+.pr-picks:not(.is-marked) button:hover { box-shadow: inset 0 0 0 2.2px var(--line); }
+.pr-picks.is-marked button { cursor: default; }
+.pr-picks .is-right { box-shadow: inset 0 0 0 2.6px var(--line) !important; }
+.pr-picks .is-wrong { color: var(--soft); box-shadow: none !important; }
+.pr-picks .is-wrong > span:first-child { background: linear-gradient(var(--soft), var(--soft)) 0 56% / 100% 2.4px no-repeat; animation: gd-under 460ms cubic-bezier(0.4, 0, 0.3, 1) backwards; }
+
+.pr-statements > div { display: grid; grid-template-columns: 46px minmax(0, 1fr); padding: 14px 0; box-shadow: inset 0 -1px var(--rule); }
+.pr-statements > div:first-child { padding-top: 4px; }
+.pr-statements dt { font-weight: 680; font-size: 20px; color: var(--line); }
+.pr-statements.is-named > div { grid-template-columns: 106px minmax(0, 1fr); align-items: baseline; }
+.pr-statements.is-named dt { font-size: 17px; }
+.pr-statements dd { font-size: clamp(19px, 1.5vw, 22px); font-weight: 540; line-height: 1.42; }
+.pr-statements + .gd-choices { margin-top: 14px; }
+.pr-said { margin: 24px 0 14px !important; font-family: var(--serif); font-size: clamp(22px, 1.9vw, 27px); line-height: 1.42; color: var(--line); animation: gd-inked 900ms 200ms cubic-bezier(0.4, 0.1, 0.3, 1) backwards; }
+.has-gap ~ .gd-part { padding-top: 22px; }
+.pr-own { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 24px; font-size: 16.5px; }
+.pr-own span { margin-right: 8px; font-weight: 600; }
+.pr-own button { min-height: 46px; padding: 0 22px; border-radius: 999px; font-weight: 600; box-shadow: inset 0 0 0 1.5px var(--rule); transition: box-shadow 180ms ease; }
+.pr-own button:hover { box-shadow: inset 0 0 0 1.5px var(--soft); }
+.pr-own [aria-pressed='true'] { box-shadow: inset 0 0 0 2.6px var(--line); }
+
+/* What the board has asked, year after year */
+.pr-board { margin-top: 84px; }
+.gd-start .pr-board h2 { font-size: 25px; }
+.pr-board > p { margin-top: 8px; color: var(--soft); font-size: 17px; }
+.pr-years { position: relative; margin-top: 10px; }
+.pr-years svg { position: absolute; left: 0; top: 0; width: 100%; overflow: visible; }
+.pr-years path { fill: none; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1 1.2; }
+.pr-line { stroke: color-mix(in srgb, var(--line) 52%, var(--g)); stroke-width: 2; animation: gd-write 1900ms 700ms cubic-bezier(0.4, 0, 0.3, 1) backwards; }
+.pr-year { stroke: var(--line); stroke-width: 4.5; animation: gd-write 900ms cubic-bezier(0.4, 0, 0.3, 1) backwards; }
+.pr-years button { position: absolute; top: 0; height: 100%; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 12px; font-size: 19px; font-weight: 560; font-variant-numeric: tabular-nums; color: var(--soft); transition: color 200ms ease; }
+.pr-years button:hover, .pr-years [aria-selected='true'] { color: var(--ink); }
+.pr-years [aria-selected='true'] { font-weight: 680; }
+.pr-list.is-two { columns: 2; column-gap: 56px; margin-top: 14px; }
+.pr-list li { break-inside: avoid; }
+.is-two li { animation: gd-show 460ms calc(var(--i) * 45ms) ease backwards; }
+.pr-list button { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto 18px; gap: 18px; align-items: center; width: 100%; min-height: 68px; padding: 14px 0; font-size: 17px; line-height: 1.42; box-shadow: inset 0 -1px var(--rule); }
+.pr-list button > span { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
+.pr-list button::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 2.4px; background: var(--line); transform: scaleX(0); transform-origin: left; transition: transform 380ms cubic-bezier(0.22, 1, 0.36, 1); }
+.pr-list button:is(:hover, :focus-visible)::after { transform: none; }
+.pr-list small { color: var(--soft); font-size: 15px; white-space: nowrap; }
+.pr-list svg { color: var(--line); }
+
+/* The marked paper */
+.pr-end { padding-top: 10px; padding-bottom: 150px; }
+.gd .pr-end h1 { max-width: 20em; font-size: clamp(27px, 3.4vw, 46px); }
+.pr-end section { max-width: 900px; margin-top: 48px; }
+.pr-end h2 { margin-bottom: 8px; font-size: 25px; }
+
+@media (max-width: 1100px) {
+  .gd-step.pr-step.is-extract { gap: 0 44px; }
+  .pr-marking { grid-template-columns: minmax(0, 1fr) 108px; gap: 0 20px; }
+  .pr-mark svg { height: 80px; }
+}
+@media (max-width: 819px) {
+  .gd-step.pr-step .gd-head { margin-bottom: 26px; }
+  .gd-step.pr-step .gd-head h1 { font-size: clamp(27px, 7.4vw, 36px); }
+  .gd-step.pr-step.is-longer .gd-head h1 { font-size: 23px; }
+  .gd-step.pr-step.is-longest .gd-head h1 { font-size: 19.5px; }
+  .pr-about { margin-top: 14px; }
+  .pr-pair { gap: 16px; }
+  .pr-sheet { --lh: 32px; --margin: 20px; margin: 0 -8px; padding-right: 16px; padding-left: calc(var(--margin) + 14px); font-size: 17.5px; }
+  .pr-sheet > :is(textarea, p) { margin-left: calc(-14px - var(--margin)); margin-right: -16px; padding: 0 16px 0 calc(var(--margin) + 14px); }
+  .pr-sheet textarea { width: calc(100% + var(--margin) + 30px); }
+  .pr-step.is-mcq .gd-choices button { min-height: 64px; font-size: 18px; }
+  .pr-passage { font-size: 17.5px; }
+  .pr-statements.is-named > div { grid-template-columns: minmax(0, 1fr); }
+  .pr-numerals { margin-left: 0 !important; scroll-margin-top: 112px; }
+  .pr-numerals li { flex: 1 1 0; }
+  .pr-marking { grid-template-columns: minmax(0, 1fr); }
+  .pr-mark { position: static; display: flex; align-items: center; gap: 16px; padding-top: 18px; }
+  .pr-mark svg { flex: none; width: 118px; height: 84px; margin: 0; }
+  .pr-board { margin-top: 56px; }
+  .pr-years button { font-size: 16.5px; }
+  .pr-line { stroke-width: 1.6; }
+  .pr-year { stroke-width: 3; }
+  .pr-list.is-two { columns: 1; }
+  .pr-list button { gap: 12px; }
+  .pr-end { padding-top: 0; padding-bottom: 130px; }
+  .pr-end section { margin-top: 34px; }
+}

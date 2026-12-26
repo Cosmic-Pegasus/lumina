@@ -1,0 +1,32 @@
+{
+  "id": "PHY12-CH03-QFIG01",
+  "title": "Cell feeding two branches",
+  "alt": "A cell of 6.0 volt with internal resistance 1.0 ohm stands between a at the top and h at the bottom. Branch b to g holds i, a 10 ohm resistor and j. Branch c to f holds a 5.0 ohm resistor, points d and e, and another 5.0 ohm resistor.",
+  "size": [506, 370],
+  "world": {"x": [0, 10], "y": [0, 7]},
+  "elements": [
+    {"type": "polyline", "points": [[1.6, 6.2], [8.4, 6.2]], "style": "wire"},
+    {"type": "polyline", "points": [[1.6, 0.8], [8.4, 0.8]], "style": "wire"},
+    {"type": "cell", "from": [1.6, 6.2], "to": [1.6, 3.7], "label": "E", "plus": "from", "label_dir": 180},
+    {"type": "resistor", "from": [1.6, 3.7], "to": [1.6, 0.8], "label": "r", "label_dir": 180},
+    {"type": "resistor", "from": [5, 6.2], "to": [5, 0.8], "label": "R_1", "label_dir": 180},
+    {"type": "resistor", "from": [8.4, 6.2], "to": [8.4, 3.9], "label": "R_2", "label_dir": 180},
+    {"type": "polyline", "points": [[8.4, 3.9], [8.4, 3.1]], "style": "wire"},
+    {"type": "resistor", "from": [8.4, 3.1], "to": [8.4, 0.8], "label": "R_3", "label_dir": 180},
+    {"type": "text", "at": [2.2, 4.95], "text": "6.0 V", "anchor": "start"},
+    {"type": "text", "at": [2.05, 2.25], "text": "1.0 Ω", "anchor": "start"},
+    {"type": "text", "at": [5.45, 3.5], "text": "10 Ω", "anchor": "start"},
+    {"type": "text", "at": [8.85, 5.05], "text": "5.0 Ω", "anchor": "start"},
+    {"type": "text", "at": [8.85, 1.95], "text": "5.0 Ω", "anchor": "start"},
+    {"type": "point", "at": [1.6, 6.2], "label": "a", "label_dir": 90},
+    {"type": "point", "at": [5, 6.2], "label": "b", "label_dir": 90},
+    {"type": "point", "at": [8.4, 6.2], "label": "c", "label_dir": 90},
+    {"type": "point", "at": [8.4, 3.9], "label": "d", "label_dir": 0},
+    {"type": "point", "at": [8.4, 3.1], "label": "e", "label_dir": 0},
+    {"type": "point", "at": [8.4, 0.8], "label": "f", "label_dir": -90},
+    {"type": "point", "at": [5, 0.8], "label": "g", "label_dir": -90},
+    {"type": "point", "at": [1.6, 0.8], "label": "h", "label_dir": -90},
+    {"type": "point", "at": [5, 5], "label": "i", "label_dir": 0},
+    {"type": "point", "at": [5, 2], "label": "j", "label_dir": 0}
+  ]
+}

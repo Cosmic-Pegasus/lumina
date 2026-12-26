@@ -1,0 +1,93 @@
+{
+  "id": "PHY12-CH03-FIG08",
+  "title": "One current through three widths",
+  "alt": "Three round copper wires of equal length L joined end to end on one axis, with radii r, r over 3 and r over 2.",
+  "size": [565, 370],
+  "scale_groups": {"E": {"max_length": 2.2}, "v": {"max_length": 2.2}},
+  "world": {"x": [0, 10], "y": [0, 6.2]},
+  "elements": [
+    {"type": "cylinder", "from": [0.9, 3.2], "to": [3.6, 3.2], "r": 1.35, "tilt": 0.3, "style": "ink"},
+    {"type": "cylinder", "from": [3.6, 3.2], "to": [6.3, 3.2], "r": 0.45, "tilt": 0.3, "style": "ink"},
+    {"type": "cylinder", "from": [6.3, 3.2], "to": [9, 3.2], "r": 0.675, "tilt": 0.3, "style": "ink"},
+    {"type": "text", "at": [2.15, 3.2], "text": "radius r", "size": 12.5},
+    {"type": "text", "at": [4.8500000000000005, 3.2], "text": "r/3", "font": "math"},
+    {"type": "text", "at": [7.550000000000001, 3.2], "text": "r/2", "font": "math"},
+    {"type": "dimension", "from": [0.9, 1.85], "to": [3.6, 1.85], "offset": -0.35, "label": "L"},
+    {"type": "dimension", "from": [3.6, 1.85], "to": [6.3, 1.85], "offset": -0.35, "label": "L"},
+    {"type": "dimension", "from": [6.3, 1.85], "to": [9, 1.85], "offset": -0.35, "label": "L"},
+    {
+      "type": "vector",
+      "from": [0.05, 3.2],
+      "to": [0.5, 3.2],
+      "style": "ink",
+      "label": "I",
+      "label_dir": 90,
+      "label_at": "mid"
+    },
+    {"type": "vector", "from": [9.35, 3.2], "to": [9.95, 3.2], "style": "ink", "label": "I", "label_dir": 90},
+    {
+      "step": 1,
+      "type": "vector",
+      "from": [2.1277777777777778, 5.2],
+      "dir": 0,
+      "magnitude": 1,
+      "scale_group": "E"
+    },
+    {
+      "step": 1,
+      "type": "vector",
+      "from": [3.85, 5.2],
+      "dir": 0,
+      "magnitude": 9,
+      "scale_group": "E",
+      "label": "\\vec{E}",
+      "label_dir": 90,
+      "label_at": "mid"
+    },
+    {
+      "step": 1,
+      "type": "vector",
+      "from": [7.161111111111111, 5.2],
+      "dir": 0,
+      "magnitude": 4,
+      "scale_group": "E"
+    },
+    {
+      "step": 2,
+      "type": "vector",
+      "from": [2.3722222222222222, 0.75],
+      "dir": 180,
+      "magnitude": 1,
+      "scale_group": "v",
+      "style": "velocity"
+    },
+    {
+      "step": 2,
+      "type": "vector",
+      "from": [6.050000000000001, 0.75],
+      "dir": 180,
+      "magnitude": 9,
+      "scale_group": "v",
+      "style": "velocity",
+      "label": "\\vec{v}_d",
+      "label_dir": -90,
+      "label_at": "mid"
+    },
+    {
+      "step": 2,
+      "type": "vector",
+      "from": [8.13888888888889, 0.75],
+      "dir": 180,
+      "magnitude": 4,
+      "scale_group": "v",
+      "style": "velocity"
+    }
+  ],
+  "steps": [
+    {"caption": "Set-up: the same steady current I passes through all three sections."},
+    {
+      "caption": "Area goes as r², so the field is strongest in the narrow neck. Sizes are in the ratio 1 : 9 : 4."
+    },
+    {"caption": "Drift speed follows the same ratio, 1 : 9 : 4. Electrons drift opposite to E."}
+  ]
+}

@@ -187,13 +187,21 @@
   ]
  },
  "molecules": {
-  "but1ene": {
-   "iupac_name": "but-1-ene",
-   "smiles": "CCC=C"
-  },
-  "mnitro": {
-   "iupac_name": "1-chloro-3-nitrobenzene",
-   "smiles": "Clc1cccc([N+](=O)[O-])c1"
+    "but1ene": {"iupac_name": "but-1-ene", "smiles": "CCC=C"},
+    "mnitro": {"iupac_name": "1-chloro-3-nitrobenzene", "smiles": "Clc1cccc([N+](=O)[O-])c1"},
+    "propanol": {"smiles": "CCCO", "iupac_name": "propan-1-ol"},
+    "butyne": {"smiles": "CCC#C", "iupac_name": "but-1-yne"},
+    "clbutane": {"smiles": "CCCCCl", "iupac_name": "1-chlorobutane"},
+    "brpentane": {"smiles": "CC(Br)CCC", "iupac_name": "2-bromopentane"},
+    "pentene": {"smiles": "CC=CCC", "iupac_name": "pent-2-ene"},
+    "phethanol": {"smiles": "CC(O)c1ccccc1", "iupac_name": "1-phenylethanol"},
+    "ibmgbr": {"smiles": "CC(C)C[Mg]Br", "iupac_name": "isobutylmagnesium bromide"},
+    "onitro": {"smiles": "O=[N+]([O-])c1ccccc1Cl", "iupac_name": "1-chloro-2-nitrobenzene"},
+    "diazo": {"smiles": "[Cl-].N#[N+]c1ccccc1", "iupac_name": "benzenediazonium chloride"},
+    "ocltol": {"smiles": "Cc1ccccc1Cl", "iupac_name": "1-chloro-2-methylbenzene"},
+    "oclac": {"smiles": "CC(=O)c1ccccc1Cl", "iupac_name": "1-(2-chlorophenyl)ethanone"},
+    "br2me": {"smiles": "CCC(C)CBr", "iupac_name": "1-bromo-2-methylbutane"},
+    "br3me": {"smiles": "CC(C)CCBr", "iupac_name": "1-bromo-3-methylbutane"},
+    "cl2butane": {"smiles": "CCC(C)Cl", "iupac_name": "2-chlorobutane"}
   }
- }
 }

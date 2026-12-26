@@ -1,0 +1,91 @@
+{
+  "id": "PHY12-CH03-FIG02",
+  "title": "Electrons drifting through a wire",
+  "alt": "A cylindrical piece of wire of cross-section A with free electrons inside it.",
+  "size": [640, 370],
+  "world": {"x": [0, 10], "y": [0, 5.4]},
+  "elements": [
+    {
+      "type": "cylinder",
+      "from": [2.2, 3.1],
+      "to": [7.8, 3.1],
+      "r": 1.05,
+      "style": "wire",
+      "cap_fill": "field"
+    },
+    {"type": "charge", "id": "e1", "at": [2.9, 3.5], "q": -1, "radius": 7, "label": false},
+    {"type": "charge", "id": "e2", "at": [4.4, 2.6], "q": -1, "radius": 7, "label": false},
+    {"type": "charge", "id": "e3", "at": [5.6, 3.55], "q": -1, "radius": 7, "label": false},
+    {"type": "charge", "id": "e4", "at": [6.5, 2.65], "q": -1, "radius": 7, "label": false},
+    {"type": "text", "at": [8.35, 4.35], "text": "A", "font": "math"},
+    {
+      "step": 1,
+      "type": "vector",
+      "from": [7.6, 4.85],
+      "to": [5.6, 4.85],
+      "label": "\\vec{E}",
+      "label_dir": 90,
+      "label_at": "mid"
+    },
+    {
+      "step": 1,
+      "type": "vector",
+      "from": [4.4, 4.85],
+      "to": [2.4, 4.85],
+      "label": "\\vec{j}",
+      "label_dir": 90,
+      "label_at": "mid",
+      "style": "force"
+    },
+    {
+      "step": 1,
+      "type": "vector",
+      "from": [9.7, 3.1],
+      "to": [8.4, 3.1],
+      "style": "ink",
+      "label": "I",
+      "label_dir": -90,
+      "label_at": "mid"
+    },
+    {
+      "step": 1,
+      "type": "vector",
+      "from": [1.7, 3.1],
+      "to": [0.4, 3.1],
+      "style": "ink",
+      "label": "I",
+      "label_dir": -90,
+      "label_at": "mid"
+    },
+    {"step": 2, "type": "vector", "from": "e1", "dir": 0, "length": 0.95, "style": "velocity"},
+    {
+      "step": 2,
+      "type": "vector",
+      "from": "e2",
+      "dir": 0,
+      "length": 0.95,
+      "style": "velocity",
+      "label": "\\vec{v}_d",
+      "label_dir": -90
+    },
+    {"step": 2, "type": "vector", "from": "e3", "dir": 0, "length": 0.95, "style": "velocity"},
+    {"step": 2, "type": "vector", "from": "e4", "dir": 0, "length": 0.95, "style": "velocity"},
+    {
+      "step": 2,
+      "type": "dimension",
+      "from": [2.2, 2.05],
+      "to": [7.8, 2.05],
+      "offset": -0.85,
+      "label": "Δx = v_dΔt"
+    }
+  ],
+  "steps": [
+    {
+      "caption": "Set-up: a piece of wire with cross-section A, holding n free electrons in each unit of volume."
+    },
+    {"caption": "The field E, the current density j and the current I all point the same way."},
+    {
+      "caption": "Electrons drift the opposite way. In time Δt, all those within Δx = vd Δt of the end face cross it."
+    }
+  ]
+}

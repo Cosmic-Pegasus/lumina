@@ -270,6 +270,7 @@ const STYLE = {
   metal: { stroke: 'guide', width: 1.6, fill: 'metal' },
   dim: { stroke: 'muted', width: 1.1 },
   component: { stroke: 'field', width: 1.4, dash: '4 3' },
+  wire: { stroke: 'guide', width: 1.6 },
 };
 
 function styleOf(name, fallback = 'ink') {
@@ -1009,6 +1010,27 @@ export function compile(spec) {
         emit({ t: 'rect', x: a[0], y: a[1], w: b[0] - a[0], h: b[1] - a[1], rx: el.rx ?? 8, ...styleAttrs(st), stroke: el.stroke ?? (el.style ? st.stroke : 'border'), fill: el.fill, fillOpacity: el.fill_opacity, width: el.style ? st.width : 1 });
         break;
       }
+      case 'resistor':
+      case 'rheostat':
+      case 'cell':
+      case 'capacitor':
+      case 'bulb':
+      case 'meter':
+      case 'key': {
+        drawPart(el, ctx);
+        break;
+      }
+      case 'current': {
+        // an arrowhead sitting on a wire, pointing the way the current goes
+        const a = P(pt(el.from, ctx));
+        const b = P(pt(el.to, ctx));
+        const d = V.norm(V.sub(b, a));
+        const c = V.lerp(a, b, num(el.at ?? 0.5, `${ctx}.at`));
+        arrowHead(V.add(c, V.mul(d, 6)), d, 'ink', 12);
+        obstacles.push({ x0: c[0] - 7, y0: c[1] - 7, x1: c[0] + 7, y1: c[1] + 7, w: 3 });
+        if (el.label) requestLabel(el.label, c, el.label_dir != null ? screenDir(el.label_dir) : V.perp(V.mul(d, -1)), { anchorRadius: 5, gap: 4, priority: 3 });
+        break;
+      }
       default:
         warnings.push(`${ctx}: unknown element type "${el.type}"`);
     }
@@ -1065,6 +1087,86 @@ export function compile(spec) {
     const labels = el.component_labels || [];
     if (labels[0] && V.len(cx) * S > 6) requestLabel(labels[0], V.lerp(t, px, 0.6), [0, V.dot(cy, [0, 1]) >= 0 ? 1 : -1], { size: labelSize - 2, role: 'field', priority: 5 });
     if (labels[1] && V.len(cy) * S > 6) requestLabel(labels[1], V.lerp(t, py, 0.6), [V.dot(cx, [1, 0]) >= 0 ? -1 : 1, 0], { size: labelSize - 2, role: 'field', priority: 5 });
+  }
+
+  /** A circuit part in the middle of a wire that runs from `from` to `to`. Its size is in pixels, so parts match across figures. */
+  function drawPart(el, ctx) {
+    const a = P(pt(el.from, ctx));
+    const b = P(pt(el.to, ctx));
+    const whole = V.len(V.sub(b, a));
+    const d = V.norm(V.sub(b, a));
+    const n = V.perp(d);
+    const c = V.lerp(a, b, num(el.at ?? 0.5, `${ctx}.at`));
+    const at = (along, across) => V.add(c, V.add(V.mul(d, along), V.mul(n, across)));
+    const wire = styleOf('wire');
+    const ink = styleAttrs(styleOf('ink'));
+    const half = Math.min({ resistor: el.short ? 13 : 23, rheostat: 46, cell: 5, capacitor: 4.5, bulb: 14, meter: 14, key: 15 }[el.type], whole * 0.42);
+    let side = 13; // how far the part reaches from the wire
+    line(a, at(-half, 0), wire, { obstacleWeight: 1 });
+    line(at(half, 0), b, wire, { obstacleWeight: 1 });
+    switch (el.type) {
+      case 'resistor':
+      case 'rheostat': {
+        side = el.short ? 6 : 8;
+        const teeth = el.type === 'rheostat' ? 8 : el.short ? 3 : 4;
+        const pts = [at(-half, 0)];
+        for (let k = 0; k < teeth * 2; k++) pts.push(at(-half + (2 * half * (k + 0.5)) / (teeth * 2), k % 2 ? -side : side));
+        pts.push(at(half, 0));
+        emit({ t: 'path', d: pathD(pts), ...ink });
+        break;
+      }
+      case 'cell': {
+        if (el.plus !== 'from' && el.plus !== 'to') warnings.push(`${ctx}: say which end is positive with "plus": "from" or "to"`);
+        const way = el.plus === 'from' ? -1 : 1;
+        line(at(way * half, -14), at(way * half, 14), styleOf('ink'));
+        line(at(-way * half, -7), at(-way * half, 7), { ...styleOf('ink'), width: 4 });
+        // + and - stand beside their plates, on the side away from the label
+        const pref = el.label_dir != null ? screenDir(el.label_dir) : [d[1], -d[0]];
+        const away = V.dot(pref, n) > 0 ? -1 : 1;
+        [[way, '+'], [-way, '-']].forEach(([end, sign]) => {
+          const m = at(end * (half + 9), away * 11);
+          drawSign(m, sign, 3.8);
+          obstacles.push({ x0: m[0] - 5, y0: m[1] - 5, x1: m[0] + 5, y1: m[1] + 5, w: 3 });
+        });
+        break;
+      }
+      case 'capacitor':
+        line(at(-half, -13), at(-half, 13), { ...styleOf('ink'), width: 2.4 });
+        line(at(half, -13), at(half, 13), { ...styleOf('ink'), width: 2.4 });
+        break;
+      case 'bulb': {
+        emit({ t: 'circle', cx: c[0], cy: c[1], r: half, ...ink });
+        const k = half * 0.707;
+        emit({ t: 'line', x1: c[0] - k, y1: c[1] - k, x2: c[0] + k, y2: c[1] + k, ...ink, width: 1.4 });
+        emit({ t: 'line', x1: c[0] - k, y1: c[1] + k, x2: c[0] + k, y2: c[1] - k, ...ink, width: 1.4 });
+        break;
+      }
+      case 'meter':
+        emit({ t: 'circle', cx: c[0], cy: c[1], r: half, ...ink });
+        requestLabel(el.letter ?? 'G', c, null, { fixed: 'middle', size: 14, font: 'ui', priority: 0 });
+        break;
+      case 'key': {
+        side = el.closed === false ? 14 : 6;
+        const [p, q] = [at(-half, 0), at(half, 0)];
+        if (el.closed === false) line(p, at(half * 0.75, V.dot(n, [0, -1]) >= 0 ? 13 : -13), styleOf('ink'));
+        else line(p, q, styleOf('ink'));
+        [p, q].forEach((e) => emit({ t: 'circle', cx: e[0], cy: e[1], r: 3.2, fill: 'ink' }));
+        break;
+      }
+      default:
+        break;
+    }
+    addLineObstacle(at(-half, side * 0.6), at(half, side * 0.6), 2);
+    addLineObstacle(at(-half, -side * 0.6), at(half, -side * 0.6), 2);
+    if (el.label) {
+      requestLabel(el.label, c, el.label_dir != null ? screenDir(el.label_dir) : [d[1], -d[0]], {
+        anchorRadius: side + 24 * Math.abs(d[0] * d[1]), // beside a sloping part a label needs more room
+        gap: 7,
+        priority: 2,
+        font: el.font ?? (/^\d/.test(el.label) ? 'ui' : 'math'),
+        size: el.label_size ?? (/^\d/.test(el.label) ? labelSize - 1.5 : labelSize),
+      });
+    }
   }
 
   function drawCylinder(el, ctx, st) {

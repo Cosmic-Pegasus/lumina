@@ -2,13 +2,17 @@ import React, { useEffect, useState } from 'react';
 import { Navigate, useParams } from 'react-router-dom';
 import EnglishPractice from '../features/english/practice/EnglishPractice';
 import PhysicsPractice from '../features/physics/PhysicsPractice';
-import { hasContent, loadContent } from '../utils/content';
+import { hasContent, loadContent, loadedContent } from '../utils/content';
 
 function Practice({ subjectId, chapterId }) {
-  const [data, setData] = useState(null);
+  const [data, setData] = useState(() => {
+    const [questions, study] = ['practice', 'lesson'].map((p) => loadedContent(subjectId, chapterId, p));
+    return !import.meta.env.SSR && questions && study ? { questions, study } : null; // read on the way here (routes.js)
+  });
   const [error, setError] = useState(null);
 
   useEffect(() => {
+    if (data) return undefined;
     let live = true;
     Promise.all([loadContent(subjectId, chapterId, 'practice'), loadContent(subjectId, chapterId)]).then(
       ([questions, study]) => live && setData({ questions, study }),
@@ -17,7 +21,7 @@ function Practice({ subjectId, chapterId }) {
     return () => {
       live = false;
     };
-  }, [subjectId, chapterId]);
+  }, [subjectId, chapterId, data]);
 
   if (error) throw error; // the page guard in App offers a way out
   if (!data) return <div className="app-wait" />;

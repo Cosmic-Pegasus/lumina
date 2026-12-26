@@ -4,6 +4,8 @@
  */
 import { chunk, minutesLeft, shortLabel } from '../chemistry/chemPath';
 import { CHAPTERS } from './peChapters';
+import { DRAWN_PICTURES } from './drawnPictures';
+import { planOf, withPlan } from './pePlan';
 import { fmtDeep, marksIn } from './peText';
 
 export { minutesLeft };
@@ -29,13 +31,17 @@ const reword = (x, list) => (typeof x === 'string' ? list.reduce((s, [re, to]) =
 
 export function normalizePe(raw, chapterId) {
   if (!isPeLesson(raw)) return null;
-  const extra = CHAPTERS[raw.find((b) => b.meta)?.meta.unit_id] || {};
+  const own = CHAPTERS[raw.find((b) => b.meta)?.meta.unit_id] || {};
   let meta = {};
+  let plan;
+  const asked = []; // pictures the file asks for
   const reg = { keywords: [], formulas: [], visuals: [] };
   const levels = { 1: {}, 2: {}, 3: {} };
   raw.forEach((b) => {
-    const clean = fmtDeep(extra.say ? reword(b, extra.say) : b);
+    const clean = fmtDeep(own.say ? reword(b, own.say) : b);
     if (b.meta) meta = { ...meta, ...b.meta };
+    if (b.page_plan) plan = clean.page_plan;
+    asked.push(...(clean.picture_requests || []));
     Object.entries(clean.registries || {}).forEach(([k, v]) => { reg[k] = [...(reg[k] || []), ...v]; });
     Object.entries(clean).forEach(([k, v]) => {
       if (k.startsWith('registries_visuals')) reg.visuals.push(...v);
@@ -46,9 +52,12 @@ export function normalizePe(raw, chapterId) {
       Object.entries(own).forEach(([name, x]) => { levels[n][name] = Array.isArray(x) ? [...(levels[n][name] || []), ...x] : x; });
     });
   });
+  const extra = withPlan(own, planOf(plan, levels, reg.visuals));
   const tiers = Object.fromEntries(TIERS.map((id) => [id, { ...TIER_COPY[id], promise: extra.promises?.[id] || TIER_COPY[id].promise }]));
+  const drawn = DRAWN_PICTURES[meta.unit_id] || {};
   const data = {
     chapterId, meta, extra, tiers, levels,
+    pics: byId(asked.filter((p) => drawn[p.id]).map((p) => ({ ...p, draw: drawn[p.id] }))),
     words: byId(reg.keywords), formulas: byId(reg.formulas), visuals: byId(reg.visuals),
     cards: byId(levels[1].three_slot_cards), hacks: byId(levels[1].shortcut_hacks), templates: byId(levels[1].copy_paste_templates),
   };
@@ -58,6 +67,8 @@ export function normalizePe(raw, chapterId) {
 
 /* ── Steps ────────────────────────────────────────────────────────────── */
 
+/** Pictures drawn from the file's numbers alone (visuals/index.jsx). */
+const DRAWN = ['KNOCKOUT', 'CYCLIC', 'STAIRCASE', 'TABULAR'];
 const MINUTES = { learn: 3, words: 2, sheet: 4, mixed: 3, case: 5, traps: 3, spot: 3, facts: 2, slips: 3, recap: 3 };
 
 /** "C01-C05" → ["L1-C01", …] */
@@ -73,7 +84,7 @@ function plainPlan(data) {
   Object.values(data.cards).forEach((c) => groups.set(c.visual_ref, [...(groups.get(c.visual_ref) || []), c]));
   return [...groups.values()].flatMap((g) => chunk(g, 4)).map((g) => ({
     id: g[0].id, stage: 'The ideas', title: g.length === 1 ? g[0].board_heading : `${g[0].board_heading} and ${g.length - 1} more`,
-    sub: 'See it, then say it the way the board wants.', own: g, table: g[0].visual_ref, ask: g.length > 1 ? 'moments' : null,
+    sub: 'See it, then say it the way the board wants.', own: g, table: data.visuals[g[0].visual_ref]?.spec?.columns ? g[0].visual_ref : undefined, ask: g.length > 1 ? 'moments' : null,
   }));
 }
 
@@ -84,11 +95,11 @@ function levelSteps(data, n) {
     steps.push({ id: `L${n}-${id}`, kind, title, subtitle, payload, short: shortLabel(title, 34), levelNum: n, stageId: `L${n}-${stage}`, stage, minutes: minutes || MINUTES[kind] });
 
   if (n === 1) {
-    const plan = data.extra.learn || plainPlan(data);
+    const plan = data.extra.learn?.length ? data.extra.learn : plainPlan(data);
     const words = (cards) => [...new Set(cards.flatMap((c) => c.kw_refs || []))].filter((id) => !data.extra.skipWords?.includes(id)).map((id) => data.words[id]).filter(Boolean);
     let seen = [];
     plan.forEach((p, i) => {
-      const cards = p.own || cardIds(p.cards).map((id) => data.cards[id]).filter(Boolean);
+      const cards = p.own || (p.cardRefs || cardIds(p.cards)).map((id) => data.cards[id]).filter(Boolean);
       add(p.stage, p.id, 'learn', p.title, p.sub, { ...p, cards });
       seen = [...new Set([...seen, ...words(cards)])]; // two cards can share a word
       if (plan[i + 1]?.stage !== p.stage && seen.length > 2) {
@@ -101,7 +112,7 @@ function levelSteps(data, n) {
   if (n === 2) {
     const sheet = (x, lines) => ({ id: x.id, marks: x.marks, ask: x.question_trigger || x.prompt, visual: x.visual_ref, picture: data.extra.pictures?.[x.id], lines });
     (l.worked_numericals_and_fixtures || []).forEach((w) =>
-      add('Fixtures for full marks', w.id, 'sheet', w.prompt.replace(/\s*\((?=Textbook|2026|\d{4}).*\)\.?$/, '').replace(/\.$/, ''), `${w.marks} marks. Write one line at a time, exactly as you would in the exam.`,
+      add(data.extra.workedStage || 'Worked answers', w.id, 'sheet', w.prompt.replace(/\s*\((?=Textbook|2026|\d{4}).*\)\.?$/, '').replace(/\.$/, ''), `${w.marks} marks. Write one line at a time, exactly as you would in the exam.`,
         { ...sheet(w, w.steps.map((s) => ({ ink: s.board_line, marks: marksIn(s.step_mark), why: s.move_trigger, bleed: s.mark_bleed }))), source: /\(([^)]*(?:Textbook|\d{4})[^)]*)\)/.exec(w.prompt)?.[1] }, w.marks > 3 ? 6 : 3));
     (l.rubric_playbooks || []).forEach((r) =>
       add('Theory answers', r.id, 'sheet', data.extra.titles?.[r.id] || r.question_trigger, `${r.marks} marks. Headings first: that is where the examiner looks.`,
@@ -112,7 +123,9 @@ function levelSteps(data, n) {
 
   if (n === 3) {
     chunk(l.mcq_ar_landmines || [], 4).forEach((g, i) => add('One-mark traps', `traps-${i}`, 'traps', `Four traps, set ${i + 1}`, 'Most students lose these by reading too fast.', g));
-    if (l.picture_id_drills?.length) add('One-mark traps', 'spot', 'spot', data.extra.spot?.title || 'Name the fixture', 'A picture, no title. One look should be enough.', l.picture_id_drills);
+    // a picture question needs its picture: until one is drawn, the question waits
+    const drills = (l.picture_id_drills || []).filter((d) => data.extra.spot || data.pics[d.visual_ref] || DRAWN.includes(data.visuals[d.visual_ref]?.spec?.mode));
+    if (drills.length) add('One-mark traps', 'spot', 'spot', data.extra.spot?.title || (data.pics[drills[0].visual_ref] ? 'Name the picture' : 'Name the fixture'), 'A picture, no title. One look should be enough.', drills);
     if (l.exact_numbers_and_dates?.length) add('Before the exam', 'facts', 'facts', 'Numbers to know by heart', 'Say it aloud, then turn the card.', l.exact_numbers_and_dates);
     if (l.mark_bleed_audit?.length) add('Before the exam', 'slips', 'slips', 'Where marks leak away', 'Tick each fix once it feels automatic.', l.mark_bleed_audit);
     if (l.ten_minute_revision_strip?.length) add('Before the exam', 'recap', 'recap', 'The whole chapter in ten minutes', 'Read this one the night before.', l.ten_minute_revision_strip);

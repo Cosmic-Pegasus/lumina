@@ -1,3 +1,4 @@
+import { CARE } from './benefits';
 import { solve } from './rig';
 
 /** The five illnesses, in the order the syllabus lists them. */
@@ -259,7 +260,7 @@ const LIST = [
   },
 ];
 
-export const POSES = Object.fromEntries(LIST.map((p) => [p.id, { ...p, solved: solve(p.frames) }]));
+export const POSES = Object.fromEntries(LIST.map((p) => [p.id, { ...p, ...CARE[p.id], solved: solve(p.frames) }]));
 
 const squash = (s) => s.toLowerCase().replace(/[^a-z]/g, '');
 const NAMES = LIST.map((p) => [squash(p.name), p.id]).sort((a, b) => b[0].length - a[0].length);

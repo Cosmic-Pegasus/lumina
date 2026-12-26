@@ -1,0 +1,1094 @@
+[
+    {
+  "meta": {
+    "subject": "Chemistry",
+    "class": "12",
+    "chapter_name": "Amines",
+    "pyq_year_range": "2022-2026",
+    "total_questions": 32,
+    "difficulty_distribution": {
+      "easy": "30%",
+      "moderate": "50%",
+      "hard": "20%"
+    }
+  },
+  "questions": [
+    {
+      "question_id": "AMI-P-MCQ-01",
+      "year": "2026",
+      "question_type": "MCQ",
+      "marks": 1,
+      "tier": "L1",
+      "priority": "high",
+      "question_text": "Aniline ($\\text{C}_6\\text{H}_5\\text{NH}_2$) on direct nitration with conc. $\\text{HNO}_3$ and conc. $\\text{H}_2\\text{SO}_4$ at $288\\text{ K}$ yields:",
+      "if_graph_or_diagram_required": {
+        "required": false,
+        "diagram_description_for_rendering": ""
+      },
+      "board_style_answer": {
+        "structured_answer": "Step 1: Although the $-\\text{NH}_2$ group is ortho- and para-directing, direct nitration uses a strongly acidic mixture (conc. $\\text{HNO}_3 + \\text{conc. H}_2\\text{SO}_4$).\nStep 2: In this strong acid, a large fraction of aniline gets protonated to form the anilinium ion ($\\text{C}_6\\text{H}_5\\text{NH}_3^+$), which is strongly meta-directing.\nStep 3: As a result, direct nitration at $288\\text{ K}$ produces $51\\%$ para-nitroaniline, $47\\%$ meta-nitroaniline, and $2\\%$ ortho-nitroaniline.",
+        "stepwise_marking_scheme_breakdown": "1 mark for the correct option.",
+        "final_answer_boxed": "(c) 51% para, 47% meta, 2% ortho derivatives"
+      },
+      "examiner_intent_analysis": {
+        "concept_tested": "Direct nitration product distribution of aniline",
+        "why_this_question_is_asked": "Tests exact NCERT data recall and whether you know why a huge meta yield forms during direct nitration of aniline.",
+        "common_student_mistake": "Picking ortho and para as the two biggest products because $-\\text{NH}_2$ is an ortho/para director.",
+        "trap_zone": "Swapping the percentages of meta ($47\\%$) and ortho ($2\\%$)."
+      },
+      "quiz_mode": {
+        "correct_option_if_mcq": "c",
+        "options": {
+          "a": "$51\\%$ ortho, $47\\%$ para, $2\\%$ meta derivatives",
+          "b": "$51\\%$ meta, $47\\%$ ortho, $2\\%$ para derivatives",
+          "c": "$51\\%$ para, $47\\%$ meta, $2\\%$ ortho derivatives",
+          "d": "$51\\%$ ortho, $47\\%$ meta, $2\\%$ para derivatives"
+        },
+        "visible_after_attempt": true
+      }
+    },
+    {
+      "question_id": "AMI-P-MCQ-02",
+      "year": "2026",
+      "question_type": "MCQ",
+      "marks": 1,
+      "tier": "L1",
+      "priority": "high",
+      "question_text": "Among the following amines, which one has the lowest $pK_b$ value in aqueous solution?",
+      "if_graph_or_diagram_required": {
+        "required": false,
+        "diagram_description_for_rendering": ""
+      },
+      "board_style_answer": {
+        "structured_answer": "Step 1: Remember that $pK_b = -\\log K_b$, so the lowest $pK_b$ belongs to the strongest base.\nStep 2: In aniline ($\\text{C}_6\\text{H}_5\\text{NH}_2$), $p$-toluidine ($p\\text{-CH}_3\\text{C}_6\\text{H}_4\\text{NH}_2$), and $p$-nitroaniline ($p\\text{-O}_2\\text{NC}_6\\text{H}_4\\text{NH}_2$), the $-\\text{NH}_2$ group is directly joined to the benzene ring, so the nitrogen lone pair spreads into the ring and is less free to accept a proton.\nStep 3: In benzylamine ($\\text{C}_6\\text{H}_5\\text{CH}_2\\text{NH}_2$), the $-\\text{CH}_2-$ spacer breaks resonance with the ring. Its nitrogen lone pair stays localised ($pK_b = 4.70$), making it the strongest base here.",
+        "stepwise_marking_scheme_breakdown": "1 mark for the correct option.",
+        "final_answer_boxed": "(a) $\\text{C}_6\\text{H}_5\\text{CH}_2\\text{NH}_2$"
+      },
+      "examiner_intent_analysis": {
+        "concept_tested": "Basic strength and $pK_b$ comparison of benzylamine vs substituted anilines",
+        "why_this_question_is_asked": "Checks two high-frequency skills at once: flipping $pK_b$ to basicity and spotting that a $-\\text{CH}_2-$ spacer stops ring resonance.",
+        "common_student_mistake": "Picking $p$-nitroaniline (thinking lowest $pK_b$ means weakest base) or picking $p$-toluidine (missing that benzylamine has no ring conjugation).",
+        "trap_zone": "Treating benzylamine as an aromatic amine even though $-\\text{NH}_2$ is not bonded directly to the ring."
+      },
+      "quiz_mode": {
+        "correct_option_if_mcq": "a",
+        "options": {
+          "a": "$\\text{C}_6\\text{H}_5\\text{CH}_2\\text{NH}_2$",
+          "b": "$p\\text{-CH}_3\\text{C}_6\\text{H}_4\\text{NH}_2$",
+          "c": "$p\\text{-O}_2\\text{NC}_6\\text{H}_4\\text{NH}_2$",
+          "d": "$\\text{C}_6\\text{H}_5\\text{NH}_2$"
+        },
+        "visible_after_attempt": true
+      }
+    },
+    {
+      "question_id": "AMI-P-MCQ-03",
+      "year": "2026",
+      "question_type": "MCQ",
+      "marks": 1,
+      "tier": "L1",
+      "priority": "high",
+      "question_text": "The correct decreasing order of basic strength of $\\text{C}_2\\text{H}_5\\text{NH}_2$, $(\\text{C}_2\\text{H}_5)_2\\text{NH}$, and $(\\text{C}_2\\text{H}_5)_3\\text{N}$ in aqueous solution is:",
+      "if_graph_or_diagram_required": {
+        "required": false,
+        "diagram_description_for_rendering": ""
+      },
+      "board_style_answer": {
+        "structured_answer": "Step 1: In water, amine basicity depends on three competing effects: electron-pushing $+I$ effect of alkyl groups, water solvation (H-bonding) of the cation, and crowding around nitrogen.\nStep 2: For ethyl amines, the secondary amine $(\\text{C}_2\\text{H}_5)_2\\text{NH}$ ($pK_b = 3.00$) strikes the best balance between $+I$ push and water solvation, so it is the strongest base.\nStep 3: Because ethyl groups push electrons strongly, the $+I$ effect in $(\\text{C}_2\\text{H}_5)_3\\text{N}$ ($pK_b = 3.25$) slightly beats the better solvation of $\\text{C}_2\\text{H}_5\\text{NH}_2$ ($pK_b = 3.29$), giving this order: $(\\text{C}_2\\text{H}_5)_2\\text{NH} > (\\text{C}_2\\text{H}_5)_3\\text{N} > \\text{C}_2\\text{H}_5\\text{NH}_2$.",
+        "stepwise_marking_scheme_breakdown": "1 mark for the correct option.",
+        "final_answer_boxed": "(d) $(\\text{C}_2\\text{H}_5)_2\\text{NH} > (\\text{C}_2\\text{H}_5)_3\\text{N} > \\text{C}_2\\text{H}_5\\text{NH}_2$"
+      },
+      "examiner_intent_analysis": {
+        "concept_tested": "Aqueous basic strength order of ethyl amines (`231` rule)",
+        "why_this_question_is_asked": "One of the most repeated 1M CBSE questions testing the difference between aqueous ethyl (2° > 3° > 1°), aqueous methyl (2° > 1° > 3°), and gas-phase (3° > 2° > 1°) orders.",
+        "common_student_mistake": "Applying the methyl amine order (2° > 1° > 3°) or the gas-phase order (3° > 2° > 1°) to aqueous ethyl amines.",
+        "trap_zone": "Confusing `231` (ethyl in water) with `213` (methyl in water)."
+      },
+      "quiz_mode": {
+        "correct_option_if_mcq": "d",
+        "options": {
+          "a": "$(\\text{C}_2\\text{H}_5)_3\\text{N} > (\\text{C}_2\\text{H}_5)_2\\text{NH} > \\text{C}_2\\text{H}_5\\text{NH}_2$",
+          "b": "$(\\text{C}_2\\text{H}_5)_2\\text{NH} > \\text{C}_2\\text{H}_5\\text{NH}_2 > (\\text{C}_2\\text{H}_5)_3\\text{N}$",
+          "c": "$\\text{C}_2\\text{H}_5\\text{NH}_2 > (\\text{C}_2\\text{H}_5)_2\\text{NH} > (\\text{C}_2\\text{H}_5)_3\\text{N}$",
+          "d": "$(\\text{C}_2\\text{H}_5)_2\\text{NH} > (\\text{C}_2\\text{H}_5)_3\\text{N} > \\text{C}_2\\text{H}_5\\text{NH}_2$"
+        },
+        "visible_after_attempt": true
+      }
+    },
+    {
+      "question_id": "AMI-P-MCQ-04",
+      "year": "2025",
+      "question_type": "MCQ",
+      "marks": 1,
+      "tier": "L1",
+      "priority": "high",
+      "question_text": "The best reagent for converting propanamide ($\\text{CH}_3\\text{CH}_2\\text{CONH}_2$) into propan-$1$-amine ($\\text{CH}_3\\text{CH}_2\\text{CH}_2\\text{NH}_2$) is:",
+      "if_graph_or_diagram_required": {
+        "required": false,
+        "diagram_description_for_rendering": ""
+      },
+      "board_style_answer": {
+        "structured_answer": "Step 1: Count the carbons on both sides. Propanamide has $3$ carbons and propan-$1$-amine also has $3$ carbons, so the carbon count does not drop.\nStep 2: Reducing an amide without losing a carbon requires $\\text{LiAlH}_4$ in dry ether followed by water: $\\text{CH}_3\\text{CH}_2\\text{CONH}_2 \\xrightarrow{\\text{(i) LiAlH}_4\\text{/ether, (ii) H}_2\\text{O}} \\text{CH}_3\\text{CH}_2\\text{CH}_2\\text{NH}_2$.\nStep 3: $\\text{Br}_2$ in aqueous $\\text{NaOH}$ triggers Hoffmann bromamide degradation and drops one carbon to give ethanamine instead. (Note: while $\\text{LiAlH}_4$ works well for amides and nitriles, it is not a good reagent for reducing aromatic nitro compounds like nitrobenzene to aniline.)",
+        "stepwise_marking_scheme_breakdown": "1 mark for the correct option.",
+        "final_answer_boxed": "(b) $\\text{LiAlH}_4$ in ether followed by $\\text{H}_2\\text{O}$"
+      },
+      "examiner_intent_analysis": {
+        "concept_tested": "Amide reduction with $\\text{LiAlH}_4$ vs Hoffmann bromamide degradation",
+        "why_this_question_is_asked": "Tests whether you check the carbon count before picking a reagent for converting an amide into an amine.",
+        "common_student_mistake": "Jumping to $\\text{Br}_2$ in aqueous $\\text{NaOH}$ the moment you see an amide-to-amine question.",
+        "trap_zone": "Forgetting that Hoffmann bromamide removes the carbonyl carbon (3 C to 2 C), while $\\text{LiAlH}_4$ keeps all 3 carbons."
+      },
+      "quiz_mode": {
+        "correct_option_if_mcq": "b",
+        "options": {
+          "a": "Excess $\\text{H}_2$ gas alone",
+          "b": "$\\text{LiAlH}_4$ in ether followed by $\\text{H}_2\\text{O}$",
+          "c": "$\\text{Br}_2$ in aqueous $\\text{NaOH}$",
+          "d": "$\\text{I}_2$ in the presence of red phosphorus"
+        },
+        "visible_after_attempt": true
+      }
+    },
+    {
+      "question_id": "AMI-P-MCQ-05",
+      "year": "CBSE pattern",
+      "question_type": "MCQ",
+      "marks": 1,
+      "tier": "L1",
+      "priority": "high",
+      "question_text": "The reagent shown below is used to distinguish primary, secondary, and tertiary amines. Which of the following amines reacts with it to form a solid sulphonamide that is insoluble in aqueous $\\text{KOH}$?",
+      "if_graph_or_diagram_required": {
+        "required": true,
+        "diagram_description_for_rendering": "2D skeletal structure of benzenesulphonyl chloride (Hinsberg's reagent, hide name)"
+      },
+      "visual": {
+        "kind": "structure",
+        "mol_id": "CHEM12-CH09-MOL27",
+        "smiles": "O=S(=O)(Cl)c1ccccc1",
+        "hide_name": true
+      },
+      "board_style_answer": {
+        "structured_answer": "Step 1: Identify the drawn reagent as benzenesulphonyl chloride ($\\text{C}_6\\text{H}_5\\text{SO}_2\\text{Cl}$), also known as Hinsberg's reagent.\nStep 2: A $1^\\circ$ amine ($\\text{C}_2\\text{H}_5\\text{NH}_2$ or $\\text{C}_6\\text{H}_5\\text{NH}_2$) forms a sulphonamide that still has one acidic $\\text{N}-\\text{H}$ hydrogen, so it dissolves in aqueous $\\text{KOH}$. A $3^\\circ$ amine ($(\\text{CH}_3)_3\\text{N}$) does not react at all.\nStep 3: A $2^\\circ$ amine like $(\\text{CH}_3)_2\\text{NH}$ forms $N,N$-dimethylbenzenesulphonamide ($\\text{C}_6\\text{H}_5\\text{SO}_2\\text{N}(\\text{CH}_3)_2$), which has no hydrogen left on nitrogen and therefore stays insoluble in aqueous $\\text{KOH}$.",
+        "stepwise_marking_scheme_breakdown": "1 mark for the correct option.",
+        "final_answer_boxed": "(b) $(\\text{CH}_3)_2\\text{NH}$"
+      },
+      "examiner_intent_analysis": {
+        "concept_tested": "Visual recognition of Hinsberg's reagent and its reaction with $1^\\circ$, $2^\\circ$, and $3^\\circ$ amines",
+        "why_this_question_is_asked": "Combines structure identification of Hinsberg's reagent with the exact solubility rule separating $1^\\circ$ and $2^\\circ$ sulphonamides.",
+        "common_student_mistake": "Confusing the $1^\\circ$ soluble product with the $2^\\circ$ insoluble product, or picking the $3^\\circ$ amine because it is also insoluble.",
+        "trap_zone": "A $3^\\circ$ amine does not react to form a sulphonamide; only a $2^\\circ$ amine reacts to form an alkali-insoluble solid sulphonamide."
+      },
+      "quiz_mode": {
+        "correct_option_if_mcq": "b",
+        "options": {
+          "a": "$\\text{CH}_3\\text{CH}_2\\text{NH}_2$",
+          "b": "$(\\text{CH}_3)_2\\text{NH}$",
+          "c": "$(\\text{CH}_3)_3\\text{N}$",
+          "d": "$\\text{C}_6\\text{H}_5\\text{NH}_2$"
+        },
+        "visible_after_attempt": true
+      }
+    },
+    {
+      "question_id": "AMI-P-MCQ-06",
+      "year": "CBSE pattern",
+      "question_type": "MCQ",
+      "marks": 1,
+      "tier": "L2",
+      "priority": "high",
+      "question_text": "What are the major organic product and gas liberated in the reaction shown below?",
+      "if_graph_or_diagram_required": {
+        "required": true,
+        "diagram_description_for_rendering": "Reaction prompt showing ethanamine reacting with NaNO2 + HCl at 273-278 K to give ? (hide name)"
+      },
+      "visual": {
+        "kind": "structure",
+        "from_smiles": [
+          "CCN"
+        ],
+        "reagents": "NaNO₂ + HCl",
+        "conditions": "273-278 K",
+        "hide_name": true
+      },
+      "board_style_answer": {
+        "structured_answer": "Step 1: Identify the drawn reactant as ethanamine ($\\text{CH}_3\\text{CH}_2\\text{NH}_2$), which is a primary aliphatic amine.\nStep 2: $\\text{NaNO}_2 + \\text{HCl}$ produces nitrous acid ($\\text{HNO}_2$) inside the flask. With a primary aliphatic amine, it forms an unstable ethyldiazonium chloride intermediate ($[\\text{CH}_3\\text{CH}_2\\text{N}_2^+\\text{Cl}^-]$) that breaks down right away even at $273\\text{-}278\\text{ K}$.\nStep 3: The net reaction gives ethanol and quantitative nitrogen gas: $\\text{CH}_3\\text{CH}_2\\text{NH}_2 + \\text{HNO}_2 \\rightarrow \\text{CH}_3\\text{CH}_2\\text{OH} + \\text{N}_2 + \\text{H}_2\\text{O}$.",
+        "stepwise_marking_scheme_breakdown": "1 mark for the correct option.",
+        "final_answer_boxed": "(a) Ethanol and $\\text{N}_2$ gas"
+      },
+      "examiner_intent_analysis": {
+        "concept_tested": "Reaction of primary aliphatic amines with nitrous acid ($\\text{NaNO}_2 + \\text{HCl}$)",
+        "why_this_question_is_asked": "Tests whether you separate aliphatic $1^\\circ$ amines (which give alcohol + $\\text{N}_2$ gas) from aromatic $1^\\circ$ amines (which stop at a stable diazonium salt at $273\\text{-}278\\text{ K}$).",
+        "common_student_mistake": "Assuming the $273\\text{-}278\\text{ K}$ cold condition makes ethyldiazonium chloride stable like benzenediazonium chloride.",
+        "trap_zone": "Aliphatic diazonium salts lack ring resonance, so they decompose immediately even in ice-cold water."
+      },
+      "quiz_mode": {
+        "correct_option_if_mcq": "a",
+        "options": {
+          "a": "Ethanol and $\\text{N}_2$ gas",
+          "b": "Stable ethyldiazonium chloride and $\\text{H}_2$ gas",
+          "c": "Ethanal and $\\text{NO}_2$ gas",
+          "d": "Ethanamide and $\\text{NH}_3$ gas"
+        },
+        "visible_after_attempt": true
+      }
+    },
+    {
+      "question_id": "AMI-P-MCQ-07",
+      "year": "2026",
+      "question_type": "MCQ",
+      "marks": 1,
+      "tier": "L2",
+      "priority": "high",
+      "question_text": "Identify the major product formed in the reaction shown below between benzenediazonium chloride and phenol in weakly basic medium.",
+      "if_graph_or_diagram_required": {
+        "required": true,
+        "diagram_description_for_rendering": "Reaction prompt showing benzenediazonium chloride and phenol reacting in weakly basic OH- medium at 273-278 K to give ? (hide name)"
+      },
+      "visual": {
+        "kind": "structure",
+        "from_smiles": [
+          "[Cl-].N#[N+]c1ccccc1",
+          "Oc1ccccc1"
+        ],
+        "reagents": "OH⁻ (weakly basic)",
+        "conditions": "273-278 K",
+        "hide_name": true
+      },
+      "board_style_answer": {
+        "structured_answer": "Step 1: Benzenediazonium chloride reacts with phenol in a weakly basic medium through an electrophilic azo coupling reaction that keeps the $-\\text{N}=\\text{N}-$ bridge intact.\nStep 2: The diazonium ion attacks the para position of the phenol ring: $\\text{C}_6\\text{H}_5\\text{N}_2^+\\text{Cl}^- + \\text{C}_6\\text{H}_5\\text{OH} + \\text{OH}^- \\rightarrow p\\text{-HO}-\\text{C}_6\\text{H}_4-\\text{N}=\\text{N}-\\text{C}_6\\text{H}_5 + \\text{Cl}^- + \\text{H}_2\\text{O}$.\nStep 3: The product is $p$-hydroxyazobenzene, a bright orange dye.",
+        "stepwise_marking_scheme_breakdown": "1 mark for the correct option.",
+        "final_answer_boxed": "(d) $p$-Hydroxyazobenzene (orange dye)"
+      },
+      "examiner_intent_analysis": {
+        "concept_tested": "Azo coupling reaction of benzenediazonium chloride with phenol",
+        "why_this_question_is_asked": "Checks the exact dye name, colour, and pH condition (weakly basic for phenol vs weakly acidic for aniline).",
+        "common_student_mistake": "Writing azobenzene (missing the $-\\text{OH}$ group) or mixing it up with $p$-aminoazobenzene (the yellow dye formed with aniline).",
+        "trap_zone": "Thinking $\\text{N}_2$ gas escapes here; coupling retains the $-\\text{N}=\\text{N}-$ group to create an extended conjugated dye."
+      },
+      "quiz_mode": {
+        "correct_option_if_mcq": "d",
+        "options": {
+          "a": "Azobenzene",
+          "b": "Chlorobenzene",
+          "c": "$p$-Aminoazobenzene (yellow dye)",
+          "d": "$p$-Hydroxyazobenzene (orange dye)"
+        },
+        "visible_after_attempt": true
+      }
+    },
+    {
+      "question_id": "AMI-P-MCQ-08",
+      "year": "2025",
+      "question_type": "MCQ",
+      "marks": 1,
+      "tier": "L2",
+      "priority": "high",
+      "question_text": "In the diazonium reduction step shown below, identify the major aromatic product formed when benzenediazonium chloride is warmed with ethanol.",
+      "if_graph_or_diagram_required": {
+        "required": true,
+        "diagram_description_for_rendering": "Reaction prompt showing benzenediazonium chloride treated with CH3CH2OH (warm) to give ? (hide name)"
+      },
+      "visual": {
+        "kind": "structure",
+        "from_smiles": [
+          "[Cl-].N#[N+]c1ccccc1"
+        ],
+        "reagents": "CH₃CH₂OH",
+        "conditions": "Warm",
+        "hide_name": true
+      },
+      "board_style_answer": {
+        "structured_answer": "Step 1: Ethanol ($\\text{CH}_3\\text{CH}_2\\text{OH}$) acts as a mild reducing agent that replaces the $-\\text{N}_2^+\\text{Cl}^-$ group on the benzene ring with a hydrogen atom.\nStep 2: Write the balanced equation: $\\text{C}_6\\text{H}_5\\text{N}_2^+\\text{Cl}^- + \\text{CH}_3\\text{CH}_2\\text{OH} \\rightarrow \\text{C}_6\\text{H}_6 + \\text{N}_2 + \\text{CH}_3\\text{CHO} + \\text{HCl}$.\nStep 3: The major aromatic product is benzene ($\\text{C}_6\\text{H}_6$), while ethanol itself gets oxidised to ethanal ($\\text{CH}_3\\text{CHO}$). (Note: $\\text{H}_3\\text{PO}_2 + \\text{H}_2\\text{O}$ does the same reduction and gets oxidised to $\\text{H}_3\\text{PO}_3$.)",
+        "stepwise_marking_scheme_breakdown": "1 mark for the correct option.",
+        "final_answer_boxed": "(a) Benzene"
+      },
+      "examiner_intent_analysis": {
+        "concept_tested": "Replacement of diazonium group by $-\\text{H}$ using ethanol",
+        "why_this_question_is_asked": "Tests a favourite CBSE diazonium trap where students confuse ethanol reduction (gives benzene) with warm water hydrolysis (gives phenol).",
+        "common_student_mistake": "Picking ethoxybenzene (expecting simple substitution of $-\\text{OC}_2\\text{H}_5$) or phenol (confusing ethanol with warm $\\text{H}_2\\text{O}$).",
+        "trap_zone": "Forgetting that ethanol reduces the diazonium salt to benzene and turns into ethanal ($\\text{CH}_3\\text{CHO}$), rather than forming an ether."
+      },
+      "quiz_mode": {
+        "correct_option_if_mcq": "a",
+        "options": {
+          "a": "Benzene",
+          "b": "Phenol",
+          "c": "Ethoxybenzene",
+          "d": "Chlorobenzene"
+        },
+        "visible_after_attempt": true
+      }
+    },
+    {
+      "question_id": "AMI-P-MCQ-09",
+      "year": "2025",
+      "question_type": "MCQ",
+      "marks": 1,
+      "tier": "L1",
+      "priority": "medium",
+      "question_text": "Choose the correct IUPAC name and classification ($1^\\circ$, $2^\\circ$, or $3^\\circ$) for the amine whose structure is shown below.",
+      "if_graph_or_diagram_required": {
+        "required": true,
+        "diagram_description_for_rendering": "2D skeletal structure of N-ethyl-N-methylpropan-1-amine (hide name)"
+      },
+      "visual": {
+        "kind": "structure",
+        "smiles": "CCCN(C)CC",
+        "hide_name": true
+      },
+      "board_style_answer": {
+        "structured_answer": "Step 1: Count the alkyl groups attached directly to the nitrogen atom: one propyl group ($3$ carbons), one ethyl group ($2$ carbons), and one methyl group ($1$ carbon). Since all three hydrogens of $\\text{NH}_3$ are replaced, it is a tertiary ($3^\\circ$) mixed amine.\nStep 2: Pick the longest carbon chain attached to nitrogen as the parent chain: the $3$-carbon chain gives propan-$1$-amine.\nStep 3: List the other two groups on nitrogen as $N$-substituents in alphabetical order (ethyl before methyl): $N$-ethyl-$N$-methylpropan-$1$-amine.",
+        "stepwise_marking_scheme_breakdown": "1 mark for the correct option.",
+        "final_answer_boxed": "(b) $N$-ethyl-$N$-methylpropan-$1$-amine ($3^\\circ$)"
+      },
+      "examiner_intent_analysis": {
+        "concept_tested": "IUPAC naming and classification of mixed tertiary amines from skeletal structure",
+        "why_this_question_is_asked": "Checks whether you pick the longest single chain attached to nitrogen and alphabetise the $N$-substituents properly.",
+        "common_student_mistake": "Adding the ethyl and propyl chains together across nitrogen to call it a pentanamine.",
+        "trap_zone": "You cannot count across the nitrogen atom when finding the longest parent carbon chain."
+      },
+      "quiz_mode": {
+        "correct_option_if_mcq": "b",
+        "options": {
+          "a": "$N$-methylpentan-$2$-amine ($2^\\circ$)",
+          "b": "$N$-ethyl-$N$-methylpropan-$1$-amine ($3^\\circ$)",
+          "c": "$N,N$-diethylpropan-$1$-amine ($3^\\circ$)",
+          "d": "$N,N$-dimethylpropan-$1$-amine ($3^\\circ$)"
+        },
+        "visible_after_attempt": true
+      }
+    },
+    {
+      "question_id": "AMI-P-MCQ-10",
+      "year": "2023",
+      "question_type": "MCQ",
+      "marks": 1,
+      "tier": "L3",
+      "priority": "medium",
+      "question_text": "The reaction of ammonia ($\\text{NH}_3$) with a large excess of methyl chloride ($\\text{CH}_3\\text{Cl}$) in a sealed tube at $373\\text{ K}$ yields mainly:",
+      "if_graph_or_diagram_required": {
+        "required": false,
+        "diagram_description_for_rendering": ""
+      },
+      "board_style_answer": {
+        "structured_answer": "Step 1: In ammonolysis, ammonia attacks $\\text{CH}_3\\text{Cl}$ to form methanamine ($\\text{CH}_3\\text{NH}_2$), which is still a good nucleophile.\nStep 2: Because methyl chloride is present in large excess, the reaction does not stop at $1^\\circ$ amine. It keeps alkylating step by step: $\\text{CH}_3\\text{NH}_2 \\xrightarrow{\\text{CH}_3\\text{Cl}} (\\text{CH}_3)_2\\text{NH} \\xrightarrow{\\text{CH}_3\\text{Cl}} (\\text{CH}_3)_3\\text{N} \\xrightarrow{\\text{CH}_3\\text{Cl}} (\\text{CH}_3)_4\\text{N}^+\\text{Cl}^-$.\nStep 3: Thus, excess $\\text{CH}_3\\text{Cl}$ drives the reaction all the way to the quaternary salt, tetramethylammonium chloride.",
+        "stepwise_marking_scheme_breakdown": "1 mark for the correct option.",
+        "final_answer_boxed": "(c) Tetramethylammonium chloride"
+      },
+      "examiner_intent_analysis": {
+        "concept_tested": "Effect of excess alkyl halide vs excess ammonia in ammonolysis",
+        "why_this_question_is_asked": "Catches students who blindly memorise 'excess gives primary amine' without checking which reactant is in excess.",
+        "common_student_mistake": "Choosing methylamine (which is the major product only when $\\text{NH}_3$ is in large excess).",
+        "trap_zone": "Large excess of $\\text{NH}_3$ $\\rightarrow$ $1^\\circ$ amine major; large excess of $\\text{R}-\\text{X}$ $\\rightarrow$ quaternary ammonium salt ($\\text{R}_4\\text{N}^+\\text{X}^-$) major."
+      },
+      "quiz_mode": {
+        "correct_option_if_mcq": "c",
+        "options": {
+          "a": "Methylamine",
+          "b": "Dimethylamine",
+          "c": "Tetramethylammonium chloride",
+          "d": "Trimethylamine"
+        },
+        "visible_after_attempt": true
+      }
+    },
+    {
+      "question_id": "AMI-P-AR-11",
+      "year": "2025",
+      "question_type": "Assertion-Reason",
+      "marks": 1,
+      "tier": "L1",
+      "priority": "high",
+      "question_text": "Assertion (A): Aromatic primary amines cannot be prepared by Gabriel phthalimide synthesis.\nReason (R): Aryl halides do not undergo nucleophilic substitution reaction with the anion formed by phthalimide.",
+      "if_graph_or_diagram_required": {
+        "required": false,
+        "diagram_description_for_rendering": ""
+      },
+      "board_style_answer": {
+        "structured_answer": "Step 1: Check Assertion (A). Gabriel phthalimide synthesis only produces pure aliphatic primary amines and cannot make aromatic primary amines like aniline. So A is true.\nStep 2: Check Reason (R). The key step needs a halide to undergo nucleophilic substitution with the potassium phthalimide anion. Aryl halides resist this attack because of partial double-bond character in the $\\text{C}-\\text{X}$ bond and electron repulsion from the benzene ring. So R is true.\nStep 3: Reason (R) directly explains why Assertion (A) holds, so the correct option is (a).",
+        "stepwise_marking_scheme_breakdown": "1 mark for the correct option.",
+        "final_answer_boxed": "(a) Both A and R are true, and R is the correct explanation of A."
+      },
+      "examiner_intent_analysis": {
+        "concept_tested": "Limitation of Gabriel phthalimide synthesis for aromatic primary amines",
+        "why_this_question_is_asked": "Asked almost every single year (2024, 2025, 2026) as a direct Assertion-Reason check on nucleophilic substitution resistance of aryl halides.",
+        "common_student_mistake": "Confusing whether Gabriel synthesis makes aliphatic or aromatic primary amines, or missing the word 'cannot' vs 'can' in the stem.",
+        "trap_zone": "Watch closely for CBSE flipping Assertion (A) to 'can be prepared' (which turns the answer from (a) into (d))."
+      },
+      "quiz_mode": {
+        "correct_option_if_mcq": "a",
+        "options": {
+          "a": "Both A and R are true, and R is the correct explanation of A.",
+          "b": "Both A and R are true, but R is not the correct explanation of A.",
+          "c": "A is true, but R is false.",
+          "d": "A is false, but R is true."
+        },
+        "visible_after_attempt": true
+      }
+    },
+    {
+      "question_id": "AMI-P-AR-12",
+      "year": "2026",
+      "question_type": "Assertion-Reason",
+      "marks": 1,
+      "tier": "L2",
+      "priority": "high",
+      "question_text": "Assertion (A): Monobromination of aniline can be conveniently done by protecting the amino group by acetylation.\nReason (R): Acetylation increases the activating effect of the amino group.",
+      "if_graph_or_diagram_required": {
+        "required": false,
+        "diagram_description_for_rendering": ""
+      },
+      "board_style_answer": {
+        "structured_answer": "Step 1: Check Assertion (A). Direct bromination of aniline gives $2,4,6$-tribromoaniline because $-\\text{NH}_2$ is too strongly activating. Protecting it as acetanilide ($-\\text{NHCOCH}_3$) followed by bromination and hydrolysis cleanly gives $4$-bromoaniline. So A is true.\nStep 2: Check Reason (R). In acetanilide, the nitrogen lone pair shares itself with the carbonyl oxygen ($\\text{C}=\\text{O}$) by resonance, so less electron density goes into the benzene ring. This decreases, not increases, the activating effect.\nStep 3: Since A is true and R is false, the correct option is (c).",
+        "stepwise_marking_scheme_breakdown": "1 mark for the correct option.",
+        "final_answer_boxed": "(c) A is true, but R is false."
+      },
+      "examiner_intent_analysis": {
+        "concept_tested": "Controlling aniline ring activation via acetylation to acetanilide",
+        "why_this_question_is_asked": "Tests careful reading of 'increases' vs 'decreases' in the standard acetylation explanation.",
+        "common_student_mistake": "Skimming Reason (R) quickly and marking (a) without noticing the word 'increases'.",
+        "trap_zone": "Acetylation reduces both the basicity of nitrogen and the ring-activating strength of $-\\text{NH}_2$."
+      },
+      "quiz_mode": {
+        "correct_option_if_mcq": "c",
+        "options": {
+          "a": "Both A and R are true, and R is the correct explanation of A.",
+          "b": "Both A and R are true, but R is not the correct explanation of A.",
+          "c": "A is true, but R is false.",
+          "d": "A is false, but R is true."
+        },
+        "visible_after_attempt": true
+      }
+    },
+    {
+      "question_id": "AMI-P-AR-13",
+      "year": "2026",
+      "question_type": "Assertion-Reason",
+      "marks": 1,
+      "tier": "L2",
+      "priority": "high",
+      "question_text": "Assertion (A): Diazonium salts of aromatic amines are more stable than those of aliphatic amines.\nReason (R): Diazonium salts of aliphatic amines undergo resonance.",
+      "if_graph_or_diagram_required": {
+        "required": false,
+        "diagram_description_for_rendering": ""
+      },
+      "board_style_answer": {
+        "structured_answer": "Step 1: Check Assertion (A). Aromatic diazonium salts like benzenediazonium chloride stay stable in cold water ($273\\text{-}278\\text{ K}$), whereas aliphatic diazonium salts break down immediately to alcohols and $\\text{N}_2$ gas. So A is true.\nStep 2: Check Reason (R). Aromatic diazonium ions disperse their positive charge across the benzene ring through resonance. Aliphatic diazonium ions have no benzene ring and do not show resonance, so R is false.\nStep 3: Since A is true and R is false, the correct option is (c).",
+        "stepwise_marking_scheme_breakdown": "1 mark for the correct option.",
+        "final_answer_boxed": "(c) A is true, but R is false."
+      },
+      "examiner_intent_analysis": {
+        "concept_tested": "Resonance stabilisation of aromatic vs aliphatic diazonium salts",
+        "why_this_question_is_asked": "Tests whether you spot the single swapped word ('aliphatic' instead of 'aromatic') in a familiar NCERT reason.",
+        "common_student_mistake": "Seeing 'diazonium' and 'resonance' together and picking (a) automatically.",
+        "trap_zone": "Only arenediazonium ions ($\\text{ArN}_2^+$) are stabilised by resonance with the benzene ring."
+      },
+      "quiz_mode": {
+        "correct_option_if_mcq": "c",
+        "options": {
+          "a": "Both A and R are true, and R is the correct explanation of A.",
+          "b": "Both A and R are true, but R is not the correct explanation of A.",
+          "c": "A is true, but R is false.",
+          "d": "A is false, but R is true."
+        },
+        "visible_after_attempt": true
+      }
+    },
+    {
+      "question_id": "AMI-P-AR-14",
+      "year": "2025",
+      "question_type": "Assertion-Reason",
+      "marks": 1,
+      "tier": "L2",
+      "priority": "high",
+      "question_text": "Assertion (A): Boiling point of $(\\text{CH}_3)_3\\text{N}$ is higher than that of $\\text{CH}_3\\text{CH}_2\\text{CH}_2\\text{NH}_2$.\nReason (R): Hydrogen bonding is more extensive in $\\text{CH}_3\\text{CH}_2\\text{CH}_2\\text{NH}_2$.",
+      "if_graph_or_diagram_required": {
+        "required": false,
+        "diagram_description_for_rendering": ""
+      },
+      "board_style_answer": {
+        "structured_answer": "Step 1: Compare the two isomers of formula $\\text{C}_3\\text{H}_9\\text{N}$. Propan-$1$-amine ($\\text{CH}_3\\text{CH}_2\\text{CH}_2\\text{NH}_2$, $1^\\circ$) has two $\\text{N}-\\text{H}$ hydrogens for strong intermolecular hydrogen bonding, whereas trimethylamine ($(\\text{CH}_3)_3\\text{N}$, $3^\\circ$) has zero $\\text{N}-\\text{H}$ hydrogens and forms no intermolecular hydrogen bonds.\nStep 2: Therefore, the boiling point of propan-$1$-amine is much higher than that of trimethylamine ($1^\\circ > 2^\\circ > 3^\\circ$). This makes Assertion (A) false.\nStep 3: Reason (R) correctly states that hydrogen bonding is more extensive in $\\text{CH}_3\\text{CH}_2\\text{CH}_2\\text{NH}_2$, so R is true and the answer is (d).",
+        "stepwise_marking_scheme_breakdown": "1 mark for the correct option.",
+        "final_answer_boxed": "(d) A is false, but R is true."
+      },
+      "examiner_intent_analysis": {
+        "concept_tested": "Boiling point trend of isomeric $1^\\circ$ and $3^\\circ$ amines",
+        "why_this_question_is_asked": "Checks whether you link $\\text{N}-\\text{H}$ hydrogen-bond count directly to boiling point instead of guessing from branching or basicity.",
+        "common_student_mistake": "Confusing gas-phase basicity ($3^\\circ > 1^\\circ$) with boiling point ($1^\\circ > 2^\\circ > 3^\\circ$).",
+        "trap_zone": "More $\\text{N}-\\text{H}$ bonds mean stronger intermolecular attraction and a higher boiling point; $3^\\circ$ amines have zero $\\text{N}-\\text{H}$ bonds."
+      },
+      "quiz_mode": {
+        "correct_option_if_mcq": "d",
+        "options": {
+          "a": "Both A and R are true, and R is the correct explanation of A.",
+          "b": "Both A and R are true, but R is not the correct explanation of A.",
+          "c": "A is true, but R is false.",
+          "d": "A is false, but R is true."
+        },
+        "visible_after_attempt": true
+      }
+    },
+    {
+      "question_id": "AMI-P-AR-15",
+      "year": "2024",
+      "question_type": "Assertion-Reason",
+      "marks": 1,
+      "tier": "L3",
+      "priority": "high",
+      "question_text": "Assertion (A): Aniline does not undergo Friedel-Crafts reaction.\nReason (R): Friedel-Crafts reaction is an electrophilic substitution reaction.",
+      "if_graph_or_diagram_required": {
+        "required": false,
+        "diagram_description_for_rendering": ""
+      },
+      "board_style_answer": {
+        "structured_answer": "Step 1: Check Assertion (A). Aniline does not undergo Friedel-Crafts alkylation or acylation. So A is true.\nStep 2: Check Reason (R). Friedel-Crafts reaction is indeed an electrophilic aromatic substitution reaction. So R is also true.\nStep 3: Check if R explains A. It does not—aniline undergoes other electrophilic substitutions (like bromination) very easily. The real reason aniline fails Friedel-Crafts is that basic aniline forms a salt with the Lewis acid catalyst $\\text{AlCl}_3$, giving nitrogen a positive charge that strongly deactivates the benzene ring. Hence, both statements are true, but R does not explain A.",
+        "stepwise_marking_scheme_breakdown": "1 mark for the correct option.",
+        "final_answer_boxed": "(b) Both A and R are true, but R is not the correct explanation of A."
+      },
+      "examiner_intent_analysis": {
+        "concept_tested": "Why aniline fails Friedel-Crafts reaction (salt formation with $\\text{AlCl}_3$)",
+        "why_this_question_is_asked": "Classic topper A-R trap distinguishing a true background fact (option b) from the actual chemical cause (option a).",
+        "common_student_mistake": "Marking (a) because both sentences sound right, or marking (c) by misclassifying Friedel-Crafts as nucleophilic substitution.",
+        "trap_zone": "Being an electrophilic substitution is NOT why aniline fails; salt formation with Lewis acid $\\text{AlCl}_3$ is the actual cause."
+      },
+      "quiz_mode": {
+        "correct_option_if_mcq": "b",
+        "options": {
+          "a": "Both A and R are true, and R is the correct explanation of A.",
+          "b": "Both A and R are true, but R is not the correct explanation of A.",
+          "c": "A is true, but R is false.",
+          "d": "A is false, but R is true."
+        },
+        "visible_after_attempt": true
+      }
+    }
+  ]
+}
+,
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  {
+    "question_id": "AMI-P-2M-16",
+    "year": "2026",
+    "question_type": "2M",
+    "marks": 2,
+    "tier": "L1",
+    "priority": "high",
+    "question_text": "(a) Complete the following chemical equation:\n$\\text{C}_6\\text{H}_5\\text{N}_2^+\\text{Cl}^- + \\text{C}_6\\text{H}_5\\text{OH} \\xrightarrow{\\text{OH}^-}$\n(b) How will you convert nitromethane ($\\text{CH}_3\\text{NO}_2$) into methyl isocyanide ($\\text{CH}_3\\text{NC}$)?",
+    "if_graph_or_diagram_required": {
+      "required": false,
+      "diagram_description_for_rendering": ""
+    },
+    "board_style_answer": {
+      "structured_answer": "Step 1: For part (a), benzenediazonium chloride couples with phenol in weakly basic medium ($\\text{OH}^-$, $273\\text{-}278\\text{ K}$) at the para position to form an orange azo dye ($p$-hydroxyazobenzene):\n$\\text{C}_6\\text{H}_5\\text{N}_2^+\\text{Cl}^- + \\text{C}_6\\text{H}_5\\text{OH} + \\text{OH}^- \\rightarrow p\\text{-HO}-\\text{C}_6\\text{H}_4-\\text{N}=\\text{N}-\\text{C}_6\\text{H}_5 + \\text{Cl}^- + \\text{H}_2\\text{O}$\nStep 2: For part (b), first reduce nitromethane to methanamine (a $1^\\circ$ amine) using catalytic hydrogenation ($\\text{H}_2/\\text{Pd}$ in ethanol) or $\\text{Fe} + \\text{HCl}$:\n$\\text{CH}_3\\text{NO}_2 + 3\\text{H}_2 \\xrightarrow{\\text{Pd/ethanol}} \\text{CH}_3\\text{NH}_2 + 2\\text{H}_2\\text{O}$\nStep 3: Next, warm methanamine with chloroform and ethanolic $\\text{KOH}$ (carbylamine reaction) to obtain foul-smelling methyl isocyanide:\n$\\text{CH}_3\\text{NH}_2 + \\text{CHCl}_3 + 3\\text{KOH}\\text{ (alc.)} \\xrightarrow{\\Delta} \\text{CH}_3\\text{NC} + 3\\text{KCl} + 3\\text{H}_2\\text{O}$",
+      "stepwise_marking_scheme_breakdown": "1 mark for balanced azo coupling equation and product in (a); 0.5 mark for nitro reduction to methanamine + 0.5 mark for carbylamine reaction in (b).",
+      "final_answer_boxed": "(a) $p$-Hydroxyazobenzene (orange dye); (b) $\\text{CH}_3\\text{NO}_2 \\xrightarrow{\\text{H}_2/\\text{Pd, ethanol}} \\text{CH}_3\\text{NH}_2 \\xrightarrow{\\text{CHCl}_3 + 3\\text{KOH (alc.), } \\Delta} \\text{CH}_3\\text{NC}$"
+    },
+    "examiner_intent_analysis": {
+      "concept_tested": "Azo coupling with phenol and 2-step nitro-to-isocyanide conversion",
+      "why_this_question_is_asked": "Tests two guaranteed board reactions in one 2M slot: dye coupling and linking nitro reduction to the carbylamine test.",
+      "common_student_mistake": "Replacing $-\\text{N}_2^+$ with $-\\text{OH}$ in part (a) instead of coupling, or writing $\\text{CH}_3\\text{CN}$ (cyanide) instead of $\\text{CH}_3\\text{NC}$ (isocyanide) in part (b).",
+      "trap_zone": "In carbylamine reaction, nitrogen bonds to the ring/alkyl carbon ($\\text{CH}_3-\\text{NC}$), not carbon-to-carbon ($\\text{CH}_3-\\text{CN}$)."
+    },
+    "quiz_mode": {
+      "visible_after_attempt": true
+    }
+  },
+  {
+    "question_id": "AMI-P-2M-17",
+    "year": "2025",
+    "question_type": "2M",
+    "marks": 2,
+    "tier": "L1",
+    "priority": "high",
+    "question_text": "Identify compounds A and B in each of the following reaction sequences:\n(a) $\\text{CH}_3\\text{CH}_2\\text{Cl} \\xrightarrow{\\text{NaCN}} \\text{A} \\xrightarrow{\\text{H}_2/\\text{Ni}} \\text{B}$\n(b) $\\text{C}_6\\text{H}_5\\text{NH}_2 \\xrightarrow{\\text{NaNO}_2/\\text{HCl},\\, 273\\text{-}278\\text{ K}} \\text{A} \\xrightarrow{\\text{C}_6\\text{H}_5\\text{NH}_2,\\, \\text{H}^+} \\text{B}$",
+    "if_graph_or_diagram_required": {
+      "required": false,
+      "diagram_description_for_rendering": ""
+    },
+    "board_style_answer": {
+      "structured_answer": "Step 1: In sequence (a), nucleophilic substitution with $\\text{NaCN}$ replaces $-\\text{Cl}$ with $-\\text{CN}$ (adding one carbon): $\\text{CH}_3\\text{CH}_2\\text{Cl} + \\text{NaCN} \\rightarrow \\text{CH}_3\\text{CH}_2\\text{CN} + \\text{NaCl}$. So A is propanenitrile ($\\text{CH}_3\\text{CH}_2\\text{CN}$).\nStep 2: Catalytic hydrogenation ($\\text{H}_2/\\text{Ni}$) reduces the $-\\text{C}\\equiv\\text{N}$ group to $-\\text{CH}_2\\text{NH}_2$: $\\text{CH}_3\\text{CH}_2\\text{CN} + 2\\text{H}_2 \\xrightarrow{\\text{Ni}} \\text{CH}_3\\text{CH}_2\\text{CH}_2\\text{NH}_2$. So B is propan-$1$-amine.\nStep 3: In sequence (b), cold diazotisation of aniline at $273\\text{-}278\\text{ K}$ gives benzenediazonium chloride: $\\text{C}_6\\text{H}_5\\text{NH}_2 + \\text{NaNO}_2 + 2\\text{HCl} \\xrightarrow{273\\text{-}278\\text{ K}} \\text{C}_6\\text{H}_5\\text{N}_2^+\\text{Cl}^- + \\text{NaCl} + 2\\text{H}_2\\text{O}$. So A is $\\text{C}_6\\text{H}_5\\text{N}_2^+\\text{Cl}^-$.\nStep 4: Coupling A with aniline in weakly acidic medium ($\\text{H}^+$) gives the yellow dye $p$-aminoazobenzene: $\\text{C}_6\\text{H}_5\\text{N}_2^+\\text{Cl}^- + \\text{C}_6\\text{H}_5\\text{NH}_2 \\xrightarrow{\\text{H}^+} p\\text{-H}_2\\text{N}-\\text{C}_6\\text{H}_4-\\text{N}=\\text{N}-\\text{C}_6\\text{H}_5 + \\text{HCl}$. So B is $p$-aminoazobenzene.",
+      "stepwise_marking_scheme_breakdown": "0.5 mark each for identifying all four structures A and B across parts (a) and (b) (0.5 x 4 = 2 marks).",
+      "final_answer_boxed": "(a) A = $\\text{CH}_3\\text{CH}_2\\text{CN}$, B = $\\text{CH}_3\\text{CH}_2\\text{CH}_2\\text{NH}_2$; (b) A = $\\text{C}_6\\text{H}_5\\text{N}_2^+\\text{Cl}^-$, B = $p\\text{-H}_2\\text{N}-\\text{C}_6\\text{H}_4-\\text{N}=\\text{N}-\\text{C}_6\\text{H}_5$"
+    },
+    "examiner_intent_analysis": {
+      "concept_tested": "Nitrile ascent of amine series and aniline azo coupling",
+      "why_this_question_is_asked": "Checks two fundamental 2-step templates: stepping up by one carbon via nitrile reduction and forming the yellow azo dye from aniline.",
+      "common_student_mistake": "Forgetting to count the carbon of the $-\\text{CN}$ group (writing ethanamine instead of propan-$1$-amine) or confusing the yellow aniline dye with the orange phenol dye.",
+      "trap_zone": "Adding $-\\text{CN}$ always increases the carbon chain by one; remember $\\text{H}^+$ medium couples aniline (yellow dye) while $\\text{OH}^-$ couples phenol (orange dye)."
+    },
+    "quiz_mode": {
+      "visible_after_attempt": true
+    }
+  },
+  {
+    "question_id": "AMI-P-2M-18",
+    "year": "CBSE pattern",
+    "question_type": "2M",
+    "marks": 2,
+    "tier": "L2",
+    "priority": "high",
+    "question_text": "(a) Give one simple chemical test to distinguish between each of the following pairs:\n(i) Dimethylamine ($(\\text{CH}_3)_2\\text{NH}$) and ethanamine ($\\text{CH}_3\\text{CH}_2\\text{NH}_2$)\n(ii) Aniline ($\\text{C}_6\\text{H}_5\\text{NH}_2$) and benzylamine ($\\text{C}_6\\text{H}_5\\text{CH}_2\\text{NH}_2$)\n(b) Write the balanced chemical equation for the reaction of benzenediazonium chloride ($\\text{C}_6\\text{H}_5\\text{N}_2^+\\text{Cl}^-$) with aqueous $\\text{KI}$ on warming.",
+    "if_graph_or_diagram_required": {
+      "required": false,
+      "diagram_description_for_rendering": ""
+    },
+    "board_style_answer": {
+      "structured_answer": "Step 1: For (a)(i), use the carbylamine test (warm each compound with $\\text{CHCl}_3$ and ethanolic $\\text{KOH}$). Ethanamine ($1^\\circ$ amine) produces a foul-smelling ethyl isocyanide ($\\text{CH}_3\\text{CH}_2\\text{NC}$), whereas dimethylamine ($2^\\circ$ amine) does not react and gives no foul smell. (Hinsberg's test also works: ethanamine gives an alkali-soluble sulphonamide, dimethylamine gives an alkali-insoluble solid.)\nStep 2: For (a)(ii), use the azo dye test (treat with $\\text{NaNO}_2 + \\text{HCl}$ at $273\\text{-}278\\text{ K}$, then add alkaline phenol). Aniline (aromatic $1^\\circ$ amine) forms a bright orange dye ($p$-hydroxyazobenzene), whereas benzylamine (aliphatic-type $1^\\circ$ amine) liberates brisk $\\text{N}_2$ gas to form benzyl alcohol and gives no dye. (Bromine water also works: aniline gives a white precipitate of $2,4,6$-tribromoaniline, benzylamine does not.)\nStep 3: For part (b), shaking benzenediazonium chloride with warm aqueous $\\text{KI}$ directly replaces $-\\text{N}_2^+\\text{Cl}^-$ with $-\\text{I}$:\n$\\text{C}_6\\text{H}_5\\text{N}_2^+\\text{Cl}^- + \\text{KI} \\xrightarrow{\\text{warm}} \\text{C}_6\\text{H}_5\\text{I} + \\text{KCl} + \\text{N}_2$",
+      "stepwise_marking_scheme_breakdown": "0.5 mark for each distinguishing test with clear positive and negative observations in (a)(i) and (a)(ii); 1 mark for balanced equation producing iodobenzene in (b).",
+      "final_answer_boxed": "(a)(i) Carbylamine test: ethanamine gives foul smell, dimethylamine does not; (a)(ii) Azo dye test: aniline gives orange dye, benzylamine gives $\\text{N}_2$ gas and no dye; (b) $\\text{C}_6\\text{H}_5\\text{N}_2^+\\text{Cl}^- + \\text{KI} \\xrightarrow{\\text{warm}} \\text{C}_6\\text{H}_5\\text{I} + \\text{KCl} + \\text{N}_2$"
+    },
+    "examiner_intent_analysis": {
+      "concept_tested": "Chemical distinction of $1^\\circ$ vs $2^\\circ$ amines, aromatic vs side-chain $1^\\circ$ amines, and iodobenzene synthesis",
+      "why_this_question_is_asked": "Tests whether you pick the right distinguishing reagent for each pair instead of using carbylamine when both compounds are $1^\\circ$ amines.",
+      "common_student_mistake": "Using the carbylamine test to distinguish aniline from benzylamine (both are $1^\\circ$ amines, so both give a positive foul smell!), or adding $\\text{Cu}_2\\text{I}_2$ in the $\\text{KI}$ reaction.",
+      "trap_zone": "Benzylamine has a benzene ring, but its $-\\text{NH}_2$ sits on $-\\text{CH}_2-$, so it behaves like an aliphatic $1^\\circ$ amine and fails the azo dye test."
+    },
+    "quiz_mode": {
+      "visible_after_attempt": true
+    }
+  },
+  {
+    "question_id": "AMI-P-2M-19",
+    "year": "2023",
+    "question_type": "2M",
+    "marks": 2,
+    "tier": "L1",
+    "priority": "high",
+    "question_text": "Write the balanced chemical equations involved in the following named reactions:\n(a) Carbylamine reaction\n(b) Gabriel phthalimide synthesis",
+    "if_graph_or_diagram_required": {
+      "required": false,
+      "diagram_description_for_rendering": ""
+    },
+    "board_style_answer": {
+      "structured_answer": "Step 1: Carbylamine reaction — heating an aliphatic or aromatic primary amine with chloroform and ethanolic $\\text{KOH}$ gives a foul-smelling isocyanide:\n$\\text{C}_6\\text{H}_5\\text{NH}_2 + \\text{CHCl}_3 + 3\\text{KOH}\\text{ (alc.)} \\xrightarrow{\\Delta} \\text{C}_6\\text{H}_5\\text{NC} + 3\\text{KCl} + 3\\text{H}_2\\text{O}$\n(Or generally: $\\text{R}-\\text{NH}_2 + \\text{CHCl}_3 + 3\\text{KOH}\\text{ (alc.)} \\xrightarrow{\\Delta} \\text{R}-\\text{NC} + 3\\text{KCl} + 3\\text{H}_2\\text{O}$.)\nStep 2: Gabriel phthalimide synthesis — phthalimide reacts with ethanolic $\\text{KOH}$ to form potassium phthalimide:\n$\\text{C}_6\\text{H}_4(\\text{CO})_2\\text{NH} + \\text{KOH}\\text{ (alc.)} \\rightarrow \\text{C}_6\\text{H}_4(\\text{CO})_2\\text{N}^-\\text{K}^+ + \\text{H}_2\\text{O}$\nStep 3: Heating potassium phthalimide with an alkyl halide ($\\text{R}-\\text{X}$) gives $N$-alkylphthalimide, which on alkaline hydrolysis yields a pure aliphatic $1^\\circ$ amine:\n$\\text{C}_6\\text{H}_4(\\text{CO})_2\\text{N}^-\\text{K}^+ + \\text{R}-\\text{X} \\xrightarrow{\\Delta} \\text{C}_6\\text{H}_4(\\text{CO})_2\\text{N}-\\text{R} + \\text{KX}$\n$\\text{C}_6\\text{H}_4(\\text{CO})_2\\text{N}-\\text{R} + 2\\text{NaOH}\\text{ (aq)} \\rightarrow \\text{C}_6\\text{H}_4(\\text{COONa})_2 + \\text{R}-\\text{NH}_2$",
+      "stepwise_marking_scheme_breakdown": "1 mark for balanced carbylamine equation with ethanolic KOH and heat; 1 mark for the complete 3-step Gabriel phthalimide sequence yielding pure aliphatic primary amine.",
+      "final_answer_boxed": "(a) $\\text{R}-\\text{NH}_2 + \\text{CHCl}_3 + 3\\text{KOH (alc.)} \\xrightarrow{\\Delta} \\text{R}-\\text{NC} + 3\\text{KCl} + 3\\text{H}_2\\text{O}$; (b) Phthalimide $\\xrightarrow{\\text{alc. KOH}} \\text{K-phthalimide} \\xrightarrow{\\text{R}-\\text{X},\\, \\Delta} N\\text{-alkylphthalimide} \\xrightarrow{\\text{2NaOH (aq)}} \\text{R}-\\text{NH}_2 + \\text{C}_6\\text{H}_4(\\text{COONa})_2$"
+    },
+    "examiner_intent_analysis": {
+      "concept_tested": "Balanced equations for Carbylamine reaction and Gabriel phthalimide synthesis",
+      "why_this_question_is_asked": "Direct high-ROI board staple; both named reactions appear repeatedly across 2M, 3M, and 5M sections.",
+      "common_student_mistake": "Forgetting the stoichiometric coefficient $3$ before $\\text{KOH}$, $\\text{KCl}$, and $\\text{H}_2\\text{O}$, or omitting the final $\\text{NaOH}\\text{ (aq)}$ hydrolysis step in Gabriel synthesis.",
+      "trap_zone": "Always specify ethanolic $\\text{KOH}$ and heat ($\\Delta$) for carbylamine, and never use an aryl halide ($\\text{C}_6\\text{H}_5\\text{Cl}$) as $\\text{R}-\\text{X}$ in Gabriel synthesis."
+    },
+    "quiz_mode": {
+      "visible_after_attempt": true
+    }
+  },
+  {
+    "question_id": "AMI-P-2M-20",
+    "year": "2023",
+    "question_type": "2M",
+    "marks": 2,
+    "tier": "L2",
+    "priority": "medium",
+    "question_text": "(a) Write the zwitterion structure of sulphanilic acid ($4$-aminobenzenesulphonic acid).\n(b) How can the strongly activating effect of the $-\\text{NH}_2$ group in aniline be controlled during electrophilic substitution?",
+    "if_graph_or_diagram_required": {
+      "required": false,
+      "diagram_description_for_rendering": ""
+    },
+    "board_style_answer": {
+      "structured_answer": "Step 1: Sulphanilic acid ($p\\text{-H}_2\\text{N}-\\text{C}_6\\text{H}_4-\\text{SO}_3\\text{H}$) has an acidic $-\\text{SO}_3\\text{H}$ group and a basic $-\\text{NH}_2$ group on the same benzene ring.\nStep 2: An internal proton ($\\text{H}^+$) transfer moves $\\text{H}^+$ from $-\\text{SO}_3\\text{H}$ to $-\\text{NH}_2$, forming the dipolar zwitterion ($4$-ammoniobenzenesulphonate):\n$p\\text{-H}_2\\text{N}-\\text{C}_6\\text{H}_4-\\text{SO}_3\\text{H} \\rightleftharpoons p\\text{-}^+\\text{H}_3\\text{N}-\\text{C}_6\\text{H}_4-\\text{SO}_3^-$\nStep 3: To control the excessive activating effect of $-\\text{NH}_2$ in aniline, protect it by acetylation with acetic anhydride ($(\\text{CH}_3\\text{CO})_2\\text{O}$) in the presence of pyridine to form acetanilide ($\\text{C}_6\\text{H}_5\\text{NHCOCH}_3$).\nStep 4: In acetanilide, the nitrogen lone pair also resonates with the carbonyl oxygen ($\\text{C}=\\text{O}$), making it less free to donate into the benzene ring. After carrying out monosubstitution (bromination or nitration), acid or base hydrolysis regenerates the $-\\text{NH}_2$ group.",
+      "stepwise_marking_scheme_breakdown": "1 mark for correct zwitterion structure showing $-\\text{NH}_3^+$ and $-\\text{SO}_3^-$ at para positions; 1 mark for stating protection by acetylation to acetanilide with the lone-pair resonance reason.",
+      "final_answer_boxed": "(a) $p\\text{-}^+\\text{H}_3\\text{N}-\\text{C}_6\\text{H}_4-\\text{SO}_3^-$; (b) Protect $-\\text{NH}_2$ by acetylation with $(\\text{CH}_3\\text{CO})_2\\text{O}$/pyridine to acetanilide, then hydrolyse after substitution"
+    },
+    "examiner_intent_analysis": {
+      "concept_tested": "Zwitterion form of sulphanilic acid and acetylation control of aniline reactivity",
+      "why_this_question_is_asked": "Tests two signature NCERT concepts from Section 9.6.7 (Electrophilic substitution of aniline).",
+      "common_student_mistake": "Putting the negative charge on nitrogen and positive charge on sulphur, or writing 'by adding acid' instead of acetylation to control reactivity.",
+      "trap_zone": "In the zwitterion, basic nitrogen gains $\\text{H}^+$ ($-\\text{NH}_3^+$) and acidic sulphonic acid loses $\\text{H}^+$ ($-\\text{SO}_3^-$)."
+    },
+    "quiz_mode": {
+      "visible_after_attempt": true
+    }
+  },
+  {
+    "question_id": "AMI-P-3M-21",
+    "year": "2025",
+    "question_type": "3M",
+    "marks": 3,
+    "tier": "L1",
+    "priority": "high",
+    "question_text": "Arrange the following compounds as directed, giving a brief reason for each:\n(a) In decreasing order of $pK_b$ values: $\\text{C}_2\\text{H}_5\\text{NH}_2$, $(\\text{C}_2\\text{H}_5)_2\\text{NH}$, $\\text{C}_6\\text{H}_5\\text{NHCH}_3$, $\\text{C}_6\\text{H}_5\\text{NH}_2$\n(b) In increasing order of boiling point: $\\text{C}_2\\text{H}_5\\text{OH}$, $\\text{C}_2\\text{H}_5\\text{NH}_2$, $(\\text{CH}_3)_2\\text{NH}$\n(c) In increasing order of solubility in water: $\\text{C}_6\\text{H}_5\\text{NH}_2$, $(\\text{C}_2\\text{H}_5)_2\\text{NH}$, $\\text{C}_2\\text{H}_5\\text{NH}_2$",
+    "if_graph_or_diagram_required": {
+      "required": false,
+      "diagram_description_for_rendering": ""
+    },
+    "board_style_answer": {
+      "structured_answer": "Step 1: For part (a), remember that a weaker base has a higher $pK_b$ value. Aromatic amines are much weaker bases than aliphatic amines because the nitrogen lone pair spreads into the benzene ring. Between the two aromatic amines, the $+I$ methyl group in $\\text{C}_6\\text{H}_5\\text{NHCH}_3$ ($pK_b = 9.30$) makes it slightly stronger than $\\text{C}_6\\text{H}_5\\text{NH}_2$ ($pK_b = 9.38$). Between the two ethyl amines, $(\\text{C}_2\\text{H}_5)_2\\text{NH}$ ($pK_b = 3.00$) is stronger than $\\text{C}_2\\text{H}_5\\text{NH}_2$ ($pK_b = 3.29$).\nDecreasing order of $pK_b$: $\\text{C}_6\\text{H}_5\\text{NH}_2 > \\text{C}_6\\text{H}_5\\text{NHCH}_3 > \\text{C}_2\\text{H}_5\\text{NH}_2 > (\\text{C}_2\\text{H}_5)_2\\text{NH}$.\nStep 2: For part (b), all three have almost the same molar mass ($45\\text{-}46\\text{ g mol}^{-1}$). Dimethylamine ($2^\\circ$) has only one $\\text{N}-\\text{H}$ bond for hydrogen bonding, while ethanamine ($1^\\circ$) has two $\\text{N}-\\text{H}$ bonds. Ethanol forms the strongest hydrogen bonds because oxygen (electronegativity $3.5$) is more electronegative than nitrogen ($3.0$).\nIncreasing order of boiling point: $(\\text{CH}_3)_2\\text{NH} < \\text{C}_2\\text{H}_5\\text{NH}_2 < \\text{C}_2\\text{H}_5\\text{OH}$.\nStep 3: For part (c), water solubility rises as the water-hating (hydrophobic) hydrocarbon part gets smaller and the ability to form hydrogen bonds with water increases. Aniline has a large bulky phenyl ring (nearly insoluble), diethylamine has two ethyl groups, and ethanamine has only one small ethyl group plus two $\\text{N}-\\text{H}$ bonds.\nIncreasing order of solubility in water: $\\text{C}_6\\text{H}_5\\text{NH}_2 < (\\text{C}_2\\text{H}_5)_2\\text{NH} < \\text{C}_2\\text{H}_5\\text{NH}_2$.",
+      "stepwise_marking_scheme_breakdown": "1 mark per part (0.5 mark for exact sequence + 0.5 mark for the decisive reason in each of (a), (b), and (c)).",
+      "final_answer_boxed": "(a) $\\text{C}_6\\text{H}_5\\text{NH}_2 > \\text{C}_6\\text{H}_5\\text{NHCH}_3 > \\text{C}_2\\text{H}_5\\text{NH}_2 > (\\text{C}_2\\text{H}_5)_2\\text{NH}$; (b) $(\\text{CH}_3)_2\\text{NH} < \\text{C}_2\\text{H}_5\\text{NH}_2 < \\text{C}_2\\text{H}_5\\text{OH}$; (c) $\\text{C}_6\\text{H}_5\\text{NH}_2 < (\\text{C}_2\\text{H}_5)_2\\text{NH} < \\text{C}_2\\text{H}_5\\text{NH}_2$"
+    },
+    "examiner_intent_analysis": {
+      "concept_tested": "Trends in $pK_b$, boiling point, and water solubility of amines (NCERT Ex 9.4)",
+      "why_this_question_is_asked": "Tests all three core physical/basicity ranking axes of Amines in one classic 3M board question.",
+      "common_student_mistake": "Ordering part (a) by basic strength instead of flipping it for decreasing $pK_b$, or putting ethanamine above ethanol in boiling point.",
+      "trap_zone": "Always circle the words 'decreasing $pK_b$' vs 'increasing basic strength' before writing the arrow signs ($>$ or $<$)."
+    },
+    "quiz_mode": {
+      "visible_after_attempt": true
+    }
+  },
+  {
+    "question_id": "AMI-P-3M-22",
+    "year": "2026",
+    "question_type": "3M",
+    "marks": 3,
+    "tier": "L2",
+    "priority": "high",
+    "question_text": "How will you obtain the following compounds from benzenediazonium chloride ($\\text{C}_6\\text{H}_5\\text{N}_2^+\\text{Cl}^-$)? Write the balanced chemical equation for each:\n(a) Chlorobenzene\n(b) Benzene\n(c) Benzonitrile",
+    "if_graph_or_diagram_required": {
+      "required": false,
+      "diagram_description_for_rendering": ""
+    },
+    "board_style_answer": {
+      "structured_answer": "Step 1: For (a) chlorobenzene, treat benzenediazonium chloride with cuprous chloride in $\\text{HCl}$ (Sandmeyer reaction, which gives a better yield than the Gatterman reaction using $\\text{Cu}/\\text{HCl}$):\n$\\text{C}_6\\text{H}_5\\text{N}_2^+\\text{Cl}^- \\xrightarrow{\\text{Cu}_2\\text{Cl}_2/\\text{HCl}} \\text{C}_6\\text{H}_5\\text{Cl} + \\text{N}_2$\nStep 2: For (b) benzene, reduce benzenediazonium chloride with mild reducing agents—either hypophosphorous acid ($\\text{H}_3\\text{PO}_2$) with water or ethanol ($\\text{CH}_3\\text{CH}_2\\text{OH}$):\n$\\text{C}_6\\text{H}_5\\text{N}_2^+\\text{Cl}^- + \\text{H}_3\\text{PO}_2 + \\text{H}_2\\text{O} \\rightarrow \\text{C}_6\\text{H}_6 + \\text{N}_2 + \\text{H}_3\\text{PO}_3 + \\text{HCl}$\n(Or: $\\text{C}_6\\text{H}_5\\text{N}_2^+\\text{Cl}^- + \\text{CH}_3\\text{CH}_2\\text{OH} \\rightarrow \\text{C}_6\\text{H}_6 + \\text{N}_2 + \\text{CH}_3\\text{CHO} + \\text{HCl}$.)\nStep 3: For (c) benzonitrile, treat benzenediazonium chloride with $\\text{CuCN}/\\text{KCN}$ (Sandmeyer reaction):\n$\\text{C}_6\\text{H}_5\\text{N}_2^+\\text{Cl}^- + \\text{KCN} \\xrightarrow{\\text{CuCN}} \\text{C}_6\\text{H}_5\\text{CN} + \\text{N}_2 + \\text{KCl}$",
+      "stepwise_marking_scheme_breakdown": "1 mark each for the three balanced chemical equations with exact reagents (1 x 3 = 3 marks).",
+      "final_answer_boxed": "(a) $\\text{Cu}_2\\text{Cl}_2/\\text{HCl} \\rightarrow \\text{C}_6\\text{H}_5\\text{Cl} + \\text{N}_2$; (b) $\\text{H}_3\\text{PO}_2 + \\text{H}_2\\text{O}$ (or $\\text{C}_2\\text{H}_5\\text{OH}$) $\\rightarrow \\text{C}_6\\text{H}_6 + \\text{N}_2$; (c) $\\text{CuCN}/\\text{KCN} \\rightarrow \\text{C}_6\\text{H}_5\\text{CN} + \\text{N}_2$"
+    },
+    "examiner_intent_analysis": {
+      "concept_tested": "Sandmeyer reactions and mild reduction of benzenediazonium chloride",
+      "why_this_question_is_asked": "Tests direct mastery of the diazonium hub, including the exact Sandmeyer reagents and mild reducing agents.",
+      "common_student_mistake": "Writing $\\text{LiAlH}_4$ or $\\text{H}_2/\\text{Ni}$ to get benzene, or writing $\\text{KCN}$ alone without $\\text{CuCN}$ for benzonitrile.",
+      "trap_zone": "For benzene, $\\text{H}_3\\text{PO}_2$ oxidises to $\\text{H}_3\\text{PO}_3$ and ethanol oxidises to ethanal ($\\text{CH}_3\\text{CHO}$); Sandmeyer uses $\\text{Cu(I)}$ salts ($\\text{Cu}_2\\text{Cl}_2$, $\\text{CuCN}$) and gives higher yields than Gatterman ($\\text{Cu}$ powder)."
+    },
+    "quiz_mode": {
+      "visible_after_attempt": true
+    }
+  },
+  {
+    "question_id": "AMI-P-3M-23",
+    "year": "CBSE pattern",
+    "question_type": "3M",
+    "marks": 3,
+    "tier": "L2",
+    "priority": "high",
+    "question_text": "How will you obtain the following compounds from aniline ($\\text{C}_6\\text{H}_5\\text{NH}_2$)? Write balanced chemical equations for each:\n(a) $p$-Nitroaniline\n(b) Sulphanilic acid\n(c) $2,4,6$-Tribromoaniline",
+    "if_graph_or_diagram_required": {
+      "required": false,
+      "diagram_description_for_rendering": ""
+    },
+    "board_style_answer": {
+      "structured_answer": "Step 1: For (a) $p$-nitroaniline, protect $-\\text{NH}_2$ by acetylation to prevent meta-nitration and tar formation, then nitrate and hydrolyse:\n(i) $\\text{C}_6\\text{H}_5\\text{NH}_2 + (\\text{CH}_3\\text{CO})_2\\text{O} \\xrightarrow{\\text{Pyridine}} \\text{C}_6\\text{H}_5\\text{NHCOCH}_3 + \\text{CH}_3\\text{COOH}$ (acetanilide)\n(ii) $\\text{C}_6\\text{H}_5\\text{NHCOCH}_3 + \\text{HNO}_3 \\xrightarrow{\\text{conc. H}_2\\text{SO}_4,\\, 288\\text{ K}} p\\text{-O}_2\\text{N}-\\text{C}_6\\text{H}_4-\\text{NHCOCH}_3 + \\text{H}_2\\text{O}$\n(iii) $p\\text{-O}_2\\text{N}-\\text{C}_6\\text{H}_4-\\text{NHCOCH}_3 + \\text{H}_2\\text{O} \\xrightarrow{\\text{H}^+ \\text{ or OH}^-} p\\text{-O}_2\\text{N}-\\text{C}_6\\text{H}_4-\\text{NH}_2 + \\text{CH}_3\\text{COOH}$\nStep 2: For (b) sulphanilic acid, react aniline with conc. $\\text{H}_2\\text{SO}_4$ to form anilinium hydrogensulphate, then heat at $453\\text{-}473\\text{ K}$:\n$\\text{C}_6\\text{H}_5\\text{NH}_2 + \\text{H}_2\\text{SO}_4\\text{ (conc.)} \\rightarrow \\text{C}_6\\text{H}_5\\text{NH}_3^+\\text{HSO}_4^- \\xrightarrow{453\\text{-}473\\text{ K}} p\\text{-H}_2\\text{N}-\\text{C}_6\\text{H}_4-\\text{SO}_3\\text{H} + \\text{H}_2\\text{O}$\n(Sulphanilic acid exists in equilibrium with its zwitterion $p\\text{-}^+\\text{H}_3\\text{N}-\\text{C}_6\\text{H}_4-\\text{SO}_3^-$.)\nStep 3: For (c) $2,4,6$-tribromoaniline, react aniline directly with bromine water at room temperature:\n$\\text{C}_6\\text{H}_5\\text{NH}_2 + 3\\text{Br}_2 \\xrightarrow{\\text{H}_2\\text{O, room temp}} 2,4,6\\text{-Br}_3\\text{C}_6\\text{H}_2\\text{NH}_2\\text{ (white ppt)} + 3\\text{HBr}$",
+      "stepwise_marking_scheme_breakdown": "1 mark for protected 3-step nitration in (a); 1 mark for sulphonation via anilinium hydrogensulphate at 453-473 K in (b); 1 mark for balanced direct tribromination in (c).",
+      "final_answer_boxed": "(a) Acetylate to acetanilide $\\rightarrow$ conc. $\\text{HNO}_3/\\text{H}_2\\text{SO}_4$ ($288\\text{ K}$) $\\rightarrow$ $\\text{H}^+/\\text{OH}^-$ hydrolysis; (b) conc. $\\text{H}_2\\text{SO}_4$, $453\\text{-}473\\text{ K}$; (c) $3\\text{Br}_2/\\text{H}_2\\text{O}$ at room temp"
+    },
+    "examiner_intent_analysis": {
+      "concept_tested": "Electrophilic substitution reactions of aniline (protected nitration, sulphonation, direct bromination)",
+      "why_this_question_is_asked": "Tests all three NCERT electrophilic substitution routes on aniline side by side, checking whether you know when protection is mandatory.",
+      "common_student_mistake": "Writing direct conc. $\\text{HNO}_3 + \\text{H}_2\\text{SO}_4$ on aniline to get $p$-nitroaniline, or forgetting the $453\\text{-}473\\text{ K}$ heating temperature for sulphanilic acid.",
+      "trap_zone": "Direct nitration gives $47\\%$ meta product and tar, so CBSE awards zero marks for part (a) if you skip acetylation and hydrolysis."
+    },
+    "quiz_mode": {
+      "visible_after_attempt": true
+    }
+  },
+  {
+    "question_id": "AMI-P-3M-24",
+    "year": "CBSE pattern",
+    "question_type": "3M",
+    "marks": 3,
+    "tier": "L2",
+    "priority": "high",
+    "question_text": "Write the structures and IUPAC names of A, B, and C in each of the following reaction sequences:\n(a) $\\text{CH}_3\\text{CH}_2\\text{Br} \\xrightarrow{\\text{KCN}} \\text{A} \\xrightarrow{\\text{OH}^-,\\, \\text{partial hydrolysis}} \\text{B} \\xrightarrow{\\text{NaOH} + \\text{Br}_2} \\text{C}$\n(b) $\\text{C}_6\\text{H}_5\\text{NO}_2 \\xrightarrow{\\text{Fe}/\\text{HCl}} \\text{A} \\xrightarrow{\\text{NaNO}_2 + \\text{HCl},\\, 273\\text{-}278\\text{ K}} \\text{B} \\xrightarrow{\\text{C}_6\\text{H}_5\\text{OH},\\, \\text{OH}^-} \\text{C}$",
+    "if_graph_or_diagram_required": {
+      "required": false,
+      "diagram_description_for_rendering": ""
+    },
+    "board_style_answer": {
+      "structured_answer": "Step 1: In sequence (a), $\\text{KCN}$ replaces $-\\text{Br}$ with $-\\text{CN}$ to give A = $\\text{CH}_3\\text{CH}_2\\text{CN}$ (propanenitrile).\nStep 2: Partial hydrolysis of a nitrile with $\\text{OH}^-$ stops at the primary amide, so B = $\\text{CH}_3\\text{CH}_2\\text{CONH}_2$ (propanamide).\nStep 3: Treating propanamide with $\\text{NaOH} + \\text{Br}_2$ runs Hoffmann bromamide degradation (drops the carbonyl carbon), giving C = $\\text{CH}_3\\text{CH}_2\\text{NH}_2$ (ethanamine).\nStep 4: In sequence (b), $\\text{Fe}/\\text{HCl}$ reduces nitrobenzene to A = $\\text{C}_6\\text{H}_5\\text{NH}_2$ (benzenamine / aniline).\nStep 5: Cold diazotisation of aniline with $\\text{NaNO}_2 + \\text{HCl}$ at $273\\text{-}278\\text{ K}$ gives B = $\\text{C}_6\\text{H}_5\\text{N}_2^+\\text{Cl}^-$ (benzenediazonium chloride).\nStep 6: Coupling B with phenol in weakly basic medium ($\\text{OH}^-$) gives C = $p\\text{-HO}-\\text{C}_6\\text{H}_4-\\text{N}=\\text{N}-\\text{C}_6\\text{H}_5$ ($4$-(phenyldiazenyl)phenol / $p$-hydroxyazobenzene).",
+      "stepwise_marking_scheme_breakdown": "0.5 mark for each of the 6 correct structures/names A, B, and C across sequences (a) and (b) (0.5 x 6 = 3 marks).",
+      "final_answer_boxed": "(a) A = $\\text{CH}_3\\text{CH}_2\\text{CN}$, B = $\\text{CH}_3\\text{CH}_2\\text{CONH}_2$, C = $\\text{CH}_3\\text{CH}_2\\text{NH}_2$; (b) A = $\\text{C}_6\\text{H}_5\\text{NH}_2$, B = $\\text{C}_6\\text{H}_5\\text{N}_2^+\\text{Cl}^-$, C = $p\\text{-HO}-\\text{C}_6\\text{H}_4-\\text{N}=\\text{N}-\\text{C}_6\\text{H}_5$"
+    },
+    "examiner_intent_analysis": {
+      "concept_tested": "Multi-step A-B-C roadmap chains (partial nitrile hydrolysis + Hoffmann; nitro reduction + diazotisation + coupling)",
+      "why_this_question_is_asked": "Direct NCERT Exercise 9.9 pattern repeated across 2022-2026 to test chain-tracking without losing a single step.",
+      "common_student_mistake": "Hydrolysing propanenitrile all the way to propanoic acid instead of stopping at propanamide on 'partial hydrolysis', or writing propan-$1$-amine for C in part (a).",
+      "trap_zone": "Partial hydrolysis of $-\\text{CN}$ stops at $-\\text{CONH}_2$, and then Hoffmann degradation brings the $3$-carbon amide back down to a $2$-carbon amine."
+    },
+    "quiz_mode": {
+      "visible_after_attempt": true
+    }
+  },
+  {
+    "question_id": "AMI-P-3M-25",
+    "year": "2026",
+    "question_type": "3M",
+    "marks": 3,
+    "tier": "L3",
+    "priority": "high",
+    "question_text": "Write the structures and IUPAC names of A, B, and C in the following reaction sequences:\n(a) $\\text{C}_6\\text{H}_5\\text{NH}_2 \\xrightarrow{(\\text{CH}_3\\text{CO})_2\\text{O},\\, \\text{Pyridine}} \\text{A} \\xrightarrow{\\text{Br}_2/\\text{CH}_3\\text{COOH}} \\text{B} \\xrightarrow{\\text{H}^+/\\text{H}_2\\text{O}} \\text{C}$\n(b) The aromatic compound shown below undergoes the following sequence:\n$\\text{Starting compound} \\xrightarrow{\\text{Fe} + \\text{HCl}} \\text{A} \\xrightarrow{\\text{NaNO}_2 + \\text{HCl},\\, 273\\text{-}278\\text{ K}} \\text{B} \\xrightarrow{\\text{H}_3\\text{PO}_2 + \\text{H}_2\\text{O}} \\text{C}$",
+    "if_graph_or_diagram_required": {
+      "required": true,
+      "diagram_description_for_rendering": "2D skeletal structure of 2-bromo-4-nitrotoluene (hide name)"
+    },
+    "visual": {
+      "kind": "structure",
+      "smiles": "Cc1ccc([N+](=O)[O-])cc1Br",
+      "hide_name": true
+    },
+    "board_style_answer": {
+      "structured_answer": "Step 1: In sequence (a), acetylation of aniline with acetic anhydride and pyridine protects the $-\\text{NH}_2$ group, giving A = $\\text{C}_6\\text{H}_5\\text{NHCOCH}_3$ ($N$-phenylethanamide / acetanilide).\nStep 2: Mild bromination of acetanilide with $\\text{Br}_2$ in $\\text{CH}_3\\text{COOH}$ puts one bromine cleanly at the para position, giving B = $p\\text{-Br}-\\text{C}_6\\text{H}_4-\\text{NHCOCH}_3$ ($N$-($4$-bromophenyl)ethanamide / $p$-bromoacetanilide).\nStep 3: Acid hydrolysis removes the acetyl protecting group, giving C = $4\\text{-Br}-\\text{C}_6\\text{H}_4-\\text{NH}_2$ ($4$-bromobenzenamine / $4$-bromoaniline).\nStep 4: In sequence (b), identify the drawn starting compound as $2$-bromo-$4$-nitrotoluene (a benzene ring with $-\\text{CH}_3$ at C$1$, $-\\text{Br}$ at C$2$, and $-\\text{NO}_2$ at C$4$). Reduction with $\\text{Fe} + \\text{HCl}$ turns $-\\text{NO}_2$ into $-\\text{NH}_2$ without touching $-\\text{Br}$ or $-\\text{CH}_3$, giving A = $3$-bromo-$4$-methylbenzenamine ($3$-bromo-$4$-methylaniline).\nStep 5: Diazotisation of A with $\\text{NaNO}_2 + \\text{HCl}$ at $273\\text{-}278\\text{ K}$ converts $-\\text{NH}_2$ into $-\\text{N}_2^+\\text{Cl}^-$, giving B = $3$-bromo-$4$-methylbenzenediazonium chloride.\nStep 6: Mild reduction with $\\text{H}_3\\text{PO}_2 + \\text{H}_2\\text{O}$ replaces $-\\text{N}_2^+\\text{Cl}^-$ with $-\\text{H}$ (reductive deamination), erasing the nitrogen group completely to leave C = $1$-bromo-$2$-methylbenzene ($2$-bromotoluene).",
+      "stepwise_marking_scheme_breakdown": "0.5 mark for each of the 6 structures/names A, B, and C across parts (a) and (b) (0.5 x 6 = 3 marks).",
+      "final_answer_boxed": "(a) A = Acetanilide, B = $p$-Bromoacetanilide, C = $4$-Bromoaniline; (b) A = $3$-Bromo-$4$-methylaniline, B = $3$-Bromo-$4$-methylbenzenediazonium chloride, C = $2$-Bromotoluene"
+    },
+    "examiner_intent_analysis": {
+      "concept_tested": "Protected para-bromination and reductive deamination ring-position engineering (NCERT Solved Ex 9.5)",
+      "why_this_question_is_asked": "Topper-level 3M roadmap testing whether you can track substituents on a trisubstituted ring through reduction, diazotisation, and complete removal of $-\\text{N}_2^+\\text{Cl}^-$.",
+      "common_student_mistake": "Replacing $-\\text{Br}$ during $\\text{Fe}/\\text{HCl}$ reduction, or replacing $-\\text{N}_2^+\\text{Cl}^-$ with $-\\text{OH}$ instead of $-\\text{H}$ when seeing $\\text{H}_3\\text{PO}_2 + \\text{H}_2\\text{O}$.",
+      "trap_zone": "In $\\text{H}_3\\text{PO}_2 + \\text{H}_2\\text{O}$, water is just a co-reactant for the reduction; the diazonium group is replaced by $-\\text{H}$, not $-\\text{OH}$."
+    },
+    "quiz_mode": {
+      "visible_after_attempt": true
+    }
+  },
+  {
+    "question_id": "AMI-P-3M-26",
+    "year": "CBSE pattern",
+    "question_type": "3M",
+    "marks": 3,
+    "tier": "L2",
+    "priority": "high",
+    "question_text": "Account for the following observations:\n(a) Although the $-\\text{NH}_2$ group is ortho- and para-directing, direct nitration of aniline yields a substantial amount ($47\\%$) of $m$-nitroaniline.\n(b) Methylamine in water reacts with ferric chloride ($\\text{FeCl}_3$) to precipitate hydrated ferric oxide.\n(c) Pyridine is used in the acylation of amines, and amines are less acidic than alcohols of comparable molecular mass.",
+    "if_graph_or_diagram_required": {
+      "required": false,
+      "diagram_description_for_rendering": ""
+    },
+    "board_style_answer": {
+      "structured_answer": "Step 1: For (a), direct nitration uses a strongly acidic mixture (conc. $\\text{HNO}_3 + \\text{conc. H}_2\\text{SO}_4$). In this strong acid, basic aniline gets protonated to form the anilinium ion ($\\text{C}_6\\text{H}_5\\text{NH}_3^+$). Because $-\\text{NH}_3^+$ pulls electrons away and is strongly meta-directing, direct nitration produces $47\\%$ $m$-nitroaniline alongside $51\\%$ para and $2\\%$ ortho.\nStep 2: For (b), methylamine is more basic than water and accepts a proton from water to release hydroxide ions:\n$\\text{CH}_3\\text{NH}_2 + \\text{H}_2\\text{O} \\rightleftharpoons \\text{CH}_3\\text{NH}_3^+ + \\text{OH}^-$\nThese $\\text{OH}^-$ ions react with $\\text{Fe}^{3+}$ from $\\text{FeCl}_3$ to form a reddish-brown precipitate of hydrated ferric oxide:\n$2\\text{FeCl}_3 + 6\\text{OH}^- \\rightarrow \\text{Fe}_2\\text{O}_3 \\cdot 3\\text{H}_2\\text{O}\\downarrow + 6\\text{Cl}^-$\nStep 3: For (c), acylation releases $\\text{HCl}$, which would otherwise protonate the unreacted amine into an inactive salt. Pyridine (a stronger base) removes $\\text{HCl}$ and shifts the equilibrium to the right.\nStep 4: Amines are less acidic than alcohols because nitrogen (electronegativity $3.0$) is less electronegative than oxygen ($3.5$). Therefore, the $\\text{N}-\\text{H}$ bond releases $\\text{H}^+$ less easily than an $\\text{O}-\\text{H}$ bond, and the resulting $\\text{RNH}^-$ ion is less stable than an alkoxide ion ($\\text{RO}^-$).",
+      "stepwise_marking_scheme_breakdown": "1 mark for anilinium ion meta-directing reason in (a); 1 mark for $\\text{OH}^-$ generation and hydrated ferric oxide precipitation equations in (b); 0.5 mark for pyridine removing $\\text{HCl}$ + 0.5 mark for electronegativity of N vs O in (c).",
+      "final_answer_boxed": "(a) Protonation to meta-directing $\\text{C}_6\\text{H}_5\\text{NH}_3^+$; (b) $\\text{CH}_3\\text{NH}_2$ generates $\\text{OH}^-$ in water, precipitating $\\text{Fe}_2\\text{O}_3 \\cdot x\\text{H}_2\\text{O}$; (c) Pyridine removes $\\text{HCl}$ to drive equilibrium right; N ($3.0$) is less electronegative than O ($3.5$)"
+    },
+    "examiner_intent_analysis": {
+      "concept_tested": "Core NCERT Give-Reason bank (Ex 9.3 and Ex 9.14)",
+      "why_this_question_is_asked": "Packs four high-frequency NCERT reasoning questions into one 3M test of conceptual clarity.",
+      "common_student_mistake": "Saying methylamine directly replaces $\\text{Cl}^-$ in $\\text{FeCl}_3$ without mentioning $\\text{OH}^-$ ions from water, or calling pyridine a catalyst instead of an $\\text{HCl}$-scavenging base.",
+      "trap_zone": "Always write the $\\text{CH}_3\\text{NH}_2 + \\text{H}_2\\text{O} \\rightleftharpoons \\text{CH}_3\\text{NH}_3^+ + \\text{OH}^-$ equilibrium in part (b) to secure the full 1 mark."
+    },
+    "quiz_mode": {
+      "visible_after_attempt": true
+    }
+  },
+  {
+    "question_id": "AMI-P-3M-27",
+    "year": "2024",
+    "question_type": "3M",
+    "marks": 3,
+    "tier": "L2",
+    "priority": "high",
+    "question_text": "A compound 'X' with molecular formula $\\text{C}_3\\text{H}_9\\text{N}$ reacts with benzenesulphonyl chloride ($\\text{C}_6\\text{H}_5\\text{SO}_2\\text{Cl}$) to give a solid that is insoluble in alkali. Identify 'X', give the IUPAC name of the solid product, write the balanced chemical equation involved, and explain why the product is insoluble in alkali.",
+    "if_graph_or_diagram_required": {
+      "required": false,
+      "diagram_description_for_rendering": ""
+    },
+    "board_style_answer": {
+      "structured_answer": "Step 1: Benzenesulphonyl chloride ($\\text{C}_6\\text{H}_5\\text{SO}_2\\text{Cl}$) is Hinsberg's reagent. A compound that reacts with it to form an alkali-insoluble solid must be a secondary ($2^\\circ$) amine.\nStep 2: Among the isomers of $\\text{C}_3\\text{H}_9\\text{N}$, the only secondary amine is $N$-methylethanamine ($\\text{CH}_3\\text{NHCH}_2\\text{CH}_3$). Hence, X is $N$-methylethanamine.\nStep 3: Write the balanced chemical equation with Hinsberg's reagent:\n$\\text{C}_6\\text{H}_5\\text{SO}_2\\text{Cl} + \\text{CH}_3\\text{NHCH}_2\\text{CH}_3 \\rightarrow \\text{C}_6\\text{H}_5\\text{SO}_2\\text{N}(\\text{CH}_3)(\\text{CH}_2\\text{CH}_3) + \\text{HCl}$\nStep 4: Name the solid product in alphabetical order of $N$-substituents: $N$-ethyl-$N$-methylbenzenesulphonamide.\nStep 5: Explain insolubility: Because the nitrogen atom in $N$-ethyl-$N$-methylbenzenesulphonamide has no hydrogen atom attached to it, the compound is not acidic and cannot dissolve in aqueous alkali ($\\text{KOH}$ or $\\text{NaOH}$).",
+      "stepwise_marking_scheme_breakdown": "0.5 mark for identifying X as N-methylethanamine; 0.5 mark for IUPAC name of the product; 1 mark for balanced chemical equation; 1 mark for the 'no acidic H attached to nitrogen' reason.",
+      "final_answer_boxed": "X = $\\text{CH}_3\\text{NHCH}_2\\text{CH}_3$ ($N$-methylethanamine); Product = $N$-ethyl-$N$-methylbenzenesulphonamide; Insoluble because no acidic $\\text{H}$ is attached to $\\text{N}$"
+    },
+    "examiner_intent_analysis": {
+      "concept_tested": "Hinsberg detective problem for $\\text{C}_3\\text{H}_9\\text{N}$ isomers",
+      "why_this_question_is_asked": "One of the cleanest 3M applied puzzles in Amines—tests isomer drawing, Hinsberg solubility rules, and sulphonamide IUPAC naming all at once.",
+      "common_student_mistake": "Identifying X as trimethylamine ($3^\\circ$) or propan-$1$-amine ($1^\\circ$), or writing $N$-methyl-$N$-ethylbenzenesulphonamide (wrong alphabetical order).",
+      "trap_zone": "A $3^\\circ$ amine does NOT react with Hinsberg's reagent at all; reacting to give an insoluble solid specifically locks in the $2^\\circ$ amine."
+    },
+    "quiz_mode": {
+      "visible_after_attempt": true
+    }
+  },
+  {
+    "question_id": "AMI-P-CB-28",
+    "year": "2026",
+    "question_type": "Case-Based",
+    "marks": 4,
+    "tier": "L2",
+    "priority": "high",
+    "question_text": "Read the passage carefully and answer the questions that follow:\nLike $\\text{NH}_3$, the nitrogen atom in amines is trivalent and carries an unshared pair of electrons, making it $sp^3$ hybridised with a pyramidal geometry. Lower aliphatic amines dissolve in water by forming hydrogen bonds with water molecules, though solubility falls as the hydrophobic hydrocarbon part grows larger. Boiling points of isomeric amines follow the order $1^\\circ > 2^\\circ > 3^\\circ$ because primary amines have two $\\text{N}-\\text{H}$ hydrogens for intermolecular hydrogen bonding, secondary amines have one, and tertiary amines have none. Amines are prepared industrially and in the lab from nitro compounds, nitriles, and amides.\n\n(a) Complete the following chemical equations:\n(i) $\\text{CH}_3\\text{CONH}_2 \\xrightarrow{\\text{(i) LiAlH}_4,\\, \\text{(ii) H}_2\\text{O}}$\n(ii) The aromatic nitro compound shown below treated with $\\text{Fe} + \\text{HCl}$. (2M)\n(b) Why do primary amines have higher boiling points than isomeric tertiary amines? (1M)\n(c) Out of butan-$1$-amine and butan-$1$-ol, which is more soluble in water and why? (1M)\nOR\n(c) Classify the following amines as primary, secondary, or tertiary: (i) $\\text{C}_6\\text{H}_5\\text{N}(\\text{CH}_3)_2$, (ii) $\\text{C}_6\\text{H}_5\\text{NH}_2$. (1M)",
+    "if_graph_or_diagram_required": {
+      "required": true,
+      "diagram_description_for_rendering": "Reaction prompt showing p-nitrotoluene treated with Fe + HCl to give ? (hide name)"
+    },
+    "visual": {
+      "kind": "structure",
+      "from_smiles": [
+        "Cc1ccc([N+](=O)[O-])cc1"
+      ],
+      "reagents": "Fe + HCl",
+      "conditions": "Reduction",
+      "hide_name": true
+    },
+    "board_style_answer": {
+      "structured_answer": "Step 1: For (a)(i), $\\text{LiAlH}_4$ reduces the carbonyl group of ethanamide to $-\\text{CH}_2-$ while keeping both carbons:\n$\\text{CH}_3\\text{CONH}_2 \\xrightarrow{\\text{(i) LiAlH}_4,\\, \\text{(ii) H}_2\\text{O}} \\text{CH}_3\\text{CH}_2\\text{NH}_2$ (ethanamine).\nStep 2: For (a)(ii), the drawn compound is $4$-nitrotoluene ($p$-nitrotoluene). Reduction with $\\text{Fe} + \\text{HCl}$ converts $-\\text{NO}_2$ to $-\\text{NH}_2$:\n$p\\text{-CH}_3\\text{C}_6\\text{H}_4\\text{NO}_2 + 6[\\text{H}] \\xrightarrow{\\text{Fe} + \\text{HCl}} p\\text{-CH}_3\\text{C}_6\\text{H}_4\\text{NH}_2 + 2\\text{H}_2\\text{O}$ ($4$-methylbenzenamine / $p$-toluidine).\nStep 3: For (b), primary amines ($\\text{R}-\\text{NH}_2$) have two hydrogen atoms bonded to nitrogen, allowing extensive intermolecular hydrogen bonding between molecules. Tertiary amines ($\\text{R}_3\\text{N}$) have no hydrogen attached to nitrogen, so they cannot form intermolecular hydrogen bonds and boil at much lower temperatures.\nStep 4: For (c), butan-$1$-ol is more soluble in water than butan-$1$-amine because oxygen (electronegativity $3.5$) is more electronegative than nitrogen ($3.0$), making the $\\text{O}-\\text{H}$ bond more polar and able to form stronger hydrogen bonds with water.\nStep 5: For OR (c), (i) $\\text{C}_6\\text{H}_5\\text{N}(\\text{CH}_3)_2$ has three carbon groups bonded to nitrogen, so it is a tertiary ($3^\\circ$) amine; (ii) $\\text{C}_6\\text{H}_5\\text{NH}_2$ has one carbon group and two hydrogens on nitrogen, so it is a primary ($1^\\circ$) amine.",
+      "stepwise_marking_scheme_breakdown": "1 mark each for (a)(i) and (a)(ii); 1 mark for H-bonding explanation in (b); 1 mark for butan-1-ol with O vs N electronegativity reason in (c) [or 0.5 + 0.5 mark for OR (c)].",
+      "final_answer_boxed": "(a)(i) $\\text{CH}_3\\text{CH}_2\\text{NH}_2$; (a)(ii) $p\\text{-CH}_3\\text{C}_6\\text{H}_4\\text{NH}_2$; (b) Extensive intermolecular H-bonding in $1^\\circ$ vs none in $3^\\circ$; (c) Butan-$1$-ol (stronger H-bonds with water) [OR: (i) $3^\\circ$, (ii) $1^\\circ$]"
+    },
+    "examiner_intent_analysis": {
+      "concept_tested": "Amine reduction routes, intermolecular H-bonding, alcohol vs amine water solubility, and amine classification",
+      "why_this_question_is_asked": "Exact 2026 Section D case-study format integrating physical properties from the passage with direct NCERT preparation reactions.",
+      "common_student_mistake": "Writing methanamine for (a)(i) (confusing $\\text{LiAlH}_4$ with Hoffmann degradation) or saying butan-$1$-amine is more soluble because it has two hydrogens on nitrogen.",
+      "trap_zone": "Higher electronegativity of oxygen ($3.5$) over nitrogen ($3.0$) makes alcohols both higher boiling and more water-soluble than comparable amines."
+    },
+    "quiz_mode": {
+      "visible_after_attempt": true
+    }
+  },
+  {
+    "question_id": "AMI-P-CB-29",
+    "year": "2026",
+    "question_type": "Case-Based",
+    "marks": 4,
+    "tier": "L3",
+    "priority": "high",
+    "question_text": "Read the passage carefully and answer the questions that follow:\nAmines react with mineral acids to form ammonium salts because of the lone pair on nitrogen. Aliphatic amines are stronger bases than ammonia, whereas aromatic amines are weaker bases than ammonia. Primary and secondary amines undergo nucleophilic acylation with acid chlorides and anhydrides. During electrophilic substitution of aromatic amines, excessive ring activation causes polysubstitution at ortho and para positions. Hinsberg's reagent distinguishes $1^\\circ$, $2^\\circ$, and $3^\\circ$ amines, while aryldiazonium salts serve as versatile intermediates for introducing halides, cyanides, phenols, and arenes.\n\n(a) (i) Why is $\\text{CH}_3\\text{NH}_2$ a stronger base than $(\\text{CH}_3)_3\\text{N}$ in aqueous solution? (1M)\n(ii) Write the structural formulae of A and B in: $\\text{CH}_3\\text{CONH}_2 \\xrightarrow{\\text{NaOBr}} \\text{A} \\xrightarrow{\\text{C}_6\\text{H}_5\\text{COCl},\\, \\text{Base}} \\text{B}$ (1M)\n(b) A compound 'X' with molecular formula $\\text{C}_3\\text{H}_9\\text{N}$ reacts with Hinsberg's reagent to give a product insoluble in alkali. Identify 'X'. (1M)\nOR\n(b) How can you convert aniline into benzonitrile? (1M)\n(c) Why is the $-\\text{NH}_2$ group of aniline acetylated before carrying out nitration? (1M)",
+    "if_graph_or_diagram_required": {
+      "required": false,
+      "diagram_description_for_rendering": ""
+    },
+    "board_style_answer": {
+      "structured_answer": "Step 1: For (a)(i), in water, the basic strength depends on how well water stabilises the protonated amine ion by hydrogen bonding (solvation) alongside the $+I$ effect. The conjugate acid $\\text{CH}_3\\text{NH}_3^+$ has three $\\text{N}-\\text{H}$ hydrogens and forms three strong hydrogen bonds with water, whereas $(\\text{CH}_3)_3\\text{NH}^+$ has only one $\\text{N}-\\text{H}$ hydrogen and more steric crowding. For small methyl groups, this greater solvation stability outweighs the $+I$ push of three methyl groups, making $\\text{CH}_3\\text{NH}_2$ ($pK_b = 3.38$) stronger than $(\\text{CH}_3)_3\\text{N}$ ($pK_b = 4.22$).\nStep 2: For (a)(ii), $\\text{NaOBr}$ (from $\\text{Br}_2 + \\text{NaOH}$) causes Hoffmann bromamide degradation, dropping one carbon to give A = $\\text{CH}_3\\text{NH}_2$ (methanamine). Benzoylation with $\\text{C}_6\\text{H}_5\\text{COCl}$ in base replaces one $\\text{N}-\\text{H}$ hydrogen with a benzoyl group, giving B = $\\text{C}_6\\text{H}_5\\text{CONHCH}_3$ ($N$-methylbenzamide).\nStep 3: For (b), reacting with Hinsberg's reagent to give an alkali-insoluble solid identifies a $2^\\circ$ amine. For $\\text{C}_3\\text{H}_9\\text{N}$, X = $\\text{CH}_3\\text{NHCH}_2\\text{CH}_3$ ($N$-methylethanamine).\nStep 4: For OR (b), first diazotise aniline at $273\\text{-}278\\text{ K}$ and then apply Sandmeyer cyanation:\n$\\text{C}_6\\text{H}_5\\text{NH}_2 + \\text{NaNO}_2 + 2\\text{HCl} \\xrightarrow{273\\text{-}278\\text{ K}} \\text{C}_6\\text{H}_5\\text{N}_2^+\\text{Cl}^- + \\text{NaCl} + 2\\text{H}_2\\text{O}$\n$\\text{C}_6\\text{H}_5\\text{N}_2^+\\text{Cl}^- + \\text{KCN} \\xrightarrow{\\text{CuCN}} \\text{C}_6\\text{H}_5\\text{CN} + \\text{N}_2 + \\text{KCl}$\nStep 5: For (c), direct nitration oxidises aniline to tarry products and protonates it into the meta-directing anilinium ion ($\\text{C}_6\\text{H}_5\\text{NH}_3^+$), giving $47\\%$ meta-nitroaniline. Acetylation converts $-\\text{NH}_2$ into the less activating $-\\text{NHCOCH}_3$ group (acetanilide), which prevents protonation/oxidation and gives $p$-nitroaniline cleanly after hydrolysis.",
+      "stepwise_marking_scheme_breakdown": "1 mark for solvation vs +I explanation in (a)(i); 0.5 mark each for A and B in (a)(ii); 1 mark for identifying X [or 0.5 + 0.5 mark for diazotisation + Sandmeyer in OR (b)]; 1 mark for acetylation reason in (c).",
+      "final_answer_boxed": "(a)(i) Better H-bond solvation of $\\text{CH}_3\\text{NH}_3^+$ outweighs $+I$; (a)(ii) A = $\\text{CH}_3\\text{NH}_2$, B = $\\text{C}_6\\text{H}_5\\text{CONHCH}_3$; (b) $\\text{CH}_3\\text{NHCH}_2\\text{CH}_3$ [OR: diazotise at $273\\text{-}278\\text{ K}$, then $\\text{CuCN}/\\text{KCN}$]; (c) Prevents oxidation and meta-directing $-\\text{NH}_3^+$ formation"
+    },
+    "examiner_intent_analysis": {
+      "concept_tested": "Aqueous methyl basicity solvation (2° > 1° > 3°), $\\text{NaOBr}$ shorthand for Hoffmann, benzoylation, Hinsberg/Sandmeyer, and nitration protection",
+      "why_this_question_is_asked": "High-density 2026 Section D case study testing five distinct chapter mechanisms/traps including the $\\text{NaOBr}$ reagent shorthand.",
+      "common_student_mistake": "Not recognising $\\text{NaOBr}$ as the Hoffmann bromamide reagent ($\\text{Br}_2 + \\text{NaOH}$), or writing $\\text{C}_6\\text{H}_5\\text{COOCH}_3$ instead of $N$-methylbenzamide.",
+      "trap_zone": "Always treat $\\text{NaOBr}$ and $\\text{KOBr}$ as identical to $\\text{Br}_2 + \\text{NaOH}/\\text{KOH}$ for Hoffmann bromamide degradation."
+    },
+    "quiz_mode": {
+      "visible_after_attempt": true
+    }
+  },
+  {
+    "question_id": "AMI-P-5M-30",
+    "year": "2025",
+    "question_type": "5M",
+    "marks": 5,
+    "tier": "L2",
+    "priority": "high",
+    "question_text": "(a) In a chemistry practical class, an amine 'X' with molecular formula $\\text{C}_2\\text{H}_7\\text{N}$ reacts with $\\text{C}_6\\text{H}_5\\text{SO}_2\\text{Cl}$ to give a compound that dissolves in aqueous $\\text{NaOH}$ solution. Identify compound 'X' and write its IUPAC name. (1M)\n(b) Arrange the following in increasing order of their $pK_b$ values in aqueous phase: $\\text{C}_6\\text{H}_5\\text{NH}_2$, $(\\text{CH}_3)_2\\text{NH}$, $\\text{NH}_3$, $\\text{CH}_3\\text{NH}_2$, $(\\text{CH}_3)_3\\text{N}$. (1M)\n(c) Aniline on direct nitration gives a considerable amount of meta-nitroaniline along with ortho and para products. Why? (1M)\n(d) How will you convert aniline ($\\text{C}_6\\text{H}_5\\text{NH}_2$) into: (i) $p$-bromoaniline, (ii) phenol? Write balanced chemical equations. (2M)",
+    "if_graph_or_diagram_required": {
+      "required": false,
+      "diagram_description_for_rendering": ""
+    },
+    "board_style_answer": {
+      "structured_answer": "Step 1: For (a), forming a sulphonamide with Hinsberg's reagent ($\\text{C}_6\\text{H}_5\\text{SO}_2\\text{Cl}$) that dissolves in aqueous $\\text{NaOH}$ proves that 'X' is a primary ($1^\\circ$) amine (its sulphonamide still holds an acidic $\\text{N}-\\text{H}$ hydrogen). The only $1^\\circ$ isomer of $\\text{C}_2\\text{H}_7\\text{N}$ is $\\text{CH}_3\\text{CH}_2\\text{NH}_2$, whose IUPAC name is ethanamine.\nStep 2: For (b), first recall the aqueous basic strength order for methyl amines (2° > 1° > 3°): $(\\text{CH}_3)_2\\text{NH} > \\text{CH}_3\\text{NH}_2 > (\\text{CH}_3)_3\\text{N} > \\text{NH}_3 > \\text{C}_6\\text{H}_5\\text{NH}_2$. Since stronger bases have smaller $pK_b$ values, the increasing order of $pK_b$ is:\n$(\\text{CH}_3)_2\\text{NH} < \\text{CH}_3\\text{NH}_2 < (\\text{CH}_3)_3\\text{N} < \\text{NH}_3 < \\text{C}_6\\text{H}_5\\text{NH}_2$\n(NCERT $pK_b$ values: $3.27 < 3.38 < 4.22 < 4.75 < 9.38$.)\nStep 3: For (c), in the strongly acidic nitrating mixture (conc. $\\text{HNO}_3 + \\text{conc. H}_2\\text{SO}_4$), aniline gets protonated to form the anilinium ion ($\\text{C}_6\\text{H}_5\\text{NH}_3^+$), which is strongly meta-directing and yields $47\\%$ $m$-nitroaniline.\nStep 4: For (d)(i), convert aniline to $p$-bromoaniline by protecting $-\\text{NH}_2$ via acetylation, monobrominating, and hydrolysing:\n$\\text{C}_6\\text{H}_5\\text{NH}_2 + (\\text{CH}_3\\text{CO})_2\\text{O} \\xrightarrow{\\text{Pyridine}} \\text{C}_6\\text{H}_5\\text{NHCOCH}_3 + \\text{CH}_3\\text{COOH}$\n$\\text{C}_6\\text{H}_5\\text{NHCOCH}_3 + \\text{Br}_2 \\xrightarrow{\\text{CH}_3\\text{COOH}} p\\text{-Br}-\\text{C}_6\\text{H}_4-\\text{NHCOCH}_3 + \\text{HBr}$\n$p\\text{-Br}-\\text{C}_6\\text{H}_4-\\text{NHCOCH}_3 + \\text{H}_2\\text{O} \\xrightarrow{\\text{H}^+ \\text{ or OH}^-} p\\text{-Br}-\\text{C}_6\\text{H}_4-\\text{NH}_2 + \\text{CH}_3\\text{COOH}$\nStep 5: For (d)(ii), convert aniline to phenol via cold diazotisation followed by warming with water ($283\\text{ K}$):\n$\\text{C}_6\\text{H}_5\\text{NH}_2 + \\text{NaNO}_2 + 2\\text{HCl} \\xrightarrow{273\\text{-}278\\text{ K}} \\text{C}_6\\text{H}_5\\text{N}_2^+\\text{Cl}^- + \\text{NaCl} + 2\\text{H}_2\\text{O}$\n$\\text{C}_6\\text{H}_5\\text{N}_2^+\\text{Cl}^- + \\text{H}_2\\text{O} \\xrightarrow{\\text{warm, } 283\\text{ K}} \\text{C}_6\\text{H}_5\\text{OH} + \\text{N}_2 + \\text{HCl}$",
+      "stepwise_marking_scheme_breakdown": "1 mark for identifying ethanamine in (a); 1 mark for exact increasing $pK_b$ order in (b); 1 mark for anilinium ion meta-directing reason in (c); 1 mark for protected 3-step bromination in (d)(i); 1 mark for diazotisation + warm water hydrolysis in (d)(ii).",
+      "final_answer_boxed": "(a) $\\text{CH}_3\\text{CH}_2\\text{NH}_2$ (ethanamine); (b) $(\\text{CH}_3)_2\\text{NH} < \\text{CH}_3\\text{NH}_2 < (\\text{CH}_3)_3\\text{N} < \\text{NH}_3 < \\text{C}_6\\text{H}_5\\text{NH}_2$; (c) Protonation to meta-directing $\\text{C}_6\\text{H}_5\\text{NH}_3^+$; (d)(i) Acetylate $\\rightarrow \\text{Br}_2/\\text{CH}_3\\text{COOH} \\rightarrow$ hydrolyse; (d)(ii) Diazotise ($273\\text{-}278\\text{ K}$) $\\rightarrow$ warm $\\text{H}_2\\text{O}$ ($283\\text{ K}$)"
+    },
+    "examiner_intent_analysis": {
+      "concept_tested": "Full-chapter 5M combo: Hinsberg test, aqueous methyl $pK_b$ ranking, direct nitration meta-trap, protected bromination, and phenol via diazonium salt",
+      "why_this_question_is_asked": "Classic Section E blueprint testing five independent high-frequency competencies cleanly worth 1M each.",
+      "common_student_mistake": "Reversing the $pK_b$ inequality sign in (b), using direct $\\text{Br}_2/\\text{H}_2\\text{O}$ in (d)(i), or forgetting $273\\text{-}278\\text{ K}$ in (d)(ii).",
+      "trap_zone": "Strongest base ($(\\text{CH}_3)_2\\text{NH}$) sits on the LEFT for 'increasing $pK_b$', and weakest base (aniline) sits on the RIGHT."
+    },
+    "quiz_mode": {
+      "visible_after_attempt": true
+    }
+  }
+
+,
+
+
+
+
+
+
+
+{
+  "questions_final_batch": [
+    {
+      "question_id": "AMI-P-5M-31",
+      "year": "2024",
+      "question_type": "5M",
+      "marks": 5,
+      "tier": "L3",
+      "priority": "high",
+      "question_text": "Answer the following five questions:\n(a) $N,N$-Diethylbenzenesulphonamide is insoluble in alkali. Give reason. (1M)\n(b) Why does aniline not undergo Friedel-Crafts reaction? (1M)\n(c) Write a simple chemical test to distinguish between methylamine ($\\text{CH}_3\\text{NH}_2$) and aniline ($\\text{C}_6\\text{H}_5\\text{NH}_2$). (1M)\n(d) Complete the following chemical reaction:\n$\\text{C}_6\\text{H}_5\\text{N}_2^+\\text{Cl}^- \\xrightarrow{\\text{(i) HBF}_4,\\; \\text{(ii) NaNO}_2/\\text{Cu},\\, \\Delta}$ (1M)\n(e) Write the structures and names of A and B in the following reaction:\n$\\text{C}_6\\text{H}_5\\text{COOH} \\xrightarrow{\\text{NH}_3,\\, \\Delta} \\text{A} \\xrightarrow{\\text{Br}_2 + \\text{NaOH}} \\text{B}$ (1M)",
+      "if_graph_or_diagram_required": {
+        "required": false,
+        "diagram_description_for_rendering": ""
+      },
+      "board_style_answer": {
+        "structured_answer": "Step 1: For (a), $N,N$-diethylbenzenesulphonamide ($\\text{C}_6\\text{H}_5\\text{SO}_2\\text{N}(\\text{C}_2\\text{H}_5)_2$) has no hydrogen atom attached to the nitrogen atom. Because there is no acidic $\\text{N}-\\text{H}$ proton left to react with $\\text{OH}^-$, it does not form a water-soluble salt and stays insoluble in alkali.\nStep 2: For (b), aniline is a Lewis base and reacts with the Lewis acid catalyst anhydrous $\\text{AlCl}_3$ to form a salt ($\\text{C}_6\\text{H}_5\\text{NH}_2^+\\text{AlCl}_3^-$). This puts a positive charge on nitrogen, turning it into a strongly deactivating group that prevents Friedel-Crafts alkylation or acylation.\nStep 3: For (c), use the azo dye test: treat both compounds with $\\text{NaNO}_2 + \\text{HCl}$ at $273\\text{-}278\\text{ K}$ and then add alkaline phenol. Aniline forms benzenediazonium chloride, which couples with phenol to give a bright orange dye ($p$-hydroxyazobenzene). Methylamine liberates brisk $\\text{N}_2$ gas to form methanol and gives no dye. (Bromine water also works: aniline gives a white precipitate of $2,4,6$-tribromoaniline, whereas methylamine gives no precipitate.)\nStep 4: For (d), treating benzenediazonium chloride with $\\text{HBF}_4$ precipitates water-insoluble benzenediazonium fluoroborate (stable at room temperature), which on heating with aqueous $\\text{NaNO}_2$ in the presence of copper gives nitrobenzene:\n$\\text{C}_6\\text{H}_5\\text{N}_2^+\\text{Cl}^- + \\text{HBF}_4 \\rightarrow \\text{C}_6\\text{H}_5\\text{N}_2^+\\text{BF}_4^- + \\text{HCl}$\n$\\text{C}_6\\text{H}_5\\text{N}_2^+\\text{BF}_4^- + \\text{NaNO}_2 \\xrightarrow{\\text{Cu},\\, \\Delta} \\text{C}_6\\text{H}_5\\text{NO}_2 + \\text{N}_2 + \\text{NaBF}_4$\nStep 5: For (e), heating benzoic acid with ammonia gives benzamide (A), and Hoffmann bromamide degradation of A drops the carbonyl carbon to give aniline (B):\n$\\text{C}_6\\text{H}_5\\text{COOH} + \\text{NH}_3 \\xrightarrow{\\Delta} \\text{C}_6\\text{H}_5\\text{CONH}_2\\text{ (A)} + \\text{H}_2\\text{O}$\n$\\text{C}_6\\text{H}_5\\text{CONH}_2 + \\text{Br}_2 + 4\\text{NaOH} \\rightarrow \\text{C}_6\\text{H}_5\\text{NH}_2\\text{ (B)} + \\text{Na}_2\\text{CO}_3 + 2\\text{NaBr} + 2\\text{H}_2\\text{O}$",
+        "stepwise_marking_scheme_breakdown": "1 mark each for (a), (b), (c), (d), and (e) (0.5 mark for A and 0.5 mark for B in part (e); total 5 marks).",
+        "final_answer_boxed": "(a) No acidic $\\text{N}-\\text{H}$ hydrogen; (b) Salt formation with Lewis acid $\\text{AlCl}_3$ gives $+\\text{ve}$ nitrogen; (c) Azo dye test (aniline gives orange dye, methylamine gives $\\text{N}_2$ gas only); (d) Nitrobenzene ($\\text{C}_6\\text{H}_5\\text{NO}_2$); (e) A = $\\text{C}_6\\text{H}_5\\text{CONH}_2$ (benzamide), B = $\\text{C}_6\\text{H}_5\\text{NH}_2$ (aniline)"
+      },
+      "examiner_intent_analysis": {
+        "concept_tested": "Hinsberg insolubility logic, Friedel-Crafts failure, aliphatic vs aromatic $1^\\circ$ amine test, diazonium-to-nitro synthesis, and acid-to-amine step-down",
+        "why_this_question_is_asked": "Tests five high-scoring Section E pillars in rapid fire, including the less-practised $\\text{HBF}_4 + \\text{NaNO}_2/\\text{Cu}$ nitrobenzene route.",
+        "common_student_mistake": "Writing carbylamine test in (c) (both methylamine and aniline are $1^\\circ$ amines so both pass!), or writing fluorobenzene in (d) by ignoring step (ii) $\\text{NaNO}_2/\\text{Cu}$.",
+        "trap_zone": "Heating $\\text{C}_6\\text{H}_5\\text{N}_2^+\\text{BF}_4^-$ alone gives fluorobenzene ($\\text{C}_6\\text{H}_5\\text{F}$), whereas heating it with $\\text{NaNO}_2/\\text{Cu}$ gives nitrobenzene ($\\text{C}_6\\text{H}_5\\text{NO}_2$)."
+      },
+      "quiz_mode": {
+        "visible_after_attempt": true
+      }
+    },
+    {
+      "question_id": "AMI-P-5M-32",
+      "year": "2024",
+      "question_type": "5M",
+      "marks": 5,
+      "tier": "L3",
+      "priority": "high",
+      "question_text": "(a) An amide 'A' with molecular formula $\\text{C}_7\\text{H}_7\\text{ON}$ undergoes Hoffmann bromamide degradation reaction to give an amine 'B'. Compound 'B' on treatment with nitrous acid ($\\text{NaNO}_2 + \\text{HCl}$) at $273\\text{-}278\\text{ K}$ forms 'C', and on treatment with chloroform and ethanolic $\\text{KOH}$ forms a foul-smelling compound 'D'. Compound 'C' on treatment with ethanol gives 'E'. Identify 'A', 'B', 'C', 'D', and 'E' and write the sequence of balanced chemical equations. (5M)\nOR\n(b) (i) (1) What is Hinsberg's reagent? (1M)\n(2) Arrange the following compounds in increasing order of their basic strength in the gaseous phase: $\\text{C}_2\\text{H}_5\\text{NH}_2$, $(\\text{C}_2\\text{H}_5)_3\\text{N}$, $(\\text{C}_2\\text{H}_5)_2\\text{NH}$. (1M)\n(ii) Give reasons for the following: (3M)\n(1) Methylamine is more basic than aniline.\n(2) Aniline readily reacts with bromine water to give $2,4,6$-tribromoaniline.\n(3) Primary amines have higher boiling points than tertiary amines.",
+      "if_graph_or_diagram_required": {
+        "required": false,
+        "diagram_description_for_rendering": ""
+      },
+      "board_style_answer": {
+        "structured_answer": "Step 1: Follow the chain in (a). The formula $\\text{C}_7\\text{H}_7\\text{ON}$ for an aromatic primary amide uniquely identifies A as benzamide ($\\text{C}_6\\text{H}_5\\text{CONH}_2$). Hoffmann bromamide degradation removes the carbonyl carbon to give B = aniline / benzenamine ($\\text{C}_6\\text{H}_5\\text{NH}_2$):\n$\\text{C}_6\\text{H}_5\\text{CONH}_2 + \\text{Br}_2 + 4\\text{NaOH} \\rightarrow \\text{C}_6\\text{H}_5\\text{NH}_2 + \\text{Na}_2\\text{CO}_3 + 2\\text{NaBr} + 2\\text{H}_2\\text{O}$\nStep 2: Cold diazotisation of B at $273\\text{-}278\\text{ K}$ gives C = benzenediazonium chloride ($\\text{C}_6\\text{H}_5\\text{N}_2^+\\text{Cl}^-$):\n$\\text{C}_6\\text{H}_5\\text{NH}_2 + \\text{NaNO}_2 + 2\\text{HCl} \\xrightarrow{273\\text{-}278\\text{ K}} \\text{C}_6\\text{H}_5\\text{N}_2^+\\text{Cl}^- + \\text{NaCl} + 2\\text{H}_2\\text{O}$\nStep 3: Heating B with $\\text{CHCl}_3$ and ethanolic $\\text{KOH}$ (carbylamine test) gives foul-smelling D = phenyl isocyanide / isocyanobenzene ($\\text{C}_6\\text{H}_5\\text{NC}$):\n$\\text{C}_6\\text{H}_5\\text{NH}_2 + \\text{CHCl}_3 + 3\\text{KOH}\\text{ (alc.)} \\xrightarrow{\\Delta} \\text{C}_6\\text{H}_5\\text{NC} + 3\\text{KCl} + 3\\text{H}_2\\text{O}$\nStep 4: Reducing C with ethanol replaces $-\\text{N}_2^+\\text{Cl}^-$ with $-\\text{H}$ to give E = benzene ($\\text{C}_6\\text{H}_6$):\n$\\text{C}_6\\text{H}_5\\text{N}_2^+\\text{Cl}^- + \\text{CH}_3\\text{CH}_2\\text{OH} \\rightarrow \\text{C}_6\\text{H}_6 + \\text{N}_2 + \\text{CH}_3\\text{CHO} + \\text{HCl}$\nStep 5: Solve OR part (b)(i). (1) Hinsberg's reagent is benzenesulphonyl chloride ($\\text{C}_6\\text{H}_5\\text{SO}_2\\text{Cl}$). (2) In the gaseous phase there is no water solvation, so basic strength depends solely on the $+I$ electron-releasing effect of ethyl groups: $\\text{C}_2\\text{H}_5\\text{NH}_2 < (\\text{C}_2\\text{H}_5)_2\\text{NH} < (\\text{C}_2\\text{H}_5)_3\\text{N}$.\nStep 6: Solve OR part (b)(ii). (1) In methylamine, the $+I$ methyl group increases electron density on nitrogen ($pK_b = 3.38$), whereas in aniline the nitrogen lone pair delocalises into the benzene ring over $5$ resonance structures (versus only $2$ Kekule structures for the anilinium ion), making protonation unfavourable ($pK_b = 9.38$). (2) The $-\\text{NH}_2$ group strongly activates the benzene ring at both ortho and para positions via resonance, causing instant trisubstitution with $\\text{Br}_2/\\text{H}_2\\text{O}$ to form white $2,4,6$-tribromoaniline. (3) Primary amines have two $\\text{N}-\\text{H}$ hydrogens for extensive intermolecular hydrogen bonding, while tertiary amines have zero $\\text{N}-\\text{H}$ hydrogens and cannot form intermolecular hydrogen bonds.",
+        "stepwise_marking_scheme_breakdown": "For (a): 0.5 mark each for identifying A, B, C, D, and E (2.5 marks) + 0.5 mark each for the 4 balanced equations (2.0 marks) + 0.5 mark for exact conditions (273-278 K, alc. KOH, heat). For OR (b): 1 mark for Hinsberg's reagent + 1 mark for gas-phase order + 1 mark each for the three reasons (total 5 marks).",
+        "final_answer_boxed": "(a) A = $\\text{C}_6\\text{H}_5\\text{CONH}_2$, B = $\\text{C}_6\\text{H}_5\\text{NH}_2$, C = $\\text{C}_6\\text{H}_5\\text{N}_2^+\\text{Cl}^-$, D = $\\text{C}_6\\text{H}_5\\text{NC}$, E = $\\text{C}_6\\text{H}_6$ | OR (b)(i) $\\text{C}_6\\text{H}_5\\text{SO}_2\\text{Cl}$; $\\text{C}_2\\text{H}_5\\text{NH}_2 < (\\text{C}_2\\text{H}_5)_2\\text{NH} < (\\text{C}_2\\text{H}_5)_3\\text{N}$; (ii) Resonance vs $+I$; strong $o/p$ activation; $2$ vs $0$ $\\text{N}-\\text{H}$ H-bonds"
+      },
+      "examiner_intent_analysis": {
+        "concept_tested": "5-node branched A-to-E organic detective chain (NCERT Ex 9.10) paired with gas-phase basicity order and core give-reasons",
+        "why_this_question_is_asked": "Signature Section E topper test checking whether you can trace branching reactions (diazotisation + ethanol reduction vs carbylamine) from one molecular formula, or cleanly switch from aqueous `231` to gas-phase `321`.",
+        "common_student_mistake": "Writing phenyl cyanide ($\\text{C}_6\\text{H}_5\\text{CN}$) for D, writing phenol/ethoxybenzene for E, or writing the order in water (2° > 3° > 1°) instead of the gas-phase order (3° > 2° > 1°) in OR (b)(i)(2).",
+        "trap_zone": "Read 'gaseous phase' twice in OR (b)(i)(2): without water solvation, basicity strictly follows $1^\\circ < 2^\\circ < 3^\\circ$ for both methyl and ethyl amines."
+      },
+      "quiz_mode": {
+        "visible_after_attempt": true
+      }
+    }
+  ],
+  "chapter_pattern_analysis": {
+    "most_repeated_concepts": [
+      "Aqueous vs gas-phase basic strength and $pK_b$ rankings (ethyl 2° > 3° > 1°, methyl 2° > 1° > 3°, benzylamine vs substituted anilines)",
+      "Hinsberg's reagent ($\\text{C}_6\\text{H}_5\\text{SO}_2\\text{Cl}$) distinction of $1^\\circ$, $2^\\circ$, and $3^\\circ$ amines",
+      "Hoffmann bromamide degradation vs $\\text{LiAlH}_4$ amide/nitrile reduction",
+      "Electrophilic substitution of aniline (direct 51:47:2 nitration, acetylation protection for $p$-bromo/$p$-nitroaniline, Friedel-Crafts failure)",
+      "Diazotisation ($273\\text{-}278\\text{ K}$), Sandmeyer vs Gatterman conversions, mild reduction to benzene, and azo coupling dyes",
+      "Gabriel phthalimide synthesis (aliphatic $1^\\circ$ only) and Carbylamine test ($1^\\circ$ amines only)"
+    ],
+    "high_probability_2026_focus": [
+      "Exact 51% para : 47% meta : 2% ortho direct nitration split and anilinium ion explanation",
+      "Protected para-bromination/nitration and reductive deamination ($\\text{H}_3\\text{PO}_2 + \\text{H}_2\\text{O}$) roadmaps",
+      "Aqueous $pK_b$ flip traps (lowest $pK_b$ = strongest base; benzylamine vs $p$-toluidine vs $p$-nitroaniline)",
+      "Hinsberg $\\text{C}_3\\text{H}_9\\text{N}$ detective puzzles and 5-node A-to-E branching chains",
+      "Benzenediazonium chloride conversions ($\\text{CuCN}$, $\\text{C}_2\\text{H}_5\\text{OH}$, $\\text{HBF}_4/\\text{NaNO}_2/\\text{Cu}$, azo coupling)"
+    ],
+    "numerical_weightage_trend": "None (pure conceptual, structural, and reaction-mechanism/roadmap organic chapter; 0 numericals across 2022-2026)",
+    "case_based_trend": "One 4M Case-Based question in almost every exam cycle (2023, 2025, 2026; 5M case-based in 2022), typically blending physical properties/basicity with Hinsberg, acetylation, and diazonium reactions",
+    "assertion_reason_trend": "Two to four 1M Assertion-Reason questions across board sets every year (focused on Gabriel synthesis, acetylation reactivity control, diazonium resonance stability, boiling point H-bonding, and Friedel-Crafts failure)"
+  }
+}
+
+
+
+
+]

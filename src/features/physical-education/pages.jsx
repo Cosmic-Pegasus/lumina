@@ -2,13 +2,13 @@
 import React from 'react';
 import { chunk } from '../chemistry/chemPath';
 import { Help } from '../guided/Answers';
-import { Say, Tally, only } from '../guided/pieces';
+import { Points, Say, Tally, only } from '../guided/pieces';
 import { T, shuffled } from '../maths/MathBits';
 import { Budget, Copied, Covers, Exact, FormulaBox, Grid, Hook, Idea, PaperSheet, PosePic, Slips, Strip, Visual, askCard, copyLines, sceneCards } from './Pieces';
 import { SortGame } from './PeBits';
 import { marksIn, plain } from './peText';
 import { ASK, SORTS, ask, own, poseQuiz, quiz, sides } from './questions';
-import { bans } from './visuals/yoga/Health';
+import { Emblem, EmblemBoth, EmblemRow } from './visuals/Emblems';
 import { PranayamaFacts } from './visuals/yoga/Breathing';
 import { Twins } from './visuals/yoga/Pose';
 import { POSES, posesIn } from './visuals/yoga/poses';
@@ -52,12 +52,17 @@ const BUILD = {
     const all = formulas.map((f) => ({ key: f.id, label: f.name, node: <FormulaBox f={f} /> }));
     const joined = !cards.length && formulas.length > 1; // formulas with nothing else to say go beside their picture
     const beside = [...rule, ...(joined ? all : []), ...one, ...(cards.length > 1 ? [] : tie)];
-    const scenes = p.scene ? sceneCards(p.scene, { n: p.pose || p.poses, visual: data.visuals[p.visual] || (p.visual ? null : undefined), data: { ...data, avoid: bans(data.visuals.VIS20) }, title: plain(title), after: beside }) : [];
+    const scenes = p.scene ? sceneCards(p.scene, { n: p.pose || p.poses, visual: data.visuals[p.visual] || (p.visual ? null : undefined), data, title: plain(title), after: beside }) : [];
     const taken = scenes.length === 1; // a picture with its own words takes them along
     if (taken && formulas.length === 1) scenes[0].keep = [...(scenes[0].keep || []), formulas[0].id];
     if (taken && joined) scenes[0].keep = formulas.map((f) => f.id);
     if (taken && cards.length === 1) scenes[0].keep = [...(scenes[0].keep || []), cards[0].id];
     if (p.poses || p.pose) scenes.forEach((c) => { c.keep = [...(c.keep || []), c.key]; });
+
+    const pics = (p.pics || []).map((id) => data.pics[id]).filter(Boolean).map((pic) => ({
+      key: pic.id, name: pic.title, figFirst: true, fig: () => <EmblemBoth id={pic.draw} />,
+      parts: [{ key: 'look', label: 'What to look for', node: <Points items={pic.labels} /> }],
+    }));
 
     const words = only(
       !taken && formulas.length === 1 && { key: 'f', name: formulas[0].name, keep: [formulas[0].id], parts: rule.map((x) => ({ ...x, label: '' })) },
@@ -69,7 +74,7 @@ const BUILD = {
     const turn = yourTurn(p, data, title);
     // the hook comes after the duties are sorted, or it would give them away
     const hook = alone && remember.length ? [{ key: 'hook', name: 'A hook to remember it by', keep: [p.hack], parts: remember }] : [];
-    return { noun: 'Page', cards: p.ask === 'duties' ? [...scenes, ...words, ...turn, ...hook] : [...scenes, ...words, ...hook, ...turn] };
+    return { noun: 'Page', cards: p.ask === 'duties' ? [...scenes, ...words, ...turn, ...hook] : [...scenes, ...pics, ...words, ...hook, ...turn] };
   },
 
   words({ words }, { data }) {
@@ -105,7 +110,7 @@ const BUILD = {
     const asked = p.ask && bare(p.ask) !== bare(title);
     const [scene, n] = p.picture || [];
     const visual = scene === 'committees' ? data.visuals[p.visual] || Object.values(data.visuals).find((v) => v.spec?.footer_takeaway && v.spec.rows?.some((r) => /Technical/.test(r.label))) : undefined;
-    const drawn = scene && !['sixlines', 'picks'].includes(scene) ? sceneCards(scene, { n: scene === 'sketch' ? 'bhujangasana' : n, visual, title: { bracket: 'The drawing that goes with it', cyclic: 'The drawing that goes with it', tabular: 'The drawing that goes with it' }[scene], after: [{ key: 'draw', label: 'Draw it on paper first', node: <Say>Leave half a page for it. Use a pencil and a scale, and label it.</Say> }] }) : [];
+    const drawn = scene && !['sixlines', 'picks'].includes(scene) ? sceneCards(scene, { n: scene === 'sketch' ? n || 'bhujangasana' : n, visual, title: { bracket: 'The drawing that goes with it', cyclic: 'The drawing that goes with it', tabular: 'The drawing that goes with it' }[scene], after: [{ key: 'draw', label: 'Draw it on paper first', node: <Say>Leave half a page for it. Use a pencil and a scale, and label it.</Say> }] }) : [];
     if (['bracket', 'cyclic', 'tabular'].includes(scene)) drawn.forEach((c) => { c.parts = c.parts.slice(-1); });
     if (['event', 'committees', 'pose', 'poses', 'ties'].includes(scene)) drawn.forEach((c) => { c.parts = c.parts.filter((x) => x.key !== 'draw'); c.name = c.name || 'See it once more'; });
     return {
@@ -133,13 +138,15 @@ const BUILD = {
 
   case(c, { data, title }) {
     const twins = c.picture?.[0] === 'twins';
-    const story = <p className="pe-story"><T>{c.scenario}</T></p>;
+    const logos = (c.visual_refs || []).map((id) => data.pics[id]?.draw).filter(Boolean);
+    const row = logos.length > 1 && <EmblemRow ids={logos} />;
+    const story = <>{row}<p className="pe-story"><T>{c.scenario}</T></p></>;
     const drawn = c.picture && !twins ? sceneCards(c.picture[0], { n: c.picture[1], title: 'The fixture in the case', fixed: true }) : [];
     drawn.forEach((d) => { d.parts = [{ key: 'draw', label: 'Did yours look like this?', node: <Say>Draw it first. Then compare the byes and the first round.</Say> }]; });
     return {
       noun: 'Part',
       cards: [
-        { key: 'case', name: title, noInside: true, figFirst: true, fig: twins ? () => <Twins ids={c.picture[1]} names={false} /> : undefined, parts: [{ key: 'read', label: '', node: <><div className="gd-read is-large"><Say>{c.scenario}</Say></div><p className="gd-small">Underline the numbers and the names. {c.sub_questions.length} short questions follow.</p></> }] },
+        { key: 'case', name: title, noInside: true, figFirst: true, fig: twins ? () => <Twins ids={c.picture[1]} names={false} /> : row ? () => row : undefined, parts: [{ key: 'read', label: '', node: <><div className="gd-read is-large"><Say>{c.scenario}</Say></div><p className="gd-small">Underline the numbers and the names. {c.sub_questions.length} short questions follow.</p></> }] },
         ...c.sub_questions.map((q, i) => askCard(quiz(data, `${c.id}-${q.part}`, q.question, q.answer, q.why_in_one_line), {
           title: `Question ${i + 1}`,
           fig: twins ? <><Twins ids={c.picture[1]} names={false} />{story}</> : story,
@@ -161,8 +168,8 @@ const BUILD = {
 
   spot: (list, { data }) => ({
     noun: 'Picture',
-    cards: list.map((d) => askCard(quiz(data, d.id, data.extra.spot?.ask || 'Which fixture is this?', d.answer, d.confuser_trap), {
-      fig: data.extra.spot ? <PosePic id={data.extra.spotPose?.[d.id] || posesIn(d.answer)[0]} /> : <div className="pe-quiet" aria-label={d.spot_cue}><Visual visual={data.visuals[d.visual_ref]} quiet /></div>,
+    cards: list.map((d) => askCard(quiz(data, d.id, data.extra.spot?.ask || (data.pics[d.visual_ref] ? 'Printed in black and white, as in the exam. What is it?' : 'Which fixture is this?'), d.answer, d.confuser_trap), {
+      fig: data.extra.spot ? <PosePic id={data.extra.spotPose?.[d.id] || posesIn(d.answer)[0]} /> : data.pics[d.visual_ref] ? <div className="pe-quiet"><Emblem id={data.pics[d.visual_ref].draw} printed label="A logo in black and white" /></div> : <div className="pe-quiet" aria-label={d.spot_cue}><Visual visual={data.visuals[d.visual_ref]} quiet /></div>,
     })),
   }),
 

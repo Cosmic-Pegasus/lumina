@@ -9,6 +9,10 @@ import Written from '../features/notes/Written';
 import { builtFor } from '../features/notes/built';
 import { hasContent, loadContent, loadedContent } from '../utils/content';
 import { isCalm } from '../utils/motion';
+import { later } from '../utils/later';
+
+/** English chapters have a page of their own for the days before the exam. */
+export const Exam = later(() => import('../features/english/summary/ExamSummary'));
 
 const WRITING_TIME = 1100; // the notes are set while the pen is on its last letters
 
@@ -65,5 +69,6 @@ export default function SummaryPage() {
   const { subjectId, chapterId, skillId } = useParams();
   const [folder, id] = skillId ? ['writing', skillId] : [subjectId, chapterId];
   if (!BODIES[folder] || !hasContent(folder, id)) return <Navigate to={skillId ? '/subjects/english/dashboard' : `/subjects/${subjectId}/chapters`} replace />;
+  if (folder === 'english') return <Suspense fallback={null}><Exam.View key={id} id={id} /></Suspense>;
   return <Page key={`${folder}/${id}`} folder={folder} id={id} />;
 }

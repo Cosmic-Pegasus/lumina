@@ -1,53 +1,13 @@
 import React, { useState } from 'react';
-import { Label, Prose, T } from '../ChemBits';
+import { Prose, T } from '../ChemBits';
 import { AtomLabel, Arrow, BondLine, Drawing, Mol, drawingsOf, nameOf, useChapter } from './Molecule';
 import { Switch, useGlide } from './Pictures';
+import { ALDEHYDE_SCENES } from './carbonylScenes';
+import { ALCOHOL_SCENES } from './alcoholScenes';
+import { AMINE_SCENES } from './amineScenes';
+import { Bars, Cross, Dipole, Pair, Scene, Touching, Water, atom, fill, spin, tube } from './sceneKit';
 
 /* Pictures for the ideas a structure alone cannot show: bottles, test tubes, light, packing, dipoles, crowding. */
-
-const Scene = ({ box, label, className = '', children }) => (
-  <svg className={`om-scene ${className}`} viewBox={box} role="img" aria-label={label}>{children}</svg>
-);
-
-const Pair = ({ items }) => (
-  <div className="om-pairs">
-    {items.map(({ title, node, say }) => (
-      <figure key={title} className="om-panel om-fig">
-        <figcaption><T>{title}</T></figcaption>
-        {node}
-        {say && <Prose text={say} className="is-soft" />}
-      </figure>
-    ))}
-  </div>
-);
-
-/** Lengths to compare. The number is always printed, because close values look alike. */
-function Bars({ rows, unit = 'K', label }) {
-  const max = Math.max(...rows.map((r) => r.value));
-  return (
-    <div>
-      {label && <Label>{label}</Label>}
-      <ul className="om-bars">
-        {rows.map((r) => (
-          <li key={r.name} className={r.top ? 'is-top' : ''}>
-            <span><T>{r.name}</T></span>
-            <i style={{ width: `${(r.value / max) * 100}%` }} aria-hidden="true" />
-            <strong>{r.value} {unit}</strong>
-          </li>
-        ))}
-      </ul>
-    </div>
-  );
-}
-
-const Cross = ({ x, y }) => <path className="om-cross" d={`M${x - 7} ${y - 7} L${x + 7} ${y + 7} M${x + 7} ${y - 7} L${x - 7} ${y + 7}`} />;
-
-/** A dipole the way the textbook draws it: crossed tail at the positive end, head at the negative end. */
-function Dipole({ from: [x1, y1], to: [x2, y2], back }) {
-  const len = Math.hypot(x2 - x1, y2 - y1);
-  const turn = (Math.atan2(y2 - y1, x2 - x1) * 180) / Math.PI;
-  return <path className={`om-dip ${back ? 'is-back' : ''}`} transform={`translate(${x1} ${y1}) rotate(${turn})`} d={`M0 0 H${len} M${len - 7} -4.5 L${len} 0 L${len - 7} 4.5 M6 -5 V5`} />;
-}
 
 /* ── Chloroform: light and air kept out ───────────────────────────────── */
 
@@ -85,7 +45,6 @@ const Bottles = () => (
 
 /* ── Dichlorobenzenes: a neat solid against a polar liquid ────────────── */
 
-const spin = (r, deg) => [r * Math.cos((deg * Math.PI) / 180), r * Math.sin((deg * Math.PI) / 180)];
 const HEX = [0, 60, 120, 180, 240, 300].map((a) => spin(11, a).map((v) => v.toFixed(1)).join(' ')).join(' L');
 
 /** A small dichlorobenzene. `gap` is the angle between its two chlorines: 180 for para, 60 for ortho. */
@@ -147,7 +106,6 @@ function Dichlorobenzenes() {
 
 /* ── Dipole moments ───────────────────────────────────────────────────── */
 
-const atom = (x, y, t) => ({ x, y, el: t, t });
 const CHLOROS = [
   { id: 'MOL55', net: 1.6, near: [['H', 46, 24], ['H', 104, 24], ['Cl', 32, 96], ['Cl', 118, 96]], say: 'Both C–Cl pulls add up.' },
   { id: 'MOL47', net: 1.0, near: [['H', 75, 14], ['Cl', 22, 78], ['Cl', 128, 78], ['Cl', 75, 112]], say: 'The third C–Cl pulls partly against the other two.' },
@@ -231,44 +189,7 @@ const HalideBars = () => (
   />
 );
 
-const Touching = () => (
-  <Pair
-    items={[
-      {
-        title: '1-Bromobutane, 375 K',
-        node: (
-          <Scene box="0 0 244 118" label="Two long molecules side by side, touching along their whole length">
-            <rect className="om-body" x="34" y="18" width="176" height="38" rx="19" />
-            <rect className="om-body" x="34" y="60" width="176" height="38" rx="19" />
-            <path className="om-touch" d="M54 58 H190" />
-          </Scene>
-        ),
-        say: 'Long chains touch along their whole length, so they hold on tightly.',
-      },
-      {
-        title: '2-Bromo-2-methylpropane, 346 K',
-        node: (
-          <Scene box="0 0 244 118" label="Two round molecules side by side, touching at one point">
-            <circle className="om-body" cx="82" cy="58" r="37" />
-            <circle className="om-body" cx="160" cy="58" r="37" />
-            <path className="om-touch" d="M121 50 V66" />
-          </Scene>
-        ),
-        say: 'Branching rolls the molecule into a ball. Balls meet at one small spot, so they part easily.',
-      },
-    ]}
-  />
-);
-
 /* ── Water, SOCl₂ and phenol ──────────────────────────────────────────── */
-
-const Water = ({ x, y }) => (
-  <g>
-    <circle className="om-h" cx={x - 11} cy={y + 9} r="6" />
-    <circle className="om-h" cx={x + 11} cy={y + 9} r="6" />
-    <circle className="om-ox" cx={x} cy={y} r="11" />
-  </g>
-);
 
 const THREE = ['Haloalkane and water', 'Alcohol and SOCl₂', 'Phenol and SOCl₂'];
 const THREE_SAY = [
@@ -330,9 +251,6 @@ function ThreeReasons() {
 }
 
 /* ── Test tubes ───────────────────────────────────────────────────────── */
-
-const tube = (x, top, w = 36, h = 118) => `M${x - w / 2} ${top} V${top + h - w / 2} A${w / 2} ${w / 2} 0 0 0 ${x + w / 2} ${top + h - w / 2} V${top}`;
-const fill = (x, from, bottom, w = 36) => `M${x - w / 2} ${from} V${bottom - w / 2} A${w / 2} ${w / 2} 0 0 0 ${x + w / 2} ${bottom - w / 2} V${from} Z`;
 
 const SILVER = [['R–Cl', 'AgCl', 'white', '#f7f6ef'], ['R–Br', 'AgBr', 'pale yellow', '#f3e7a4'], ['R–I', 'AgI', 'yellow', '#ecc944'], ['Ar–Cl', 'no solid', 'stays clear', null]];
 
@@ -682,5 +600,10 @@ export const SCENES = {
     'WE08-4': <TwoChlorines />,
     'WE08-5': <SharedCharge />,
     'WE08-6': <ChloroDipoles />,
+    'ask-touch': <Touching />,
+    'ask-shield': <Shield />,
   },
+  'CHEM12-CH07': ALCOHOL_SCENES,
+  'CHEM12-CH08': ALDEHYDE_SCENES,
+  'CHEM12-CH09': AMINE_SCENES,
 };

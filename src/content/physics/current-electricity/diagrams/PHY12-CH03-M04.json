@@ -1,0 +1,31 @@
+{
+  "id": "PHY12-CH03-M04",
+  "title": "Testing Ohm's law",
+  "alt": "A series circuit of a cell, a key K, a rheostat PQ with a slider, an ammeter A and a resistor X. A voltmeter V is joined in parallel across X.",
+  "size": [460, 370],
+  "world": {"x": [0, 10], "y": [-0.2, 7.6]},
+  "elements": [
+    {"type": "cell", "from": [1, 5.4], "to": [3, 5.4], "plus": "from", "label_dir": 90},
+    {"type": "key", "from": [3, 5.4], "to": [4.9, 5.4], "label": "K", "label_dir": 90},
+    {"type": "rheostat", "from": [4.9, 5.4], "to": [8.1, 5.4]},
+    {"type": "point", "at": [4.9, 5.4], "label": "P", "label_dir": -90},
+    {"type": "point", "at": [8.1, 5.4], "label": "Q", "label_dir": -90},
+    {"type": "polyline", "points": [[6.5, 6.9], [9.3, 6.9], [9.3, 2.6]], "style": "wire"},
+    {"type": "vector", "from": [6.5, 6.9], "to": [6.5, 5.55], "style": "ink"},
+    {"type": "meter", "from": [9.3, 2.6], "to": [6.6, 2.6], "letter": "A"},
+    {"type": "resistor", "from": [3.4, 2.6], "to": [6.6, 2.6], "label": "X", "label_dir": 90},
+    {"type": "polyline", "points": [[3.4, 2.6], [1, 2.6], [1, 5.4]], "style": "wire"},
+    {"type": "polyline", "points": [[3.4, 2.6], [3.4, 0.8]], "style": "wire"},
+    {"type": "polyline", "points": [[6.6, 2.6], [6.6, 0.8]], "style": "wire"},
+    {"type": "meter", "from": [3.4, 0.8], "to": [6.6, 0.8], "letter": "V"},
+    {"type": "point", "at": [3.4, 2.6]},
+    {"type": "point", "at": [6.6, 2.6]},
+    {"step": 1, "type": "vector", "from": [6.2, 6.4], "to": [5, 6.4], "style": "force"}
+  ],
+  "steps": [
+    {"caption": "Set-up: A is in the main wire, V is joined across X only."},
+    {
+      "caption": "Slide towards P and less of the rheostat is in the circuit, so both readings rise. For an ohmic wire V/I stays the same."
+    }
+  ]
+}

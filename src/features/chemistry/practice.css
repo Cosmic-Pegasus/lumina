@@ -1,0 +1,72 @@
+/* The practice sheet: beads on a wire that comes in from the left of the page. */
+.cp-map { padding-top: clamp(28px, 6vh, 64px); padding-bottom: 170px; overflow-x: clip; }
+.cp-map > header { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 340px); gap: 32px 88px; align-items: center; margin-bottom: 40px; }
+.cp-map h1 { font-size: clamp(44px, 6vw, 76px); line-height: 1; }
+.cp-map .gd-note-top { max-width: 46ch; }
+.cp-map h2 { font-size: 19px; }
+.cp-score p { margin-top: 14px; color: var(--soft); font-size: 17px; }
+.cp-score b { color: var(--ink); font-size: 26px; font-variant-numeric: tabular-nums; }
+.cp-run { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 0 24px; align-items: start; padding: 12px 0; }
+.cp-run h2 { padding-top: 11px; }
+.cp-run ol { display: flex; flex-wrap: wrap; gap: 14px 0; margin: 0; padding: 0; list-style: none; }
+.cp-run li { position: relative; padding-left: 22px; }
+.cp-run li::before { content: ''; position: absolute; left: 0; top: 50%; width: 22px; height: 3px; margin-top: -1.5px; background: var(--rule); transform-origin: left; animation: cp-draw 260ms calc(var(--k) * 45ms) ease-out backwards; }
+.cp-run li:first-child::before { left: -100vw; width: calc(100vw + 22px); clip-path: inset(0 0 0 calc(100vw - 24px)); }
+.cp-run li.is-done::before { background: var(--line); }
+@keyframes cp-draw { from { transform: scaleX(0); } }
+.cp-run button { position: relative; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; box-shadow: inset 0 0 0 2px var(--rule); color: var(--ink); font-size: 16.5px; font-weight: 620; font-variant-numeric: tabular-nums; overflow: hidden; transition: box-shadow 180ms ease, transform 180ms ease; animation: cp-bead 320ms calc(var(--k) * 45ms + 120ms) cubic-bezier(0.3, 1.5, 0.5, 1) backwards; }
+@keyframes cp-bead { from { opacity: 0; transform: scale(0.5); } }
+.cp-run button:hover { box-shadow: inset 0 0 0 2px var(--line); transform: translateY(-2px); }
+.cp-run button span { position: relative; }
+.cp-run :is(.is-full, .is-part, .is-none) { box-shadow: inset 0 0 0 2px var(--line); }
+.cp-run .is-full { background: var(--line); color: var(--g); }
+/* half the marks, half full: it fills from below like a beaker */
+.cp-run .is-part::before { content: ''; position: absolute; inset: auto 0 0; height: calc(var(--share) * 100%); background: color-mix(in srgb, var(--line) 38%, var(--g)); }
+.cp-key { margin-top: 18px; color: var(--soft); font-size: 16px; }
+.cp-most { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 72px; margin-top: 56px; }
+.cp-most h2 { margin-bottom: 12px; font-size: 24px; }
+.cp-sure { display: flex; flex-wrap: wrap; gap: 4px 24px; align-items: center; margin-top: -140px; padding-bottom: 150px; }
+.cp-all { margin-left: 0; }
+.cp-ask { margin-top: 24px; }
+.cp-ask .cl-scene { margin-bottom: 20px; justify-items: start; }
+.cp-ask .cl-scene svg { max-width: 390px; }
+/* the question is what matters here, so its number stays small */
+.ct-papers .gd-head h1 { font-size: clamp(28px, 2.6vw, 38px); }
+.ct-papers .gd-note-top { margin-top: 8px; }
+.ct-papers .cp-ask { margin-top: 20px; }
+.cp-ask.is-long { font-size: 18.5px; }
+.cp-ask .ch-eq .katex { font-size: 1.05em !important; }
+.cp-work > li > div { min-width: 0; }
+.cp-work .ct-lines { font-family: var(--serif); }
+.cp-work .ch-eq .katex { font-size: 1.1em !important; }
+.cp-final { display: grid; gap: 8px; font-family: var(--serif); font-size: 19px; line-height: 1.6; }
+.cp-mark { margin-top: 28px; }
+.cp-mark p { font-size: 18px; font-weight: 600; }
+.cp-mark div { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.cp-mark button { position: relative; display: grid; place-items: center; padding: 0; width: 52px; height: 52px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px var(--rule); font-size: 20px; font-weight: 640; font-variant-numeric: tabular-nums; }
+.cp-mark button:hover { box-shadow: inset 0 0 0 1.5px var(--line); }
+.cp-mark button[aria-pressed='true'] { box-shadow: none; }
+.cp-mark svg { position: absolute; inset: -3px; }
+.cp-mark path { fill: none; stroke: var(--line); stroke-width: 2.6; stroke-linecap: round; stroke-dasharray: 1 1.2; animation: gd-write 520ms cubic-bezier(0.5, 0, 0.3, 1) backwards; }
+@media (max-width: 819px) {
+  .cp-map > header { grid-template-columns: minmax(0, 1fr); margin-bottom: 24px; }
+  .cp-map .cl-lamp { width: 240px; }
+  .cp-run { grid-template-columns: minmax(0, 1fr); gap: 8px; padding: 14px 0; }
+  .cp-run h2 { padding-top: 0; }
+  .cp-run li { padding-left: 13px; }
+  .cp-run li::before { width: 13px; }
+  .cp-run li:first-child::before { width: calc(100vw + 13px); }
+  .cp-most { grid-template-columns: minmax(0, 1fr); margin-top: 40px; }
+  .cp-ask { margin-bottom: 28px; }
+  .cp-mark div { gap: 4px; }
+  .cp-mark button { width: 44px; height: 44px; }
+}
+[data-still] :is(.cp-run li::before, .cp-run button, .cp-mark path) { animation: none; }
+[data-still] .cp-run li::before { animation: none; }
+@media (prefers-reduced-motion: reduce) { .cp-run li::before, .cp-run button, .cp-mark path { animation: none; } }
+
+.cp-seen { margin-top: 18px; }
+.cp-drawn { display: grid; gap: 22px; }
+.cp-drawn > div { min-width: 0; }
+.cp-drawn > div + div { padding-top: 22px; border-top: 1px solid var(--line); }
+.cp-seen .gd-body { max-width: none; padding-top: 14px; font-family: inherit; }

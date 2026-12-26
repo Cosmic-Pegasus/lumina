@@ -6,6 +6,8 @@
  * same symbol always looks the same.
  */
 
+import { joinNames } from './compounds';
+
 const MATH_SPLIT = /(\$[^$]+\$)/g;
 
 /* ── LaTeX hygiene ────────────────────────────────────────────────────── */
@@ -35,6 +37,7 @@ const SHOUT_RE =
 
 function tidyWords(text) {
   return text
+    .replace(/`/g, '')
     .replace(/\s*->\s*/g, ' → ')
     .replace(/>=/g, '≥')
     .replace(/<=/g, '≤')
@@ -90,7 +93,7 @@ function plainSegments(raw) {
 /** Text → [{ type: 'text' | 'strong' | 'math', value }]. */
 export function segments(text) {
   if (text === null || text === undefined || text === '') return [];
-  return String(text)
+  return joinNames(String(text))
     .split(MATH_SPLIT)
     .flatMap((part, i) => {
       if (!part) return [];
@@ -131,7 +134,7 @@ export function sourceLabel(raw) {
 
 export const cleanTitle = (raw) => takeMarks(raw).text.replace(/^(Before|After):\s*/, '').trim();
 
-const GREEK = { alpha: 'α', Delta: 'Δ', Pi: 'Π', mu: 'μ' };
+const GREEK = { alpha: 'α', Delta: 'Δ', Pi: 'Π', mu: 'μ', kappa: 'κ', Lambda: 'Λ', rho: 'ρ', lambda: 'λ', Omega: 'Ω' };
 /** A short plain-text version for aria labels, toasts and length checks. */
 export function plainText(str) {
   return segments(str)
@@ -318,7 +321,8 @@ export function displayRows(latex) {
         const chain = splitTop(body, EQUALS).map((x) => x.trim());
         if (chain.length >= 3 && printedLength(body) > 22) {
           const [first, second, ...rest] = chain;
-          const lines = [`${lead}${first} &= ${second}`, ...rest.map((r) => `&= ${r}`)];
+          // a long name on the left would push every line off a phone, so it stands on a line of its own
+          const lines = printedLength(first) > 18 ? [`&${lead}${first}`, `&\\quad= ${second}`, ...rest.map((r) => `&\\quad= ${r}`)] : [`${lead}${first} &= ${second}`, ...rest.map((r) => `&= ${r}`)];
           rows.push({ type: 'eq', latex: `\\begin{aligned}${lines.join(' \\\\[8pt] ').replace(/\\frac(?![A-Za-z])/g, '\\dfrac')}\\end{aligned}` });
         } else {
           rows.push({ type: 'eq', latex: `${lead}${body}` });
@@ -400,12 +404,13 @@ const FORMULA_RE = new RegExp(`(?<![A-Za-z$_\\\\])((?:${ELEMENT}\\d*){1,6})(\\^\
 /** "p1^0", "K2SO4", "1.67 x 10^8", "ΔTb" typed on a keyboard → the same symbols the chapter uses. */
 export function typeset(raw) {
   return String(raw ?? '')
+    .replace(/\$>\\text\{C\}(\s*)=(\s*)\\text\{O\}\$/g, '$$\\text{C}{=}\\text{O}$$')
     .split(MATH_SPLIT)
     .map((part, i) =>
       i % 2
         ? part
         : part
-            .replace(/\*\*/g, '')
+            .replace(/\*\*|`/g, '')
             .replace(/=>/g, '⇒')
             .replace(/\b0\.5 marks?\b/gi, '½ mark')
             .replace(/\b1\.5 marks?\b/gi, '1½ marks')

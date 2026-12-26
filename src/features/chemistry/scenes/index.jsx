@@ -1,6 +1,11 @@
 import React, { useState } from 'react';
 import { T, Tex } from '../ChemBits';
+import { BONDING_SCENES, bondingOpen } from './bonding';
+import { CELL_SCENES } from './cells';
+import { COMPLEX_SCENES } from './complexes';
 import { DF_SCENES, openOn } from './dfblock';
+import { ION_SCENES } from './ions';
+import { RATE_SCENES } from './rates';
 import Sketch, { hasSketch } from './Sketch';
 import { Arrow, Beaker, Dot, Dots, Ion, L, Panel, Panels, Scene, scatter, Svg, Switch } from './kit';
 
@@ -502,6 +507,11 @@ export const CHEM_SCENES = {
   'CHEM12-CH01-FIG04': ReverseOsmosis,
   'CHEM12-CH01-FIG05': BloodCells,
   'CHEM12-CH01-FIG06': HydrogenBonds,
+  ...CELL_SCENES,
+  ...ION_SCENES,
+  ...RATE_SCENES,
+  ...COMPLEX_SCENES,
+  ...BONDING_SCENES,
   ...DF_SCENES,
 };
 
@@ -511,6 +521,6 @@ export const hasScene = (id) => Boolean(CHEM_SCENES[id]) || hasSketch(id);
 /** A drawing by id. Unknown ids render nothing, so a new chapter works before its art exists. */
 export default function ChemScene({ id, card }) {
   const Drawing = CHEM_SCENES[id];
-  if (Drawing) return <Drawing start={openOn(id, card)} />;
+  if (Drawing) return <Drawing start={bondingOpen(id, card) || openOn(id, card)} />;
   return hasSketch(id) ? <Sketch key={id} id={id} /> : null;
 }

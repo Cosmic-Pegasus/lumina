@@ -1,0 +1,1097 @@
+[
+
+
+    {
+  "meta": {
+    "subject": "Chemistry",
+    "class": "12",
+    "chapter_name": "Alcohols, Phenols and Ethers",
+    "pyq_year_range": "2022-2026",
+    "total_questions": 32,
+    "difficulty_distribution": {
+      "easy": "30%",
+      "moderate": "50%",
+      "hard": "20%"
+    }
+  },
+  "questions": [
+    {
+      "question_id": "ALC-P-MCQ-01",
+      "year": "CBSE pattern",
+      "question_type": "MCQ",
+      "marks": 1,
+      "tier": "L1",
+      "priority": "high",
+      "question_text": "The skeletal structure shown below represents the only chiral alcohol with molecular formula $\\text{C}_4\\text{H}_{10}\\text{O}$. Identify its IUPAC name and alcohol class.",
+      "if_graph_or_diagram_required": {
+        "required": true,
+        "diagram_description_for_rendering": "2D skeletal structure of butan-2-ol (hide name)"
+      },
+      "visual": {
+        "kind": "structure",
+        "mol_id": "CHEM12-CH07-MOL06",
+        "smiles": "CCC(O)C",
+        "hide_name": true
+      },
+      "board_style_answer": {
+        "structured_answer": "Step 1: Count the longest continuous carbon chain holding the $-\\text{OH}$ group. It has $4$ carbons (butane).\nStep 2: Number from the end closer to $-\\text{OH}$, placing $-\\text{OH}$ on carbon $2$. This gives butan-2-ol.\nStep 3: Check carbon $2$. It is bonded to two other carbons (so it is a secondary alcohol) and carries four different groups ($-\\text{H}$, $-\\text{OH}$, $-\\text{CH}_3$, and $-\\text{CH}_2\\text{CH}_3$), making it chiral.",
+        "stepwise_marking_scheme_breakdown": "1 mark for selecting the correct option (b).",
+        "final_answer_boxed": "(b) Butan-2-ol (secondary alcohol)"
+      },
+      "examiner_intent_analysis": {
+        "concept_tested": "Chirality and IUPAC naming of $\\text{C}_4\\text{H}_{10}\\text{O}$ alcohol isomers",
+        "why_this_question_is_asked": "Tests if you can spot a carbon attached to four different groups directly from a drawn structure.",
+        "common_student_mistake": "Picking propan-2-ol or 2-methylpropan-2-ol without checking if two attached groups are identical.",
+        "trap_zone": "Thinking any branched or secondary alcohol is chiral; propan-2-ol has two identical $-\\text{CH}_3$ groups, so it is achiral."
+      },
+      "quiz_mode": {
+        "correct_option_if_mcq": "b",
+        "options": {
+          "a": "Butan-1-ol (primary alcohol)",
+          "b": "Butan-2-ol (secondary alcohol)",
+          "c": "2-Methylpropan-2-ol (tertiary alcohol)",
+          "d": "Propan-2-ol (secondary alcohol)"
+        },
+        "visible_after_attempt": true
+      }
+    },
+    {
+      "question_id": "ALC-P-MCQ-02",
+      "year": "CBSE pattern",
+      "question_type": "MCQ",
+      "marks": 1,
+      "tier": "L1",
+      "priority": "high",
+      "question_text": "Write the correct IUPAC name of the substituted alcohol shown below.",
+      "if_graph_or_diagram_required": {
+        "required": true,
+        "diagram_description_for_rendering": "2D skeletal structure of 4-chloro-2,3-dimethylpentan-1-ol (hide name)"
+      },
+      "visual": {
+        "kind": "structure",
+        "smiles": "CC(Cl)C(C)C(C)CO",
+        "hide_name": true
+      },
+      "board_style_answer": {
+        "structured_answer": "Step 1: Pick the longest carbon chain attached to the $-\\text{OH}$ group. It has $5$ carbons (pentane).\nStep 2: Number from the $-\\text{CH}_2\\text{OH}$ end because $-\\text{OH}$ has higher priority than $-\\text{Cl}$ and $-\\text{CH}_3$. This puts $-\\text{OH}$ at C-1, two methyl groups at C-2 and C-3, and $-\\text{Cl}$ at C-4.\nStep 3: List prefixes in alphabetical order (chloro before methyl) to get 4-chloro-2,3-dimethylpentan-1-ol.",
+        "stepwise_marking_scheme_breakdown": "1 mark for selecting the correct option (c).",
+        "final_answer_boxed": "(c) 4-Chloro-2,3-dimethylpentan-1-ol"
+      },
+      "examiner_intent_analysis": {
+        "concept_tested": "IUPAC numbering priority of $-\\text{OH}$ over halogen and alkyl substituents",
+        "why_this_question_is_asked": "Directly checks NCERT Example 7.1(i) rules for numbering poly-substituted alcohols.",
+        "common_student_mistake": "Numbering from the chlorine end to give $-\\text{Cl}$ position 2 instead of giving $-\\text{OH}$ position 1.",
+        "trap_zone": "Treating halogen and hydroxyl groups as equal in numbering priority."
+      },
+      "quiz_mode": {
+        "correct_option_if_mcq": "c",
+        "options": {
+          "a": "2-Chloro-3,4-dimethylpentan-5-ol",
+          "b": "4-Chloro-2,3-dimethylbutan-1-ol",
+          "c": "4-Chloro-2,3-dimethylpentan-1-ol",
+          "d": "2-Chloro-3,4-dimethylpentan-1-ol"
+        },
+        "visible_after_attempt": true
+      }
+    },
+    {
+      "question_id": "ALC-P-MCQ-03",
+      "year": "2026",
+      "question_type": "MCQ",
+      "marks": 1,
+      "tier": "L2",
+      "priority": "high",
+      "question_text": "Which of the following Grignard reagents will be used with methanal ($\\text{HCHO}$) followed by hydrolysis to prepare the alcohol shown below?",
+      "if_graph_or_diagram_required": {
+        "required": true,
+        "diagram_description_for_rendering": "2D skeletal structure of cyclohexylmethanol (hide name)"
+      },
+      "visual": {
+        "kind": "structure",
+        "smiles": "OCC1CCCCC1",
+        "hide_name": true
+      },
+      "board_style_answer": {
+        "structured_answer": "Step 1: Look at the product: it is cyclohexylmethanol ($\\text{C}_6\\text{H}_{11}\\text{CH}_2\\text{OH}$), a primary alcohol.\nStep 2: When any Grignard reagent ($\\text{R}-\\text{MgBr}$) reacts with methanal ($\\text{HCHO}$) and water, methanal supplies the entire $-\\text{CH}_2\\text{OH}$ group: $\\text{R}-\\text{MgBr} + \\text{HCHO} \\xrightarrow{\\text{H}_2\\text{O}} \\text{R}-\\text{CH}_2\\text{OH} + \\text{Mg(OH)Br}$.\nStep 3: Remove the $-\\text{CH}_2\\text{OH}$ part from the product to find $\\text{R}$. The remaining group is the cyclohexyl ring ($\\text{C}_6\\text{H}_{11}-$), so the required reagent is cyclohexylmagnesium bromide ($\\text{C}_6\\text{H}_{11}\\text{MgBr}$).",
+        "stepwise_marking_scheme_breakdown": "1 mark for selecting the correct option (a).",
+        "final_answer_boxed": "(a) $\\text{C}_6\\text{H}_{11}\\text{MgBr}$ (cyclohexylmagnesium bromide)"
+      },
+      "examiner_intent_analysis": {
+        "concept_tested": "Retrosynthesis of primary alcohols using Grignard reagents and methanal",
+        "why_this_question_is_asked": "Repeated in 2024 and 2026 boards to check whether you remember that methanal adds one carbon to the Grignard chain.",
+        "common_student_mistake": "Choosing $\\text{C}_6\\text{H}_{11}\\text{CH}_2\\text{MgBr}$, which adds an extra carbon and produces 2-cyclohexylethanol instead.",
+        "trap_zone": "Forgetting that the $-\\text{CH}_2\\text{OH}$ carbon already comes from methanal."
+      },
+      "quiz_mode": {
+        "correct_option_if_mcq": "a",
+        "options": {
+          "a": "$\\text{C}_6\\text{H}_{11}\\text{MgBr}$ (cyclohexylmagnesium bromide)",
+          "b": "$\\text{C}_6\\text{H}_{11}\\text{CH}_2\\text{MgBr}$",
+          "c": "$\\text{C}_6\\text{H}_{11}\\text{CH}_2\\text{CH}_2\\text{MgBr}$",
+          "d": "$\\text{CH}_3\\text{MgBr}$"
+        },
+        "visible_after_attempt": true
+      }
+    },
+    {
+      "question_id": "ALC-P-MCQ-04",
+      "year": "2024",
+      "question_type": "MCQ",
+      "marks": 1,
+      "tier": "L1",
+      "priority": "high",
+      "question_text": "Out of the following alkenes, which one will produce tertiary butyl alcohol ($2$-methylpropan-$2$-ol) on acid-catalysed hydration?",
+      "if_graph_or_diagram_required": {
+        "required": false,
+        "diagram_description_for_rendering": ""
+      },
+      "board_style_answer": {
+        "structured_answer": "Step 1: Acid-catalysed hydration ($\\text{H}_2\\text{O}/\\text{H}^+$) adds $-\\text{H}$ and $-\\text{OH}$ across a double bond by Markovnikov's rule: $-\\text{OH}$ attaches to the double-bonded carbon with fewer hydrogens (via the most stable carbocation).\nStep 2: Check each alkene:\n- $\\text{CH}_3\\text{CH}_2\\text{CH}=\\text{CH}_2$ and $\\text{CH}_3\\text{CH}=\\text{CHCH}_3$ give butan-2-ol ($2^\\circ$ alcohol).\n- $\\text{CH}_3\\text{CH}=\\text{CH}_2$ gives propan-2-ol ($2^\\circ$ alcohol).\n- $(\\text{CH}_3)_2\\text{C}=\\text{CH}_2$ forms the stable $3^\\circ$ carbocation $(\\text{CH}_3)_3\\text{C}^+$, which captures water to give $(\\text{CH}_3)_3\\text{C}-\\text{OH}$ (2-methylpropan-2-ol).",
+        "stepwise_marking_scheme_breakdown": "1 mark for selecting the correct option (d).",
+        "final_answer_boxed": "(d) $(\\text{CH}_3)_2\\text{C}=\\text{CH}_2$"
+      },
+      "examiner_intent_analysis": {
+        "concept_tested": "Markovnikov hydration of alkenes to form $3^\\circ$ alcohols",
+        "why_this_question_is_asked": "Asked in both 2023 and 2024 boards to test Markovnikov addition and carbon-skeleton matching.",
+        "common_student_mistake": "Picking but-1-ene or but-2-ene because they also have four carbons.",
+        "trap_zone": "Ignoring carbon chain branching; a straight 4-carbon alkene cannot hydrate into a branched tert-butyl skeleton."
+      },
+      "quiz_mode": {
+        "correct_option_if_mcq": "d",
+        "options": {
+          "a": "$\\text{CH}_3\\text{CH}_2\\text{CH}=\\text{CH}_2$",
+          "b": "$\\text{CH}_3\\text{CH}=\\text{CH}_2$",
+          "c": "$\\text{CH}_3\\text{CH}=\\text{CHCH}_3$",
+          "d": "$(\\text{CH}_3)_2\\text{C}=\\text{CH}_2$"
+        },
+        "visible_after_attempt": true
+      }
+    },
+    {
+      "question_id": "ALC-P-MCQ-05",
+      "year": "2024",
+      "question_type": "MCQ",
+      "marks": 1,
+      "tier": "L3",
+      "priority": "high",
+      "question_text": "Which one of the following compounds has the lowest $\\text{p}K_a$ value?",
+      "if_graph_or_diagram_required": {
+        "required": false,
+        "diagram_description_for_rendering": ""
+      },
+      "board_style_answer": {
+        "structured_answer": "Step 1: Remember the inverse rule: lower $\\text{p}K_a$ means a stronger acid (greater $K_a$).\nStep 2: Electron-withdrawing groups like $-\\text{NO}_2$ pull negative charge away from the phenoxide oxygen, stabilising the ion and lowering $\\text{p}K_a$. Electron-releasing groups like $-\\text{CH}_3$ in $p$-cresol destabilise phenoxide and raise $\\text{p}K_a$ ($10.2$).\nStep 3: $2,4,6$-Trinitrophenol (picric acid) has three $-\\text{NO}_2$ groups at both ortho and para positions, making it the strongest acid in the list with the lowest $\\text{p}K_a$.",
+        "stepwise_marking_scheme_breakdown": "1 mark for selecting the correct option (b).",
+        "final_answer_boxed": "(b) $2,4,6$-Trinitrophenol"
+      },
+      "examiner_intent_analysis": {
+        "concept_tested": "Inverse relationship between $\\text{p}K_a$ and acid strength in substituted phenols",
+        "why_this_question_is_asked": "Tests both substituent electronic effects ($-R/-I$ vs $+I$) and the $\\text{p}K_a$ inversion twist from NCERT Table 7.3.",
+        "common_student_mistake": "Choosing $p$-cresol by confusing 'lowest $\\text{p}K_a$' with 'weakest acid'.",
+        "trap_zone": "Forgetting that $\\text{p}K_a = -\\log K_a$, so strongest acid = lowest $\\text{p}K_a$, and weakest acid = highest $\\text{p}K_a$."
+      },
+      "quiz_mode": {
+        "correct_option_if_mcq": "b",
+        "options": {
+          "a": "$p$-Cresol",
+          "b": "$2,4,6$-Trinitrophenol",
+          "c": "$m$-Nitrophenol",
+          "d": "$p$-Nitrophenol"
+        },
+        "visible_after_attempt": true
+      }
+    },
+    {
+      "question_id": "ALC-P-MCQ-06",
+      "year": "2026",
+      "question_type": "MCQ",
+      "marks": 1,
+      "tier": "L1",
+      "priority": "high",
+      "question_text": "Identify the correct increasing order of boiling points of the given alcohols:",
+      "if_graph_or_diagram_required": {
+        "required": false,
+        "diagram_description_for_rendering": ""
+      },
+      "board_style_answer": {
+        "structured_answer": "Step 1: Boiling point increases with the number of carbons because heavier chains have stronger van der Waals forces: $\\text{C}_3$ (propan-1-ol) $<$ $\\text{C}_4$ (butanols) $<$ $\\text{C}_5$ (pentan-1-ol).\nStep 2: Compare the two $\\text{C}_4$ isomers: butan-2-ol is branched, so it has a smaller surface area and weaker van der Waals attraction than straight-chain butan-1-ol.\nStep 3: Combine both rules: propan-1-ol $<$ butan-2-ol $<$ butan-1-ol $<$ pentan-1-ol.",
+        "stepwise_marking_scheme_breakdown": "1 mark for selecting the correct option (c).",
+        "final_answer_boxed": "(c) Propan-1-ol $<$ butan-2-ol $<$ butan-1-ol $<$ pentan-1-ol"
+      },
+      "examiner_intent_analysis": {
+        "concept_tested": "Effect of molar mass and chain branching on alcohol boiling points",
+        "why_this_question_is_asked": "Directly tests NCERT Example 7.3(a) across all three 2026 sets.",
+        "common_student_mistake": "Placing butan-1-ol below butan-2-ol (option a) by forgetting that branching lowers boiling point.",
+        "trap_zone": "Missing the swap between isomers butan-2-ol ($372.5\\text{ K}$) and butan-1-ol ($390\\text{ K}$)."
+      },
+      "quiz_mode": {
+        "correct_option_if_mcq": "c",
+        "options": {
+          "a": "Propan-1-ol $<$ butan-1-ol $<$ butan-2-ol $<$ pentan-1-ol",
+          "b": "Pentan-1-ol $<$ butan-1-ol $<$ butan-2-ol $<$ propan-1-ol",
+          "c": "Propan-1-ol $<$ butan-2-ol $<$ butan-1-ol $<$ pentan-1-ol",
+          "d": "Butan-1-ol $<$ butan-2-ol $<$ propan-1-ol $<$ pentan-1-ol"
+        },
+        "visible_after_attempt": true
+      }
+    },
+    {
+      "question_id": "ALC-P-MCQ-07",
+      "year": "2026",
+      "question_type": "MCQ",
+      "marks": 1,
+      "tier": "L2",
+      "priority": "high",
+      "question_text": "The intermediate formed during the slowest (rate-determining) step involved in the acid-catalysed dehydration of an alcohol to an alkene is:",
+      "if_graph_or_diagram_required": {
+        "required": false,
+        "diagram_description_for_rendering": ""
+      },
+      "board_style_answer": {
+        "structured_answer": "Step 1: Recall the three NCERT steps of ethanol dehydration with $\\text{conc. H}_2\\text{SO}_4$ at $443\\text{ K}$.\nStep 2: Step 1 (fast) protonates the alcohol to an oxonium ion ($\\text{CH}_3\\text{CH}_2\\text{OH}_2^+$). Step 2 (slow, rate-determining) breaks the $\\text{C}-\\text{O}$ bond to lose water and form a carbocation ($\\text{CH}_3\\text{CH}_2^+$). Step 3 (fast) loses $\\text{H}^+$ to give ethene.\nStep 3: Because Step 2 forms the carbocation, ease of alcohol dehydration follows carbocation stability: $3^\\circ > 2^\\circ > 1^\\circ$.",
+        "stepwise_marking_scheme_breakdown": "1 mark for selecting the correct option (a).",
+        "final_answer_boxed": "(a) Carbocation"
+      },
+      "examiner_intent_analysis": {
+        "concept_tested": "Rate-determining step intermediate in acid-catalysed dehydration of alcohols",
+        "why_this_question_is_asked": "Checks whether you actually know the rate-determining step of the dehydration mechanism rather than only memorising the overall equation.",
+        "common_student_mistake": "Choosing protonated alcohol (which forms in the fast initiation step, not the slow step).",
+        "trap_zone": "Confusing the first step (protonation, 2025 PYQ) with the slowest step (carbocation formation, 2026 PYQ)."
+      },
+      "quiz_mode": {
+        "correct_option_if_mcq": "a",
+        "options": {
+          "a": "Carbocation",
+          "b": "Protonated alcohol",
+          "c": "Carbanion",
+          "d": "Free radical"
+        },
+        "visible_after_attempt": true
+      }
+    },
+    {
+      "question_id": "ALC-P-MCQ-08",
+      "year": "2024",
+      "question_type": "MCQ",
+      "marks": 1,
+      "tier": "L2",
+      "priority": "high",
+      "question_text": "Match the reactions in Column I with the reagents required in Column II:\nI. Oxidation of primary alcohols to aldehydes — (p) $\\text{NaBH}_4$\nII. Butan-2-one to butan-2-ol — (q) $85\\%\\ \\text{H}_3\\text{PO}_4$ at $440\\text{ K}$\nIII. Bromination of phenol to $2,4,6$-tribromophenol — (r) $\\text{PCC}$\nIV. Dehydration of propan-2-ol to propene — (s) Bromine water",
+      "if_graph_or_diagram_required": {
+        "required": false,
+        "diagram_description_for_rendering": ""
+      },
+      "board_style_answer": {
+        "structured_answer": "Step 1: Mild oxidation of a $1^\\circ$ alcohol stops at the aldehyde with $\\text{PCC}$ (pyridinium chlorochromate), so I matches (r).\nStep 2: Reducing a ketone (butan-2-one) to a $2^\\circ$ alcohol (butan-2-ol) uses $\\text{NaBH}_4$, so II matches (p).\nStep 3: Phenol forms a white precipitate of $2,4,6$-tribromophenol with aqueous bromine water, so III matches (s).\nStep 4: Secondary alcohols like propan-2-ol dehydrate to alkenes under milder acid conditions ($85\\%\\ \\text{H}_3\\text{PO}_4$ at $440\\text{ K}$), so IV matches (q).",
+        "stepwise_marking_scheme_breakdown": "1 mark for selecting the correct option (d).",
+        "final_answer_boxed": "(d) I-(r), II-(p), III-(s), IV-(q)"
+      },
+      "examiner_intent_analysis": {
+        "concept_tested": "Reagent selection across oxidation, reduction, phenol bromination, and secondary alcohol dehydration",
+        "why_this_question_is_asked": "Tests four core NCERT Exercise 7.21 reagents in a single high-yield competency item.",
+        "common_student_mistake": "Confusing $\\text{PCC}$ (oxidising agent) with $\\text{NaBH}_4$ (reducing agent).",
+        "trap_zone": "Forgetting the exact milder dehydration condition for $2^\\circ$ alcohols ($85\\%\\ \\text{H}_3\\text{PO}_4$ at $440\\text{ K}$)."
+      },
+      "quiz_mode": {
+        "correct_option_if_mcq": "d",
+        "options": {
+          "a": "I-(q), II-(r), III-(p), IV-(s)",
+          "b": "I-(s), II-(q), III-(p), IV-(r)",
+          "c": "I-(p), II-(s), III-(r), IV-(q)",
+          "d": "I-(r), II-(p), III-(s), IV-(q)"
+        },
+        "visible_after_attempt": true
+      }
+    },
+    {
+      "question_id": "ALC-P-MCQ-09",
+      "year": "2026",
+      "question_type": "MCQ",
+      "marks": 1,
+      "tier": "L2",
+      "priority": "high",
+      "question_text": "Predict the organic product(s) formed when the compound shown below reacts with $\\text{Br}_2$ in $\\text{CS}_2$ at low temperature ($273\\text{ K}$).",
+      "if_graph_or_diagram_required": {
+        "required": true,
+        "diagram_description_for_rendering": "Reaction arrow showing phenol (hide name) with Br2 in CS2 at 273 K yielding ?"
+      },
+      "visual": {
+        "kind": "structure",
+        "from_smiles": [
+          "Oc1ccccc1"
+        ],
+        "reagents": "Br₂ in CS₂",
+        "conditions": "273 K",
+        "hide_name": true
+      },
+      "board_style_answer": {
+        "structured_answer": "Step 1: Identify the drawn reactant as phenol ($\\text{C}_6\\text{H}_5\\text{OH}$). The $-\\text{OH}$ group strongly activates the ortho and para positions.\nStep 2: Check the solvent. $\\text{CS}_2$ (or $\\text{CHCl}_3$) is a low-polarity solvent, so phenol does not ionise into phenoxide ion and reactivity stays controlled.\nStep 3: Therefore, reaction stops at monobromination, giving a mixture of $o$-bromophenol (minor) and $p$-bromophenol (major) without needing any Lewis acid.",
+        "stepwise_marking_scheme_breakdown": "1 mark for selecting the correct option (b).",
+        "final_answer_boxed": "(b) A mixture of $o$-bromophenol (minor) and $p$-bromophenol (major)"
+      },
+      "examiner_intent_analysis": {
+        "concept_tested": "Solvent control in electrophilic bromination of phenol",
+        "why_this_question_is_asked": "Repeated in 2025 and 2026 boards to see if you distinguish $\\text{Br}_2/\\text{CS}_2$ (monobromination) from $\\text{Br}_2/\\text{H}_2\\text{O}$ (tribromination).",
+        "common_student_mistake": "Choosing $2,4,6$-tribromophenol, which only forms in polar bromine water.",
+        "trap_zone": "Ignoring the solvent ($\\text{CS}_2$ at $273\\text{ K}$ vs aqueous $\\text{Br}_2$)."
+      },
+      "quiz_mode": {
+        "correct_option_if_mcq": "b",
+        "options": {
+          "a": "$2,4,6$-Tribromophenol",
+          "b": "A mixture of $o$-bromophenol (minor) and $p$-bromophenol (major)",
+          "c": "$o$-Bromophenol only",
+          "d": "$2,4$-Dibromophenol"
+        },
+        "visible_after_attempt": true
+      }
+    },
+    {
+      "question_id": "ALC-P-MCQ-10",
+      "year": "2024",
+      "question_type": "MCQ",
+      "marks": 1,
+      "tier": "L3",
+      "priority": "high",
+      "question_text": "Identify the major products formed when the unsymmetrical ether shown below is heated with concentrated $\\text{HI}$.",
+      "if_graph_or_diagram_required": {
+        "required": true,
+        "diagram_description_for_rendering": "Reaction arrow showing 2-methoxy-2-methylpropane (hide name) with conc. HI and heat yielding ?"
+      },
+      "visual": {
+        "kind": "structure",
+        "from_smiles": [
+          "COC(C)(C)C"
+        ],
+        "reagents": "conc. HI",
+        "conditions": "Heat",
+        "hide_name": true
+      },
+      "board_style_answer": {
+        "structured_answer": "Step 1: Identify the drawn ether as $2$-methoxy-$2$-methylpropane, $(\\text{CH}_3)_3\\text{C}-\\text{O}-\\text{CH}_3$, which has a tertiary ($3^\\circ$) alkyl group attached to oxygen.\nStep 2: After protonation by $\\text{HI}$, the bulky $3^\\circ$ group prevents $\\text{S}_\\text{N}2$ attack and instead breaks off as the stable $3^\\circ$ carbocation $(\\text{CH}_3)_3\\text{C}^+$ along with neutral $\\text{CH}_3\\text{OH}$ ($\\text{S}_\\text{N}1$ pathway).\nStep 3: $\\text{I}^-$ rapidly combines with $(\\text{CH}_3)_3\\text{C}^+$ to form $(\\text{CH}_3)_3\\text{C}-\\text{I}$ and $\\text{CH}_3\\text{OH}$.",
+        "stepwise_marking_scheme_breakdown": "1 mark for selecting the correct option (d).",
+        "final_answer_boxed": "(d) $(\\text{CH}_3)_3\\text{C}-\\text{I}$ and $\\text{CH}_3\\text{OH}$"
+      },
+      "examiner_intent_analysis": {
+        "concept_tested": "$\\text{S}_\\text{N}1$ cleavage of ethers containing a tertiary alkyl group with $\\text{HI}$",
+        "why_this_question_is_asked": "One of the highest-frequency board traps (asked in 2024, 2025, and 2026) checking if you switch from $\\text{S}_\\text{N}2$ to $\\text{S}_\\text{N}1$ for a $3^\\circ$ group.",
+        "common_student_mistake": "Applying the $\\text{S}_\\text{N}2$ rule ('smaller group takes iodine') to write $(\\text{CH}_3)_3\\text{C}-\\text{OH}$ and $\\text{CH}_3\\text{I}$.",
+        "trap_zone": "Using the $1^\\circ/2^\\circ$ smaller-group rule (which works for $(\\text{CH}_3)_2\\text{CH}-\\text{O}-\\text{CH}_3$) when a $3^\\circ$ or benzyl group is present."
+      },
+      "quiz_mode": {
+        "correct_option_if_mcq": "d",
+        "options": {
+          "a": "$(\\text{CH}_3)_3\\text{C}-\\text{OH}$ and $\\text{CH}_3\\text{I}$",
+          "b": "$(\\text{CH}_3)_3\\text{C}-\\text{I}$ and $\\text{CH}_3\\text{I}$",
+          "c": "$(\\text{CH}_3)_3\\text{C}-\\text{OH}$ and $\\text{CH}_3\\text{OH}$",
+          "d": "$(\\text{CH}_3)_3\\text{C}-\\text{I}$ and $\\text{CH}_3\\text{OH}$"
+        },
+        "visible_after_attempt": true
+      }
+    },
+    {
+      "question_id": "ALC-P-AR-11",
+      "year": "2025",
+      "question_type": "Assertion-Reason",
+      "marks": 1,
+      "tier": "L1",
+      "priority": "high",
+      "question_text": "Assertion (A): The boiling point of ethanol is higher than that of methoxymethane.\nReason (R): There is intramolecular hydrogen bonding in ethanol.",
+      "if_graph_or_diagram_required": {
+        "required": false,
+        "diagram_description_for_rendering": ""
+      },
+      "board_style_answer": {
+        "structured_answer": "Step 1: Check Assertion (A). Ethanol ($351\\text{ K}$) boils much higher than its isomer methoxymethane ($248\\text{ K}$), so A is true.\nStep 2: Check Reason (R). Ethanol molecules link to neighbouring ethanol molecules through intermolecular hydrogen bonding, not intramolecular hydrogen bonding within a single molecule. So R is false.\nStep 3: Since A is true and R is false, the correct choice is (c).",
+        "stepwise_marking_scheme_breakdown": "1 mark for selecting the correct option (c).",
+        "final_answer_boxed": "(c) A is true, but R is false."
+      },
+      "examiner_intent_analysis": {
+        "concept_tested": "Intermolecular vs intramolecular hydrogen bonding in ethanol",
+        "why_this_question_is_asked": "Tests close reading of a classic one-word CBSE trap ('intramolecular' swapped for 'intermolecular').",
+        "common_student_mistake": "Skimming the word 'hydrogen bonding' and rushing to mark option (a).",
+        "trap_zone": "Missing the prefix 'intra-' instead of 'inter-' in Reason (R)."
+      },
+      "quiz_mode": {
+        "correct_option_if_mcq": "c",
+        "options": {
+          "a": "Both A and R are true, and R is the correct explanation of A.",
+          "b": "Both A and R are true, but R is not the correct explanation of A.",
+          "c": "A is true, but R is false.",
+          "d": "A is false, but R is true."
+        },
+        "visible_after_attempt": true
+      }
+    },
+    {
+      "question_id": "ALC-P-AR-12",
+      "year": "2025",
+      "question_type": "Assertion-Reason",
+      "marks": 1,
+      "tier": "L2",
+      "priority": "high",
+      "question_text": "Assertion (A): A mixture of $o$-nitrophenol and $p$-nitrophenol can be separated by steam distillation.\nReason (R): $o$-Nitrophenol is steam volatile due to intermolecular hydrogen bonding.",
+      "if_graph_or_diagram_required": {
+        "required": false,
+        "diagram_description_for_rendering": ""
+      },
+      "board_style_answer": {
+        "structured_answer": "Step 1: Check Assertion (A). $o$-Nitrophenol and $p$-nitrophenol have very different volatilities and are separated cleanly by steam distillation, so A is true.\nStep 2: Check Reason (R). $o$-Nitrophenol is steam volatile because it forms intramolecular hydrogen bonding inside its own molecule (no clumping with neighbours). Intermolecular hydrogen bonding occurs in $p$-nitrophenol, making it less volatile. So R is false.\nStep 3: Since A is true and R is false, the correct choice is (c).",
+        "stepwise_marking_scheme_breakdown": "1 mark for selecting the correct option (c).",
+        "final_answer_boxed": "(c) A is true, but R is false."
+      },
+      "examiner_intent_analysis": {
+        "concept_tested": "Hydrogen-bonding difference between $o$-nitrophenol and $p$-nitrophenol",
+        "why_this_question_is_asked": "Asked across all three sets in 2025 to verify you do not swap intra- and intermolecular H-bonding between the two isomers.",
+        "common_student_mistake": "Marking option (a) without catching that $o$-nitrophenol has intramolecular, not intermolecular, H-bonding.",
+        "trap_zone": "Mixing up which isomer has intramolecular H-bonding ($o$-nitrophenol = ortho = neighbours on the same ring = intra)."
+      },
+      "quiz_mode": {
+        "correct_option_if_mcq": "c",
+        "options": {
+          "a": "Both A and R are true, and R is the correct explanation of A.",
+          "b": "Both A and R are true, but R is not the correct explanation of A.",
+          "c": "A is true, but R is false.",
+          "d": "A is false, but R is true."
+        },
+        "visible_after_attempt": true
+      }
+    },
+    {
+      "question_id": "ALC-P-AR-13",
+      "year": "2024",
+      "question_type": "Assertion-Reason",
+      "marks": 1,
+      "tier": "L3",
+      "priority": "high",
+      "question_text": "Assertion (A): $p$-Methoxyphenol is a stronger acid than $m$-methoxyphenol.\nReason (R): The methoxy ($-\\text{OCH}_3$) group exerts a $+R$ effect at both ortho and para positions.",
+      "if_graph_or_diagram_required": {
+        "required": false,
+        "diagram_description_for_rendering": ""
+      },
+      "board_style_answer": {
+        "structured_answer": "Step 1: Check Reason (R). Oxygen in $-\\text{OCH}_3$ donates its lone pair into the ring by resonance ($+R$ effect) specifically at the ortho and para positions. So R is true.\nStep 2: Check Assertion (A). In $p$-methoxyphenol, the strong $+R$ push increases negative charge on the phenoxide oxygen, making it less stable and weaker as an acid. At the meta position, resonance cannot reach the oxygen, so only the electron-pulling $-I$ effect of oxygen acts, making $m$-methoxyphenol stronger than $p$-methoxyphenol. Thus A is false.\nStep 3: Since A is false and R is true, the correct choice is (d).",
+        "stepwise_marking_scheme_breakdown": "1 mark for selecting the correct option (d).",
+        "final_answer_boxed": "(d) A is false, but R is true."
+      },
+      "examiner_intent_analysis": {
+        "concept_tested": "Competing $+R$ and $-I$ effects of $-\\text{OCH}_3$ at para vs meta positions in phenols",
+        "why_this_question_is_asked": "Topper-level 2024 board question testing whether you know resonance operates only at ortho/para positions and not at meta.",
+        "common_student_mistake": "Assuming para is always more acidic than meta (which is true for $-\\text{NO}_2$, but reversed for $-\\text{OCH}_3$).",
+        "trap_zone": "Forgetting that $-\\text{OCH}_3$ is electron-releasing ($+R$) at para, which weakens acidity, whereas at meta only electron-withdrawing $-I$ works."
+      },
+      "quiz_mode": {
+        "correct_option_if_mcq": "d",
+        "options": {
+          "a": "Both A and R are true, and R is the correct explanation of A.",
+          "b": "Both A and R are true, but R is not the correct explanation of A.",
+          "c": "A is true, but R is false.",
+          "d": "A is false, but R is true."
+        },
+        "visible_after_attempt": true
+      }
+    },
+    {
+      "question_id": "ALC-P-AR-14",
+      "year": "2024",
+      "question_type": "Assertion-Reason",
+      "marks": 1,
+      "tier": "L1",
+      "priority": "high",
+      "question_text": "Assertion (A): Bromination of phenol can be carried out even in the absence of a Lewis acid.\nReason (R): The $-\\text{OH}$ group of phenol has a strong activating effect on the benzene ring.",
+      "if_graph_or_diagram_required": {
+        "required": false,
+        "diagram_description_for_rendering": ""
+      },
+      "board_style_answer": {
+        "structured_answer": "Step 1: Check Assertion (A). Unlike benzene, which needs $\\text{FeBr}_3$, phenol reacts directly with $\\text{Br}_2$ in $\\text{CS}_2$ or water without any Lewis acid. So A is true.\nStep 2: Check Reason (R). The lone pair on $-\\text{OH}$ enters the ring by $+R$ resonance, making the ring so electron-rich that it polarises the $\\text{Br}-\\text{Br}$ bond on its own. So R is true and directly explains A.\nStep 3: Both A and R are true, and R correctly explains A, giving option (a).",
+        "stepwise_marking_scheme_breakdown": "1 mark for selecting the correct option (a).",
+        "final_answer_boxed": "(a) Both A and R are true, and R is the correct explanation of A."
+      },
+      "examiner_intent_analysis": {
+        "concept_tested": "Ring activation by $-\\text{OH}$ in electrophilic bromination of phenol",
+        "why_this_question_is_asked": "Directly tests NCERT Section 7.4.4(c)(ii) explaining why phenol skips $\\text{FeBr}_3$ during halogenation.",
+        "common_student_mistake": "Thinking $-\\text{OH}$ is deactivating because oxygen is electronegative (ignoring its much stronger $+R$ donation).",
+        "trap_zone": "Confusing inductive pull ($-I$) with the dominant resonance push ($+R$) of $-\\text{OH}$."
+      },
+      "quiz_mode": {
+        "correct_option_if_mcq": "a",
+        "options": {
+          "a": "Both A and R are true, and R is the correct explanation of A.",
+          "b": "Both A and R are true, but R is not the correct explanation of A.",
+          "c": "A is true, but R is false.",
+          "d": "A is false, but R is true."
+        },
+        "visible_after_attempt": true
+      }
+    },
+    {
+      "question_id": "ALC-P-AR-15",
+      "year": "2026",
+      "question_type": "Assertion-Reason",
+      "marks": 1,
+      "tier": "L2",
+      "priority": "medium",
+      "question_text": "Assertion (A): Alcohols act as Brønsted bases as well as Brønsted acids.\nReason (R): Alcohols react as both nucleophiles and electrophiles.",
+      "if_graph_or_diagram_required": {
+        "required": false,
+        "diagram_description_for_rendering": ""
+      },
+      "board_style_answer": {
+        "structured_answer": "Step 1: Check Assertion (A). Alcohols donate $\\text{H}^+$ from their polar $\\text{O}-\\text{H}$ bond (Brønsted acid) and accept $\\text{H}^+$ using lone pairs on oxygen (Brønsted base). So A is true.\nStep 2: Check Reason (R). Alcohols act as nucleophiles when the $\\text{O}-\\text{H}$ bond breaks, and as electrophiles (when protonated) when the $\\text{C}-\\text{O}$ bond breaks. So R is also true.\nStep 3: Check the link. Acting as nucleophile/electrophile is a separate NCERT property and does not explain Brønsted acidity/basicity (which comes from the polar $\\text{O}-\\text{H}$ bond and unshared electron pairs on oxygen). Hence option (b) is correct.",
+        "stepwise_marking_scheme_breakdown": "1 mark for selecting the correct option (b).",
+        "final_answer_boxed": "(b) Both A and R are true, but R is not the correct explanation of A."
+      },
+      "examiner_intent_analysis": {
+        "concept_tested": "Amphoteric Brønsted behaviour vs nucleophilic/electrophilic behaviour of alcohols",
+        "why_this_question_is_asked": "A sharp 2026 board set distinction (Set 2 asked this for option b, while Set 1 gave the true explanation for option a).",
+        "common_student_mistake": "Marking option (a) because both sentences sound closely related and both appear on consecutive pages of NCERT.",
+        "trap_zone": "Failing to test 'A because R': Brønsted acid/base behaviour is explained specifically by polar $\\text{O}-\\text{H}$ + oxygen lone pairs, not by electrophilic $\\text{C}-\\text{O}$ cleavage."
+      },
+      "quiz_mode": {
+        "correct_option_if_mcq": "b",
+        "options": {
+          "a": "Both A and R are true, and R is the correct explanation of A.",
+          "b": "Both A and R are true, but R is not the correct explanation of A.",
+          "c": "A is true, but R is false.",
+          "d": "A is false, but R is true."
+        },
+        "visible_after_attempt": true
+      }
+    }
+  ]
+}
+,
+
+
+
+
+
+
+
+
+  {
+    "question_id": "ALC-P-AR-16",
+    "year": "2026",
+    "question_type": "Assertion-Reason",
+    "marks": 1,
+    "tier": "L3",
+    "priority": "high",
+    "question_text": "Assertion (A): $(\\text{CH}_3)_3\\text{C}-\\text{O}-\\text{CH}_3$ gives $(\\text{CH}_3)_3\\text{C}-\\text{I}$ and $\\text{CH}_3\\text{OH}$ on reaction with $\\text{HI}$.\nReason (R): The reaction occurs by $\\text{S}_\\text{N}1$ mechanism.",
+    "if_graph_or_diagram_required": {
+      "required": false,
+      "diagram_description_for_rendering": ""
+    },
+    "board_style_answer": {
+      "structured_answer": "Step 1: Check Assertion (A). When $2$-methoxy-$2$-methylpropane is heated with $\\text{HI}$, the bulky $tert$-butyl group takes iodine and the methyl group leaves as methanol: $(\\text{CH}_3)_3\\text{C}-\\text{O}-\\text{CH}_3 + \\text{HI} \\rightarrow (\\text{CH}_3)_3\\text{C}-\\text{I} + \\text{CH}_3\\text{OH}$. So A is true.\nStep 2: Check Reason (R). After protonation of the ether oxygen, methanol departs slowly to generate the stable $3^\\circ$ carbocation $(\\text{CH}_3)_3\\text{C}^+$, which is then attacked rapidly by $\\text{I}^-$. This two-step carbocation route is an $\\text{S}_\\text{N}1$ mechanism, and it directly explains why the $3^\\circ$ alkyl group forms the iodide.\nStep 3: Both A and R are true, and R correctly explains A, giving option (a).",
+      "stepwise_marking_scheme_breakdown": "1 mark for selecting the correct option (a).",
+      "final_answer_boxed": "(a) Both A and R are true, and R is the correct explanation of A."
+    },
+    "examiner_intent_analysis": {
+      "concept_tested": "$\\text{S}_\\text{N}1$ mechanism of $\\text{HI}$ cleavage in tertiary alkyl ethers",
+      "why_this_question_is_asked": "Directly tests whether you know the exact mechanism switch ($\\text{S}_\\text{N}2 \\rightarrow \\text{S}_\\text{N}1$) caused by a $3^\\circ$ carbocation.",
+      "common_student_mistake": "Marking option (c) by assuming all ether cleavages with $\\text{HI}$ proceed by $\\text{S}_\\text{N}2$.",
+      "trap_zone": "Forgetting that $1^\\circ/2^\\circ$ mixed ethers follow $\\text{S}_\\text{N}2$, whereas $3^\\circ$ or benzylic ethers switch to $\\text{S}_\\text{N}1$."
+    },
+    "quiz_mode": {
+      "correct_option_if_mcq": "a",
+      "options": {
+        "a": "Both A and R are true, and R is the correct explanation of A.",
+        "b": "Both A and R are true, but R is not the correct explanation of A.",
+        "c": "A is true, but R is false.",
+        "d": "A is false, but R is true."
+      },
+      "visible_after_attempt": true
+    }
+  },
+  {
+    "question_id": "ALC-P-2M-17",
+    "year": "CBSE pattern",
+    "question_type": "2M",
+    "marks": 2,
+    "tier": "L1",
+    "priority": "medium",
+    "question_text": "(a) Classify the alcohol shown below as primary, secondary, or tertiary, state whether it is allylic or benzylic, and write its IUPAC name.\n(b) Write the IUPAC names of all monohydric phenols with molecular formula $\\text{C}_7\\text{H}_8\\text{O}$, and name the one $\\text{C}_7\\text{H}_8\\text{O}$ isomer that is an aromatic alcohol (not a phenol).",
+    "if_graph_or_diagram_required": {
+      "required": true,
+      "diagram_description_for_rendering": "2D skeletal structure of hex-1-en-3-ol (hide name)"
+    },
+    "visual": {
+      "kind": "structure",
+      "smiles": "C=CC(O)CCC",
+      "hide_name": true
+    },
+    "board_style_answer": {
+      "structured_answer": "Step 1 (Part a - classification): The $-\\text{OH}$ group is bonded to an $sp^3$ carbon attached to two other carbons, so it is a secondary ($2^\\circ$) alcohol. Because this $sp^3$ carbon sits directly next to a $\\text{C}=\\text{C}$ double bond, it is an allylic alcohol.\nStep 2 (Part a - IUPAC name): Number the $6$-carbon chain from the end closer to the $-\\text{OH}$ group (giving C-3 to $-\\text{OH}$ and C-1 to $\\text{C}=\\text{C}$): $\\text{CH}_2=\\text{CH}-\\text{CH(OH)}-\\text{CH}_2\\text{CH}_2\\text{CH}_3$ is hex-1-en-3-ol.\nStep 3 (Part b - monohydric phenols of $\\text{C}_7\\text{H}_8\\text{O}$): Moving one $-\\text{CH}_3$ around the phenol ring gives three cresols: $2$-methylphenol ($o$-cresol), $3$-methylphenol ($m$-cresol), and $4$-methylphenol ($p$-cresol).\nStep 4 (Part b - aromatic alcohol isomer): Placing $-\\text{OH}$ on the side-chain $sp^3$ carbon gives phenylmethanol (benzyl alcohol, $\\text{C}_6\\text{H}_5\\text{CH}_2\\text{OH}$), which is an aromatic (benzylic) alcohol, not a phenol.",
+      "stepwise_marking_scheme_breakdown": "0.5M for secondary allylic classification + 0.5M for hex-1-en-3-ol; 0.5M for all three methylphenols + 0.5M for benzyl alcohol / phenylmethanol.",
+      "final_answer_boxed": "(a) Secondary ($2^\\circ$) allylic alcohol; hex-1-en-3-ol | (b) $2$-Methylphenol, $3$-methylphenol, $4$-methylphenol; aromatic alcohol: phenylmethanol (benzyl alcohol)"
+    },
+    "examiner_intent_analysis": {
+      "concept_tested": "Alcohol classification ($2^\\circ$, allylic), IUPAC naming of unsaturated alcohols, and phenol vs aromatic alcohol isomers of $\\text{C}_7\\text{H}_8\\text{O}$",
+      "why_this_question_is_asked": "Combines NCERT Intext 7.1, 7.2, 7.3(iv), and Back Exercise 7.7 to test structural classification without relying on rote names.",
+      "common_student_mistake": "Calling benzyl alcohol a phenol or numbering hex-1-en-3-ol from the alkyl end as hex-5-en-4-ol.",
+      "trap_zone": "Confusing aromatic alcohol ($-\\text{OH}$ on side-chain $sp^3$ C) with phenol ($-\\text{OH}$ directly on benzene ring $sp^2$ C)."
+    },
+    "quiz_mode": {
+      "visible_after_attempt": true
+    }
+  },
+  {
+    "question_id": "ALC-P-2M-18",
+    "year": "CBSE pattern",
+    "question_type": "2M",
+    "marks": 2,
+    "tier": "L2",
+    "priority": "high",
+    "question_text": "Write the structure and name (or formula) of the major product in each of the following reactions:\n(a) Reduction of the keto-ester shown below with $\\text{NaBH}_4$ followed by hydrolysis.\n(b) $6(\\text{CH}_3)_3\\text{C}-\\text{OH} + 2\\text{Al} \\rightarrow$",
+    "if_graph_or_diagram_required": {
+      "required": true,
+      "diagram_description_for_rendering": "Reaction arrow showing methyl 2-(2-oxocyclohexyl)acetate (hide name) with NaBH4 yielding ?"
+    },
+    "visual": {
+      "kind": "structure",
+      "from_smiles": [
+        "COC(=O)CC1CCCCC1=O"
+      ],
+      "reagents": "NaBH₄",
+      "conditions": "H₂O / MeOH",
+      "hide_name": true
+    },
+    "board_style_answer": {
+      "structured_answer": "Step 1 (Part a): $\\text{NaBH}_4$ is a mild, selective reducing agent. It reduces aldehydes and ketones to alcohols but does not reduce ester ($-\\text{COOCH}_3$) groups.\nStep 2 (Part a product): Only the ring ketone ($\\text{C}=\\text{O}$) is reduced to a secondary alcohol ($-\\text{CH(OH)}-$), leaving $-\\text{CH}_2\\text{COOCH}_3$ intact to yield methyl $2$-($2$-hydroxycyclohexyl)acetate.\nStep 3 (Part b): Alcohols are weakly acidic and react with active metals like $\\text{Al}$ by breaking the $\\text{O}-\\text{H}$ bond to form aluminium alkoxide and hydrogen gas:\n$6(\\text{CH}_3)_3\\text{C}-\\text{OH} + 2\\text{Al} \\rightarrow 2[(\\text{CH}_3)_3\\text{C}-\\text{O}]_3\\text{Al} + 3\\text{H}_2\\uparrow$\nThe organic salt formed is aluminium $tert$-butoxide.",
+      "stepwise_marking_scheme_breakdown": "1M for reducing only the ketone while keeping the ester group untouched; 1M for balanced equation and aluminium tert-butoxide formula.",
+      "final_answer_boxed": "(a) Methyl $2$-($2$-hydroxycyclohexyl)acetate (ester untouched) | (b) $2[(\\text{CH}_3)_3\\text{C}-\\text{O}]_3\\text{Al} + 3\\text{H}_2$"
+    },
+    "examiner_intent_analysis": {
+      "concept_tested": "Chemoselectivity of $\\text{NaBH}_4$ vs $\\text{LiAlH}_4$ and acidic reaction of $3^\\circ$ alcohol with active metal $\\text{Al}$",
+      "why_this_question_is_asked": "Directly tests NCERT Intext 7.5(ii) and the 2025 board question on aluminium $tert$-butoxide.",
+      "common_student_mistake": "Reducing the ester group as well with $\\text{NaBH}_4$, or forgetting the subscript $3$ on $[(\\text{CH}_3)_3\\text{C}-\\text{O}]_3\\text{Al}$ since $\\text{Al}$ is trivalent.",
+      "trap_zone": "Treating $\\text{NaBH}_4$ as strong enough to reduce esters or carboxylic acids (only $\\text{LiAlH}_4$ does that)."
+    },
+    "quiz_mode": {
+      "visible_after_attempt": true
+    }
+  },
+  {
+    "question_id": "ALC-P-2M-19",
+    "year": "2025",
+    "question_type": "2M",
+    "marks": 2,
+    "tier": "L1",
+    "priority": "high",
+    "question_text": "Explain the mechanism of acid-catalysed hydration of ethene to yield ethanol:\n$\\text{CH}_2=\\text{CH}_2 + \\text{H}_2\\text{O} \\xrightarrow{\\text{H}^+} \\text{CH}_3\\text{CH}_2\\text{OH}$",
+    "if_graph_or_diagram_required": {
+      "required": false,
+      "diagram_description_for_rendering": ""
+    },
+    "board_style_answer": {
+      "structured_answer": "Step 1 (Protonation of alkene to form carbocation): Water and acid first form hydronium ion ($\\text{H}_2\\text{O} + \\text{H}^+ \\rightarrow \\text{H}_3\\text{O}^+$). The $\\pi$-electrons of ethene attack $\\text{H}_3\\text{O}^+$ to form the ethyl carbocation:\n$\\text{CH}_2=\\text{CH}_2 + \\text{H}_3\\text{O}^+ \\rightarrow \\text{CH}_3-\\text{CH}_2^+ + \\text{H}_2\\text{O}$\nStep 2 (Nucleophilic attack of water): A lone pair on the oxygen atom of a water molecule attacks the positively charged carbon of the ethyl carbocation to form protonated ethanol:\n$\\text{CH}_3-\\text{CH}_2^+ + \\text{H}_2\\text{O} \\rightarrow \\text{CH}_3-\\text{CH}_2-\\text{O}^+\\text{H}_2$\nStep 3 (Deprotonation to form ethanol): Another water molecule removes a proton from protonated ethanol, giving ethanol and regenerating the $\\text{H}_3\\text{O}^+$ catalyst:\n$\\text{CH}_3-\\text{CH}_2-\\text{O}^+\\text{H}_2 + \\text{H}_2\\text{O} \\rightarrow \\text{CH}_3\\text{CH}_2\\text{OH} + \\text{H}_3\\text{O}^+$",
+      "stepwise_marking_scheme_breakdown": "1M for Step 1 (electrophilic attack of H3O+ and carbocation formation); 0.5M for Step 2 (nucleophilic attack of H2O); 0.5M for Step 3 (deprotonation regenerating H3O+).",
+      "final_answer_boxed": "3-step mechanism: Protonation to $\\text{CH}_3\\text{CH}_2^+$ $\\rightarrow$ $\\text{H}_2\\text{O}$ attack to $\\text{CH}_3\\text{CH}_2\\text{OH}_2^+$ $\\rightarrow$ deprotonation to $\\text{CH}_3\\text{CH}_2\\text{OH}$"
+    },
+    "examiner_intent_analysis": {
+      "concept_tested": "Three-step mechanism of acid-catalysed hydration of alkenes",
+      "why_this_question_is_asked": "One of the three guaranteed NCERT mechanisms in Chapter 7, asked repeatedly across 2023, 2025, and 2026 papers.",
+      "common_student_mistake": "Forgetting to show the positive charge on oxygen in $\\text{CH}_3\\text{CH}_2\\text{OH}_2^+$ or failing to regenerate $\\text{H}_3\\text{O}^+$ in Step 3.",
+      "trap_zone": "Writing the dehydration mechanism ($443\\text{ K}$) in reverse without using $\\text{H}_3\\text{O}^+$ as shown in NCERT."
+    },
+    "quiz_mode": {
+      "visible_after_attempt": true
+    }
+  },
+  {
+    "question_id": "ALC-P-2M-20",
+    "year": "2025",
+    "question_type": "2M",
+    "marks": 2,
+    "tier": "L1",
+    "priority": "high",
+    "question_text": "Write the mechanism of dehydration of ethyl alcohol with concentrated $\\text{H}_2\\text{SO}_4$ at $413\\text{ K}$ to form ethoxyethane. Why is this method not suitable for preparing ethers from secondary or tertiary alcohols?",
+    "if_graph_or_diagram_required": {
+      "required": false,
+      "diagram_description_for_rendering": ""
+    },
+    "board_style_answer": {
+      "structured_answer": "Step 1 (Protonation of ethanol): The lone pair on ethanol oxygen accepts a proton from acid to form protonated ethanol (ethyl oxonium ion):\n$\\text{CH}_3\\text{CH}_2-\\text{OH} + \\text{H}^+ \\rightarrow \\text{CH}_3\\text{CH}_2-\\text{O}^+\\text{H}_2$\nStep 2 (Nucleophilic $\\text{S}_\\text{N}2$ attack): A second neutral ethanol molecule uses its oxygen lone pair to attack the $\\alpha$-carbon of protonated ethanol, pushing out water in one concerted step:\n$\\text{CH}_3\\text{CH}_2\\text{OH} + \\text{CH}_3\\text{CH}_2-\\text{O}^+\\text{H}_2 \\rightarrow \\text{CH}_3\\text{CH}_2-\\text{O}^+(\\text{H})-\\text{CH}_2\\text{CH}_3 + \\text{H}_2\\text{O}$\nStep 3 (Deprotonation): The protonated ether loses $\\text{H}^+$ to yield ethoxyethane and regenerate the acid catalyst:\n$\\text{CH}_3\\text{CH}_2-\\text{O}^+(\\text{H})-\\text{CH}_2\\text{CH}_3 \\rightarrow \\text{CH}_3\\text{CH}_2-\\text{O}-\\text{CH}_2\\text{CH}_3 + \\text{H}^+$\nStep 4 (Why $2^\\circ/3^\\circ$ alcohols fail): Because Step 2 is an $\\text{S}_\\text{N}2$ attack, bulky $2^\\circ$ and $3^\\circ$ alkyl groups block substitution, so elimination wins and alkenes are formed instead of ethers.",
+      "stepwise_marking_scheme_breakdown": "0.5M for Step 1 + 0.5M for Step 2 (SN2 attack) + 0.5M for Step 3 (deprotonation); 0.5M for steric hindrance / elimination over substitution reason.",
+      "final_answer_boxed": "$\\text{S}_\\text{N}2$ mechanism giving $\\text{CH}_3\\text{CH}_2\\text{OCH}_2\\text{CH}_3$; $2^\\circ/3^\\circ$ alcohols undergo elimination to alkenes instead"
+    },
+    "examiner_intent_analysis": {
+      "concept_tested": "Bimolecular $\\text{S}_\\text{N}2$ acid dehydration of $1^\\circ$ alcohols at $413\\text{ K}$ and its limitation for $2^\\circ/3^\\circ$ alcohols",
+      "why_this_question_is_asked": "High-frequency 2023 and 2025 PYQ paired with NCERT Exercise 7.27.",
+      "common_student_mistake": "Confusing $413\\text{ K}$ (ether formation via $\\text{S}_\\text{N}2$) with $443\\text{ K}$ (ethene formation via carbocation).",
+      "trap_zone": "Drawing a carbocation intermediate in the $413\\text{ K}$ mechanism instead of a concerted $\\text{S}_\\text{N}2$ displacement of water."
+    },
+    "quiz_mode": {
+      "visible_after_attempt": true
+    }
+  },
+  {
+    "question_id": "ALC-P-2M-21",
+    "year": "2023",
+    "question_type": "2M",
+    "marks": 2,
+    "tier": "L2",
+    "priority": "high",
+    "question_text": "Which of the following is an appropriate set of reactants for the preparation of $1$-methoxy-$4$-nitrobenzene by Williamson synthesis, and why?\nSet (i): $p\\text{-O}_2\\text{N}-\\text{C}_6\\text{H}_4-\\text{ONa} + \\text{CH}_3\\text{Br}$\nSet (ii): $p\\text{-O}_2\\text{N}-\\text{C}_6\\text{H}_4-\\text{Br} + \\text{CH}_3\\text{ONa}$",
+    "if_graph_or_diagram_required": {
+      "required": false,
+      "diagram_description_for_rendering": ""
+    },
+    "board_style_answer": {
+      "structured_answer": "Step 1 (Select the correct set): Set (i), sodium $4$-nitrophenoxide ($p\\text{-O}_2\\text{N}-\\text{C}_6\\text{H}_4-\\text{ONa}$) with bromomethane ($\\text{CH}_3\\text{Br}$), is the appropriate pair.\nStep 2 (Reason): Williamson synthesis requires an $\\text{S}_\\text{N}2$ attack of the phenoxide/alkoxide ion on an unhindered primary alkyl halide ($\\text{CH}_3\\text{Br}$).\nStep 3 (Why Set ii fails): In Set (ii), the aryl halide $1$-bromo-$4$-nitrobenzene has a strong $\\text{C}_{sp^2}-\\text{Br}$ bond with partial double-bond character due to resonance, so it resists nucleophilic substitution by $\\text{CH}_3\\text{O}^-$ under normal Williamson conditions.\nStep 4 (Equation): $p\\text{-O}_2\\text{N}-\\text{C}_6\\text{H}_4-\\text{ONa} + \\text{CH}_3\\text{Br} \\rightarrow p\\text{-O}_2\\text{N}-\\text{C}_6\\text{H}_4-\\text{OCH}_3 + \\text{NaBr}$",
+      "stepwise_marking_scheme_breakdown": "0.5M for identifying Set (i); 1M for SN2 on primary alkyl halide + aryl C-Br partial double-bond character reason; 0.5M for balanced equation.",
+      "final_answer_boxed": "Set (i): $p\\text{-O}_2\\text{N}-\\text{C}_6\\text{H}_4-\\text{ONa} + \\text{CH}_3\\text{Br}$"
+    },
+    "examiner_intent_analysis": {
+      "concept_tested": "Reactant selection in Williamson synthesis of aryl alkyl ethers",
+      "why_this_question_is_asked": "Direct NCERT Intext 7.11 and 2023 board question verifying that the halogen must sit on the primary alkyl group, never on the benzene ring.",
+      "common_student_mistake": "Picking Set (ii) by thinking the $-\\text{NO}_2$ group makes bromobenzene react faster than $\\text{CH}_3\\text{Br}$ in standard Williamson synthesis.",
+      "trap_zone": "Forgetting that aryl halides resist $\\text{S}_\\text{N}2$ cleavage because of $\\text{C}_{sp^2}-\\text{X}$ partial double-bond character."
+    },
+    "quiz_mode": {
+      "visible_after_attempt": true
+    }
+  },
+  {
+    "question_id": "ALC-P-2M-22",
+    "year": "CBSE pattern",
+    "question_type": "2M",
+    "marks": 2,
+    "tier": "L1",
+    "priority": "high",
+    "question_text": "(a) Give one simple chemical test to distinguish between phenol and cyclohexanol, and briefly state why phenol is more acidic than cyclohexanol.\n(b) Name the two enzymes involved in fermenting sucrose to ethanol, and name the two substances added to denature commercial ethanol.",
+    "if_graph_or_diagram_required": {
+      "required": false,
+      "diagram_description_for_rendering": ""
+    },
+    "board_style_answer": {
+      "structured_answer": "Step 1 (Part a - distinguishing test): Add neutral aqueous $\\text{FeCl}_3$ (or bromine water) to each compound. Phenol gives a violet colour with neutral $\\text{FeCl}_3$ (or a white precipitate of $2,4,6$-tribromophenol with $\\text{Br}_2/\\text{H}_2\\text{O}$: $\\text{C}_6\\text{H}_5\\text{OH} + 3\\text{Br}_2(\\text{aq}) \\rightarrow \\text{C}_6\\text{H}_2\\text{Br}_3\\text{OH}\\downarrow + 3\\text{HBr}$). Cyclohexanol gives no violet colour and no white precipitate.\nStep 2 (Part a - acidity reason): Phenol loses $\\text{H}^+$ to form the phenoxide ion ($\\text{C}_6\\text{H}_5\\text{O}^-$), whose negative charge is spread over the benzene ring by resonance. In cyclohexoxide ion ($\\text{C}_6\\text{H}_{11}\\text{O}^-$), no resonance occurs and the negative charge stays stuck on oxygen.\nStep 3 (Part b - fermentation enzymes): Invertase converts sucrose to glucose and fructose ($\\text{C}_{12}\\text{H}_{22}\\text{O}_{11} + \\text{H}_2\\text{O} \\xrightarrow{\\text{invertase}} 2\\text{C}_6\\text{H}_{12}\\text{O}_6$), and zymase ferments them anaerobically to ethanol ($\\text{C}_6\\text{H}_{12}\\text{O}_6 \\xrightarrow{\\text{zymase}} 2\\text{C}_2\\text{H}_5\\text{OH} + 2\\text{CO}_2$).\nStep 4 (Part b - denaturation): Commercial ethanol is made unfit for drinking by adding copper sulphate ($\\text{CuSO}_4$, for colour) and pyridine (for foul smell).",
+      "stepwise_marking_scheme_breakdown": "0.5M for distinguishing test with observations + 0.5M for phenoxide resonance explanation; 0.5M for invertase and zymase + 0.5M for CuSO4 and pyridine.",
+      "final_answer_boxed": "(a) Neutral $\\text{FeCl}_3$ (violet with phenol) or $\\text{Br}_2/\\text{H}_2\\text{O}$ (white ppt); phenoxide resonance | (b) Invertase & zymase; $\\text{CuSO}_4$ & pyridine"
+    },
+    "examiner_intent_analysis": {
+      "concept_tested": "Phenol vs aliphatic alcohol distinguishing tests, phenoxide stability, and commercial ethanol fermentation/denaturation",
+      "why_this_question_is_asked": "Covers the 2023 board staple on phenol vs cyclohexanol plus the high-yield NCERT Section 7.5 commercial ethanol facts.",
+      "common_student_mistake": "Forgetting to state the negative observation for cyclohexanol or mixing up invertase and zymase.",
+      "trap_zone": "Writing Lucas reagent (which distinguishes $1^\\circ/2^\\circ/3^\\circ$ alcohols) instead of $\\text{FeCl}_3$ or $\\text{Br}_2/\\text{H}_2\\text{O}$ for phenol vs cyclohexanol."
+    },
+    "quiz_mode": {
+      "visible_after_attempt": true
+    }
+  },
+  {
+    "question_id": "ALC-P-3M-23",
+    "year": "2026",
+    "question_type": "3M",
+    "marks": 3,
+    "tier": "L1",
+    "priority": "high",
+    "question_text": "Write the chemical equation involved in each of the following reactions:\n(a) Reimer-Tiemann reaction\n(b) Kolbe's reaction\n(c) Friedel-Crafts acylation of anisole",
+    "if_graph_or_diagram_required": {
+      "required": false,
+      "diagram_description_for_rendering": ""
+    },
+    "board_style_answer": {
+      "structured_answer": "Step 1 (a - Reimer-Tiemann reaction): Phenol reacts with chloroform and aqueous $\\text{NaOH}$ to form a benzal chloride intermediate, which on alkaline hydrolysis and acidification gives salicylaldehyde ($2$-hydroxybenzaldehyde):\n$\\text{C}_6\\text{H}_5\\text{OH} + \\text{CHCl}_3 + 3\\text{NaOH}(\\text{aq}) \\xrightarrow{340\\text{ K}} o\\text{-NaO}-\\text{C}_6\\text{H}_4-\\text{CHO} + 3\\text{NaCl} + 2\\text{H}_2\\text{O}$\n$o\\text{-NaO}-\\text{C}_6\\text{H}_4-\\text{CHO} \\xrightarrow{\\text{H}^+} o\\text{-HO}-\\text{C}_6\\text{H}_4-\\text{CHO}$ ($2$-hydroxybenzaldehyde)\nStep 2 (b - Kolbe's reaction): Phenol is converted by $\\text{NaOH}$ to sodium phenoxide, which reacts with $\\text{CO}_2$ followed by acidification to yield salicylic acid ($2$-hydroxybenzoic acid):\n$\\text{C}_6\\text{H}_5\\text{OH} + \\text{NaOH} \\rightarrow \\text{C}_6\\text{H}_5\\text{ONa} + \\text{H}_2\\text{O}$\n$\\text{C}_6\\text{H}_5\\text{ONa} \\xrightarrow{\\text{(i) CO}_2,\\ \\text{(ii) H}^+} o\\text{-HO}-\\text{C}_6\\text{H}_4-\\text{COOH}$ ($2$-hydroxybenzoic acid)\nStep 3 (c - Friedel-Crafts acylation of anisole): Anisole reacts with ethanoyl chloride in the presence of anhydrous $\\text{AlCl}_3$ to give $4$-methoxyacetophenone as major product and $2$-methoxyacetophenone as minor product:\n$\\text{C}_6\\text{H}_5\\text{OCH}_3 + \\text{CH}_3\\text{COCl} \\xrightarrow{\\text{anhyd. AlCl}_3} p\\text{-CH}_3\\text{O}-\\text{C}_6\\text{H}_4-\\text{COCH}_3\\text{ (major)} + o\\text{-CH}_3\\text{O}-\\text{C}_6\\text{H}_4-\\text{COCH}_3\\text{ (minor)} + \\text{HCl}$",
+      "stepwise_marking_scheme_breakdown": "1M for Reimer-Tiemann with CHCl3/aq. NaOH and H+ step; 1M for Kolbe with NaOH, CO2, and H+ step; 1M for anisole acylation with anhyd. AlCl3 marking para as major.",
+      "final_answer_boxed": "(a) $2$-Hydroxybenzaldehyde | (b) $2$-Hydroxybenzoic acid | (c) $4$-Methoxyacetophenone (major) + $2$-methoxyacetophenone (minor)"
+    },
+    "examiner_intent_analysis": {
+      "concept_tested": "Core named reactions of phenol and electrophilic acylation of anisole",
+      "why_this_question_is_asked": "Exact 2026 board 3M question across all three sets; the highest-ROI named-reaction trio in Chapter 7.",
+      "common_student_mistake": "Omitting the final acidification ($\\text{H}^+$) step in Reimer-Tiemann/Kolbe or forgetting 'anhydrous' before $\\text{AlCl}_3$.",
+      "trap_zone": "Swapping Reimer-Tiemann (gives $-\\text{CHO}$, salicylaldehyde) with Kolbe's reaction (gives $-\\text{COOH}$, salicylic acid)."
+    },
+    "quiz_mode": {
+      "visible_after_attempt": true
+    }
+  },
+  {
+    "question_id": "ALC-P-3M-24",
+    "year": "2025",
+    "question_type": "3M",
+    "marks": 3,
+    "tier": "L2",
+    "priority": "high",
+    "question_text": "(a) Can sodium ethoxide and $tert$-butyl chloride be used for the preparation of $tert$-butyl ethyl ether? Give a suitable explanation, and suggest the appropriate starting materials with a balanced equation.\n(b) Give the IUPAC name of $tert$-butyl ethyl ether.",
+    "if_graph_or_diagram_required": {
+      "required": false,
+      "diagram_description_for_rendering": ""
+    },
+    "board_style_answer": {
+      "structured_answer": "Step 1 (Part a - feasibility): No, sodium ethoxide ($\\text{CH}_3\\text{CH}_2\\text{ONa}$) and $tert$-butyl chloride ($(\\text{CH}_3)_3\\text{C}-\\text{Cl}$) cannot be used to prepare $tert$-butyl ethyl ether.\nStep 2 (Part a - reason and unwanted product): Sodium ethoxide is not only a nucleophile but also a strong base. Because $tert$-butyl chloride is a bulky $3^\\circ$ alkyl halide, $\\text{S}_\\text{N}2$ substitution is blocked and elimination dominates, producing $2$-methylpropene instead of ether:\n$(\\text{CH}_3)_3\\text{C}-\\text{Cl} + \\text{CH}_3\\text{CH}_2\\text{ONa} \\rightarrow (\\text{CH}_3)_2\\text{C}=\\text{CH}_2 + \\text{CH}_3\\text{CH}_2\\text{OH} + \\text{NaCl}$\nStep 3 (Part a - correct pair): Flip the reactants so the alkyl halide is primary (chloroethane) and the bulky group is the alkoxide (sodium $tert$-butoxide):\n$(\\text{CH}_3)_3\\text{C}-\\text{ONa} + \\text{CH}_3\\text{CH}_2\\text{Cl} \\rightarrow (\\text{CH}_3)_3\\text{C}-\\text{O}-\\text{CH}_2\\text{CH}_3 + \\text{NaCl}$\nStep 4 (Part b - IUPAC name): The longest chain is a $3$-carbon propane chain with both an ethoxy group and a methyl group on carbon $2$: $2$-ethoxy-$2$-methylpropane.",
+      "stepwise_marking_scheme_breakdown": "0.5M for 'No' + 0.5M for strong base / elimination to 2-methylpropene; 1M for sodium tert-butoxide + chloroethane equation; 1M for 2-ethoxy-2-methylpropane.",
+      "final_answer_boxed": "(a) No (gives $2$-methylpropene); use $(\\text{CH}_3)_3\\text{C}-\\text{ONa} + \\text{CH}_3\\text{CH}_2\\text{Cl}$ | (b) $2$-Ethoxy-$2$-methylpropane"
+    },
+    "examiner_intent_analysis": {
+      "concept_tested": "Limitation of Williamson synthesis with $3^\\circ$ halides, reactant reversal, and ether IUPAC naming",
+      "why_this_question_is_asked": "Exact 2025 board question (variants asked in all three sets) taken straight from NCERT Example 7.6.",
+      "common_student_mistake": "Forgetting to name the elimination product ($2$-methylpropene) or writing $tert$-butyl ethyl ether as the IUPAC name.",
+      "trap_zone": "Using $3^\\circ$ halide instead of $1^\\circ$ halide; remember the golden rule: 'Primary halide + bulky alkoxide'."
+    },
+    "quiz_mode": {
+      "visible_after_attempt": true
+    }
+  },
+  {
+    "question_id": "ALC-P-3M-25",
+    "year": "CBSE pattern",
+    "question_type": "3M",
+    "marks": 3,
+    "tier": "L2",
+    "priority": "high",
+    "question_text": "Write the balanced chemical equations and name the major organic product formed in each of the following reactions:\n(a) But-1-ene reacts with $\\text{B}_2\\text{H}_6$ followed by oxidation with $\\text{H}_2\\text{O}_2/\\text{OH}^-$.\n(b) Phenol is (i) distilled with $\\text{Zn}$ dust, and (ii) oxidised with $\\text{Na}_2\\text{Cr}_2\\text{O}_7$ in $\\text{H}_2\\text{SO}_4$.\n(c) Vapours of $2$-methylpropan-$2$-ol are passed over heated $\\text{Cu}$ at $573\\text{ K}$.",
+    "if_graph_or_diagram_required": {
+      "required": false,
+      "diagram_description_for_rendering": ""
+    },
+    "board_style_answer": {
+      "structured_answer": "Step 1 (a - hydroboration-oxidation): Diborane adds to but-1-ene to form tributylborane, which alkaline $\\text{H}_2\\text{O}_2$ oxidises to the anti-Markovnikov primary alcohol, butan-1-ol:\n$6\\text{CH}_3\\text{CH}_2\\text{CH}=\\text{CH}_2 + \\text{B}_2\\text{H}_6 \\rightarrow 2(\\text{CH}_3\\text{CH}_2\\text{CH}_2\\text{CH}_2)_3\\text{B}$\n$(\\text{CH}_3\\text{CH}_2\\text{CH}_2\\text{CH}_2)_3\\text{B} + 3\\text{H}_2\\text{O}_2 \\xrightarrow{\\text{OH}^-} 3\\text{CH}_3\\text{CH}_2\\text{CH}_2\\text{CH}_2\\text{OH} + \\text{B(OH)}_3$\nStep 2 (b(i) - phenol with $\\text{Zn}$ dust): Heating phenol with zinc dust cleaves the $\\text{C}-\\text{O}$ bond to yield benzene:\n$\\text{C}_6\\text{H}_5\\text{OH} + \\text{Zn} \\xrightarrow{\\Delta} \\text{C}_6\\text{H}_6 + \\text{ZnO}$\nStep 3 (b(ii) - chromic acid oxidation of phenol): Oxidation of phenol with $\\text{Na}_2\\text{Cr}_2\\text{O}_7/\\text{H}_2\\text{SO}_4$ produces a conjugated diketone, benzoquinone:\n$\\text{C}_6\\text{H}_5\\text{OH} \\xrightarrow{\\text{Na}_2\\text{Cr}_2\\text{O}_7,\\ \\text{H}_2\\text{SO}_4} \\text{O}=\\text{C}_6\\text{H}_4=\\text{O}$ (benzoquinone)\nStep 4 (c - $3^\\circ$ alcohol over $\\text{Cu}/573\\text{ K}$): Because $2$-methylpropan-$2$-ol has no $\\alpha$-hydrogen, it undergoes dehydration instead of oxidation to give $2$-methylpropene:\n$(\\text{CH}_3)_3\\text{C}-\\text{OH} \\xrightarrow{\\text{Cu},\\ 573\\text{ K}} (\\text{CH}_3)_2\\text{C}=\\text{CH}_2 + \\text{H}_2\\text{O}$",
+      "stepwise_marking_scheme_breakdown": "1M for hydroboration-oxidation yielding butan-1-ol; 0.5M for benzene + 0.5M for benzoquinone; 1M for dehydration to 2-methylpropene.",
+      "final_answer_boxed": "(a) Butan-1-ol | (b) (i) Benzene, (ii) Benzoquinone | (c) $2$-Methylpropene"
+    },
+    "examiner_intent_analysis": {
+      "concept_tested": "Hydroboration-oxidation, phenol $\\text{Zn}$ reduction and oxidation, and $3^\\circ$ alcohol dehydration over heated $\\text{Cu}$",
+      "why_this_question_is_asked": "Combines four repeated 2023–2025 board product-prediction prompts into one zero-orphan drill.",
+      "common_student_mistake": "Writing butan-2-ol in hydroboration-oxidation or writing 'no reaction' for a $3^\\circ$ alcohol over $\\text{Cu}/573\\text{ K}$.",
+      "trap_zone": "$3^\\circ$ alcohols resist $\\text{CrO}_3/\\text{PCC}$, but over heated $\\text{Cu}$ at $573\\text{ K}$ they actively dehydrate to alkenes."
+    },
+    "quiz_mode": {
+      "visible_after_attempt": true
+    }
+  },
+  {
+    "question_id": "ALC-P-3M-26",
+    "year": "CBSE pattern",
+    "question_type": "3M",
+    "marks": 3,
+    "tier": "L3",
+    "priority": "high",
+    "question_text": "(a) Write the mechanism of acid-catalysed dehydration of ethanol to yield ethene at $443\\text{ K}$.\n(b) When the secondary alcohol shown below is heated with $\\text{HBr}$, the major product is $2$-bromo-$2$-methylbutane rather than $2$-bromo-$3$-methylbutane. Identify the drawn alcohol and explain why this rearranged product forms.",
+    "if_graph_or_diagram_required": {
+      "required": true,
+      "diagram_description_for_rendering": "Reaction arrow showing 3-methylbutan-2-ol (hide name) with HBr and heat yielding ?"
+    },
+    "visual": {
+      "kind": "structure",
+      "from_smiles": [
+        "CC(C)C(O)C"
+      ],
+      "reagents": "HBr",
+      "conditions": "Heat",
+      "hide_name": true
+    },
+    "board_style_answer": {
+      "structured_answer": "Step 1 (a - Protonation, fast): Ethanol accepts a proton from $\\text{conc. H}_2\\text{SO}_4$ to form ethyl oxonium ion:\n$\\text{CH}_3\\text{CH}_2-\\text{OH} + \\text{H}^+ \\xrightarrow{\\text{fast}} \\text{CH}_3\\text{CH}_2-\\text{O}^+\\text{H}_2$\nStep 2 (a - Carbocation formation, slow RDS): The $\\text{C}-\\text{O}$ bond breaks heterolytically to lose water and form the ethyl carbocation (slowest, rate-determining step):\n$\\text{CH}_3\\text{CH}_2-\\text{O}^+\\text{H}_2 \\xrightarrow{\\text{slow}} \\text{CH}_3\\text{CH}_2^+ + \\text{H}_2\\text{O}$\nStep 3 (a - Proton loss, fast): Loss of a $\\beta$-proton forms the double bond of ethene and regenerates the $\\text{H}^+$ catalyst:\n$\\text{CH}_3\\text{CH}_2^+ \\xrightarrow{\\text{fast}} \\text{CH}_2=\\text{CH}_2 + \\text{H}^+$\nStep 4 (b - Identification and $1,2$-hydride shift): The drawn alcohol is $3$-methylbutan-$2$-ol ($\\text{CH}_3\\text{CH}(\\text{CH}_3)\\text{CH}(\\text{OH})\\text{CH}_3$). Protonation and loss of $\\text{H}_2\\text{O}$ first give a $2^\\circ$ carbocation, $\\text{CH}_3\\text{CH}(\\text{CH}_3)\\text{CH}^+\\text{CH}_3$. A hydrogen atom with its bonding electron pair shifts from carbon $3$ to carbon $2$ ($1,2$-hydride shift) to create the much more stable $3^\\circ$ carbocation, $(\\text{CH}_3)_2\\text{C}^+\\text{CH}_2\\text{CH}_3$. Attack by $\\text{Br}^-$ then gives $2$-bromo-$2$-methylbutane ($(\\text{CH}_3)_2\\text{C}(\\text{Br})\\text{CH}_2\\text{CH}_3$).",
+      "stepwise_marking_scheme_breakdown": "2M for 443 K dehydration mechanism (0.5M Step 1 + 1M Step 2 marked slow + 0.5M Step 3); 1M for identifying 3-methylbutan-2-ol and showing the 1,2-hydride shift from 2° to 3° carbocation.",
+      "final_answer_boxed": "(a) 3-step carbocation elimination to $\\text{CH}_2=\\text{CH}_2$ | (b) $3$-Methylbutan-$2$-ol; $1,2$-hydride shift converts $2^\\circ$ to stable $3^\\circ$ carbocation"
+    },
+    "examiner_intent_analysis": {
+      "concept_tested": "$443\\text{ K}$ dehydration mechanism and carbocation rearrangement via $1,2$-hydride shift",
+      "why_this_question_is_asked": "Pairs the #1 most-asked Chapter 7 mechanism (2023, 2024, 2026) with NCERT Exercise 7.33 (the exact NCERT carbocation shift problem).",
+      "common_student_mistake": "Forgetting to mark Step 2 as the slow (rate-determining) step, or shifting a methyl group instead of the C-3 hydrogen.",
+      "trap_zone": "Directly substituting $-\\text{OH}$ with $-\\text{Br}$ without checking whether the intermediate $2^\\circ$ carbocation can rearrange into a $3^\\circ$ carbocation."
+    },
+    "quiz_mode": {
+      "visible_after_attempt": true
+    }
+  },
+  {
+    "question_id": "ALC-P-3M-27",
+    "year": "CBSE pattern",
+    "question_type": "3M",
+    "marks": 3,
+    "tier": "L2",
+    "priority": "high",
+    "question_text": "Show how you would carry out the following organic conversions (in not more than two steps each):\n(a) Phenol to aspirin ($2$-acetoxybenzoic acid)\n(b) Chlorobenzene to phenol\n(c) Propanone to $2$-methylpropan-$2$-ol",
+    "if_graph_or_diagram_required": {
+      "required": false,
+      "diagram_description_for_rendering": ""
+    },
+    "board_style_answer": {
+      "structured_answer": "Step 1 (a - Phenol to aspirin): First convert phenol to salicylic acid by Kolbe's reaction, then acetylate the phenolic $-\\text{OH}$ group using acetic anhydride in acid medium:\n$\\text{C}_6\\text{H}_5\\text{OH} \\xrightarrow{\\text{(i) NaOH},\\ \\text{(ii) CO}_2,\\ \\text{(iii) H}^+} o\\text{-HO}-\\text{C}_6\\text{H}_4-\\text{COOH}$ (salicylic acid)\n$o\\text{-HO}-\\text{C}_6\\text{H}_4-\\text{COOH} + (\\text{CH}_3\\text{CO})_2\\text{O} \\xrightarrow{\\text{H}^+} o\\text{-}(\\text{CH}_3\\text{COO})-\\text{C}_6\\text{H}_4-\\text{COOH}\\text{ (aspirin)} + \\text{CH}_3\\text{COOH}$\nStep 2 (b - Chlorobenzene to phenol): Fuse chlorobenzene with $\\text{NaOH}$ at $623\\text{ K}$ and $300\\text{ atm}$ pressure to form sodium phenoxide, then acidify with $\\text{HCl}$:\n$\\text{C}_6\\text{H}_5\\text{Cl} + 2\\text{NaOH} \\xrightarrow{623\\text{ K},\\ 300\\text{ atm}} \\text{C}_6\\text{H}_5\\text{ONa} + \\text{NaCl} + \\text{H}_2\\text{O}$\n$\\text{C}_6\\text{H}_5\\text{ONa} + \\text{HCl} \\rightarrow \\text{C}_6\\text{H}_5\\text{OH} + \\text{NaCl}$\nStep 3 (c - Propanone to $2$-methylpropan-$2$-ol): Add methylmagnesium bromide in dry ether to propanone, followed by acid hydrolysis:\n$\\text{CH}_3\\text{COCH}_3 + \\text{CH}_3\\text{MgBr} \\xrightarrow{\\text{dry ether}} (\\text{CH}_3)_3\\text{C}-\\text{OMgBr} \\xrightarrow{\\text{H}_2\\text{O}/\\text{H}^+} (\\text{CH}_3)_3\\text{C}-\\text{OH} + \\text{Mg(OH)Br}$",
+      "stepwise_marking_scheme_breakdown": "1M for each complete conversion with exact reagents, temperature/pressure conditions, and intermediate.",
+      "final_answer_boxed": "(a) Kolbe $\\rightarrow$ $(\\text{CH}_3\\text{CO})_2\\text{O}/\\text{H}^+$ | (b) $\\text{NaOH}$ ($623\\text{ K}, 300\\text{ atm}$) $\\rightarrow$ $\\text{HCl}$ | (c) $\\text{CH}_3\\text{MgBr}$/dry ether $\\rightarrow$ $\\text{H}_2\\text{O}/\\text{H}^+$"
+    },
+    "examiner_intent_analysis": {
+      "concept_tested": "Two-step phenol-to-aspirin synthesis, haloarene fusion, and Grignard addition to ketones",
+      "why_this_question_is_asked": "Covers three repeated 2023–2026 conversion prompts (aspirin acetylation, chlorobenzene fusion, and ketone + Grignard).",
+      "common_student_mistake": "Omitting $623\\text{ K}$ and $300\\text{ atm}$ in chlorobenzene fusion or acetylating the $-\\text{COOH}$ group instead of phenolic $-\\text{OH}$.",
+      "trap_zone": "Forgetting dry ether and the hydrolysis step ($\\text{H}_2\\text{O}/\\text{H}^+$) in Grignard synthesis."
+    },
+    "quiz_mode": {
+      "visible_after_attempt": true
+    }
+  },
+  {
+    "question_id": "ALC-P-3M-28",
+    "year": "CBSE pattern",
+    "question_type": "3M",
+    "marks": 3,
+    "tier": "L3",
+    "priority": "high",
+    "question_text": "(a) Write the chemical equations for heating (i) anisole ($\\text{C}_6\\text{H}_5\\text{OCH}_3$) and (ii) benzyl ethyl ether ($\\text{C}_6\\text{H}_5\\text{CH}_2\\text{OCH}_2\\text{CH}_3$) with concentrated $\\text{HI}$.\n(b) Write the mechanism of reaction of methoxymethane ($\\text{CH}_3\\text{OCH}_3$) with $\\text{HI}$.\n(c) Why is the $\\text{C}-\\text{O}$ bond length in phenol ($136\\text{ pm}$) shorter than that in methanol ($142\\text{ pm}$)?",
+    "if_graph_or_diagram_required": {
+      "required": false,
+      "diagram_description_for_rendering": ""
+    },
+    "board_style_answer": {
+      "structured_answer": "Step 1 (a - Ether cleavage equations):\n(i) Anisole: The $\\text{C}_{sp^2}-\\text{O}$ aryl bond is strong due to partial double-bond character, so $\\text{I}^-$ breaks only the weaker $\\text{O}-\\text{CH}_3$ bond:\n$\\text{C}_6\\text{H}_5\\text{OCH}_3 + \\text{HI} \\xrightarrow{\\Delta} \\text{C}_6\\text{H}_5\\text{OH} + \\text{CH}_3\\text{I}$\n(ii) Benzyl ethyl ether: Protonation followed by $\\text{S}_\\text{N}1$ cleavage forms the resonance-stabilised benzyl carbocation ($\\text{C}_6\\text{H}_5\\text{CH}_2^+$), which traps $\\text{I}^-$:\n$\\text{C}_6\\text{H}_5\\text{CH}_2\\text{OCH}_2\\text{CH}_3 + \\text{HI} \\xrightarrow{\\Delta} \\text{C}_6\\text{H}_5\\text{CH}_2\\text{I} + \\text{CH}_3\\text{CH}_2\\text{OH}$\nStep 2 (b - Mechanism of $\\text{CH}_3\\text{OCH}_3 + \\text{HI}$):\n(i) Protonation: $\\text{CH}_3-\\text{O}-\\text{CH}_3 + \\text{HI} \\rightleftharpoons \\text{CH}_3-\\text{O}^+(\\text{H})-\\text{CH}_3 + \\text{I}^-$\n(ii) $\\text{S}_\\text{N}2$ nucleophilic attack: $\\text{I}^- + \\text{CH}_3-\\text{O}^+(\\text{H})-\\text{CH}_3 \\rightarrow \\text{CH}_3\\text{I} + \\text{CH}_3\\text{OH}$\n(With excess $\\text{HI}$ and heat, $\\text{CH}_3\\text{OH} + \\text{HI} \\rightarrow \\text{CH}_3\\text{I} + \\text{H}_2\\text{O}$.)\nStep 3 (c - $\\text{C}-\\text{O}$ bond length in phenol): In phenol, the $\\text{C}-\\text{O}$ bond ($136\\text{ pm}$) is shorter than in methanol ($142\\text{ pm}$) for two reasons: (i) conjugation of an oxygen lone pair with the benzene ring gives the $\\text{C}-\\text{O}$ bond partial double-bond character, and (ii) the oxygen is bonded to a smaller, more electronegative $sp^2$-hybridised carbon rather than an $sp^3$ carbon.",
+      "stepwise_marking_scheme_breakdown": "0.5M + 0.5M for the two HI cleavage equations; 1M for the 2-step SN2 mechanism of methoxymethane + HI; 1M for both partial double-bond character and sp2 carbon reasons.",
+      "final_answer_boxed": "(a) (i) $\\text{C}_6\\text{H}_5\\text{OH} + \\text{CH}_3\\text{I}$, (ii) $\\text{C}_6\\text{H}_5\\text{CH}_2\\text{I} + \\text{C}_2\\text{H}_5\\text{OH}$ | (b) Protonation + $\\text{S}_\\text{N}2$ attack by $\\text{I}^-$ | (c) Partial double bond + $sp^2$ C"
+    },
+    "examiner_intent_analysis": {
+      "concept_tested": "Aryl vs benzylic ether cleavage with $\\text{HI}$, $\\text{S}_\\text{N}2$ ether cleavage mechanism, and phenol $\\text{C}-\\text{O}$ bond shortening",
+      "why_this_question_is_asked": "Closes NCERT Exercises 7.28, 7.30, and 2023 Q28a(i) in one tight topper-level 3M problem.",
+      "common_student_mistake": "Writing iodobenzene + methanol for anisole, or ethyl iodide + benzyl alcohol for benzyl ethyl ether.",
+      "trap_zone": "Not spotting the difference between phenyl ($\\text{C}_{sp^2}-\\text{O}$, never breaks) and benzyl ($\\text{C}_6\\text{H}_5\\text{CH}_2-\\text{O}$, breaks easily via stable benzyl carbocation)."
+    },
+    "quiz_mode": {
+      "visible_after_attempt": true
+    }
+  },
+  {
+    "question_id": "ALC-P-5M-29",
+    "year": "2025",
+    "question_type": "5M",
+    "marks": 5,
+    "tier": "L2",
+    "priority": "high",
+    "question_text": "An organic compound 'A' with molecular formula $\\text{C}_2\\text{H}_6\\text{O}$ oxidises with $\\text{CrO}_3$ to form compound 'B'. Compound 'B' on warming with iodine and aqueous $\\text{NaOH}$ gives a yellow precipitate of compound 'C'. When compound 'A' is heated with concentrated $\\text{H}_2\\text{SO}_4$ at $413\\text{ K}$, it gives compound 'D' ($\\text{C}_4\\text{H}_{10}\\text{O}$), which on reaction with excess $\\text{HI}$ gives compound 'E'. Identify 'A', 'B', 'C', 'D', and 'E', and write all the chemical equations involved.",
+    "if_graph_or_diagram_required": {
+      "required": false,
+      "diagram_description_for_rendering": ""
+    },
+    "board_style_answer": {
+      "structured_answer": "Step 1 (Identify A and B): Two isomers fit $\\text{C}_2\\text{H}_6\\text{O}$: ethanol and methoxymethane. Since 'A' oxidises with $\\text{CrO}_3$ and dehydrates at $413\\text{ K}$ to a $\\text{C}_4\\text{H}_{10}\\text{O}$ ether, 'A' is ethanol ($\\text{CH}_3\\text{CH}_2\\text{OH}$). Mild oxidation with anhydrous $\\text{CrO}_3$ converts ethanol to 'B', ethanal ($\\text{CH}_3\\text{CHO}$):\n$\\text{CH}_3\\text{CH}_2\\text{OH} \\xrightarrow{\\text{CrO}_3} \\text{CH}_3\\text{CHO} + \\text{H}_2\\text{O}$ (with $[\\text{O}]$ from $\\text{CrO}_3$)\nStep 2 (Identify C via iodoform test): Ethanal contains the $\\text{CH}_3\\text{CO}-$ group, so warming it with $\\text{I}_2$ and aqueous $\\text{NaOH}$ gives a yellow precipitate of 'C', iodoform ($\\text{CHI}_3$):\n$\\text{CH}_3\\text{CHO} + 3\\text{I}_2 + 4\\text{NaOH} \\xrightarrow{\\Delta} \\text{CHI}_3\\downarrow + \\text{HCOONa} + 3\\text{NaI} + 3\\text{H}_2\\text{O}$\nStep 3 (Identify D at $413\\text{ K}$): Heating ethanol with $\\text{conc. H}_2\\text{SO}_4$ at $413\\text{ K}$ causes bimolecular dehydration to give 'D', ethoxyethane ($\\text{CH}_3\\text{CH}_2\\text{OCH}_2\\text{CH}_3$):\n$2\\text{CH}_3\\text{CH}_2\\text{OH} \\xrightarrow{\\text{conc. H}_2\\text{SO}_4,\\ 413\\text{ K}} \\text{CH}_3\\text{CH}_2\\text{OCH}_2\\text{CH}_3 + \\text{H}_2\\text{O}$\nStep 4 (Identify E with excess $\\text{HI}$): Heating ethoxyethane with excess concentrated $\\text{HI}$ cleaves both $\\text{C}-\\text{O}$ bonds to yield 'E', iodoethane ($\\text{CH}_3\\text{CH}_2\\text{I}$):\n$\\text{CH}_3\\text{CH}_2\\text{OCH}_2\\text{CH}_3 + 2\\text{HI}\\text{ (excess)} \\xrightarrow{\\Delta} 2\\text{CH}_3\\text{CH}_2\\text{I} + \\text{H}_2\\text{O}$",
+      "stepwise_marking_scheme_breakdown": "2.5M for identifying A, B, C, D, and E (0.5M each); 2.5M for writing all four balanced chemical equations with conditions.",
+      "final_answer_boxed": "A = Ethanol, B = Ethanal, C = Iodoform ($\\text{CHI}_3$), D = Ethoxyethane, E = Iodoethane"
+    },
+    "examiner_intent_analysis": {
+      "concept_tested": "Multi-branch identification chain of ethanol covering oxidation, iodoform test, $413\\text{ K}$ ether formation, and excess $\\text{HI}$ cleavage",
+      "why_this_question_is_asked": "Exact 5M long-answer staple repeated in both 2025 (Q30A/Q32A) and 2026 (Q30A) CBSE board papers.",
+      "common_student_mistake": "Writing ethene for 'D' (forgetting $413\\text{ K}$ gives ether, not alkene) or stopping at ethanol + iodoethane for 'E' despite 'excess HI'.",
+      "trap_zone": "Missing the word 'excess' before $\\text{HI}$, which converts both halves of diethyl ether into $2$ moles of $\\text{CH}_3\\text{CH}_2\\text{I}$."
+    },
+    "quiz_mode": {
+      "visible_after_attempt": true
+    }
+  },
+  {
+    "question_id": "ALC-P-5M-30",
+    "year": "CBSE pattern",
+    "question_type": "5M",
+    "marks": 5,
+    "tier": "L3",
+    "priority": "high",
+    "question_text": "(a) Compound 'A' ($\\text{C}_6\\text{H}_{12}\\text{O}_2$) on reduction with $\\text{LiAlH}_4$ gives two alcohols 'B' and 'C'. Compound 'B' on oxidation with $\\text{PCC}$ gives 'D', which on treatment with dilute $\\text{NaOH}$ followed by heating gives 'E'. Compound 'E' on catalytic hydrogenation gives 'C'. Compound 'D' is oxidised further to 'F', a monobasic carboxylic acid of molar mass $60\\text{ g mol}^{-1}$. Identify 'A' to 'F'. (3 marks)\n(b) Give one simple chemical test to distinguish between butan-1-ol and butan-2-ol. (1 mark)\n(c) Write the chemical equations for the commercial preparation of phenol from cumene and name the useful by-product obtained. (1 mark)",
+    "if_graph_or_diagram_required": {
+      "required": false,
+      "diagram_description_for_rendering": ""
+    },
+    "board_style_answer": {
+      "structured_answer": "Step 1 (Part a - work backward from F): A monobasic acid $\\text{RCOOH}$ of molar mass $60\\text{ g mol}^{-1}$ has $\\text{R} = 60 - 45 = 15$ ($-\\text{CH}_3$). Thus 'F' is ethanoic acid ($\\text{CH}_3\\text{COOH}$).\nStep 2 (Part a - find D and B): Since 'D' oxidises to ethanoic acid and forms from 'B' via $\\text{PCC}$, 'D' is ethanal ($\\text{CH}_3\\text{CHO}$) and 'B' is ethanol ($\\text{CH}_3\\text{CH}_2\\text{OH}$).\nStep 3 (Part a - find E and C): Ethanal undergoes aldol condensation with $\\text{dil. NaOH}$ and heating to give 'E', but-2-enal ($\\text{CH}_3\\text{CH}=\\text{CHCHO}$). Catalytic hydrogenation ($\\text{H}_2/\\text{Ni}$) reduces both $\\text{C}=\\text{C}$ and $-\\text{CHO}$ of 'E' to give 'C', butan-1-ol ($\\text{CH}_3\\text{CH}_2\\text{CH}_2\\text{CH}_2\\text{OH}$).\nStep 4 (Part a - assemble ester A): Since $\\text{LiAlH}_4$ reduces ester 'A' ($\\text{C}_6\\text{H}_{12}\\text{O}_2$) to ethanol ('B', 2C) and butan-1-ol ('C', 4C), 'A' is butyl ethanoate ($\\text{CH}_3\\text{COOCH}_2\\text{CH}_2\\text{CH}_2\\text{CH}_3$).\nStep 5 (Part b - distinguishing test): Perform the iodoform test by warming each alcohol with $\\text{I}_2$ and aqueous $\\text{NaOH}$. Butan-2-ol (has the $\\text{CH}_3\\text{CH(OH)}-$ unit) gives a yellow precipitate of $\\text{CHI}_3$, while butan-1-ol gives no yellow precipitate. (Alternatively, Lucas reagent gives turbidity in ~5 minutes with butan-2-ol and none at room temperature with butan-1-ol.)\nStep 6 (Part c - cumene process): Cumene (isopropylbenzene) is oxidised by air ($\\text{O}_2$) to cumene hydroperoxide, then cleaved with dilute acid to give phenol and acetone (propanone, the valuable by-product):\n$\\text{C}_6\\text{H}_5\\text{CH}(\\text{CH}_3)_2 + \\text{O}_2 \\rightarrow \\text{C}_6\\text{H}_5\\text{C}(\\text{CH}_3)_2\\text{OOH} \\xrightarrow{\\text{H}^+/\\text{H}_2\\text{O}} \\text{C}_6\\text{H}_5\\text{OH} + \\text{CH}_3\\text{COCH}_3$",
+      "stepwise_marking_scheme_breakdown": "3M for Part (a) (0.5M each for A, B, C, D, E, F); 1M for Part (b) (reagent + observations for both alcohols); 1M for Part (c) (equation + naming acetone/propanone as by-product).",
+      "final_answer_boxed": "(a) A = Butyl ethanoate, B = Ethanol, C = Butan-1-ol, D = Ethanal, E = But-2-enal, F = Ethanoic acid | (b) Iodoform test (yellow ppt with butan-2-ol) | (c) Phenol + acetone (by-product)"
+    },
+    "examiner_intent_analysis": {
+      "concept_tested": "Ester reduction + aldol detective chain ($\\text{C}_6\\text{H}_{12}\\text{O}_2$), $1^\\circ$ vs $2^\\circ$ alcohol test, and industrial cumene synthesis of phenol",
+      "why_this_question_is_asked": "Combines the toughest 2024 board detective question (Q37) with two high-yield 2025 board 1M prompts.",
+      "common_student_mistake": "Writing ethyl butanoate instead of butyl ethanoate for 'A', or stopping hydrogenation of but-2-enal at butanal instead of butan-1-ol.",
+      "trap_zone": "Not verifying which alcohol came from the acid half: both butyl ethanoate and ethyl butanoate give ethanol + butan-1-ol on $\\text{LiAlH}_4$ reduction, so state butyl ethanoate (or ethyl butanoate, both valid for $\\text{C}_6\\text{H}_{12}\\text{O}_2$)."
+    },
+    "quiz_mode": {
+      "visible_after_attempt": true
+    }
+  }
+
+
+
+
+
+  ,
+
+
+
+  {
+  "questions_batch_3": [
+    {
+      "question_id": "ALC-P-CB-31",
+      "year": "CBSE pattern",
+      "question_type": "Case-Based",
+      "marks": 4,
+      "tier": "L2",
+      "priority": "high",
+      "question_text": "Read the passage carefully and answer the questions that follow:\nAlcohols and phenols are both acidic, yet phenols are far stronger acids because the phenoxide ion disperses negative charge into the benzene ring. Electron-withdrawing groups increase phenol acidity while electron-releasing groups decrease it. Unlike alcohols, phenols strongly resist reactions that break the $\\text{C}-\\text{OH}$ bond. At the same time, the $-\\text{OH}$ group strongly activates the benzene ring toward electrophilic substitution at ortho and para positions.\n\n(a) Why do phenols not undergo nucleophilic substitution reactions involving cleavage of the $\\text{C}-\\text{OH}$ bond easily? (1 mark)\n(b) Why is $o$-nitrophenol more acidic than $o$-methoxyphenol? (1 mark)\n(c) (i) How can you distinguish between butan-1-ol and $2$-methylpropan-$2$-ol using Lucas reagent ($\\text{conc. HCl} + \\text{anhyd. ZnCl}_2$)? Also write the IUPAC name of the major product expected from the dinitration of $3$-methylphenol. (2 marks)\nOR\n(c) (ii) Write the products formed when phenol reacts with (1) $\\text{dil. HNO}_3$ at $298\\text{ K}$ and (2) $\\text{conc. HNO}_3$. How is picric acid prepared in better yield commercially from phenol? (2 marks)",
+      "if_graph_or_diagram_required": {
+        "required": false,
+        "diagram_description_for_rendering": ""
+      },
+      "board_style_answer": {
+        "structured_answer": "Step 1 (Part a - Resistance to $\\text{C}-\\text{OH}$ cleavage): In phenol, a lone pair on oxygen conjugates with the benzene ring, giving the $\\text{C}-\\text{O}$ bond partial double-bond character ($136\\text{ pm}$). Also, oxygen is bonded to a more electronegative $sp^2$-hybridised ring carbon. Both factors make the $\\text{C}-\\text{OH}$ bond very strong and hard to break by nucleophiles.\nStep 2 (Part b - $o$-Nitrophenol vs $o$-methoxyphenol): In $o$-nitrophenol, the $-\\text{NO}_2$ group is electron-withdrawing ($-R, -I$), which pulls negative charge away from oxygen and stabilises the $o$-nitrophenoxide ion, making $\\text{H}^+$ release easier. In $o$-methoxyphenol, the $-\\text{OCH}_3$ group is electron-releasing ($+R$), which pushes electron density toward oxygen and destabilises the phenoxide ion, lowering acidity.\nStep 3 (Part c(i) - Lucas test & dinitration of $3$-methylphenol): Add Lucas reagent ($\\text{conc. HCl} + \\text{anhyd. ZnCl}_2$) at room temperature. $2$-Methylpropan-$2$-ol ($3^\\circ$ alcohol) produces immediate cloudiness (turbidity) due to rapid formation of insoluble $tert$-butyl chloride, whereas butan-1-ol ($1^\\circ$ alcohol) remains clear with no turbidity at room temperature.\nFor dinitration of $3$-methylphenol, both $-\\text{OH}$ (C-1) and $-\\text{CH}_3$ (C-3) are ortho/para-directing. To avoid steric crowding between C-1 and C-3 (at C-2), the two $-\\text{NO}_2$ groups enter at C-4 and C-6, yielding $5$-methyl-$2,4$-dinitrophenol (or $3$-methyl-$4,6$-dinitrophenol; IUPAC lowest locants: $5$-methyl-$2,4$-dinitrophenol).\nStep 4 (Part c(ii) OR - Nitration of phenol & modern picric acid route): (1) With $\\text{dil. HNO}_3$ at $298\\text{ K}$, phenol gives a mixture of $o$-nitrophenol and $p$-nitrophenol. (2) With $\\text{conc. HNO}_3$, phenol gives $2,4,6$-trinitrophenol (picric acid) in poor yield due to ring oxidation.\nBetter-yield route: Treat phenol first with $\\text{conc. H}_2\\text{SO}_4$ to form phenol-$2,4$-disulphonic acid, and then treat with $\\text{conc. HNO}_3$ to replace the sulphonic acid groups and obtain $2,4,6$-trinitrophenol cleanly.",
+        "stepwise_marking_scheme_breakdown": "1M for Part (a) (partial double-bond character + sp2 carbon); 1M for Part (b) (-R/-I of -NO2 vs +R of -OCH3); 2M for Part (c)(i) (1M Lucas observations for both alcohols + 1M 5-methyl-2,4-dinitrophenol) OR 2M for Part (c)(ii) (0.5M dil. HNO3 + 0.5M conc. HNO3 + 1M conc. H2SO4 then conc. HNO3 route).",
+        "final_answer_boxed": "(a) Partial double-bond character & $sp^2$ C | (b) $-\\text{NO}_2$ ($-R/-I$) stabilises phenoxide; $-\\text{OCH}_3$ ($+R$) destabilises it | (c)(i) Immediate turbidity with $3^\\circ$, none with $1^\\circ$; $5$-methyl-$2,4$-dinitrophenol | OR (c)(ii) $o$/$p$-nitrophenol; picric acid; via $\\text{conc. H}_2\\text{SO}_4 \\rightarrow \\text{conc. HNO}_3$"
+      },
+      "examiner_intent_analysis": {
+        "concept_tested": "Phenol $\\text{C}-\\text{O}$ bond strength, substituent acidity contrast, Lucas test, combined directing effects in $3$-methylphenol, and nitration/picric acid synthesis",
+        "why_this_question_is_asked": "Synthesises the 2025 Q29 and 2026 Q28 board case studies plus NCERT Example 7.5(b) and Section 7.4.4(c)(i).",
+        "common_student_mistake": "Putting a $-\\text{NO}_2$ group at the sterically crowded C-2 position between $-\\text{OH}$ and $-\\text{CH}_3$ in $3$-methylphenol, or forgetting to state the negative observation for butan-1-ol in the Lucas test.",
+        "trap_zone": "Assuming $-\\text{OCH}_3$ at the ortho position increases acidity by $-I$ (at ortho and para, its $+R$ electron push dominates over $-I$)."
+      },
+      "quiz_mode": {
+        "visible_after_attempt": true
+      }
+    },
+    {
+      "question_id": "ALC-P-CB-32",
+      "year": "2026",
+      "question_type": "Case-Based",
+      "marks": 4,
+      "tier": "L3",
+      "priority": "high",
+      "question_text": "Read the passage carefully and answer the questions that follow:\nEthers are prepared by acid dehydration of primary alcohols at $413\\text{ K}$ or by Williamson synthesis using a primary alkyl halide and sodium alkoxide. The $\\text{C}-\\text{O}$ bond in ethers is cleaved under drastic conditions by $\\text{HI}$ (reactivity order $\\text{HI} > \\text{HBr} > \\text{HCl}$): unsymmetrical $1^\\circ/2^\\circ$ ethers follow $\\text{S}_\\text{N}2$ while ethers with a $3^\\circ$ alkyl group switch to $\\text{S}_\\text{N}1$. In aromatic ethers such as anisole, the $-\\text{OCH}_3$ group activates the ring and directs incoming electrophiles to ortho and para positions.\n\n(a) Complete the following equations and indicate the major product in each: (2 marks)\n(i) $\\text{C}_6\\text{H}_5\\text{OCH}_3 + \\text{CH}_3\\text{Cl} \\xrightarrow{\\text{anhyd. AlCl}_3,\\ \\text{CS}_2}$\n(ii) $\\text{C}_6\\text{H}_5\\text{OCH}_3 + \\text{conc. HNO}_3 \\xrightarrow{\\text{conc. H}_2\\text{SO}_4}$\n(b) (i) Write the products of heating (1) $1$-propoxypropane with $\\text{HBr}$ and (2) $(\\text{CH}_3)_3\\text{C}-\\text{O}-\\text{C}_2\\text{H}_5$ with $\\text{HI}$. (1 mark)\nOR\n(b) (ii) Anisole on reaction with $\\text{HI}$ gives phenol and $\\text{CH}_3\\text{I}$ and not methanol and iodobenzene. Justify this statement. (1 mark)\n(c) Why is the $\\text{C}-\\text{O}-\\text{C}$ bond angle in methoxymethane ($111.7^\\circ$) slightly greater than the tetrahedral angle ($109^\\circ 28'$), and why does ethoxyethane boil much lower than butan-1-ol despite having nearly the same solubility in water? (1 mark)",
+      "if_graph_or_diagram_required": {
+        "required": false,
+        "diagram_description_for_rendering": ""
+      },
+      "board_style_answer": {
+        "structured_answer": "Step 1 (Part a(i) - Friedel-Crafts alkylation of anisole): The $-\\text{OCH}_3$ group directs the $-\\text{CH}_3$ electrophile to ortho and para positions; the para isomer dominates because of less steric crowding:\n$\\text{C}_6\\text{H}_5\\text{OCH}_3 + \\text{CH}_3\\text{Cl} \\xrightarrow{\\text{anhyd. AlCl}_3,\\ \\text{CS}_2} p\\text{-CH}_3\\text{O}-\\text{C}_6\\text{H}_4-\\text{CH}_3\\text{ (4-methoxytoluene, major)} + o\\text{-CH}_3\\text{O}-\\text{C}_6\\text{H}_4-\\text{CH}_3\\text{ (2-methoxytoluene, minor)} + \\text{HCl}$\nStep 2 (Part a(ii) - Nitration of anisole): Nitrating mixture introduces $-\\text{NO}_2$ at para (major) and ortho (minor) positions:\n$\\text{C}_6\\text{H}_5\\text{OCH}_3 + \\text{conc. HNO}_3 \\xrightarrow{\\text{conc. H}_2\\text{SO}_4} p\\text{-CH}_3\\text{O}-\\text{C}_6\\text{H}_4-\\text{NO}_2\\text{ (4-nitroanisole, major)} + o\\text{-CH}_3\\text{O}-\\text{C}_6\\text{H}_4-\\text{NO}_2\\text{ (2-nitroanisole, minor)} + \\text{H}_2\\text{O}$\nStep 3 (Part b(i) - Ether cleavage with $\\text{HX}$):\n(1) Symmetrical $1$-propoxypropane splits cleanly into propan-1-ol and $1$-bromopropane: $\\text{CH}_3\\text{CH}_2\\text{CH}_2\\text{OCH}_2\\text{CH}_2\\text{CH}_3 + \\text{HBr} \\xrightarrow{\\Delta} \\text{CH}_3\\text{CH}_2\\text{CH}_2\\text{OH} + \\text{CH}_3\\text{CH}_2\\text{CH}_2\\text{Br}$ (excess $\\text{HBr}$ gives $2\\text{CH}_3\\text{CH}_2\\text{CH}_2\\text{Br} + \\text{H}_2\\text{O}$).\n(2) $(\\text{CH}_3)_3\\text{C}-\\text{O}-\\text{C}_2\\text{H}_5 + \\text{HI} \\rightarrow (\\text{CH}_3)_3\\text{C}-\\text{I} + \\text{C}_2\\text{H}_5\\text{OH}$ ($\\text{S}_\\text{N}1$ via stable $3^\\circ$ carbocation $(\\text{CH}_3)_3\\text{C}^+$).\nStep 4 (Part b(ii) OR - Anisole + $\\text{HI}$ justification): Protonation forms methylphenyl oxonium ion ($\\text{C}_6\\text{H}_5-\\text{O}^+(\\text{H})-\\text{CH}_3$). The $\\text{C}_{sp^2}-\\text{O}$ bond to the phenyl ring is stronger due to partial double-bond character from resonance, so $\\text{I}^-$ breaks only the weaker $\\text{O}-\\text{CH}_3$ bond to give phenol and $\\text{CH}_3\\text{I}$.\nStep 5 (Part c - Bond angle & b.p./solubility contrast): In methoxymethane, steric repulsion between the two bulky $-\\text{CH}_3$ groups opens the $\\text{C}-\\text{O}-\\text{C}$ bond angle slightly beyond $109^\\circ 28'$ to $111.7^\\circ$. Ethoxyethane ($307.6\\text{ K}$) boils much lower than butan-1-ol ($390\\text{ K}$) because ether molecules cannot form intermolecular hydrogen bonds with each other, yet its oxygen lone pairs still form hydrogen bonds with water molecules, giving nearly matching water solubility ($7.5\\text{ g}$ vs $9\\text{ g}$ per $100\\text{ mL}$).",
+        "stepwise_marking_scheme_breakdown": "1M + 1M for Part (a)(i) and (a)(ii) with para marked as major; 1M for Part (b)(i) (0.5M each cleavage) OR 1M for Part (b)(ii) (partial double-bond character of Csp2-O bond); 1M for Part (c) (0.5M bulky -CH3 steric repulsion + 0.5M no self H-bonding vs H-bonding with water).",
+        "final_answer_boxed": "(a) (i) $4$-Methoxytoluene (major), (ii) $4$-Nitroanisole (major) | (b)(i) $\\text{C}_3\\text{H}_7\\text{OH} + \\text{C}_3\\text{H}_7\\text{Br}$; $(\\text{CH}_3)_3\\text{C}-\\text{I} + \\text{C}_2\\text{H}_5\\text{OH}$ | OR (b)(ii) Stronger $\\text{C}_{sp^2}-\\text{O}$ partial double bond | (c) Steric repulsion of two $-\\text{CH}_3$ groups; no self H-bond but H-bonds with $\\text{H}_2\\text{O}$"
+      },
+      "examiner_intent_analysis": {
+        "concept_tested": "Anisole electrophilic substitution, $\\text{S}_\\text{N}1$/$\\text{S}_\\text{N}2$/aryl $\\text{HI}$ cleavage, ether $\\text{C}-\\text{O}-\\text{C}$ geometry ($111.7^\\circ$), and ether boiling-point vs water-solubility parity",
+        "why_this_question_is_asked": "Based directly on 2026 Q29 (all 3 sets) plus NCERT Intext 7.12(iv) and Section 7.6.2 solubility parity.",
+        "common_student_mistake": "Forgetting to mark the para isomer as major in anisole EAS, or writing $(\\text{CH}_3)_3\\text{C}-\\text{OH} + \\text{C}_2\\text{H}_5\\text{I}$ for $tert$-butyl ethyl ether + $\\text{HI}$.",
+        "trap_zone": "Assuming low boiling point means low water solubility for ethers; ethers cannot H-bond to themselves, but they accept H-bonds from water."
+      },
+      "quiz_mode": {
+        "visible_after_attempt": true
+      }
+    }
+  ],
+  "chapter_pattern_analysis": {
+    "most_repeated_concepts": [
+      "Acidic strength of phenols and substituted phenols (EWG/ERG and pKa trends)",
+      "Williamson ether synthesis (primary halide rule vs 3° halide elimination)",
+      "HI cleavage of unsymmetrical, tertiary, and aryl ethers (SN2 vs SN1 vs aryl-oxygen lock)",
+      "Acid-catalysed dehydration of ethanol (443 K ethene vs 413 K ethoxyethane mechanisms)",
+      "Electrophilic substitution of phenol (Br2/CS2 vs Br2/H2O, dil. vs conc. HNO3) and anisole (Friedel-Crafts, nitration)",
+      "Named reactions of phenol (Reimer-Tiemann, Kolbe's reaction, aspirin acetylation) and hydroboration-oxidation"
+    ],
+    "high_probability_2026_focus": [
+      "C2H6O five-compound detective chain (oxidation, iodoform, 413 K ether, excess HI)",
+      "4M Case-Based scenarios on phenol acidity/EAS and ether synthesis/cleavage",
+      "Assertion-Reason traps on intra- vs intermolecular H-bonding, -OCH3 +R vs -I, and ether SN1 cleavage",
+      "Williamson synthesis reactant selection and IUPAC naming of branched ethers",
+      "Three NCERT mechanisms (443 K dehydration, ethene hydration, 413 K ether formation)"
+    ],
+    "numerical_weightage_trend": "None (pure Organic Chemistry chapter; 2 colligative numericals in the raw 2026 PDF belonged to Chapter 1 Solutions and were purged)",
+    "case_based_trend": "Very high — 3 distinct 4M Case-Based sets appeared in both 2025 and 2026 board papers",
+    "assertion_reason_trend": "Very high — 1 to 2 Assertion-Reason questions appear in nearly every set (H-bonding, acidity, Brønsted behaviour, and ether HI cleavage)"
+  }
+}
+
+
+]

@@ -1,0 +1,28 @@
+{
+  "id": "PHY12-CH03-WE04",
+  "title": "Zero terminal voltage across one cell",
+  "alt": "One loop with two cells in series, each with its internal resistance, helping each other round an external resistor R.",
+  "size": [582, 370],
+  "world": {"x": [0, 10], "y": [0, 6]},
+  "elements": [
+    {"type": "polyline", "points": [[1, 4.8], [1, 1.2], [3, 1.2]], "style": "wire"},
+    {"type": "polyline", "points": [[9, 4.8], [9, 1.2], [7, 1.2]], "style": "wire"},
+    {"type": "resistor", "from": [3, 1.2], "to": [7, 1.2], "label": "R", "label_dir": 90},
+    {"type": "cell", "from": [1, 4.8], "to": [3, 4.8], "label": "ε_1", "plus": "to", "label_dir": 90},
+    {"type": "resistor", "from": [3, 4.8], "to": [5, 4.8], "label": "r_1", "label_dir": 90},
+    {"type": "cell", "from": [5, 4.8], "to": [7, 4.8], "label": "ε_2", "plus": "to", "label_dir": 90},
+    {"type": "resistor", "from": [7, 4.8], "to": [9, 4.8], "label": "r_2", "label_dir": 90},
+    {"type": "point", "at": [1, 4.8]},
+    {"type": "point", "at": [5, 4.8]},
+    {"step": 1, "type": "current", "from": [9, 4.8], "to": [9, 1.2], "label": "I", "label_dir": 0},
+    {"step": 1, "type": "current", "from": [3, 1.2], "to": [1, 1.2], "label": "I", "label_dir": -90},
+    {"step": 2, "type": "dimension", "from": [1, 4.8], "to": [5, 4.8], "offset": -1.2, "label": "V_1 = 0"}
+  ],
+  "steps": [
+    {"caption": "Set-up: two cells push the same way round one loop."},
+    {"caption": "The same current I passes through everything."},
+    {
+      "caption": "If the drop inside cell 1 equals its emf, Ir₁ = ε₁, the voltage between its two terminals is zero."
+    }
+  ]
+}

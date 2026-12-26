@@ -1,0 +1,3369 @@
+[
+
+    {
+  "batch_meta": {
+    "chapter_id": "CHEM12-CH03",
+    "schema_version": "3.0-chem-phys",
+    "batch": 1,
+    "total_batches": 8,
+    "level_key": "level_1_weak",
+    "is_final": false
+  },
+  "meta": {
+    "chapter_id": "CHEM12-CH03",
+    "chapter_title": "Chemical Kinetics",
+    "syllabus_year": "2026-27",
+    "board_weightage": "7M",
+    "schema_version": "3.0-chem-phys"
+  },
+  "level_1_weak": {
+    "tier_goal": "Master the core constants, units of rate constant, five board definitions, six question-decoding triggers, and the four highest-frequency laws covering zero-order, first-order, molecularity, and Arrhenius temperature kinetics.",
+    "log_unit_survival_strip": {
+      "constants": [
+        {
+          "symbol": "R (gas constant)",
+          "value": "8.314 J K⁻¹ mol⁻¹",
+          "when_to_use": "Use in Arrhenius equation calculations with activation energy $E_a$ converted to $\\text{J mol}^{-1}$ and $T$ in Kelvin."
+        },
+        {
+          "symbol": "2.303 R",
+          "value": "19.15 J K⁻¹ mol⁻¹",
+          "when_to_use": "Shortcut denominator (exact $19.147$) in base-$10$ Arrhenius numericals and $\\log k$ vs $1/T$ slope conversions."
+        },
+        {
+          "symbol": "ln 2",
+          "value": "0.693",
+          "when_to_use": "Equals $2.303 \\times 0.3010$; use directly in first-order half-life $t_{1/2} = 0.693/k$."
+        },
+        {
+          "symbol": "ln x conversion",
+          "value": "2.303 log₁₀ x",
+          "when_to_use": "Convert natural log equations ($\\ln[R]$, $\\ln k$) into base-$10$ log forms used in CBSE log tables."
+        },
+        {
+          "symbol": "T (Kelvin)",
+          "value": "t(°C) + 273",
+          "when_to_use": "Convert every Celsius temperature to Kelvin before substituting into any Arrhenius equation."
+        }
+      ],
+      "unit_and_molar_mass_triggers": [
+        "Rate of reaction: $\\text{mol L}^{-1}\\text{s}^{-1}$ for solutions, or $\\text{atm s}^{-1}$ and $\\text{bar min}^{-1}$ for gases.",
+        "General unit of $k$: $(\\text{mol L}^{-1})^{1-n}\\text{s}^{-1}$ for solutions, or $\\text{bar}^{1-n}\\text{time}^{-1}$ for gaseous reactions of order $n$.",
+        "Zero-order $k$ ($n = 0$): $\\text{mol L}^{-1}\\text{s}^{-1}$, identical to the unit of reaction rate.",
+        "First-order $k$ ($n = 1$): $\\text{s}^{-1}$, $\\text{min}^{-1}$, or $\\text{year}^{-1}$, independent of concentration unit.",
+        "Second-order $k$ ($n = 2$): $\\text{L mol}^{-1}\\text{s}^{-1}$ (also written $\\text{mol}^{-1}\\text{L s}^{-1}$).",
+        "Order $3/2$ unit of $k$: $\\text{L}^{1/2}\\text{mol}^{-1/2}\\text{s}^{-1}$ in molarity or $\\text{bar}^{-1/2}\\text{min}^{-1}$ in pressure.",
+        "Arrhenius unit lock: convert $T$ from $^\\circ\\text{C}$ to $\\text{K}$ and convert $E_a$ from $\\text{kJ mol}^{-1}$ to $\\text{J mol}^{-1}$ ($\\times 10^3$) before using $R = 8.314$."
+      ],
+      "log_and_math_shortcuts": [
+        "Core base-10 logs: $\\log 2 = 0.3010$, $\\log 3 = 0.4771$, $\\log 4 = 0.6021$, $\\log 5 = 0.6990$, $\\log 6 = 0.7782$, $\\log 10 = 1$.",
+        "Log algebra rules: $\\log(a/b) = \\log a - \\log b$ and $\\log(a^m) = m\\log a$.",
+        "Remaining after $p\\%$ completion: $[R] = [R]_0(1 - p/100)$, so $[R]_0/[R] = 100/(100 - p)$.",
+        "First-order halving checkpoints: $t_{75\\%} = 2t_{1/2}$, $t_{87.5\\%} = 3t_{1/2}$, and $t_{93.75\\%} = 4t_{1/2}$.",
+        "First-order board ratios: $t_{99\\%} = 2t_{90\\%}$ and $t_{99.9\\%} = 10t_{1/2}$."
+      ]
+    },
+    "must_know_definitions": [
+      {
+        "id": "DEF01",
+        "term": "Rate of reaction (average and instantaneous)",
+        "verbatim_1m_definition": "Rate of reaction is the change in molar concentration of a reactant or product per unit time. Average rate ($r_{\\text{av}}$) is measured over a finite time interval $\\Delta t$, whereas instantaneous rate ($r_{\\text{inst}}$) is the rate at a specific moment ($\\Delta t \\rightarrow 0$), equal to the slope of the tangent on a concentration versus time curve.",
+        "visual_ref": "CHEM12-CH03-M01",
+        "quick_data_check": "For $R \\rightarrow P$, if $[R]$ drops from $0.03\\,\\text{M}$ to $0.02\\,\\text{M}$ in $25\\,\\text{min}$, then $r_{\\text{av}} = 0.01/25 = 4.0 \\times 10^{-4}\\,\\text{M min}^{-1}$ ($6.67 \\times 10^{-6}\\,\\text{M s}^{-1}$)."
+      },
+      {
+        "id": "DEF02",
+        "term": "Rate law and rate constant ($k$)",
+        "verbatim_1m_definition": "Rate law is the experimental expression relating reaction rate to molar concentrations of reactants raised to powers ($x, y$) that may or may not equal stoichiometric coefficients. Rate constant ($k$) is the proportionality constant in the rate law, equal to the rate when molar concentration of each reactant is unity; $k$ depends only on temperature and catalyst, not on reactant concentration.",
+        "visual_ref": null,
+        "quick_data_check": "For $\\text{Rate} = k[\\text{NO}]^2[\\text{O}_2]$, setting $[\\text{NO}] = [\\text{O}_2] = 1\\,\\text{mol L}^{-1}$ gives $\\text{Rate} = k$; doubling $[\\text{NO}]$ quadruples rate while $k$ stays unchanged."
+      },
+      {
+        "id": "DEF03",
+        "term": "Order, molecularity, complex reaction, and rate-determining step",
+        "verbatim_1m_definition": "Order is the sum of powers of reactant concentrations in the experimental rate law (can be $0$, integer, or fraction; applies to elementary and complex reactions). Molecularity is the number of reacting species colliding simultaneously in one elementary step (positive integer $1, 2,$ or $3$ only; meaningless for complex reactions). A complex reaction occurs in a sequence of elementary steps, and its slowest step is the rate-determining step.",
+        "visual_ref": null,
+        "quick_data_check": "In $\\text{I}^-$-catalysed $2\\text{H}_2\\text{O}_2 \\rightarrow 2\\text{H}_2\\text{O} + \\text{O}_2$, the slow step $\\text{H}_2\\text{O}_2 + \\text{I}^- \\rightarrow \\text{H}_2\\text{O} + \\text{IO}^-$ is bimolecular, giving overall order $2$."
+      },
+      {
+        "id": "DEF04",
+        "term": "Half-life ($t_{1/2}$) and pseudo first-order reaction",
+        "verbatim_1m_definition": "Half-life ($t_{1/2}$) is the time required for reactant concentration to reduce to half of its initial value $[R]_0$. A pseudo first-order reaction is a higher-order (usually bimolecular) reaction that behaves as first order because one reactant is present in large excess so its concentration stays practically constant (for example, acid hydrolysis of ethyl acetate or inversion of cane sugar).",
+        "visual_ref": "CHEM12-CH03-M02",
+        "quick_data_check": "In hydrolysing $0.01\\,\\text{mol}$ ethyl acetate with $10\\,\\text{mol}$ water, $9.99\\,\\text{mol}$ water remains at completion, so water concentration stays nearly constant."
+      },
+      {
+        "id": "DEF05",
+        "term": "Activation energy ($E_a$), collision frequency ($Z$), and effective collision",
+        "verbatim_1m_definition": "Activation energy ($E_a$) is the minimum extra energy reactant molecules must gain to form the unstable activated complex ($E_a = E_{\\text{threshold}} - E_{\\text{reactants}}$). Collision frequency ($Z$) is the number of collisions per second per unit volume of the reaction mixture. An effective collision is a collision in which molecules possess at least threshold energy and proper orientation so old bonds break and products form.",
+        "visual_ref": "CHEM12-CH03-FIG01",
+        "quick_data_check": "In $\\text{CH}_3\\text{Br} + \\text{OH}^- \\rightarrow \\text{CH}_3\\text{OH} + \\text{Br}^-$, $\\text{OH}^-$ must strike carbon from the side opposite $\\text{Br}$ with $E \\ge E_{\\text{threshold}}$ to form product."
+      }
+    ],
+    "question_decoder": [
+      {
+        "id": "QD01",
+        "title": "Stoichiometric rate of disappearance or formation",
+        "visual_ref": null,
+        "when_question_says": "Rate of disappearance of $A$, rate of production or formation of $B$, or average rate given a balanced chemical equation.",
+        "steps": [
+          "Write the unique overall rate: $\\text{Rate} = -\\frac{1}{a}\\frac{\\Delta[A]}{\\Delta t} = +\\frac{1}{b}\\frac{\\Delta[B]}{\\Delta t}$.",
+          "Compute overall rate by dividing the given species rate by its balanced coefficient.",
+          "Multiply overall rate by the target species coefficient to get its individual disappearance or formation rate (always positive)."
+        ],
+        "formula_ids": [
+          "F01"
+        ],
+        "data_example": {
+          "question": "For $2\\text{N}_2\\text{O}_5 \\rightarrow 4\\text{NO}_2 + \\text{O}_2$, $-\\Delta[\\text{N}_2\\text{O}_5]/\\Delta t = 1.0 \\times 10^{-2}\\,\\text{M min}^{-1}$. Find overall rate and rate of formation of $\\text{NO}_2$.",
+          "steps": [
+            "Write $\\text{Rate} = -\\frac{1}{2}\\frac{\\Delta[\\text{N}_2\\text{O}_5]}{\\Delta t} = +\\frac{1}{4}\\frac{\\Delta[\\text{NO}_2]}{\\Delta t}$.",
+            "Overall rate $= \\frac{1}{2}(1.0 \\times 10^{-2}) = 5.0 \\times 10^{-3}\\,\\text{mol L}^{-1}\\text{min}^{-1}$.",
+            "Formation rate of $\\text{NO}_2 = 4 \\times 5.0 \\times 10^{-3} = 2.0 \\times 10^{-2}\\,\\text{mol L}^{-1}\\text{min}^{-1}$."
+          ],
+          "answer": "Overall rate $= 5.0 \\times 10^{-3}\\,\\text{mol L}^{-1}\\text{min}^{-1}$; rate of formation of $\\text{NO}_2 = 2.0 \\times 10^{-2}\\,\\text{mol L}^{-1}\\text{min}^{-1}$."
+        }
+      },
+      {
+        "id": "QD02",
+        "title": "Initial-rate table or vessel volume scaling",
+        "visual_ref": null,
+        "when_question_says": "Initial rate table (Expt 1, 2, 3), concentration doubled or tripled, or vessel volume reduced to $1/v$.",
+        "steps": [
+          "Assume $\\text{Rate} = k[A]^x[B]^y$; do not read $x, y$ from the balanced equation unless stated to be elementary.",
+          "Divide two experiments where one reactant stays constant to solve $(r_2/r_1) = (c_2/c_1)^x$.",
+          "If vessel volume is reduced to $1/v$, multiply every reactant concentration by $v$ and raise each factor to its order."
+        ],
+        "formula_ids": [
+          "F02"
+        ],
+        "data_example": {
+          "question": "Doubling $[A]$ at fixed $[B]$ makes rate $4\\times$; doubling $[B]$ at fixed $[A]$ makes rate $2\\times$. Find overall order and rate change if volume is halved.",
+          "steps": [
+            "From $A$: $4 = 2^x \\Rightarrow x = 2$. From $B$: $2 = 2^y \\Rightarrow y = 1$.",
+            "Rate law is $\\text{Rate} = k[A]^2[B]$, so overall order is $2 + 1 = 3$.",
+            "Halving volume doubles $[A]$ and $[B]$: $\\text{Rate}' = k(2[A])^2(2[B]) = 8\\,\\text{Rate}$."
+          ],
+          "answer": "Overall order $= 3$; halving the vessel volume increases the rate $8$ times."
+        }
+      },
+      {
+        "id": "QD03",
+        "title": "Order identification from unit of $k$ or straight-line plot",
+        "visual_ref": null,
+        "when_question_says": "Identify reaction order from a given $k$ value with units, or from a straight-line plot of $[R]$, $\\ln[R]$, $\\log([R]_0/[R])$, or $t_{1/2}$.",
+        "steps": [
+          "Match the unit of $k$ to $(\\text{mol L}^{-1})^{1-n}\\text{s}^{-1}$ to solve $n$ immediately.",
+          "Match straight-line plots: $[R]$ vs $t$ is zero order (slope $-k$); $\\ln[R]$ vs $t$ is first order (slope $-k$); $\\log([R]_0/[R])$ vs $t$ is first order (slope $+k/2.303$).",
+          "Check half-life plot: flat $t_{1/2}$ vs $[R]_0$ means first order; straight line through origin means zero order."
+        ],
+        "formula_ids": [
+          "F02",
+          "F03",
+          "F04",
+          "F05",
+          "F06"
+        ],
+        "data_example": {
+          "question": "Find order for $k = 2.3 \\times 10^{-5}\\,\\text{L mol}^{-1}\\text{s}^{-1}$, and find order and $k$ if $\\ln[R]$ vs $t$ is a straight line with slope $-0.02\\,\\text{min}^{-1}$.",
+          "steps": [
+            "Compare $\\text{L mol}^{-1}\\text{s}^{-1}$ with $(\\text{mol L}^{-1})^{1-n}\\text{s}^{-1}$: $1 - n = -1 \\Rightarrow n = 2$.",
+            "A straight line for $\\ln[R]$ vs $t$ identifies a first-order reaction.",
+            "Set $-k = -0.02\\,\\text{min}^{-1}$ to obtain $k = 0.02\\,\\text{min}^{-1}$."
+          ],
+          "answer": "First reaction is second order; second reaction is first order with $k = 0.02\\,\\text{min}^{-1}$."
+        }
+      },
+      {
+        "id": "QD04",
+        "title": "First-order percentage, mass, or radioactive decay time",
+        "visual_ref": null,
+        "when_question_says": "First-order reaction, $5\\,\\text{g}$ reduces to $3\\,\\text{g}$, $p\\%$ completed or decomposed, reduced to $75\\%$, $^{14}\\text{C}$ age, or show $t_{99\\%} = 2t_{90\\%}$.",
+        "steps": [
+          "Check wording carefully: 'reduced by $p\\%$' gives $[R] = 100 - p$, while 'reduced to $p\\%$' gives $[R] = p$.",
+          "Use mass, concentration, or percentage directly in $[R]_0/[R]$ because the ratio is dimensionless.",
+          "Apply $k = \\frac{2.303}{t}\\log\\frac{[R]_0}{[R]}$ and link $k$ to $t_{1/2} = \\frac{0.693}{k}$."
+        ],
+        "formula_ids": [
+          "F05",
+          "F06",
+          "F12"
+        ],
+        "data_example": {
+          "question": "A first-order reaction has $k = 1.15 \\times 10^{-3}\\,\\text{s}^{-1}$. How long does $5\\,\\text{g}$ take to reduce to $3\\,\\text{g}$? ($\\log 5 = 0.6990$, $\\log 3 = 0.4771$)",
+          "steps": [
+            "Set $[R]_0/[R] = 5/3$ directly from masses.",
+            "Substitute: $t = \\frac{2.303}{1.15 \\times 10^{-3}}(\\log 5 - \\log 3) = 2002.6 \\times 0.2219$.",
+            "Multiply to get $t = 444.4\\,\\text{s} \\approx 444\\,\\text{s}$."
+          ],
+          "answer": "$t = 444\\,\\text{s}$."
+        }
+      },
+      {
+        "id": "QD05",
+        "title": "Gas-phase first-order decomposition at constant volume",
+        "visual_ref": "CHEM12-CH03-M06",
+        "when_question_says": "First-order thermal decomposition at constant volume with a table of time $t$ and total pressure $p_t$.",
+        "steps": [
+          "Write an initial-change-final partial pressure table matching the exact balanced stoichiometry.",
+          "Sum all gas partial pressures to equal $p_t$ and solve for the pressure change $x$.",
+          "Compute remaining reactant pressure $p_{\\text{reactant}}$ and plug into $k = \\frac{2.303}{t}\\log\\frac{p_i}{p_{\\text{reactant}}}$."
+        ],
+        "formula_ids": [
+          "F08"
+        ],
+        "data_example": {
+          "question": "For first-order $A(g) \\rightarrow B(g) + C(g)$, $p_i = 0.50\\,\\text{atm}$ at $t = 0$ and $p_t = 0.60\\,\\text{atm}$ at $t = 100\\,\\text{s}$. Find $k$. ($\\log 5 = 0.6990$, $\\log 4 = 0.6021$)",
+          "steps": [
+            "At $t = 100\\,\\text{s}$: $p_A = 0.50 - x$, $p_B = x$, $p_C = x$, so $p_t = 0.50 + x = 0.60 \\Rightarrow x = 0.10\\,\\text{atm}$.",
+            "Remaining reactant pressure is $p_A = 0.50 - 0.10 = 0.40\\,\\text{atm}$.",
+            "$k = \\frac{2.303}{100}\\log\\frac{0.50}{0.40} = 0.02303 \\times (0.6990 - 0.6021) = 2.23 \\times 10^{-3}\\,\\text{s}^{-1}$."
+          ],
+          "answer": "$k = 2.23 \\times 10^{-3}\\,\\text{s}^{-1}$."
+        }
+      },
+      {
+        "id": "QD06",
+        "title": "Two-temperature Arrhenius or explicit $\\log k$ equation",
+        "visual_ref": null,
+        "when_question_says": "Rate doubles, triples, or quadruples from $T_1$ to $T_2$, $50\\%$ completion times at $T_1$ and $T_2$, or $\\log k = a - b/T$.",
+        "steps": [
+          "Convert both temperatures to Kelvin ($T = t + 273$) before substituting.",
+          "If half-lives are given, invert the ratio: $k_2/k_1 = (t_{1/2})_1/(t_{1/2})_2 > 1$ for $T_2 > T_1$.",
+          "Use $\\log\\frac{k_2}{k_1} = \\frac{E_a}{2.303 R}\\left(\\frac{T_2 - T_1}{T_1 T_2}\\right)$, or match slope $-E_a/(2.303 R)$ for an explicit $\\log k$ equation."
+        ],
+        "formula_ids": [
+          "F09",
+          "F10"
+        ],
+        "data_example": {
+          "question": "Rate doubles when temperature rises from $25\\,^\\circ\\text{C}$ to $35\\,^\\circ\\text{C}$. Find $E_a$. ($\\log 2 = 0.3010$, $2.303 R = 19.15\\,\\text{J K}^{-1}\\text{mol}^{-1}$)",
+          "steps": [
+            "Convert temperatures: $T_1 = 298\\,\\text{K}$, $T_2 = 308\\,\\text{K}$, and $k_2/k_1 = 2$.",
+            "Substitute: $0.3010 = \\frac{E_a}{19.15}\\left(\\frac{308 - 298}{298 \\times 308}\\right) = \\frac{10 E_a}{19.15 \\times 91784}$.",
+            "Solve: $E_a = \\frac{0.3010 \\times 19.15 \\times 91784}{10} = 52906\\,\\text{J mol}^{-1} = 52.91\\,\\text{kJ mol}^{-1}$."
+          ],
+          "answer": "$E_a = 52.91\\,\\text{kJ mol}^{-1}$."
+        }
+      }
+    ],
+    "reaction_and_law_cards_part_1": [
+      {
+        "id": "R01",
+        "title": "First-order integrated law, half-life, and gas-phase form",
+        "pyq_freq": "HIGH",
+        "cbse_marks": "3M",
+        "visual_ref": null,
+        "linked_graph_id": "CHEM12-CH03-GRF02",
+        "one_line_board_definition": "In a first-order reaction, rate is directly proportional to the first power of reactant concentration ($\\text{Rate} = k[R]$), giving $k = \\frac{2.303}{t}\\log\\frac{[R]_0}{[R]}$ and a constant half-life $t_{1/2} = \\frac{0.693}{k}$ independent of $[R]_0$.",
+        "quick_rows": [
+          {
+            "label": "Exponential and log forms",
+            "detail": "$[R] = [R]_0 e^{-kt}$, $\\ln[R] = -kt + \\ln[R]_0$, and $\\log([R]_0/[R]) = kt/2.303$."
+          },
+          {
+            "label": "Straight-line graph slopes",
+            "detail": "$\\ln[R]$ vs $t$ has slope $-k$; $\\log[R]$ vs $t$ has slope $-k/2.303$; $\\log([R]_0/[R])$ vs $t$ passes through origin with slope $+k/2.303$."
+          },
+          {
+            "label": "Half-life and completion",
+            "detail": "$t_{1/2} = 0.693/k$ is independent of $[R]_0$; a first-order reaction never reaches $100\\%$ completion ($t_{100\\%} = \\infty$)."
+          },
+          {
+            "label": "NCERT board examples",
+            "detail": "All radioactive decay ($^{226}_{88}\\text{Ra} \\rightarrow ^{4}_{2}\\text{He} + ^{222}_{86}\\text{Rn}$, $^{14}\\text{C}$), hydrogenation of ethene ($\\text{C}_2\\text{H}_4 + \\text{H}_2 \\rightarrow \\text{C}_2\\text{H}_6$, $\\text{Rate} = k[\\text{C}_2\\text{H}_4]$), and thermal decomposition of $\\text{N}_2\\text{O}_5$, $\\text{N}_2\\text{O}$, $\\text{SO}_2\\text{Cl}_2$, and $\\text{C}_2\\text{H}_5\\text{Cl}$."
+          },
+          {
+            "label": "Gas-phase pressure form",
+            "detail": "At constant volume, replace $[R]_0/[R]$ with $p_i/p_{\\text{reactant}}$ derived from the balanced equation."
+          }
+        ],
+        "memory_hook": "First order means fixed half-life, unit $\\text{time}^{-1}$, and a ratio log that ignores concentration units.",
+        "common_trap": "Confusing 'reduced to $75\\%$' ($[R] = 75$) with '$75\\%$ decomposed' ($[R] = 25$), or dropping $2.303$ when switching between $\\ln[R]$ and $\\log[R]$ slopes."
+      },
+      {
+        "id": "R02",
+        "title": "Order, molecularity, and rate-determining step",
+        "pyq_freq": "HIGH",
+        "cbse_marks": "2M",
+        "visual_ref": null,
+        "linked_graph_id": null,
+        "one_line_board_definition": "Order is the experimental sum of concentration exponents applicable to all reactions, whereas molecularity is the integer count ($1, 2,$ or $3$) of species colliding simultaneously in a single elementary step.",
+        "quick_rows": [
+          {
+            "label": "Allowed values",
+            "detail": "Order can be $0$, integer, or fraction; molecularity is strictly a positive integer ($1, 2,$ or $3$) and is never $0$ or fractional."
+          },
+          {
+            "label": "Elementary vs complex",
+            "detail": "For an elementary reaction, order equals molecularity; for a complex reaction, overall molecularity has no meaning."
+          },
+          {
+            "label": "Rate-determining step",
+            "detail": "In a multi-step mechanism, the slowest elementary step controls overall rate, and its molecularity equals the overall order."
+          },
+          {
+            "label": "Canonical NCERT mechanism",
+            "detail": "$2\\text{H}_2\\text{O}_2 \\xrightarrow{\\text{I}^-,\\,\\text{alkaline}} 2\\text{H}_2\\text{O} + \\text{O}_2$: Step 1 (slow) $\\text{H}_2\\text{O}_2 + \\text{I}^- \\rightarrow \\text{H}_2\\text{O} + \\text{IO}^-$; Step 2 (fast) $\\text{H}_2\\text{O}_2 + \\text{IO}^- \\rightarrow \\text{H}_2\\text{O} + \\text{I}^- + \\text{O}_2$."
+          },
+          {
+            "label": "Mechanism deductions",
+            "detail": "$\\text{Rate} = k[\\text{H}_2\\text{O}_2][\\text{I}^-]$ (order $1$ in each, overall order $2$); $\\text{IO}^-$ is the intermediate; both elementary steps are bimolecular."
+          }
+        ],
+        "memory_hook": "Order comes from the lab; molecularity counts colliding partners in one elementary step only.",
+        "common_trap": "Reading reaction order straight from the overall balanced equation or assigning molecularity to a complex reaction."
+      },
+      {
+        "id": "R03",
+        "title": "Zero-order kinetics and surface saturation",
+        "pyq_freq": "HIGH",
+        "cbse_marks": "2M",
+        "visual_ref": null,
+        "linked_graph_id": "CHEM12-CH03-GRF01",
+        "one_line_board_definition": "In a zero-order reaction, reaction rate is independent of reactant concentration ($\\text{Rate} = k[R]^0 = k$), so concentration falls linearly as $[R] = -kt + [R]_0$.",
+        "quick_rows": [
+          {
+            "label": "Integrated form and unit of $k$",
+            "detail": "$k = \\frac{[R]_0 - [R]}{t}$; unit of $k$ is $\\text{mol L}^{-1}\\text{s}^{-1}$, the same as the unit of rate."
+          },
+          {
+            "label": "Half-life and completion",
+            "detail": "$t_{1/2} = \\frac{[R]_0}{2k}$ (directly proportional to $[R]_0$) and full completion occurs in finite time $t_{100\\%} = \\frac{[R]_0}{k}$."
+          },
+          {
+            "label": "Straight-line graph",
+            "detail": "Plot of $[R]$ vs $t$ is a straight line with y-intercept $[R]_0$ and slope $-k$."
+          },
+          {
+            "label": "Surface saturation mechanism",
+            "detail": "At high pressure, gas molecules completely saturate the metal catalyst surface, so further pressure increase cannot raise the rate."
+          },
+          {
+            "label": "NCERT board examples",
+            "detail": "$2\\text{NH}_3(g) \\xrightarrow{\\text{Pt, }1130\\,\\text{K}} \\text{N}_2(g) + 3\\text{H}_2(g)$ at high pressure, decomposition of $\\text{HI}$ on gold, photochemical $\\text{H}_2(g) + \\text{Cl}_2(g) \\xrightarrow{h\\nu} 2\\text{HCl}(g)$, and some enzyme-catalysed reactions."
+          }
+        ],
+        "memory_hook": "Zero order drops at constant speed, finishes in $[R]_0/k$, and has $t_{1/2}$ proportional to $[R]_0$.",
+        "common_trap": "Assuming $t_{1/2}$ is constant for zero order; halving $[R]_0$ cuts a zero-order half-life in half."
+      },
+      {
+        "id": "R04",
+        "title": "Temperature dependence, Arrhenius law, and Maxwell-Boltzmann curve",
+        "pyq_freq": "HIGH",
+        "cbse_marks": "3M",
+        "visual_ref": null,
+        "linked_graph_id": "CHEM12-CH03-GRF04",
+        "one_line_board_definition": "Arrhenius equation $k = A e^{-E_a/RT}$ shows that rate constant rises exponentially with temperature because a much larger fraction of molecules ($e^{-E_a/RT}$) acquires kinetic energy $\\ge E_a$.",
+        "quick_rows": [
+          {
+            "label": "Ten-degree rule and data",
+            "detail": "A $10\\,^\\circ\\text{C}$ rise nearly doubles $k$; for $\\text{N}_2\\text{O}_5$ decomposition, $t_{1/2}$ drops from $10\\,\\text{days}$ ($0\\,^\\circ\\text{C}$) to $5\\,\\text{h}$ ($25\\,^\\circ\\text{C}$) and $12\\,\\text{min}$ ($50\\,^\\circ\\text{C}$)."
+          },
+          {
+            "label": "Linear Arrhenius forms",
+            "detail": "$\\ln k = -\\frac{E_a}{RT} + \\ln A$ (slope $-E_a/R$, intercept $\\ln A$) and $\\log k = -\\frac{E_a}{2.303 RT} + \\log A$ (slope $-E_a/(2.303 R)$, intercept $\\log A$)."
+          },
+          {
+            "label": "Physical meaning of terms",
+            "detail": "$A$ is the frequency (pre-exponential) factor specific to a reaction; $e^{-E_a/RT}$ is the fraction of molecules with kinetic energy $\\ge E_a$."
+          },
+          {
+            "label": "Maxwell-Boltzmann shift at $T + 10$",
+            "detail": "Peak height lowers, most probable kinetic energy shifts right, curve broadens, total area stays $1$, and the tail area beyond $E_a$ roughly doubles."
+          },
+          {
+            "label": "Temperature effect on $E_a$",
+            "detail": "Raising temperature increases $k$ sharply while $E_a$ itself stays nearly unchanged."
+          }
+        ],
+        "memory_hook": "Higher $T$ flattens and shifts the energy curve right, doubling the molecules crossing $E_a$.",
+        "common_trap": "Using $-E_a/R$ as the slope of a $\\log_{10} k$ vs $1/T$ graph instead of $-E_a/(2.303 R)$, or claiming heating lowers $E_a$."
+      }
+    ]
+  }
+}
+,
+
+{
+  "batch_meta": {
+    "chapter_id": "CHEM12-CH03",
+    "schema_version": "3.0-chem-phys",
+    "batch": 2,
+    "total_batches": 8,
+    "level_key": "level_1_weak",
+    "is_final": false
+  },
+  "level_1_weak": {
+    "reaction_and_law_cards_part_2": [
+      {
+        "id": "R05",
+        "title": "Effect of catalyst and intermediate complex theory",
+        "pyq_freq": "HIGH",
+        "cbse_marks": "2M",
+        "visual_ref": "CHEM12-CH03-FIG01",
+        "linked_graph_id": null,
+        "one_line_board_definition": "A catalyst increases reaction rate without undergoing permanent chemical change by forming a temporary intermediate complex that opens an alternate pathway with lower activation energy ($E_a$).",
+        "quick_rows": [
+          {
+            "label": "Catalyst vs inhibitor",
+            "detail": "$\\text{MnO}_2$ catalyses $2\\text{KClO}_3 \\xrightarrow{\\text{MnO}_2} 2\\text{KCl} + 3\\text{O}_2$; a substance that slows a reaction is called an inhibitor, not a negative catalyst."
+          },
+          {
+            "label": "Intermediate complex theory",
+            "detail": "The catalyst forms temporary bonds with reactants to produce a short-lived intermediate complex that breaks down into products and regenerates the catalyst."
+          },
+          {
+            "label": "Energy barrier shift",
+            "detail": "Lowering $E_a$ increases $e^{-E_a/RT}$ exponentially, so a small amount of catalyst can speed up a large amount of reactants."
+          },
+          {
+            "label": "Thermodynamic invariants",
+            "detail": "A catalyst never changes $\\Delta H$, $\\Delta G$, or equilibrium constant $K_{\\text{eq}}$; it speeds up forward and backward reactions equally so equilibrium is reached earlier."
+          },
+          {
+            "label": "Spontaneity limit",
+            "detail": "A catalyst speeds up spontaneous reactions ($\\Delta G < 0$) only and cannot drive non-spontaneous reactions."
+          }
+        ],
+        "memory_hook": "A catalyst lowers the hill ($E_a$) without moving the start or finish height ($\\Delta H$, $\\Delta G$, $K_{\\text{eq}}$).",
+        "common_trap": "Shifting the reactant or product energy baseline on the catalysed curve, or claiming a catalyst shifts equilibrium toward products."
+      },
+      {
+        "id": "R06",
+        "title": "Pseudo first-order reactions",
+        "pyq_freq": "HIGH",
+        "cbse_marks": "2M",
+        "visual_ref": "CHEM12-CH03-M07",
+        "linked_graph_id": null,
+        "one_line_board_definition": "A pseudo first-order reaction is a higher-order (usually bimolecular) reaction that obeys first-order kinetics because one reactant is present in large excess so its concentration stays nearly constant.",
+        "quick_rows": [
+          {
+            "label": "Apparent rate constant",
+            "detail": "True rate $= k'[A][B]_{\\text{excess}} = k[A]$, where $k = k'[B]_{\\text{excess}}$ depends on temperature and the concentration of the excess reactant."
+          },
+          {
+            "label": "Hydrolysis of ethyl acetate",
+            "detail": "$\\text{CH}_3\\text{COOC}_2\\text{H}_5 + \\text{H}_2\\text{O} \\xrightarrow{\\text{H}^+} \\text{CH}_3\\text{COOH} + \\text{C}_2\\text{H}_5\\text{OH}$; with $0.01\\,\\text{mol}$ ester and $10\\,\\text{mol}$ $\\text{H}_2\\text{O}$, $9.99\\,\\text{mol}$ $\\text{H}_2\\text{O}$ remains at completion."
+          },
+          {
+            "label": "Inversion of cane sugar",
+            "detail": "$\\text{C}_{12}\\text{H}_{22}\\text{O}_{11} + \\text{H}_2\\text{O} \\xrightarrow{\\text{H}^+} \\text{C}_6\\text{H}_{12}\\text{O}_6 + \\text{C}_6\\text{H}_{12}\\text{O}_6$ (glucose and fructose); $\\text{Rate} = k[\\text{C}_{12}\\text{H}_{22}\\text{O}_{11}]$."
+          },
+          {
+            "label": "Order vs molecularity",
+            "detail": "Both NCERT examples have molecularity $2$ (bimolecular) but experimental order $1$."
+          }
+        ],
+        "memory_hook": "Excess solvent stays nearly constant and hides inside $k$, turning a bimolecular reaction into first order.",
+        "common_trap": "Stating that the pseudo first-order rate constant $k$ is completely independent of the excess reactant concentration."
+      },
+      {
+        "id": "R07",
+        "title": "Reaction rate, stoichiometric scaling, and influencing factors",
+        "pyq_freq": "HIGH",
+        "cbse_marks": "2M",
+        "visual_ref": null,
+        "linked_graph_id": null,
+        "one_line_board_definition": "Reaction rate is the positive change in concentration per unit time divided by each species stoichiometric coefficient, and it is governed by concentration, temperature, catalyst, reactant nature, surface area, and light.",
+        "quick_rows": [
+          {
+            "label": "Average vs instantaneous rate",
+            "detail": "Average rate ($r_{\\text{av}} = -\\Delta[R]/\\Delta t$) spans a finite interval; instantaneous rate ($r_{\\text{inst}} = -d[R]/dt$) is the tangent slope at time $t$."
+          },
+          {
+            "label": "Time trend of rate",
+            "detail": "For positive-order reactions, rate decreases as time passes because reactant concentration drops; only zero-order rate stays constant."
+          },
+          {
+            "label": "Stoichiometric scaling rule",
+            "detail": "For $5\\text{Br}^- + \\text{BrO}_3^- + 6\\text{H}^+ \\rightarrow 3\\text{Br}_2 + 3\\text{H}_2\\text{O}$, overall rate $= -\\frac{1}{5}\\frac{\\Delta[\\text{Br}^-]}{\\Delta t} = -\\frac{1}{6}\\frac{\\Delta[\\text{H}^+]}{\\Delta t} = +\\frac{1}{3}\\frac{\\Delta[\\text{Br}_2]}{\\Delta t}$."
+          },
+          {
+            "label": "Units of rate",
+            "detail": "Concentration per time: $\\text{mol L}^{-1}\\text{s}^{-1}$ in solutions, or $\\text{atm s}^{-1}$ and $\\text{bar min}^{-1}$ for gases at constant temperature."
+          },
+          {
+            "label": "Factors affecting rate",
+            "detail": "Reactant concentration (or gas partial pressure), temperature, presence of catalyst, nature of reactants, surface area, and exposure to light."
+          }
+        ],
+        "memory_hook": "Divide by the balanced coefficient for overall rate; multiply overall rate by the coefficient for one species.",
+        "common_trap": "Reporting rate of disappearance as a negative number, or dividing by the stoichiometric coefficient when asked for a single species rate."
+      }
+    ],
+    "survival_formula_card_part_1": [
+      {
+        "id": "F01",
+        "title": "Stoichiometric rate expression",
+        "priority": "HIGH",
+        "visual_ref": null,
+        "linked_graph_id": null,
+        "exam_formula_latex": "\\text{Rate} = -\\frac{1}{a}\\frac{d[A]}{dt} = +\\frac{1}{c}\\frac{d[C]}{dt}",
+        "formal_board_form": [
+          {
+            "label": "Average rate over finite interval",
+            "formula_latex": "r_{\\text{av}} = -\\frac{1}{a}\\frac{\\Delta[A]}{\\Delta t} = +\\frac{1}{c}\\frac{\\Delta[C]}{\\Delta t}",
+            "when_required": "Use when concentrations are given at two times $t_1$ and $t_2$."
+          },
+          {
+            "label": "Instantaneous rate at a moment",
+            "formula_latex": "r_{\\text{inst}} = -\\frac{1}{a}\\frac{d[A]}{dt} = +\\frac{1}{c}\\frac{d[C]}{dt}",
+            "when_required": "Use when writing differential rate expressions or reading tangent slope at time $t$."
+          }
+        ],
+        "symbols_table": [
+          {
+            "sym": "\\Delta[A], \\; \\Delta[C]",
+            "means": "Change in molar concentration of reactant $A$ or product $C$",
+            "unit": "mol L⁻¹"
+          },
+          {
+            "sym": "\\Delta t",
+            "means": "Elapsed time interval $t_2 - t_1$",
+            "unit": "s or min"
+          },
+          {
+            "sym": "a, \\; c",
+            "means": "Stoichiometric coefficients of $A$ and $C$ in the balanced equation",
+            "unit": "dimensionless"
+          }
+        ],
+        "when_to_use": "Use whenever a question gives concentration change over time and asks for overall reaction rate or rate of disappearance or formation of one species.",
+        "stoichiometry_sign_rule": "Put a minus sign before reactant change so rate stays positive; divide by stoichiometric coefficient only for overall rate, not for an individual species rate.",
+        "board_example": {
+          "source_tag": "NCERT Intext 3.2",
+          "question_latex": "In the reaction $2A \\rightarrow \\text{Products}$, the concentration of $A$ decreases from $0.5\\,\\text{mol L}^{-1}$ to $0.4\\,\\text{mol L}^{-1}$ in $10\\,\\text{min}$. Calculate the rate of reaction during this interval.",
+          "steps": [
+            "Write $\\text{Rate} = -\\frac{1}{2}\\frac{\\Delta[A]}{\\Delta t}$.",
+            "Find $\\Delta[A] = 0.4 - 0.5 = -0.1\\,\\text{mol L}^{-1}$ over $\\Delta t = 10\\,\\text{min}$.",
+            "Substitute: $\\text{Rate} = -\\frac{1}{2}\\left(\\frac{-0.1}{10}\\right) = 0.005\\,\\text{mol L}^{-1}\\text{min}^{-1}$."
+          ],
+          "final_answer_latex": "5.0 \\times 10^{-3}\\,\\text{mol L}^{-1}\\text{min}^{-1}"
+        }
+      },
+      {
+        "id": "F02",
+        "title": "Differential rate law and unit of rate constant",
+        "priority": "HIGH",
+        "visual_ref": null,
+        "linked_graph_id": null,
+        "exam_formula_latex": "\\text{Rate} = k[A]^x[B]^y, \\; n = x + y",
+        "formal_board_form": [
+          {
+            "label": "Unit of $k$ for solutions",
+            "formula_latex": "\\text{unit of } k = (\\text{mol L}^{-1})^{1-n}\\text{s}^{-1}",
+            "when_required": "Use to identify order $n$ from a given $k$ or to attach correct units to a calculated $k$."
+          },
+          {
+            "label": "Unit of $k$ for gases in bar",
+            "formula_latex": "\\text{unit of } k = \\text{bar}^{1-n}\\text{time}^{-1}",
+            "when_required": "Use when gas rate law is written in terms of partial pressure."
+          }
+        ],
+        "symbols_table": [
+          {
+            "sym": "k",
+            "means": "Rate constant (velocity constant) at fixed temperature",
+            "unit": "(mol L⁻¹)¹⁻ⁿ s⁻¹"
+          },
+          {
+            "sym": "x, \\; y",
+            "means": "Experimental orders with respect to reactants $A$ and $B$",
+            "unit": "dimensionless"
+          },
+          {
+            "sym": "n",
+            "means": "Overall order of reaction ($x + y$)",
+            "unit": "dimensionless"
+          }
+        ],
+        "when_to_use": "Use to determine overall order from a rate law, match order from the unit of $k$, or calculate how rate scales when concentrations or vessel volume change.",
+        "stoichiometry_sign_rule": "Exponents $x$ and $y$ come from experiment only and may differ from balanced coefficients; changing concentration alters rate but never alters $k$.",
+        "board_example": {
+          "source_tag": "NCERT Back-Ex 3.1(iii)",
+          "question_latex": "For $\\text{CH}_3\\text{CHO}(g) \\rightarrow \\text{CH}_4(g) + \\text{CO}(g)$, the rate law is $\\text{Rate} = k[\\text{CH}_3\\text{CHO}]^{3/2}$. Determine the order of reaction and the SI unit of $k$.",
+          "steps": [
+            "Read the exponent from the rate law: overall order $n = \\frac{3}{2} = 1.5$.",
+            "Substitute $n = \\frac{3}{2}$ into $(\\text{mol L}^{-1})^{1-n}\\text{s}^{-1}$.",
+            "Evaluate: $(\\text{mol L}^{-1})^{-1/2}\\text{s}^{-1} = \\text{L}^{1/2}\\text{mol}^{-1/2}\\text{s}^{-1}$."
+          ],
+          "final_answer_latex": "n = \\frac{3}{2}, \\; \\text{L}^{1/2}\\text{mol}^{-1/2}\\text{s}^{-1}"
+        }
+      },
+      {
+        "id": "F03",
+        "title": "Zero-order integrated rate law",
+        "priority": "HIGH",
+        "visual_ref": null,
+        "linked_graph_id": "CHEM12-CH03-GRF01",
+        "exam_formula_latex": "[R] = -kt + [R]_0",
+        "formal_board_form": [
+          {
+            "label": "Rate constant form",
+            "formula_latex": "k = \\frac{[R]_0 - [R]}{t}",
+            "when_required": "Use when computing $k$ or elapsed time $t$ from initial and remaining concentrations."
+          },
+          {
+            "label": "Full completion time",
+            "formula_latex": "t_{100\\%} = \\frac{[R]_0}{k}",
+            "when_required": "Use when asked how long a zero-order reaction takes to reach $100\\%$ completion ($[R] = 0$)."
+          }
+        ],
+        "symbols_table": [
+          {
+            "sym": "[R]_0",
+            "means": "Initial reactant concentration at $t = 0$",
+            "unit": "mol L⁻¹"
+          },
+          {
+            "sym": "[R]",
+            "means": "Remaining reactant concentration at time $t$",
+            "unit": "mol L⁻¹"
+          },
+          {
+            "sym": "k",
+            "means": "Zero-order rate constant (negative slope of $[R]$ vs $t$)",
+            "unit": "mol L⁻¹ s⁻¹"
+          }
+        ],
+        "when_to_use": "Use when the question states zero order, gives $k$ in $\\text{mol L}^{-1}\\text{s}^{-1}$, or shows a straight-line plot of $[R]$ versus $t$.",
+        "stoichiometry_sign_rule": "Keep $[R]_0 > [R]$ so $k$ is positive; slope of $[R]$ vs $t$ is $-k$ and unit of $k$ matches concentration divided by time.",
+        "board_example": {
+          "source_tag": "CBSE pattern (2M)",
+          "question_latex": "A zero-order reaction $R \\rightarrow P$ has $[R]_0 = 0.20\\,\\text{mol L}^{-1}$ and $k = 2.0 \\times 10^{-3}\\,\\text{mol L}^{-1}\\text{s}^{-1}$. Calculate $[R]$ after $40\\,\\text{s}$ and the time for $100\\%$ completion.",
+          "steps": [
+            "Apply $[R] = [R]_0 - kt = 0.20 - (2.0 \\times 10^{-3})(40)$.",
+            "Compute $[R] = 0.20 - 0.08 = 0.12\\,\\text{mol L}^{-1}$.",
+            "Compute full completion time: $t_{100\\%} = \\frac{0.20}{2.0 \\times 10^{-3}} = 100\\,\\text{s}$."
+          ],
+          "final_answer_latex": "[R] = 0.12\\,\\text{mol L}^{-1}, \\; t_{100\\%} = 100\\,\\text{s}"
+        }
+      },
+      {
+        "id": "F04",
+        "title": "Zero-order half-life",
+        "priority": "HIGH",
+        "visual_ref": null,
+        "linked_graph_id": "CHEM12-CH03-GRF03",
+        "exam_formula_latex": "t_{1/2} = \\frac{[R]_0}{2k}",
+        "formal_board_form": [
+          {
+            "label": "Proportional scaling form",
+            "formula_latex": "\\frac{(t_{1/2})_2}{(t_{1/2})_1} = \\frac{[R]_{0,2}}{[R]_{0,1}}",
+            "when_required": "Use for quick MCQ or 1M checks when initial concentration $[R]_0$ is doubled, halved, or quartered."
+          }
+        ],
+        "symbols_table": [
+          {
+            "sym": "t_{1/2}",
+            "means": "Time for reactant concentration to fall to $[R]_0/2$",
+            "unit": "s or min"
+          },
+          {
+            "sym": "[R]_0",
+            "means": "Initial reactant concentration",
+            "unit": "mol L⁻¹"
+          },
+          {
+            "sym": "k",
+            "means": "Zero-order rate constant",
+            "unit": "mol L⁻¹ s⁻¹"
+          }
+        ],
+        "when_to_use": "Use to calculate zero-order half-life, identify zero order from a straight-line $t_{1/2}$ vs $[R]_0$ plot through the origin, or compare half-lives at two starting concentrations.",
+        "stoichiometry_sign_rule": "Match the concentration unit in $[R]_0$ with $k$ so concentration cancels cleanly; $t_{1/2}$ is directly proportional to $[R]_0$ and equals half of $t_{100\\%}$.",
+        "board_example": {
+          "source_tag": "CBSE pattern (2M)",
+          "question_latex": "A zero-order reaction starts with $[R]_0 = 0.40\\,\\text{mol L}^{-1}$ and $k = 4.0 \\times 10^{-3}\\,\\text{mol L}^{-1}\\text{s}^{-1}$. Find $t_{1/2}$, and state the new $t_{1/2}$ if $[R]_0$ is halved.",
+          "steps": [
+            "Apply $t_{1/2} = \\frac{[R]_0}{2k} = \\frac{0.40}{2 \\times 4.0 \\times 10^{-3}}$.",
+            "Evaluate: $t_{1/2} = \\frac{0.40}{8.0 \\times 10^{-3}} = 50\\,\\text{s}$.",
+            "Since $t_{1/2} \\propto [R]_0$, halving $[R]_0$ halves $t_{1/2}$ to $25\\,\\text{s}$."
+          ],
+          "final_answer_latex": "t_{1/2} = 50\\,\\text{s}, \\; t'_{1/2} = 25\\,\\text{s}"
+        }
+      },
+      {
+        "id": "F05",
+        "title": "First-order integrated rate law",
+        "priority": "HIGH",
+        "visual_ref": null,
+        "linked_graph_id": "CHEM12-CH03-GRF02",
+        "exam_formula_latex": "k = \\frac{2.303}{t}\\log\\frac{[R]_0}{[R]}",
+        "formal_board_form": [
+          {
+            "label": "Natural-log linear form",
+            "formula_latex": "\\ln[R] = -kt + \\ln[R]_0",
+            "when_required": "Use when reading slope ($-k$) and y-intercept ($\\ln[R]_0$) from an $\\ln[R]$ vs $t$ plot."
+          },
+          {
+            "label": "Exponential decay form",
+            "formula_latex": "[R] = [R]_0 e^{-kt}",
+            "when_required": "Use to show that $[R]$ approaches zero asymptotically and never reaches $100\\%$ completion."
+          },
+          {
+            "label": "Base-10 origin plot form",
+            "formula_latex": "\\log\\frac{[R]_0}{[R]} = \\frac{kt}{2.303}",
+            "when_required": "Use when reading slope $+k/2.303$ from a straight line through the origin."
+          }
+        ],
+        "symbols_table": [
+          {
+            "sym": "k",
+            "means": "First-order rate constant",
+            "unit": "s⁻¹ or min⁻¹"
+          },
+          {
+            "sym": "t",
+            "means": "Elapsed time from start of reaction",
+            "unit": "s or min"
+          },
+          {
+            "sym": "[R]_0 / [R]",
+            "means": "Dimensionless ratio of initial to remaining reactant amount",
+            "unit": "dimensionless"
+          }
+        ],
+        "when_to_use": "Use for all first-order concentration, mass, percentage completion, and radioactive decay numericals when $t = 0$ data are available.",
+        "stoichiometry_sign_rule": "$[R]_0/[R]$ is dimensionless so molarity, grams, percentage, or pressure work directly; always verify whether $[R]$ is remaining amount ($100 - p$) or target remaining percentage ($p$).",
+        "board_example": {
+          "source_tag": "NCERT Example 3.5",
+          "question_latex": "For the first-order decomposition of $\\text{N}_2\\text{O}_5(g)$ at $318\\,\\text{K}$, $[\\text{N}_2\\text{O}_5]$ drops from $1.24 \\times 10^{-2}\\,\\text{mol L}^{-1}$ to $0.20 \\times 10^{-2}\\,\\text{mol L}^{-1}$ in $60\\,\\text{min}$. Calculate $k$. (Given: $\\log 6.2 = 0.7924$)",
+          "steps": [
+            "Find ratio: $\\frac{[R]_0}{[R]} = \\frac{1.24 \\times 10^{-2}}{0.20 \\times 10^{-2}} = 6.2$.",
+            "Substitute: $k = \\frac{2.303}{60}\\log 6.2 = \\frac{2.303 \\times 0.7924}{60}$.",
+            "Compute: $k = \\frac{1.8249}{60} = 0.0304\\,\\text{min}^{-1}$."
+          ],
+          "final_answer_latex": "k = 0.0304\\,\\text{min}^{-1}"
+        }
+      }
+    ]
+  }
+}
+,
+
+{
+  "batch_meta": {
+    "chapter_id": "CHEM12-CH03",
+    "schema_version": "3.0-chem-phys",
+    "batch": 3,
+    "total_batches": 8,
+    "level_key": "level_1_weak",
+    "is_final": false
+  },
+  "level_1_weak": {
+    "survival_formula_card_part_2": [
+      {
+        "id": "F06",
+        "title": "First-order half-life",
+        "priority": "HIGH",
+        "visual_ref": null,
+        "linked_graph_id": "CHEM12-CH03-GRF03",
+        "exam_formula_latex": "t_{1/2} = \\frac{0.693}{k}",
+        "formal_board_form": [
+          {
+            "label": "Exact logarithmic form",
+            "formula_latex": "t_{1/2} = \\frac{2.303}{k}\\log 2",
+            "when_required": "Write this step during board derivations before replacing $2.303 \\times 0.3010$ with $0.693$."
+          },
+          {
+            "label": "Rate constant from half-life",
+            "formula_latex": "k = \\frac{0.693}{t_{1/2}}",
+            "when_required": "Use when $t_{1/2}$ is given and you need $k$ to compute time for another percentage completion."
+          }
+        ],
+        "symbols_table": [
+          {
+            "sym": "t_{1/2}",
+            "means": "Time for reactant concentration to drop to half of $[R]_0$",
+            "unit": "s, min, h, or year"
+          },
+          {
+            "sym": "k",
+            "means": "First-order rate constant",
+            "unit": "s⁻¹, min⁻¹, or year⁻¹"
+          },
+          {
+            "sym": "0.693",
+            "means": "Constant equal to $\\ln 2 = 2.303 \\times 0.3010$",
+            "unit": "dimensionless"
+          }
+        ],
+        "when_to_use": "Use for all first-order half-life calculations, radioactive decay constant conversions, and checking whether a reaction has a constant half-life independent of $[R]_0$.",
+        "stoichiometry_sign_rule": "Match the time unit of $t_{1/2}$ with the inverse time unit of $k$ (for example, $\\text{min}$ with $\\text{min}^{-1}$); never include $[R]_0$ in a first-order half-life formula.",
+        "board_example": {
+          "source_tag": "NCERT Example 3.7",
+          "question_latex": "A first-order reaction is found to have a rate constant $k = 5.5 \\times 10^{-14}\\,\\text{s}^{-1}$. Find the half-life of the reaction.",
+          "steps": [
+            "Write the first-order half-life formula: $t_{1/2} = \\frac{0.693}{k}$.",
+            "Substitute $k = 5.5 \\times 10^{-14}\\,\\text{s}^{-1}$: $t_{1/2} = \\frac{0.693}{5.5 \\times 10^{-14}}$.",
+            "Divide to obtain $t_{1/2} = 0.126 \\times 10^{14}\\,\\text{s} = 1.26 \\times 10^{13}\\,\\text{s}$."
+          ],
+          "final_answer_latex": "t_{1/2} = 1.26 \\times 10^{13}\\,\\text{s}"
+        }
+      },
+      {
+        "id": "F09",
+        "title": "Arrhenius equation and linear plots",
+        "priority": "HIGH",
+        "visual_ref": null,
+        "linked_graph_id": "CHEM12-CH03-GRF04",
+        "exam_formula_latex": "k = A e^{-E_a / RT}",
+        "formal_board_form": [
+          {
+            "label": "Natural-log linear form",
+            "formula_latex": "\\ln k = -\\frac{E_a}{RT} + \\ln A",
+            "when_required": "Use when reading slope $-E_a/R$ and y-intercept $\\ln A$ from an $\\ln k$ vs $1/T$ graph."
+          },
+          {
+            "label": "Base-10 log linear form",
+            "formula_latex": "\\log k = -\\frac{E_a}{2.303 R T} + \\log A",
+            "when_required": "Use for CBSE log-table numericals or when matching explicit equations of the form $\\log k = c - m/T$."
+          },
+          {
+            "label": "Fraction of activated molecules",
+            "formula_latex": "x = e^{-E_a / RT}",
+            "when_required": "Use when asked to calculate the fraction of molecules having kinetic energy equal to or greater than $E_a$."
+          }
+        ],
+        "symbols_table": [
+          {
+            "sym": "A",
+            "means": "Arrhenius frequency (pre-exponential) factor specific to a reaction",
+            "unit": "same as k"
+          },
+          {
+            "sym": "E_a",
+            "means": "Activation energy required to form the activated complex",
+            "unit": "J mol⁻¹"
+          },
+          {
+            "sym": "R",
+            "means": "Universal gas constant ($8.314\\,\\text{J K}^{-1}\\text{mol}^{-1}$)",
+            "unit": "J K⁻¹ mol⁻¹"
+          },
+          {
+            "sym": "T",
+            "means": "Absolute temperature of the reaction",
+            "unit": "K"
+          }
+        ],
+        "when_to_use": "Use to relate rate constant $k$ to temperature $T$, extract $E_a$ and $A$ from an explicit rate-constant equation or graph, or compute the fraction of molecules crossing $E_a$.",
+        "stoichiometry_sign_rule": "Keep $T$ in Kelvin and $E_a$ in $\\text{J mol}^{-1}$ when using $R = 8.314\\,\\text{J K}^{-1}\\text{mol}^{-1}$; watch the $2.303$ denominator when switching from $\\ln k$ to $\\log k$.",
+        "board_example": {
+          "source_tag": "NCERT Back-Ex 3.26",
+          "question_latex": "The decomposition of a hydrocarbon follows the equation $k = (4.5 \\times 10^{11}\\,\\text{s}^{-1}) e^{-28000\\,\\text{K}/T}$. Calculate $E_a$ in $\\text{kJ mol}^{-1}$. (Given: $R = 8.314\\,\\text{J K}^{-1}\\text{mol}^{-1}$)",
+          "steps": [
+            "Compare the given equation with $k = A e^{-E_a/RT}$ to get $\\frac{E_a}{R} = 28000\\,\\text{K}$.",
+            "Multiply by $R$: $E_a = 28000 \\times 8.314 = 232792\\,\\text{J mol}^{-1}$.",
+            "Convert to kilojoules: $E_a = \\frac{232792}{1000} = 232.79\\,\\text{kJ mol}^{-1}$."
+          ],
+          "final_answer_latex": "E_a = 232.79\\,\\text{kJ mol}^{-1}"
+        }
+      }
+    ],
+    "derivations_part_1": [
+      {
+        "id": "D01",
+        "title": "Integrated rate equation and half-life for a first-order reaction",
+        "cbse_marks": "3M",
+        "pyq_freq": "HIGH",
+        "board_question_asked": "Derive the integrated rate equation for a first-order reaction $R \\rightarrow P$, and show that its half-life is independent of the initial reactant concentration.",
+        "visual_refs": [],
+        "diagram_checklist": [],
+        "steps": [
+          {
+            "step_no": 1,
+            "board_exam_step_latex": "-\\frac{d[R]}{dt} = k[R], \\; \\frac{d[R]}{[R]} = -k\\,dt",
+            "step_visual_ref": null,
+            "cbse_marks": "0.5M"
+          },
+          {
+            "step_no": 2,
+            "board_exam_step_latex": "\\text{Integrate: } \\ln[R] = -kt + I",
+            "step_visual_ref": null,
+            "cbse_marks": "0.5M"
+          },
+          {
+            "step_no": 3,
+            "board_exam_step_latex": "\\text{At } t = 0, \\; [R] = [R]_0 \\implies I = \\ln[R]_0",
+            "step_visual_ref": null,
+            "cbse_marks": "0.5M"
+          },
+          {
+            "step_no": 4,
+            "board_exam_step_latex": "k = \\frac{1}{t}\\ln\\frac{[R]_0}{[R]} = \\frac{2.303}{t}\\log\\frac{[R]_0}{[R]}",
+            "step_visual_ref": null,
+            "cbse_marks": "0.5M"
+          },
+          {
+            "step_no": 5,
+            "board_exam_step_latex": "t_{1/2} = \\frac{2.303}{k}\\log\\frac{[R]_0}{[R]_0 / 2} = \\frac{2.303}{k}\\log 2",
+            "step_visual_ref": null,
+            "cbse_marks": "0.5M"
+          },
+          {
+            "step_no": 6,
+            "board_exam_step_latex": "t_{1/2} = \\frac{2.303 \\times 0.3010}{k} = \\frac{0.693}{k}",
+            "step_visual_ref": null,
+            "cbse_marks": "0.5M"
+          }
+        ],
+        "final_box": {
+          "formula_latex": "k = \\frac{2.303}{t}\\log\\frac{[R]_0}{[R]}, \\; t_{1/2} = \\frac{0.693}{k}",
+          "si_unit": "s⁻¹ (for k), s (for t₁/₂)",
+          "condition": "Valid for first-order reactions ($n = 1$) at constant temperature; $t_{1/2}$ is independent of $[R]_0$."
+        },
+        "mistakes_to_avoid": [
+          "Dropping the minus sign in $-d[R]/dt = k[R]$, which flips the logarithm to $[R]/[R]_0$ and gives a negative $k$.",
+          "Skipping the integration constant $I$ evaluation at $t = 0$, which costs $0.5\\,\\text{M}$ in CBSE marking schemes.",
+          "Forgetting to explicitly state at the end that $[R]_0$ cancels out, proving $t_{1/2}$ is independent of initial concentration."
+        ],
+        "exam_tips": [
+          "Write both $\\ln[R] = -kt + \\ln[R]_0$ and the base-$10$ log form so the examiner sees the $2.303$ conversion clearly.",
+          "Show $2.303 \\times 0.3010 = 0.693$ explicitly rather than jumping straight from $\\log 2$ to $0.693$."
+        ]
+      },
+      {
+        "id": "D02",
+        "title": "First-order completion-time ratio proofs",
+        "cbse_marks": "3M",
+        "pyq_freq": "HIGH",
+        "board_question_asked": "For a first-order reaction, show that (a) time required for $99.9\\%$ completion is $10$ times its half-life $t_{1/2}$, and (b) time required for $99\\%$ completion is twice the time required for $90\\%$ completion.",
+        "visual_refs": [],
+        "diagram_checklist": [],
+        "steps": [
+          {
+            "step_no": 1,
+            "board_exam_step_latex": "t = \\frac{2.303}{k}\\log\\frac{[R]_0}{[R]}",
+            "step_visual_ref": null,
+            "cbse_marks": "0.5M"
+          },
+          {
+            "step_no": 2,
+            "board_exam_step_latex": "t_{99.9\\%} = \\frac{2.303}{k}\\log\\frac{100}{0.1} = \\frac{2.303}{k}\\log 10^3",
+            "step_visual_ref": null,
+            "cbse_marks": "0.5M"
+          },
+          {
+            "step_no": 3,
+            "board_exam_step_latex": "t_{99.9\\%} = \\frac{6.909}{k}, \\; t_{1/2} = \\frac{0.693}{k}",
+            "step_visual_ref": null,
+            "cbse_marks": "0.5M"
+          },
+          {
+            "step_no": 4,
+            "board_exam_step_latex": "\\frac{t_{99.9\\%}}{t_{1/2}} = \\frac{6.909}{0.693} \\approx 10",
+            "step_visual_ref": null,
+            "cbse_marks": "0.5M"
+          },
+          {
+            "step_no": 5,
+            "board_exam_step_latex": "t_{99\\%} = \\frac{2.303}{k}\\log 10^2, \\; t_{90\\%} = \\frac{2.303}{k}\\log 10",
+            "step_visual_ref": null,
+            "cbse_marks": "0.5M"
+          },
+          {
+            "step_no": 6,
+            "board_exam_step_latex": "\\frac{t_{99\\%}}{t_{90\\%}} = \\frac{2}{1} \\implies t_{99\\%} = 2\\,t_{90\\%}",
+            "step_visual_ref": null,
+            "cbse_marks": "0.5M"
+          }
+        ],
+        "final_box": {
+          "formula_latex": "t_{99.9\\%} = 10\\,t_{1/2}, \\; t_{99\\%} = 2\\,t_{90\\%}",
+          "si_unit": "dimensionless ratio",
+          "condition": "Holds for every first-order reaction regardless of $k$ or initial concentration $[R]_0$."
+        },
+        "mistakes_to_avoid": [
+          "Putting reacted percentage ($99.9$, $99$, or $90$) in the denominator instead of remaining amount ($100 - p$: $0.1$, $1$, or $10$).",
+          "Substituting a guessed value for $k$ instead of keeping $k$ symbolic so it cancels cleanly in the ratio."
+        ],
+        "exam_tips": [
+          "Set $[R]_0 = 100$ at the start of any percentage proof so remaining concentrations are clean powers of $10$.",
+          "If the exam asks only one of the two proofs for $2\\,\\text{M}$, write Steps 1 to 4 (for $99.9\\%$) or Step 1 with Steps 5 and 6 (for $99\\%$ vs $90\\%$)."
+        ]
+      }
+    ]
+  }
+}
+,
+
+
+
+{
+  "batch_meta": {
+    "chapter_id": "CHEM12-CH03",
+    "schema_version": "3.0-chem-phys",
+    "batch": 4,
+    "total_batches": 8,
+    "level_key": "level_1_weak",
+    "is_final": false
+  },
+  "level_1_weak": {
+    "derivations_part_2": [
+      {
+        "id": "D03",
+        "title": "Integrated rate equation, half-life, and completion time for a zero-order reaction",
+        "cbse_marks": "3M",
+        "pyq_freq": "HIGH",
+        "board_question_asked": "Derive the integrated rate equation, half-life ($t_{1/2}$), and full completion time ($t_{100\\%}$) for a zero-order reaction $R \\rightarrow P$.",
+        "visual_refs": [],
+        "diagram_checklist": [],
+        "steps": [
+          {
+            "step_no": 1,
+            "board_exam_step_latex": "-\\frac{d[R]}{dt} = k[R]^0 = k",
+            "step_visual_ref": null,
+            "cbse_marks": "0.5M"
+          },
+          {
+            "step_no": 2,
+            "board_exam_step_latex": "d[R] = -k\\,dt \\implies [R] = -kt + I",
+            "step_visual_ref": null,
+            "cbse_marks": "0.5M"
+          },
+          {
+            "step_no": 3,
+            "board_exam_step_latex": "\\text{At } t = 0, \\; [R] = [R]_0 \\implies I = [R]_0",
+            "step_visual_ref": null,
+            "cbse_marks": "0.5M"
+          },
+          {
+            "step_no": 4,
+            "board_exam_step_latex": "[R] = -kt + [R]_0 \\implies k = \\frac{[R]_0 - [R]}{t}",
+            "step_visual_ref": null,
+            "cbse_marks": "0.5M"
+          },
+          {
+            "step_no": 5,
+            "board_exam_step_latex": "\\text{At } t_{1/2}, \\; [R] = \\frac{[R]_0}{2} \\implies t_{1/2} = \\frac{[R]_0}{2k}",
+            "step_visual_ref": null,
+            "cbse_marks": "0.5M"
+          },
+          {
+            "step_no": 6,
+            "board_exam_step_latex": "\\text{At } t_{100\\%}, \\; [R] = 0 \\implies t_{100\\%} = \\frac{[R]_0}{k}",
+            "step_visual_ref": null,
+            "cbse_marks": "0.5M"
+          }
+        ],
+        "final_box": {
+          "formula_latex": "k = \\frac{[R]_0 - [R]}{t}, \\; t_{1/2} = \\frac{[R]_0}{2k}",
+          "si_unit": "mol L⁻¹ s⁻¹ (for k), s (for t₁/₂)",
+          "condition": "Valid for zero-order reactions ($n = 0$); $t_{1/2}$ is directly proportional to $[R]_0$ and $100\\%$ completion occurs in finite time $[R]_0/k$."
+        },
+        "mistakes_to_avoid": [
+          "Omitting the initial condition step ($t = 0 \\Rightarrow I = [R]_0$), which loses $0.5\\,\\text{M}$ in CBSE marking schemes.",
+          "Writing $[R] - [R]_0$ in the numerator of $k$, which gives a negative rate constant.",
+          "Stating that zero-order half-life is constant like first-order half-life instead of proportional to $[R]_0$."
+        ],
+        "exam_tips": [
+          "State explicitly that $[R]^0 = 1$ in Step 1 and state $t_{1/2} \\propto [R]_0$ immediately after deriving $t_{1/2} = [R]_0/(2k)$.",
+          "If the paper asks only for the integrated law and $t_{1/2}$ for $2\\,\\text{M}$, combine Steps 1 and 2 and omit Step 6."
+        ]
+      }
+    ],
+    "graphs": [
+      {
+        "id": "CHEM12-CH03-GRF01",
+        "title": "Concentration versus time for a zero-order reaction",
+        "plot_type": "linear",
+        "x_axis": {
+          "symbol": "t",
+          "label_text": "Time",
+          "unit": "s",
+          "min": 0,
+          "max": 10,
+          "ticks": [0, 2, 4, 6, 8, 10]
+        },
+        "y_axis": {
+          "symbol": "[R]",
+          "label_text": "Concentration of R",
+          "unit": "mol L⁻¹",
+          "min": 0,
+          "max": 1.2,
+          "ticks": [0, 0.2, 0.4, 0.6, 0.8, 1.0, 1.2]
+        },
+        "curves": [
+          {
+            "label": "Zero-order decay",
+            "math_js_expr": "1.0 - 0.1 * x",
+            "equation_latex": "[R] = -kt + [R]_0",
+            "domain": [0, 10],
+            "style": "solid"
+          }
+        ],
+        "simple_shape": "Downward-sloping straight line starting at $[R]_0$ on the vertical axis and meeting the time axis at $t_{100\\%} = [R]_0/k$.",
+        "slope_in_simple_words": "The slope is constant and equals $-k$, so $k = -\\text{slope}$.",
+        "key_points": [
+          "The y-intercept equals the initial reactant concentration $[R]_0$.",
+          "Constant negative slope proves concentration falls at a steady rate independent of $[R]$.",
+          "The x-intercept gives the finite time for $100\\%$ completion, $t_{100\\%} = [R]_0/k$."
+        ],
+        "critical_markers": [
+          {
+            "x": 0,
+            "y": 1.0,
+            "label": "Intercept = [R]₀",
+            "marker_type": "intercept"
+          },
+          {
+            "x": 5,
+            "y": 0.5,
+            "label": "Slope = -k",
+            "marker_type": "slope"
+          },
+          {
+            "x": 10,
+            "y": 0,
+            "label": "t₁₀₀% = [R]₀ / k",
+            "marker_type": "endpoint"
+          }
+        ],
+        "board_question_example": {
+          "question_latex": "For a reaction $R \\rightarrow P$, the plot of $[R]$ versus time $t$ is a straight line with y-intercept $0.50\\,\\text{mol L}^{-1}$ and slope $-2.5 \\times 10^{-3}\\,\\text{mol L}^{-1}\\text{s}^{-1}$. Identify the reaction order and calculate $t_{1/2}$.",
+          "steps": [
+            "A straight line for $[R]$ vs $t$ matches $[R] = -kt + [R]_0$, identifying a zero-order reaction.",
+            "Read $[R]_0 = 0.50\\,\\text{mol L}^{-1}$ from the y-intercept and $k = -\\text{slope} = 2.5 \\times 10^{-3}\\,\\text{mol L}^{-1}\\text{s}^{-1}$.",
+            "Calculate half-life: $t_{1/2} = \\frac{[R]_0}{2k} = \\frac{0.50}{2 \\times 2.5 \\times 10^{-3}} = 100\\,\\text{s}$."
+          ],
+          "final_answer_latex": "\\text{Zero order}, \\; t_{1/2} = 100\\,\\text{s}"
+        }
+      },
+      {
+        "id": "CHEM12-CH03-GRF02",
+        "title": "Natural log of concentration versus time for a first-order reaction",
+        "plot_type": "linear",
+        "x_axis": {
+          "symbol": "t",
+          "label_text": "Time",
+          "unit": "s",
+          "min": 0,
+          "max": 8,
+          "ticks": [0, 2, 4, 6, 8]
+        },
+        "y_axis": {
+          "symbol": "ln[R]",
+          "label_text": "ln[R]",
+          "unit": "dimensionless",
+          "min": 0,
+          "max": 2.4,
+          "ticks": [0, 0.4, 0.8, 1.2, 1.6, 2.0, 2.4]
+        },
+        "curves": [
+          {
+            "label": "First-order ln[R] line",
+            "math_js_expr": "2.0 - 0.2 * x",
+            "equation_latex": "\\ln[R] = -kt + \\ln[R]_0",
+            "domain": [0, 8],
+            "style": "solid"
+          }
+        ],
+        "simple_shape": "Downward-sloping straight line starting at $\\ln[R]_0$ on the vertical axis.",
+        "slope_in_simple_words": "The slope equals $-k$ directly (with no $2.303$ factor because the y-axis uses natural log $\\ln$).",
+        "key_points": [
+          "The y-intercept equals $\\ln[R]_0$.",
+          "A straight line on $\\ln[R]$ vs $t$ confirms first-order kinetics.",
+          "If the y-axis switches to base-$10$ $\\log[R]$, the slope changes to $-k/2.303$."
+        ],
+        "critical_markers": [
+          {
+            "x": 0,
+            "y": 2.0,
+            "label": "Intercept = ln[R]₀",
+            "marker_type": "intercept"
+          },
+          {
+            "x": 4,
+            "y": 1.2,
+            "label": "Slope = -k",
+            "marker_type": "slope"
+          },
+          {
+            "x": 8,
+            "y": 0.4,
+            "label": "Straight line proves order 1",
+            "marker_type": "key_point"
+          }
+        ],
+        "board_question_example": {
+          "question_latex": "A plot of $\\ln[R]$ versus time $t$ gives a straight line with slope $-3.465 \\times 10^{-3}\\,\\text{s}^{-1}$. Predict the order of the reaction, the rate constant $k$, and its half-life $t_{1/2}$.",
+          "steps": [
+            "A straight line for $\\ln[R]$ vs $t$ matches $\\ln[R] = -kt + \\ln[R]_0$, so the reaction is first order.",
+            "Set $-k = -3.465 \\times 10^{-3}\\,\\text{s}^{-1}$ to obtain $k = 3.465 \\times 10^{-3}\\,\\text{s}^{-1}$.",
+            "Calculate half-life: $t_{1/2} = \\frac{0.693}{3.465 \\times 10^{-3}} = 200\\,\\text{s}$."
+          ],
+          "final_answer_latex": "n = 1, \\; k = 3.465 \\times 10^{-3}\\,\\text{s}^{-1}, \\; t_{1/2} = 200\\,\\text{s}"
+        }
+      },
+      {
+        "id": "CHEM12-CH03-GRF03",
+        "title": "Half-life versus initial concentration for zero- and first-order reactions",
+        "plot_type": "comparison",
+        "x_axis": {
+          "symbol": "[R]₀",
+          "label_text": "Initial concentration [R]₀",
+          "unit": "mol L⁻¹",
+          "min": 0,
+          "max": 10,
+          "ticks": [0, 2, 4, 6, 8, 10]
+        },
+        "y_axis": {
+          "symbol": "t₁/₂",
+          "label_text": "Half-life t₁/₂",
+          "unit": "s",
+          "min": 0,
+          "max": 6,
+          "ticks": [0, 1, 2, 3, 4, 5, 6]
+        },
+        "curves": [
+          {
+            "label": "Zero order (t₁/₂ = [R]₀ / 2k)",
+            "math_js_expr": "0.5 * x",
+            "equation_latex": "t_{1/2} = \\frac{[R]_0}{2k}",
+            "domain": [0, 10],
+            "style": "solid"
+          },
+          {
+            "label": "First order (t₁/₂ = 0.693 / k)",
+            "math_js_expr": "2.5",
+            "equation_latex": "t_{1/2} = \\frac{0.693}{k}",
+            "domain": [0, 10],
+            "style": "dashed"
+          }
+        ],
+        "simple_shape": "Zero order rises as a straight line through the origin, whereas first order stays completely flat as a horizontal line.",
+        "slope_in_simple_words": "Zero order has positive slope $1/(2k)$; first order has slope $0$ because $t_{1/2}$ ignores $[R]_0$.",
+        "key_points": [
+          "For zero order, doubling $[R]_0$ doubles $t_{1/2}$ ($t_{1/2} \\propto [R]_0$).",
+          "For first order, $t_{1/2}$ remains fixed at $0.693/k$ for every starting concentration.",
+          "The two lines cross only at a single initial concentration where both half-lives happen to be equal."
+        ],
+        "critical_markers": [
+          {
+            "x": 8,
+            "y": 4.0,
+            "label": "Zero order: slope = 1/(2k)",
+            "marker_type": "slope"
+          },
+          {
+            "x": 8,
+            "y": 2.5,
+            "label": "First order: constant t₁/₂",
+            "marker_type": "key_point"
+          },
+          {
+            "x": 5,
+            "y": 2.5,
+            "label": "Equal t₁/₂ at one [R]₀",
+            "marker_type": "intersection"
+          }
+        ],
+        "board_question_example": {
+          "question_latex": "A plot of half-life $t_{1/2}$ against initial concentration $[R]_0$ is a horizontal straight line parallel to the $[R]_0$-axis. Identify the reaction order and state how $t_{1/2}$ changes if $[R]_0$ is doubled.",
+          "steps": [
+            "A horizontal line has zero slope, showing that $t_{1/2}$ does not depend on $[R]_0$.",
+            "Since $t_{1/2} = \\frac{0.693}{k}$ is independent of $[R]_0$, the reaction is first order.",
+            "Doubling $[R]_0$ produces no change in $t_{1/2}$."
+          ],
+          "final_answer_latex": "\\text{First order; } t_{1/2} \\text{ remains unchanged}"
+        }
+      }
+    ],
+    "worked_examples": [
+      {
+        "id": "WE01",
+        "archetype_id": "A01",
+        "title": "Stoichiometric average rate and product formation rate",
+        "source_tag": "CBSE 2022 (56/2/2 Q3) & NCERT Ex 3.2",
+        "cbse_marks": "2M",
+        "formula_ids": ["F01"],
+        "requires_diagram": false,
+        "visual_mode": "none",
+        "visual_refs": [],
+        "problem_statement_latex": "For $2\\text{N}_2\\text{O}_5(g) \\rightarrow 4\\text{NO}_2(g) + \\text{O}_2(g)$, the concentration of $\\text{N}_2\\text{O}_5$ drops from $0.50\\,\\text{mol L}^{-1}$ to $0.40\\,\\text{mol L}^{-1}$ in $10\\,\\text{min}$. Calculate (a) the average rate of reaction in $\\text{mol L}^{-1}\\text{min}^{-1}$ and $\\text{mol L}^{-1}\\text{s}^{-1}$, and (b) the rate of production of $\\text{NO}_2$.",
+        "given_extracted": "[\\text{N}_2\\text{O}_5]_1 = 0.50\\,\\text{M}, \\; [\\text{N}_2\\text{O}_5]_2 = 0.40\\,\\text{M}, \\; \\Delta t = 10\\,\\text{min}",
+        "steps": [
+          {
+            "step_no": 1,
+            "board_exam_step_latex": "\\text{Rate} = -\\frac{1}{2}\\frac{\\Delta[\\text{N}_2\\text{O}_5]}{\\Delta t} = +\\frac{1}{4}\\frac{\\Delta[\\text{NO}_2]}{\\Delta t}",
+            "step_visual_ref": null,
+            "cbse_marks": "0.5M"
+          },
+          {
+            "step_no": 2,
+            "board_exam_step_latex": "\\text{Rate} = -\\frac{1}{2}\\left(\\frac{0.40 - 0.50}{10}\\right) = 5.0 \\times 10^{-3}\\,\\text{M min}^{-1}",
+            "step_visual_ref": null,
+            "cbse_marks": "0.5M"
+          },
+          {
+            "step_no": 3,
+            "board_exam_step_latex": "\\text{Rate} = \\frac{5.0 \\times 10^{-3}}{60} = 8.33 \\times 10^{-5}\\,\\text{M s}^{-1}",
+            "step_visual_ref": null,
+            "cbse_marks": "0.5M"
+          },
+          {
+            "step_no": 4,
+            "board_exam_step_latex": "\\frac{\\Delta[\\text{NO}_2]}{\\Delta t} = 4 \\times 5.0 \\times 10^{-3} = 2.0 \\times 10^{-2}\\,\\text{M min}^{-1}",
+            "step_visual_ref": null,
+            "cbse_marks": "0.5M"
+          }
+        ],
+        "final_answer_latex": "(a)\\, 5.0 \\times 10^{-3}\\,\\text{M min}^{-1}, \\; 8.33 \\times 10^{-5}\\,\\text{M s}^{-1}; \\; (b)\\, 2.0 \\times 10^{-2}\\,\\text{M min}^{-1}",
+        "common_slip": "Dividing overall rate by $4$ instead of multiplying by $4$ to find the formation rate of $\\text{NO}_2$, or multiplying by $60$ instead of dividing by $60$ when converting $\\text{min}^{-1}$ to $\\text{s}^{-1}$."
+      },
+      {
+        "id": "WE02",
+        "archetype_id": "A05",
+        "title": "Zero-order time calculation and half-life",
+        "source_tag": "CBSE 2025 (56/2/1 Q17)",
+        "cbse_marks": "2M",
+        "formula_ids": ["F03", "F04"],
+        "requires_diagram": false,
+        "visual_mode": "none",
+        "visual_refs": [],
+        "problem_statement_latex": "The rate constant for a zero-order reaction $A \\rightarrow P$ is $0.0030\\,\\text{mol L}^{-1}\\text{s}^{-1}$. Calculate (a) the time needed for $[A]$ to drop from $0.10\\,\\text{M}$ to $0.075\\,\\text{M}$, and (b) the half-life $t_{1/2}$ when $[A]_0 = 0.10\\,\\text{M}$.",
+        "given_extracted": "k = 0.0030\\,\\text{mol L}^{-1}\\text{s}^{-1}, \\; [A]_0 = 0.10\\,\\text{M}, \\; [A] = 0.075\\,\\text{M}",
+        "steps": [
+          {
+            "step_no": 1,
+            "board_exam_step_latex": "k = \\frac{[A]_0 - [A]}{t} \\implies t = \\frac{[A]_0 - [A]}{k}",
+            "step_visual_ref": null,
+            "cbse_marks": "0.5M"
+          },
+          {
+            "step_no": 2,
+            "board_exam_step_latex": "t = \\frac{0.10 - 0.075}{0.0030} = \\frac{0.025}{0.0030} = 8.33\\,\\text{s}",
+            "step_visual_ref": null,
+            "cbse_marks": "0.5M"
+          },
+          {
+            "step_no": 3,
+            "board_exam_step_latex": "t_{1/2} = \\frac{[A]_0}{2k}",
+            "step_visual_ref": null,
+            "cbse_marks": "0.5M"
+          },
+          {
+            "step_no": 4,
+            "board_exam_step_latex": "t_{1/2} = \\frac{0.10}{2 \\times 0.0030} = 16.67\\,\\text{s}",
+            "step_visual_ref": null,
+            "cbse_marks": "0.5M"
+          }
+        ],
+        "final_answer_latex": "(a)\\, t = 8.33\\,\\text{s}, \\; (b)\\, t_{1/2} = 16.67\\,\\text{s}",
+        "common_slip": "Using the first-order formula $t_{1/2} = 0.693/k$ for a zero-order reaction instead of $t_{1/2} = [A]_0/(2k)$."
+      },
+      {
+        "id": "WE03",
+        "archetype_id": "A06",
+        "title": "Two-stage first-order percentage completion",
+        "source_tag": "CBSE 2024 (56/3/1 Q24)",
+        "cbse_marks": "3M",
+        "formula_ids": ["F05"],
+        "requires_diagram": false,
+        "visual_mode": "none",
+        "visual_refs": [],
+        "problem_statement_latex": "A first-order reaction is $25\\%$ complete in $40\\,\\text{min}$. Calculate (a) the rate constant $k$, and (b) the time required for $80\\%$ completion. (Given: $\\log 3 = 0.48$, $\\log 4 = 0.60$, $\\log 5 = 0.69$)",
+        "given_extracted": "t_{25\\%} = 40\\,\\text{min}, \\; [R]_0 = 100, \\; \\log 3 = 0.48, \\; \\log 4 = 0.60, \\; \\log 5 = 0.69",
+        "steps": [
+          {
+            "step_no": 1,
+            "board_exam_step_latex": "k = \\frac{2.303}{t}\\log\\frac{[R]_0}{[R]}",
+            "step_visual_ref": null,
+            "cbse_marks": "0.5M"
+          },
+          {
+            "step_no": 2,
+            "board_exam_step_latex": "\\text{At } 25\\%: \\; [R] = 75, \\; \\frac{[R]_0}{[R]} = \\frac{100}{75} = \\frac{4}{3}",
+            "step_visual_ref": null,
+            "cbse_marks": "0.5M"
+          },
+          {
+            "step_no": 3,
+            "board_exam_step_latex": "k = \\frac{2.303}{40}(\\log 4 - \\log 3) = \\frac{2.303 \\times 0.12}{40}",
+            "step_visual_ref": null,
+            "cbse_marks": "0.5M"
+          },
+          {
+            "step_no": 4,
+            "board_exam_step_latex": "k = 6.909 \\times 10^{-3}\\,\\text{min}^{-1}",
+            "step_visual_ref": null,
+            "cbse_marks": "0.5M"
+          },
+          {
+            "step_no": 5,
+            "board_exam_step_latex": "\\text{At } 80\\%: \\; [R] = 20, \\; \\frac{[R]_0}{[R]} = \\frac{100}{20} = 5",
+            "step_visual_ref": null,
+            "cbse_marks": "0.5M"
+          },
+          {
+            "step_no": 6,
+            "board_exam_step_latex": "t_{80\\%} = \\frac{2.303}{6.909 \\times 10^{-3}}(0.69) = 230\\,\\text{min}",
+            "step_visual_ref": null,
+            "cbse_marks": "0.5M"
+          }
+        ],
+        "final_answer_latex": "k = 6.909 \\times 10^{-3}\\,\\text{min}^{-1}, \\; t_{80\\%} = 230\\,\\text{min}",
+        "common_slip": "Substituting reacted percentages ($25$ and $80$) as $[R]$ instead of remaining concentrations ($75$ and $20$), or rounding $k$ too early before solving for $t_{80\\%}$."
+      }
+    ],
+    "diagram_refs": [
+      {
+        "id": "CHEM12-CH03-FIG01",
+        "title": "Potential energy profile with and without a catalyst",
+        "render_mode": "diagram_file",
+        "build_up_steps": "1. Draw vertical axis (Potential energy) and horizontal axis (Reaction coordinate) with arrows. 2. Place a flat Reactants plateau on the left and a lower flat Products plateau on the right, extending dashed horizontal guide lines from both plateaus to show unchanged $\\Delta H$. 3. Draw a solid smooth hill from Reactants over a high peak (Activated complex) down to Products labeled Path without catalyst. 4. Draw a dashed lower hill starting and ending on the exact same Reactants and Products plateaus labeled Path with catalyst. 5. Add two vertical double-headed arrows from the reactant dashed baseline to each peak ($E_a$ uncatalysed and $E_a$ catalysed) and keep total labels to $8$ maximum.",
+        "exam_drawing_rule": "Both the solid uncatalysed curve and the dashed catalysed curve must start at the exact same reactant energy level and finish at the exact same product energy level; shifting either plateau loses marks because a catalyst never alters $\\Delta H$ or $\\Delta G$."
+      }
+    ]
+  }
+}
+,
+
+{
+  "batch_meta": {
+    "chapter_id": "CHEM12-CH03",
+    "schema_version": "3.0-chem-phys",
+    "batch": 5,
+    "total_batches": 8,
+    "level_key": "level_2_moderate",
+    "is_final": false
+  },
+  "level_2_moderate": {
+    "tier_goal": "Master two-time and gas-phase first-order kinetics, two-temperature Arrhenius calculations, collision theory, formula selection trees, and 2-point CBSE give-reason chains.",
+    "formula_cards": [
+      {
+        "id": "F07",
+        "title": "Two-time first-order rate constant",
+        "priority": "MEDIUM",
+        "visual_ref": null,
+        "linked_graph_id": null,
+        "exam_formula_latex": "k = \\frac{2.303}{t_2 - t_1}\\log\\frac{[R]_1}{[R]_2}",
+        "formal_board_form": [
+          {
+            "label": "Natural log form",
+            "formula_latex": "k = \\frac{1}{t_2 - t_1}\\ln\\frac{[R]_1}{[R]_2}",
+            "when_required": "Use when deriving the interval relation directly from $\\ln[R] = -kt + \\ln[R]_0$."
+          }
+        ],
+        "symbols_table": [
+          {
+            "sym": "k",
+            "means": "First-order rate constant",
+            "unit": "s⁻¹ or min⁻¹"
+          },
+          {
+            "sym": "t_1, t_2",
+            "means": "Earlier and later clock times with $t_2 > t_1$",
+            "unit": "s or min"
+          },
+          {
+            "sym": "[R]_1, [R]_2",
+            "means": "Reactant concentrations at $t_1$ and $t_2$",
+            "unit": "mol L⁻¹"
+          }
+        ],
+        "when_to_use": "Use when the table gives reactant concentrations at two non-zero times and $[R]_0$ at $t = 0$ is missing or not needed.",
+        "stoichiometry_sign_rule": "Keep $t_2 > t_1$ so $[R]_1 > [R]_2$ and $\\log([R]_1/[R]_2)$ stays positive; the ratio is dimensionless so mass or molarity works directly.",
+        "board_example": {
+          "source_tag": "CBSE pattern (2M)",
+          "question_latex": "In a first-order reaction, reactant concentration drops from $0.40\\,\\text{mol L}^{-1}$ at $10\\,\\text{min}$ to $0.10\\,\\text{mol L}^{-1}$ at $30\\,\\text{min}$. Calculate $k$. (Given: $\\log 4 = 0.6021$)",
+          "steps": [
+            "Write $k = \\frac{2.303}{t_2 - t_1}\\log\\frac{[R]_1}{[R]_2}$.",
+            "Substitute $t_2 - t_1 = 30 - 10 = 20\\,\\text{min}$ and $\\frac{[R]_1}{[R]_2} = \\frac{0.40}{0.10} = 4$.",
+            "Calculate $k = \\frac{2.303}{20} \\times 0.6021 = 6.93 \\times 10^{-2}\\,\\text{min}^{-1}$."
+          ],
+          "final_answer_latex": "k = 6.93 \\times 10^{-2}\\,\\text{min}^{-1}"
+        }
+      },
+      {
+        "id": "F08",
+        "title": "Gas-phase first-order pressure law",
+        "priority": "HIGH",
+        "visual_ref": "CHEM12-CH03-M06",
+        "linked_graph_id": null,
+        "exam_formula_latex": "k = \\frac{2.303}{t}\\log\\frac{p_i}{p_A}",
+        "formal_board_form": [
+          {
+            "label": "For 1 mole gas giving 2 moles gas",
+            "formula_latex": "k = \\frac{2.303}{t}\\log\\frac{p_i}{2p_i - p_t}",
+            "when_required": "Use only for $A(g) \\rightarrow B(g) + C(g)$ stoichiometry such as $\\text{SO}_2\\text{Cl}_2$ or $\\text{C}_2\\text{H}_5\\text{Cl}$ decomposition."
+          },
+          {
+            "label": "For 2 moles gas giving 3 moles gas",
+            "formula_latex": "k = \\frac{2.303}{t}\\log\\frac{p_i}{3p_i - 2p_t}",
+            "when_required": "Use for $2\\text{N}_2\\text{O}_5(g) \\rightarrow 2\\text{N}_2\\text{O}_4(g) + \\text{O}_2(g)$ where $p_t = p_i + x$ and $p_A = p_i - 2x$."
+          }
+        ],
+        "symbols_table": [
+          {
+            "sym": "p_i",
+            "means": "Initial pressure of reactant gas at $t = 0$",
+            "unit": "atm or bar"
+          },
+          {
+            "sym": "p_t",
+            "means": "Total pressure of the gas mixture at time $t$",
+            "unit": "atm or bar"
+          },
+          {
+            "sym": "p_A",
+            "means": "Remaining partial pressure of reactant at time $t$",
+            "unit": "atm or bar"
+          },
+          {
+            "sym": "t",
+            "means": "Elapsed time at constant volume and temperature",
+            "unit": "s or min"
+          }
+        ],
+        "when_to_use": "Use for first-order thermal decomposition of a gas at constant volume when total pressure $p_t$ is measured instead of concentration.",
+        "stoichiometry_sign_rule": "Always write a partial-pressure table from the exact balanced equation before finding $p_A$; never plug $p_t$ directly in place of $p_A$.",
+        "board_example": {
+          "source_tag": "NCERT Back-Ex 3.21 (2M)",
+          "question_latex": "For first-order decomposition $\\text{SO}_2\\text{Cl}_2(g) \\rightarrow \\text{SO}_2(g) + \\text{Cl}_2(g)$ at constant volume, total pressure is $0.50\\,\\text{atm}$ at $t = 0\\,\\text{s}$ and $0.60\\,\\text{atm}$ at $t = 100\\,\\text{s}$. Calculate $k$. (Given: $\\log 5 = 0.6990$, $\\log 4 = 0.6021$)",
+          "steps": [
+            "For $1 \\rightarrow 2$ gas moles, $p_A = 2p_i - p_t = 2(0.50) - 0.60 = 0.40\\,\\text{atm}$.",
+            "Substitute into $k = \\frac{2.303}{100}\\log\\frac{0.50}{0.40} = \\frac{2.303}{100}(\\log 5 - \\log 4)$.",
+            "Evaluate $k = 0.02303 \\times (0.6990 - 0.6021) = 2.23 \\times 10^{-3}\\,\\text{s}^{-1}$."
+          ],
+          "final_answer_latex": "k = 2.23 \\times 10^{-3}\\,\\text{s}^{-1}"
+        }
+      },
+      {
+        "id": "F10",
+        "title": "Two-temperature Arrhenius equation",
+        "priority": "HIGH",
+        "visual_ref": null,
+        "linked_graph_id": "CHEM12-CH03-GRF04",
+        "exam_formula_latex": "\\log\\frac{k_2}{k_1} = \\frac{E_a}{2.303 R}\\left(\\frac{T_2 - T_1}{T_1 T_2}\\right)",
+        "formal_board_form": [
+          {
+            "label": "Reciprocal temperature form",
+            "formula_latex": "\\log\\frac{k_2}{k_1} = \\frac{E_a}{2.303 R}\\left(\\frac{1}{T_1} - \\frac{1}{T_2}\\right)",
+            "when_required": "Use when solving directly for $k_2$ or $T_2$ using decimal reciprocals."
+          },
+          {
+            "label": "Half-life ratio substitution",
+            "formula_latex": "\\frac{k_2}{k_1} = \\frac{(t_{1/2})_1}{(t_{1/2})_2}",
+            "when_required": "Use when the problem gives $50\\%$ completion times at $T_1$ and $T_2$ instead of $k_1$ and $k_2$."
+          }
+        ],
+        "symbols_table": [
+          {
+            "sym": "k_1, k_2",
+            "means": "Rate constants at temperatures $T_1$ and $T_2$",
+            "unit": "Same time⁻¹ or M¹⁻ⁿ s⁻¹"
+          },
+          {
+            "sym": "T_1, T_2",
+            "means": "Absolute temperatures ($t\\,^\\circ\\text{C} + 273$)",
+            "unit": "K"
+          },
+          {
+            "sym": "E_a",
+            "means": "Activation energy (assumed constant over $T_1$ to $T_2$)",
+            "unit": "J mol⁻¹"
+          },
+          {
+            "sym": "R",
+            "means": "Universal gas constant ($8.314$; $2.303 R = 19.15$)",
+            "unit": "J K⁻¹ mol⁻¹"
+          }
+        ],
+        "when_to_use": "Use when rate constants, rate multiplication factors, or half-lives are given at two temperatures to find $E_a$, $k_2$, or $T_2$.",
+        "stoichiometry_sign_rule": "Convert $T$ to Kelvin first, keep $T_2 > T_1$ so $k_2/k_1 > 1$, invert half-life ratios, and divide $E_a$ in $\\text{J mol}^{-1}$ by $1000$ to report $\\text{kJ mol}^{-1}$.",
+        "board_example": {
+          "source_tag": "NCERT Intext 3.8 (3M)",
+          "question_latex": "The rate of a chemical reaction doubles for an increase of $10\\,\\text{K}$ in absolute temperature from $298\\,\\text{K}$. Calculate $E_a$ in $\\text{kJ mol}^{-1}$. (Given: $R = 8.314\\,\\text{J K}^{-1}\\text{mol}^{-1}$, $\\log 2 = 0.3010$)",
+          "steps": [
+            "Take $T_1 = 298\\,\\text{K}$, $T_2 = 308\\,\\text{K}$, and $\\frac{k_2}{k_1} = 2$.",
+            "Substitute into $\\log 2 = \\frac{E_a}{2.303 \\times 8.314}\\left(\\frac{308 - 298}{298 \\times 308}\\right)$.",
+            "Solve $E_a = \\frac{0.3010 \\times 19.147 \\times 91784}{10} = 52897\\,\\text{J mol}^{-1} = 52.90\\,\\text{kJ mol}^{-1}$."
+          ],
+          "final_answer_latex": "E_a = 52.90\\,\\text{kJ mol}^{-1}"
+        }
+      }
+    ],
+    "reaction_and_law_cards": [
+      {
+        "id": "R08",
+        "title": "Collision theory of bimolecular reactions",
+        "pyq_freq": "MEDIUM",
+        "cbse_marks": 2,
+        "visual_ref": "CHEM12-CH03-M03",
+        "linked_graph_id": null,
+        "one_line_board_definition": "Collision theory states that reactant molecules behave as hard spheres and form products only during effective collisions having energy at least equal to threshold energy and proper orientation.",
+        "quick_rows": [
+          {
+            "label": "Core equation",
+            "detail": "For $A + B \\rightarrow \\text{Products}$, basic form is $\\text{Rate} = Z_{AB} e^{-E_a/RT}$; adding steric factor $P$ gives $\\text{Rate} = P Z_{AB} e^{-E_a/RT}$."
+          },
+          {
+            "label": "Link to Arrhenius factor",
+            "detail": "Pre-exponential factor $A$ corresponds to $P Z_{AB}$, where $Z_{AB}$ is collision frequency (collisions per second per unit volume)."
+          },
+          {
+            "label": "Threshold energy",
+            "detail": "$E_{\\text{threshold}} = E_a + E_{\\text{reactants}}$ is the minimum total kinetic energy needed for an effective collision."
+          },
+          {
+            "label": "Orientation proof",
+            "detail": "In $\\text{CH}_3\\text{Br} + \\text{OH}^- \\rightarrow \\text{CH}_3\\text{OH} + \\text{Br}^-$, $\\text{OH}^-$ must attack carbon from the side opposite $\\text{Br}$; bromine-side collisions bounce back with no product."
+          },
+          {
+            "label": "Main drawback",
+            "detail": "Assumes atoms and molecules are rigid hard spheres and ignores their internal structural aspects."
+          }
+        ],
+        "memory_hook": "Effective collision needs two keys together: enough energy to clear the wall plus proper aim to hit the right bond.",
+        "common_trap": "Writing only threshold energy as the condition for an effective collision loses half a mark; CBSE always checks for proper orientation (steric factor $P$) too."
+      }
+    ],
+    "formula_decision_tree": [
+      {
+        "id": "DT01",
+        "situation_title": "How to find reaction order from given data",
+        "visual_ref": null,
+        "branches": [
+          {
+            "label": "Unit of rate constant k is given",
+            "when_question_says": "Identify the order of reaction from $k = \\dots$ with a stated unit.",
+            "use_formula_latex": "\\text{Unit of } k = (\\text{mol L}^{-1})^{1-n}\\text{s}^{-1}",
+            "why_this_one": "The exponent $(1 - n)$ on concentration fixes order $n$ uniquely ($0 \\rightarrow \\text{mol L}^{-1}\\text{s}^{-1}$, $1 \\rightarrow \\text{s}^{-1}$, $2 \\rightarrow \\text{L mol}^{-1}\\text{s}^{-1}$).",
+            "data_example": "$k = 2.3 \\times 10^{-5}\\,\\text{L mol}^{-1}\\text{s}^{-1}$ matches $1 - n = -1$, giving second order ($n = 2$).",
+            "formula_id": "F02"
+          },
+          {
+            "label": "Initial-rate experiment table is given",
+            "when_question_says": "Three or four experiments list initial $[A]$, $[B]$, and initial rate $r_0$.",
+            "use_formula_latex": "\\frac{r_2}{r_1} = \\left(\\frac{[A]_2}{[A]_1}\\right)^x",
+            "why_this_one": "Choosing two runs where the other reactant stays constant cancels $k$ and isolates one exponent directly.",
+            "data_example": "If doubling $[A]$ at fixed $[B]$ makes rate $4$ times, then $4 = 2^x$, so $x = 2$.",
+            "formula_id": "F02"
+          },
+          {
+            "label": "Concentration vs equal time intervals is given",
+            "when_question_says": "A table logs $[R]$ at regular clock intervals like $0, 1, 2, 3\\,\\text{h}$.",
+            "use_formula_latex": "t_{1/2} = \\frac{0.693}{k} \\text{ vs } t_{1/2} = \\frac{[R]_0}{2k}",
+            "why_this_one": "Equal concentration drops in equal times mean zero order, whereas constant halving time means first order.",
+            "data_example": "$[A] = 0.40, 0.20, 0.10\\,\\text{M}$ at $0, 1, 2\\,\\text{h}$ shows constant $t_{1/2} = 1\\,\\text{h}$, so the reaction is first order.",
+            "formula_id": "F06"
+          },
+          {
+            "label": "Multi-step reaction mechanism is given",
+            "when_question_says": "Elementary steps are listed with one step marked slow and others fast.",
+            "use_formula_latex": "\\text{Rate} = k[\\text{Reactants in slow step}]",
+            "why_this_one": "The slowest step is the rate-determining step, so its molecularity determines the experimental rate law.",
+            "data_example": "Slow step $\\text{H}_2\\text{O}_2 + \\text{I}^- \\rightarrow \\text{H}_2\\text{O} + \\text{IO}^-$ gives $\\text{Rate} = k[\\text{H}_2\\text{O}_2][\\text{I}^-]$ and overall order $2$.",
+            "formula_id": "F02"
+          }
+        ]
+      },
+      {
+        "id": "DT02",
+        "situation_title": "Which integrated rate equation to pick",
+        "visual_ref": null,
+        "branches": [
+          {
+            "label": "Zero-order kinetics",
+            "when_question_says": "Reaction is zero order, occurs on a saturated metal surface, or $k$ has unit $\\text{mol L}^{-1}\\text{s}^{-1}$.",
+            "use_formula_latex": "k = \\frac{[R]_0 - [R]}{t}",
+            "why_this_one": "Zero-order concentration decreases linearly at constant rate $k$, with $t_{1/2} = \\frac{[R]_0}{2k}$.",
+            "data_example": "If $[R]$ drops from $0.10\\,\\text{M}$ to $0.08\\,\\text{M}$ in $10\\,\\text{s}$, $k = \\frac{0.10 - 0.08}{10} = 2.0 \\times 10^{-3}\\,\\text{mol L}^{-1}\\text{s}^{-1}$.",
+            "formula_id": "F03"
+          },
+          {
+            "label": "First-order with molarity, mass, or percentage",
+            "when_question_says": "First order, $p\\%$ completed, mass reduces from $m_0$ to $m$, or radioactive decay.",
+            "use_formula_latex": "k = \\frac{2.303}{t}\\log\\frac{[R]_0}{[R]}",
+            "why_this_one": "Concentration, mass, activity, and percentage remaining all share the same dimensionless ratio $[R]_0/[R]$.",
+            "data_example": "For $5\\,\\text{g}$ reducing to $2.5\\,\\text{g}$ in $10\\,\\text{min}$, $k = \\frac{0.693}{10} = 6.93 \\times 10^{-2}\\,\\text{min}^{-1}$.",
+            "formula_id": "F05"
+          },
+          {
+            "label": "First-order gas decomposition with total pressure",
+            "when_question_says": "Constant volume gas decomposition with initial pressure $p_i$ and total pressure $p_t$.",
+            "use_formula_latex": "k = \\frac{2.303}{t}\\log\\frac{p_i}{p_A}",
+            "why_this_one": "Total pressure includes gaseous products, so a partial-pressure table is needed to isolate reactant pressure $p_A$.",
+            "data_example": "For $A(g) \\rightarrow B(g) + C(g)$, $p_i = 0.50\\,\\text{atm}$ and $p_t = 0.60\\,\\text{atm}$ give $p_A = 0.40\\,\\text{atm}$.",
+            "formula_id": "F08"
+          },
+          {
+            "label": "First-order data at two non-zero times",
+            "when_question_says": "Concentrations $[R]_1$ and $[R]_2$ are recorded at $t_1 \\neq 0$ and $t_2$.",
+            "use_formula_latex": "k = \\frac{2.303}{t_2 - t_1}\\log\\frac{[R]_1}{[R]_2}",
+            "why_this_one": "Subtracting the integrated law at $t_1$ and $t_2$ removes the unknown initial concentration $[R]_0$.",
+            "data_example": "From $0.40\\,\\text{M}$ at $10\\,\\text{min}$ to $0.10\\,\\text{M}$ at $30\\,\\text{min}$, $k = \\frac{2.303}{20}\\log 4 = 6.93 \\times 10^{-2}\\,\\text{min}^{-1}$.",
+            "formula_id": "F07"
+          }
+        ]
+      },
+      {
+        "id": "DT03",
+        "situation_title": "Which Arrhenius equation form to pick",
+        "visual_ref": null,
+        "branches": [
+          {
+            "label": "Two temperatures with k, rate factor, or half-life",
+            "when_question_says": "Rate doubles or quadruples from $T_1$ to $T_2$, or $t_{1/2}$ changes from $t_1$ to $t_2$.",
+            "use_formula_latex": "\\log\\frac{k_2}{k_1} = \\frac{E_a}{2.303 R}\\left(\\frac{T_2 - T_1}{T_1 T_2}\\right)",
+            "why_this_one": "Taking the ratio of Arrhenius equations at $T_1$ and $T_2$ eliminates the unknown pre-exponential factor $A$.",
+            "data_example": "Rate doubling from $298\\,\\text{K}$ to $308\\,\\text{K}$ gives $E_a = 52.90\\,\\text{kJ mol}^{-1}$.",
+            "formula_id": "F10"
+          },
+          {
+            "label": "Explicit k or log k equation in terms of 1/T",
+            "when_question_says": "An equation such as $\\log k = c - m/T$ or $k = A e^{-m/T}$ is given directly.",
+            "use_formula_latex": "\\log k = \\log A - \\frac{E_a}{2.303 R T}",
+            "why_this_one": "Direct coefficient comparison gives $E_a = 2.303 R m$ for $\\log k$ forms or $E_a = R m$ for $e^{-m/T}$ and $\\ln k$ forms.",
+            "data_example": "From $\\log k = 14.34 - \\frac{1.25 \\times 10^4}{T}$, $E_a = 19.15 \\times 1.25 \\times 10^4 = 239.3\\,\\text{kJ mol}^{-1}$.",
+            "formula_id": "F09"
+          },
+          {
+            "label": "Single temperature fraction of active molecules or A",
+            "when_question_says": "Calculate the fraction of molecules with energy $\\ge E_a$ or find $A$ at one $T$.",
+            "use_formula_latex": "\\log x = -\\frac{E_a}{2.303 R T}",
+            "why_this_one": "The active fraction $x = e^{-E_a/RT}$ is too small for direct mental math, so base-10 log converts it cleanly.",
+            "data_example": "For $E_a = 209.5\\,\\text{kJ mol}^{-1}$ at $581\\,\\text{K}$, $\\log x = -18.832$, giving $x = 1.47 \\times 10^{-19}$.",
+            "formula_id": "F09"
+          }
+        ]
+      },
+      {
+        "id": "DT04",
+        "situation_title": "Overall rate of reaction vs single species rate",
+        "visual_ref": null,
+        "branches": [
+          {
+            "label": "Asked for overall rate of reaction",
+            "when_question_says": "Calculate the average rate or overall rate of the reaction.",
+            "use_formula_latex": "\\text{Rate} = -\\frac{1}{a}\\frac{\\Delta[A]}{\\Delta t} = +\\frac{1}{c}\\frac{\\Delta[C]}{\\Delta t}",
+            "why_this_one": "Dividing each species rate by its balanced coefficient makes the overall rate unique regardless of which species is tracked.",
+            "data_example": "For $2\\text{N}_2\\text{O}_5 \\rightarrow 4\\text{NO}_2 + \\text{O}_2$, if $\\text{N}_2\\text{O}_5$ disappears at $0.010\\,\\text{M min}^{-1}$, overall rate is $5.0 \\times 10^{-3}\\,\\text{M min}^{-1}$.",
+            "formula_id": "F01"
+          },
+          {
+            "label": "Asked for rate of disappearance or formation of one species",
+            "when_question_says": "Find the rate of disappearance of $A$ or rate of production of $C$.",
+            "use_formula_latex": "\\frac{\\Delta[C]}{\\Delta t} = c \\times \\text{Rate}",
+            "why_this_one": "An individual species changes faster or slower in proportion to its stoichiometric coefficient, so multiply overall rate by $c$.",
+            "data_example": "With overall rate $5.0 \\times 10^{-3}\\,\\text{M min}^{-1}$, rate of formation of $\\text{NO}_2$ is $4 \\times 5.0 \\times 10^{-3} = 2.0 \\times 10^{-2}\\,\\text{M min}^{-1}$.",
+            "formula_id": "F01"
+          }
+        ]
+      }
+    ],
+    "give_reason_pairs": [
+      {
+        "id": "GR01",
+        "title": "Molecularity vs order in complex reactions",
+        "question": "Why is molecularity applicable only to elementary reactions while order applies to both elementary and complex reactions, and why can order not be read from a balanced equation?",
+        "visual_ref": null,
+        "simple_why": "A complex reaction happens in several separate collision steps, so no single collision count describes the whole reaction. Only the slowest step controls the speed, and its stoichiometry rarely matches the overall balanced equation.",
+        "data_proof_or_example": "In $2\\text{H}_2\\text{O}_2 \\xrightarrow{\\text{I}^-} 2\\text{H}_2\\text{O} + \\text{O}_2$, the slow step $\\text{H}_2\\text{O}_2 + \\text{I}^- \\rightarrow \\text{H}_2\\text{O} + \\text{IO}^-$ gives $\\text{Rate} = k[\\text{H}_2\\text{O}_2][\\text{I}^-]$, not $k[\\text{H}_2\\text{O}_2]^2$.",
+        "board_answer_points": [
+          {
+            "point_text": "A complex reaction proceeds through multiple elementary steps with different collision counts, so overall molecularity has no meaning.",
+            "cbse_marks": 0.5
+          },
+          {
+            "point_text": "Order is an experimental quantity governed by the slowest (rate-determining) step, whose stoichiometry need not match the balanced equation.",
+            "cbse_marks": 0.5
+          }
+        ],
+        "linked_ids": [
+          "DEF03",
+          "R02",
+          "DT01"
+        ]
+      },
+      {
+        "id": "GR02",
+        "title": "Pseudo first-order behaviour and rate constant",
+        "question": "Why can a bimolecular reaction behave as first order, and why does its pseudo rate constant depend on the excess reactant?",
+        "visual_ref": "CHEM12-CH03-M07",
+        "simple_why": "When one reactant is present in huge excess, using a tiny bit of it leaves its concentration almost unchanged, so the rate tracks only the limiting reactant. That constant excess concentration folds into the apparent rate constant.",
+        "data_proof_or_example": "Hydrolysing $0.01\\,\\text{mol}$ $\\text{CH}_3\\text{COOC}_2\\text{H}_5$ with $10\\,\\text{mol}$ $\\text{H}_2\\text{O}$ leaves $9.99\\,\\text{mol}$ $\\text{H}_2\\text{O}$, so $\\text{Rate} = k'[\\text{ester}][\\text{H}_2\\text{O}] = k[\\text{ester}]$ with $k = k'[\\text{H}_2\\text{O}]$.",
+        "board_answer_points": [
+          {
+            "point_text": "When one reactant is taken in large excess, its concentration remains practically constant during the reaction, so rate depends only on the other reactant (pseudo first-order).",
+            "cbse_marks": 0.5
+          },
+          {
+            "point_text": "Because the constant excess concentration is absorbed into the apparent rate constant ($k = k'[B]_{\\text{excess}}$), $k$ depends on that excess concentration.",
+            "cbse_marks": 0.5
+          }
+        ],
+        "linked_ids": [
+          "DEF04",
+          "R06"
+        ]
+      },
+      {
+        "id": "GR03",
+        "title": "Effect of temperature on k vs activation energy",
+        "question": "Why does raising temperature increase the rate constant $k$ sharply while activation energy $E_a$ stays nearly unchanged?",
+        "visual_ref": null,
+        "simple_why": "Heating does not lower the energy wall; it gives more molecules enough kinetic energy to jump over the same wall, multiplying effective collisions.",
+        "data_proof_or_example": "For $\\text{N}_2\\text{O}_5$ decomposition, $t_{1/2}$ drops from $10\\,\\text{days}$ at $0\\,^\\circ\\text{C}$ to $5\\,\\text{h}$ at $25\\,^\\circ\\text{C}$ and $12\\,\\text{min}$ at $50\\,^\\circ\\text{C}$; a $10\\,\\text{K}$ rise nearly doubles $k$.",
+        "board_answer_points": [
+          {
+            "point_text": "Raising temperature increases the fraction of molecules ($e^{-E_a/RT}$) having kinetic energy $\\ge E_a$, sharply increasing effective collisions and $k$.",
+            "cbse_marks": 0.5
+          },
+          {
+            "point_text": "Activation energy $E_a$ depends on the nature of the reactants and reaction pathway, so it remains virtually independent of temperature.",
+            "cbse_marks": 0.5
+          }
+        ],
+        "linked_ids": [
+          "R04",
+          "F09",
+          "F10"
+        ]
+      },
+      {
+        "id": "GR04",
+        "title": "Catalyst leaves enthalpy, Gibbs energy, and K_eq unchanged",
+        "question": "Why does a catalyst leave $\\Delta H$, $\\Delta G$, and equilibrium constant $K_{\\text{eq}}$ unchanged?",
+        "visual_ref": "CHEM12-CH03-FIG01",
+        "simple_why": "A catalyst builds a lower tunnel between the exact same start and finish heights, so forward and backward speeds rise by the same factor without moving the final balance.",
+        "data_proof_or_example": "In $2\\text{KClO}_3 \\xrightarrow{\\text{MnO}_2} 2\\text{KCl} + 3\\text{O}_2$, $\\text{MnO}_2$ lowers $E_a$ via a temporary intermediate complex while reactant and product energies stay fixed.",
+        "board_answer_points": [
+          {
+            "point_text": "A catalyst provides an alternate pathway with lower activation energy for both forward and backward reactions by the same amount, so equilibrium is reached faster without changing $K_{\\text{eq}}$.",
+            "cbse_marks": 0.5
+          },
+          {
+            "point_text": "Enthalpy and Gibbs energy are state functions depending only on reactant and product energy levels, so $\\Delta H$ and $\\Delta G$ remain unchanged.",
+            "cbse_marks": 0.5
+          }
+        ],
+        "linked_ids": [
+          "R05",
+          "CHEM12-CH03-FIG01"
+        ]
+      },
+      {
+        "id": "GR05",
+        "title": "Feasible reactions can still be extremely slow",
+        "question": "Why are thermodynamically feasible reactions ($\\Delta G < 0$) like diamond to graphite or fuel in air very slow at room temperature, and why is oxalic acid heated before $\\text{KMnO}_4$ titration?",
+        "visual_ref": "CHEM12-CH03-FIG01",
+        "simple_why": "Negative $\\Delta G$ only promises the reaction can happen downhill; if a huge activation barrier sits in the way, molecules at room temperature cannot climb it until heated.",
+        "data_proof_or_example": "Diamond to graphite has $\\Delta G < 0$ yet zero perceptible speed at $298\\,\\text{K}$; warming $\\text{H}_2\\text{C}_2\\text{O}_4 + \\text{KMnO}_4$ makes decolourisation rapid.",
+        "board_answer_points": [
+          {
+            "point_text": "Thermodynamics predicts feasibility ($\\Delta G < 0$), not speed; these reactions have a very high activation energy $E_a$, so negligible molecules cross the barrier at room temperature.",
+            "cbse_marks": 0.5
+          },
+          {
+            "point_text": "Heating oxalic acid raises molecular kinetic energy so a much larger fraction of molecules exceeds $E_a$, making the titration reaction fast.",
+            "cbse_marks": 0.5
+          }
+        ],
+        "linked_ids": [
+          "DEF05",
+          "R04"
+        ]
+      },
+      {
+        "id": "GR06",
+        "title": "Limits on molecularity values",
+        "question": "Why are reactions with molecularity greater than $3$ extremely rare, and why can molecularity never be zero or fractional?",
+        "visual_ref": null,
+        "simple_why": "Getting four or more moving particles to crash at the exact same point and angle at the exact same instant almost never happens, and an elementary step must involve at least one whole particle.",
+        "data_proof_or_example": "$\\text{KClO}_3 + 6\\text{FeSO}_4 + 3\\text{H}_2\\text{SO}_4$ shows $10$ reactant molecules in its equation yet proceeds in multiple simpler steps as a second-order reaction.",
+        "board_answer_points": [
+          {
+            "point_text": "The probability of more than three molecules colliding simultaneously with proper orientation is vanishingly small, so molecularity greater than $3$ is extremely rare.",
+            "cbse_marks": 0.5
+          },
+          {
+            "point_text": "At least one whole reacting species must participate in an elementary step, so molecularity can only be a positive integer ($1, 2,$ or $3$) and never zero or fractional.",
+            "cbse_marks": 0.5
+          }
+        ],
+        "linked_ids": [
+          "DEF03",
+          "R02"
+        ]
+      },
+      {
+        "id": "GR07",
+        "title": "Zero-order ammonia decomposition on hot platinum",
+        "question": "Why is the decomposition of $\\text{NH}_3$ on hot platinum at high pressure a zero-order reaction, and why does increasing pressure further not raise the rate?",
+        "visual_ref": "CHEM12-CH03-M05",
+        "simple_why": "Once every parking spot on the platinum surface is full of ammonia molecules, packing more gas above the metal cannot speed up decomposition on the surface.",
+        "data_proof_or_example": "For $2\\text{NH}_3(g) \\xrightarrow{1130\\,\\text{K, Pt}} \\text{N}_2(g) + 3\\text{H}_2(g)$ at high pressure, $\\text{Rate} = k[\\text{NH}_3]^0 = k$.",
+        "board_answer_points": [
+          {
+            "point_text": "At high pressure, the platinum catalyst surface becomes completely saturated with adsorbed $\\text{NH}_3$ molecules.",
+            "cbse_marks": 0.5
+          },
+          {
+            "point_text": "Further increase in pressure or concentration cannot increase the amount of $\\text{NH}_3$ on the catalyst surface, keeping reaction rate constant ($\\text{Rate} = k$).",
+            "cbse_marks": 0.5
+          }
+        ],
+        "linked_ids": [
+          "R03",
+          "F03"
+        ]
+      },
+      {
+        "id": "GR08",
+        "title": "Slow rate despite high kinetic energy",
+        "question": "Why can a reaction remain very slow even when a large fraction of colliding molecules has energy greater than threshold energy?",
+        "visual_ref": "CHEM12-CH03-M03",
+        "simple_why": "Speed alone is not enough for complex molecules; if they bump into the wrong side of each other, they simply rebound without swapping bonds.",
+        "data_proof_or_example": "In $\\text{CH}_3\\text{Br} + \\text{OH}^- \\rightarrow \\text{CH}_3\\text{OH} + \\text{Br}^-$, $\\text{OH}^-$ approaching the $\\text{Br}$ end bounces back even with threshold energy; only back-side carbon attack forms $\\text{CH}_3\\text{OH}$.",
+        "board_answer_points": [
+          {
+            "point_text": "Possessing threshold energy alone is insufficient for an effective collision.",
+            "cbse_marks": 0.5
+          },
+          {
+            "point_text": "Colliding molecules must also have proper orientation (steric factor $P$) so old bonds break and new bonds form cleanly.",
+            "cbse_marks": 0.5
+          }
+        ],
+        "linked_ids": [
+          "DEF05",
+          "R08"
+        ]
+      }
+    ]
+  }
+}
+,
+
+
+{
+  "batch_meta": {
+    "chapter_id": "CHEM12-CH03",
+    "schema_version": "3.0-chem-phys",
+    "batch": 6,
+    "total_batches": 8,
+    "level_key": "level_2_moderate",
+    "is_final": false
+  },
+  "level_2_moderate": {
+    "derivations": [
+      {
+        "id": "D04",
+        "title": "First-order gas-phase pressure rate law",
+        "cbse_marks": 3,
+        "pyq_freq": "HIGH",
+        "board_question_asked": "Derive the integrated rate equation for a first-order gas-phase reaction $A(g) \\rightarrow B(g) + C(g)$ in terms of initial pressure $p_i$ and total pressure $p_t$ at time $t$.",
+        "visual_refs": ["CHEM12-CH03-M06"],
+        "diagram_checklist": [],
+        "steps": [
+          {
+            "step_no": 1,
+            "board_exam_step_latex": "t = 0:\\; p_A = p_i,\\; p_B = 0,\\; p_C = 0",
+            "step_visual_ref": null,
+            "cbse_marks": 0.5
+          },
+          {
+            "step_no": 2,
+            "board_exam_step_latex": "t = t:\\; p_A = p_i - x,\\; p_B = x,\\; p_C = x",
+            "step_visual_ref": null,
+            "cbse_marks": 0.5
+          },
+          {
+            "step_no": 3,
+            "board_exam_step_latex": "p_t = (p_i - x) + x + x = p_i + x",
+            "step_visual_ref": null,
+            "cbse_marks": 0.5
+          },
+          {
+            "step_no": 4,
+            "board_exam_step_latex": "x = p_t - p_i",
+            "step_visual_ref": null,
+            "cbse_marks": 0.5
+          },
+          {
+            "step_no": 5,
+            "board_exam_step_latex": "p_A = p_i - (p_t - p_i) = 2p_i - p_t",
+            "step_visual_ref": null,
+            "cbse_marks": 0.5
+          },
+          {
+            "step_no": 6,
+            "board_exam_step_latex": "k = \\frac{2.303}{t}\\log\\frac{p_i}{2p_i - p_t}",
+            "step_visual_ref": null,
+            "cbse_marks": 0.5
+          }
+        ],
+        "final_box": {
+          "formula_latex": "k = \\frac{2.303}{t}\\log\\frac{p_i}{2p_i - p_t}",
+          "si_unit": "s⁻¹",
+          "condition": "Valid at constant volume and temperature only for $1 \\rightarrow 2$ gas-mole decomposition $A(g) \\rightarrow B(g) + C(g)$."
+        },
+        "mistakes_to_avoid": [
+          "Substituting total pressure $p_t$ directly in place of remaining reactant pressure $p_A$.",
+          "Applying $2p_i - p_t$ blindly to $2\\text{N}_2\\text{O}_5(g) \\rightarrow 2\\text{N}_2\\text{O}_4(g) + \\text{O}_2(g)$, where $p_{\\text{N}_2\\text{O}_5} = 3p_i - 2p_t$."
+        ],
+        "exam_tips": [
+          "Always write the $t = 0$ and $t = t$ partial-pressure lines before summing $p_t$.",
+          "State that partial pressure is directly proportional to molar concentration at constant temperature and volume."
+        ]
+      },
+      {
+        "id": "D05",
+        "title": "Two-temperature Arrhenius equation",
+        "cbse_marks": 2,
+        "pyq_freq": "MEDIUM",
+        "board_question_asked": "Starting from $k = A e^{-E_a/RT}$, derive the Arrhenius equation relating rate constants $k_1$ and $k_2$ at temperatures $T_1$ and $T_2$.",
+        "visual_refs": [],
+        "diagram_checklist": [],
+        "steps": [
+          {
+            "step_no": 1,
+            "board_exam_step_latex": "\\ln k = \\ln A - \\frac{E_a}{RT}",
+            "step_visual_ref": null,
+            "cbse_marks": 0.5
+          },
+          {
+            "step_no": 2,
+            "board_exam_step_latex": "\\ln k_2 - \\ln k_1 = \\frac{E_a}{RT_1} - \\frac{E_a}{RT_2}",
+            "step_visual_ref": null,
+            "cbse_marks": 0.5
+          },
+          {
+            "step_no": 3,
+            "board_exam_step_latex": "\\ln\\frac{k_2}{k_1} = \\frac{E_a}{R}\\left(\\frac{1}{T_1} - \\frac{1}{T_2}\\right)",
+            "step_visual_ref": null,
+            "cbse_marks": 0.5
+          },
+          {
+            "step_no": 4,
+            "board_exam_step_latex": "\\log\\frac{k_2}{k_1} = \\frac{E_a}{2.303 R}\\left(\\frac{T_2 - T_1}{T_1 T_2}\\right)",
+            "step_visual_ref": null,
+            "cbse_marks": 0.5
+          }
+        ],
+        "final_box": {
+          "formula_latex": "\\log\\frac{k_2}{k_1} = \\frac{E_a}{2.303 R}\\left(\\frac{T_2 - T_1}{T_1 T_2}\\right)",
+          "si_unit": "Dimensionless",
+          "condition": "Assumes pre-exponential factor $A$ and activation energy $E_a$ remain constant between $T_1$ and $T_2$ (in $\\text{K}$)."
+        },
+        "mistakes_to_avoid": [
+          "Writing $\\frac{1}{T_2} - \\frac{1}{T_1}$ instead of $\\frac{1}{T_1} - \\frac{1}{T_2}$, which reverses the sign of $E_a$.",
+          "Omitting the $2.303$ factor when converting from natural log $\\ln$ to base-10 $\\log$."
+        ],
+        "exam_tips": [
+          "State explicitly that $\\ln A$ cancels out when subtracting the equation at $T_1$ from the equation at $T_2$.",
+          "Check that both sides stay positive when $T_2 > T_1$."
+        ]
+      }
+    ],
+    "graphs": [
+      {
+        "id": "CHEM12-CH03-GRF04",
+        "title": "Arrhenius plot of ln k vs 1/T",
+        "plot_type": "linear",
+        "x_axis": {
+          "symbol": "1/T",
+          "label_text": "Reciprocal temperature (1/T)",
+          "unit": "10⁻³ K⁻¹",
+          "min": 0,
+          "max": 6,
+          "ticks": [0, 1, 2, 3, 4, 5, 6]
+        },
+        "y_axis": {
+          "symbol": "ln k",
+          "label_text": "ln k",
+          "unit": "Dimensionless",
+          "min": 0,
+          "max": 11,
+          "ticks": [0, 2, 4, 6, 8, 10]
+        },
+        "curves": [
+          {
+            "label": "Arrhenius line (ln k vs 1/T)",
+            "math_js_expr": "10 - 1.5 * x",
+            "equation_latex": "\\ln k = -\\frac{E_a}{R}\\left(\\frac{1}{T}\\right) + \\ln A",
+            "domain": [0, 6],
+            "style": "solid"
+          }
+        ],
+        "simple_shape": "Downward-sloping straight line cutting the vertical axis at $\\ln A$.",
+        "slope_in_simple_words": "The negative slope equals $-\\frac{E_a}{R}$, so a steeper drop means a higher activation energy $E_a$.",
+        "key_points": [
+          "The $y$-intercept at $\\frac{1}{T} = 0$ gives $\\ln A$, allowing calculation of frequency factor $A$.",
+          "Moving right along the horizontal axis increases $\\frac{1}{T}$, which means lower temperature $T$ and smaller $k$.",
+          "If base-10 $\\log k$ is plotted instead of $\\ln k$, the slope becomes $-\\frac{E_a}{2.303 R}$ and the intercept becomes $\\log A$."
+        ],
+        "critical_markers": [
+          {
+            "x": 0,
+            "y": 10,
+            "label": "y-intercept = ln A",
+            "marker_type": "intercept"
+          },
+          {
+            "x": 3,
+            "y": 5.5,
+            "label": "Slope = -Ea / R",
+            "marker_type": "slope"
+          },
+          {
+            "x": 6,
+            "y": 1,
+            "label": "Right means lower T",
+            "marker_type": "point"
+          }
+        ],
+        "board_question_example": {
+          "question_latex": "The slope of the linear plot of $\\ln k$ vs $\\frac{1}{T}$ for a reaction is $-5000\\,\\text{K}$. Calculate the activation energy $E_a$ in $\\text{kJ mol}^{-1}$. (Given: $R = 8.314\\,\\text{J K}^{-1}\\text{mol}^{-1}$)",
+          "steps": [
+            "Compare $\\ln k = -\\frac{E_a}{R}\\left(\\frac{1}{T}\\right) + \\ln A$ with $y = mx + c$ to get $\\text{slope} = -\\frac{E_a}{R}$.",
+            "Set $-\\frac{E_a}{R} = -5000\\,\\text{K}$, giving $E_a = 5000 \\times 8.314 = 41570\\,\\text{J mol}^{-1}$.",
+            "Convert to kilojoules: $E_a = 41.57\\,\\text{kJ mol}^{-1}$."
+          ],
+          "final_answer_latex": "E_a = 41.57\\,\\text{kJ mol}^{-1}"
+        }
+      },
+      {
+        "id": "CHEM12-CH03-GRF05",
+        "title": "Maxwell-Boltzmann energy distribution at T and T + 10 K",
+        "plot_type": "distribution",
+        "x_axis": {
+          "symbol": "E",
+          "label_text": "Kinetic energy",
+          "unit": "Arbitrary units",
+          "min": 0,
+          "max": 10,
+          "ticks": [0, 2, 4, 6, 8, 10]
+        },
+        "y_axis": {
+          "symbol": "N_E/N_T",
+          "label_text": "Fraction of molecules",
+          "unit": "Dimensionless",
+          "min": 0,
+          "max": 0.35,
+          "ticks": [0, 0.1, 0.2, 0.3]
+        },
+        "curves": [
+          {
+            "label": "At T",
+            "math_js_expr": "0.64 * x * Math.exp(-0.8 * x)",
+            "equation_latex": "f(E) = \\frac{N_E}{N_T}\\text{ at } T",
+            "domain": [0, 10],
+            "style": "solid"
+          },
+          {
+            "label": "At T + 10 K",
+            "math_js_expr": "0.3025 * x * Math.exp(-0.55 * x)",
+            "equation_latex": "f(E) = \\frac{N_E}{N_T}\\text{ at } T + 10\\,\\text{K}",
+            "domain": [0, 10],
+            "style": "dashed"
+          }
+        ],
+        "simple_shape": "Asymmetric humped curves starting at the origin; raising temperature lowers and flattens the hump while shifting it right.",
+        "slope_in_simple_words": "The area under the right tail beyond $E_a$ represents the active fraction $e^{-E_a/RT}$, which roughly doubles for a $10\\,\\text{K}$ rise.",
+        "key_points": [
+          "The peak marks the most probable kinetic energy (kinetic energy possessed by the maximum fraction of molecules).",
+          "At $T + 10\\,\\text{K}$, the curve broadens to the right and drops in peak height while keeping total area strictly equal to $1$.",
+          "The doubled area beyond $E_a$ explains why a $10\\,\\text{K}$ rise nearly doubles the rate constant even though $E_a$ is unchanged."
+        ],
+        "critical_markers": [
+          {
+            "x": 1.25,
+            "y": 0.294,
+            "label": "Peak at T (most probable KE)",
+            "marker_type": "peak"
+          },
+          {
+            "x": 1.82,
+            "y": 0.202,
+            "label": "Lower right-shifted peak at T + 10 K",
+            "marker_type": "peak"
+          },
+          {
+            "x": 5,
+            "y": 0.097,
+            "label": "Ea threshold (larger tail at T + 10 K)",
+            "marker_type": "threshold"
+          }
+        ],
+        "board_question_example": {
+          "question_latex": "State three changes in the Maxwell-Boltzmann distribution curve when temperature rises from $T$ to $T + 10\\,\\text{K}$, and explain why the rate nearly doubles.",
+          "steps": [
+            "Peak shifts right to a higher most probable kinetic energy and drops in height as the curve broadens.",
+            "Total area under the curve stays constant ($= 1$) because total probability of all molecules remains unity.",
+            "The tail area beyond $E_a$ roughly doubles, so the fraction of molecules crossing $E_a$ ($e^{-E_a/RT}$) nearly doubles."
+          ],
+          "final_answer_latex": "\\text{Rate doubles as active fraction } e^{-E_a/RT} \\text{ doubles}"
+        }
+      }
+    ],
+    "case_study_blueprints": [
+      {
+        "id": "CS01",
+        "theme_title": "Order, molecularity, and halving-table diagnostics (4M)",
+        "scenario_setup": "A laboratory team studies how reaction speed depends on concentration, temperature, and step-by-step pathways. They observe that balanced equations rarely match the experimental rate law because multi-step reactions are governed by their slowest elementary step. By logging reactant concentrations at regular one-hour intervals, they also test whether half-life stays constant as concentration falls.",
+        "visual_refs": [],
+        "linked_formula_ids": ["F02", "F05", "F06"],
+        "solved_sub_questions": [
+          {
+            "q_no": "(i) [1M]",
+            "question": "Define the rate-determining step and explain why molecularity has no meaning for a complex reaction.",
+            "steps": [
+              "Identify the slowest elementary step as the bottleneck controlling overall reaction speed.",
+              "Note that each elementary step in a complex reaction has its own collision count, so no single molecularity applies overall."
+            ],
+            "direct_board_answer": "The slowest elementary step controlling the overall rate is the rate-determining step; molecularity applies only to single elementary steps, so an overall molecularity is meaningless for a complex reaction."
+          },
+          {
+            "q_no": "(ii) [1M]",
+            "question": "The conversion $X \\rightarrow Y$ follows second-order kinetics. How does the rate of formation of $Y$ change if $[X]$ is tripled?",
+            "steps": [
+              "Write the second-order rate law: $\\text{Rate} = k[X]^2$.",
+              "Substitute $3[X]$: $\\text{Rate}' = k(3[X])^2 = 9k[X]^2 = 9\\,\\text{Rate}$."
+            ],
+            "direct_board_answer": "The rate of formation of $Y$ increases $9$ times."
+          },
+          {
+            "q_no": "(iii) [2M]",
+            "question": "Reactant $A$ shows $[A] = 0.40, 0.20, 0.10, 0.05\\,\\text{M}$ at $t = 0, 1, 2, 3\\,\\text{h}$. Identify the reaction order with reason, write the rate law, and calculate $k$.",
+            "steps": [
+              "Observe that $[A]$ halves in every $1\\,\\text{h}$ interval ($0.40 \\rightarrow 0.20 \\rightarrow 0.10 \\rightarrow 0.05\\,\\text{M}$), so $t_{1/2} = 1\\,\\text{h}$ is constant and independent of $[A]_0$.",
+              "Conclude first-order kinetics and write $\\text{Rate} = k[A]$.",
+              "Compute $k = \\frac{0.693}{t_{1/2}} = \\frac{0.693}{1\\,\\text{h}} = 0.693\\,\\text{h}^{-1}$."
+            ],
+            "direct_board_answer": "First order (constant $t_{1/2} = 1\\,\\text{h}$ independent of $[A]_0$); $\\text{Rate} = k[A]$; $k = 0.693\\,\\text{h}^{-1}$."
+          },
+          {
+            "q_no": "(iii) Alternative [2M]",
+            "question": "For $2\\text{H}_2\\text{O}_2 \\xrightarrow{\\text{I}^-,\\,\\text{alkaline}} 2\\text{H}_2\\text{O} + \\text{O}_2$ via Step 1 (slow) $\\text{H}_2\\text{O}_2 + \\text{I}^- \\rightarrow \\text{H}_2\\text{O} + \\text{IO}^-$ and Step 2 (fast) $\\text{H}_2\\text{O}_2 + \\text{IO}^- \\rightarrow \\text{H}_2\\text{O} + \\text{I}^- + \\text{O}_2$, write the rate law, overall order, intermediate, and molecularity of Step 2.",
+            "steps": [
+              "Write the rate law from Step 1 (slow, RDS): $\\text{Rate} = k[\\text{H}_2\\text{O}_2][\\text{I}^-]$.",
+              "Add exponents ($1 + 1 = 2$) for overall order and identify $\\text{IO}^-$ as formed in Step 1 and consumed in Step 2.",
+              "Count the two colliding species ($\\text{H}_2\\text{O}_2$ and $\\text{IO}^-$) in Step 2 to get molecularity $= 2$."
+            ],
+            "direct_board_answer": "$\\text{Rate} = k[\\text{H}_2\\text{O}_2][\\text{I}^-]$; overall order $= 2$; intermediate $= \\text{IO}^-$; molecularity of Step 2 $= 2$ (bimolecular)."
+          }
+        ]
+      },
+      {
+        "id": "CS02",
+        "theme_title": "Radioactive dating, temperature acceleration, and catalysis (4M)",
+        "scenario_setup": "All natural and artificial radioactive decays follow first-order kinetics, allowing archaeologists to estimate the age of wooden artifacts from remaining $^{14}\\text{C}$. In chemical manufacturing, engineers instead accelerate slow reactions by raising temperature or adding catalysts so more colliding molecules cross the activation-energy barrier without shifting final thermodynamic equilibrium.",
+        "visual_refs": ["CHEM12-CH03-FIG01"],
+        "linked_formula_ids": ["F05", "F06", "F09"],
+        "solved_sub_questions": [
+          {
+            "q_no": "(i) [1M]",
+            "question": "State how adding a catalyst changes the activation energy ($E_a$) and enthalpy change ($\\Delta H$) of a reaction.",
+            "steps": [
+              "Recall that a catalyst creates an alternate pathway with a lower potential energy barrier.",
+              "Recall that $\\Delta H$ is a state function depending only on reactant and product energy levels."
+            ],
+            "direct_board_answer": "A catalyst lowers activation energy $E_a$, while enthalpy change $\\Delta H$ remains completely unchanged."
+          },
+          {
+            "q_no": "(ii) [1M]",
+            "question": "Why does raising temperature by $10\\,\\text{K}$ nearly double the rate constant even though $E_a$ does not change?",
+            "steps": [
+              "Relate temperature increase to the active molecular fraction $e^{-E_a/RT}$.",
+              "Connect the doubled active fraction to doubled effective collisions."
+            ],
+            "direct_board_answer": "Raising temperature by $10\\,\\text{K}$ roughly doubles the fraction of molecules ($e^{-E_a/RT}$) having kinetic energy $\\ge E_a$, doubling effective collisions and $k$."
+          },
+          {
+            "q_no": "(iii) [2M]",
+            "question": "A wooden artifact retains $80\\%$ of the $^{14}\\text{C}$ found in a living tree ($t_{1/2} = 5730\\,\\text{years}$). Estimate its age. (Given: $\\log 5 = 0.6990$, $\\log 4 = 0.6021$)",
+            "steps": [
+              "Write $k = \\frac{0.693}{5730}\\,\\text{year}^{-1}$ and ratio $\\frac{[R]_0}{[R]} = \\frac{100}{80} = \\frac{5}{4}$.",
+              "Substitute into $t = \\frac{2.303}{k}\\log\\frac{5}{4} = \\frac{2.303 \\times 5730}{0.693}(0.6990 - 0.6021)$.",
+              "Evaluate $t = 19042 \\times 0.0969 = 1845\\,\\text{years}$."
+            ],
+            "direct_board_answer": "Estimated age of the artifact $= 1845\\,\\text{years}$."
+          },
+          {
+            "q_no": "(iii) Alternative [2M]",
+            "question": "A first-order reaction has $k = 1.0 \\times 10^{-3}\\,\\text{s}^{-1}$. How long will $5\\,\\text{g}$ of reactant take to drop to $3\\,\\text{g}$? (Given: $\\log 5 = 0.6990$, $\\log 3 = 0.4771$)",
+            "steps": [
+              "Use $t = \\frac{2.303}{k}\\log\\frac{[R]_0}{[R]}$ with mass ratio $\\frac{5}{3}$.",
+              "Substitute $t = \\frac{2.303}{1.0 \\times 10^{-3}}(\\log 5 - \\log 3) = 2303 \\times (0.6990 - 0.4771)$.",
+              "Evaluate $t = 2303 \\times 0.2219 = 511\\,\\text{s}$."
+            ],
+            "direct_board_answer": "Time required $= 511\\,\\text{s}$."
+          }
+        ]
+      }
+    ],
+    "worked_examples": [
+      {
+        "id": "WE04",
+        "archetype_id": "A03",
+        "title": "Order, rate constant, and rate from initial-rate data",
+        "source_tag": "CBSE 2024 Q33 (3M)",
+        "cbse_marks": 3,
+        "formula_ids": ["F02"],
+        "requires_diagram": false,
+        "visual_mode": "none",
+        "visual_refs": [],
+        "problem_statement_latex": "For $2\\text{NO}(g) + \\text{Br}_2(g) \\rightarrow 2\\text{NOBr}(g)$, initial-rate data are: Expt 1 ($[\\text{NO}] = 0.05\\,\\text{M}$, $[\\text{Br}_2] = 0.05\\,\\text{M}$, $r_0 = 1.0 \\times 10^{-3}\\,\\text{M s}^{-1}$); Expt 2 ($[\\text{NO}] = 0.05\\,\\text{M}$, $[\\text{Br}_2] = 0.15\\,\\text{M}$, $r_0 = 3.0 \\times 10^{-3}\\,\\text{M s}^{-1}$); Expt 3 ($[\\text{NO}] = 0.15\\,\\text{M}$, $[\\text{Br}_2] = 0.05\\,\\text{M}$, $r_0 = 9.0 \\times 10^{-3}\\,\\text{M s}^{-1}$). Find (a) order with respect to $\\text{NO}$ and $\\text{Br}_2$, (b) rate constant $k$ with units, and (c) rate when $[\\text{NO}] = 0.4\\,\\text{M}$ and $[\\text{Br}_2] = 0.2\\,\\text{M}$.",
+        "given_extracted": "r_1 = 1.0 \\times 10^{-3},\\; r_2 = 3.0 \\times 10^{-3},\\; r_3 = 9.0 \\times 10^{-3}\\,\\text{M s}^{-1}",
+        "steps": [
+          {
+            "step_no": 1,
+            "board_exam_step_latex": "\\text{Rate} = k[\\text{NO}]^x[\\text{Br}_2]^y",
+            "step_visual_ref": null,
+            "cbse_marks": 0.5
+          },
+          {
+            "step_no": 2,
+            "board_exam_step_latex": "\\frac{r_2}{r_1} = 3 = \\left(\\frac{0.15}{0.05}\\right)^y \\Rightarrow y = 1",
+            "step_visual_ref": null,
+            "cbse_marks": 0.5
+          },
+          {
+            "step_no": 3,
+            "board_exam_step_latex": "\\frac{r_3}{r_1} = 9 = \\left(\\frac{0.15}{0.05}\\right)^x \\Rightarrow x = 2",
+            "step_visual_ref": null,
+            "cbse_marks": 0.5
+          },
+          {
+            "step_no": 4,
+            "board_exam_step_latex": "\\text{Rate} = k[\\text{NO}]^2[\\text{Br}_2],\\; n = 3",
+            "step_visual_ref": null,
+            "cbse_marks": 0.5
+          },
+          {
+            "step_no": 5,
+            "board_exam_step_latex": "k = \\frac{1.0 \\times 10^{-3}}{(0.05)^2(0.05)} = 8.0\\,\\text{L}^2\\text{mol}^{-2}\\text{s}^{-1}",
+            "step_visual_ref": null,
+            "cbse_marks": 0.5
+          },
+          {
+            "step_no": 6,
+            "board_exam_step_latex": "\\text{Rate} = 8.0(0.4)^2(0.2) = 0.256\\,\\text{M s}^{-1}",
+            "step_visual_ref": null,
+            "cbse_marks": 0.5
+          }
+        ],
+        "final_answer_latex": "k = 8.0\\,\\text{L}^2\\text{mol}^{-2}\\text{s}^{-1},\\; r = 0.256\\,\\text{M s}^{-1}",
+        "common_slip": "Reading orders directly from the balanced equation instead of taking ratios of experimental rows, or omitting the third-order unit $\\text{L}^2\\text{mol}^{-2}\\text{s}^{-1}$ on $k$."
+      },
+      {
+        "id": "WE05",
+        "archetype_id": "A08",
+        "title": "Gas-phase first-order rate constant for N₂O₅",
+        "source_tag": "CBSE 2025 Q34 (3M)",
+        "cbse_marks": 3,
+        "formula_ids": ["F08"],
+        "requires_diagram": false,
+        "visual_mode": "none",
+        "visual_refs": [],
+        "problem_statement_latex": "First-order thermal decomposition $2\\text{N}_2\\text{O}_5(g) \\rightarrow 2\\text{N}_2\\text{O}_4(g) + \\text{O}_2(g)$ at constant volume gives total pressure $p_i = 0.50\\,\\text{atm}$ at $t = 0\\,\\text{s}$ and $p_t = 0.625\\,\\text{atm}$ at $t = 100\\,\\text{s}$. Calculate the rate constant $k$. (Given: $\\log 2 = 0.3010$)",
+        "given_extracted": "p_i = 0.50\\,\\text{atm},\\; p_t = 0.625\\,\\text{atm},\\; t = 100\\,\\text{s}",
+        "steps": [
+          {
+            "step_no": 1,
+            "board_exam_step_latex": "p_{\\text{N}_2\\text{O}_5} = 0.50 - 2x,\\; p_{\\text{N}_2\\text{O}_4} = 2x,\\; p_{\\text{O}_2} = x",
+            "step_visual_ref": null,
+            "cbse_marks": 0.5
+          },
+          {
+            "step_no": 2,
+            "board_exam_step_latex": "p_t = (0.50 - 2x) + 2x + x = 0.50 + x",
+            "step_visual_ref": null,
+            "cbse_marks": 0.5
+          },
+          {
+            "step_no": 3,
+            "board_exam_step_latex": "x = 0.625 - 0.50 = 0.125\\,\\text{atm}",
+            "step_visual_ref": null,
+            "cbse_marks": 0.5
+          },
+          {
+            "step_no": 4,
+            "board_exam_step_latex": "p_{\\text{N}_2\\text{O}_5} = 0.50 - 2(0.125) = 0.25\\,\\text{atm}",
+            "step_visual_ref": null,
+            "cbse_marks": 0.5
+          },
+          {
+            "step_no": 5,
+            "board_exam_step_latex": "k = \\frac{2.303}{100}\\log\\frac{0.50}{0.25} = \\frac{2.303}{100}\\log 2",
+            "step_visual_ref": null,
+            "cbse_marks": 0.5
+          },
+          {
+            "step_no": 6,
+            "board_exam_step_latex": "k = \\frac{2.303 \\times 0.3010}{100} = 6.93 \\times 10^{-3}\\,\\text{s}^{-1}",
+            "step_visual_ref": null,
+            "cbse_marks": 0.5
+          }
+        ],
+        "final_answer_latex": "k = 6.93 \\times 10^{-3}\\,\\text{s}^{-1}",
+        "common_slip": "Plugging $2p_i - p_t = 0.375\\,\\text{atm}$ blindly instead of writing the $2:2:1$ partial-pressure table ($3p_i - 2p_t = 0.25\\,\\text{atm}$)."
+      },
+      {
+        "id": "WE06",
+        "archetype_id": "A10",
+        "title": "Activation energy from first-order half-lives at two temperatures",
+        "source_tag": "CBSE 2025 Q30 (3M)",
+        "cbse_marks": 3,
+        "formula_ids": ["F06", "F10"],
+        "requires_diagram": false,
+        "visual_mode": "none",
+        "visual_refs": [],
+        "problem_statement_latex": "A first-order reaction is $50\\%$ complete in $20\\,\\text{min}$ at $300\\,\\text{K}$ and in $5\\,\\text{min}$ at $350\\,\\text{K}$. Calculate its activation energy $E_a$ in $\\text{kJ mol}^{-1}$. (Given: $R = 8.314\\,\\text{J K}^{-1}\\text{mol}^{-1}$, $\\log 4 = 0.602$)",
+        "given_extracted": "(t_{1/2})_1 = 20\\,\\text{min},\\; T_1 = 300\\,\\text{K},\\; (t_{1/2})_2 = 5\\,\\text{min},\\; T_2 = 350\\,\\text{K}",
+        "steps": [
+          {
+            "step_no": 1,
+            "board_exam_step_latex": "\\frac{k_2}{k_1} = \\frac{(t_{1/2})_1}{(t_{1/2})_2} = \\frac{20}{5} = 4",
+            "step_visual_ref": null,
+            "cbse_marks": 0.5
+          },
+          {
+            "step_no": 2,
+            "board_exam_step_latex": "\\log\\frac{k_2}{k_1} = \\frac{E_a}{2.303 R}\\left(\\frac{T_2 - T_1}{T_1 T_2}\\right)",
+            "step_visual_ref": null,
+            "cbse_marks": 0.5
+          },
+          {
+            "step_no": 3,
+            "board_exam_step_latex": "\\log 4 = \\frac{E_a}{19.147}\\left(\\frac{350 - 300}{300 \\times 350}\\right)",
+            "step_visual_ref": null,
+            "cbse_marks": 0.5
+          },
+          {
+            "step_no": 4,
+            "board_exam_step_latex": "0.602 = \\frac{E_a}{19.147} \\times \\frac{50}{105000}",
+            "step_visual_ref": null,
+            "cbse_marks": 0.5
+          },
+          {
+            "step_no": 5,
+            "board_exam_step_latex": "E_a = 0.602 \\times 19.147 \\times 2100",
+            "step_visual_ref": null,
+            "cbse_marks": 0.5
+          },
+          {
+            "step_no": 6,
+            "board_exam_step_latex": "E_a = 24206\\,\\text{J mol}^{-1} = 24.21\\,\\text{kJ mol}^{-1}",
+            "step_visual_ref": null,
+            "cbse_marks": 0.5
+          }
+        ],
+        "final_answer_latex": "E_a = 24.21\\,\\text{kJ mol}^{-1}",
+        "common_slip": "Setting $\\frac{k_2}{k_1} = \\frac{5}{20}$ without inverting the half-life ratio, or leaving $E_a$ in $\\text{J mol}^{-1}$ instead of converting to $\\text{kJ mol}^{-1}$."
+      }
+    ],
+    "diagram_refs": []
+  }
+}
+,
+
+{
+  "batch_meta": {
+    "chapter_id": "CHEM12-CH03",
+    "schema_version": "3.0-chem-phys",
+    "batch": 7,
+    "total_batches": 8,
+    "level_key": "level_3_topper",
+    "is_final": false
+  },
+  "level_3_topper": {
+    "tier_goal": "Eliminate the six recurring stoichiometry, log, and unit slips that cost marks in board numericals, unlock eight hidden NCERT and Exemplar traps, and master four scaling twists for full marks in Chemical Kinetics.",
+    "stoichiometry_and_sign_landmines": [
+      {
+        "id": "LM01",
+        "title": "Gas-phase pressure trap in 2:2:1 stoichiometry",
+        "visual_ref": null,
+        "wrong_vs_right_steps": [
+          "Wrong: Applying $p_A = 2p_i - p_t$ blindly to $2\\text{N}_2\\text{O}_5(g) \\rightarrow 2\\text{N}_2\\text{O}_4(g) + \\text{O}_2(g)$.",
+          "Right: Building the partial-pressure table for $2 \\rightarrow 3$ gas moles to get $p_t = p_i + x$ and $p_{\\text{N}_2\\text{O}_5} = 3p_i - 2p_t$."
+        ],
+        "exact_rule": "The shortcut $p_A = 2p_i - p_t$ holds only for $1 \\rightarrow 2$ gas reactions like $A(g) \\rightarrow B(g) + C(g)$. Always derive $p_{\\text{reactant}}$ from the exact balanced stoichiometry.",
+        "data_example": {
+          "question": "For $2\\text{N}_2\\text{O}_5(g) \\rightarrow 2\\text{N}_2\\text{O}_4(g) + \\text{O}_2(g)$, total pressure rises from $p_i = 0.50\\,\\text{atm}$ at $t = 0$ to $p_t = 0.625\\,\\text{atm}$ at $t = 100\\,\\text{s}$. Find $k$.",
+          "wrong_way": "$p_{\\text{N}_2\\text{O}_5} = 2(0.50) - 0.625 = 0.375\\,\\text{atm}$, giving $k = \\frac{2.303}{100}\\log\\frac{0.50}{0.375} = 2.88 \\times 10^{-3}\\,\\text{s}^{-1}$.",
+          "right_way": "$p_{\\text{N}_2\\text{O}_5} = 3(0.50) - 2(0.625) = 0.25\\,\\text{atm}$, giving $k = \\frac{2.303}{100}\\log\\frac{0.50}{0.25} = 6.93 \\times 10^{-3}\\,\\text{s}^{-1}$."
+        },
+        "linked_ids": [
+          "F08",
+          "D04",
+          "WE05",
+          "QD05"
+        ]
+      },
+      {
+        "id": "LM02",
+        "title": "Confusing reduced to p% with reduced by p%",
+        "visual_ref": null,
+        "wrong_vs_right_steps": [
+          "Wrong: Subtracting $75$ from $100$ when the question states concentration is reduced to $75\\%$.",
+          "Right: Setting $[R] = 75$ for reduced to $75\\%$, and setting $[R] = 100 - 75 = 25$ only for reduced by $75\\%$ or $75\\%$ decomposed."
+        ],
+        "exact_rule": "Read the preposition before the percentage: reduced to $p\\%$ gives $[R] = p$, whereas reduced by $p\\%$ or $p\\%$ completed gives $[R] = 100 - p$.",
+        "data_example": {
+          "question": "A first-order reaction has $k = 6.93 \\times 10^{-3}\\,\\text{min}^{-1}$. Find the time needed for concentration to be reduced to $75\\%$ of its initial value.",
+          "wrong_way": "Takes $[R] = 25$, giving $t = \\frac{2.303}{6.93 \\times 10^{-3}}\\log\\frac{100}{25} = 200\\,\\text{min}$.",
+          "right_way": "Takes $[R] = 75$, giving $t = \\frac{2.303}{6.93 \\times 10^{-3}}\\log\\frac{100}{75} = 332.3 \\times 0.1249 = 41.5\\,\\text{min}$."
+        },
+        "linked_ids": [
+          "F05",
+          "WE03",
+          "QD04"
+        ]
+      },
+      {
+        "id": "LM03",
+        "title": "Dropping 2.303 between ln and base-10 log slopes",
+        "visual_ref": null,
+        "wrong_vs_right_steps": [
+          "Wrong: Reading the slope of $\\log[R]$ vs $t$ as $-k$, or the slope of $\\log k$ vs $1/T$ as $-E_a/R$.",
+          "Right: Keeping $2.303$ in the denominator for every base-10 $\\log$ graph: $-k/2.303$, $+k/2.303$, and $-E_a/(2.303 R)$."
+        ],
+        "exact_rule": "Natural-log ($\\ln$) plots have slopes $-k$ or $-E_a/R$. Base-10 $\\log$ plots divide those exact slopes by $2.303$.",
+        "data_example": {
+          "question": "A straight-line plot of $\\log k$ vs $1/T$ has slope $-2000\\,\\text{K}$. Calculate $E_a$ using $R = 8.314\\,\\text{J}\\,\\text{K}^{-1}\\text{mol}^{-1}$.",
+          "wrong_way": "Sets $-E_a/R = -2000\\,\\text{K}$, giving $E_a = 2000 \\times 8.314 = 16.63\\,\\text{kJ}\\,\\text{mol}^{-1}$.",
+          "right_way": "Sets $-E_a/(2.303 R) = -2000\\,\\text{K}$, giving $E_a = 2000 \\times 2.303 \\times 8.314 = 38.29\\,\\text{kJ}\\,\\text{mol}^{-1}$."
+        },
+        "linked_ids": [
+          "F05",
+          "F09",
+          "CHEM12-CH03-GRF02",
+          "CHEM12-CH03-GRF04",
+          "GC01",
+          "GC02"
+        ]
+      },
+      {
+        "id": "LM04",
+        "title": "Changing k or order when concentration or volume changes",
+        "visual_ref": null,
+        "wrong_vs_right_steps": [
+          "Wrong: Claiming the rate constant $k$ doubles or reaction order changes when reactant concentration doubles or vessel volume shrinks.",
+          "Right: Keeping both $k$ and reaction order constant at fixed temperature and scaling only the reaction rate."
+        ],
+        "exact_rule": "Rate constant $k$ depends only on temperature and catalyst (except the apparent $k$ of a pseudo first-order reaction with an excess reactant); concentration or volume changes alter only the rate.",
+        "data_example": {
+          "question": "For $A \\rightarrow P$ with $\\text{Rate} = k[A]^2$ and $k = 0.20\\,\\text{L}\\,\\text{mol}^{-1}\\text{s}^{-1}$, $[A]$ doubles from $0.5\\,\\text{M}$ to $1.0\\,\\text{M}$ at constant temperature. Find the new $k$ and rate.",
+          "wrong_way": "Doubles $k$ to $0.40\\,\\text{L}\\,\\text{mol}^{-1}\\text{s}^{-1}$ and reports $\\text{Rate} = 0.40\\,\\text{mol}\\,\\text{L}^{-1}\\text{s}^{-1}$.",
+          "right_way": "$k$ stays $0.20\\,\\text{L}\\,\\text{mol}^{-1}\\text{s}^{-1}$ and order stays $2$; new $\\text{Rate} = 0.20(1.0)^2 = 0.20\\,\\text{mol}\\,\\text{L}^{-1}\\text{s}^{-1}$ ($4$ times the initial $0.05\\,\\text{mol}\\,\\text{L}^{-1}\\text{s}^{-1}$)."
+        },
+        "linked_ids": [
+          "DEF02",
+          "F02",
+          "TW01",
+          "TW04"
+        ]
+      },
+      {
+        "id": "LM05",
+        "title": "Celsius, kilojoule, and uninverted half-life slips in Arrhenius",
+        "visual_ref": null,
+        "wrong_vs_right_steps": [
+          "Wrong: Plugging Celsius temperatures directly into $T_1, T_2$, mixing $\\text{kJ}$ with $R = 8.314\\,\\text{J}\\,\\text{K}^{-1}\\text{mol}^{-1}$, or writing $k_2/k_1 = (t_{1/2})_2/(t_{1/2})_1$.",
+          "Right: Converting $T$ to Kelvin ($+273$), matching $E_a$ in $\\text{J}\\,\\text{mol}^{-1}$ to $R = 8.314$, and inverting half-lives so $k_2/k_1 = (t_{1/2})_1/(t_{1/2})_2 > 1$ for $T_2 > T_1$."
+        ],
+        "exact_rule": "In the two-temperature Arrhenius equation, always use Kelvin temperatures, keep $E_a$ and $R$ in joules, and invert any half-life ratio because $k$ is inversely proportional to $t_{1/2}$.",
+        "data_example": {
+          "question": "A first-order reaction has $t_{1/2} = 20\\,\\text{min}$ at $27^\\circ\\text{C}$ and $5\\,\\text{min}$ at $77^\\circ\\text{C}$. Calculate $E_a$ ($\\log 4 = 0.602$).",
+          "wrong_way": "Uses $T_1 = 27, T_2 = 77$ or sets $k_2/k_1 = 5/20 = 0.25$, producing a negative or wrong $E_a$.",
+          "right_way": "Converts to $300\\,\\text{K}$ and $350\\,\\text{K}$, sets $k_2/k_1 = 20/5 = 4$, and solves $E_a = 0.602 \\times 19.15 \\times \\frac{300 \\times 350}{50} = 24.21\\,\\text{kJ}\\,\\text{mol}^{-1}$."
+        },
+        "linked_ids": [
+          "F10",
+          "D05",
+          "WE06",
+          "QD06"
+        ]
+      },
+      {
+        "id": "LM06",
+        "title": "Dividing by coefficient when asked for a single species rate",
+        "visual_ref": null,
+        "wrong_vs_right_steps": [
+          "Wrong: Dividing the overall rate by the stoichiometric coefficient to find the rate of appearance or disappearance of one species.",
+          "Right: Dividing by the coefficient only to get overall rate, and multiplying the overall rate by the coefficient to get any single species rate."
+        ],
+        "exact_rule": "From $\\text{Rate} = -\\frac{1}{a}\\frac{d[A]}{dt} = +\\frac{1}{c}\\frac{d[C]}{dt}$, the rate of formation of $C$ is $+\\frac{d[C]}{dt} = c \\times \\text{Rate}$ and is always reported as a positive quantity.",
+        "data_example": {
+          "question": "Zero-order decomposition $2\\text{NH}_3(g) \\rightarrow \\text{N}_2(g) + 3\\text{H}_2(g)$ on hot Pt has $k = 2.5 \\times 10^{-4}\\,\\text{mol}\\,\\text{L}^{-1}\\text{s}^{-1}$. Find the rate of production of $\\text{H}_2$.",
+          "wrong_way": "Divides $k$ by $3$ to report $\\frac{2.5 \\times 10^{-4}}{3} = 8.33 \\times 10^{-5}\\,\\text{mol}\\,\\text{L}^{-1}\\text{s}^{-1}$.",
+          "right_way": "Since $\\text{Rate} = k = \\frac{1}{3}\\frac{d[\\text{H}_2]}{dt}$, multiplies by $3$ to get $\\frac{d[\\text{H}_2]}{dt} = 3 \\times 2.5 \\times 10^{-4} = 7.5 \\times 10^{-4}\\,\\text{mol}\\,\\text{L}^{-1}\\text{s}^{-1}$."
+        },
+        "linked_ids": [
+          "F01",
+          "R07",
+          "DT04",
+          "WE01",
+          "QD01"
+        ]
+      }
+    ],
+    "hidden_ncert_goldmines": [
+      {
+        "id": "T01",
+        "title": "Pseudo first-order rate constant depends on the excess reactant",
+        "source_location": "NCERT Section 3.3.3, Exemplar Q19, 2025 Q10",
+        "visual_ref": "CHEM12-CH03-M07",
+        "simple_meaning": "A true rate constant depends only on temperature, but the apparent rate constant of a pseudo first-order reaction equals $k'[B]_{\\text{excess}}$, so it also depends on the concentration of the reactant in large excess.",
+        "how_cbse_asks_it": "Asks a 1M MCQ testing what factors alter the rate constant of acid hydrolysis of ethyl acetate or inversion of cane sugar.",
+        "data_example_or_mcq": "MCQ: The apparent rate constant $k$ of a pseudo first-order reaction such as acid hydrolysis of ethyl acetate depends on: (a) concentration of ethyl acetate only (b) concentration of the reactant present in large excess and temperature (c) neither reactant concentration (d) volume of the flask only.",
+        "exact_board_answer": "Option B. Because $\\text{Rate} = k'[\\text{CH}_3\\text{COOC}_2\\text{H}_5][\\text{H}_2\\text{O}] = k[\\text{CH}_3\\text{COOC}_2\\text{H}_5]$, the apparent constant $k = k'[\\text{H}_2\\text{O}]$ depends on the concentration of excess water as well as temperature.",
+        "linked_ids": [
+          "R06",
+          "DEF04",
+          "GR02"
+        ]
+      },
+      {
+        "id": "T02",
+        "title": "A first-order reaction needs infinite time for 100% completion",
+        "source_location": "NCERT Section 3.3.2, Exemplar Q16",
+        "visual_ref": null,
+        "simple_meaning": "In first-order decay $[R] = [R]_0 e^{-kt}$, the concentration drops exponentially toward zero without ever reaching zero in finite time; only zero-order reactions finish in finite time $t_{100\\%} = [R]_0/k$.",
+        "how_cbse_asks_it": "Gives a huge numeric half-life to bait students into multiplying by $2$ or $10$ instead of choosing infinite time.",
+        "data_example_or_mcq": "MCQ: A first-order reaction has half-life $t_{1/2} = 1.26 \\times 10^{14}\\,\\text{s}$. How much time is required for $100\\%$ completion of this reaction? (a) $2.52 \\times 10^{14}\\,\\text{s}$ (b) $1.26 \\times 10^{15}\\,\\text{s}$ (c) infinite time (d) $0.693 \\times 10^{14}\\,\\text{s}$.",
+        "exact_board_answer": "Option C. Setting $[R] = 0$ in $t = \\frac{2.303}{k}\\log\\frac{[R]_0}{[R]}$ makes $\\log(\\infty) = \\infty$, so a first-order reaction never reaches $100\\%$ completion in finite time.",
+        "linked_ids": [
+          "R01",
+          "F05",
+          "F12",
+          "R03"
+        ]
+      },
+      {
+        "id": "T03",
+        "title": "Reading E1 + E2 on an endothermic energy profile",
+        "source_location": "NCERT Exemplar Q4 (Fig. 4.1)",
+        "visual_ref": "CHEM12-CH03-M04",
+        "simple_meaning": "When products sit higher in potential energy than reactants by $E_2$ and the peak sits $E_1$ above products, forward activation energy is the full climb $E_1 + E_2$, and higher-energy products are less stable than reactants.",
+        "how_cbse_asks_it": "Gives a two-segment vertical energy diagram with $E_1$ (peak to products) and $E_2$ (products above reactants) and asks for $E_a$ and stability.",
+        "data_example_or_mcq": "MCQ: On an endothermic potential energy diagram, $E_1$ is the energy gap between the activated complex and products, and $E_2$ is the gap by which products lie above reactants. Which statement is correct? (a) Forward $E_a = E_1 + E_2$ and products are less stable than reactants (b) Forward $E_a = E_1$ and products are more stable than reactants (c) Forward $E_a = E_1 - E_2$ and products are less stable than reactants (d) Forward $E_a = E_2$ and reactants are less stable than products.",
+        "exact_board_answer": "Option A. The forward barrier runs from reactants up to the peak, so $E_a(\\text{forward}) = E_1 + E_2$ (while backward $E_a = E_1$), and higher potential energy makes products less stable than reactants.",
+        "linked_ids": [
+          "DEF05",
+          "R05",
+          "CHEM12-CH03-FIG01"
+        ]
+      },
+      {
+        "id": "T04",
+        "title": "Maxwell-Boltzmann peak drop, right shift, and constant total area",
+        "source_location": "NCERT Section 3.4 (Fig. 3.9), Exemplar Q27-Q28",
+        "visual_ref": "CHEM12-CH03-GRF05",
+        "simple_meaning": "Raising temperature lowers the peak height, moves the most probable kinetic energy to the right, and keeps the total area under the curve fixed at $1$ while roughly doubling the high-energy tail beyond $E_a$.",
+        "how_cbse_asks_it": "Tests whether students wrongly think the total area increases or the peak grows taller when a gas is heated.",
+        "data_example_or_mcq": "MCQ: When the temperature of a reacting gas increases from $T$ to $T + 10\\,\\text{K}$, how does its Maxwell-Boltzmann kinetic energy distribution change? (a) peak rises and shifts left while total area doubles (b) peak drops and shifts left while total area stays $1$ (c) peak rises and shifts right while total area increases (d) peak drops, most probable kinetic energy shifts right, and total area stays $1$.",
+        "exact_board_answer": "Option D. Heating spreads molecules across higher kinetic energies, so the peak flattens and shifts right while total probability area remains $1$ and the fraction with $E \\ge E_a$ nearly doubles.",
+        "linked_ids": [
+          "R04",
+          "CHEM12-CH03-GRF05",
+          "GR03"
+        ]
+      },
+      {
+        "id": "T05",
+        "title": "Photochemical H2 + Cl2 order and activated complex energy release",
+        "source_location": "NCERT Section 3.4, 2023 Q2, Exemplar Q26",
+        "visual_ref": null,
+        "simple_meaning": "Photochemical combination of $\\text{H}_2$ and $\\text{Cl}_2$ is zero order, and an activated complex sits at the maximum potential energy so breaking it down always releases energy.",
+        "how_cbse_asks_it": "Asks the order of $\\text{H}_2(g) + \\text{Cl}_2(g) \\xrightarrow{h\\nu} 2\\text{HCl}(g)$ directly, or asks whether decomposition of an activated complex absorbs or releases energy.",
+        "data_example_or_mcq": "MCQ: Which pair of statements is correct for $\\text{H}_2(g) + \\text{Cl}_2(g) \\xrightarrow{h\\nu} 2\\text{HCl}(g)$ and the decomposition of an activated complex? (a) first order; decomposition absorbs energy (b) zero order; decomposition always releases energy (c) second order; decomposition always releases energy (d) zero order; decomposition absorbs energy.",
+        "exact_board_answer": "Option B. Photochemical $\\text{H}_2 + \\text{Cl}_2$ is a classic zero-order reaction, and because the activated complex lies at the energy peak, its breakdown always releases energy whether it forms products or re-forms reactants.",
+        "linked_ids": [
+          "R03",
+          "DEF05",
+          "R04"
+        ]
+      },
+      {
+        "id": "T06",
+        "title": "Catalyst lowers activation energy without changing enthalpy",
+        "source_location": "NCERT Section 3.4.1 (Fig. 3.11), Exemplar Q59",
+        "visual_ref": "CHEM12-CH03-FIG01",
+        "simple_meaning": "A catalyst changes the path and lowers the peak height ($E_a$), but reactant and product plateaus stay fixed, so $\\Delta H$, $\\Delta G$, and $K_{\\text{eq}}$ never change.",
+        "how_cbse_asks_it": "Frames an Assertion-Reason pairing unchanged $\\Delta H$ with the alternate lower-$E_a$ intermediate complex pathway.",
+        "data_example_or_mcq": "A: Enthalpy of reaction stays constant in the presence of a catalyst. R: A catalyst forms a different activated complex with lower activation energy while the energy gap between reactants and products stays unchanged.",
+        "exact_board_answer": "Option A. Both A and R are true, and R correctly explains A because $\\Delta H$ depends only on the initial reactant and final product energy states, not on the catalysed pathway.",
+        "linked_ids": [
+          "R05",
+          "GR04",
+          "CHEM12-CH03-FIG01"
+        ]
+      },
+      {
+        "id": "T07",
+        "title": "Molecularity has no meaning for complex reactions",
+        "source_location": "NCERT Section 3.2.4, 2024 Q12, Exemplar Q58",
+        "visual_ref": null,
+        "simple_meaning": "Order equals molecularity only for a single elementary step; a complex reaction has multiple steps with different collision counts, so overall molecularity is undefined.",
+        "how_cbse_asks_it": "Uses an Assertion-Reason trap claiming order and molecularity are always equal for complex reactions.",
+        "data_example_or_mcq": "A: Order and molecularity are always equal for complex reactions. R: Order is determined experimentally whereas molecularity applies only to elementary reactions.",
+        "exact_board_answer": "Option D. A is false because molecularity is undefined for complex reactions (it equals order only for elementary reactions), while R is true.",
+        "linked_ids": [
+          "DEF03",
+          "R02",
+          "GR01"
+        ]
+      },
+      {
+        "id": "T08",
+        "title": "Steric factor P explains complex-molecule collision deviations",
+        "source_location": "NCERT Section 3.5 (Fig. 3.12), Exemplar Q61",
+        "visual_ref": "CHEM12-CH03-M03",
+        "simple_meaning": "Simple equation $\\text{Rate} = Z_{AB} e^{-E_a/RT}$ fails for complex molecules because colliding partners must also meet in the right spatial orientation, captured by steric factor $P$.",
+        "how_cbse_asks_it": "Asks an Assertion-Reason checking whether threshold energy alone guarantees reaction or whether orientation ($P$) is equally necessary.",
+        "data_example_or_mcq": "A: Rate constants predicted by $k = Z_{AB} e^{-E_a/RT}$ work well for simple molecules but deviate sharply for complex molecules. R: Complex molecules require proper orientation (steric factor $P$) in addition to threshold energy for effective collisions.",
+        "exact_board_answer": "Option A. Both A and R are true, and R correctly explains A because energetic collisions with improper orientation bounce back without product formation, requiring $\\text{Rate} = P Z_{AB} e^{-E_a/RT}$.",
+        "linked_ids": [
+          "R08",
+          "F11",
+          "GR08",
+          "DEF05"
+        ]
+      }
+    ],
+    "ranking_and_scaling_twists": [
+      {
+        "id": "TW01",
+        "title": "Vessel volume cut to one-third for an elementary gas reaction",
+        "twist_question": "For the one-step gas reaction $2A(g) + B(g) \\rightarrow 2C(g)$, the vessel volume is reduced to $\\frac{1}{3}$ of its original value at constant temperature. How do the reaction rate and order change?",
+        "visual_ref": null,
+        "formula_latex": "\\text{Rate} = k[A]^2[B], \\; [X] = \\frac{n}{V}",
+        "steps": [
+          "Because the reaction is elementary (one step), write the rate law from its coefficients: $\\text{Rate} = k[A]^2[B]$ (overall order $n = 2 + 1 = 3$).",
+          "Reducing volume $V$ to $V/3$ at fixed moles multiplies every molar concentration by $3$: $[A]' = 3[A]$ and $[B]' = 3[B]$.",
+          "Substitute into the rate law: $\\text{Rate}' = k(3[A])^2(3[B]) = 9 \\times 3\\,k[A]^2[B] = 27\\,\\text{Rate}$.",
+          "Reaction order depends on the mechanism, not vessel volume, so overall order stays $3$."
+        ],
+        "realistic_number_check": "With $k = 1$ and $[A] = [B] = 0.1\\,\\text{M}$, initial rate is $1(0.1)^2(0.1) = 0.001\\,\\text{M}\\,\\text{s}^{-1}$. At $V/3$, $[A]' = [B]' = 0.3\\,\\text{M}$, giving $1(0.3)^2(0.3) = 0.027\\,\\text{M}\\,\\text{s}^{-1}$ ($27$ times).",
+        "final_result_latex": "\\text{Rate}' = 27\\,\\text{Rate}, \\; n = 3",
+        "formula_ids": [
+          "F02"
+        ]
+      },
+      {
+        "id": "TW02",
+        "title": "Half-life scaling for zero order versus first order",
+        "twist_question": "The initial reactant concentration $[R]_0$ is reduced to $\\frac{1}{4}$ of its starting value at constant temperature. Compare the effect on half-life $t_{1/2}$ for a zero-order reaction and a first-order reaction.",
+        "visual_ref": "CHEM12-CH03-M02",
+        "formula_latex": "t_{1/2}^{(0)} = \\frac{[R]_0}{2k}, \\; t_{1/2}^{(1)} = \\frac{0.693}{k}",
+        "steps": [
+          "For a zero-order reaction, $t_{1/2} = \\frac{[R]_0}{2k}$, so $t_{1/2} \\propto [R]_0$.",
+          "Cutting $[R]_0$ to $\\frac{1}{4}[R]_0$ reduces zero-order $t_{1/2}$ to $\\frac{1}{4}$ of its original value (and doubling $[R]_0$ doubles $t_{1/2}$).",
+          "For a first-order reaction, $t_{1/2} = \\frac{0.693}{k}$ contains no $[R]_0$ term.",
+          "Therefore, changing $[R]_0$ to $\\frac{1}{4}[R]_0$ or $2[R]_0$ leaves first-order $t_{1/2}$ completely unchanged."
+        ],
+        "realistic_number_check": "Drop $[R]_0$ from $0.40\\,\\text{M}$ to $0.10\\,\\text{M}$. Zero order ($k = 0.01\\,\\text{M}\\,\\text{s}^{-1}$): $t_{1/2}$ falls from $20\\,\\text{s}$ to $5\\,\\text{s}$. First order ($k = 0.0693\\,\\text{s}^{-1}$): $t_{1/2}$ stays $10\\,\\text{s}$ in both cases.",
+        "final_result_latex": "n=0: \\frac{1}{4}t_{1/2}; \\; n=1: t_{1/2}",
+        "formula_ids": [
+          "F04",
+          "F06"
+        ]
+      },
+      {
+        "id": "TW03",
+        "title": "Simultaneous concentration doubling and excess-reactant collapse",
+        "twist_question": "A reaction follows $\\text{Rate} = k[A][B]^2$. How does the rate change when both $[A]$ and $[B]$ are doubled, and what becomes the apparent order if $A$ alone or $B$ alone is taken in large excess?",
+        "visual_ref": null,
+        "formula_latex": "\\text{Rate} = k[A]^1[B]^2",
+        "steps": [
+          "Doubling $[B]$ alone multiplies rate by $2^2 = 4$; doubling both $[A]$ and $[B]$ gives $\\text{Rate}' = k(2[A])(2[B])^2 = 8\\,\\text{Rate}$.",
+          "When $A$ is in large excess, $[A]$ stays practically constant and merges into $k' = k[A]$, giving $\\text{Rate} = k'[B]^2$ (apparent order $= 2$).",
+          "When $B$ is in large excess, $[B]^2$ merges into $k'' = k[B]^2$, giving $\\text{Rate} = k''[A]$ (apparent order $= 1$, pseudo first-order)."
+        ],
+        "realistic_number_check": "Take $k = 2$, $[A] = [B] = 0.1\\,\\text{M}$: initial rate $= 2(0.1)(0.01) = 0.002\\,\\text{M}\\,\\text{s}^{-1}$. Doubling both gives $2(0.2)(0.04) = 0.016\\,\\text{M}\\,\\text{s}^{-1}$ ($8$ times). Fixing $[B] = 10\\,\\text{M}$ excess makes $\\text{Rate} = 200[A]$ (order $1$).",
+        "final_result_latex": "\\text{Rate}' = 8\\,\\text{Rate}; \\; n = 2\\text{ or }1",
+        "formula_ids": [
+          "F02"
+        ]
+      },
+      {
+        "id": "TW04",
+        "title": "Successive half-life powers and isothermal reactant addition",
+        "twist_question": "How many half-lives does a first-order reaction take to reduce concentration to $\\frac{1}{16}$ of $[R]_0$, and how do rate and $k$ change if $1\\,\\text{mol}$ of reactant is added at constant temperature?",
+        "visual_ref": null,
+        "formula_latex": "\\frac{[R]}{[R]_0} = \\left(\\frac{1}{2}\\right)^n, \\; t = n\\,t_{1/2}",
+        "steps": [
+          "Express the remaining fraction as a power of $\\frac{1}{2}$: $\\frac{1}{16} = \\left(\\frac{1}{2}\\right)^4$, so $n = 4$ half-lives.",
+          "Multiply by $t_{1/2} = \\frac{0.693}{k}$ to get $t = 4\\,t_{1/2} = \\frac{4 \\times 0.693}{k}$ without needing a log table.",
+          "Adding $1\\,\\text{mol}$ of reactant at constant temperature increases $[R]$, which directly increases $\\text{Rate} = k[R]$.",
+          "Because temperature is constant, the rate constant $k$ remains completely unchanged."
+        ],
+        "realistic_number_check": "For NCERT Back-Ex 3.16 with $k = 60\\,\\text{s}^{-1}$, $t_{1/2} = \\frac{0.693}{60} = 0.01155\\,\\text{s}$, so reaching $\\frac{1}{16}[R]_0$ takes $4 \\times 0.01155 = 4.62 \\times 10^{-2}\\,\\text{s}$.",
+        "final_result_latex": "t = 4\\,t_{1/2}, \\; k\\text{ unchanged}",
+        "formula_ids": [
+          "F05",
+          "F06",
+          "F12"
+        ]
+      }
+    ]
+  }
+}
+,
+
+{
+  "batch_meta": {
+    "chapter_id": "CHEM12-CH03",
+    "schema_version": "3.0-chem-phys",
+    "batch": 8,
+    "total_batches": 8,
+    "level_key": "level_3_topper",
+    "is_final": true
+  },
+  "level_3_topper": {
+    "formula_cards": [
+      {
+        "id": "F11",
+        "title": "Collision theory rate equation and threshold energy",
+        "priority": "MEDIUM",
+        "visual_ref": null,
+        "linked_graph_id": null,
+        "exam_formula_latex": "\\text{Rate} = P Z_{AB} e^{-E_a / RT}",
+        "formal_board_form": [
+          {
+            "label": "Threshold energy relation",
+            "formula_latex": "E_{\\text{threshold}} = E_a + E_{\\text{reactants}}",
+            "when_required": "When relating threshold energy to activation energy and the average energy of reacting species."
+          },
+          {
+            "label": "Simple hard-sphere collision form",
+            "formula_latex": "\\text{Rate} = Z_{AB} e^{-E_a / RT}",
+            "when_required": "When discussing atomic or simple molecules before introducing the steric factor $P$."
+          }
+        ],
+        "symbols_table": [
+          {
+            "sym": "P",
+            "means": "Probability or steric factor for proper orientation",
+            "unit": "Dimensionless"
+          },
+          {
+            "sym": "Z_{AB}",
+            "means": "Collision frequency of reactants A and B",
+            "unit": "collisions s⁻¹ per unit volume"
+          },
+          {
+            "sym": "e^{-E_a / RT}",
+            "means": "Fraction of molecules with kinetic energy equal to or greater than Ea",
+            "unit": "Dimensionless"
+          },
+          {
+            "sym": "E_a",
+            "means": "Activation energy",
+            "unit": "J mol⁻¹"
+          },
+          {
+            "sym": "E_{\\text{threshold}}",
+            "means": "Minimum kinetic energy required for an effective collision",
+            "unit": "J mol⁻¹"
+          }
+        ],
+        "when_to_use": "Use for collision theory explanations, relating Arrhenius factor $A$ to $P Z_{AB}$, or calculating the active fraction $e^{-E_a / RT}$ at a single temperature $T$.",
+        "stoichiometry_sign_rule": "Keep the exponent $-E_a / RT$ negative and dimensionless by converting $E_a$ to $\\text{J}\\,\\text{mol}^{-1}$ and $T$ to $\\text{K}$ with $R = 8.314\\,\\text{J}\\,\\text{K}^{-1}\\text{mol}^{-1}$.",
+        "board_example": {
+          "source_tag": "NCERT Intext 3.9 (2M)",
+          "question_latex": "The activation energy for $2\\text{HI}(g) \\rightarrow \\text{H}_2(g) + \\text{I}_2(g)$ is $209.5\\,\\text{kJ}\\,\\text{mol}^{-1}$ at $581\\,\\text{K}$. Calculate the fraction of reactant molecules with energy equal to or greater than $E_a$. (Given: $R = 8.314\\,\\text{J}\\,\\text{K}^{-1}\\text{mol}^{-1}$, $\\text{antilog}(0.1677) = 1.471$)",
+          "steps": [
+            "Write the active fraction as $x = e^{-E_a / RT}$, so $\\log x = -\\frac{E_a}{2.303 R T}$.",
+            "Convert $E_a = 209500\\,\\text{J}\\,\\text{mol}^{-1}$ and substitute: $\\log x = -\\frac{209500}{2.303 \\times 8.314 \\times 581} = -\\frac{209500}{11124.5} = -18.8323$.",
+            "Split into integer and positive mantissa: $\\log x = -19 + 0.1677$, then take antilog to get $x = 1.471 \\times 10^{-19}$."
+          ],
+          "final_answer_latex": "x = 1.471 \\times 10^{-19}"
+        }
+      },
+      {
+        "id": "F12",
+        "title": "First-order half-life powers and completion-time ratios",
+        "priority": "HIGH",
+        "visual_ref": null,
+        "linked_graph_id": null,
+        "exam_formula_latex": "\\frac{[R]}{[R]_0} = \\left(\\frac{1}{2}\\right)^n, \\; n = \\frac{t}{t_{1/2}}",
+        "formal_board_form": [
+          {
+            "label": "Completion-time ratio (k cancels)",
+            "formula_latex": "\\frac{t_a}{t_b} = \\frac{\\log\\big(100 / (100 - a)\\big)}{\\log\\big(100 / (100 - b)\\big)}",
+            "when_required": "When proving ratios such as $t_{99\\%} = 2 t_{90\\%}$ or $t_{99.9\\%} = 10 t_{1/2}$ without needing $k$."
+          }
+        ],
+        "symbols_table": [
+          {
+            "sym": "\\frac{[R]}{[R]_0}",
+            "means": "Fraction of reactant remaining after time t",
+            "unit": "Dimensionless"
+          },
+          {
+            "sym": "n",
+            "means": "Number of half-lives elapsed",
+            "unit": "Dimensionless"
+          },
+          {
+            "sym": "t_a, t_b",
+            "means": "Times taken for a% and b% completion",
+            "unit": "s or min"
+          }
+        ],
+        "when_to_use": "Use when a first-order reactant drops to a clean power of $\\frac{1}{2}$ (such as $\\frac{1}{4}, \\frac{1}{8}, \\frac{1}{16}$) or when comparing two percentage-completion times.",
+        "stoichiometry_sign_rule": "Valid strictly for first-order reactions where $t_{1/2}$ is constant; remember $[R]/[R]_0$ never reaches zero, so $t_{100\\%} = \\infty$.",
+        "board_example": {
+          "source_tag": "NCERT Exercise 3.16 (2M)",
+          "question_latex": "The rate constant for a first-order reaction is $60\\,\\text{s}^{-1}$. How much time will it take to reduce the initial concentration of the reactant to $\\frac{1}{16}$ of its value?",
+          "steps": [
+            "Write $\\frac{[R]}{[R]_0} = \\frac{1}{16} = \\left(\\frac{1}{2}\\right)^4$, which means $n = 4$ half-lives are needed.",
+            "Calculate one half-life: $t_{1/2} = \\frac{0.693}{60\\,\\text{s}^{-1}} = 1.155 \\times 10^{-2}\\,\\text{s}$.",
+            "Multiply by $4$: $t = 4 \\times 1.155 \\times 10^{-2} = 4.62 \\times 10^{-2}\\,\\text{s}$."
+          ],
+          "final_answer_latex": "t = 4.62 \\times 10^{-2}\\,\\text{s}"
+        }
+      }
+    ],
+    "derivations": [],
+    "graphs": [],
+    "graph_conversions": [
+      {
+        "id": "GC01",
+        "conversion_title": "First-order plot: ln[R] vs t to log([R]₀/[R]) vs t",
+        "simple_explanation": "Dividing $\\ln[R] = -kt + \\ln[R]_0$ by $2.303$ gives $\\log[R] = -\\frac{k}{2.303}t + \\log[R]_0$ (downward line, slope $-\\frac{k}{2.303}$). Moving $\\log[R]$ across flips the sign and removes the intercept, giving $\\log\\frac{[R]_0}{[R]} = \\frac{k}{2.303}t$, an upward straight line through the origin.",
+        "input_formula_latex": "\\ln[R] = -kt + \\ln[R]_0",
+        "converted_formula_latex": "\\log\\frac{[R]_0}{[R]} = \\frac{k}{2.303}t",
+        "before_graph_spec": {
+          "id": "CHEM12-CH03-GC01-BEFORE",
+          "title": "First-order ln[R] vs time",
+          "plot_type": "linear",
+          "x_axis": {
+            "symbol": "t",
+            "label_text": "Time",
+            "unit": "s",
+            "min": 0,
+            "max": 8,
+            "ticks": [
+              0,
+              2,
+              4,
+              6,
+              8
+            ]
+          },
+          "y_axis": {
+            "symbol": "ln[R]",
+            "label_text": "ln[R]",
+            "unit": "Dimensionless",
+            "min": 0,
+            "max": 2.4,
+            "ticks": [
+              0,
+              0.8,
+              1.6,
+              2.4
+            ]
+          },
+          "curves": [
+            {
+              "label": "First order (k = 0.2303 s⁻¹)",
+              "math_js_expr": "2.0 - 0.2303 * x",
+              "equation_latex": "\\ln[R] = -kt + \\ln[R]_0",
+              "domain": [
+                0,
+                8
+              ],
+              "style": "solid"
+            }
+          ],
+          "simple_shape": "Downward straight line starting at y-intercept $\\ln[R]_0$.",
+          "slope_in_simple_words": "Negative slope equal to $-k$.",
+          "key_points": [
+            "Plotting $\\log[R]$ vs $t$ keeps the same downward shape with slope $-\\frac{k}{2.303}$ and intercept $\\log[R]_0$.",
+            "A straight line confirms first-order kinetics."
+          ],
+          "critical_markers": [
+            {
+              "x": 0,
+              "y": 2.0,
+              "label": "Intercept = ln[R]₀",
+              "marker_type": "intercept"
+            },
+            {
+              "x": 5,
+              "y": 0.8485,
+              "label": "Slope = -k",
+              "marker_type": "slope"
+            }
+          ]
+        },
+        "after_graph_spec": {
+          "id": "CHEM12-CH03-GC01-AFTER",
+          "title": "First-order log([R]₀/[R]) vs time",
+          "plot_type": "linear",
+          "x_axis": {
+            "symbol": "t",
+            "label_text": "Time",
+            "unit": "s",
+            "min": 0,
+            "max": 8,
+            "ticks": [
+              0,
+              2,
+              4,
+              6,
+              8
+            ]
+          },
+          "y_axis": {
+            "symbol": "log([R]₀/[R])",
+            "label_text": "log([R]₀/[R])",
+            "unit": "Dimensionless",
+            "min": 0,
+            "max": 1.0,
+            "ticks": [
+              0,
+              0.25,
+              0.5,
+              0.75,
+              1.0
+            ]
+          },
+          "curves": [
+            {
+              "label": "First order (slope = +k/2.303)",
+              "math_js_expr": "0.1 * x",
+              "equation_latex": "\\log\\frac{[R]_0}{[R]} = \\frac{k}{2.303}t",
+              "domain": [
+                0,
+                8
+              ],
+              "style": "solid"
+            }
+          ],
+          "simple_shape": "Upward straight line passing cleanly through the origin $(0, 0)$.",
+          "slope_in_simple_words": "Positive slope equal to $+\\frac{k}{2.303}$.",
+          "key_points": [
+            "Multiply the slope by $2.303$ to recover the rate constant $k$.",
+            "Passing through the origin happens because $\\log([R]_0/[R]_0) = \\log 1 = 0$ at $t = 0$."
+          ],
+          "critical_markers": [
+            {
+              "x": 0,
+              "y": 0,
+              "label": "Origin (0, 0)",
+              "marker_type": "intercept"
+            },
+            {
+              "x": 5,
+              "y": 0.5,
+              "label": "Slope = +k / 2.303",
+              "marker_type": "slope"
+            }
+          ]
+        },
+        "board_question_example": {
+          "question_latex": "A plot of $\\log\\frac{[R]_0}{[R]}$ versus time $t$ for a reaction gives a straight line through the origin with slope $2.0 \\times 10^{-3}\\,\\text{s}^{-1}$. Identify the order and calculate $k$ and $t_{1/2}$.",
+          "steps": [
+            "A straight line through the origin for $\\log\\frac{[R]_0}{[R]}$ vs $t$ confirms a first-order reaction.",
+            "Equate slope to $\\frac{k}{2.303}$: $k = 2.303 \\times 2.0 \\times 10^{-3} = 4.606 \\times 10^{-3}\\,\\text{s}^{-1}$.",
+            "Compute half-life: $t_{1/2} = \\frac{0.693}{4.606 \\times 10^{-3}} = 150.5\\,\\text{s}$."
+          ],
+          "final_answer_latex": "\\text{Order} = 1,\\; k = 4.606 \\times 10^{-3}\\,\\text{s}^{-1},\\; t_{1/2} = 150.5\\,\\text{s}"
+        },
+        "visual_refs": [
+          "CHEM12-CH03-GRF02"
+        ]
+      },
+      {
+        "id": "GC02",
+        "conversion_title": "Arrhenius plot: ln k vs 1/T to log k vs 1/T",
+        "simple_explanation": "Dividing $\\ln k = -\\frac{E_a}{R}\\left(\\frac{1}{T}\\right) + \\ln A$ by $2.303$ scales both the slope and y-intercept down by $2.303$, giving $\\log k = -\\frac{E_a}{2.303 R}\\left(\\frac{1}{T}\\right) + \\log A$. Multiply $|\\text{slope}|$ by $8.314$ for $\\ln k$ plots, or by $19.15$ for $\\log k$ plots, to get $E_a$ in $\\text{J}\\,\\text{mol}^{-1}$.",
+        "input_formula_latex": "\\ln k = -\\frac{E_a}{R}\\left(\\frac{1}{T}\\right) + \\ln A",
+        "converted_formula_latex": "\\log k = -\\frac{E_a}{2.303 R}\\left(\\frac{1}{T}\\right) + \\log A",
+        "before_graph_spec": {
+          "id": "CHEM12-CH03-GC02-BEFORE",
+          "title": "Arrhenius plot ln k vs 1/T",
+          "plot_type": "linear",
+          "x_axis": {
+            "symbol": "1/T",
+            "label_text": "1/T",
+            "unit": "×10⁻³ K⁻¹",
+            "min": 0,
+            "max": 6,
+            "ticks": [
+              0,
+              2,
+              4,
+              6
+            ]
+          },
+          "y_axis": {
+            "symbol": "ln k",
+            "label_text": "ln k",
+            "unit": "Dimensionless",
+            "min": 0,
+            "max": 12,
+            "ticks": [
+              0,
+              4,
+              8,
+              12
+            ]
+          },
+          "curves": [
+            {
+              "label": "ln k vs 1/T",
+              "math_js_expr": "11.515 - 1.1515 * x",
+              "equation_latex": "\\ln k = -\\frac{E_a}{R}\\left(\\frac{1}{T}\\right) + \\ln A",
+              "domain": [
+                0,
+                6
+              ],
+              "style": "solid"
+            }
+          ],
+          "simple_shape": "Downward straight line with y-intercept $\\ln A$.",
+          "slope_in_simple_words": "Negative slope equal to $-\\frac{E_a}{R}$.",
+          "key_points": [
+            "Moving right increases $1/T$, which corresponds to lower temperature $T$ and smaller $k$.",
+            "Recover $E_a$ directly as $|\\text{slope}| \\times R$."
+          ],
+          "critical_markers": [
+            {
+              "x": 0,
+              "y": 11.515,
+              "label": "Intercept = ln A",
+              "marker_type": "intercept"
+            },
+            {
+              "x": 4,
+              "y": 6.909,
+              "label": "Slope = -Ea / R",
+              "marker_type": "slope"
+            }
+          ]
+        },
+        "after_graph_spec": {
+          "id": "CHEM12-CH03-GC02-AFTER",
+          "title": "Arrhenius plot log k vs 1/T",
+          "plot_type": "linear",
+          "x_axis": {
+            "symbol": "1/T",
+            "label_text": "1/T",
+            "unit": "×10⁻³ K⁻¹",
+            "min": 0,
+            "max": 6,
+            "ticks": [
+              0,
+              2,
+              4,
+              6
+            ]
+          },
+          "y_axis": {
+            "symbol": "log k",
+            "label_text": "log k",
+            "unit": "Dimensionless",
+            "min": 0,
+            "max": 6,
+            "ticks": [
+              0,
+              2,
+              4,
+              6
+            ]
+          },
+          "curves": [
+            {
+              "label": "log k vs 1/T",
+              "math_js_expr": "5.0 - 0.5 * x",
+              "equation_latex": "\\log k = -\\frac{E_a}{2.303 R}\\left(\\frac{1}{T}\\right) + \\log A",
+              "domain": [
+                0,
+                6
+              ],
+              "style": "solid"
+            }
+          ],
+          "simple_shape": "Flatter downward straight line with y-intercept $\\log A$.",
+          "slope_in_simple_words": "Negative slope equal to $-\\frac{E_a}{2.303 R}$.",
+          "key_points": [
+            "Both intercept and slope shrink by the exact factor $2.303$ compared to $\\ln k$ vs $1/T$.",
+            "Recover $E_a$ as $|\\text{slope}| \\times 2.303 R$."
+          ],
+          "critical_markers": [
+            {
+              "x": 0,
+              "y": 5.0,
+              "label": "Intercept = log A",
+              "marker_type": "intercept"
+            },
+            {
+              "x": 4,
+              "y": 3.0,
+              "label": "Slope = -Ea / (2.303 R)",
+              "marker_type": "slope"
+            }
+          ]
+        },
+        "board_question_example": {
+          "question_latex": "A plot of $\\log k$ versus $1/T$ for a reaction gives a straight line with slope $-4250\\,\\text{K}$. Calculate the activation energy $E_a$ in $\\text{kJ}\\,\\text{mol}^{-1}$ ($R = 8.314\\,\\text{J}\\,\\text{K}^{-1}\\text{mol}^{-1}$).",
+          "steps": [
+            "Compare with $\\log k = \\log A - \\frac{E_a}{2.303 R}\\left(\\frac{1}{T}\\right)$, so $-\\frac{E_a}{2.303 R} = -4250\\,\\text{K}$.",
+            "Solve $E_a = 4250 \\times 2.303 \\times 8.314 = 81375\\,\\text{J}\\,\\text{mol}^{-1}$.",
+            "Divide by $1000$ to get $E_a = 81.38\\,\\text{kJ}\\,\\text{mol}^{-1}$."
+          ],
+          "final_answer_latex": "E_a = 81.38\\,\\text{kJ}\\,\\text{mol}^{-1}"
+        },
+        "visual_refs": [
+          "CHEM12-CH03-GRF04"
+        ]
+      }
+    ],
+    "worked_examples": [
+      {
+        "id": "WE07",
+        "archetype_id": "A11",
+        "title": "Explicit Arrhenius equation comparison and target half-life temperature",
+        "source_tag": "NCERT Exercise 3.27 (3M)",
+        "cbse_marks": 3,
+        "formula_ids": [
+          "F06",
+          "F09"
+        ],
+        "requires_diagram": false,
+        "visual_mode": "none",
+        "visual_refs": [],
+        "problem_statement_latex": "For the first-order decomposition of $\\text{H}_2\\text{O}_2$, the rate constant obeys $\\log k = 14.34 - \\frac{1.25 \\times 10^4\\,\\text{K}}{T}$ (with $k$ in $\\text{s}^{-1}$). Calculate (a) $E_a$ in $\\text{kJ}\\,\\text{mol}^{-1}$, and (b) the temperature $T$ at which $t_{1/2} = 256\\,\\text{min}$. (Given: $R = 8.314\\,\\text{J}\\,\\text{K}^{-1}\\text{mol}^{-1}$, $\\log 4.512 = 0.6544$)",
+        "given_extracted": "\\log k = 14.34 - \\frac{1.25 \\times 10^4\\,\\text{K}}{T},\\; t_{1/2} = 256\\,\\text{min},\\; R = 8.314\\,\\text{J}\\,\\text{K}^{-1}\\text{mol}^{-1}",
+        "steps": [
+          {
+            "step_no": 1,
+            "board_exam_step_latex": "\\frac{E_a}{2.303 R} = 1.25 \\times 10^4\\,\\text{K}",
+            "step_visual_ref": null,
+            "cbse_marks": 0.5
+          },
+          {
+            "step_no": 2,
+            "board_exam_step_latex": "E_a = 239339\\,\\text{J}\\,\\text{mol}^{-1} = 239.34\\,\\text{kJ}\\,\\text{mol}^{-1}",
+            "step_visual_ref": null,
+            "cbse_marks": 0.5
+          },
+          {
+            "step_no": 3,
+            "board_exam_step_latex": "k = \\frac{0.693}{256 \\times 60\\,\\text{s}} = 4.512 \\times 10^{-5}\\,\\text{s}^{-1}",
+            "step_visual_ref": null,
+            "cbse_marks": 0.5
+          },
+          {
+            "step_no": 4,
+            "board_exam_step_latex": "\\log k = 0.6544 - 5 = -4.3456",
+            "step_visual_ref": null,
+            "cbse_marks": 0.5
+          },
+          {
+            "step_no": 5,
+            "board_exam_step_latex": "\\frac{1.25 \\times 10^4}{T} = 14.34 + 4.3456 = 18.6856",
+            "step_visual_ref": null,
+            "cbse_marks": 0.5
+          },
+          {
+            "step_no": 6,
+            "board_exam_step_latex": "T = \\frac{1.25 \\times 10^4}{18.6856} = 669\\,\\text{K}",
+            "step_visual_ref": null,
+            "cbse_marks": 0.5
+          }
+        ],
+        "final_answer_latex": "E_a = 239.34\\,\\text{kJ}\\,\\text{mol}^{-1},\\; T = 669\\,\\text{K}",
+        "common_slip": "Forgetting to convert $t_{1/2} = 256\\,\\text{min}$ into seconds before computing $k$, or dropping $2.303$ when matching the $\\log k$ equation."
+      },
+      {
+        "id": "WE08",
+        "archetype_id": "A12",
+        "title": "Equal-time dual-completion Arrhenius hybrid and k at a third temperature",
+        "source_tag": "NCERT Exercise 3.29 (3M)",
+        "cbse_marks": 3,
+        "formula_ids": [
+          "F05",
+          "F09",
+          "F10"
+        ],
+        "requires_diagram": false,
+        "visual_mode": "none",
+        "visual_refs": [],
+        "problem_statement_latex": "The time required for $10\\%$ completion of a first-order reaction at $298\\,\\text{K}$ equals the time required for $25\\%$ completion at $308\\,\\text{K}$. If $A = 4 \\times 10^{10}\\,\\text{s}^{-1}$, calculate (a) $E_a$ in $\\text{kJ}\\,\\text{mol}^{-1}$, and (b) $k$ at $318\\,\\text{K}$. (Given: $\\log(4/3) = 0.12494$, $\\log(10/9) = 0.04576$, $\\log 2.730 = 0.4362$, $\\log 4 = 0.6021$, $\\text{antilog}(-1.988) = 1.03 \\times 10^{-2}$)",
+        "given_extracted": "t_{10\\%}(298\\,\\text{K}) = t_{25\\%}(308\\,\\text{K}),\\; A = 4 \\times 10^{10}\\,\\text{s}^{-1},\\; T_3 = 318\\,\\text{K}",
+        "steps": [
+          {
+            "step_no": 1,
+            "board_exam_step_latex": "\\frac{2.303}{k_{298}}\\log\\frac{100}{90} = \\frac{2.303}{k_{308}}\\log\\frac{100}{75}",
+            "step_visual_ref": null,
+            "cbse_marks": 0.5
+          },
+          {
+            "step_no": 2,
+            "board_exam_step_latex": "\\frac{k_{308}}{k_{298}} = \\frac{0.12494}{0.04576} = 2.730",
+            "step_visual_ref": null,
+            "cbse_marks": 0.5
+          },
+          {
+            "step_no": 3,
+            "board_exam_step_latex": "0.4362 = \\frac{E_a}{19.147}\\left(\\frac{10}{298 \\times 308}\\right)",
+            "step_visual_ref": null,
+            "cbse_marks": 0.5
+          },
+          {
+            "step_no": 4,
+            "board_exam_step_latex": "E_a = 76657\\,\\text{J}\\,\\text{mol}^{-1} = 76.66\\,\\text{kJ}\\,\\text{mol}^{-1}",
+            "step_visual_ref": null,
+            "cbse_marks": 0.5
+          },
+          {
+            "step_no": 5,
+            "board_exam_step_latex": "\\log k = 10.6021 - \\frac{76657}{19.147 \\times 318} = -1.988",
+            "step_visual_ref": null,
+            "cbse_marks": 0.5
+          },
+          {
+            "step_no": 6,
+            "board_exam_step_latex": "k = 10^{-1.988} = 1.03 \\times 10^{-2}\\,\\text{s}^{-1}",
+            "step_visual_ref": null,
+            "cbse_marks": 0.5
+          }
+        ],
+        "final_answer_latex": "E_a = 76.66\\,\\text{kJ}\\,\\text{mol}^{-1},\\; k = 1.03 \\times 10^{-2}\\,\\text{s}^{-1}",
+        "common_slip": "Plugging $10$ and $25$ as remaining amounts instead of $100 - 10 = 90$ and $100 - 25 = 75$, or substituting $E_a$ in $\\text{kJ}\\,\\text{mol}^{-1}$ into $\\log k = \\log A - \\frac{E_a}{2.303 R T}$."
+      }
+    ],
+    "diagram_refs": []
+  },
+  "quick_revision": {
+    "top_5_formulas": [
+      "F01: Stoichiometric rate law $\\text{Rate} = -\\frac{1}{a}\\frac{d[A]}{dt} = +\\frac{1}{c}\\frac{d[C]}{dt}$ and general unit of $k = (\\text{mol}\\,\\text{L}^{-1})^{1-n}\\text{s}^{-1}$.",
+      "F03: Zero-order integrated law $[R] = -kt + [R]_0$, $t_{1/2} = \\frac{[R]_0}{2k}$, $t_{100\\%} = \\frac{[R]_0}{k}$, unit of $k = \\text{mol}\\,\\text{L}^{-1}\\text{s}^{-1}$.",
+      "F05: First-order integrated law $k = \\frac{2.303}{t}\\log\\frac{[R]_0}{[R]}$ and constant half-life $t_{1/2} = \\frac{0.693}{k}$ (independent of $[R]_0$, unit $\\text{s}^{-1}$).",
+      "F08: Gas-phase first-order pressure law $k = \\frac{2.303}{t}\\log\\frac{p_i}{p_A}$, using $p_A = 2p_i - p_t$ for $A \\rightarrow B + C$ and $p_A = 3p_i - 2p_t$ for $2A \\rightarrow 2B + C$.",
+      "F10: Two-temperature Arrhenius form $\\log\\frac{k_2}{k_1} = \\frac{E_a}{2.303 R}\\left[\\frac{T_2 - T_1}{T_1 T_2}\\right]$ with $\\frac{k_2}{k_1} = \\frac{(t_{1/2})_1}{(t_{1/2})_2}$ and $2.303 R = 19.15\\,\\text{J}\\,\\text{K}^{-1}\\text{mol}^{-1}$."
+    ],
+    "top_3_laws_or_derivations": [
+      "D01: First-order derivation from $-\\frac{d[R]}{dt} = k[R]$ to $k = \\frac{2.303}{t}\\log\\frac{[R]_0}{[R]}$, $t_{1/2} = \\frac{0.693}{k}$, and completion ratios $t_{99\\%} = 2 t_{90\\%}$ and $t_{99.9\\%} = 10 t_{1/2}$.",
+      "R02: Order is experimental ($0$, integer, or fraction; applies to elementary and complex reactions via the slowest RDS), whereas molecularity is a positive integer ($1, 2, 3$) for elementary steps only.",
+      "R05: A catalyst provides an alternate pathway with lower $E_a$ to reach equilibrium faster while leaving $\\Delta H$, $\\Delta G$, and $K_{\\text{eq}}$ unchanged; effective collisions require threshold energy and proper orientation ($\\text{Rate} = P Z_{AB} e^{-E_a / RT}$)."
+    ],
+    "top_5_examiner_traps": [
+      "Using $p_A = 2p_i - p_t$ blindly for $2\\text{N}_2\\text{O}_5(g) \\rightarrow 2\\text{N}_2\\text{O}_4(g) + \\text{O}_2(g)$ instead of deriving $p_{\\text{N}_2\\text{O}_5} = 3p_i - 2p_t$ from the partial-pressure table (-1M).",
+      "Treating reduced to $75\\%$ ($[R] = 75$) the same as $75\\%$ decomposed ($[R] = 25$) inside $\\log([R]_0/[R])$ (-1M).",
+      "Dropping the $2.303$ factor when converting between $\\ln$ slopes ($-k$, $-E_a/R$) and $\\log_{10}$ slopes ($-k/2.303$, $-E_a/2.303 R$) (-0.5M).",
+      "Plugging Celsius temperatures directly into Arrhenius, mixing $\\text{kJ}$ with $R = 8.314$, or forgetting to invert the half-life ratio $k_2/k_1 = (t_{1/2})_1/(t_{1/2})_2$ (-1M).",
+      "Dividing by the stoichiometric coefficient when asked for the rate of formation or disappearance of a single species, or omitting units on $k$ (-0.5M)."
+    ]
+  },
+  "qa_audit": {
+    "is_final": true
+  }
+}
+
+
+
+]

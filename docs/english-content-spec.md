@@ -273,6 +273,8 @@ When generating or editing files, follow this strict file layout:
 src/content/
   english/<chapter-id>/lesson.json      one folder per chapter; ids are in src/data/chapters.js
   english/<chapter-id>/practice.json    practice questions, if any
+  english/<chapter-id>/<chapter-id>-audio.m4a   the chapter told aloud, if any (or .mp3)
+  english/<chapter-id>/<chapter-id>-audio.json  its loudness, written by `npm run voice` (needs ffmpeg)
   writing/<format>/lesson.json          notice, invitations, reply, letter_to_editor, job_application, article, report
   writing/<format>/practice.json        practice questions, if any
   reading/passage-1/lesson.json ...     one folder per unseen passage; passage-1 is the model

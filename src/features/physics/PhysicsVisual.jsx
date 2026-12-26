@@ -7,7 +7,7 @@ export function isDiagramId(id) {
   if (typeof id !== 'string') return false;
   const upper = id.toUpperCase();
   if (/[-_]GRF\d*/.test(upper)) return false;
-  return /[-_](FIG|EX|WE|M)\d+/.test(upper);
+  return /[-_](Q?FIG|EX|WE|M)\d+/.test(upper);
 }
 
 /** True when the drawing for this id exists. */

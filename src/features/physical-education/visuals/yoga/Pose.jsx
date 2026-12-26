@@ -91,8 +91,21 @@ export function PosePlayer({ id, bare = false }) {
   );
 }
 
+/** What a pose is written for, what it does and who should not do it: the three things asked about any pose. */
+export const PoseFacts = ({ id, className }) => {
+  const { ills, good, avoid } = POSES[id];
+  const list = (items) => <ul className="gd-points">{items.map((x) => <li key={x}>{x}</li>)}</ul>;
+  return (
+    <dl className={className}>
+      <div><dt>Write it for</dt><dd><Ills codes={ills} /></dd></div>
+      <div><dt>Benefits</dt><dd>{list(good)}</dd></div>
+      <div><dt>Contraindications</dt><dd>{list(avoid)}</dd></div>
+    </dl>
+  );
+};
+
 /** A row of pose pictures to choose from, and the chosen one moving under it. */
-export function PoseGroup({ ids, avoid = {} }) {
+export function PoseGroup({ ids }) {
   const [at, setAt] = useState(ids[0]);
   const pose = POSES[at];
   return (
@@ -102,10 +115,7 @@ export function PoseGroup({ ids, avoid = {} }) {
       </div>
       <p className="yg-name"><b>{pose.name}</b> {pose.en}</p>
       <PosePlayer key={at} id={at} bare />
-      <dl className="yg-facts">
-        <div><dt>Write it for</dt><dd><Ills codes={pose.ills} /></dd></div>
-        {avoid[at] && <div><dt>Not safe with</dt><dd>{avoid[at].join(', ')}</dd></div>}
-      </dl>
+      <PoseFacts id={at} className="yg-facts" />
     </div>
   );
 }
@@ -132,11 +142,13 @@ export const SKETCH = {
   bhujangasana: ['Floor line first. Then a flat line for the legs.', 'Curve the body up from the navel, not from the hips.', 'Add the head, looking up.', 'Drop the arms straight to the floor beside the chest.', 'Two labels and the name underneath. That is the mark.'],
   tadasana: ['Floor line first. Then two straight legs, standing on the toes.', 'One straight line for the spine.', 'Add the head.', 'Take both arms up until the palms meet.', 'Two labels and the name underneath. That is the mark.'],
   ushtrasana: ['Floor line first. Then the shins flat and the thighs straight up.', 'Curve the body backward from the hips.', 'Add the head, dropped back.', 'Bring the arms down to the heels.', 'Two labels and the name underneath. That is the mark.'],
+  gomukhasana: ['Floor line first. Then two bent legs, one knee stacked over the other.', 'One straight line for the spine. You are looking from behind.', 'Add the head.', 'One elbow points up, the other points down. The hands meet behind the back.', 'Two labels and the name underneath. That is the mark.'],
 };
 const LABELS = {
   bhujangasana: [['hip', 'navel on the floor', -60, -70], ['haN', 'palms beside shoulders', 66, -150]],
   tadasana: [['haN', 'palms upward', 120, 2], ['toN', 'heels lifted', 110, -22]],
   ushtrasana: [['knN', 'thighs vertical', 104, -50], ['haN', 'palms on heels', -96, -40]],
+  gomukhasana: [['haN', 'hands clasped behind the back', 126, 2], ['knN', 'knees stacked', 96, -34]],
 };
 
 export function SketchPlayer({ id }) {
@@ -149,7 +161,7 @@ export function SketchPlayer({ id }) {
   const path = (...ks) => `M${ks.map((k) => P(k).join(' ')).join('L')}`;
   const [hip, mid, sh, head] = ['hip', 'mid', 'sh', 'head'].map(P);
   const c = [2 * mid[0] - (hip[0] + sh[0]) / 2, 2 * mid[1] - (hip[1] + sh[1]) / 2];
-  const side = id !== 'tadasana'; // from the side the far limbs hide behind the near ones
+  const side = !['tadasana', 'gomukhasana'].includes(id); // from the side the far limbs hide behind the near ones
   const gap = Math.hypot(head[0] - sh[0], head[1] - sh[1]);
   const r = 15 * z;
   const chin = [0, 1].map((a) => head[a] - ((head[a] - sh[a]) / gap) * r);
@@ -174,8 +186,8 @@ export function SketchPlayer({ id }) {
   );
 }
 
-export function Sketch() {
-  const [id, setId] = useState('bhujangasana');
+export function Sketch({ n = 'bhujangasana' }) {
+  const [id, setId] = useState(n);
   return (
     <div className="yg-group">
       <div className="sc-switch pe-switch" role="group" aria-label="Pose to draw">

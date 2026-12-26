@@ -1,0 +1,31 @@
+{
+  "id": "PHY12-CH03-M05",
+  "title": "Charging a battery",
+  "alt": "A 120 volt supply charges an 8 volt battery of internal resistance 0.5 ohm through a 15.5 ohm series resistor. Both positive plates are at the top, so the current enters the battery at its positive plate.",
+  "size": [534, 370],
+  "world": {"x": [0, 10], "y": [0.2, 6.8]},
+  "elements": [
+    {"type": "rect", "region": [5.9, 1.5, 9, 5.1], "style": "guide"},
+    {"type": "polyline", "points": [[1.8, 4.4], [1.8, 5.8], [3, 5.8]], "style": "wire"},
+    {"type": "resistor", "from": [3, 5.8], "to": [7, 5.8], "label": "15.5 Ω", "label_dir": 90},
+    {"type": "polyline", "points": [[7, 5.8], [8, 5.8], [8, 5.1]], "style": "wire"},
+    {
+      "type": "cell",
+      "from": [1.8, 4.4],
+      "to": [1.8, 2.2],
+      "label": "120 V",
+      "plus": "from",
+      "label_dir": 180
+    },
+    {"type": "polyline", "points": [[1.8, 2.2], [1.8, 0.8], [8, 0.8], [8, 1.5]], "style": "wire"},
+    {"type": "cell", "from": [8, 5.1], "to": [8, 3.3], "label": "8 V", "plus": "from", "label_dir": 180},
+    {"type": "resistor", "from": [8, 3.3], "to": [8, 1.5], "label": "0.5 Ω", "label_dir": 180},
+    {"type": "point", "at": [8, 5.1]},
+    {"type": "point", "at": [8, 1.5]},
+    {"type": "dimension", "from": [8, 1.5], "to": [8, 5.1], "offset": -1.45, "label": "V"},
+    {"type": "text", "at": [2.2, 2.4], "text": "Supply", "anchor": "start", "role": "muted"},
+    {"type": "text", "at": [5.7, 4.6], "text": "Battery", "anchor": "end", "role": "muted"},
+    {"type": "current", "from": [7, 5.8], "to": [8, 5.8], "label": "I", "label_dir": 90, "at": 0.4},
+    {"type": "current", "from": [5.5, 0.8], "to": [4, 0.8], "label": "I", "label_dir": 90}
+  ]
+}

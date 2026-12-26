@@ -6,7 +6,9 @@ import { Parts, Step, openPart, swipes } from '../guided/Step';
 import { Points, Say, choice } from '../guided/pieces';
 import { T } from '../maths/MathBits';
 import { Scene } from './visuals';
+import { SKETCH } from './visuals/yoga/Pose';
 import { posesIn } from './visuals/yoga/poses';
+import './written.css';
 
 const GROUPS = [['all', 'All'], [1, '1 mark'], [2, '2 marks'], [3, '3 marks'], [4, 'Case'], [5, '5 marks']];
 const TIME = {
@@ -22,7 +24,8 @@ export const inline = (s) => String(s || '')
   .replace(/\s*\[cite:[^\]]*\]/g, '')
   .replace(/\$\$\s*([\s\S]*?)\s*\$\$/g, (_, m) => `$${m.replace(/\s*\n\s*/g, ' ')}$`)
   .replace(/\\\(\s*([\s\S]*?)\s*\\\)/g, (_, m) => `$${m}$`)
-  .replace(/\*\*(.+?)\*\*/g, (_, m) => `\uE000${m}\uE001`);
+  .replace(/\*\*(.+?)\*\*/g, (_, m) => `\uE000${m}\uE001`)
+  .replace(/(?<![*\w])\*(?! )([^*\n]+?)\*(?!\w)/g, '$1');
 
 /** A typed answer → one entry per written line, with how deep it sits and what marks it. */
 function parse(text) {
@@ -46,6 +49,7 @@ export const Written = ({ text }) => (
 /** A question that asks for a drawing, or for how a pose is done, gets it. */
 function drawing(text) {
   const pose = /procedure|benefits/i.test(text) && posesIn(text)[0];
+  if (pose && /stick diagram/i.test(text) && SKETCH[pose]) return { name: 'sketch', n: pose };
   if (pose) return { name: 'pose', n: pose };
   const n = Number(/(\d+) teams/.exec(text)?.[1]);
   if (!n || !/draw/i.test(text)) return null;
@@ -101,7 +105,7 @@ export default function PePractice({ questions, onClose, closeWords, fixes = {} 
         id="practice"
         className="has-fig"
         title="Practice"
-        note={marksText(q.marks)}
+        note={[marksText(q.marks), q.asked_in].filter(Boolean).join(', ')}
         aside={(
           <>
             <div className="mt-chips" role="group" aria-label="Filter by marks">

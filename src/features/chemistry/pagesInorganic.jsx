@@ -178,7 +178,7 @@ export const INORGANIC = {
       parts: [
         { key: 'ask', label: 'Guess first', node: <Ask text={r.twist_question} /> },
         { key: 'working', label: 'The working', node: <Numbered items={r.simple_steps} /> },
-        { key: 'end', label: 'The answer', node: <><Boxed latex={r.final_result_latex} /><Sub title="Does it make sense?">{r.realistic_check}</Sub>{[r.visual_ref, r.linked_graph_id].map((id) => <Peek key={id} id={id} ctx={ctx} />)}</> },
+        { key: 'end', label: 'The answer', node: <><Boxed latex={r.final_result_latex} /><Sub title="Does it make sense?">{r.realistic_check}</Sub>{[...new Set([r.visual_ref, r.linked_graph_id])].filter(Boolean).map((id) => <Peek key={id} id={id} ctx={ctx} />)}</> },
       ],
     })),
   }),

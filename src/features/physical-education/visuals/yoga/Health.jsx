@@ -168,7 +168,7 @@ const LENS = {
 
 const NOTE = {
   O: ['Fat stays at a healthy level.', 'Too much body fat builds up, from inactivity, overeating and a sitting routine.'],
-  D: ['The pancreas sends insulin, and sugar leaves the blood.', 'The pancreas makes too little insulin, so blood sugar stays high.'],
+  D: ['The pancreas sends insulin, and sugar leaves the blood.', 'The body makes too little insulin, or cannot use it properly, so blood sugar stays high.'],
   A: ['Air moves freely through a wide airway.', 'The airways are inflamed and narrow. Breathing is hard and it wheezes.'],
   H: ['Blood pushes gently on the artery wall.', 'Blood pushes too hard on the artery wall, all the time. It is called the silent killer.'],
   B: ['Discs cushion the bones and joints move easily.', 'The spine aches and the joints are inflamed or stiff, so daily movement is limited.'],

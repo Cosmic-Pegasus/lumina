@@ -1,0 +1,26 @@
+{
+  "id": "PHY12-CH03-QFIG03",
+  "title": "Folded five-resistor network",
+  "alt": "Points A, B, C and D in a row: 10 ohm from A to B, 5 ohm from B to C, 40 ohm from C to D. One 20 ohm resistor joins A and C, another joins B and D. A 6 volt battery is across A and D.",
+  "size": [549, 370],
+  "world": {"x": [0, 10], "y": [0.9, 7.3]},
+  "elements": [
+    {"type": "resistor", "from": [1, 5], "to": [3.7, 5], "label": "10 Ω", "label_dir": 90},
+    {"type": "resistor", "from": [3.7, 5], "to": [6.3, 5], "label": "5 Ω", "label_dir": -90},
+    {"type": "resistor", "from": [6.3, 5], "to": [9, 5], "label": "40 Ω", "label_dir": 90},
+    {"type": "polyline", "points": [[1, 5], [1, 6.4], [2.2, 6.4]], "style": "wire"},
+    {"type": "resistor", "from": [2.2, 6.4], "to": [5.1, 6.4], "label": "20 Ω", "label_dir": 90},
+    {"type": "polyline", "points": [[5.1, 6.4], [6.3, 6.4], [6.3, 5]], "style": "wire"},
+    {"type": "polyline", "points": [[3.7, 5], [3.7, 3.5], [4.9, 3.5]], "style": "wire"},
+    {"type": "resistor", "from": [4.9, 3.5], "to": [7.8, 3.5], "label": "20 Ω", "label_dir": -90},
+    {"type": "polyline", "points": [[7.8, 3.5], [9, 3.5]], "style": "wire"},
+    {"type": "polyline", "points": [[1, 5], [1, 1.7], [3, 1.7]], "style": "wire"},
+    {"type": "cell", "from": [3, 1.7], "to": [7, 1.7], "label": "6 V", "plus": "from", "label_dir": 90},
+    {"type": "polyline", "points": [[7, 1.7], [9, 1.7], [9, 5]], "style": "wire"},
+    {"type": "point", "at": [1, 5], "label": "A", "label_dir": 180},
+    {"type": "point", "at": [3.7, 5], "label": "B", "label_dir": 90},
+    {"type": "point", "at": [6.3, 5], "label": "C", "label_dir": -45},
+    {"type": "point", "at": [9, 5], "label": "D", "label_dir": 0},
+    {"type": "point", "at": [9, 3.5]}
+  ]
+}

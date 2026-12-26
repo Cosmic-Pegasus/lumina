@@ -1,0 +1,90 @@
+{
+  "id": "PHY12-CH03-M01",
+  "title": "Longer wire or stretched wire",
+  "alt": "A round wire of length l, cross-section A and resistance R.",
+  "size": [482, 370],
+  "grow": true,
+  "world": {"x": [0, 10], "y": [-1.8, 5.6]},
+  "elements": [
+    {
+      "type": "cylinder",
+      "from": [0.6, 4.7],
+      "to": [3.8000000000000003, 4.7],
+      "r": 0.42,
+      "style": "ink",
+      "cap_fill": "field"
+    },
+    {
+      "type": "dimension",
+      "from": [0.6, 4.28],
+      "to": [3.8000000000000003, 4.28],
+      "offset": -0.4,
+      "label": "l"
+    },
+    {"type": "text", "at": [4.550000000000001, 4.7], "text": "A", "font": "math"},
+    {"type": "text", "at": [9.4, 4.7], "text": "R", "font": "math", "role": "force", "size": 18},
+    {
+      "step": 1,
+      "type": "text",
+      "at": [0.6, 2.95],
+      "text": "Second piece joined on",
+      "anchor": "start",
+      "role": "muted"
+    },
+    {
+      "step": 1,
+      "type": "cylinder",
+      "from": [0.6, 2.1],
+      "to": [7, 2.1],
+      "r": 0.42,
+      "style": "ink",
+      "cap_fill": "field"
+    },
+    {
+      "step": 1,
+      "type": "dimension",
+      "from": [0.6, 1.6800000000000002],
+      "to": [7, 1.6800000000000002],
+      "offset": -0.4,
+      "label": "2l"
+    },
+    {"step": 1, "type": "text", "at": [7.75, 2.1], "text": "A", "font": "math"},
+    {"step": 1, "type": "text", "at": [9.4, 2.1], "text": "2R", "font": "math", "role": "force", "size": 18},
+    {
+      "step": 2,
+      "type": "text",
+      "at": [0.6, 0.35],
+      "text": "Same wire, stretched",
+      "anchor": "start",
+      "role": "muted"
+    },
+    {
+      "step": 2,
+      "type": "cylinder",
+      "from": [0.6, -0.5],
+      "to": [7, -0.5],
+      "r": 0.297,
+      "style": "ink",
+      "cap_fill": "field"
+    },
+    {
+      "step": 2,
+      "type": "dimension",
+      "from": [0.6, -0.7969999999999999],
+      "to": [7, -0.7969999999999999],
+      "offset": -0.4,
+      "label": "2l"
+    },
+    {"step": 2, "type": "text", "at": [7.75, -0.5], "text": "A/2", "font": "math"},
+    {"step": 2, "type": "text", "at": [9.4, -0.5], "text": "4R", "font": "math", "role": "force", "size": 18}
+  ],
+  "steps": [
+    {"caption": "Start with a wire of length l, area A and resistance R."},
+    {
+      "caption": "Join a second piece on: length doubles and area stays the same, so resistance is 2R."
+    },
+    {
+      "caption": "Stretch the first wire to double length: its volume is fixed, so the area halves. Both changes raise the resistance, which becomes 4R."
+    }
+  ]
+}

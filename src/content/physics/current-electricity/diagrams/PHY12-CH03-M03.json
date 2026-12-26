@@ -1,0 +1,27 @@
+{
+  "id": "PHY12-CH03-M03",
+  "title": "Sending power a long way",
+  "alt": "A power station is joined by two long lines of total resistance Rc to a distant load R.",
+  "size": [620, 370],
+  "world": {"x": [0, 10], "y": [0, 5.6]},
+  "elements": [
+    {"type": "rect", "region": [0.4, 1.2, 2.5, 4.6], "style": "ink", "rx": 6},
+    {"type": "text", "at": [1.45, 3.2], "text": "Power"},
+    {"type": "text", "at": [1.45, 2.6], "text": "station"},
+    {"type": "resistor", "from": [2.5, 4.4], "to": [8.8, 4.4], "label": "R_c", "label_dir": 90},
+    {"type": "polyline", "points": [[2.5, 1.4], [8.8, 1.4]], "style": "wire"},
+    {"type": "resistor", "from": [8.8, 4.4], "to": [8.8, 1.4], "label": "R", "label_dir": 0},
+    {"type": "dimension", "from": [3.1, 1.4], "to": [3.1, 4.4], "offset": 0, "label": "V"},
+    {"step": 1, "type": "current", "from": [7, 4.4], "to": [8.8, 4.4], "label": "I", "label_dir": 90},
+    {"step": 1, "type": "current", "from": [7, 1.4], "to": [5, 1.4], "label": "I", "label_dir": 90},
+    {"step": 2, "type": "text", "at": [6, 3.3], "text": "I = P/V", "font": "math"},
+    {"step": 2, "type": "text", "at": [6, 2.5], "text": "P_c = I^2R_c", "font": "math"}
+  ],
+  "steps": [
+    {"caption": "Set-up: Rc is the resistance of the long lines, both wires together."},
+    {"caption": "The same current I goes out along one line and back along the other."},
+    {
+      "caption": "To send power P at voltage V the current is I = P/V, so the loss in the lines is P²Rc/V². Raise V and the loss falls."
+    }
+  ]
+}

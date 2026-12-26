@@ -75,7 +75,7 @@ function tidyOrganic(raw, names = {}) {
 }
 
 const MATHS_KEY = /_latex$|^(?:rate_law|given_extracted)$/;
-const SKIP_KEY = /^(?:id|\w+_ids?|smiles|formula|reactant|product|arrows|template(?:_refs?|_stage_ref)?|visual_refs?|resonance_refs|priority|pyq_freq|tier|chapter_id|schema_version|organic_mode|batch_id)$/;
+const SKIP_KEY = /^(?:id|\w+_ids?|(?:from_)?smiles|formula|reactant|product|arrows|template(?:_refs?|_stage_ref)?|visual_refs?|resonance_refs|priority|pyq_freq|tier|chapter_id|schema_version|organic_mode|batch_id)$/;
 const PROSE_LATEX = /^(?:problem_statement_latex|question_latex)$/;
 
 export function tidyOrganicDeep(value, names, key = '') {
@@ -95,7 +95,7 @@ function moleculesOf(content) {
     [...(b.molecules || []), ...(b.new_molecules || [])].forEach((m) => {
       const id = shortId(m.id);
       const common = /^none$/i.test(m.common_name || '') ? '' : (m.common_name || '').replace(/\(-\)/g, '(−)');
-      out[id] = { id, name: m.iupac_name, common, formula: m.formula, hook: m.memory_hook };
+      out[id] = { id, name: m.iupac_name?.replace(/\bn(?=(?:,n)*-)|(?<=\bn,)n(?=-)/g, 'N'), common, formula: m.formula, hook: m.memory_hook };
     })
   );
   return out;

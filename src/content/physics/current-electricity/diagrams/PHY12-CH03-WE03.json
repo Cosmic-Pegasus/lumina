@@ -1,0 +1,75 @@
+{
+  "id": "PHY12-CH03-WE03",
+  "title": "A folded bridge",
+  "alt": "A folded circuit of five resistors on a 6 volt cell. 10 ohm joins A and B, 5 ohm joins B and D, 40 ohm joins D and C, one 20 ohm joins A and D and another 20 ohm joins B and C. The cell is across A and C.",
+  "size": [760, 288],
+  "grow": true,
+  "world": {"x": [0, 20.4], "y": [0.7, 7.5]},
+  "elements": [
+    {"type": "rect", "region": [0, 0.7, 10, 7.5]},
+    {"type": "resistor", "from": [1, 5], "to": [3.7, 5], "label": "10 Ω", "label_dir": 90},
+    {"type": "resistor", "from": [3.7, 5], "to": [6.3, 5], "label": "5 Ω", "label_dir": -90},
+    {"type": "resistor", "from": [6.3, 5], "to": [9, 5], "label": "40 Ω", "label_dir": 90},
+    {"type": "polyline", "points": [[1, 5], [1, 6.4], [2.2, 6.4]], "style": "wire"},
+    {"type": "resistor", "from": [2.2, 6.4], "to": [5.1, 6.4], "label": "20 Ω", "label_dir": 90},
+    {"type": "polyline", "points": [[5.1, 6.4], [6.3, 6.4], [6.3, 5]], "style": "wire"},
+    {"type": "polyline", "points": [[3.7, 5], [3.7, 3.5], [4.9, 3.5]], "style": "wire"},
+    {"type": "resistor", "from": [4.9, 3.5], "to": [7.8, 3.5], "label": "20 Ω", "label_dir": -90},
+    {"type": "polyline", "points": [[7.8, 3.5], [9, 3.5]], "style": "wire"},
+    {"type": "polyline", "points": [[1, 5], [1, 1.7], [3, 1.7]], "style": "wire"},
+    {"type": "cell", "from": [3, 1.7], "to": [7, 1.7], "label": "6 V", "plus": "from", "label_dir": 90},
+    {"type": "polyline", "points": [[7, 1.7], [9, 1.7], [9, 5]], "style": "wire"},
+    {"type": "point", "at": [1, 5], "label": "A", "label_dir": 180},
+    {"type": "point", "at": [3.7, 5], "label": "B", "label_dir": 90},
+    {"type": "point", "at": [6.3, 5], "label": "D", "label_dir": -45},
+    {"type": "point", "at": [9, 5], "label": "C", "label_dir": 0},
+    {"type": "point", "at": [9, 3.5]},
+    {"step": 1, "type": "rect", "region": [10.4, 0.7, 20.4, 7.5]},
+    {
+      "step": 1,
+      "type": "resistor",
+      "from": [11.6, 3.9],
+      "to": [15.4, 6.3],
+      "label": "10 Ω",
+      "label_dir": 125
+    },
+    {
+      "step": 1,
+      "type": "resistor",
+      "from": [15.4, 6.3],
+      "to": [19.200000000000003, 3.9],
+      "label": "20 Ω",
+      "label_dir": 55
+    },
+    {
+      "step": 1,
+      "type": "resistor",
+      "from": [11.6, 3.9],
+      "to": [15.4, 1.5],
+      "label": "20 Ω",
+      "label_dir": 235
+    },
+    {
+      "step": 1,
+      "type": "resistor",
+      "from": [15.4, 1.5],
+      "to": [19.200000000000003, 3.9],
+      "label": "40 Ω",
+      "label_dir": -55
+    },
+    {"step": 1, "type": "resistor", "from": [15.4, 6.3], "to": [15.4, 1.5], "label": "5 Ω", "label_dir": 0},
+    {"step": 1, "type": "point", "at": [11.6, 3.9], "label": "A", "label_dir": 180},
+    {"step": 1, "type": "point", "at": [15.4, 6.3], "label": "B", "label_dir": 90},
+    {"step": 1, "type": "point", "at": [19.200000000000003, 3.9], "label": "C", "label_dir": 0},
+    {"step": 1, "type": "point", "at": [15.4, 1.5], "label": "D", "label_dir": -90},
+    {"step": 2, "type": "segment", "from": [14.8, 3.2], "to": [16, 4.6], "style": "force"},
+    {"step": 2, "type": "segment", "from": [14.8, 4.6], "to": [16, 3.2], "style": "force"}
+  ],
+  "steps": [
+    {"caption": "Set-up: name the four points where resistors meet."},
+    {"caption": "Put A and C at the two ends. The same five resistors now make a bridge."},
+    {
+      "caption": "10/20 = 20/40, so the bridge is balanced. B and D are at the same potential, and the 5 Ω resistor carries no current."
+    }
+  ]
+}

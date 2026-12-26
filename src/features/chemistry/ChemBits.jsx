@@ -4,6 +4,11 @@ import { Check, ChevronDown, Eye, X } from 'lucide-react';
 import { SafeInlineMath } from '../../components/LatexText';
 import { cleanLatex, displayRows, marksText, printedLength, proseBlocks, segments, sourceLabel, takeMarks } from './chemText';
 import { useCalm } from '../../utils/motion';
+import PlainWord from './PlainWord';
+import { splitWords } from './plainWords';
+import { compoundOf, splitCompounds } from './compounds';
+import { CompoundName, CompoundShelf, NameText } from './organic/CompoundName';
+import { useChapter } from './organic/chapterContext';
 
 const EASE = [0.22, 1, 0.36, 1];
 
@@ -44,7 +49,7 @@ export function Fit({ as: Tag = 'div', className, least = 0.7, children }) {
     return () => { live = false; ro.disconnect(); document.fonts?.removeEventListener?.('loadingdone', again); };
   }, [least]);
   return (
-    <Tag ref={ref} className={className}>
+    <Tag ref={ref} className={className} data-fit="">
       {children}
     </Tag>
   );
@@ -56,7 +61,7 @@ const JOIN = '\u2060'; // keeps "A–B" and "De-Icing" on one line
 const LEVELS = /([₀-₉₊₋]+|[⁰¹²³⁴-⁹⁺⁻]+)/;
 
 /** "CaCl₂" typed with a tiny digit: the serif has no such glyph, so set a real subscript. */
-const Words = ({ children }) =>
+const Levels = ({ children }) =>
   children.replace(/(?<![A-Za-z])([A-Za-z]{1,2}[-–])(?=[A-Za-z])/g, `$1${JOIN}`).split(LEVELS).map((run, i) => {
     if (i % 2 === 0) return run;
     const set = SUB.includes(run[0]) ? SUB : SUP;
@@ -64,11 +69,32 @@ const Words = ({ children }) =>
     return <Tag key={i} className="ch-lvl">{[...run].map((c) => '0123456789+−'[set.indexOf(c)]).join('')}</Tag>;
   });
 
+/** Prose. A textbook word in it can be opened for its everyday meaning. */
+const Words = ({ children }) => splitWords(children).map((w, i) => (i % 2 ? <PlainWord key={i}>{w}</PlainWord> : w && <Levels key={i}>{w}</Levels>));
+
 const isShort = (s) => s?.type === 'math' && printedLength(s.value) <= 34;
 
+/** A run of text. In an organic chapter each compound it names opens its structure, once per run, right under it. */
 function Segs({ list }) {
+  const organic = useChapter()?.branch === 'organic';
+  const [shelf, setShelf] = useState([]);
+  if (!organic) return <Run list={list} say={(s) => <Words>{s}</Words>} />;
+  const met = new Set();
+  const close = (id) => setShelf((l) => l.filter(([k]) => k !== id));
+  const say = (s) => splitCompounds(s).map((x, i) => {
+    if (i % 2 === 0) return x && <Words key={i}>{x}</Words>;
+    const id = compoundOf(x);
+    if (met.has(id)) return <NameText key={i}>{x}</NameText>;
+    met.add(id);
+    const open = shelf.some(([k]) => k === id);
+    return <CompoundName key={i} open={open} onToggle={() => (open ? close(id) : setShelf((l) => [...l, [id, x]]))}>{x}</CompoundName>;
+  });
+  return <>{Run({ list, say })}{shelf.length > 0 && <CompoundShelf list={shelf} onClose={close} />}</>;
+}
+
+function Run({ list, say }) {
   // "x," and "(m)": the mark after a symbol travels with it, never alone onto the next line
-  const tail = (i) => (isShort(list[i]) && list[i + 1]?.type === 'text' ? /^[.,;:)?!'’]+/.exec(list[i + 1].value)?.[0] || '' : '');
+  const tail = (i) => (isShort(list[i]) && list[i + 1]?.type === 'text' ? /^(?:[.,;:)?!'’]+|-(?=[a-z]))/.exec(list[i + 1].value)?.[0] || '' : '');
   const head = (i) => (isShort(list[i]) && list[i - 1]?.type === 'text' ? /[(['‘]+$/.exec(list[i - 1].value.slice(tail(i - 2).length))?.[0] || '' : '');
   return list.map((s, i) => {
     if (s.type === 'math') {
@@ -87,8 +113,10 @@ function Segs({ list }) {
         </span>
       );
     }
-    if (s.type === 'strong') return <strong key={i}><Words>{s.value}</Words></strong>;
-    return <Words key={i}>{s.value.slice(tail(i - 1).length, s.value.length - head(i + 1).length)}</Words>;
+    // a full stop left alone on the line after a long equation
+    if (s.value.trim() === '.' && list[i - 1]?.type === 'math' && !isShort(list[i - 1])) return null;
+    if (s.type === 'strong') return <strong key={i}>{say(s.value)}</strong>;
+    return <React.Fragment key={i}>{say(s.value.slice(tail(i - 1).length, s.value.length - head(i + 1).length))}</React.Fragment>;
   });
 }
 

@@ -1,14 +1,13 @@
-import React, { createContext, useContext } from 'react';
+import React from 'react';
 import { T } from '../ChemBits';
+import { useChapter } from './chapterContext';
 import { edge, reach, tokenWidth, tokens } from './label';
 
 /** Drawings written by scripts/organic-engine.mjs, one file per chapter. */
 const FILES = import.meta.glob('../../../content/chemistry/*/structures.json', { eager: true, import: 'default' });
 export const drawingsOf = (chapterId) => FILES[`../../../content/chemistry/${chapterId}/structures.json`] || { molecules: {}, mechanisms: {} };
 
-/** The chapter on screen, so a molecule can be placed by its id alone. */
-export const OrganicChapter = createContext(null);
-export const useChapter = () => useContext(OrganicChapter);
+export { OrganicChapter, useChapter } from './chapterContext';
 
 const HALOGEN = /^(?:F|Cl|Br|I)$/;
 const atomClass = (a) => (HALOGEN.test(a.el) ? 'is-x' : a.el === 'O' ? 'is-o' : a.el === 'N' ? 'is-n' : '');
@@ -122,23 +121,23 @@ function setClose(d) {
 const widthOf = (d) => (d ? d.box[2] - d.box[0] + 14 : 0);
 
 /** A molecule by its id. `caption`: "both", "name", "none". `folds`: may be set close on a phone. */
-export function Mol({ id, caption = 'name', scale, times, folds }) {
+export function Mol({ id, caption = 'name', scale, times, folds, tight }) {
   const data = useChapter();
   const d = drawingsOf(data.chapterId).molecules[id];
   if (!d) return null;
   const m = data.mols[id];
   const name = nameOf(data, id);
-  const close = folds && setClose(d);
+  const close = (folds || tight) && setClose(d);
   return (
     <figure className="om-mol">
-      <div className={`om-draw ${close ? 'has-close' : ''}`}>
+      <div className={`om-draw ${close && !tight ? 'has-close' : ''}`}>
         {times && <span className="om-times">{times}</span>}
-        <Drawing d={d} scale={scale} label={name} />
-        {close && <Drawing d={close} scale={scale} label={name} className="is-close" />}
+        <Drawing d={(tight && close) || d} scale={scale} label={name} />
+        {close && !tight && <Drawing d={close} scale={scale} label={name} className="is-close" />}
       </div>
       {caption !== 'none' && (
         <figcaption>
-          <T>{name}</T>
+          <T>{name.replace(/(benzene|phenyl|cyclohexane|carbox)(?=(?:diazonium|carb|diazenyl|sulf|ylate|ylic))/g, '$1\u00ad')}</T>
           {caption === 'both' && m?.common && m.common.toLowerCase() !== name.toLowerCase() && <span>{m.common}</span>}
         </figcaption>
       )}
@@ -166,10 +165,11 @@ export function Reaction({ from, to, times, reagents, conditions, children }) {
   const word = (id) => Math.max(0, ...nameOf(data, id).split(/[\s-]/).map((w) => w.length)) * 7;
   const room = (ids, close) => Math.round(Math.max(84, ...ids.map((id) => Math.max(close ? word(id) : 0, widthOf((close && molecules[id] && setClose(molecules[id])) || molecules[id]))))) + (times && ids === from ? 18 : 0);
   const [L, R, l, r] = [room(from), room(to), room(from, true), room(to, true)];
+  const least = Math.round((l + r) * 0.58 + 84);
   const cols = {
     '--wide': `minmax(0, ${Math.max(L, 150)}fr) minmax(120px, 150fr) minmax(0, ${Math.max(R, 150)}fr)`,
-    '--close': `minmax(0, ${l}fr) 72px minmax(0, ${r}fr)`,
-    '--least': `${Math.round((l + r) * 0.58 + 84)}px`,
+    '--close': `minmax(0, ${l}fr) var(--mid, 72px) minmax(0, ${r}fr)`,
+    '--least': `${least}px`,
   };
   const side = (ids, n) => (
     <div className="om-side">
@@ -183,7 +183,7 @@ export function Reaction({ from, to, times, reagents, conditions, children }) {
   );
   return (
     <div className="om-rx">
-      <div className="om-rx-in" style={cols}>
+      <div className={`om-rx-in ${least > 280 ? 'is-long' : ''}`} style={cols}>
         {side(from, times)}
         <Arrow reagents={reagents} conditions={conditions} />
         {children || side(to)}

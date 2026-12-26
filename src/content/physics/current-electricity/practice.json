@@ -1,0 +1,1534 @@
+[
+    {
+  "batch_meta": {
+    "chapter_id": "PHY12-CH03",
+    "batch": 1,
+    "total_batches": 3,
+    "level_key": "level_1_weak",
+    "is_final": false
+  },
+  "meta": {
+    "chapter_id": "PHY12-CH03",
+    "chapter_title": "Current Electricity"
+  },
+  "level_1_weak": {
+    "tier_goal": "Lock the guaranteed pass floor with direct formula checks, zero-confusion unit conversions, must-know derivations, and fixed-template 2M board numericals.",
+    "items": [
+      {
+        "id": "P01",
+        "drill_type": "formula_unit_mcq",
+        "priority": "high",
+        "cbse_marks": 1,
+        "formula_ids": ["F07"],
+        "archetype_ids": ["A05"],
+        "visual_refs": [],
+        "source_tag": "CBSE 2026 (55/4/2 Q1)",
+        "question_latex": "A metal wire is gradually stretched to make its length $100\\%$ longer while its volume stays constant. By what percentage does its resistance increase?",
+        "options": [
+          { "key": "A", "text_latex": "$100\\%$" },
+          { "key": "B", "text_latex": "$200\\%$" },
+          { "key": "C", "text_latex": "$300\\%$" },
+          { "key": "D", "text_latex": "$400\\%$" }
+        ],
+        "correct_option": "C",
+        "instant_why": "Making the wire $100\\%$ longer doubles its length to $l' = 2l$. Because volume stays fixed, the cross-sectional area halves to $A' = A/2$, so $R' = 4R$. The increase is $R' - R = 3R$, which is $300\\%$.",
+        "common_trap": "Picking $100\\%$ assumes the area stayed the same, while picking $400\\%$ forgets to subtract the original resistance $R$ when calculating percentage increase."
+      },
+      {
+        "id": "P02",
+        "drill_type": "formula_unit_mcq",
+        "priority": "high",
+        "cbse_marks": 1,
+        "formula_ids": ["F06", "F09"],
+        "archetype_ids": ["A06"],
+        "visual_refs": ["PHY12-CH03-GRF05"],
+        "source_tag": "CBSE 2025 (55/6/1 Q1)",
+        "question_latex": "The graph shows current ($I$) on the vertical axis against voltage ($V$) on the horizontal axis for a metal wire at two temperatures $T_1$ and $T_2$, with the line for $T_1$ steeper than the line for $T_2$. Which conclusion is correct?",
+        "options": [
+          { "key": "A", "text_latex": "$T_1 > T_2$" },
+          { "key": "B", "text_latex": "$T_1 = T_2$" },
+          { "key": "C", "text_latex": "$T_2 = 2 T_1$" },
+          { "key": "D", "text_latex": "$T_1 < T_2$" }
+        ],
+        "correct_option": "D",
+        "instant_why": "With $I$ on the vertical axis and $V$ on the horizontal axis, the slope equals $I/V = 1/R$. Because $T_1$ is steeper, its resistance $R_1$ is smaller than $R_2$. For a metal, lower resistance means lower temperature, so $T_1 < T_2$.",
+        "common_trap": "Treating the slope as $R$ without checking the axes flips the answer to $T_1 > T_2$. Always check whether $I$ or $V$ is on the vertical axis first."
+      },
+      {
+        "id": "P03",
+        "drill_type": "formula_unit_mcq",
+        "priority": "high",
+        "cbse_marks": 1,
+        "formula_ids": ["F01"],
+        "archetype_ids": ["A01"],
+        "visual_refs": [],
+        "source_tag": "CBSE 2026 (55(B) Q2)",
+        "question_latex": "A lightning strike transfers $10^{20}$ electrons from a cloud to the ground in $2\\,\\text{minutes}$. What is the average electric current flowing between the cloud and the ground? (Take $e = 1.6 \\times 10^{-19}\\,\\text{C}$)",
+        "options": [
+          { "key": "A", "text_latex": "$1.33 \\times 10^{-1}\\,\\text{A}$" },
+          { "key": "B", "text_latex": "$8.0\\,\\text{A}$" },
+          { "key": "C", "text_latex": "$4.0\\,\\text{A}$" },
+          { "key": "D", "text_latex": "$1.96 \\times 10^{-2}\\,\\text{A}$" }
+        ],
+        "correct_option": "A",
+        "instant_why": "Total charge is $q = n e = 10^{20} \\times 1.6 \\times 10^{-19} = 16\\,\\text{C}$, and time in seconds is $t = 2 \\times 60 = 120\\,\\text{s}$. Dividing gives $I = 16 / 120 = 0.133\\,\\text{A} = 1.33 \\times 10^{-1}\\,\\text{A}$.",
+        "common_trap": "Dividing $16\\,\\text{C}$ directly by $2\\,\\text{minutes}$ without converting minutes to seconds gives the trap option $8.0\\,\\text{A}$."
+      },
+      {
+        "id": "P04",
+        "drill_type": "missing_step_derivation",
+        "priority": "high",
+        "cbse_marks": 2,
+        "formula_ids": ["F03", "F04"],
+        "visual_refs": ["PHY12-CH03-FIG02@0"],
+        "source_tag": "CBSE 2026 (55/3/1 Q22)",
+        "derivation_id": "D01",
+        "prompt_title": "Drift Velocity and Current Relation",
+        "given_steps": [
+          {
+            "step_no": 1,
+            "math_latex": "\\vec{a} = -\\frac{e\\vec{E}}{m}",
+            "is_blank": false
+          },
+          {
+            "step_no": 2,
+            "math_latex": "[BLANK_STEP_2]",
+            "is_blank": true
+          },
+          {
+            "step_no": 3,
+            "math_latex": "\\text{Volume swept in time } \\Delta t = A v_d \\Delta t",
+            "is_blank": false
+          },
+          {
+            "step_no": 4,
+            "math_latex": "[BLANK_STEP_4]",
+            "is_blank": true
+          },
+          {
+            "step_no": 5,
+            "math_latex": "[BLANK_STEP_5]",
+            "is_blank": true
+          },
+          {
+            "step_no": 6,
+            "math_latex": "[BLANK_STEP_6]",
+            "is_blank": true
+          }
+        ],
+        "blank_solutions": [
+          {
+            "step_no": 2,
+            "plain_english_move": "Average the velocity of all free electrons over the mean collision time $\\tau$, using the fact that random thermal velocities average to zero.",
+            "expected_math_latex": "\\vec{v}_d = -\\frac{e\\vec{E}}{m}\\tau",
+            "cbse_marks": 0.5,
+            "tickable_check": "Included the minus sign showing electrons drift opposite to $\\vec{E}$."
+          },
+          {
+            "step_no": 4,
+            "plain_english_move": "Multiply the swept volume by the free-electron number density $n$ to count the electrons crossing area $A$.",
+            "expected_math_latex": "N = n A v_d \\Delta t",
+            "cbse_marks": 0.5,
+            "tickable_check": "Multiplied volume $A v_d \\Delta t$ by $n$ (electrons per unit volume)."
+          },
+          {
+            "step_no": 5,
+            "plain_english_move": "Multiply the electron count $N$ by the charge magnitude $e$ of one electron to get total charge $\\Delta q$.",
+            "expected_math_latex": "\\Delta q = N e = n e A v_d \\Delta t",
+            "cbse_marks": 0.5,
+            "tickable_check": "Wrote total charge crossing the cross-section as $n e A v_d \\Delta t$."
+          },
+          {
+            "step_no": 6,
+            "plain_english_move": "Divide total charge $\\Delta q$ by the time interval $\\Delta t$ to get steady current $I$.",
+            "expected_math_latex": "I = \\frac{\\Delta q}{\\Delta t} = n e A v_d",
+            "cbse_marks": 0.5,
+            "tickable_check": "Cancelled $\\Delta t$ cleanly to arrive at $I = n e A v_d$."
+          }
+        ],
+        "where_marks_drop": "Examiners cut $0.5\\,\\text{M}$ when students drop the negative sign in the vector formula $\\vec{v}_d = -\\frac{e\\vec{E}}{m}\\tau$ or forget to define $\\tau$ as relaxation time."
+      },
+      {
+        "id": "P05",
+        "drill_type": "missing_step_derivation",
+        "priority": "high",
+        "cbse_marks": 2,
+        "formula_ids": ["F14", "F15"],
+        "visual_refs": ["PHY12-CH03-FIG07@0"],
+        "source_tag": "CBSE 2026 (55/5/1 Q31)",
+        "derivation_id": "D04",
+        "prompt_title": "Balanced Wheatstone Bridge via Kirchhoff Rules",
+        "given_steps": [
+          {
+            "step_no": 1,
+            "math_latex": "\\text{At null balance, galvanometer current } I_g = 0",
+            "is_blank": false
+          },
+          {
+            "step_no": 2,
+            "math_latex": "[BLANK_STEP_2]",
+            "is_blank": true
+          },
+          {
+            "step_no": 3,
+            "math_latex": "[BLANK_STEP_3]",
+            "is_blank": true
+          },
+          {
+            "step_no": 4,
+            "math_latex": "[BLANK_STEP_4]",
+            "is_blank": true
+          },
+          {
+            "step_no": 5,
+            "math_latex": "\\text{Equate the two expressions for } \\frac{I_1}{I_2}",
+            "is_blank": false
+          },
+          {
+            "step_no": 6,
+            "math_latex": "[BLANK_STEP_6]",
+            "is_blank": true
+          }
+        ],
+        "blank_solutions": [
+          {
+            "step_no": 2,
+            "plain_english_move": "Apply Kirchhoff's junction rule at nodes B and D with $I_g = 0$ so the upper and lower arm currents stay equal across the bridge.",
+            "expected_math_latex": "I_1 = I_3 \\quad \\text{and} \\quad I_2 = I_4",
+            "cbse_marks": 0.5,
+            "tickable_check": "Stated $I_1 = I_3$ and $I_2 = I_4$ directly from the junction rule."
+          },
+          {
+            "step_no": 3,
+            "plain_english_move": "Walk around closed loop ADBA using Kirchhoff's loop rule and isolate the current ratio $I_1 / I_2$.",
+            "expected_math_latex": "-I_1 R_1 + I_2 R_2 = 0 \\Rightarrow \\frac{I_1}{I_2} = \\frac{R_2}{R_1}",
+            "cbse_marks": 0.5,
+            "tickable_check": "Got opposite signs for the two $IR$ drops around loop ADBA and wrote $I_1/I_2 = R_2/R_1$."
+          },
+          {
+            "step_no": 4,
+            "plain_english_move": "Walk around closed loop CBDC, replace $I_3$ by $I_1$ and $I_4$ by $I_2$, and isolate $I_1 / I_2$ again.",
+            "expected_math_latex": "I_2 R_4 - I_1 R_3 = 0 \\Rightarrow \\frac{I_1}{I_2} = \\frac{R_4}{R_3}",
+            "cbse_marks": 0.5,
+            "tickable_check": "Used $I_3 = I_1$ and $I_4 = I_2$ in loop CBDC to get $I_1/I_2 = R_4/R_3$."
+          },
+          {
+            "step_no": 6,
+            "plain_english_move": "Match the two ratios for $I_1 / I_2$ to state the balanced bridge condition.",
+            "expected_math_latex": "\\frac{R_2}{R_1} = \\frac{R_4}{R_3}",
+            "cbse_marks": 0.5,
+            "tickable_check": "Boxed the final balance ratio cleanly with matching adjacent arms."
+          }
+        ],
+        "where_marks_drop": "Jumping straight to $V_B = V_D$ without writing Kirchhoff's loop equations loses step credit when the board explicitly asks to derive the condition using Kirchhoff's rules."
+      },
+      {
+        "id": "P06",
+        "drill_type": "pen_paper_numerical",
+        "priority": "high",
+        "cbse_marks": 2,
+        "formula_ids": ["F11", "F06"],
+        "archetype_ids": ["A11"],
+        "visual_refs": ["PHY12-CH03-FIG03@0"],
+        "source_tag": "CBSE 2026 (55/3/1 Q17)",
+        "stage_1_prompt": {
+          "question_latex": "A battery of emf $21\\,\\text{V}$ and internal resistance $3\\,\\Omega$ is connected to an external resistor. If the current in the circuit is $3\\,\\text{A}$, calculate (i) the resistance of the external resistor, and (ii) the terminal voltage of the battery.",
+          "given_finder_cue": "List $\\varepsilon = 21\\,\\text{V}$, $r = 3\\,\\Omega$, and $I = 3\\,\\text{A}$. Remember the total loop resistance is $R + r$, and the battery is discharging."
+        },
+        "stage_2_checkpoint": {
+          "formula_latex": "I = \\frac{\\varepsilon}{R + r} \\quad \\text{and} \\quad V = \\varepsilon - I r",
+          "substituted_setup_latex": "3 = \\frac{21}{R + 3} \\quad \\text{and} \\quad V = 21 - (3)(3)"
+        },
+        "stage_3_solution_rubric": {
+          "steps": [
+            {
+              "step_no": 1,
+              "part_label": "(i)",
+              "plain_english_move": "Write the closed-circuit current relation including the cell's internal resistance.",
+              "math_latex": "I = \\frac{\\varepsilon}{R + r}",
+              "cbse_marks": 0.5,
+              "tickable_check": "Included both external resistance $R$ and internal resistance $r$ in the denominator."
+            },
+            {
+              "step_no": 2,
+              "part_label": "(i)",
+              "plain_english_move": "Plug in $\\varepsilon = 21\\,\\text{V}$, $I = 3\\,\\text{A}$, and $r = 3\\,\\Omega$, then solve for $R$.",
+              "math_latex": "3 = \\frac{21}{R + 3} \\Rightarrow R + 3 = 7 \\Rightarrow R = 4\\,\\Omega",
+              "cbse_marks": 0.5,
+              "tickable_check": "Subtracted $3\\,\\Omega$ from the total resistance $7\\,\\Omega$ to get $R = 4\\,\\Omega$."
+            },
+            {
+              "step_no": 3,
+              "part_label": "(ii)",
+              "plain_english_move": "Write the terminal voltage formula for a discharging cell.",
+              "math_latex": "V = \\varepsilon - I r",
+              "cbse_marks": 0.5,
+              "tickable_check": "Used a minus sign ($\\varepsilon - Ir$) because current is drawn from the cell."
+            },
+            {
+              "step_no": 4,
+              "part_label": "(ii)",
+              "plain_english_move": "Substitute the numbers and cross-check with $V = I R = 3 \\times 4$.",
+              "math_latex": "V = 21 - (3)(3) = 21 - 9 = 12\\,\\text{V}",
+              "cbse_marks": 0.5,
+              "tickable_check": "Confirmed $V = 12\\,\\text{V}$ matches $IR$ and is smaller than $\\varepsilon = 21\\,\\text{V}$."
+            }
+          ],
+          "final_answer_latex": "R = 4\\,\\Omega \\quad \\text{and} \\quad V = 12\\,\\text{V}",
+          "common_trap": "Reporting total circuit resistance $21 / 3 = 7\\,\\Omega$ as $R$ without subtracting internal resistance $r = 3\\,\\Omega$."
+        }
+      },
+      {
+        "id": "P07",
+        "drill_type": "formula_unit_mcq",
+        "priority": "medium",
+        "cbse_marks": 1,
+        "formula_ids": ["F07", "F16"],
+        "archetype_ids": ["A04"],
+        "visual_refs": [],
+        "source_tag": "CBSE 2026 (55/4/1 Q1)",
+        "question_latex": "Two wires of the same length and same cross-sectional area, made of materials with resistivities $\\rho_1$ and $\\rho_2$, are joined in series. What is the equivalent resistivity of the combination?",
+        "options": [
+          { "key": "A", "text_latex": "$\\rho_1 + \\rho_2$" },
+          { "key": "B", "text_latex": "$\\frac{1}{2}(\\rho_1 + \\rho_2)$" },
+          { "key": "C", "text_latex": "$\\sqrt{\\rho_1 \\rho_2}$" },
+          { "key": "D", "text_latex": "$2(\\rho_1 + \\rho_2)$" }
+        ],
+        "correct_option": "B",
+        "instant_why": "In series, resistances add: $R_s = \\rho_1\\frac{l}{A} + \\rho_2\\frac{l}{A} = (\\rho_1 + \\rho_2)\\frac{l}{A}$. Since the combined wire has total length $2l$ and same area $A$, setting $\\rho_{\\text{eq}}\\frac{2l}{A} = (\\rho_1 + \\rho_2)\\frac{l}{A}$ gives $\\rho_{\\text{eq}} = \\frac{1}{2}(\\rho_1 + \\rho_2)$.",
+        "common_trap": "Adding resistivities directly as $\\rho_1 + \\rho_2$ forgets that joining two wires end-to-end doubles the total length to $2l$."
+      },
+      {
+        "id": "P08",
+        "drill_type": "formula_unit_mcq",
+        "priority": "medium",
+        "cbse_marks": 1,
+        "formula_ids": ["F02", "F06"],
+        "archetype_ids": ["A02"],
+        "visual_refs": [],
+        "source_tag": "CBSE 2026 (55/1/3 Q6)",
+        "question_latex": "A current of $1.5\\,\\text{A}$ is maintained in a copper wire of length $1\\,\\text{m}$ and cross-sectional area $1.7 \\times 10^{-7}\\,\\text{m}^2$. Given $\\rho_{\\text{Cu}} = 1.7 \\times 10^{-8}\\,\\Omega\\,\\text{m}$, what is the magnitude of the electric field inside the wire?",
+        "options": [
+          { "key": "A", "text_latex": "$0.30\\,\\text{V m}^{-1}$" },
+          { "key": "B", "text_latex": "$1.5\\,\\text{V m}^{-1}$" },
+          { "key": "C", "text_latex": "$0.15\\,\\text{V m}^{-1}$" },
+          { "key": "D", "text_latex": "$3.0\\,\\text{V m}^{-1}$" }
+        ],
+        "correct_option": "C",
+        "instant_why": "First find current density $j = I / A = 1.5 / (1.7 \\times 10^{-7})\\,\\text{A m}^{-2}$. Then $E = \\rho j = (1.7 \\times 10^{-8}) \\times \\frac{1.5}{1.7 \\times 10^{-7}} = 1.5 \\times 10^{-1} = 0.15\\,\\text{V m}^{-1}$.",
+        "common_trap": "Cancelling $1.7$ cleanly is easy, but dropping the leftover $10^{-8} / 10^{-7} = 10^{-1}$ leads straight to the trap option $1.5\\,\\text{V m}^{-1}$."
+      },
+      {
+        "id": "P09",
+        "drill_type": "pen_paper_numerical",
+        "priority": "medium",
+        "cbse_marks": 2,
+        "formula_ids": ["F09"],
+        "archetype_ids": ["A08"],
+        "visual_refs": [],
+        "source_tag": "CBSE 2025 (55/5/1 Q21)",
+        "stage_1_prompt": {
+          "question_latex": "The resistance of a metal wire at $25^\\circ\\text{C}$ is $10.0\\,\\Omega$. When heated to $125^\\circ\\text{C}$, its resistance becomes $10.5\\,\\Omega$. Calculate (i) the temperature coefficient of resistance of the wire, and (ii) the resistance of the wire at $425^\\circ\\text{C}$.",
+          "given_finder_cue": "Take $T_1 = 25^\\circ\\text{C}$ ($R_1 = 10.0\\,\\Omega$) as the reference point for both parts so $\\Delta T_1 = 100^\\circ\\text{C}$ and $\\Delta T_2 = 400^\\circ\\text{C}$."
+        },
+        "stage_2_checkpoint": {
+          "formula_latex": "R_T = R_1[1 + \\alpha(T - T_1)] \\Rightarrow \\alpha = \\frac{R_2 - R_1}{R_1(T_2 - T_1)}",
+          "substituted_setup_latex": "\\alpha = \\frac{10.5 - 10.0}{10.0 \\times (125 - 25)} \\quad \\text{and} \\quad R_{425} = 10.0[1 + \\alpha(425 - 25)]"
+        },
+        "stage_3_solution_rubric": {
+          "steps": [
+            {
+              "step_no": 1,
+              "part_label": "(i)",
+              "plain_english_move": "Write the linear resistance-temperature relation and rearrange it for $\\alpha$.",
+              "math_latex": "\\alpha = \\frac{R_2 - R_1}{R_1(T_2 - T_1)}",
+              "cbse_marks": 0.5,
+              "tickable_check": "Put $R_1$ (the reference resistance at $25^\\circ\\text{C}$) in the denominator."
+            },
+            {
+              "step_no": 2,
+              "part_label": "(i)",
+              "plain_english_move": "Substitute $R_1 = 10.0\\,\\Omega$, $R_2 = 10.5\\,\\Omega$, and $T_2 - T_1 = 100^\\circ\\text{C}$ to find $\\alpha$.",
+              "math_latex": "\\alpha = \\frac{0.5}{10.0 \\times 100} = 5.0 \\times 10^{-4}\\,^\\circ\\text{C}^{-1}",
+              "cbse_marks": 0.5,
+              "tickable_check": "Included the unit $^\\circ\\text{C}^{-1}$ (or $\\text{K}^{-1}$) with $\\alpha$."
+            },
+            {
+              "step_no": 3,
+              "part_label": "(ii)",
+              "plain_english_move": "Plug $\\alpha$ and the temperature rise $425 - 25 = 400^\\circ\\text{C}$ into $R_T = R_1[1 + \\alpha(T - T_1)]$.",
+              "math_latex": "R_{425} = 10.0\\,[1 + (5.0 \\times 10^{-4})(400)]",
+              "cbse_marks": 0.5,
+              "tickable_check": "Used $\\Delta T = 400^\\circ\\text{C}$ measured from the same $25^\\circ\\text{C}$ reference."
+            },
+            {
+              "step_no": 4,
+              "part_label": "(ii)",
+              "plain_english_move": "Evaluate the bracket ($5.0 \\times 10^{-4} \\times 400 = 0.20$) and multiply by $10.0\\,\\Omega$.",
+              "math_latex": "R_{425} = 10.0 \\times 1.20 = 12.0\\,\\Omega",
+              "cbse_marks": 0.5,
+              "tickable_check": "Verified resistance rises linearly: $+0.5\\,\\Omega$ per $100^\\circ\\text{C}$ gives $+2.0\\,\\Omega$ for $400^\\circ\\text{C}$."
+            }
+          ],
+          "final_answer_latex": "\\alpha = 5.0 \\times 10^{-4}\\,^\\circ\\text{C}^{-1} \\quad \\text{and} \\quad R_{425} = 12.0\\,\\Omega",
+          "common_trap": "Plugging $425^\\circ\\text{C}$ directly instead of the temperature difference $425 - 25 = 400^\\circ\\text{C}$ overshoots the final resistance."
+        }
+      },
+      {
+        "id": "P10",
+        "drill_type": "pen_paper_numerical",
+        "priority": "medium",
+        "cbse_marks": 2,
+        "formula_ids": ["F10", "F06"],
+        "archetype_ids": ["A10"],
+        "visual_refs": [],
+        "source_tag": "CBSE 2026 (55/5/1 Q17)",
+        "stage_1_prompt": {
+          "question_latex": "An electric iron rated $2.2\\,\\text{kW}, 220\\,\\text{V}$ is operated on a $110\\,\\text{V}$ supply. Find (i) its resistance, and (ii) the heat produced by it in $10\\,\\text{minutes}$.",
+          "given_finder_cue": "Convert $2.2\\,\\text{kW}$ to $2200\\,\\text{W}$ and $10\\,\\text{min}$ to $600\\,\\text{s}$. First lock the fixed resistance using the rated values, then use the actual $110\\,\\text{V}$ supply."
+        },
+        "stage_2_checkpoint": {
+          "formula_latex": "R = \\frac{V_{\\text{rated}}^2}{P_{\\text{rated}}} \\quad \\text{and} \\quad H = \\frac{V^2}{R} t",
+          "substituted_setup_latex": "R = \\frac{220^2}{2200} \\quad \\text{and} \\quad H = \\frac{110^2}{R} \\times 600"
+        },
+        "stage_3_solution_rubric": {
+          "steps": [
+            {
+              "step_no": 1,
+              "part_label": "(i)",
+              "plain_english_move": "Convert rated power to watts ($2.2\\,\\text{kW} = 2200\\,\\text{W}$) and write the resistance formula from rated specs.",
+              "math_latex": "R = \\frac{V_{\\text{rated}}^2}{P_{\\text{rated}}}",
+              "cbse_marks": 0.5,
+              "tickable_check": "Converted $\\text{kW}$ to $\\text{W}$ before plugging into the formula."
+            },
+            {
+              "step_no": 2,
+              "part_label": "(i)",
+              "plain_english_move": "Substitute $V_{\\text{rated}} = 220\\,\\text{V}$ and $P_{\\text{rated}} = 2200\\,\\text{W}$ to calculate $R$.",
+              "math_latex": "R = \\frac{220 \\times 220}{2200} = 22\\,\\Omega",
+              "cbse_marks": 0.5,
+              "tickable_check": "Cancelled $220 / 2200 = 1/10$ to get $R = 22\\,\\Omega$ cleanly."
+            },
+            {
+              "step_no": 3,
+              "part_label": "(ii)",
+              "plain_english_move": "Convert $10\\,\\text{min} = 600\\,\\text{s}$ and set up heat produced at the actual operating voltage $V = 110\\,\\text{V}$.",
+              "math_latex": "H = \\frac{V^2}{R} t = \\frac{110 \\times 110}{22} \\times 600",
+              "cbse_marks": 0.5,
+              "tickable_check": "Used the actual $110\\,\\text{V}$ supply (not rated $220\\,\\text{V}$) and time in seconds."
+            },
+            {
+              "step_no": 4,
+              "part_label": "(ii)",
+              "plain_english_move": "Compute the actual power ($550\\,\\text{W}$) and multiply by $600\\,\\text{s}$ to get heat in joules.",
+              "math_latex": "H = 550 \\times 600 = 3.3 \\times 10^5\\,\\text{J}",
+              "cbse_marks": 0.5,
+              "tickable_check": "Checked that halving voltage drops power to one-fourth ($2200 / 4 = 550\\,\\text{W}$)."
+            }
+          ],
+          "final_answer_latex": "R = 22\\,\\Omega \\quad \\text{and} \\quad H = 3.3 \\times 10^5\\,\\text{J}",
+          "common_trap": "Multiplying the rated power $2200\\,\\text{W}$ directly by $600\\,\\text{s}$ ignores that running at half voltage cuts power to one-fourth."
+        }
+      }
+    ]
+  }
+},
+
+{
+  "batch_meta": {
+    "chapter_id": "PHY12-CH03",
+    "batch": 2,
+    "total_batches": 3,
+    "level_key": "level_2_moderate",
+    "is_final": false
+  },
+  "level_2_moderate": {
+    "tier_goal": "Build full board mastery across multi-loop Kirchhoff networks, parallel and opposing cell combinations, microscopic conduction, bulb-brightness reasoning, and mistake-spotting traps.",
+    "items": [
+      {
+        "id": "P11",
+        "drill_type": "pen_paper_numerical",
+        "priority": "high",
+        "cbse_marks": 3,
+        "formula_ids": ["F14"],
+        "archetype_ids": ["A15"],
+        "visual_refs": ["PHY12-CH03-QFIG02"],
+        "source_tag": "CBSE 2026 (55/4/1 Q22)",
+        "stage_1_prompt": {
+          "question_latex": "In the circuit shown, the top branch A-B-C has a $5\\,\\text{V}$ cell (positive terminal towards A), a $1\\,\\Omega$ resistor, a $3\\,\\text{V}$ cell (positive terminal towards B), and a $3\\,\\Omega$ resistor between B and C. The middle branch F-C has a $2\\,\\text{V}$ cell (positive terminal towards F) in series with a $1\\,\\Omega$ resistor. The bottom branch E-D has a $4\\,\\Omega$ resistor, with A-F-E connected on the left and C-D on the right. Using Kirchhoff's rules, find the current flowing through branch FC.",
+          "given_finder_cue": "Assign $I_1$ from C to A in the top branch and $I_2$ from C to F in the middle branch. Use the junction rule so the bottom branch carries $I_1 + I_2$ from E to D, leaving only two unknowns."
+        },
+        "stage_2_checkpoint": {
+          "key_laws_or_formulas_latex": "\\sum I_{\\text{in}} = \\sum I_{\\text{out}} \\quad \\text{and} \\quad \\sum \\Delta V = 0",
+          "setup_hint": "Write one loop equation around C-F-E-D-C and a second loop equation around C-B-A-F-C. Keep signs steady: moving along current across a resistor gives $-I R$, and crossing a cell from $-$ to $+$ gives $+\\varepsilon$."
+        },
+        "stage_3_solution_rubric": {
+          "steps": [
+            {
+              "step_no": 1,
+              "plain_english_move": "Apply Kirchhoff's junction rule at the left rail A-F-E so the current entering the bottom $4\\,\\Omega$ branch is the sum of the top and middle branch currents.",
+              "math_latex": "I_{ED} = I_1 + I_2",
+              "cbse_marks": 0.5,
+              "tickable_check": "Eliminated the third unknown immediately using $I_1 + I_2$."
+            },
+            {
+              "step_no": 2,
+              "plain_english_move": "Walk around the bottom closed loop C-F-E-D-C and add every potential change to zero.",
+              "math_latex": "-1 I_2 + 2 - 4(I_1 + I_2) = 0",
+              "cbse_marks": 0.5,
+              "tickable_check": "Used $+2$ moving from $-$ to $+$ across the $2\\,\\text{V}$ cell and negative drops along both currents."
+            },
+            {
+              "step_no": 3,
+              "plain_english_move": "Collect the $I_1$ and $I_2$ terms in the bottom-loop equation.",
+              "math_latex": "4 I_1 + 5 I_2 = 2",
+              "cbse_marks": 0.5,
+              "tickable_check": "Combined $-I_2 - 4 I_2$ cleanly into $5 I_2$."
+            },
+            {
+              "step_no": 4,
+              "plain_english_move": "Walk around the upper closed loop C-B-A-F-C, combining the $3\\,\\Omega$ and $1\\,\\Omega$ resistors along $I_1$ and crossing the opposing $3\\,\\text{V}$ and $5\\,\\text{V}$ cells.",
+              "math_latex": "-3 I_1 - 3 - 1 I_1 + 5 - 2 + 1 I_2 = 0",
+              "cbse_marks": 0.5,
+              "tickable_check": "Took $-3$ across the $3\\,\\text{V}$ cell ($+$ to $-$), $+5$ across the $5\\,\\text{V}$ cell ($-$ to $+$), and $+1 I_2$ going opposite $I_2$."
+            },
+            {
+              "step_no": 5,
+              "plain_english_move": "Simplify the upper-loop equation: the cell voltages cancel ($-3 + 5 - 2 = 0$), linking $I_2$ directly to $I_1$.",
+              "math_latex": "-4 I_1 + I_2 = 0 \\Rightarrow I_2 = 4 I_1",
+              "cbse_marks": 0.5,
+              "tickable_check": "Noticed the emfs cancel to zero, giving $I_2 = 4 I_1$."
+            },
+            {
+              "step_no": 6,
+              "plain_english_move": "Substitute $I_1 = I_2 / 4$ into $4 I_1 + 5 I_2 = 2$ and solve for $I_2$ (the current in branch FC).",
+              "math_latex": "4\\left(\\frac{I_2}{4}\\right) + 5 I_2 = 2 \\Rightarrow 6 I_2 = 2 \\Rightarrow I_2 = \\frac{1}{3}\\,\\text{A} \\approx 0.33\\,\\text{A}",
+              "cbse_marks": 0.5,
+              "tickable_check": "Stated both magnitude ($1/3\\,\\text{A}$) and direction (from C to F)."
+            }
+          ],
+          "final_answer_latex": "I_{FC} = \\frac{1}{3}\\,\\text{A} \\approx 0.33\\,\\text{A} \\quad \\text{(from C to F)}",
+          "common_trap": "Adding $5\\,\\text{V} + 3\\,\\text{V} = 8\\,\\text{V}$ in the top branch misses that the $3\\,\\text{V}$ cell opposes the $5\\,\\text{V}$ cell."
+        }
+      },
+      {
+        "id": "P12",
+        "drill_type": "pen_paper_numerical",
+        "priority": "high",
+        "cbse_marks": 3,
+        "formula_ids": ["F13", "F11"],
+        "archetype_ids": ["A13"],
+        "visual_refs": ["PHY12-CH03-FIG05@0"],
+        "source_tag": "CBSE 2025 (55/1/3 Q22)",
+        "stage_1_prompt": {
+          "question_latex": "Two batteries of emfs $3\\,\\text{V}$ and $6\\,\\text{V}$ with internal resistances $0.2\\,\\Omega$ and $0.4\\,\\Omega$ respectively are connected in parallel with their like terminals joined together. This combination is connected across a $4\\,\\Omega$ external resistor. Find (i) the equivalent emf, (ii) the equivalent internal resistance, and (iii) the current drawn from the combination.",
+          "given_finder_cue": "List $\\varepsilon_1 = 3\\,\\text{V}, r_1 = 0.2\\,\\Omega$ and $\\varepsilon_2 = 6\\,\\text{V}, r_2 = 0.4\\,\\Omega$, with external load $R = 4\\,\\Omega$. Check at the end that $\\varepsilon_{\\text{eq}}$ sits strictly between $3\\,\\text{V}$ and $6\\,\\text{V}$."
+        },
+        "stage_2_checkpoint": {
+          "formula_latex": "\\varepsilon_{\\text{eq}} = \\frac{\\varepsilon_1 r_2 + \\varepsilon_2 r_1}{r_1 + r_2} \\quad \\text{and} \\quad r_{\\text{eq}} = \\frac{r_1 r_2}{r_1 + r_2}",
+          "substituted_setup_latex": "\\varepsilon_{\\text{eq}} = \\frac{3(0.4) + 6(0.2)}{0.2 + 0.4} \\quad \\text{and} \\quad r_{\\text{eq}} = \\frac{(0.2)(0.4)}{0.2 + 0.4}"
+        },
+        "stage_3_solution_rubric": {
+          "steps": [
+            {
+              "step_no": 1,
+              "part_label": "(i)",
+              "plain_english_move": "Write the equivalent emf formula for two cells in parallel with aiding polarity.",
+              "math_latex": "\\varepsilon_{\\text{eq}} = \\frac{\\varepsilon_1 r_2 + \\varepsilon_2 r_1}{r_1 + r_2}",
+              "cbse_marks": 0.5,
+              "tickable_check": "Cross-multiplied each emf with the other cell's internal resistance."
+            },
+            {
+              "step_no": 2,
+              "part_label": "(i)",
+              "plain_english_move": "Plug in the numbers and simplify to get $\\varepsilon_{\\text{eq}}$.",
+              "math_latex": "\\varepsilon_{\\text{eq}} = \\frac{3(0.4) + 6(0.2)}{0.2 + 0.4} = \\frac{1.2 + 1.2}{0.6} = 4\\,\\text{V}",
+              "cbse_marks": 0.5,
+              "tickable_check": "Verified $4\\,\\text{V}$ lies between $3\\,\\text{V}$ and $6\\,\\text{V}$, closer to the cell with smaller $r$."
+            },
+            {
+              "step_no": 3,
+              "part_label": "(ii)",
+              "plain_english_move": "Write the parallel combination formula for equivalent internal resistance.",
+              "math_latex": "r_{\\text{eq}} = \\frac{r_1 r_2}{r_1 + r_2}",
+              "cbse_marks": 0.5,
+              "tickable_check": "Used the parallel formula (product over sum), not $r_1 + r_2$."
+            },
+            {
+              "step_no": 4,
+              "part_label": "(ii)",
+              "plain_english_move": "Substitute $r_1 = 0.2\\,\\Omega$ and $r_2 = 0.4\\,\\Omega$ to calculate $r_{\\text{eq}}$.",
+              "math_latex": "r_{\\text{eq}} = \\frac{0.2 \\times 0.4}{0.2 + 0.4} = \\frac{0.08}{0.6} = \\frac{2}{15}\\,\\Omega \\approx 0.13\\,\\Omega",
+              "cbse_marks": 0.5,
+              "tickable_check": "Confirmed $r_{\\text{eq}} \\approx 0.13\\,\\Omega$ is smaller than both $0.2\\,\\Omega$ and $0.4\\,\\Omega$."
+            },
+            {
+              "step_no": 5,
+              "part_label": "(iii)",
+              "plain_english_move": "Treat the parallel pair as a single cell $(\\varepsilon_{\\text{eq}}, r_{\\text{eq}})$ feeding the external $4\\,\\Omega$ resistor.",
+              "math_latex": "I = \\frac{\\varepsilon_{\\text{eq}}}{R + r_{\\text{eq}}} = \\frac{4}{4 + \\frac{2}{15}}",
+              "cbse_marks": 0.5,
+              "tickable_check": "Added $r_{\\text{eq}}$ to $R = 4\\,\\Omega$ in the denominator."
+            },
+            {
+              "step_no": 6,
+              "part_label": "(iii)",
+              "plain_english_move": "Simplify the fraction to find the load current $I$.",
+              "math_latex": "I = \\frac{4}{\\frac{62}{15}} = \\frac{60}{62} = \\frac{30}{31}\\,\\text{A} \\approx 0.97\\,\\text{A}",
+              "cbse_marks": 0.5,
+              "tickable_check": "Kept exact fraction $2/15$ until the final step so rounding stayed accurate."
+            }
+          ],
+          "final_answer_latex": "\\varepsilon_{\\text{eq}} = 4\\,\\text{V}, \\quad r_{\\text{eq}} = \\frac{2}{15}\\,\\Omega \\approx 0.13\\,\\Omega, \\quad I = \\frac{30}{31}\\,\\text{A} \\approx 0.97\\,\\text{A}",
+          "common_trap": "Taking the simple average $(3 + 6)/2 = 4.5\\,\\text{V}$ ignores the unequal internal resistances $0.2\\,\\Omega$ and $0.4\\,\\Omega$."
+        }
+      },
+      {
+        "id": "P13",
+        "drill_type": "spot_the_mistake",
+        "priority": "high",
+        "cbse_marks": 2,
+        "formula_ids": ["F03", "F04", "F06"],
+        "archetype_ids": ["A03"],
+        "visual_refs": [],
+        "source_tag": "CBSE 2025 (55/1/3 Q2)",
+        "problem_latex": "Two cylindrical conductors A and B of the same metal have lengths in the ratio $l_A : l_B = 1 : 2$ and radii in the ratio $r_A : r_B = 2 : 3$. They are connected in parallel across a battery. Find the ratio $v_A / v_B$ of the electron drift velocities in them.",
+        "flawed_solution_lines": [
+          {
+            "line_no": 1,
+            "text_latex": "\\frac{l_A}{l_B} = \\frac{1}{2} \\quad \\text{and} \\quad \\frac{r_A}{r_B} = \\frac{2}{3}"
+          },
+          {
+            "line_no": 2,
+            "text_latex": "\\text{Connected in parallel across the same battery, } V_A = V_B = V"
+          },
+          {
+            "line_no": 3,
+            "text_latex": "\\text{Using } v_d = \\frac{I}{n e A} \\text{ with same } I \\text{ gives } \\frac{v_A}{v_B} = \\frac{A_B}{A_A} = \\left(\\frac{r_B}{r_A}\\right)^2"
+          },
+          {
+            "line_no": 4,
+            "text_latex": "\\frac{v_A}{v_B} = \\left(\\frac{3}{2}\\right)^2 = \\frac{9}{4}"
+          }
+        ],
+        "broken_line_no": 3,
+        "why_it_fails": "Line 3 treats the current $I$ as identical in both wires, which is only true in series. In parallel, both wires share the same voltage $V$ while carrying different currents, so you must use $v_d = \\frac{e V \\tau}{m l}$—where cross-sectional area and radius cancel out completely.",
+        "corrected_line_latex": "v_d = \\frac{e E \\tau}{m} = \\frac{e V \\tau}{m l} \\implies \\frac{v_A}{v_B} = \\frac{l_B}{l_A} = \\frac{2}{1}",
+        "correct_final_answer_latex": "\\frac{v_A}{v_B} = 2",
+        "common_trap": "Using $v_d \\propto 1/A$ blindly whenever radii are given; always check first whether the wires are in series (same $I$) or parallel (same $V$)."
+      },
+      {
+        "id": "P14",
+        "drill_type": "spot_the_mistake",
+        "priority": "high",
+        "cbse_marks": 2,
+        "formula_ids": ["F11", "F12"],
+        "archetype_ids": ["A12"],
+        "visual_refs": [],
+        "source_tag": "NCERT Exemplar 3.24",
+        "problem_latex": "Two cells of emfs $\\varepsilon_1 = 6\\,\\text{V}$ (internal resistance $r_1 = 2\\,\\Omega$) and $\\varepsilon_2 = 4\\,\\text{V}$ (internal resistance $r_2 = 8\\,\\Omega$) are connected in opposition in a closed loop. Find the current in the loop and the terminal potential difference across the cells.",
+        "flawed_solution_lines": [
+          {
+            "line_no": 1,
+            "text_latex": "\\varepsilon_{\\text{net}} = \\varepsilon_1 - \\varepsilon_2 = 6 - 4 = 2\\,\\text{V}"
+          },
+          {
+            "line_no": 2,
+            "text_latex": "r_{\\text{eq}} = r_2 - r_1 = 8 - 2 = 6\\,\\Omega"
+          },
+          {
+            "line_no": 3,
+            "text_latex": "I = \\frac{\\varepsilon_{\\text{net}}}{r_{\\text{eq}}} = \\frac{2}{6} = 0.33\\,\\text{A}"
+          },
+          {
+            "line_no": 4,
+            "text_latex": "V = \\varepsilon_1 - I r_1 = 6 - (0.33)(2) = 5.33\\,\\text{V}"
+          }
+        ],
+        "broken_line_no": 2,
+        "why_it_fails": "Reversing a cell's polarity subtracts its emf, never its internal resistance. Both electrolytes still oppose the current in series, so internal resistances always add as $r_1 + r_2$.",
+        "corrected_line_latex": "r_{\\text{eq}} = r_1 + r_2 = 2 + 8 = 10\\,\\Omega \\implies I = \\frac{2}{10} = 0.2\\,\\text{A}",
+        "correct_final_answer_latex": "I = 0.2\\,\\text{A} \\quad \\text{and} \\quad V = \\varepsilon_1 - I r_1 = 5.6\\,\\text{V}",
+        "common_trap": "Subtracting internal resistances when cells oppose each other, or forgetting that the weaker $4\\,\\text{V}$ cell is being charged ($V = 4 + 0.2 \\times 8 = 5.6\\,\\text{V}$)."
+      },
+      {
+        "id": "P15",
+        "drill_type": "case_study_4m",
+        "priority": "high",
+        "cbse_marks": 4,
+        "formula_ids": ["F02", "F04", "F05", "F06", "F08", "F09"],
+        "archetype_ids": ["A20", "A03", "A08"],
+        "visual_refs": ["PHY12-CH03-FIG08@0"],
+        "source_tag": "CBSE 2025 (55/7/1 Q29)",
+        "passage_latex": "In a metallic conductor, free electrons undergo rapid random thermal motion and collide repeatedly with heavy fixed lattice ions, so their average thermal velocity is zero. When an electric field $\\vec{E}$ is applied, electrons acquire a steady average drift velocity $\\vec{v}_d$ with mean collision time (relaxation time) $\\tau$. The magnitude of drift velocity per unit electric field defines electron mobility $\\mu = v_d / E$. Combining $I = n e A v_d$ with $\\vec{v}_d = -\\frac{e\\vec{E}}{m}\\tau$ yields the microscopic conductivity $\\sigma = \\frac{n e^2 \\tau}{m}$ and resistivity $\\rho = \\frac{1}{\\sigma}$, which explains how metals respond to heating and changes in cross-section.",
+        "sub_questions": [
+          {
+            "part_label": "(i)",
+            "cbse_marks": 1,
+            "question_latex": "Two cylindrical wires A and B made of the same metal at the same temperature are joined in series to a battery. The length and radius of B are both twice those of A. Find the ratio of electron mobilities $\\mu_A / \\mu_B$.",
+            "checkpoint_hint": "Write mobility $\\mu$ in terms of $e, \\tau,$ and $m$ and check whether length or radius appears anywhere.",
+            "solution_steps": [
+              {
+                "step_no": 1,
+                "plain_english_move": "Express electron mobility using relaxation time $\\tau$ and electron mass $m$.",
+                "math_latex": "\\mu = \\frac{v_d}{E} = \\frac{e \\tau}{m}",
+                "cbse_marks": 0.5,
+                "tickable_check": "Noted that $\\mu$ depends only on the material ($\\tau$) and temperature, not on wire size or $E$."
+              },
+              {
+                "step_no": 2,
+                "plain_english_move": "Since both wires are the same metal at the same temperature, their relaxation times match, so their mobilities are equal.",
+                "math_latex": "\\frac{\\mu_A}{\\mu_B} = 1",
+                "cbse_marks": 0.5,
+                "tickable_check": "Ignored the $2l$ and $2r$ distractors and gave the ratio as $1$."
+              }
+            ],
+            "final_answer_latex": "\\frac{\\mu_A}{\\mu_B} = 1"
+          },
+          {
+            "part_label": "(ii)",
+            "cbse_marks": 1,
+            "question_latex": "A wire of length $0.5\\,\\text{m}$ and cross-sectional area $1.0 \\times 10^{-7}\\,\\text{m}^2$ is connected across a $2\\,\\text{V}$ battery, which maintains a current of $1.5\\,\\text{A}$ in it. Calculate the electrical conductivity $\\sigma$ of the wire material.",
+            "checkpoint_hint": "Find resistance $R = V/I$ first, then invert $R = \\rho l / A$ to get $\\sigma = l / (R A)$.",
+            "solution_steps": [
+              {
+                "step_no": 1,
+                "plain_english_move": "Calculate the resistance of the wire using Ohm's law.",
+                "math_latex": "R = \\frac{V}{I} = \\frac{2}{1.5} = \\frac{4}{3}\\,\\Omega",
+                "cbse_marks": 0.5,
+                "tickable_check": "Kept $R = 4/3\\,\\Omega$ exact to avoid rounding error."
+              },
+              {
+                "step_no": 2,
+                "plain_english_move": "Substitute $l, R,$ and $A$ into $\\sigma = \\frac{1}{\\rho} = \\frac{l}{R A}$.",
+                "math_latex": "\\sigma = \\frac{0.5}{\\left(\\frac{4}{3}\\right)(1.0 \\times 10^{-7})} = 3.75 \\times 10^{6}\\,\\Omega^{-1}\\text{m}^{-1}",
+                "cbse_marks": 0.5,
+                "tickable_check": "Got $3.75 \\times 10^6$ with SI unit $\\Omega^{-1}\\text{m}^{-1}$ (or $\\text{S m}^{-1}$)."
+              }
+            ],
+            "final_answer_latex": "\\sigma = 3.75 \\times 10^{6}\\,\\Omega^{-1}\\text{m}^{-1}"
+          },
+          {
+            "part_label": "(iii)",
+            "cbse_marks": 1,
+            "question_latex": "The temperature coefficient of resistance of nichrome is $1.70 \\times 10^{-4}\\,^\\circ\\text{C}^{-1}$. By how much must its temperature be raised to increase its resistance by $8.5\\%$?",
+            "checkpoint_hint": "Convert $8.5\\%$ into the fractional change $\\Delta R / R_0 = 0.085$ and use $\\Delta R / R_0 = \\alpha \\Delta T$.",
+            "solution_steps": [
+              {
+                "step_no": 1,
+                "plain_english_move": "Set the fractional increase in resistance equal to $\\alpha \\Delta T$.",
+                "math_latex": "\\frac{\\Delta R}{R_0} = \\alpha \\Delta T \\Rightarrow 0.085 = (1.70 \\times 10^{-4}) \\Delta T",
+                "cbse_marks": 0.5,
+                "tickable_check": "Converted $8.5\\%$ to $0.085$ rather than plugging in $8.5$."
+              },
+              {
+                "step_no": 2,
+                "plain_english_move": "Divide $0.085$ by $1.70 \\times 10^{-4}$ to find the temperature rise $\\Delta T$.",
+                "math_latex": "\\Delta T = \\frac{0.085}{1.70 \\times 10^{-4}} = 500\\,^\\circ\\text{C}",
+                "cbse_marks": 0.5,
+                "tickable_check": "Checked $0.085 / 1.7 = 0.05$, and $0.05 \\times 10^4 = 500\\,^\\circ\\text{C}$."
+              }
+            ],
+            "final_answer_latex": "\\Delta T = 500\\,^\\circ\\text{C}"
+          },
+          {
+            "part_label": "(iv)",
+            "cbse_marks": 1,
+            "question_latex": "A steady current $I$ flows through the stepped non-uniform copper wire shown in the figure. State whether electric field $E$, current density $j$, and drift speed $v_d$ remain constant or change across the three sections, and identify which section has their largest values.",
+            "checkpoint_hint": "In series segments with steady current, $I$ stays locked everywhere; express $j, v_d,$ and $E$ in terms of $I$ and cross-sectional area $A$.",
+            "solution_steps": [
+              {
+                "step_no": 1,
+                "plain_english_move": "Write $j, v_d,$ and $E$ in terms of the same steady current $I$ and local area $A$.",
+                "math_latex": "j = \\frac{I}{A}, \\quad v_d = \\frac{I}{n e A}, \\quad E = \\rho j = \\frac{\\rho I}{A}",
+                "cbse_marks": 0.5,
+                "tickable_check": "Showed that all three quantities scale inversely with cross-sectional area $A$."
+              },
+              {
+                "step_no": 2,
+                "plain_english_move": "Conclude that all three quantities change from section to section and peak where the wire is narrowest.",
+                "math_latex": "E, j, v_d \\propto \\frac{1}{A} \\implies \\text{all three change and are largest in the narrowest } (r/3) \\text{ section}",
+                "cbse_marks": 0.5,
+                "tickable_check": "Named the narrowest segment ($r/3$) as having the highest $E, j,$ and $v_d$."
+              }
+            ],
+            "final_answer_latex": "\\text{All three } (E, j, v_d) \\text{ change; each is largest in the narrowest } (r/3) \\text{ section}"
+          }
+        ]
+      },
+      {
+        "id": "P16",
+        "drill_type": "board_pyq_subjective",
+        "priority": "high",
+        "cbse_marks": 2,
+        "formula_ids": ["F10", "F16"],
+        "archetype_ids": ["A09"],
+        "visual_refs": ["PHY12-CH03-M02@0"],
+        "source_tag": "CBSE 2025 (55/4/1 Q17)",
+        "stage_1_prompt": {
+          "question_latex": "Three identical bulbs P, Q, and S (each of resistance $R$) are connected to a battery as shown, with bulb S in series with the parallel branches containing P (with key K) and Q. Compare the brightness of (i) bulbs P and Q with bulb S when key K is closed, and (ii) bulbs S and Q when key K is opened. Justify both answers.",
+          "given_finder_cue": "Brightness depends on power $P = I^2 R$. Since all three bulbs have the same resistance $R$, compare the current through each bulb in both switch states.",
+          "sub_parts_count": 2
+        },
+        "stage_2_checkpoint": {
+          "key_laws_or_formulas_latex": "P = I^2 R \\quad \\text{with} \\quad I_S = I_P + I_Q",
+          "setup_hint": "When K is closed, total current $I$ passes through S and splits equally between P and Q. When K is open, branch P is dead so S and Q sit in pure series."
+        },
+        "stage_3_solution_rubric": {
+          "steps": [
+            {
+              "step_no": 1,
+              "part_label": "(i)",
+              "plain_english_move": "When key K is closed, let total current $I$ pass through S; because P and Q are identical in parallel, the current splits equally.",
+              "math_latex": "I_S = I \\quad \\text{and} \\quad I_P = I_Q = \\frac{I}{2}",
+              "cbse_marks": 0.5,
+              "tickable_check": "Split the current $I$ into $I/2$ for P and $I/2$ for Q."
+            },
+            {
+              "step_no": 2,
+              "part_label": "(i)",
+              "plain_english_move": "Compare powers using $P = I^2 R$: bulbs P and Q glow equally bright, each at one-fourth the power of bulb S.",
+              "math_latex": "P_S = I^2 R \\quad \\text{and} \\quad P_P = P_Q = \\left(\\frac{I}{2}\\right)^2 R = \\frac{1}{4} P_S",
+              "cbse_marks": 0.5,
+              "tickable_check": "Stated that P and Q have equal brightness and both are dimmer than S."
+            },
+            {
+              "step_no": 3,
+              "part_label": "(ii)",
+              "plain_english_move": "When key K is opened, no current flows in branch P, so bulbs S and Q are in series and carry the same current $I'$.",
+              "math_latex": "I_P = 0 \\quad \\text{and} \\quad I'_S = I'_Q = I' = \\frac{V}{2 R}",
+              "cbse_marks": 0.5,
+              "tickable_check": "Noted that S and Q now carry identical current $I'$ in series."
+            },
+            {
+              "step_no": 4,
+              "part_label": "(ii)",
+              "plain_english_move": "Apply $P = I'^2 R$ to both bulbs: equal current and equal resistance give identical brightness.",
+              "math_latex": "P'_S = P'_Q = I'^2 R \\implies \\text{S and Q glow with equal brightness}",
+              "cbse_marks": 0.5,
+              "tickable_check": "Concluded S and Q glow equally bright (with S dimmer and Q brighter than before)."
+            }
+          ],
+          "final_answer_latex": "\\text{(i) } P_P = P_Q = \\frac{1}{4} P_S \\text{ (P, Q dimmer than S)}; \\quad \\text{(ii) } P'_S = P'_Q \\text{ (S and Q equally bright)}",
+          "common_trap": "Claiming bulb S stays at the exact same brightness after opening key K ignores that removing parallel branch P increases total circuit resistance and lowers the main current."
+        }
+      },
+      {
+        "id": "P17",
+        "drill_type": "pen_paper_numerical",
+        "priority": "medium",
+        "cbse_marks": 3,
+        "formula_ids": ["F03", "F04", "F06"],
+        "archetype_ids": ["A02"],
+        "visual_refs": ["PHY12-CH03-FIG02@0"],
+        "source_tag": "CBSE 2024 (2255/5/3 Q28)",
+        "stage_1_prompt": {
+          "question_latex": "A potential difference of $1.0\\,\\text{V}$ is applied across a conductor of length $5.0\\,\\text{m}$ and cross-sectional area $1.0\\,\\text{mm}^2$. When a current of $4.25\\,\\text{A}$ flows through the conductor, calculate (i) the drift speed, and (ii) the relaxation time of free electrons. (Given $n = 8.5 \\times 10^{28}\\,\\text{m}^{-3}$, $e = 1.6 \\times 10^{-19}\\,\\text{C}$, $m = 9.1 \\times 10^{-31}\\,\\text{kg}$)",
+          "given_finder_cue": "Convert $1.0\\,\\text{mm}^2$ to $1.0 \\times 10^{-6}\\,\\text{m}^2$ first. Notice $4.25 / 8.5 = 0.5$, which makes the drift speed arithmetic clean."
+        },
+        "stage_2_checkpoint": {
+          "formula_latex": "v_d = \\frac{I}{n e A}, \\quad E = \\frac{V}{l}, \\quad \\tau = \\frac{m v_d}{e E}",
+          "substituted_setup_latex": "v_d = \\frac{4.25}{(8.5 \\times 10^{28})(1.6 \\times 10^{-19})(1.0 \\times 10^{-6})} \\quad \\text{and} \\quad E = \\frac{1.0}{5.0}"
+        },
+        "stage_3_solution_rubric": {
+          "steps": [
+            {
+              "step_no": 1,
+              "part_label": "(i)",
+              "plain_english_move": "Convert cross-sectional area into SI units ($\\text{m}^2$) and write the current-drift formula.",
+              "math_latex": "A = 1.0 \\times 10^{-6}\\,\\text{m}^2 \\quad \\text{and} \\quad v_d = \\frac{I}{n e A}",
+              "cbse_marks": 0.5,
+              "tickable_check": "Converted $\\text{mm}^2$ to $10^{-6}\\,\\text{m}^2$ (not $10^{-3}$)."
+            },
+            {
+              "step_no": 2,
+              "part_label": "(i)",
+              "plain_english_move": "Substitute $I, n, e,$ and $A$ into the drift-speed equation.",
+              "math_latex": "v_d = \\frac{4.25}{(8.5 \\times 10^{28})(1.6 \\times 10^{-19})(1.0 \\times 10^{-6})}",
+              "cbse_marks": 0.5,
+              "tickable_check": "Grouped the powers of ten: $10^{28} \\times 10^{-19} \\times 10^{-6} = 10^{3}$."
+            },
+            {
+              "step_no": 3,
+              "part_label": "(i)",
+              "plain_english_move": "Use $4.25 / 8.5 = 0.5$ and divide by $1.6 \\times 10^3$ to find $v_d$.",
+              "math_latex": "v_d = \\frac{0.5}{1.6 \\times 10^3} = 3.125 \\times 10^{-4}\\,\\text{m s}^{-1}",
+              "cbse_marks": 0.5,
+              "tickable_check": "Checked magnitude is a fraction of a $\\text{mm s}^{-1}$ ($0.3125\\,\\text{mm s}^{-1}$), normal for metals."
+            },
+            {
+              "step_no": 4,
+              "part_label": "(ii)",
+              "plain_english_move": "Calculate the uniform electric field inside the conductor from $E = V / l$.",
+              "math_latex": "E = \\frac{V}{l} = \\frac{1.0}{5.0} = 0.2\\,\\text{V m}^{-1}",
+              "cbse_marks": 0.5,
+              "tickable_check": "Divided voltage by length ($5.0\\,\\text{m}$) to get $E = 0.2\\,\\text{V m}^{-1}$."
+            },
+            {
+              "step_no": 5,
+              "part_label": "(ii)",
+              "plain_english_move": "Rearrange $v_d = \\frac{e E \\tau}{m}$ for $\\tau$ and substitute all SI values.",
+              "math_latex": "\\tau = \\frac{m v_d}{e E} = \\frac{(9.1 \\times 10^{-31})(3.125 \\times 10^{-4})}{(1.6 \\times 10^{-19})(0.2)}",
+              "cbse_marks": 0.5,
+              "tickable_check": "Kept $m$ in numerator and $e E$ in denominator."
+            },
+            {
+              "step_no": 6,
+              "part_label": "(ii)",
+              "plain_english_move": "Simplify the numbers and powers of ten ($10^{-35} / 10^{-19} = 10^{-16}$) to obtain $\\tau$.",
+              "math_latex": "\\tau = \\frac{28.44 \\times 10^{-35}}{0.32 \\times 10^{-19}} = 8.89 \\times 10^{-15}\\,\\text{s}",
+              "cbse_marks": 0.5,
+              "tickable_check": "Verified $\\tau$ is on the realistic metal collision scale of $10^{-14}\\,\\text{s}$ to $10^{-15}\\,\\text{s}$."
+            }
+          ],
+          "final_answer_latex": "v_d = 3.125 \\times 10^{-4}\\,\\text{m s}^{-1} \\quad \\text{and} \\quad \\tau = 8.89 \\times 10^{-15}\\,\\text{s}",
+          "common_trap": "Converting $1.0\\,\\text{mm}^2$ as $10^{-3}\\,\\text{m}^2$ instead of $(10^{-3}\\,\\text{m})^2 = 10^{-6}\\,\\text{m}^2$ makes both $v_d$ and $\\tau$ wrong by a factor of $1000$."
+        }
+      },
+      {
+        "id": "P18",
+        "drill_type": "pen_paper_numerical",
+        "priority": "medium",
+        "cbse_marks": 2,
+        "formula_ids": ["F01"],
+        "archetype_ids": ["A01"],
+        "visual_refs": ["PHY12-CH03-GRF06"],
+        "source_tag": "CBSE 2025 (55/4/1 Q22)",
+        "stage_1_prompt": {
+          "question_latex": "The graph shows the current $I$ passing through a wire cross-section over two separate time intervals: a steady pulse of $2.0\\,\\text{A}$ from $t = 1\\,\\text{s}$ to $t = 2\\,\\text{s}$ (charge $Q_1$), and a linear ramp rising from $0\\,\\text{A}$ to $1.5\\,\\text{A}$ between $t = 4\\,\\text{s}$ and $t = 6\\,\\text{s}$ (charge $Q_2$). Calculate $Q_1$ and $Q_2$, and find the ratio $Q_1 / Q_2$.",
+          "given_finder_cue": "Total charge passing in any time interval equals the geometric area under the $I$-$t$ graph: rectangle area for $Q_1$ and triangle area for $Q_2$."
+        },
+        "stage_2_checkpoint": {
+          "formula_latex": "q = \\int I\\,dt = \\text{Area under } I\\text{-}t \\text{ graph}",
+          "substituted_setup_latex": "Q_1 = (2 - 1)(2.0) \\quad \\text{and} \\quad Q_2 = \\frac{1}{2}(6 - 4)(1.5)"
+        },
+        "stage_3_solution_rubric": {
+          "steps": [
+            {
+              "step_no": 1,
+              "plain_english_move": "State that charge transferred equals the area enclosed between the $I$-$t$ curve and the time axis.",
+              "math_latex": "q = \\int I\\,dt = \\text{Area under } I\\text{-}t \\text{ curve}",
+              "cbse_marks": 0.5,
+              "tickable_check": "Connected total charge $q$ directly to the area under the $I$-$t$ graph."
+            },
+            {
+              "step_no": 2,
+              "plain_english_move": "Find $Q_1$ from the area of the rectangle of base $2 - 1 = 1\\,\\text{s}$ and height $2.0\\,\\text{A}$.",
+              "math_latex": "Q_1 = (2 - 1) \\times 2.0 = 2.0\\,\\text{C}",
+              "cbse_marks": 0.5,
+              "tickable_check": "Used time width $\\Delta t = 1\\,\\text{s}$, not the endpoint $t = 2\\,\\text{s}$."
+            },
+            {
+              "step_no": 3,
+              "plain_english_move": "Find $Q_2$ from the area of the right triangle of base $6 - 4 = 2\\,\\text{s}$ and height $1.5\\,\\text{A}$.",
+              "math_latex": "Q_2 = \\frac{1}{2} \\times (6 - 4) \\times 1.5 = 1.5\\,\\text{C}",
+              "cbse_marks": 0.5,
+              "tickable_check": "Included the $\\frac{1}{2}$ factor for the triangular ramp."
+            },
+            {
+              "step_no": 4,
+              "plain_english_move": "Take the ratio $Q_1 / Q_2$ and compare the two charges.",
+              "math_latex": "\\frac{Q_1}{Q_2} = \\frac{2.0}{1.5} = \\frac{4}{3} \\implies Q_1 > Q_2",
+              "cbse_marks": 0.5,
+              "tickable_check": "Reduced $2.0 / 1.5$ cleanly to $4 : 3$."
+            }
+          ],
+          "final_answer_latex": "Q_1 = 2.0\\,\\text{C}, \\quad Q_2 = 1.5\\,\\text{C}, \\quad \\frac{Q_1}{Q_2} = \\frac{4}{3}",
+          "common_trap": "Forgetting the $\\frac{1}{2}$ factor on the ramp triangle makes $Q_2 = 3.0\\,\\text{C}$ and flips the comparison to $Q_2 > Q_1$."
+        }
+      },
+      {
+        "id": "P19",
+        "drill_type": "pen_paper_numerical",
+        "priority": "medium",
+        "cbse_marks": 2,
+        "formula_ids": ["F11", "F12", "F13"],
+        "archetype_ids": ["A14"],
+        "visual_refs": [],
+        "source_tag": "CBSE 2024 (55(B) Q17)",
+        "stage_1_prompt": {
+          "question_latex": "Two identical cells, each of emf $\\varepsilon$ and internal resistance $r$, are connected in series with an external resistor of $8\\,\\Omega$, sending a current of $1.5\\,\\text{A}$. When the same two cells are connected in parallel across the same $8\\,\\Omega$ resistor, the current is $1.0\\,\\text{A}$. Calculate the internal resistance $r$ and emf $\\varepsilon$ of each cell.",
+          "given_finder_cue": "In series, two identical cells give $(2\\varepsilon, 2r)$. In parallel, they give $(\\varepsilon, r/2)$. Write $I = \\varepsilon_{\\text{eq}} / (R + r_{\\text{eq}})$ for each case and solve the two linear equations."
+        },
+        "stage_2_checkpoint": {
+          "formula_latex": "I_s = \\frac{2\\varepsilon}{R + 2r} \\quad \\text{and} \\quad I_p = \\frac{\\varepsilon}{R + r/2}",
+          "substituted_setup_latex": "1.5 = \\frac{2\\varepsilon}{8 + 2r} \\quad \\text{and} \\quad 1.0 = \\frac{\\varepsilon}{8 + r/2}"
+        },
+        "stage_3_solution_rubric": {
+          "steps": [
+            {
+              "step_no": 1,
+              "plain_english_move": "Write the series-circuit current equation with $\\varepsilon_s = 2\\varepsilon$ and $r_s = 2r$, then express $\\varepsilon$ in terms of $r$.",
+              "math_latex": "1.5 = \\frac{2\\varepsilon}{8 + 2r} \\Rightarrow 2\\varepsilon = 12 + 3r \\Rightarrow \\varepsilon = 6 + 1.5 r",
+              "cbse_marks": 0.5,
+              "tickable_check": "Doubled both $\\varepsilon$ and $r$ for two identical cells in series."
+            },
+            {
+              "step_no": 2,
+              "plain_english_move": "Write the parallel-circuit current equation with $\\varepsilon_p = \\varepsilon$ and $r_p = r/2$.",
+              "math_latex": "1.0 = \\frac{\\varepsilon}{8 + 0.5 r} \\Rightarrow \\varepsilon = 8 + 0.5 r",
+              "cbse_marks": 0.5,
+              "tickable_check": "Kept emf as $\\varepsilon$ and halved internal resistance to $r/2$ in parallel."
+            },
+            {
+              "step_no": 3,
+              "plain_english_move": "Equate the two expressions for $\\varepsilon$ and solve for internal resistance $r$.",
+              "math_latex": "6 + 1.5 r = 8 + 0.5 r \\Rightarrow r = 2\\,\\Omega",
+              "cbse_marks": 0.5,
+              "tickable_check": "Solved $1.0 r = 2$ to get $r = 2\\,\\Omega$."
+            },
+            {
+              "step_no": 4,
+              "plain_english_move": "Substitute $r = 2\\,\\Omega$ back into $\\varepsilon = 8 + 0.5 r$ and verify with the series equation.",
+              "math_latex": "\\varepsilon = 8 + 0.5(2) = 9\\,\\text{V}",
+              "cbse_marks": 0.5,
+              "tickable_check": "Verified series current $18 / (8 + 4) = 1.5\\,\\text{A}$ and parallel current $9 / (8 + 1) = 1.0\\,\\text{A}$."
+            }
+          ],
+          "final_answer_latex": "r = 2\\,\\Omega \\quad \\text{and} \\quad \\varepsilon = 9\\,\\text{V}",
+          "common_trap": "Writing parallel emf as $2\\varepsilon$ or keeping parallel internal resistance as $r$ instead of $r/2$ breaks the second equation."
+        }
+      },
+      {
+        "id": "P20",
+        "drill_type": "board_pyq_subjective",
+        "priority": "low",
+        "cbse_marks": 2,
+        "formula_ids": ["F08", "F09"],
+        "archetype_ids": ["A07"],
+        "trap_ids": ["T06", "T10"],
+        "visual_refs": [],
+        "source_tag": "CBSE 2025 (55(B) Q28) & 2026 (55/2/3 Q20)",
+        "stage_1_prompt": {
+          "question_latex": "(a) Using the microscopic formula for resistivity, explain why the resistivity of a metal increases whereas that of a semiconductor decreases when temperature rises. (b) Why are alloys like manganin or constantan preferred over copper for making standard laboratory resistors?",
+          "given_finder_cue": "Start part (a) with $\\rho = \\frac{m}{n e^2 \\tau}$ and compare how $n$ and $\\tau$ respond to heat in metals versus semiconductors. For part (b), state two material properties of manganin.",
+          "sub_parts_count": 2
+        },
+        "stage_2_checkpoint": {
+          "key_laws_or_formulas_latex": "\\rho = \\frac{m}{n e^2 \\tau} \\quad \\text{and} \\quad \\rho_T = \\rho_0[1 + \\alpha(T - T_0)]",
+          "setup_hint": "Contrast constant $n$ with falling $\\tau$ in metals against rapidly rising $n$ in semiconductors, then link standard resistors to very small $\\alpha$ and high $\\rho$."
+        },
+        "stage_3_solution_rubric": {
+          "steps": [
+            {
+              "step_no": 1,
+              "part_label": "(a)",
+              "plain_english_move": "For metals, raising temperature makes lattice ions vibrate faster so collisions happen sooner ($\\tau$ decreases), while free-electron density $n$ stays nearly constant, so $\\rho = \\frac{m}{n e^2 \\tau}$ increases.",
+              "math_latex": "\\text{Metals: } n \\approx \\text{const}, \\; \\tau \\downarrow \\implies \\rho = \\frac{m}{n e^2 \\tau} \\uparrow",
+              "cbse_marks": 0.5,
+              "tickable_check": "Explicitly stated BOTH that $\\tau$ decreases AND that $n$ stays nearly unchanged in metals."
+            },
+            {
+              "step_no": 2,
+              "part_label": "(a)",
+              "plain_english_move": "For semiconductors, heating frees far more charge carriers so $n$ rises steeply enough to outweigh the drop in $\\tau$, causing $\\rho$ to decrease.",
+              "math_latex": "\\text{Semiconductors: } n \\uparrow\\uparrow \\text{ outweighs } \\tau \\downarrow \\implies \\rho \\downarrow",
+              "cbse_marks": 0.5,
+              "tickable_check": "Explained that the rapid rise in carrier density $n$ dominates over falling $\\tau$."
+            },
+            {
+              "step_no": 3,
+              "part_label": "(b)",
+              "plain_english_move": "State that manganin and constantan have a very small temperature coefficient of resistance ($\\alpha$), so their resistance stays steady even when current warms the wire.",
+              "math_latex": "\\alpha_{\\text{alloy}} \\ll \\alpha_{\\text{Cu}} \\implies \\Delta R \\approx 0 \\text{ during heating}",
+              "cbse_marks": 0.5,
+              "tickable_check": "Named very low temperature coefficient $\\alpha$ (weak temperature dependence)."
+            },
+            {
+              "step_no": 4,
+              "part_label": "(b)",
+              "plain_english_move": "Add that their high resistivity $\\rho$ lets a compact coil provide a large standard resistance without needing a long length of wire.",
+              "math_latex": "\\text{High } \\rho \\implies \\text{required } R \\text{ achieved with short, compact wire}",
+              "cbse_marks": 0.5,
+              "tickable_check": "Included high resistivity as the second practical advantage for compact coils."
+            }
+          ],
+          "final_answer_latex": "\\text{(a) Metals: } \\tau\\downarrow, n\\text{ fixed } \\Rightarrow \\rho\\uparrow; \\text{ Semiconductors: } n\\uparrow\\uparrow \\Rightarrow \\rho\\downarrow; \\quad \\text{(b) Very low } \\alpha \\text{ and high } \\rho",
+          "common_trap": "Writing only that $\\tau$ decreases in metals without mentioning that $n$ stays almost constant loses $0.5\\,\\text{M}$ in board marking schemes."
+        }
+      }
+    ]
+  }
+},
+
+{
+  "batch_meta": {
+    "chapter_id": "PHY12-CH03",
+    "batch": 3,
+    "total_batches": 3,
+    "level_key": "level_3_topper",
+    "is_final": true
+  },
+  "level_3_topper": {
+    "tier_goal": "Lock 70/70 accuracy with NCERT and Exemplar Assertion-Reason traps, disguised bridges, steady-state RC and non-ohmic graph twists, and Section E multi-loop and symmetry circuits.",
+    "items": [
+      {
+        "id": "P21",
+        "drill_type": "assertion_reason_trap",
+        "priority": "high",
+        "cbse_marks": 1,
+        "formula_ids": ["F15"],
+        "archetype_ids": ["A16"],
+        "trap_ids": ["T12"],
+        "visual_refs": [],
+        "source_tag": "CBSE 2026 (55/3/1 Q13)",
+        "assertion_latex": "In a balanced Wheatstone bridge circuit, if we interchange the positions of the cell and the galvanometer, the balance condition $\\frac{P}{Q} = \\frac{R}{S}$ remains unchanged.",
+        "reason_latex": "Since $\\frac{P}{Q} = \\frac{R}{S}$ is algebraically equivalent to $\\frac{P}{R} = \\frac{Q}{S}$, the new ratio condition after swapping is still satisfied.",
+        "correct_option": "A",
+        "verdict_breakdown": "Both Assertion and Reason are true, and Reason directly explains Assertion. Swapping the battery diagonal and the galvanometer diagonal turns the balance check from $\\frac{P}{Q} = \\frac{R}{S}$ into $\\frac{P}{R} = \\frac{Q}{S}$, which holds automatically because cross-multiplying either equation gives $P S = Q R$.",
+        "common_trap": "Assuming the balance breaks simply because the current paths through the four resistors change after swapping the battery and galvanometer.",
+        "topper_tip": "Memorize the diagonal product rule $P S = Q R$: swapping the battery and galvanometer never changes which two resistors sit opposite each other."
+      },
+      {
+        "id": "P22",
+        "drill_type": "assertion_reason_trap",
+        "priority": "high",
+        "cbse_marks": 1,
+        "formula_ids": ["F10", "F16"],
+        "archetype_ids": ["A09"],
+        "visual_refs": [],
+        "source_tag": "CBSE 2026 (55/2/1 Q16)",
+        "assertion_latex": "Two electric heaters rated $P_1$ and $P_2$ ($P_2 > P_1$) at voltage $V$ are joined in series across a DC source of voltage $V$. The total power consumed by the combination will be less than $P_1$.",
+        "reason_latex": "The power consumed by an electrical device connected across a constant DC source of voltage $V$ is directly proportional to its resistance.",
+        "correct_option": "C",
+        "verdict_breakdown": "Assertion is true because in series across the rated voltage $V$, the combined power is $P_s = \\frac{P_1 P_2}{P_1 + P_2} = P_1 \\left(\\frac{P_2}{P_1 + P_2}\\right)$, which is strictly smaller than $P_1$. Reason is false because across a constant voltage $V$, power $P = \\frac{V^2}{R}$ is inversely proportional to resistance, not directly proportional.",
+        "common_trap": "Confusing $P = I^2 R$ (valid when comparing devices sharing the same current) with $P = \\frac{V^2}{R}$ (valid across a fixed supply voltage $V$).",
+        "topper_tip": "In series at rated voltage $V$, total power is always smaller than the smallest rated appliance—just like parallel resistance is smaller than the smallest resistor."
+      },
+      {
+        "id": "P23",
+        "drill_type": "assertion_reason_trap",
+        "priority": "high",
+        "cbse_marks": 1,
+        "formula_ids": ["F04"],
+        "archetype_ids": ["A02"],
+        "trap_ids": ["T01", "T03"],
+        "visual_refs": [],
+        "source_tag": "NCERT Ex 3.1 & 3.2 (CBSE pattern)",
+        "assertion_latex": "A household bulb glows almost the instant the wall switch is closed, even though free electrons in the connecting wire drift at only a few $\\text{mm s}^{-1}$.",
+        "reason_latex": "Metallic conductors possess an extremely large free-electron number density of the order of $10^{28}$ to $10^{29}\\,\\text{m}^{-3}$.",
+        "correct_option": "B",
+        "verdict_breakdown": "Both Assertion and Reason are true statements from NCERT, but Reason does not explain Assertion. The bulb glows almost instantly because the electric field sets up along the entire wire at nearly the speed of light, nudging free electrons already inside the filament immediately. Huge electron density $n$ explains why a tiny drift speed still produces amperes of current, not why the turn-on is instant.",
+        "common_trap": "Picking option A because both facts come from the same NCERT discussion of drift velocity—always test whether the Reason actually causes the Assertion.",
+        "topper_tip": "Keep the two NCERT drift-speed explanations separate: instant switch-on comes from electric field propagation near $c$, while large current comes from huge $n$."
+      },
+      {
+        "id": "P24",
+        "drill_type": "graph_diagram_twist",
+        "priority": "high",
+        "cbse_marks": 2,
+        "formula_ids": ["F15", "F16", "F06"],
+        "archetype_ids": ["A16"],
+        "visual_refs": ["PHY12-CH03-QFIG03"],
+        "source_tag": "CBSE 2025 (55/7/3 Q17)",
+        "stage_1_prompt": {
+          "question_latex": "In the folded five-resistor network shown across a $6\\,\\text{V}$ ideal battery connected between nodes A and D, resistors are placed as $R_{AB} = 10\\,\\Omega$, $R_{BC} = 5\\,\\Omega$, $R_{CD} = 40\\,\\Omega$, with $20\\,\\Omega$ bridging A directly to C and another $20\\,\\Omega$ bridging B directly to D. Redraw the network to identify the bridge condition and calculate the current passing through the battery.",
+          "given_finder_cue": "Redraw nodes A and D on opposite ends, with B on top and C on bottom. Check the ratio $\\frac{R_{AB}}{R_{AC}}$ against $\\frac{R_{BD}}{R_{CD}}$ before trying any Kirchhoff loops."
+        },
+        "stage_2_checkpoint": {
+          "key_laws_or_formulas_latex": "\\frac{R_{AB}}{R_{AC}} = \\frac{R_{BD}}{R_{CD}} \\implies I_{BC} = 0 \\quad \\text{and} \\quad I = \\frac{V}{R_{\\text{eq}}}",
+          "setup_hint": "Verify whether the $5\\,\\Omega$ resistor between B and C carries zero current. Once dropped, collapse the upper series pair (A-B-D) and lower series pair (A-C-D) in parallel."
+        },
+        "stage_3_solution_rubric": {
+          "steps": [
+            {
+              "step_no": 1,
+              "plain_english_move": "Redraw the four outer arms between input A and output D as a Wheatstone bridge and test the balance ratio.",
+              "math_latex": "\\frac{R_{AB}}{R_{AC}} = \\frac{10}{20} = \\frac{1}{2} \\quad \\text{and} \\quad \\frac{R_{BD}}{R_{CD}} = \\frac{20}{40} = \\frac{1}{2}",
+              "cbse_marks": 0.5,
+              "tickable_check": "Proved both arm ratios equal $1/2$ before dropping the middle resistor."
+            },
+            {
+              "step_no": 2,
+              "plain_english_move": "Because the bridge is balanced, nodes B and C sit at equal potential so the $5\\,\\Omega$ resistor carries zero current and can be removed.",
+              "math_latex": "V_B = V_C \\implies I_{5\\,\\Omega} = 0",
+              "cbse_marks": 0.5,
+              "tickable_check": "Stated explicitly that $5\\,\\Omega$ is ineffective due to Wheatstone balance."
+            },
+            {
+              "step_no": 3,
+              "plain_english_move": "Add the upper series arm ($10 + 20 = 30\\,\\Omega$) and lower series arm ($20 + 40 = 60\\,\\Omega$), then combine them in parallel.",
+              "math_latex": "R_{\\text{eq}} = \\frac{30 \\times 60}{30 + 60} = \\frac{1800}{90} = 20\\,\\Omega",
+              "cbse_marks": 0.5,
+              "tickable_check": "Combined $30\\,\\Omega$ and $60\\,\\Omega$ in parallel to get $R_{\\text{eq}} = 20\\,\\Omega$."
+            },
+            {
+              "step_no": 4,
+              "plain_english_move": "Divide the battery voltage $6\\,\\text{V}$ by the equivalent resistance $20\\,\\Omega$ to find the battery current.",
+              "math_latex": "I = \\frac{V}{R_{\\text{eq}}} = \\frac{6}{20} = 0.3\\,\\text{A}",
+              "cbse_marks": 0.5,
+              "tickable_check": "Wrote final current with SI unit ($0.3\\,\\text{A}$)."
+            }
+          ],
+          "final_answer_latex": "R_{\\text{eq}} = 20\\,\\Omega \\quad \\text{and} \\quad I = 0.3\\,\\text{A}",
+          "common_trap": "Treating the three inline resistors $10\\,\\Omega, 5\\,\\Omega, 40\\,\\Omega$ as a simple series chain ignores the two bypassing $20\\,\\Omega$ branches attached at A, B, C, and D."
+        },
+        "topper_tip": "Whenever you see five resistors linked between four labeled nodes A, B, C, D, immediately sketch a diamond with the battery nodes on left and right to spot a hidden bridge."
+      },
+      {
+        "id": "P25",
+        "drill_type": "board_pyq_subjective",
+        "priority": "high",
+        "cbse_marks": 3,
+        "formula_ids": ["F14", "F15"],
+        "archetype_ids": ["A17"],
+        "visual_refs": ["PHY12-CH03-WE02@0"],
+        "source_tag": "CBSE 2026 (55/5/1 Q31)",
+        "stage_1_prompt": {
+          "question_latex": "A $6\\,\\text{V}$ ideal battery is connected across vertices A (positive side) and C (negative side) of a diamond Wheatstone bridge with upper-left arm $R_{AB} = 20\\,\\Omega$, upper-right arm $R_{BC} = 2\\,\\Omega$, lower-left arm $R_{AD} = 12\\,\\Omega$, lower-right arm $R_{DC} = 1\\,\\Omega$, and central branch $R_{BD} = 3\\,\\Omega$. Determine the magnitude and direction of the current in the $3\\,\\Omega$ branch.",
+          "given_finder_cue": "First verify the bridge is unbalanced ($20/12 \\ne 2/1$), so you cannot drop the $3\\,\\Omega$ branch. Assign $I_1$ along AB, $I_2$ along AD, and $I_g$ downward from B to D, so BC carries $I_1 - I_g$ and DC carries $I_2 + I_g$."
+        },
+        "stage_2_checkpoint": {
+          "key_laws_or_formulas_latex": "\\sum I_{\\text{in}} = \\sum I_{\\text{out}} \\quad \\text{and} \\quad \\sum \\Delta V = 0",
+          "setup_hint": "Write KVL around the left mesh (ABDA), the right mesh (BCDB), and the lower outer battery loop (ADCA). Use the right mesh first to express $I_2$ cleanly in terms of $I_1$ and $I_g$."
+        },
+        "stage_3_solution_rubric": {
+          "steps": [
+            {
+              "step_no": 1,
+              "plain_english_move": "Check the bridge ratio to confirm it is unbalanced, and label branch currents via KCL: $I_1$ in AB, $I_2$ in AD, $I_g$ from B to D, $I_1 - I_g$ in BC, and $I_2 + I_g$ in DC.",
+              "math_latex": "\\frac{20}{12} \\ne \\frac{2}{1} \\implies I_g \\ne 0",
+              "cbse_marks": 0.5,
+              "tickable_check": "Confirmed the bridge is unbalanced and reduced five branch currents to three unknowns ($I_1, I_2, I_g$)."
+            },
+            {
+              "step_no": 2,
+              "plain_english_move": "Apply KVL around left mesh ABDA to link $I_1, I_2,$ and $I_g$.",
+              "math_latex": "-20 I_1 - 3 I_g + 12 I_2 = 0 \\Rightarrow 20 I_1 - 12 I_2 + 3 I_g = 0",
+              "cbse_marks": 0.5,
+              "tickable_check": "Got $+12 I_2$ when moving from D back to A against current $I_2$."
+            },
+            {
+              "step_no": 3,
+              "plain_english_move": "Apply KVL around right mesh BCDB and solve directly for $I_2$.",
+              "math_latex": "-2(I_1 - I_g) + 1(I_2 + I_g) + 3 I_g = 0 \\Rightarrow I_2 = 2 I_1 - 6 I_g",
+              "cbse_marks": 0.5,
+              "tickable_check": "Combined all $I_g$ terms carefully: $+2 I_g + I_g + 3 I_g = +6 I_g$."
+            },
+            {
+              "step_no": 4,
+              "plain_english_move": "Substitute $I_2 = 2 I_1 - 6 I_g$ into the left-mesh equation to write both $I_1$ and $I_2$ purely in terms of $I_g$.",
+              "math_latex": "20 I_1 - 12(2 I_1 - 6 I_g) + 3 I_g = 0 \\Rightarrow I_1 = \\frac{75}{4} I_g \\quad \\text{and} \\quad I_2 = \\frac{63}{2} I_g",
+              "cbse_marks": 0.5,
+              "tickable_check": "Verified $I_2 = 2(75/4)I_g - 6 I_g = 31.5 I_g = (63/2) I_g$."
+            },
+            {
+              "step_no": 5,
+              "plain_english_move": "Apply KVL around the lower outer battery loop ADCA through the $6\\,\\text{V}$ cell.",
+              "math_latex": "6 - 12 I_2 - 1(I_2 + I_g) = 0 \\Rightarrow 13 I_2 + I_g = 6",
+              "cbse_marks": 0.5,
+              "tickable_check": "Included both the $12\\,\\Omega$ drop and the $1\\,\\Omega$ drop along the outer battery path."
+            },
+            {
+              "step_no": 6,
+              "plain_english_move": "Plug $I_2 = \\frac{63}{2} I_g$ into $13 I_2 + I_g = 6$ and solve for $I_g$. Positive sign confirms the flow goes from B to D.",
+              "math_latex": "\\frac{819}{2} I_g + I_g = 6 \\Rightarrow \\frac{821}{2} I_g = 6 \\Rightarrow I_g = \\frac{12}{821}\\,\\text{A} \\approx 0.0146\\,\\text{A}",
+              "cbse_marks": 0.5,
+              "tickable_check": "Stated exact fraction $12/821\\,\\text{A}$ (or $14.6\\,\\text{mA}$) and direction from B to D."
+            }
+          ],
+          "final_answer_latex": "I_g = \\frac{12}{821}\\,\\text{A} \\approx 14.6\\,\\text{mA} \\quad \\text{(from B to D)}",
+          "common_trap": "Assuming the middle branch can be ignored without checking $20/12 \\ne 2/1$, or forgetting the extra $+I_g$ inside the $1\\,\\Omega$ resistor in the outer loop."
+        },
+        "topper_tip": "Always solve the right mesh first to isolate one current cleanly, express both $I_1$ and $I_2$ in terms of $I_g$, and save the battery loop for the final single-line substitution."
+      },
+      {
+        "id": "P26",
+        "drill_type": "assertion_reason_trap",
+        "priority": "medium",
+        "cbse_marks": 1,
+        "formula_ids": ["F14"],
+        "archetype_ids": ["A15"],
+        "trap_ids": ["T08", "T09"],
+        "visual_refs": [],
+        "source_tag": "NCERT Exemplar 3.7 & 3.12",
+        "assertion_latex": "When steady electric current flows around a sharp bend or across a junction in a metallic wire, the linear momentum of the conduction electrons is conserved.",
+        "reason_latex": "Kirchhoff's junction rule reflects the conservation of electric charge, ensuring that no net charge piles up at a junction in steady state.",
+        "correct_option": "D",
+        "verdict_breakdown": "Assertion is false because electrons change direction at a bend or junction—tiny surface charges accumulate on the wire walls and create an electric field that pushes electrons around the corner, so their momentum vector changes. Reason is true because Kirchhoff's junction rule directly states charge conservation with zero charge buildup at any node.",
+        "common_trap": "Assuming steady current means constant electron momentum—scalar current $I$ stays unchanged around a bend, while the vector current density $\\vec{j}$ and electron velocity rotate.",
+        "topper_tip": "Charge is conserved at junctions and energy is conserved around loops, but electron momentum is never conserved in wires because the lattice and surface-charge fields exert forces."
+      },
+      {
+        "id": "P27",
+        "drill_type": "graph_diagram_twist",
+        "priority": "medium",
+        "cbse_marks": 2,
+        "formula_ids": ["F14", "F16", "F13"],
+        "archetype_ids": ["A21"],
+        "visual_refs": ["PHY12-CH03-QFIG04"],
+        "source_tag": "CBSE 2025 (55/2/1 Q17)",
+        "stage_1_prompt": {
+          "question_latex": "Three parallel branches connect nodes P and Q, with every ideal cell's negative terminal facing P and positive terminal facing Q: the top branch has a cell $V$ in series with resistor $R$, the middle branch has a cell $V$ in series with capacitor $C$, and the bottom branch has a cell $2V$ in series with resistor $2R$. In the DC steady state, find (i) the potential difference between P and Q, and (ii) the potential difference across capacitor $C$.",
+          "given_finder_cue": "In DC steady state, a fully charged capacitor acts as a broken wire ($I_C = 0$). Solve the single outer loop formed by the top and bottom branches first to get $V_Q - V_P$, then step along the middle branch."
+        },
+        "stage_2_checkpoint": {
+          "key_laws_or_formulas_latex": "I_C = 0 \\text{ (steady state)}, \\quad I = \\frac{\\varepsilon_{\\text{net}}}{R_{\\text{total}}}, \\quad V_Q - V_P = V + V_C",
+          "setup_hint": "The $2V$ bottom cell opposes the $V$ top cell around the outer loop of resistance $R + 2R$. Once you find the outer-loop current $I$, compute $V_Q - V_P$ and subtract the middle cell's emf $V$."
+        },
+        "stage_3_solution_rubric": {
+          "steps": [
+            {
+              "step_no": 1,
+              "part_label": "(i)",
+              "plain_english_move": "In steady state, no current enters the capacitor branch ($I_C = 0$), so current $I$ circulates only around the outer loop driven by the stronger $2V$ cell against the $V$ cell.",
+              "math_latex": "I_C = 0 \\quad \\text{and} \\quad I = \\frac{2V - V}{R + 2R} = \\frac{V}{3R}",
+              "cbse_marks": 0.5,
+              "tickable_check": "Blocked the middle branch cleanly and got outer-loop current $I = V / (3R)$."
+            },
+            {
+              "step_no": 2,
+              "part_label": "(i)",
+              "plain_english_move": "Move from P to Q along the top branch (crossing $-$ to $+$ across $V$, and moving against $I$ across $R$ because the top cell is being charged).",
+              "math_latex": "V_Q - V_P = V + I R = V + \\left(\\frac{V}{3R}\\right)R = \\frac{4V}{3}",
+              "cbse_marks": 0.5,
+              "tickable_check": "Cross-checked along bottom branch: $2V - I(2R) = 2V - \\frac{2V}{3} = \\frac{4V}{3}$."
+            },
+            {
+              "step_no": 3,
+              "part_label": "(ii)",
+              "plain_english_move": "Walk from P to Q along the middle branch: crossing the middle cell raises potential by $+V$, and the remaining jump to $V_Q$ sits across capacitor $C$.",
+              "math_latex": "V_P + V + V_C = V_Q \\implies V_C = (V_Q - V_P) - V",
+              "cbse_marks": 0.5,
+              "tickable_check": "Included the middle cell $V$ in the middle-branch potential equation."
+            },
+            {
+              "step_no": 4,
+              "part_label": "(ii)",
+              "plain_english_move": "Substitute $V_Q - V_P = \\frac{4V}{3}$ to find the steady voltage across capacitor $C$.",
+              "math_latex": "V_C = \\frac{4V}{3} - V = \\frac{V}{3}",
+              "cbse_marks": 0.5,
+              "tickable_check": "Subtracted $V$ from $4V/3$ to get $V_C = V/3$."
+            }
+          ],
+          "final_answer_latex": "V_{QP} = \\frac{4V}{3} \\quad \\text{and} \\quad V_C = \\frac{V}{3}",
+          "common_trap": "Reporting $V_C = V_{QP} = \\frac{4V}{3}$ forgets the $V$ cell sitting in series with the capacitor in the middle branch."
+        },
+        "topper_tip": "You can double-check $V_{QP}$ in seconds using the parallel-cells formula on the two active rails: $\\varepsilon_{\\text{eq}} = \\frac{V(2R) + (2V)(R)}{R + 2R} = \\frac{4V}{3}$."
+      },
+      {
+        "id": "P28",
+        "drill_type": "graph_diagram_twist",
+        "priority": "medium",
+        "cbse_marks": 2,
+        "formula_ids": ["F06"],
+        "archetype_ids": ["A07"],
+        "trap_ids": ["T05"],
+        "visual_refs": ["PHY12-CH03-GRF04"],
+        "source_tag": "CBSE 2024 (55/1/1 Q21) & 2026 (55/4/1 Q33)",
+        "stage_1_prompt": {
+          "question_latex": "Look at the $I$-$V$ characteristic curve of gallium arsenide ($\\text{GaAs}$) shown in the graph. (i) Identify the exact segments on the curve where Ohm's law is obeyed and where dynamic resistance is negative, stating the sign of $\\frac{dI}{dV}$ in the negative-resistance region. (ii) Explain why the equation $V = I R$ alone is not a statement of Ohm's law.",
+          "given_finder_cue": "Check where the graph is a straight line through the origin versus where current actually drops as voltage rises. Then separate the definition of resistance ($R = V/I$) from the physical law that $R$ stays constant."
+        },
+        "stage_2_checkpoint": {
+          "key_laws_or_formulas_latex": "R = \\frac{V}{I} \\text{ (definition)} \\quad \\text{vs} \\quad R = \\text{constant (Ohm's law)}",
+          "setup_hint": "Locate the straight initial segment starting at the origin for the Ohmic region, and the downward-sloping segment right after the current peak for negative resistance."
+        },
+        "stage_3_solution_rubric": {
+          "steps": [
+            {
+              "step_no": 1,
+              "part_label": "(i)",
+              "plain_english_move": "Identify the linear segment from the origin up to $V_1$ as the Ohmic region because $I$ rises directly in proportion to $V$.",
+              "math_latex": "\\text{Ohmic region: straight-line segment } [0, V_1] \\text{ where } \\frac{V}{I} = \\text{constant}",
+              "cbse_marks": 0.5,
+              "tickable_check": "Marked the initial straight line passing through the origin as the Ohmic region."
+            },
+            {
+              "step_no": 2,
+              "part_label": "(i)",
+              "plain_english_move": "Identify the falling segment between the peak voltage $V_p$ and valley voltage $V_v$ as the negative-resistance region because increasing $V$ reduces $I$.",
+              "math_latex": "\\text{Negative resistance region: } (V_p, V_v) \\text{ where } \\frac{dI}{dV} < 0",
+              "cbse_marks": 0.5,
+              "tickable_check": "Identified the downward-sloping segment after the peak where $\\Delta I / \\Delta V < 0$."
+            },
+            {
+              "step_no": 3,
+              "part_label": "(ii)",
+              "plain_english_move": "State that $R = V / I$ is merely the definition of resistance and holds at any operating point for every device, ohmic or non-ohmic.",
+              "math_latex": "R = \\frac{V}{I} \\text{ applies even to non-ohmic devices like diodes and GaAs}",
+              "cbse_marks": 0.5,
+              "tickable_check": "Explained that $V = IR$ only defines $R$ for any conductor or device."
+            },
+            {
+              "step_no": 4,
+              "part_label": "(ii)",
+              "plain_english_move": "State that Ohm's law holds only when $R$ stays independent of the applied voltage $V$ and polarity at fixed physical conditions, which GaAs violates because more than one voltage can give the same current.",
+              "math_latex": "\\text{Ohm's law requires } R \\text{ independent of } V \\text{ (unique } I \\text{ for each } V \\text{)}",
+              "cbse_marks": 0.5,
+              "tickable_check": "Highlighted that Ohm's law specifically demands constant $R$ independent of $V$."
+            }
+          ],
+          "final_answer_latex": "\\text{(i) Ohmic: } [0, V_1], \\; \\text{Negative } R\\text{: } (V_p, V_v) \\text{ with } \\frac{dI}{dV} < 0; \\quad \\text{(ii) } V = IR \\text{ only defines } R\\text{, whereas Ohm's law requires constant } R",
+          "common_trap": "Calling the entire curved portion after $V_1$ the negative-resistance region—the curve between $V_1$ and $V_p$ is non-linear but still has positive slope."
+        },
+        "topper_tip": "In GaAs, the same current value occurs at more than one voltage—a textbook exam example showing how a real semiconductor fails Ohm's law."
+      },
+      {
+        "id": "P29",
+        "drill_type": "board_pyq_subjective",
+        "priority": "medium",
+        "cbse_marks": 4,
+        "formula_ids": ["F06", "F10", "F11", "F14", "F16"],
+        "archetype_ids": ["A19"],
+        "visual_refs": ["PHY12-CH03-QFIG01"],
+        "source_tag": "CBSE 2023 (55/1/1 Q34)",
+        "stage_1_prompt": {
+          "question_latex": "In the circuit shown, a cell of emf $E = 6.0\\,\\text{V}$ and internal resistance $r = 1.0\\,\\Omega$ sits between top node a and bottom node h. A bare top rail connects a-b-c, and a bare bottom rail connects h-g-f. Middle branch b-g contains point i above $R_1 = 10\\,\\Omega$ and point j below it. Right branch c-f contains $R_2 = 5.0\\,\\Omega$, a bare wire segment with points d and e, and $R_3 = 5.0\\,\\Omega$ down to f. Find: (a) all groups of points at the same potential, (b) the current through arm bg, (c) the potential difference across $R_3$, and (d) the power dissipated in $R_2$.",
+          "given_finder_cue": "Any points joined purely by ideal zero-resistance wire with no resistor or cell in between share the exact same potential. Notice both parallel vertical arms total $10\\,\\Omega$.",
+          "sub_parts_count": 4
+        },
+        "stage_2_checkpoint": {
+          "key_laws_or_formulas_latex": "R_{\\text{total}} = R_p + r, \\quad I = \\frac{E}{R_{\\text{total}}}, \\quad V_3 = I_{cf} R_3, \\quad P_2 = I_{cf}^2 R_2",
+          "setup_hint": "Group equipotential points along the three bare wire segments first. Then combine $R_2 + R_3$ in series, place that in parallel with $R_1$, add internal resistance $r = 1.0\\,\\Omega$, and split the main current equally between the two $10\\,\\Omega$ branches."
+        },
+        "stage_3_solution_rubric": {
+          "steps": [
+            {
+              "step_no": 1,
+              "part_label": "(a)",
+              "plain_english_move": "Identify the top bare rail and bottom bare rail as two equipotential sets because no resistor or cell sits between those points.",
+              "math_latex": "V_a = V_b = V_c = V_i \\quad \\text{and} \\quad V_h = V_g = V_f = V_j",
+              "cbse_marks": 0.5,
+              "tickable_check": "Included points i on the top rail and j on the bottom rail."
+            },
+            {
+              "step_no": 2,
+              "part_label": "(a)",
+              "plain_english_move": "Include the third equipotential pair on the bare wire between $R_2$ and $R_3$.",
+              "math_latex": "V_d = V_e",
+              "cbse_marks": 0.5,
+              "tickable_check": "Did not miss the middle pair d and e between $R_2$ and $R_3$."
+            },
+            {
+              "step_no": 3,
+              "part_label": "(b)",
+              "plain_english_move": "Add $R_2$ and $R_3$ in series ($10\\,\\Omega$), combine in parallel with $R_1 = 10\\,\\Omega$, and add internal resistance $r = 1.0\\,\\Omega$.",
+              "math_latex": "R_{cf} = 5.0 + 5.0 = 10\\,\\Omega \\implies R_p = \\frac{10 \\times 10}{10 + 10} = 5.0\\,\\Omega \\implies R_{\\text{total}} = 5.0 + 1.0 = 6.0\\,\\Omega",
+              "cbse_marks": 0.5,
+              "tickable_check": "Remembered to include the $1.0\\,\\Omega$ internal resistance $r$ in $R_{\\text{total}}$."
+            },
+            {
+              "step_no": 4,
+              "part_label": "(b)",
+              "plain_english_move": "Find total battery current $I = E / R_{\\text{total}}$ and split it equally between the two identical $10\\,\\Omega$ branches.",
+              "math_latex": "I = \\frac{6.0}{6.0} = 1.0\\,\\text{A} \\implies I_{bg} = I_{cf} = \\frac{1.0}{2} = 0.5\\,\\text{A}",
+              "cbse_marks": 0.5,
+              "tickable_check": "Split $1.0\\,\\text{A}$ equally to get $I_{bg} = 0.5\\,\\text{A}$."
+            },
+            {
+              "step_no": 5,
+              "part_label": "(c)",
+              "plain_english_move": "Write Ohm's law for resistor $R_3$ using the right-branch current $I_{cf} = 0.5\\,\\text{A}$.",
+              "math_latex": "V_3 = I_{cf} R_3",
+              "cbse_marks": 0.5,
+              "tickable_check": "Used branch current $I_{cf} = 0.5\\,\\text{A}$, not main current $1.0\\,\\text{A}$."
+            },
+            {
+              "step_no": 6,
+              "part_label": "(c)",
+              "plain_english_move": "Substitute $I_{cf} = 0.5\\,\\text{A}$ and $R_3 = 5.0\\,\\Omega$ to calculate $V_3$.",
+              "math_latex": "V_3 = 0.5 \\times 5.0 = 2.5\\,\\text{V}",
+              "cbse_marks": 0.5,
+              "tickable_check": "Cross-checked that terminal PD $E - Ir = 5.0\\,\\text{V}$ splits equally ($2.5\\,\\text{V}$ each) across $R_2$ and $R_3$."
+            },
+            {
+              "step_no": 7,
+              "part_label": "(d)",
+              "plain_english_move": "Set up power dissipated in $R_2$ using $P_2 = I_{cf}^2 R_2$.",
+              "math_latex": "P_2 = I_{cf}^2 R_2 = (0.5)^2 \\times 5.0",
+              "cbse_marks": 0.5,
+              "tickable_check": "Squared the branch current $0.5\\,\\text{A}$ before multiplying by $5.0\\,\\Omega$."
+            },
+            {
+              "step_no": 8,
+              "part_label": "(d)",
+              "plain_english_move": "Evaluate the power dissipated in $R_2$ in watts.",
+              "math_latex": "P_2 = 0.25 \\times 5.0 = 1.25\\,\\text{W}",
+              "cbse_marks": 0.5,
+              "tickable_check": "Cross-checked via $V_2^2 / R_2 = (2.5)^2 / 5.0 = 1.25\\,\\text{W}$."
+            }
+          ],
+          "final_answer_latex": "\\text{(a) } \\{a,b,c,i\\},\\;\\{h,g,f,j\\},\\;\\{d,e\\}; \\quad \\text{(b) } 0.5\\,\\text{A}; \\quad \\text{(c) } 2.5\\,\\text{V}; \\quad \\text{(d) } 1.25\\,\\text{W}",
+          "common_trap": "Forgetting internal resistance $r = 1.0\\,\\Omega$ makes $I = 1.2\\,\\text{A}$ and breaks every downstream answer in parts (b), (c), and (d)."
+        },
+        "topper_tip": "Quickly cross-check your terminal voltage $V = E - Ir = 5.0\\,\\text{V}$ before computing parts (c) and (d)—two equal $5\\,\\Omega$ resistors across $5.0\\,\\text{V}$ must take $2.5\\,\\text{V}$ each."
+      },
+      {
+        "id": "P30",
+        "drill_type": "board_pyq_subjective",
+        "priority": "low",
+        "cbse_marks": 3,
+        "formula_ids": ["F14", "F16"],
+        "archetype_ids": ["A18"],
+        "visual_refs": ["PHY12-CH03-WE06@0"],
+        "source_tag": "NCERT Example 3.5",
+        "stage_1_prompt": {
+          "question_latex": "A wireframe cube is built from $12$ identical resistors, each of resistance $R = 1\\,\\Omega$. A $10\\,\\text{V}$ battery of negligible internal resistance is connected across diagonally opposite corners A and C' of the cube. Using symmetry and Kirchhoff's loop rule, find (i) the equivalent resistance of the cube between A and C', and (ii) the current along each edge of the cube.",
+          "given_finder_cue": "Send a total current of $3I$ into corner A so it divides cleanly without ugly fractions: $3I \\to I \\to I/2 \\to I \\to 3I$. Then walk just one three-edge path from A to C' through the battery."
+        },
+        "stage_2_checkpoint": {
+          "key_laws_or_formulas_latex": "I_{\\text{total}} = 3 I, \\quad \\varepsilon = I R + \\frac{I}{2} R + I R, \\quad R_{\\text{eq}} = \\frac{\\varepsilon}{3 I}",
+          "setup_hint": "Trace a single closed loop A-B-C-C'-battery-A using KVL to link $\\varepsilon$ to $I R$, then divide $\\varepsilon$ by total current $3I$ to get $R_{\\text{eq}}$."
+        },
+        "stage_3_solution_rubric": {
+          "steps": [
+            {
+              "step_no": 1,
+              "part_label": "(i)",
+              "plain_english_move": "Send total current $3I$ into corner A; by three-fold cube symmetry, each of the three edges leaving A (AB, AD, AA') carries current $I$.",
+              "math_latex": "I_{AB} = I_{AD} = I_{AA'} = I",
+              "cbse_marks": 0.5,
+              "tickable_check": "Chose $3I$ as total current so the first split gives clean $I$ in each edge."
+            },
+            {
+              "step_no": 2,
+              "part_label": "(i)",
+              "plain_english_move": "At corners B, D, and A', each current $I$ splits equally into two symmetric middle edges carrying $I/2$, then recombines into $I$ along the three edges entering C'.",
+              "math_latex": "I_{\\text{middle (6 edges)}} = \\frac{I}{2} \\quad \\text{and} \\quad I_{CC'} = I_{B'C'} = I_{D'C'} = I",
+              "cbse_marks": 0.5,
+              "tickable_check": "Verified total current leaving C' recombines to $I + I + I = 3I$."
+            },
+            {
+              "step_no": 3,
+              "part_label": "(i)",
+              "plain_english_move": "Apply KVL along closed loop A-B-C-C'-battery-A.",
+              "math_latex": "\\varepsilon - I R - \\frac{I}{2} R - I R = 0 \\implies \\varepsilon = \\frac{5}{2} I R",
+              "cbse_marks": 0.5,
+              "tickable_check": "Added the three drops $1 + 0.5 + 1 = 2.5 I R$ along one diagonal path."
+            },
+            {
+              "step_no": 4,
+              "part_label": "(i)",
+              "plain_english_move": "Divide $\\varepsilon$ by total battery current $3I$ to get $R_{\\text{eq}}$, and plug in $R = 1\\,\\Omega$.",
+              "math_latex": "R_{\\text{eq}} = \\frac{\\varepsilon}{3 I} = \\frac{\\frac{5}{2} I R}{3 I} = \\frac{5}{6} R = \\frac{5}{6}\\,\\Omega",
+              "cbse_marks": 0.5,
+              "tickable_check": "Divided by $3I$ (total current), not $I$, to get $R_{\\text{eq}} = \\frac{5}{6}\\,\\Omega$."
+            },
+            {
+              "step_no": 5,
+              "part_label": "(ii)",
+              "plain_english_move": "Compute total current drawn from the $10\\,\\text{V}$ battery and find $I$.",
+              "math_latex": "I_{\\text{total}} = \\frac{10}{5/6} = 12\\,\\text{A} \\implies I = \\frac{12}{3} = 4\\,\\text{A}",
+              "cbse_marks": 0.5,
+              "tickable_check": "Found $I_{\\text{total}} = 12\\,\\text{A}$ and divided by $3$ to get $I = 4\\,\\text{A}$."
+            },
+            {
+              "step_no": 6,
+              "part_label": "(ii)",
+              "plain_english_move": "List the edge currents: $4\\,\\text{A}$ in the six outer edges touching A or C', and $2\\,\\text{A}$ in the six middle edges.",
+              "math_latex": "I_{\\text{edges at A, C'}} = 4\\,\\text{A} \\quad \\text{and} \\quad I_{\\text{middle 6 edges}} = \\frac{I}{2} = 2\\,\\text{A}",
+              "cbse_marks": 0.5,
+              "tickable_check": "Cross-checked path drop: $4(1) + 2(1) + 4(1) = 10\\,\\text{V}$."
+            }
+          ],
+          "final_answer_latex": "R_{\\text{eq}} = \\frac{5}{6}\\,\\Omega, \\quad I_{\\text{total}} = 12\\,\\text{A}, \\quad I_{\\text{outer 6}} = 4\\,\\text{A}, \\quad I_{\\text{middle 6}} = 2\\,\\text{A}",
+          "common_trap": "Dividing $\\varepsilon = \\frac{5}{2} I R$ by $I$ instead of total current $3I$ gives $\\frac{5}{2} R$—forgetting that $3I$ enters the cube."
+        },
+        "topper_tip": "Lock the body-diagonal cube result $R_{\\text{eq}} = \\frac{5}{6} R$ in memory so you can spot any algebra slip instantly during the KVL derivation."
+      }
+    ]
+  }
+}
+
+]

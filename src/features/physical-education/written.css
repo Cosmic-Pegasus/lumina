@@ -1,0 +1,10 @@
+/* A written answer, with its numbers beside its lines. Used in practice and on the questions page. */
+.pe-written { display: grid; gap: 8px; font-size: 16.5px; line-height: 1.7; }
+.pe-written > div.has-mark { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 0 8px; }
+.pe-written > div.is-deep { margin-left: 30px; }
+.pe-written p { margin: 0; }
+.pe-written i { color: var(--accent, var(--line)); font: 700 15.5px/1.42 'Archivo', system-ui, sans-serif; }
+.pe-written i:empty { width: 7px; height: 7px; margin: 0.68em 0 0 4px; border-radius: 50%; background: var(--accent, var(--line)); }
+@media (max-width: 819px) {
+  .pe-written > div.is-deep { margin-left: 16px; }
+}

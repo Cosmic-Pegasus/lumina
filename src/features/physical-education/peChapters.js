@@ -14,6 +14,7 @@ const AR = [
 export const CHAPTERS = {
   'PE12-U01': {
     lede: 'Learn to run a tournament from first plan to final whistle.',
+    workedStage: 'Fixtures for full marks',
     promises: {
       weak: 'How an event is run, how fixtures are drawn, and who sport is for. One idea at a time.',
       moderate: 'Write full answers heading by heading, and draw fixtures line by line with the marks beside you.',
@@ -265,7 +266,7 @@ export const CHAPTERS = {
       ['Only selected players', 'Extramural'],
     ],
     titles: {
-      RP01: 'Planning, Controlling or the grid formula',
+      RP01: 'What planning is, and why it matters',
       RP02: 'Explain any two functions of management',
       RP03: 'What two committees do, and when',
       RP04: 'Why a league finds the best team',
@@ -296,10 +297,11 @@ export const CHAPTERS = {
       LM09: ['49 squares (7 × 7 grid)', '64 squares (8 × 8 grid)'],
       LM10: ['Peak performance', 'A career in sports', 'Winning for the state'],
       LM11: ['19 August', '28 August', '31 October'],
-      LM12: [
-        'Health Run (prowess) vs Run for Fun (brotherhood)',
-        'Run for Unity (prowess) vs Sports Day (brotherhood)',
-      ],
+      LM12: ['Health Run, then Run for Fun', 'Run for Unity, then Sports Day'],
+      LM13: ['Team 9', 'Team 17', 'Team 2'],
+      LM14: ['26 Byes', '7 Byes', '0 Byes'],
+      LM15: ['21 matches', '6 matches', '49 matches'],
+      LM16: ['Logistics Committee', 'Finance Committee', 'Marketing Committee'],
       PID01: ['15-team knock-out, 1 bye', '11-team league by the cyclic method'],
       PID02: ['16-team knock-out, no byes', '11-team knock-out, 5 byes'],
       PID03: ['Cyclic method', 'Tabular method'],
@@ -321,14 +323,13 @@ export const CHAPTERS = {
     right: {
       LM01: '$N(N-1)$ is the double league. The single league is $\\frac{N(N-1)}{2}$',
       LM04: AR[2],
-      LM06: 'Maintaining the playing field',
+      LM06: 'Looking after the playing field',
+      LM12: 'Sports Day, then Run for Unity',
       PID01: '11-team knock-out, 5 byes',
       PID02: '15-team knock-out, 1 bye',
       PID03: 'Staircase method',
       PID04: 'Tabular method',
     },
-    // the practice file turns this wheel the wrong way in round 2; the method says clockwise
-    fixes: { CH1_LA_03: ['5-2, 4-3, 1-Bye', '2-1, 3-5, 4-Bye'] },
     pictures: {
       WN01: ['bracket', 11],
       WN02: ['cyclic', 7],

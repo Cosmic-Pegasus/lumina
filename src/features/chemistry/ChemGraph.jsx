@@ -76,7 +76,15 @@ function curveTone(c, others) {
 const tidyLabel = (s) => String(s).replace(/\s*\((?:dashed )?reference\)/i, '').replace(/^(\S+ = [^[]*)\s*\[Line ([IVX]+)\]/, '$1 (line $2)');
 export const axisName = (axis) => String(axis.label_text).replace(/\s*\(left:.*\)$/, ' (0 is pure liquid 1, 1 is pure liquid 2)').replace(/\s*\(x₂: 0 → 1; x₁: 1 → 0\)$/, ', x₂');
 
-export default function ChemGraph({ graph }) {
+const UNITLESS = /unitless|dimensionless|arbitrary|^(?:none|no unit)$/i;
+const PLAIN_TICKS = [];
+/** A graph written into a question has only a name and a range for each axis. */
+const axisOf = (a) => ({ ...a, label_text: String(a.label_text ?? a.label ?? a.symbol ?? '').replace(/_0\b/g, '₀'), min: a.min ?? a.domain?.[0] ?? 0, max: a.max ?? a.domain?.[1] ?? 10, ticks: PLAIN_TICKS });
+/** The same graph for a question: its shape and its axes, with nothing on it that gives the answer away. */
+const bareOf = (g) => ({ ...g, x_axis: axisOf(g.x_axis), y_axis: axisOf(g.y_axis), title: 'Graph for this question', simple_shape: '', critical_markers: [], curves: g.curves.map((c) => ({ ...c, equation_latex: '', label: /order|slope|=/i.test(c.label) ? '' : c.label })) });
+
+export default function ChemGraph({ graph: given, bare = false }) {
+  const graph = useMemo(() => (bare ? bareOf(given) : given), [given, bare]);
   const box = useRef(null);
   const [width, setWidth] = useState(560);
   const [probe, setProbe] = useState(null);
@@ -100,7 +108,7 @@ export default function ChemGraph({ graph }) {
   }, [graph]);
 
   const H = Math.round(Math.min(340, Math.max(250, width * 0.6)));
-  const named = typeof graph.x_axis.ticks[0] === 'string' && Number.isNaN(Number(graph.x_axis.ticks[0])); // elements along the bottom, not numbers
+  const named = !bare && typeof graph.x_axis.ticks[0] === 'string' && Number.isNaN(Number(graph.x_axis.ticks[0])); // elements along the bottom, not numbers
   const measured = Boolean(graph.curves[0].sample_points);
   const xTicks = graph.x_axis.ticks.map((t, i) => (named ? { v: graph.x_axis.min + i, label: t } : tickValue(t)));
   const rows = named ? Math.max(...xTicks.map((t) => t.label.split('/').length)) : 1;
@@ -123,6 +131,7 @@ export default function ChemGraph({ graph }) {
   };
 
   const move = (e) => {
+    if (bare) return;
     const r = box.current.getBoundingClientRect();
     const x = x0 + ((e.clientX - r.left - m.l) / (width - m.l - m.r)) * (x1 - x0);
     const at = measured ? Math.min(x1, Math.max(x0, Math.round(x))) : x;
@@ -130,6 +139,12 @@ export default function ChemGraph({ graph }) {
   };
 
   const markers = (graph.critical_markers || []).filter((k) => !(k.marker_type === 'origin' && /^(?:Common )?Origin \(0, 0\)$/i.test(k.label)));
+  /** The part of a curve past a threshold, as a filled shape: the molecules that have enough energy. */
+  const limit = markers.find((k) => k.marker_type === 'threshold');
+  const beyond = (c) => {
+    const pts = Array.from({ length: 49 }, (_, i) => limit.x + ((x1 - limit.x) * i) / 48).map((x) => `${X(x).toFixed(1)},${Y(c.fn(x)).toFixed(1)}`);
+    return `${X(limit.x)},${Y(y0)} ${pts.join(' ')} ${X(x1)},${Y(y0)}`;
+  };
   const digits = (span) => (span <= 0.05 ? 4 : span <= 2 ? 2 : span <= 20 ? 1 : 0);
   const readouts = probe === null ? [] : curves.filter((c) => probe >= (c.domain?.[0] ?? x0) && probe <= (c.domain?.[1] ?? x1)).map((c) => ({ tone: c.tone, y: c.fn(probe) }));
 
@@ -138,7 +153,7 @@ export default function ChemGraph({ graph }) {
       <div className="ch-graph-y">
         <span>
           <T>{axisName(graph.y_axis)}</T>
-          {graph.y_axis.unit && !/unitless|^none$/i.test(graph.y_axis.unit) && <T>{`, ${graph.y_axis.unit}`}</T>}
+          {graph.y_axis.unit && !bare && !UNITLESS.test(graph.y_axis.unit) && <T>{`, ${graph.y_axis.unit}`}</T>}
         </span>
         <span className="ch-graph-read" aria-hidden="true">
           {readouts.map((r, i) => (
@@ -173,6 +188,8 @@ export default function ChemGraph({ graph }) {
           <line className="ch-axis" x1={m.l} x2={width - m.r} y1={H - m.b} y2={H - m.b} />
           {y0 < 0 && y1 > 0 && <line className="ch-axis" x1={m.l} x2={width - m.r} y1={Y(0)} y2={Y(0)} />}
           <line className="ch-axis" x1={m.l} x2={m.l} y1={m.t} y2={H - m.b} />
+          {limit && [...curves].reverse().map((c, i) => <polygon key={`past${i}`} className={`ch-beyond tone-${c.tone}`} points={beyond(c)} />)}
+          {limit && <line className="ch-limit" x1={X(limit.x)} x2={X(limit.x)} y1={m.t} y2={H - m.b} />}
           {curves.map((c, i) => (
             <polyline key={i} className={`ch-curve tone-${c.tone} ${c.dashed ? 'is-dashed' : ''}`} points={line(c)} />
           ))}
@@ -197,9 +214,9 @@ export default function ChemGraph({ graph }) {
       </div>
       <p className="ch-graph-x">
         <T>{axisName(graph.x_axis)}</T>
-        {graph.x_axis.unit && !/unitless|×|element|^(?:group|none)$/i.test(graph.x_axis.unit) && `, ${graph.x_axis.unit}`}
+        {graph.x_axis.unit && !bare && !UNITLESS.test(graph.x_axis.unit) && !/×|element|^group$/i.test(graph.x_axis.unit) && `, ${graph.x_axis.unit}`}
       </p>
-      <div className="ch-graph-key">
+      {(curves.some((c) => c.label) && (!bare || curves.length > 1)) && <div className="ch-graph-key">
         <ul className="ch-legend">
           {curves.map((c, i) => (
             <li key={i}>
@@ -219,7 +236,7 @@ export default function ChemGraph({ graph }) {
             ))}
           </ol>
         )}
-      </div>
+      </div>}
     </div>
   );
 }

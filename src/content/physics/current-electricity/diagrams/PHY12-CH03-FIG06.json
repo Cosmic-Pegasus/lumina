@@ -1,0 +1,107 @@
+{
+  "id": "PHY12-CH03-FIG06",
+  "title": "Kirchhoff's two rules",
+  "alt": "A circuit of two loops. Cell 1 and R1 are on the left, cell 2 and R2 on the right, and R3 is shared in the middle between junctions a and b.",
+  "size": [534, 370],
+  "world": {"x": [0, 10], "y": [0, 6.6]},
+  "elements": [
+    {"type": "cell", "from": [1, 1], "to": [1, 5.4], "label": "ε_1", "plus": "to", "label_dir": 180},
+    {"type": "cell", "from": [9, 1], "to": [9, 5.4], "label": "ε_2", "plus": "to", "label_dir": 0},
+    {"type": "resistor", "from": [1, 5.4], "to": [5, 5.4], "label": "R_1", "label_dir": 90},
+    {"type": "resistor", "from": [5, 5.4], "to": [9, 5.4], "label": "R_2", "label_dir": 90},
+    {"type": "resistor", "from": [5, 5.4], "to": [5, 1], "label": "R_3", "label_dir": 0, "at": 0.55},
+    {"type": "polyline", "points": [[1, 1], [9, 1]], "style": "wire"},
+    {"type": "point", "at": [5, 5.4], "label": "a", "label_dir": 90},
+    {"type": "point", "at": [5, 1], "label": "b", "label_dir": -90},
+    {
+      "step": 1,
+      "type": "current",
+      "from": [1, 5.4],
+      "to": [5, 5.4],
+      "label": "I_1",
+      "label_dir": -90,
+      "at": 0.8
+    },
+    {
+      "step": 1,
+      "type": "current",
+      "from": [9, 5.4],
+      "to": [5, 5.4],
+      "label": "I_2",
+      "label_dir": -90,
+      "at": 0.8
+    },
+    {
+      "step": 1,
+      "type": "current",
+      "from": [5, 5.4],
+      "to": [5, 1],
+      "label": "I_3",
+      "label_dir": 180,
+      "at": 0.27
+    },
+    {"step": 2, "type": "arc_arrow", "center": [2.9, 2.9], "r": 0.75, "from_deg": 200, "to_deg": -80},
+    {"step": 2, "type": "arc_arrow", "center": [7.1, 2.9], "r": 0.75, "from_deg": -20, "to_deg": 260},
+    {
+      "step": 2,
+      "type": "text",
+      "at": [2.2, 4.75],
+      "text": "-I_1R_1",
+      "font": "math",
+      "role": "force",
+      "size": 14
+    },
+    {
+      "step": 2,
+      "type": "text",
+      "at": [1.95, 1.5999999999999999],
+      "text": "+ε_1",
+      "font": "math",
+      "role": "force",
+      "size": 14
+    },
+    {
+      "step": 2,
+      "type": "text",
+      "at": [3.95, 1.6],
+      "text": "-I_3R_3",
+      "font": "math",
+      "role": "force",
+      "size": 14
+    },
+    {
+      "step": 2,
+      "type": "text",
+      "at": [7.8, 4.75],
+      "text": "-I_2R_2",
+      "font": "math",
+      "role": "force",
+      "size": 14
+    },
+    {
+      "step": 2,
+      "type": "text",
+      "at": [8.05, 1.6],
+      "text": "+ε_2",
+      "font": "math",
+      "role": "force",
+      "size": 14
+    },
+    {
+      "step": 2,
+      "type": "text",
+      "at": [6.05, 1.6],
+      "text": "-I_3R_3",
+      "font": "math",
+      "role": "force",
+      "size": 14
+    }
+  ],
+  "steps": [
+    {"caption": "Two loops share the middle branch. The branches meet at junctions a and b."},
+    {"caption": "Junction rule at a: what comes in goes out, so I₃ = I₁ + I₂."},
+    {
+      "caption": "Loop rule: going along the current across a resistor is −IR. Going from − to + through a cell is +ε. Each loop adds to zero."
+    }
+  ]
+}

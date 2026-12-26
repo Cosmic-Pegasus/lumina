@@ -51,34 +51,34 @@ export function notes(content) {
   ];
 }
 
-const mcq = (q) => ({ ask: q.question, options: some(q.options), answer: q.why_correct, right: some(q.options).find((o) => o.startsWith(`${q.correct_option}.`)) || q.correct_option, marks: 1 });
-const written = (q, marks) => ({ ask: q.question, answer: q.model_answer, plain: q.model_answer, marks, from: q.pyq_ref && `CBSE ${/20\d\d/.exec(q.pyq_ref)?.[0] || ''}`.trim() });
-const extract = (x) => ({
-  ask: <>{quote(x.extract_text)}</>, lead: 'Read the extract and answer.',
-  marks: some(x.sub_questions).length, from: /20\d\d/.test(x.pyq_ref || '') ? `CBSE ${/20\d\d/.exec(x.pyq_ref)[0]}` : '',
-  answer: <List ordered items={x.sub_questions} draw={(s) => <><b>{s.prompt}</b>{some(s.options).length > 0 && <List items={s.options} />}<Para>{s.answer}</Para>{s.explanation && <p className="nt-small">{s.explanation}</p>}</>} />,
+const from = (t) => (t.years.length ? `CBSE ${t.years.join(', ')}` : '');
+const mcq = (t) => ({ ask: t.ask, options: t.options, answer: t.why, right: t.options.find((o) => o.startsWith(`${t.right}.`)) || t.right, marks: 1 });
+const written = (t) => ({ ask: t.ask, answer: t.laidOut ? <>{t.model.split(/\n+/).map((p, i) => <Para key={i}>{p}</Para>)}</> : t.model, plain: t.model, marks: t.marks, from: from(t), lead: t.section || (t.paired && `With ${t.paired}`) });
+const extract = (t) => ({
+  ask: <>{quote(t.text)}</>, lead: 'Read the extract and answer.', marks: t.marks, from: from(t),
+  answer: <List ordered items={t.subs} draw={(s) => <><b>{s.prompt}</b>{s.options.length > 0 && <List items={s.options} />}<Para>{s.answer}</Para>{s.explanation && <p className="nt-small">{s.explanation}</p>}</>} />,
 });
 
 export function questions({ lesson, practice }) {
   const { level2: b, level3: c } = normalizeEnglish(lesson);
-  const p = practice && normalizeEnglishPractice(practice);
+  const tasks = normalizeEnglishPractice(practice)?.levels.flatMap((l) => l.tasks) || [];
+  const ncert = tasks.filter((t) => t.stageId === 'l1-ncert');
+  const answers = (long) => tasks.filter((t) => t.kind === 'written' && !ncert.includes(t) && t.marks >= 5 === long).map(written);
   const short = b.short_answer_formula_2m;
   const long = c.long_answer_5m_kit;
   return [
+    { id: 'ncert', title: 'NCERT questions and answers', items: ncert.map(written) },
     { id: 'short', title: 'Short answer questions', items: [
       short?.sample_question && { ask: short.sample_question, answer: short.model_answer, plain: short.model_answer, marks: 2 },
-      ...some(p?.level1.core_short_2m).map((q) => written(q, 2)),
-      ...some(p?.level2.board_short_2m).map((q) => written(q, 2)),
-      ...some(p?.level3.tricky_short_2m).map((q) => written(q, 2)),
+      ...answers(false),
     ] },
     { id: 'long', title: 'Long answer questions', items: [
       long?.sample_question && { ask: long.sample_question, answer: long.model_answer, plain: long.model_answer, marks: 5 },
-      p?.level2.standard_long_5m && written(p.level2.standard_long_5m, 5),
-      ...some(p?.level3.topper_long_5m).map((q) => written(q, 5)),
+      ...answers(true),
     ] },
     { id: 'topics', title: 'What the board asks from this chapter', items: some(b.what_cbse_actually_asks).map((t) => ({ ask: t.angle, from: years(t.pyq_years), answer: <List items={some(t.value_points_to_hit).map(point)} /> })) },
-    { id: 'extracts', title: 'Extract based questions', items: [p?.level1.guided_extract, ...some(p?.level2.board_extracts), p?.level3.tricky_extract].filter(Boolean).map(extract) },
-    { id: 'mcqs', title: 'Multiple choice questions', items: some(p?.level1.quick_check_mcqs).map(mcq) },
+    { id: 'extracts', title: 'Extract based questions', items: tasks.filter((t) => t.kind === 'extract').map(extract) },
+    { id: 'mcqs', title: 'Multiple choice questions', items: tasks.filter((t) => t.kind === 'mcq').map(mcq) },
     { id: 'compare', title: 'Questions that join two chapters', items: some(c.cross_chapter_cards).map((x) => ({
       ask: x.likely_question, lead: `With ${x.paired_chapter}`,
       answer: <>{x.connection && <Para>{x.connection}.</Para>}{some(x.glance_table).length > 0 && <Grid heads={['Point', 'This chapter', x.paired_chapter]} rows={x.glance_table.map((r) => [r.point, r.this_chapter, r.paired_chapter])} />}{x.killer_closing_line && <Para>{x.killer_closing_line}</Para>}</>,

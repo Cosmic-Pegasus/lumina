@@ -1,0 +1,1041 @@
+[
+    {
+        "meta": {
+            "subject": "Chemistry",
+            "class": "12",
+            "chapter_name": "Electrochemistry",
+            "pyq_year_range": "2022-2026",
+            "total_questions": 33,
+            "difficulty_distribution": {
+                "easy": "30%",
+                "moderate": "50%",
+                "hard": "20%"
+            }
+        },
+        "questions": [
+            {
+                "question_id": "ELE-P-MCQ-01",
+                "year": "2026",
+                "question_type": "MCQ",
+                "marks": 1,
+                "tier": "L2",
+                "priority": "high",
+                "question_text": "Consider the following cell at $298\\text{ K}$:\n$\\text{Mg(s)} \\mid \\text{Mg}^{2+}(1.0\\text{ M}) \\parallel \\text{Cu}^{2+}(1.0\\text{ M}) \\mid \\text{Cu(s)}$\nHow can we increase the emf of the cell using the same substances?",
+                "if_graph_or_diagram_required": {
+                    "required": false,
+                    "diagram_description_for_rendering": ""
+                },
+                "board_style_answer": {
+                    "structured_answer": "Step 1: Write the balanced cell reaction: $\\text{Mg(s)} + \\text{Cu}^{2+}\\text{(aq)} \\to \\text{Mg}^{2+}\\text{(aq)} + \\text{Cu(s)}$, where $n = 2$.\nStep 2: Write the Nernst equation at $298\\text{ K}$: $E_{\\text{cell}} = E^\\circ_{\\text{cell}} - \\frac{0.059}{2}\\log\\frac{[\\text{Mg}^{2+}]}{[\\text{Cu}^{2+}]}$.\nStep 3: To raise $E_{\\text{cell}}$, the subtracted log term must become negative, which happens when $\\frac{[\\text{Mg}^{2+}]}{[\\text{Cu}^{2+}]} < 1$.\nStep 4: Lowering only $[\\text{Mg}^{2+}]$ to $0.1\\text{ M}$ gives $\\log(0.1/1.0) = -1$, so $E_{\\text{cell}} = E^\\circ_{\\text{cell}} + 0.0295\\text{ V}$, which increases the emf.",
+                    "stepwise_marking_scheme_breakdown": "1 mark for selecting the correct option (a).",
+                    "final_answer_boxed": "(a) By decreasing only $[\\text{Mg}^{2+}]$ to $0.1\\text{ M}$"
+                },
+                "examiner_intent_analysis": {
+                    "concept_tested": "Effect of ion concentration changes on cell emf using the Nernst equation",
+                    "why_this_question_is_asked": "Checks if you know which ion sits in the numerator (anode ion) and which sits in the denominator (cathode ion) without needing full arithmetic.",
+                    "common_student_mistake": "Picking option (c) thinking higher concentration of both ions always raises voltage, even though both cancel out in the ratio $2.0/2.0 = 1$.",
+                    "trap_zone": "Forgetting the minus sign in front of the $\\log$ term in the Nernst equation."
+                },
+                "quiz_mode": {
+                    "correct_option_if_mcq": "a",
+                    "options": {
+                        "a": "By decreasing only $[\\text{Mg}^{2+}]$ to $0.1\\text{ M}$",
+                        "b": "By decreasing only $[\\text{Cu}^{2+}]$ to $0.1\\text{ M}$",
+                        "c": "By increasing both $[\\text{Mg}^{2+}]$ and $[\\text{Cu}^{2+}]$ to $2.0\\text{ M}$",
+                        "d": "By increasing only $[\\text{Mg}^{2+}]$ to $2.0\\text{ M}$"
+                    },
+                    "visible_after_attempt": true
+                }
+            },
+            {
+                "question_id": "ELE-P-MCQ-02",
+                "year": "2025",
+                "question_type": "MCQ",
+                "marks": 1,
+                "tier": "L1",
+                "priority": "high",
+                "question_text": "Standard electrode potential for the $\\text{Sn}^{4+}/\\text{Sn}^{2+}$ couple is $+0.15\\text{ V}$ and that for the $\\text{Cr}^{3+}/\\text{Cr}$ couple is $-0.74\\text{ V}$. The two couples in their standard states are connected to make a galvanic cell. The standard cell potential will be:",
+                "if_graph_or_diagram_required": {
+                    "required": false,
+                    "diagram_description_for_rendering": ""
+                },
+                "board_style_answer": {
+                    "structured_answer": "Step 1: Compare the two reduction potentials. The higher value ($+0.15\\text{ V}$) acts as the cathode ($\\text{Sn}^{4+}/\\text{Sn}^{2+}$) and the lower value ($-0.74\\text{ V}$) acts as the anode ($\\text{Cr}^{3+}/\\text{Cr}$).\nStep 2: Apply $E^\\circ_{\\text{cell}} = E^\\circ_{\\text{cathode}} - E^\\circ_{\\text{anode}}$.\nStep 3: Substitute directly without multiplying by electron counts: $E^\\circ_{\\text{cell}} = (+0.15) - (-0.74) = +0.89\\text{ V}$.",
+                    "stepwise_marking_scheme_breakdown": "1 mark for selecting the correct option (b).",
+                    "final_answer_boxed": "(b) $+0.89\\text{ V}$"
+                },
+                "examiner_intent_analysis": {
+                    "concept_tested": "Standard cell potential calculation from standard reduction potentials",
+                    "why_this_question_is_asked": "Tests whether you remember that $E^\\circ$ is never multiplied by balancing numbers even when one couple uses $2e^-$ and the other uses $3e^-$.",
+                    "common_student_mistake": "Multiplying $+0.15\\text{ V}$ by $3$ and $-0.74\\text{ V}$ by $2$ to get $+1.93\\text{ V}$ or $+1.83\\text{ V}$, or adding $-0.74$ instead of subtracting it.",
+                    "trap_zone": "Two-electron vs three-electron couples tempting students to scale $E^\\circ$."
+                },
+                "quiz_mode": {
+                    "correct_option_if_mcq": "b",
+                    "options": {
+                        "a": "$+1.19\\text{ V}$",
+                        "b": "$+0.89\\text{ V}$",
+                        "c": "$+0.18\\text{ V}$",
+                        "d": "$+1.83\\text{ V}$"
+                    },
+                    "visible_after_attempt": true
+                }
+            },
+            {
+                "question_id": "ELE-P-MCQ-03",
+                "year": "2026",
+                "question_type": "MCQ",
+                "marks": 1,
+                "tier": "L1",
+                "priority": "high",
+                "question_text": "Consider the following button cell reaction:\n$\\text{Zn(s)} + \\text{Ag}_2\\text{O(s)} + \\text{H}_2\\text{O(l)} \\to \\text{Zn}^{2+}\\text{(aq)} + 2\\text{Ag(s)} + 2\\text{OH}^-\\text{(aq)}$\nGiven: $E^\\circ_{\\text{Ag}^+/\\text{Ag}} = +0.80\\text{ V}$, $E^\\circ_{\\text{Zn}^{2+}/\\text{Zn}} = -0.76\\text{ V}$, $1\\text{ F} = 96500\\text{ C mol}^{-1}$.\n$\\Delta_r G^\\circ$ for the above reaction is:",
+                "if_graph_or_diagram_required": {
+                    "required": false,
+                    "diagram_description_for_rendering": ""
+                },
+                "board_style_answer": {
+                    "structured_answer": "Step 1: Find the number of electrons transferred. $\\text{Zn}$ loses $2$ electrons to form $\\text{Zn}^{2+}$ and two $\\text{Ag}^+$ ions in $\\text{Ag}_2\\text{O}$ gain $2$ electrons to form $2\\text{Ag}$, so $n = 2$.\nStep 2: Calculate $E^\\circ_{\\text{cell}} = E^\\circ_{\\text{cathode}} - E^\\circ_{\\text{anode}} = +0.80 - (-0.76) = +1.56\\text{ V}$.\nStep 3: Use $\\Delta_r G^\\circ = -nFE^\\circ_{\\text{cell}} = -2 \\times 96500 \\times 1.56 = -301080\\text{ J mol}^{-1}$.\nStep 4: Divide by $1000$ to convert joules to kilojoules: $\\Delta_r G^\\circ = -301.080\\text{ kJ mol}^{-1}$.",
+                    "stepwise_marking_scheme_breakdown": "1 mark for selecting the correct option (a).",
+                    "final_answer_boxed": "(a) $-301.080\\text{ kJ mol}^{-1}$"
+                },
+                "examiner_intent_analysis": {
+                    "concept_tested": "Standard Gibbs energy change from standard cell potential",
+                    "why_this_question_is_asked": "Direct NCERT Back Exercise 2.6 check testing $n = 2$, the negative sign of $\\Delta_r G^\\circ$, and converting $\\text{J}$ to $\\text{kJ}$.",
+                    "common_student_mistake": "Dropping the minus sign and picking a positive value, or forgetting to divide by $1000$.",
+                    "trap_zone": "Using $n = 1$ because only $\\text{Ag}^+/\\text{Ag}$ is written in the given data."
+                },
+                "quiz_mode": {
+                    "correct_option_if_mcq": "a",
+                    "options": {
+                        "a": "$-301.080\\text{ kJ mol}^{-1}$",
+                        "b": "$+310.080\\text{ kJ mol}^{-1}$",
+                        "c": "$-326.070\\text{ kJ mol}^{-1}$",
+                        "d": "$-375.060\\text{ kJ mol}^{-1}$"
+                    },
+                    "visible_after_attempt": true
+                }
+            },
+            {
+                "question_id": "ELE-P-MCQ-04",
+                "year": "2024",
+                "question_type": "MCQ",
+                "marks": 1,
+                "tier": "L1",
+                "priority": "high",
+                "question_text": "The limiting molar ionic conductivities of $\\text{Al}^{3+}$ and $\\text{SO}_4^{2-}$ are $189\\text{ S cm}^2\\text{ mol}^{-1}$ and $160\\text{ S cm}^2\\text{ mol}^{-1}$ respectively. The value of limiting molar conductivity of $\\text{Al}_2(\\text{SO}_4)_3$ will be:",
+                "if_graph_or_diagram_required": {
+                    "required": false,
+                    "diagram_description_for_rendering": ""
+                },
+                "board_style_answer": {
+                    "structured_answer": "Step 1: Split the salt into its ions: $\\text{Al}_2(\\text{SO}_4)_3 \\to 2\\text{Al}^{3+} + 3\\text{SO}_4^{2-}$.\nStep 2: Apply Kohlrausch's law: $\\Lambda_m^\\circ(\\text{Al}_2(\\text{SO}_4)_3) = 2\\lambda^\\circ_{\\text{Al}^{3+}} + 3\\lambda^\\circ_{\\text{SO}_4^{2-}}$.\nStep 3: Substitute the values: $2(189) + 3(160) = 378 + 480 = 858\\text{ S cm}^2\\text{ mol}^{-1}$.",
+                    "stepwise_marking_scheme_breakdown": "1 mark for selecting the correct option (b).",
+                    "final_answer_boxed": "(b) $858\\text{ S cm}^2\\text{ mol}^{-1}$"
+                },
+                "examiner_intent_analysis": {
+                    "concept_tested": "Kohlrausch's law of independent migration of ions with ion counts",
+                    "why_this_question_is_asked": "Verifies that you multiply each ion's molar conductivity by how many times that ion appears in the salt formula.",
+                    "common_student_mistake": "Simply adding $189 + 160 = 349$, or swapping the multipliers as $3(189) + 2(160) = 887$.",
+                    "trap_zone": "Forgetting the subscripts $2$ and $3$ in $\\text{Al}_2(\\text{SO}_4)_3$."
+                },
+                "quiz_mode": {
+                    "correct_option_if_mcq": "b",
+                    "options": {
+                        "a": "$198\\text{ S cm}^2\\text{ mol}^{-1}$",
+                        "b": "$858\\text{ S cm}^2\\text{ mol}^{-1}$",
+                        "c": "$588\\text{ S cm}^2\\text{ mol}^{-1}$",
+                        "d": "$891\\text{ S cm}^2\\text{ mol}^{-1}$"
+                    },
+                    "visible_after_attempt": true
+                }
+            },
+            {
+                "question_id": "ELE-P-MCQ-05",
+                "year": "2026",
+                "question_type": "MCQ",
+                "marks": 1,
+                "tier": "L1",
+                "priority": "high",
+                "question_text": "How does conductivity ($\\kappa$) vary on decreasing concentration for both weak and strong electrolytes?",
+                "if_graph_or_diagram_required": {
+                    "required": false,
+                    "diagram_description_for_rendering": ""
+                },
+                "board_style_answer": {
+                    "structured_answer": "Step 1: Recall what conductivity ($\\kappa$) measures: it is the conductance of one unit volume ($1\\text{ cm}^3$ or $1\\text{ m}^3$) of solution.\nStep 2: When concentration decreases (more water is added), the number of current-carrying ions in each unit volume falls for every electrolyte.\nStep 3: Therefore, conductivity ($\\kappa$) decreases for both weak and strong electrolytes.",
+                    "stepwise_marking_scheme_breakdown": "1 mark for selecting the correct option (d).",
+                    "final_answer_boxed": "(d) It decreases for both weak and strong electrolytes."
+                },
+                "examiner_intent_analysis": {
+                    "concept_tested": "Effect of dilution on conductivity ($\\kappa$) vs molar conductivity ($\\Lambda_m$)",
+                    "why_this_question_is_asked": "One of the most repeated 1M CBSE board questions; catches students who confuse conductivity with molar conductivity.",
+                    "common_student_mistake": "Choosing option (c) because molar conductivity ($\\Lambda_m$) increases for both strong and weak electrolytes on dilution.",
+                    "trap_zone": "Reading 'conductivity' too fast and answering for 'molar conductivity' instead."
+                },
+                "quiz_mode": {
+                    "correct_option_if_mcq": "d",
+                    "options": {
+                        "a": "It increases for weak electrolyte and decreases for strong electrolyte.",
+                        "b": "It decreases for weak electrolyte and increases for strong electrolyte.",
+                        "c": "It increases for both weak and strong electrolytes.",
+                        "d": "It decreases for both weak and strong electrolytes."
+                    },
+                    "visible_after_attempt": true
+                }
+            },
+            {
+                "question_id": "ELE-P-MCQ-06",
+                "year": "2026",
+                "question_type": "MCQ",
+                "marks": 1,
+                "tier": "L1",
+                "priority": "high",
+                "question_text": "How many Faradays are required to reduce $1\\text{ mol}$ of $\\text{Cr}_2\\text{O}_7^{2-}$ to $\\text{Cr}^{3+}$ in acidic medium?",
+                "if_graph_or_diagram_required": {
+                    "required": false,
+                    "diagram_description_for_rendering": ""
+                },
+                "board_style_answer": {
+                    "structured_answer": "Step 1: Find the oxidation state of $\\text{Cr}$ in $\\text{Cr}_2\\text{O}_7^{2-}$. Let it be $x$: $2x + 7(-2) = -2 \\implies x = +6$.\nStep 2: Write the balanced reduction half-reaction: $\\text{Cr}_2\\text{O}_7^{2-} + 14\\text{H}^+ + 6e^- \\to 2\\text{Cr}^{3+} + 7\\text{H}_2\\text{O}$.\nStep 3: Each $\\text{Cr}$ gains $3$ electrons ($+6 \\to +3$), and there are $2$ chromium atoms in one $\\text{Cr}_2\\text{O}_7^{2-}$ ion, so $1\\text{ mol}$ of $\\text{Cr}_2\\text{O}_7^{2-}$ needs $6\\text{ mol}$ of electrons, which equals $6\\text{ F}$.",
+                    "stepwise_marking_scheme_breakdown": "1 mark for selecting the correct option (c).",
+                    "final_answer_boxed": "(c) $6$"
+                },
+                "examiner_intent_analysis": {
+                    "concept_tested": "Faraday count from balanced redox stoichiometry",
+                    "why_this_question_is_asked": "Tests whether you account for both chromium atoms in $\\text{Cr}_2\\text{O}_7^{2-}$ instead of counting electrons for only one atom.",
+                    "common_student_mistake": "Selecting $3\\text{ F}$ by subtracting $6 - 3 = 3$ and forgetting to multiply by the $2$ chromium atoms.",
+                    "trap_zone": "Ignoring the subscript $2$ in $\\text{Cr}_2\\text{O}_7^{2-}$."
+                },
+                "quiz_mode": {
+                    "correct_option_if_mcq": "c",
+                    "options": {
+                        "a": "$2$",
+                        "b": "$3$",
+                        "c": "$6$",
+                        "d": "$4$"
+                    },
+                    "visible_after_attempt": true
+                }
+            },
+            {
+                "question_id": "ELE-P-MCQ-07",
+                "year": "2026",
+                "question_type": "MCQ",
+                "marks": 1,
+                "tier": "L2",
+                "priority": "high",
+                "question_text": "What will happen during the electrolysis of an aqueous solution of $\\text{CuCl}_2$ using platinum electrodes?",
+                "if_graph_or_diagram_required": {
+                    "required": false,
+                    "diagram_description_for_rendering": ""
+                },
+                "board_style_answer": {
+                    "structured_answer": "Step 1: List the ions present: $\\text{Cu}^{2+}$, $\\text{Cl}^-$, and water ($\\text{H}_2\\text{O}$). Platinum is inert, so the electrodes do not dissolve.\nStep 2: At the cathode (reduction), compare $\\text{Cu}^{2+}$ ($E^\\circ = +0.34\\text{ V}$) with $\\text{H}_2\\text{O}$ ($E^\\circ = -0.83\\text{ V}$). Because $\\text{Cu}^{2+}$ has the higher reduction potential, $\\text{Cu(s)}$ deposits at the cathode (not anode).\nStep 3: At the anode (oxidation), compare $\\text{Cl}^-$ ($E^\\circ_{\\text{Cl}_2/\\text{Cl}^-} = +1.36\\text{ V}$) with $\\text{H}_2\\text{O}$ ($E^\\circ_{\\text{O}_2/\\text{H}_2\\text{O}} = +1.23\\text{ V}$). Water oxidation to $\\text{O}_2$ is slow and needs extra voltage (overpotential), so $\\text{Cl}^-$ oxidises instead: $2\\text{Cl}^-\\text{(aq)} \\to \\text{Cl}_2\\text{(g)} + 2e^-$.\nStep 4: Thus, $\\text{Cl}_2$ gas is released at the anode.",
+                    "stepwise_marking_scheme_breakdown": "1 mark for selecting the correct option (d).",
+                    "final_answer_boxed": "(d) $\\text{Cl}_2$ gas will be released at anode"
+                },
+                "examiner_intent_analysis": {
+                    "concept_tested": "Selective discharge of ions during electrolysis with inert electrodes",
+                    "why_this_question_is_asked": "Combines cathode reduction choice ($\\text{Cu}^{2+}$ beats water) with anode overpotential ($\\text{Cl}^-$ beats water) in a single 1M check.",
+                    "common_student_mistake": "Picking option (a) without noticing it says 'Anode' instead of 'Cathode', or picking (c) by ignoring overpotential of $\\text{O}_2$.",
+                    "trap_zone": "Option (a) swaps cathode for anode to catch rushed readers."
+                },
+                "quiz_mode": {
+                    "correct_option_if_mcq": "d",
+                    "options": {
+                        "a": "$\\text{Cu}$ will deposit at anode",
+                        "b": "$\\text{H}_2$ gas will be released at cathode",
+                        "c": "$\\text{O}_2$ gas will be released at anode",
+                        "d": "$\\text{Cl}_2$ gas will be released at anode"
+                    },
+                    "visible_after_attempt": true
+                }
+            },
+            {
+                "question_id": "ELE-P-MCQ-08",
+                "year": "2025",
+                "question_type": "MCQ",
+                "marks": 1,
+                "tier": "L1",
+                "priority": "high",
+                "question_text": "Match the type of cell given in Column I with its use given in Column II:\nColumn I: (i) Lead storage cell, (ii) Mercury cell, (iii) Dry cell, (iv) Fuel cell\nColumn II: (a) Wall clock, (b) Apollo Space Programme, (c) Wrist watch, (d) Inverter",
+                "if_graph_or_diagram_required": {
+                    "required": false,
+                    "diagram_description_for_rendering": ""
+                },
+                "board_style_answer": {
+                    "structured_answer": "Step 1: Lead storage cell is a rechargeable secondary battery used in automobiles and inverters -> (i)-(d).\nStep 2: Mercury cell gives a steady $1.35\\text{ V}$ for low-current devices like wrist watches and hearing aids -> (ii)-(c).\nStep 3: Dry cell (Leclanche cell) is used in transistors and wall clocks -> (iii)-(a).\nStep 4: $\\text{H}_2\\text{-O}_2$ fuel cell powered the Apollo Space Programme -> (iv)-(b).",
+                    "stepwise_marking_scheme_breakdown": "1 mark for selecting the correct option (b).",
+                    "final_answer_boxed": "(b) i-d, ii-c, iii-a, iv-b"
+                },
+                "examiner_intent_analysis": {
+                    "concept_tested": "Commercial applications of primary, secondary, and fuel cells",
+                    "why_this_question_is_asked": "High-frequency recall question covering all four NCERT commercial cells in one shot.",
+                    "common_student_mistake": "Swapping dry cell (wall clock) with mercury cell (wrist watch and hearing aids).",
+                    "trap_zone": "Confusing wall clock (dry cell) with wrist watch (mercury cell)."
+                },
+                "quiz_mode": {
+                    "correct_option_if_mcq": "b",
+                    "options": {
+                        "a": "i-a, ii-b, iii-c, iv-d",
+                        "b": "i-d, ii-c, iii-a, iv-b",
+                        "c": "i-c, ii-d, iii-b, iv-a",
+                        "d": "i-b, ii-a, iii-d, iv-c"
+                    },
+                    "visible_after_attempt": true
+                }
+            },
+            {
+                "question_id": "ELE-P-MCQ-09",
+                "year": "CBSE pattern",
+                "question_type": "MCQ",
+                "marks": 1,
+                "tier": "L3",
+                "priority": "medium",
+                "question_text": "Given the following standard reduction potentials:\n$E^\\circ_{\\text{Cr}_2\\text{O}_7^{2-}/\\text{Cr}^{3+}} = +1.33\\text{ V}$, $E^\\circ_{\\text{Cl}_2/\\text{Cl}^-} = +1.36\\text{ V}$, $E^\\circ_{\\text{MnO}_4^-/\\text{Mn}^{2+}} = +1.51\\text{ V}$, $E^\\circ_{\\text{Cr}^{3+}/\\text{Cr}} = -0.74\\text{ V}$.\nWhich of the following is the strongest reducing agent?",
+                "if_graph_or_diagram_required": {
+                    "required": false,
+                    "diagram_description_for_rendering": ""
+                },
+                "board_style_answer": {
+                    "structured_answer": "Step 1: Understand the rule: a reducing agent gives away electrons (gets oxidised itself). The species on the right side of the couple with the lowest (most negative) $E^\\circ$ loses electrons most easily.\nStep 2: Compare all four $E^\\circ$ values: $-0.74\\text{ V} < +1.33\\text{ V} < +1.36\\text{ V} < +1.51\\text{ V}$.\nStep 3: The lowest $E^\\circ$ belongs to $\\text{Cr}^{3+}/\\text{Cr}$ ($-0.74\\text{ V}$), so its reduced form $\\text{Cr}$ is the strongest reducing agent (full reducing power order: $\\text{Mn}^{2+} < \\text{Cl}^- < \\text{Cr}^{3+} < \\text{Cr}$).",
+                    "stepwise_marking_scheme_breakdown": "1 mark for selecting the correct option (c).",
+                    "final_answer_boxed": "(c) $\\text{Cr}$"
+                },
+                "examiner_intent_analysis": {
+                    "concept_tested": "Ranking reducing and oxidising power from standard reduction potentials",
+                    "why_this_question_is_asked": "NCERT Exemplar (Q8-Q12) topper check testing whether you pick the right-hand reduced species of the lowest $E^\\circ$ couple.",
+                    "common_student_mistake": "Picking $\\text{Cr}^{3+}$ (which is already oxidised in the $\\text{Cr}^{3+}/\\text{Cr}$ couple) or picking $\\text{Mn}^{2+}$ from the highest $E^\\circ$ couple.",
+                    "trap_zone": "Confusing the oxidising agent (left species, highest $E^\\circ$: $\\text{MnO}_4^-$) with the reducing agent (right species, lowest $E^\\circ$: $\\text{Cr}$)."
+                },
+                "quiz_mode": {
+                    "correct_option_if_mcq": "c",
+                    "options": {
+                        "a": "$\\text{Cl}^-$",
+                        "b": "$\\text{Mn}^{2+}$",
+                        "c": "$\\text{Cr}$",
+                        "d": "$\\text{Cr}^{3+}$"
+                    },
+                    "visible_after_attempt": true
+                }
+            },
+            {
+                "question_id": "ELE-P-AR-10",
+                "year": "2023",
+                "question_type": "Assertion-Reason",
+                "marks": 1,
+                "tier": "L2",
+                "priority": "high",
+                "question_text": "Assertion (A): $\\Lambda_m$ for weak electrolytes shows a sharp decrease when the electrolytic solution is diluted.\nReason (R): For weak electrolytes, degree of dissociation increases with dilution of solution.",
+                "if_graph_or_diagram_required": {
+                    "required": false,
+                    "diagram_description_for_rendering": ""
+                },
+                "board_style_answer": {
+                    "structured_answer": "Step 1: Check Assertion (A): On dilution, weak electrolytes break into many more ions, so molar conductivity ($\\Lambda_m$) shows a sharp increase, not a decrease. Thus, Assertion (A) is false.\nStep 2: Check Reason (R): Adding water makes more molecules of a weak electrolyte split into ions, so the degree of dissociation ($\\alpha$) increases on dilution. Thus, Reason (R) is true.\nStep 3: Since A is false and R is true, the correct option is (d).",
+                    "stepwise_marking_scheme_breakdown": "1 mark for selecting the correct option (d).",
+                    "final_answer_boxed": "(d) A is false, but R is true."
+                },
+                "examiner_intent_analysis": {
+                    "concept_tested": "Dilution trend of molar conductivity ($\\Lambda_m$) for weak electrolytes",
+                    "why_this_question_is_asked": "Catches students who read 'sharp' and 'weak electrolyte' and automatically tick (a) without spotting the word 'decrease'.",
+                    "common_student_mistake": "Selecting (a) by missing the single swapped word 'decrease' in Assertion (A).",
+                    "trap_zone": "One-word flip from 'sharp increase' to 'sharp decrease' inside a familiar sentence."
+                },
+                "quiz_mode": {
+                    "correct_option_if_mcq": "d",
+                    "options": {
+                        "a": "Both A and R are true, and R is the correct explanation of A.",
+                        "b": "Both A and R are true, but R is not the correct explanation of A.",
+                        "c": "A is true, but R is false.",
+                        "d": "A is false, but R is true."
+                    },
+                    "visible_after_attempt": true
+                }
+            },
+            {
+                "question_id": "ELE-P-AR-11",
+                "year": "2025",
+                "question_type": "Assertion-Reason",
+                "marks": 1,
+                "tier": "L2",
+                "priority": "high",
+                "question_text": "Assertion (A): $\\text{Cu}$ cannot liberate $\\text{H}_2$ on reaction with dilute mineral acids.\nReason (R): $\\text{Cu}$ has a positive standard electrode potential.",
+                "if_graph_or_diagram_required": {
+                    "required": false,
+                    "diagram_description_for_rendering": ""
+                },
+                "board_style_answer": {
+                    "structured_answer": "Step 1: Check Assertion (A): Copper does not react with dilute $\\text{HCl}$ or dilute $\\text{H}_2\\text{SO}_4$ to release $\\text{H}_2$ gas. Thus, A is true.\nStep 2: Check Reason (R): $E^\\circ_{\\text{Cu}^{2+}/\\text{Cu}} = +0.34\\text{ V}$, which is positive (higher than $E^\\circ_{\\text{H}^+/\\text{H}_2} = 0.00\\text{ V}$). Thus, R is true.\nStep 3: Check the link: Because $\\text{Cu}$ has a positive reduction potential, it is less reactive than hydrogen and cannot give electrons to $\\text{H}^+$ ions to form $\\text{H}_2$ ($E^\\circ_{\\text{cell}} = 0.00 - 0.34 = -0.34\\text{ V} < 0$). So R correctly explains A.",
+                    "stepwise_marking_scheme_breakdown": "1 mark for selecting the correct option (a).",
+                    "final_answer_boxed": "(a) Both A and R are true, and R is the correct explanation of A."
+                },
+                "examiner_intent_analysis": {
+                    "concept_tested": "Predicting metal-acid reactivity from standard reduction potential sign",
+                    "why_this_question_is_asked": "Tests the electrochemical series rule: only metals with negative $E^\\circ$ displace $\\text{H}_2$ from dilute acids.",
+                    "common_student_mistake": "Picking (b) because they forget that $E^\\circ > 0$ directly makes $E^\\circ_{\\text{cell}}$ negative for $\\text{Cu} + 2\\text{H}^+ \\to \\text{Cu}^{2+} + \\text{H}_2$.",
+                    "trap_zone": "Thinking copper dissolves in all acids because it dissolves in $\\text{HNO}_3$ (where $\\text{NO}_3^-$ oxidises $\\text{Cu}$, not $\\text{H}^+$)."
+                },
+                "quiz_mode": {
+                    "correct_option_if_mcq": "a",
+                    "options": {
+                        "a": "Both A and R are true, and R is the correct explanation of A.",
+                        "b": "Both A and R are true, but R is not the correct explanation of A.",
+                        "c": "A is true, but R is false.",
+                        "d": "A is false, but R is true."
+                    },
+                    "visible_after_attempt": true
+                }
+            },
+            {
+                "question_id": "ELE-P-AR-12",
+                "year": "2025",
+                "question_type": "Assertion-Reason",
+                "marks": 1,
+                "tier": "L3",
+                "priority": "high",
+                "question_text": "Assertion (A): Electrolysis of aqueous $\\text{NaCl}$ gives $\\text{H}_2$ at cathode and $\\text{Cl}_2$ at anode.\nReason (R): Chlorine has higher oxidation potential than $\\text{H}_2\\text{O}$.",
+                "if_graph_or_diagram_required": {
+                    "required": false,
+                    "diagram_description_for_rendering": ""
+                },
+                "board_style_answer": {
+                    "structured_answer": "Step 1: Check Assertion (A): During electrolysis of aqueous $\\text{NaCl}$ (brine), water reduces at the cathode to give $\\text{H}_2$ and $\\text{Cl}^-$ oxidises at the anode to give $\\text{Cl}_2$. Thus, A is true.\nStep 2: Check Reason (R): Compare standard reduction potentials: $E^\\circ_{\\text{Cl}_2/\\text{Cl}^-} = +1.36\\text{ V}$ and $E^\\circ_{\\text{O}_2/\\text{H}_2\\text{O}} = +1.23\\text{ V}$. Flipping signs gives oxidation potentials of $-1.36\\text{ V}$ for $\\text{Cl}^-$ and $-1.23\\text{ V}$ for $\\text{H}_2\\text{O}$. So $\\text{Cl}^-$ actually has a lower oxidation potential than water.\nStep 3: $\\text{Cl}_2$ forms at the anode only because $\\text{O}_2$ evolution is slow and needs extra voltage (overpotential). Therefore, A is true, but R is false.",
+                    "stepwise_marking_scheme_breakdown": "1 mark for selecting the correct option (c).",
+                    "final_answer_boxed": "(c) A is true, but R is false."
+                },
+                "examiner_intent_analysis": {
+                    "concept_tested": "Overpotential of oxygen in aqueous NaCl electrolysis",
+                    "why_this_question_is_asked": "Favorite topper trap in CBSE 2025 and NCERT Exemplar Q61; separates students who truly know overpotential from those guessing from the product.",
+                    "common_student_mistake": "Choosing (a) because they assume whichever species gets oxidised must have the higher oxidation potential.",
+                    "trap_zone": "Confusing higher reduction potential ($+1.36\\text{ V} > +1.23\\text{ V}$) with higher oxidation potential."
+                },
+                "quiz_mode": {
+                    "correct_option_if_mcq": "c",
+                    "options": {
+                        "a": "Both A and R are true, and R is the correct explanation of A.",
+                        "b": "Both A and R are true, but R is not the correct explanation of A.",
+                        "c": "A is true, but R is false.",
+                        "d": "A is false, but R is true."
+                    },
+                    "visible_after_attempt": true
+                }
+            },
+            {
+                "question_id": "ELE-P-AR-13",
+                "year": "2025",
+                "question_type": "Assertion-Reason",
+                "marks": 1,
+                "tier": "L1",
+                "priority": "high",
+                "question_text": "Assertion (A): For measuring the resistance of an ionic solution, an AC source is used.\nReason (R): Concentration of the ionic solution will change if a DC source is used.",
+                "if_graph_or_diagram_required": {
+                    "required": false,
+                    "diagram_description_for_rendering": ""
+                },
+                "board_style_answer": {
+                    "structured_answer": "Step 1: Check Assertion (A): In a Wheatstone bridge for an ionic solution, an audio-frequency AC source ($550\\text{ to }5000\\text{ Hz}$) is used instead of DC. Thus, A is true.\nStep 2: Check Reason (R): Passing steady direct current (DC) causes electrolysis at the electrodes, which changes the chemical composition and ion concentration of the solution. Thus, R is true.\nStep 3: Because AC rapidly reverses direction and stops electrolysis, R directly explains A.",
+                    "stepwise_marking_scheme_breakdown": "1 mark for selecting the correct option (a).",
+                    "final_answer_boxed": "(a) Both A and R are true, and R is the correct explanation of A."
+                },
+                "examiner_intent_analysis": {
+                    "concept_tested": "Role of AC source in measuring electrolytic resistance",
+                    "why_this_question_is_asked": "Directly tests NCERT Section 2.4.1 experimental setup reasoning.",
+                    "common_student_mistake": "Thinking DC is avoided for safety or shock reasons rather than electrolysis changing the solution composition.",
+                    "trap_zone": "Selecting (b) by not connecting concentration change directly to inaccurate resistance readings."
+                },
+                "quiz_mode": {
+                    "correct_option_if_mcq": "a",
+                    "options": {
+                        "a": "Both A and R are true, and R is the correct explanation of A.",
+                        "b": "Both A and R are true, but R is not the correct explanation of A.",
+                        "c": "A is true, but R is false.",
+                        "d": "A is false, but R is true."
+                    },
+                    "visible_after_attempt": true
+                }
+            },
+            {
+                "question_id": "ELE-P-AR-14",
+                "year": "2024",
+                "question_type": "Assertion-Reason",
+                "marks": 1,
+                "tier": "L2",
+                "priority": "high",
+                "question_text": "Assertion (A): For a Daniell cell, $\\text{Zn} \\mid \\text{Zn}^{2+}(1\\text{ M}) \\parallel \\text{Cu}^{2+}(1\\text{ M}) \\mid \\text{Cu}$ with $E^\\circ_{\\text{cell}} = 1.1\\text{ V}$, if the external opposing potential is more than $1.1\\text{ V}$, the electrons flow from $\\text{Cu}$ to $\\text{Zn}$.\nReason (R): The cell acts like a galvanic cell.",
+                "if_graph_or_diagram_required": {
+                    "required": false,
+                    "diagram_description_for_rendering": ""
+                },
+                "board_style_answer": {
+                    "structured_answer": "Step 1: Check Assertion (A): Normally in a Daniell cell, electrons flow from $\\text{Zn}$ to $\\text{Cu}$. When an opposing voltage $E_{\\text{ext}} > 1.1\\text{ V}$ is applied, the reaction reverses and electrons are pushed from $\\text{Cu}$ to $\\text{Zn}$. Thus, A is true.\nStep 2: Check Reason (R): When external electricity forces a reverse, non-spontaneous reaction, the setup works as an electrolytic cell, not a galvanic cell. Thus, R is false.\nStep 3: Since A is true and R is false, the correct option is (c).",
+                    "stepwise_marking_scheme_breakdown": "1 mark for selecting the correct option (c).",
+                    "final_answer_boxed": "(c) A is true, but R is false."
+                },
+                "examiner_intent_analysis": {
+                    "concept_tested": "Switching a galvanic cell into an electrolytic cell using external opposing voltage",
+                    "why_this_question_is_asked": "Tests NCERT Section 2.1 conditions: $E_{\\text{ext}} < 1.1\\text{ V}$ (galvanic), $E_{\\text{ext}} = 1.1\\text{ V}$ (no current), $E_{\\text{ext}} > 1.1\\text{ V}$ (electrolytic).",
+                    "common_student_mistake": "Marking both true because the question starts by calling it a Daniell cell.",
+                    "trap_zone": "Missing that once $E_{\\text{ext}} > 1.1\\text{ V}$, the cell stops being galvanic and turns electrolytic."
+                },
+                "quiz_mode": {
+                    "correct_option_if_mcq": "c",
+                    "options": {
+                        "a": "Both A and R are true, and R is the correct explanation of A.",
+                        "b": "Both A and R are true, but R is not the correct explanation of A.",
+                        "c": "A is true, but R is false.",
+                        "d": "A is false, but R is true."
+                    },
+                    "visible_after_attempt": true
+                }
+            },
+            {
+                "question_id": "ELE-P-2M-15",
+                "year": "CBSE pattern",
+                "question_type": "2M",
+                "marks": 2,
+                "tier": "L1",
+                "priority": "high",
+                "question_text": "Depict the galvanic cell in which the following reaction takes place:\n$\\text{Zn(s)} + 2\\text{Ag}^+\\text{(aq)} \\to \\text{Zn}^{2+}\\text{(aq)} + 2\\text{Ag(s)}$\nFurther state:\n(i) Which electrode is negatively charged?\n(ii) What are the carriers of current in the cell?\n(iii) Individual reaction taking place at each electrode.",
+                "if_graph_or_diagram_required": {
+                    "required": false,
+                    "diagram_description_for_rendering": ""
+                },
+                "board_style_answer": {
+                    "structured_answer": "Step 1: Write the cell notation using the LOAN rule (Left = Oxidation = Anode = Negative). Here $\\text{Zn}$ is oxidised and $\\text{Ag}^+$ is reduced:\n$\\text{Zn(s)} \\mid \\text{Zn}^{2+}\\text{(aq)} \\parallel \\text{Ag}^+\\text{(aq)} \\mid \\text{Ag(s)}$\nStep 2: (i) The zinc electrode (anode) is negatively charged because electrons are released there.\nStep 3: (ii) In the external wire, electrons carry the current (flowing from $\\text{Zn}$ to $\\text{Ag}$, while conventional current flows from $\\text{Ag}$ to $\\text{Zn}$). Inside the solutions and salt bridge, ions carry the current.\nStep 4: (iii) Individual electrode reactions:\nAt anode (oxidation): $\\text{Zn(s)} \\to \\text{Zn}^{2+}\\text{(aq)} + 2e^-$\nAt cathode (reduction): $2\\text{Ag}^+\\text{(aq)} + 2e^- \\to 2\\text{Ag(s)}$",
+                    "stepwise_marking_scheme_breakdown": "0.5 mark for correct cell notation + 0.5 mark for naming Zn as negative electrode + 0.5 mark for stating electrons (wire) and ions (solution) as current carriers + 0.5 mark for both balanced half-cell reactions.",
+                    "final_answer_boxed": "Cell: $\\text{Zn(s)} \\mid \\text{Zn}^{2+}\\text{(aq)} \\parallel \\text{Ag}^+\\text{(aq)} \\mid \\text{Ag(s)}$; (i) $\\text{Zn}$ electrode; (ii) Electrons in wire, ions in solution; (iii) Anode: $\\text{Zn} \\to \\text{Zn}^{2+} + 2e^-$, Cathode: $2\\text{Ag}^+ + 2e^- \\to 2\\text{Ag}$"
+                },
+                "examiner_intent_analysis": {
+                    "concept_tested": "IUPAC galvanic cell representation, electrode polarity, and charge carriers",
+                    "why_this_question_is_asked": "Core NCERT Back Exercise 2.3 staple ensuring you never flip anode/cathode or put balancing coefficients inside cell notation.",
+                    "common_student_mistake": "Writing $2\\text{Ag}^+ \\mid 2\\text{Ag}$ inside the cell notation or mentioning only electrons and forgetting ions in the solution.",
+                    "trap_zone": "Adding stoichiometric coefficient $2$ in the cell notation or writing conventional current in the same direction as electron flow."
+                },
+                "quiz_mode": {
+                    "visible_after_attempt": true
+                }
+            }
+        ]
+    },
+    {
+        "question_id": "ELE-P-2M-16",
+        "year": "CBSE pattern",
+        "question_type": "2M",
+        "marks": 2,
+        "tier": "L2",
+        "priority": "high",
+        "question_text": "(a) Using the Standard Hydrogen Electrode (SHE) setup shown above, calculate the potential of a hydrogen electrode in contact with a solution whose $\\text{pH}$ is $10$ at $298\\text{ K}$ ($p_{\\text{H}_2} = 1\\text{ bar}$).\n(b) Calculate the electrode potential of an iron electrode dipping in a $0.01\\text{ M}$ $\\text{Fe}^{2+}$ solution at $298\\text{ K}$. (Given: $E^\\circ_{\\text{Fe}^{2+}/\\text{Fe}} = -0.45\\text{ V}$, $\\log 10 = 1$)",
+        "if_graph_or_diagram_required": {
+            "required": true,
+            "diagram_description_for_rendering": "Spoiler-free base setup of the Standard Hydrogen Electrode (SHE) showing beaker with H+ solution, glass jacket, Pt wire, Pt foil coated with platinum black, and H2 gas inlet."
+        },
+        "visual": {
+            "kind": "diagram",
+            "diagram_id": "CHEM12-CH02-FIG02@0"
+        },
+        "board_style_answer": {
+            "structured_answer": "Step 1: For part (a), write the reduction half-reaction of the hydrogen electrode: $\\text{H}^+\\text{(aq)} + e^- \\to \\frac{1}{2}\\text{H}_2\\text{(g)}$, where $n = 1$ and $E^\\circ_{\\text{H}^+/\\text{H}_2} = 0.00\\text{ V}$.\nStep 2: Convert $\\text{pH} = 10$ into ion concentration: $[\\text{H}^+] = 10^{-10}\\text{ M}$. Apply the half-cell Nernst equation:\n$E_{\\text{H}^+/\\text{H}_2} = 0.00 - \\frac{0.059}{1}\\log\\frac{1}{[\\text{H}^+]} = -0.059\\log(10^{10}) = -0.059 \\times 10 = -0.59\\text{ V}$.\nStep 3: For part (b), write the iron reduction half-reaction: $\\text{Fe}^{2+}\\text{(aq)} + 2e^- \\to \\text{Fe(s)}$, where $n = 2$.\nStep 4: Apply the half-cell Nernst equation with $[\\text{Fe}^{2+}] = 0.01 = 10^{-2}\\text{ M}$:\n$E_{\\text{Fe}^{2+}/\\text{Fe}} = E^\\circ_{\\text{Fe}^{2+}/\\text{Fe}} - \\frac{0.059}{2}\\log\\frac{1}{10^{-2}} = -0.45 - 0.0295 \\times 2 = -0.45 - 0.059 = -0.509\\text{ V}$.",
+            "stepwise_marking_scheme_breakdown": "1 mark for part (a) (0.5M formula and $[\\text{H}^+] = 10^{-10}\\text{ M}$ + 0.5M final value $-0.59\\text{ V}$) + 1 mark for part (b) (0.5M Nernst substitution with $n = 2$ + 0.5M final value $-0.509\\text{ V}$).",
+            "final_answer_boxed": "(a) $-0.59\\text{ V}$; (b) $-0.509\\text{ V}$"
+        },
+        "examiner_intent_analysis": {
+            "concept_tested": "Single-electrode Nernst equation for hydrogen (pH link) and metal ion half-cells",
+            "why_this_question_is_asked": "Combines NCERT Intext 2.4 with CBSE 2024 Q16 to test whether you can handle single half-cells instead of only full galvanic cells.",
+            "common_student_mistake": "Putting $[\\text{H}^+]$ or $[\\text{Fe}^{2+}]$ in the numerator instead of $\\frac{1}{[\\text{Ion}]}$, which flips the sign of the log shift.",
+            "trap_zone": "Using $n = 2$ for $2\\text{H}^+ + 2e^- \\to \\text{H}_2$ without squaring $[\\text{H}^+]$ in the denominator."
+        },
+        "quiz_mode": {
+            "visible_after_attempt": true
+        }
+    },
+    {
+        "question_id": "ELE-P-2M-17",
+        "year": "2022",
+        "question_type": "2M",
+        "marks": 2,
+        "tier": "L1",
+        "priority": "high",
+        "question_text": "In the plot of molar conductivity ($\\Lambda_m$) versus square root of concentration ($c^{1/2}$) shown above, two curves are obtained for two electrolytes: the straight line ($\\text{X}$) and the steep curve ($\\text{Y}$).\n(i) Predict the nature of electrolytes $\\text{X}$ and $\\text{Y}$.\n(ii) What happens on extrapolating $\\Lambda_m$ to concentration approaching zero ($c \\to 0$) for $\\text{X}$ and $\\text{Y}$? How is $\\Lambda_m^\\circ$ obtained for $\\text{Y}$?",
+        "if_graph_or_diagram_required": {
+            "required": true,
+            "diagram_description_for_rendering": "Plot of molar conductivity (Lambda_m) on y-axis versus square root of concentration (c^1/2) on x-axis showing a gently sloping straight line (X) and a steeply rising hyperbola-like curve (Y) with answer labels hidden."
+        },
+        "visual": {
+            "kind": "graph",
+            "graph_id": "CHEM12-CH02-GRF01",
+            "hide_answer_labels": true
+        },
+        "board_style_answer": {
+            "structured_answer": "Step 1: (i) Electrolyte $\\text{X}$ (straight line with a gentle rise on dilution) is a strong electrolyte (such as $\\text{KCl}$). Electrolyte $\\text{Y}$ (steeply rising curve on dilution) is a weak electrolyte (such as $\\text{CH}_3\\text{COOH}$).\nStep 2: (ii) For strong electrolyte $\\text{X}$, extrapolating the straight line to $c^{1/2} = 0$ cuts the y-axis cleanly, giving its limiting molar conductivity ($\\Lambda_m^\\circ$) directly as the y-intercept.\nStep 3: For weak electrolyte $\\text{Y}$, the curve climbs almost parallel to the y-axis at very low concentration because its degree of dissociation ($\\alpha$) jumps sharply, so it cannot be extrapolated accurately to find $\\Lambda_m^\\circ$.\nStep 4: Therefore, $\\Lambda_m^\\circ$ for weak electrolyte $\\text{Y}$ is calculated indirectly using Kohlrausch's law of independent migration of ions.",
+            "stepwise_marking_scheme_breakdown": "0.5 mark for identifying X as strong electrolyte + 0.5 mark for identifying Y as weak electrolyte + 0.5 mark for extrapolation behaviour of X and Y + 0.5 mark for naming Kohlrausch's law for Y.",
+            "final_answer_boxed": "(i) $\\text{X}$ = Strong electrolyte, $\\text{Y}$ = Weak electrolyte; (ii) $\\text{X}$ gives $\\Lambda_m^\\circ$ at the y-intercept; $\\text{Y}$ rises nearly parallel to the y-axis and requires Kohlrausch's law."
+        },
+        "examiner_intent_analysis": {
+            "concept_tested": "Graphical variation of molar conductivity with $c^{1/2}$ for strong and weak electrolytes",
+            "why_this_question_is_asked": "Direct CBSE 2022 and 2026 graph-reading staple testing whether you can tell strong vs weak electrolytes visually.",
+            "common_student_mistake": "Saying both curves hit the y-axis, or mixing up which curve is strong and which is weak.",
+            "trap_zone": "Forgetting to mention Kohlrausch's law as the method to get $\\Lambda_m^\\circ$ for the weak electrolyte."
+        },
+        "quiz_mode": {
+            "visible_after_attempt": true
+        }
+    },
+    {
+        "question_id": "ELE-P-2M-18",
+        "year": "CBSE pattern",
+        "question_type": "2M",
+        "marks": 2,
+        "tier": "L2",
+        "priority": "high",
+        "question_text": "(a) A solution of $\\text{Ni(NO}_3)_2$ is electrolysed between platinum electrodes using a current of $5\\text{ A}$ for $20\\text{ minutes}$. Calculate the mass of $\\text{Ni}$ deposited at the cathode. (Atomic mass of $\\text{Ni} = 58.7\\text{ g mol}^{-1}$, $1\\text{ F} = 96500\\text{ C mol}^{-1}$)\n(b) If a current of $0.5\\text{ A}$ flows through a metallic wire for $2\\text{ hours}$, how many electrons flow through the wire? ($e = 1.602 \\times 10^{-19}\\text{ C}$)",
+        "if_graph_or_diagram_required": {
+            "required": false,
+            "diagram_description_for_rendering": ""
+        },
+        "board_style_answer": {
+            "structured_answer": "Step 1: For part (a), convert time to seconds and find total charge: $t = 20 \\times 60 = 1200\\text{ s}$, so $Q = It = 5 \\times 1200 = 6000\\text{ C}$.\nStep 2: Write the cathode reduction: $\\text{Ni}^{2+}\\text{(aq)} + 2e^- \\to \\text{Ni(s)}$, so $n = 2$. Apply Faraday's first law:\n$w = \\frac{M_{\\text{molar}} \\cdot Q}{nF} = \\frac{58.7 \\times 6000}{2 \\times 96500} = \\frac{352200}{193000} = 1.825\\text{ g}$.\nStep 3: For part (b), convert hours to seconds and calculate charge: $t = 2 \\times 3600 = 7200\\text{ s}$, so $Q = 0.5 \\times 7200 = 3600\\text{ C}$.\nStep 4: Divide total charge by the charge on one electron: $N_e = \\frac{Q}{e} = \\frac{3600}{1.602 \\times 10^{-19}} = 2.25 \\times 10^{22}\\text{ electrons}$.",
+            "stepwise_marking_scheme_breakdown": "1 mark for part (a) (0.5M $Q = 6000\\text{ C}$ and $n = 2$ + 0.5M final mass $1.825\\text{ g}$) + 1 mark for part (b) (0.5M $Q = 3600\\text{ C}$ + 0.5M electron count $2.25 \\times 10^{22}$).",
+            "final_answer_boxed": "(a) $1.825\\text{ g}$; (b) $2.25 \\times 10^{22}\\text{ electrons}$"
+        },
+        "examiner_intent_analysis": {
+            "concept_tested": "Faraday's first law of electrolysis and electron count from electrical charge",
+            "why_this_question_is_asked": "Covers both NCERT Back Exercise 2.15 and Intext 2.10 in one compact numerical drill.",
+            "common_student_mistake": "Plugging $20\\text{ minutes}$ or $2\\text{ hours}$ directly into $Q = It$ without converting to seconds.",
+            "trap_zone": "Forgetting $n = 2$ for $\\text{Ni}^{2+}$ in the denominator of $w = \\frac{M_{\\text{molar}}Q}{nF}$."
+        },
+        "quiz_mode": {
+            "visible_after_attempt": true
+        }
+    },
+    {
+        "question_id": "ELE-P-2M-19",
+        "year": "CBSE pattern",
+        "question_type": "2M",
+        "marks": 2,
+        "tier": "L1",
+        "priority": "high",
+        "question_text": "(a) Write the overall chemical reaction that takes place during the recharging of a lead storage battery, and name the materials regenerated.\n(b) Why does a mercury cell deliver a constant cell potential ($1.35\\text{ V}$) throughout its useful life?",
+        "if_graph_or_diagram_required": {
+            "required": false,
+            "diagram_description_for_rendering": ""
+        },
+        "board_style_answer": {
+            "structured_answer": "Step 1: For part (a), when an external charger pushes current in the reverse direction, the discharge reaction of the lead storage battery reverses:\n$2\\text{PbSO}_4\\text{(s)} + 2\\text{H}_2\\text{O(l)} \\to \\text{Pb(s)} + \\text{PbO}_2\\text{(s)} + 2\\text{H}_2\\text{SO}_4\\text{(aq)}$.\nStep 2: The regenerated materials are solid lead ($\\text{Pb}$) at the negative electrode, lead dioxide ($\\text{PbO}_2$) at the positive electrode, and sulphuric acid ($\\text{H}_2\\text{SO}_4$) in the electrolyte (so acid density increases again).\nStep 3: For part (b), write the overall reaction of the mercury cell: $\\text{Zn(Hg)} + \\text{HgO(s)} \\to \\text{ZnO(s)} + \\text{Hg(l)}$.\nStep 4: Because the overall cell reaction does not involve any ion in solution whose concentration can change during use, the cell potential stays steady at $1.35\\text{ V}$ until the battery runs out.",
+            "stepwise_marking_scheme_breakdown": "1 mark for part (a) (0.5M balanced recharging equation + 0.5M naming $\\text{Pb}$, $\\text{PbO}_2$, and $\\text{H}_2\\text{SO}_4$) + 1 mark for part (b) stating no ions in solution appear in the overall reaction.",
+            "final_answer_boxed": "(a) $2\\text{PbSO}_4\\text{(s)} + 2\\text{H}_2\\text{O(l)} \\to \\text{Pb(s)} + \\text{PbO}_2\\text{(s)} + 2\\text{H}_2\\text{SO}_4\\text{(aq)}$ (regenerates $\\text{Pb}$, $\\text{PbO}_2$, $\\text{H}_2\\text{SO}_4$); (b) Overall reaction involves no ion in solution whose concentration can change."
+        },
+        "examiner_intent_analysis": {
+            "concept_tested": "Recharging chemistry of lead storage battery and constant voltage of mercury cell",
+            "why_this_question_is_asked": "Two of the highest-frequency battery questions across CBSE 2023, 2024, 2025, and 2026 papers.",
+            "common_student_mistake": "Writing the discharging equation instead of reversing it for recharging.",
+            "trap_zone": "Missing the word 'recharging' and writing $\\text{Pb} + \\text{PbO}_2 + 2\\text{H}_2\\text{SO}_4 \\to 2\\text{PbSO}_4 + 2\\text{H}_2\\text{O}$ backwards."
+        },
+        "quiz_mode": {
+            "visible_after_attempt": true
+        }
+    },
+    {
+        "question_id": "ELE-P-2M-20",
+        "year": "CBSE pattern",
+        "question_type": "2M",
+        "marks": 2,
+        "tier": "L1",
+        "priority": "high",
+        "question_text": "(a) Define a fuel cell. Name the fuel cell used in the Apollo space programme and any two fuels other than hydrogen that can be used in fuel cells.\n(b) Write two advantages of fuel cells over thermal power plants or ordinary primary batteries.",
+        "if_graph_or_diagram_required": {
+            "required": false,
+            "diagram_description_for_rendering": ""
+        },
+        "board_style_answer": {
+            "structured_answer": "Step 1: Definition: A fuel cell is a galvanic cell designed to convert the energy of combustion of fuels directly into electrical energy.\nStep 2: The fuel cell used in the Apollo space programme was the $\\text{H}_2\\text{-O}_2$ fuel cell (the water vapour formed was condensed and used as drinking water by astronauts). Two other fuels that can be used are methane ($\\text{CH}_4$) and methanol ($\\text{CH}_3\\text{OH}$).\nStep 3: Two key advantages:\n1. High efficiency: Fuel cells convert energy with about $70\\%$ efficiency, compared to only about $40\\%$ in thermal power plants.\n2. Pollution-free and continuous operation: They produce no harmful exhaust (only water) and keep delivering current continuously as long as reactants are supplied.",
+            "stepwise_marking_scheme_breakdown": "0.5 mark for definition + 0.5 mark for naming $\\text{H}_2\\text{-O}_2$ fuel cell, $\\text{CH}_4$, and $\\text{CH}_3\\text{OH}$ + 1 mark for any two valid advantages (0.5M each).",
+            "final_answer_boxed": "Galvanic cell converting fuel combustion energy directly to electricity; Apollo cell: $\\text{H}_2\\text{-O}_2$ fuel cell; Other fuels: $\\text{CH}_4$, $\\text{CH}_3\\text{OH}$; Advantages: high efficiency ($\\approx 70\\%$), pollution-free, continuous supply."
+        },
+        "examiner_intent_analysis": {
+            "concept_tested": "Fuel cell definition, alternate fuels, and practical advantages",
+            "why_this_question_is_asked": "Appeared repeatedly in CBSE 2025 (Q17, Q18) and 2026 (Q7, Q8) as guaranteed 2M scoring questions.",
+            "common_student_mistake": "Listing petrol or diesel as alternate fuels instead of NCERT's exact examples methane and methanol.",
+            "trap_zone": "Forgetting to mention 'energy of combustion' in the definition of a fuel cell."
+        },
+        "quiz_mode": {
+            "visible_after_attempt": true
+        }
+    },
+    {
+        "question_id": "ELE-P-3M-21",
+        "year": "2024",
+        "question_type": "3M",
+        "marks": 3,
+        "tier": "L1",
+        "priority": "high",
+        "question_text": "Calculate the emf of the following cell at $298\\text{ K}$:\n$\\text{Ni(s)} + 2\\text{Ag}^+(0.01\\text{ M}) \\to \\text{Ni}^{2+}(0.1\\text{ M}) + 2\\text{Ag(s)}$\nGiven: $E^\\circ_{\\text{cell}} = 1.05\\text{ V}$, $\\log 10 = 1$.",
+        "if_graph_or_diagram_required": {
+            "required": false,
+            "diagram_description_for_rendering": ""
+        },
+        "board_style_answer": {
+            "structured_answer": "Step 1: Identify the number of electrons transferred from the balanced equation. $\\text{Ni}$ loses $2$ electrons and $2\\text{Ag}^+$ gain $2$ electrons, so $n = 2$.\nStep 2: Write the Nernst equation at $298\\text{ K}$, omitting pure solids $\\text{Ni(s)}$ and $\\text{Ag(s)}$ and raising $[\\text{Ag}^+]$ to power $2$:\n$E_{\\text{cell}} = E^\\circ_{\\text{cell}} - \\frac{0.059}{2}\\log\\frac{[\\text{Ni}^{2+}]}{[\\text{Ag}^+]^2}$.\nStep 3: Substitute the given values:\n$E_{\\text{cell}} = 1.05 - \\frac{0.059}{2}\\log\\frac{0.1}{(0.01)^2} = 1.05 - 0.0295\\log\\frac{10^{-1}}{10^{-4}}$.\nStep 4: Simplify the power of ten and evaluate:\n$E_{\\text{cell}} = 1.05 - 0.0295\\log(10^3) = 1.05 - 0.0295(3) = 1.05 - 0.0885 = 0.9615\\text{ V} \\approx 0.962\\text{ V}$.",
+            "stepwise_marking_scheme_breakdown": "0.5 mark for identifying $n = 2$ + 1 mark for writing the correct Nernst equation with $[\\text{Ag}^+]^2$ + 0.5 mark for substituting concentrations + 1 mark for final calculation and unit ($0.962\\text{ V}$).",
+            "final_answer_boxed": "$0.962\\text{ V}$"
+        },
+        "examiner_intent_analysis": {
+            "concept_tested": "Full-cell Nernst equation with 1:2 ionic stoichiometry",
+            "why_this_question_is_asked": "Most dependable 3M board numerical (CBSE 2024 Q25 and NCERT Intext 2.5 pattern).",
+            "common_student_mistake": "Forgetting to square $[\\text{Ag}^+]$ in the denominator, giving $\\log(10)$ instead of $\\log(10^3)$.",
+            "trap_zone": "Writing $0.01^2 = 0.001$ instead of $0.0001$ ($10^{-4}$)."
+        },
+        "quiz_mode": {
+            "visible_after_attempt": true
+        }
+    },
+    {
+        "question_id": "ELE-P-3M-22",
+        "year": "2026",
+        "question_type": "3M",
+        "marks": 3,
+        "tier": "L2",
+        "priority": "high",
+        "question_text": "Calculate the emf of the following cell at $298\\text{ K}$:\n$\\text{Cr(s)} \\mid \\text{Cr}^{3+}\\text{(aq)}(0.1\\text{ M}) \\parallel \\text{Fe}^{2+}\\text{(aq)}(0.01\\text{ M}) \\mid \\text{Fe(s)}$\nGiven: $E^\\circ_{\\text{Cr}^{3+}/\\text{Cr}} = -0.74\\text{ V}$, $E^\\circ_{\\text{Fe}^{2+}/\\text{Fe}} = -0.44\\text{ V}$, $\\log 10 = 1$.",
+        "if_graph_or_diagram_required": {
+            "required": false,
+            "diagram_description_for_rendering": ""
+        },
+        "board_style_answer": {
+            "structured_answer": "Step 1: Write the half-cell reactions and balance electrons using the LCM of $3$ and $2$, which is $n = 6$:\nAnode (left): $2\\text{Cr(s)} \\to 2\\text{Cr}^{3+}\\text{(aq)} + 6e^-$\nCathode (right): $3\\text{Fe}^{2+}\\text{(aq)} + 6e^- \\to 3\\text{Fe(s)}$\nOverall reaction: $2\\text{Cr(s)} + 3\\text{Fe}^{2+}\\text{(aq)} \\to 2\\text{Cr}^{3+}\\text{(aq)} + 3\\text{Fe(s)}$.\nStep 2: Calculate standard cell emf (never multiply $E^\\circ$ by $2$ or $3$):\n$E^\\circ_{\\text{cell}} = E^\\circ_{\\text{cathode}} - E^\\circ_{\\text{anode}} = -0.44 - (-0.74) = +0.30\\text{ V}$.\nStep 3: Write the Nernst equation with exact powers $2$ and $3$:\n$E_{\\text{cell}} = E^\\circ_{\\text{cell}} - \\frac{0.059}{6}\\log\\frac{[\\text{Cr}^{3+}]^2}{[\\text{Fe}^{2+}]^3} = 0.30 - \\frac{0.059}{6}\\log\\frac{(0.1)^2}{(0.01)^3}$.\nStep 4: Simplify the reaction quotient: $\\frac{10^{-2}}{10^{-6}} = 10^4$, so $\\log(10^4) = 4$.\nStep 5: Evaluate final emf: $E_{\\text{cell}} = 0.30 - \\frac{0.059 \\times 4}{6} = 0.30 - 0.0393 = 0.2607\\text{ V} \\approx 0.261\\text{ V}$.",
+            "stepwise_marking_scheme_breakdown": "0.5 mark for balanced equation and $n = 6$ + 0.5 mark for $E^\\circ_{\\text{cell}} = +0.30\\text{ V}$ + 1 mark for Nernst equation with squared/cubed concentrations + 1 mark for arithmetic and final answer $0.261\\text{ V}$.",
+            "final_answer_boxed": "$0.261\\text{ V}$"
+        },
+        "examiner_intent_analysis": {
+            "concept_tested": "Unequal-electron ($n = 6$) Nernst calculation",
+            "why_this_question_is_asked": "Exact CBSE 2026 Q13 problem testing both $n = 6$ electron balancing and keeping $E^\\circ$ unscaled.",
+            "common_student_mistake": "Scaling $E^\\circ_{\\text{Fe}^{2+}/\\text{Fe}}$ by $3$ and $E^\\circ_{\\text{Cr}^{3+}/\\text{Cr}}$ by $2$, or forgetting to cube $[\\text{Fe}^{2+}]$.",
+            "trap_zone": "Computing $(0.01)^3$ wrongly as $10^{-5}$ instead of $10^{-6}$."
+        },
+        "quiz_mode": {
+            "visible_after_attempt": true
+        }
+    },
+    {
+        "question_id": "ELE-P-3M-23",
+        "year": "2025",
+        "question_type": "3M",
+        "marks": 3,
+        "tier": "L2",
+        "priority": "high",
+        "question_text": "Calculate $\\Delta_r G^\\circ$ and $\\log K_c$ of the following reaction at $298\\text{ K}$:\n$\\text{Fe}^{2+}\\text{(aq)} + \\text{Ag}^+\\text{(aq)} \\to \\text{Fe}^{3+}\\text{(aq)} + \\text{Ag(s)}$\nGiven: $E^\\circ_{\\text{Ag}^+/\\text{Ag}} = +0.80\\text{ V}$, $E^\\circ_{\\text{Fe}^{3+}/\\text{Fe}^{2+}} = +0.77\\text{ V}$, $R = 8.314\\text{ J K}^{-1}\\text{ mol}^{-1}$, $F = 96500\\text{ C mol}^{-1}$.",
+        "if_graph_or_diagram_required": {
+            "required": false,
+            "diagram_description_for_rendering": ""
+        },
+        "board_style_answer": {
+            "structured_answer": "Step 1: Split the reaction to find anode, cathode, and $n$:\nAnode (oxidation): $\\text{Fe}^{2+} \\to \\text{Fe}^{3+} + e^-$\nCathode (reduction): $\\text{Ag}^+ + e^- \\to \\text{Ag}$\nSo $n = 1$.\nStep 2: Calculate standard cell potential:\n$E^\\circ_{\\text{cell}} = E^\\circ_{\\text{cathode}} - E^\\circ_{\\text{anode}} = +0.80 - (+0.77) = +0.03\\text{ V}$.\nStep 3: Calculate standard Gibbs energy change using $\\Delta_r G^\\circ = -nFE^\\circ_{\\text{cell}}$:\n$\\Delta_r G^\\circ = -1 \\times 96500 \\times 0.03 = -2895\\text{ J mol}^{-1} = -2.895\\text{ kJ mol}^{-1}$.\nStep 4: Calculate $\\log K_c$ at $298\\text{ K}$:\n$\\log K_c = \\frac{nE^\\circ_{\\text{cell}}}{0.059} = \\frac{1 \\times 0.03}{0.059} = 0.508$ (using $-\\frac{\\Delta_r G^\\circ}{2.303RT} = \\frac{2895}{5705.8} = 0.507$; both round to $0.51$).",
+            "stepwise_marking_scheme_breakdown": "0.5 mark for $n = 1$ and $E^\\circ_{\\text{cell}} = +0.03\\text{ V}$ + 1 mark for $\\Delta_r G^\\circ = -2.895\\text{ kJ mol}^{-1}$ (with negative sign and unit) + 1.5 marks for $\\log K_c$ formula and value $0.508$ ($\\approx 0.51$).",
+            "final_answer_boxed": "$\\Delta_r G^\\circ = -2.895\\text{ kJ mol}^{-1}$; $\\log K_c = 0.508$ (or $0.51$)"
+        },
+        "examiner_intent_analysis": {
+            "concept_tested": "Calculating $\\Delta_r G^\\circ$ and $\\log K_c$ for a one-electron redox cell",
+            "why_this_question_is_asked": "Direct CBSE 2025 Q22 check using an ion-ion couple ($\\text{Fe}^{3+}/\\text{Fe}^{2+}$) where $n = 1$ instead of the usual $n = 2$.",
+            "common_student_mistake": "Assuming $n = 2$ by habit, or dropping the minus sign on $\\Delta_r G^\\circ$.",
+            "trap_zone": "Seeing $\\text{Fe}^{2+}$ and $\\text{Fe}^{3+}$ and mistakenly taking $n = 2$ or $n = 3$ instead of the change $3 - 2 = 1$."
+        },
+        "quiz_mode": {
+            "visible_after_attempt": true
+        }
+    },
+    {
+        "question_id": "ELE-P-3M-24",
+        "year": "CBSE pattern",
+        "question_type": "3M",
+        "marks": 3,
+        "tier": "L2",
+        "priority": "high",
+        "question_text": "The electrical resistance of a column of $0.05\\text{ mol L}^{-1}$ $\\text{NaOH}$ solution of diameter $1\\text{ cm}$ and length $50\\text{ cm}$ is $5.55 \\times 10^3\\,\\Omega$. Calculate its resistivity ($\\rho$), conductivity ($\\kappa$), and molar conductivity ($\\Lambda_m$).",
+        "if_graph_or_diagram_required": {
+            "required": false,
+            "diagram_description_for_rendering": ""
+        },
+        "board_style_answer": {
+            "structured_answer": "Step 1: Halve the diameter to get the radius and find the cross-sectional area of the circular column:\n$r = \\frac{1\\text{ cm}}{2} = 0.5\\text{ cm}$\n$A = \\pi r^2 = 3.14 \\times (0.5)^2 = 3.14 \\times 0.25 = 0.785\\text{ cm}^2$.\nStep 2: Calculate resistivity ($\\rho$) using $R = \\rho\\frac{l}{A}$:\n$\\rho = \\frac{RA}{l} = \\frac{5.55 \\times 10^3 \\times 0.785}{50} = 111 \\times 0.785 = 87.135\\,\\Omega\\text{ cm}$.\nStep 3: Calculate conductivity ($\\kappa$) as the inverse of resistivity:\n$\\kappa = \\frac{1}{\\rho} = \\frac{1}{87.135} = 0.01148\\text{ S cm}^{-1}$ (or $1.148 \\times 10^{-2}\\text{ S cm}^{-1}$).\nStep 4: Calculate molar conductivity ($\\Lambda_m$) using $\\kappa$ in $\\text{S cm}^{-1}$ and $M = 0.05\\text{ mol L}^{-1}$:\n$\\Lambda_m = \\frac{\\kappa \\times 1000}{M} = \\frac{0.01148 \\times 1000}{0.05} = 229.6\\text{ S cm}^2\\text{ mol}^{-1}$.",
+            "stepwise_marking_scheme_breakdown": "0.5 mark for area $A = 0.785\\text{ cm}^2$ + 0.5 mark for $\\rho = 87.135\\,\\Omega\\text{ cm}$ + 1 mark for $\\kappa = 0.01148\\text{ S cm}^{-1}$ + 1 mark for $\\Lambda_m = 229.6\\text{ S cm}^2\\text{ mol}^{-1}$.",
+            "final_answer_boxed": "$\\rho = 87.135\\,\\Omega\\text{ cm}$; $\\kappa = 0.01148\\text{ S cm}^{-1}$; $\\Lambda_m = 229.6\\text{ S cm}^2\\text{ mol}^{-1}$"
+        },
+        "examiner_intent_analysis": {
+            "concept_tested": "Linking column geometry ($l$, $d$) and resistance to $\\rho$, $\\kappa$, and $\\Lambda_m$",
+            "why_this_question_is_asked": "Exact NCERT Example 2.5 and CBSE 2023/2025 pattern testing unit consistency and diameter-to-radius conversion.",
+            "common_student_mistake": "Plugging diameter $1\\text{ cm}$ directly as $r$ in $\\pi r^2$, which makes area $4$ times too large and ruins every answer after it.",
+            "trap_zone": "Using $r = 1\\text{ cm}$ instead of $r = 0.5\\text{ cm}$."
+        },
+        "quiz_mode": {
+            "visible_after_attempt": true
+        }
+    },
+    {
+        "question_id": "ELE-P-3M-25",
+        "year": "2024",
+        "question_type": "3M",
+        "marks": 3,
+        "tier": "L1",
+        "priority": "high",
+        "question_text": "When a certain conductivity cell was filled with $0.05\\text{ M}$ $\\text{KCl}$ solution, it had a resistance of $100\\,\\Omega$ at $25^\\circ\\text{C}$. When the same cell was filled with $0.02\\text{ M}$ $\\text{AgNO}_3$ solution, the resistance was $90\\,\\Omega$. Calculate the conductivity and molar conductivity of the $\\text{AgNO}_3$ solution.\n(Given: Conductivity of $0.05\\text{ M}$ $\\text{KCl}$ solution $= 1.35 \\times 10^{-2}\\text{ S cm}^{-1}$)",
+        "if_graph_or_diagram_required": {
+            "required": false,
+            "diagram_description_for_rendering": ""
+        },
+        "board_style_answer": {
+            "structured_answer": "Step 1: Find the cell constant ($G^*$) from the $\\text{KCl}$ calibration reading, because the cell geometry stays fixed for both solutions:\n$G^* = R_1 \\times \\kappa_1 = 100\\,\\Omega \\times 1.35 \\times 10^{-2}\\text{ S cm}^{-1} = 1.35\\text{ cm}^{-1}$.\nStep 2: Use the same cell constant $G^*$ to find the conductivity ($\\kappa_2$) of $0.02\\text{ M}$ $\\text{AgNO}_3$:\n$\\kappa_2 = \\frac{G^*}{R_2} = \\frac{1.35\\text{ cm}^{-1}}{90\\,\\Omega} = 0.015\\text{ S cm}^{-1}$ (or $1.5 \\times 10^{-2}\\text{ S cm}^{-1}$).\nStep 3: Calculate molar conductivity ($\\Lambda_m$) of $0.02\\text{ M}$ $\\text{AgNO}_3$:\n$\\Lambda_m = \\frac{\\kappa_2 \\times 1000}{M} = \\frac{0.015 \\times 1000}{0.02} = \\frac{15}{0.02} = 750\\text{ S cm}^2\\text{ mol}^{-1}$.",
+            "stepwise_marking_scheme_breakdown": "1 mark for $G^* = 1.35\\text{ cm}^{-1}$ + 1 mark for $\\kappa_2 = 0.015\\text{ S cm}^{-1}$ + 1 mark for $\\Lambda_m = 750\\text{ S cm}^2\\text{ mol}^{-1}$ with correct unit.",
+            "final_answer_boxed": "$\\kappa = 0.015\\text{ S cm}^{-1}$; $\\Lambda_m = 750\\text{ S cm}^2\\text{ mol}^{-1}$"
+        },
+        "examiner_intent_analysis": {
+            "concept_tested": "Two-step cell constant bridge ($G^* = R_1\\kappa_1 \\to \\kappa_2 \\to \\Lambda_m$)",
+            "why_this_question_is_asked": "Exact CBSE 2024 Q22 numerical testing whether you know $G^*$ depends only on the cell and not on the solution inside it.",
+            "common_student_mistake": "Dividing $G^*$ by $R_1$ instead of $R_2$, or plugging $0.05\\text{ M}$ (the KCl molarity) into $\\Lambda_m$ for $\\text{AgNO}_3$.",
+            "trap_zone": "Using the wrong molarity ($0.05\\text{ M}$ instead of $0.02\\text{ M}$) in the last step."
+        },
+        "quiz_mode": {
+            "visible_after_attempt": true
+        }
+    },
+    {
+        "question_id": "ELE-P-3M-26",
+        "year": "CBSE pattern",
+        "question_type": "3M",
+        "marks": 3,
+        "tier": "L2",
+        "priority": "high",
+        "question_text": "The molar conductivity of $0.025\\text{ mol L}^{-1}$ methanoic acid ($\\text{HCOOH}$) is $46.1\\text{ S cm}^2\\text{ mol}^{-1}$. Calculate its limiting molar conductivity ($\\Lambda_m^\\circ$), degree of dissociation ($\\alpha$), and dissociation constant ($K_a$).\nGiven: $\\lambda^\\circ_{\\text{H}^+} = 349.6\\text{ S cm}^2\\text{ mol}^{-1}$ and $\\lambda^\\circ_{\\text{HCOO}^-} = 54.6\\text{ S cm}^2\\text{ mol}^{-1}$.",
+        "if_graph_or_diagram_required": {
+            "required": false,
+            "diagram_description_for_rendering": ""
+        },
+        "board_style_answer": {
+            "structured_answer": "Step 1: Find $\\Lambda_m^\\circ(\\text{HCOOH})$ using Kohlrausch's law:\n$\\Lambda_m^\\circ(\\text{HCOOH}) = \\lambda^\\circ_{\\text{H}^+} + \\lambda^\\circ_{\\text{HCOO}^-} = 349.6 + 54.6 = 404.2\\text{ S cm}^2\\text{ mol}^{-1}$.\nStep 2: Calculate the degree of dissociation ($\\alpha$):\n$\\alpha = \\frac{\\Lambda_m}{\\Lambda_m^\\circ} = \\frac{46.1}{404.2} = 0.114$ (or $11.4\\%$, strictly between $0$ and $1$).\nStep 3: Calculate the dissociation constant ($K_a$) keeping $(1 - \\alpha)$ in the denominator:\n$K_a = \\frac{c\\alpha^2}{1 - \\alpha} = \\frac{0.025 \\times (0.114)^2}{1 - 0.114} = \\frac{0.025 \\times 0.0130}{0.886} = \\frac{3.25 \\times 10^{-4}}{0.886} = 3.67 \\times 10^{-4}\\text{ mol L}^{-1}$.",
+            "stepwise_marking_scheme_breakdown": "0.5 mark for $\\Lambda_m^\\circ = 404.2\\text{ S cm}^2\\text{ mol}^{-1}$ + 1 mark for $\\alpha = 0.114$ + 1.5 marks for $K_a$ formula, substitution with $(1 - \\alpha)$, and final answer $3.67 \\times 10^{-4}\\text{ mol L}^{-1}$.",
+            "final_answer_boxed": "$\\Lambda_m^\\circ = 404.2\\text{ S cm}^2\\text{ mol}^{-1}$; $\\alpha = 0.114$; $K_a = 3.67 \\times 10^{-4}\\text{ mol L}^{-1}$"
+        },
+        "examiner_intent_analysis": {
+            "concept_tested": "Kohlrausch's law linked to degree of dissociation ($\\alpha$) and dissociation constant ($K_a$) of a weak acid",
+            "why_this_question_is_asked": "Core NCERT Intext 2.9 numerical repeated frequently in 3M board sections.",
+            "common_student_mistake": "Dropping $(1 - \\alpha)$ and using $K_a = c\\alpha^2$ when $\\alpha = 0.114$ ($> 5\\%$), which gives a significantly lower wrong answer ($3.25 \\times 10^{-4}$).",
+            "trap_zone": "Ignoring $(1 - \\alpha)$ in the denominator when $\\alpha$ is around $0.11$."
+        },
+        "quiz_mode": {
+            "visible_after_attempt": true
+        }
+    },
+    {
+        "question_id": "ELE-P-3M-27",
+        "year": "CBSE pattern",
+        "question_type": "3M",
+        "marks": 3,
+        "tier": "L2",
+        "priority": "high",
+        "question_text": "Answer the following questions:\n(a) Write the anodic, cathodic, and overall cell reactions involved in the electrochemical rusting of iron.\n(b) Using standard reduction potentials $E^\\circ_{\\text{X}^{2+}/\\text{X}} = -2.36\\text{ V}$, $E^\\circ_{\\text{Y}^{2+}/\\text{Y}} = -0.14\\text{ V}$, and $E^\\circ_{\\text{Fe}^{2+}/\\text{Fe}} = -0.44\\text{ V}$, predict whether metal $\\text{X}$ or metal $\\text{Y}$ is better for coating iron to prevent corrosion even if the coating is scratched, and explain why.\n(c) Why are the products of electrolysis of aqueous $\\text{AgNO}_3$ different when silver electrodes are used instead of platinum electrodes?",
+        "if_graph_or_diagram_required": {
+            "required": false,
+            "diagram_description_for_rendering": ""
+        },
+        "board_style_answer": {
+            "structured_answer": "Step 1: For part (a), write the electrochemical rusting equations:\nAt anode (oxidation): $2\\text{Fe(s)} \\to 2\\text{Fe}^{2+}\\text{(aq)} + 4e^-$\nAt cathode (reduction): $\\text{O}_2\\text{(g)} + 4\\text{H}^+\\text{(aq)} + 4e^- \\to 2\\text{H}_2\\text{O(l)}$\nOverall cell reaction: $2\\text{Fe(s)} + \\text{O}_2\\text{(g)} + 4\\text{H}^+\\text{(aq)} \\to 2\\text{Fe}^{2+}\\text{(aq)} + 2\\text{H}_2\\text{O(l)}$ ($\\text{Fe}^{2+}$ is then further oxidised by air to rust, $\\text{Fe}_2\\text{O}_3 \\cdot x\\text{H}_2\\text{O}$).\nStep 2: For part (b), metal $\\text{X}$ is better for coating iron. Its reduction potential ($-2.36\\text{ V}$) is more negative than iron ($-0.44\\text{ V}$), so even if the coating breaks, $\\text{X}$ gets oxidised preferentially as a sacrificial anode and keeps iron protected (whereas $\\text{Y}$ at $-0.14\\text{ V}$ would make iron rust faster once scratched).\nStep 3: For part (c), at the cathode $\\text{Ag}^+$ reduces to $\\text{Ag(s)}$ in both cases, but the anode changes:\nWith inert $\\text{Pt}$ electrodes, water is oxidised at the anode to release $\\text{O}_2$ gas ($2\\text{H}_2\\text{O(l)} \\to \\text{O}_2\\text{(g)} + 4\\text{H}^+\\text{(aq)} + 4e^-$).\nWith reactive $\\text{Ag}$ electrodes, the silver anode dissolves itself ($\\text{Ag(s)} \\to \\text{Ag}^+\\text{(aq)} + e^-$) because silver oxidises much more easily than water.",
+            "stepwise_marking_scheme_breakdown": "1 mark for part (a) (balanced anodic, cathodic, and overall reactions) + 1 mark for part (b) (naming X + sacrificial anode reason) + 1 mark for part (c) (Pt gives $\\text{O}_2$ vs Ag anode dissolves).",
+            "final_answer_boxed": "(a) $2\\text{Fe} + \\text{O}_2 + 4\\text{H}^+ \\to 2\\text{Fe}^{2+} + 2\\text{H}_2\\text{O}$; (b) Metal $\\text{X}$ (more negative $E^\\circ$, acts as sacrificial anode); (c) Inert $\\text{Pt}$ oxidises $\\text{H}_2\\text{O}$ to $\\text{O}_2$, while reactive $\\text{Ag}$ anode oxidises itself to $\\text{Ag}^+$."
+        },
+        "examiner_intent_analysis": {
+            "concept_tested": "Electrochemical corrosion mechanism, sacrificial cathodic protection, and reactive vs inert anode electrolysis",
+            "why_this_question_is_asked": "Merges three top CBSE conceptual 1M reasoning staples from 2023, 2025, and 2026 into one 3M section.",
+            "common_student_mistake": "Choosing metal Y ($-0.14\\text{ V}$) because it is less reactive, forgetting that a scratch then turns iron into the anode and speeds up rusting.",
+            "trap_zone": "Thinking $\\text{NO}_3^-$ gets oxidised at the Pt anode instead of water in aqueous $\\text{AgNO}_3$."
+        },
+        "quiz_mode": {
+            "visible_after_attempt": true
+        }
+    },
+    {
+        "question_id": "ELE-P-CB-28",
+        "year": "2023",
+        "question_type": "Case-Based",
+        "marks": 4,
+        "tier": "L2",
+        "priority": "high",
+        "question_text": "Read the passage and data carefully and answer the questions that follow:\nRahul set up an experiment to measure the resistance of aqueous $\\text{KCl}$ solutions of different concentrations at $298\\text{ K}$ using a conductivity cell connected to a Wheatstone bridge powered by an AC oscillator in the audio frequency range ($550\\text{ to }5000\\text{ Hz}$). From the null point resistance, he calculated conductivity ($\\kappa$) and molar conductivity ($\\Lambda_m$):\n1. Concentration $= 1.00\\text{ M}$ | $\\kappa = 111.3 \\times 10^{-3}\\text{ S cm}^{-1}$ | $\\Lambda_m = 111.3\\text{ S cm}^2\\text{ mol}^{-1}$\n2. Concentration $= 0.10\\text{ M}$ | $\\kappa = 12.9 \\times 10^{-3}\\text{ S cm}^{-1}$ | $\\Lambda_m = 129.0\\text{ S cm}^2\\text{ mol}^{-1}$\n3. Concentration $= 0.01\\text{ M}$ | $\\kappa = 1.41 \\times 10^{-3}\\text{ S cm}^{-1}$ | $\\Lambda_m = 141.0\\text{ S cm}^2\\text{ mol}^{-1}$\n(a) Why does conductivity ($\\kappa$) decrease with dilution? (1M)\n(b) If $\\Lambda_m^\\circ$ of $\\text{KCl}$ is $150.0\\text{ S cm}^2\\text{ mol}^{-1}$, calculate the apparent degree of dissociation ($\\alpha$) of $0.01\\text{ M}$ $\\text{KCl}$. (1M)\n(c) If Rahul had used $\\text{HCl}$ instead of $\\text{KCl}$ at the same concentration, would the $\\Lambda_m$ values be higher or lower than those for $\\text{KCl}$? Justify.\nOR\n(c) Amit repeated the same experiment with $\\text{CH}_3\\text{COOH}$ instead of $\\text{KCl}$. Give one similarity and one difference in his observations compared to Rahul. (2M)",
+        "if_graph_or_diagram_required": {
+            "required": false,
+            "diagram_description_for_rendering": ""
+        },
+        "board_style_answer": {
+            "structured_answer": "Step 1: (a) Conductivity ($\\kappa$) is the conductance of one unit volume of solution. On dilution, the number of current-carrying ions per unit volume decreases, so $\\kappa$ decreases.\nStep 2: (b) Read $\\Lambda_m = 141.0\\text{ S cm}^2\\text{ mol}^{-1}$ at $0.01\\text{ M}$ from the table and divide by $\\Lambda_m^\\circ$:\n$\\alpha = \\frac{\\Lambda_m}{\\Lambda_m^\\circ} = \\frac{141.0}{150.0} = 0.94$.\nStep 3: (c) First choice: The $\\Lambda_m$ values for $\\text{HCl}$ would be higher than those for $\\text{KCl}$ at the same concentration. Both share the same $\\text{Cl}^-$ ion, while the $\\text{H}^+$ ion is much smaller and moves far faster in water (higher ionic mobility: $\\lambda^\\circ_{\\text{H}^+} = 349.6$ vs $\\lambda^\\circ_{\\text{K}^+} = 73.5\\text{ S cm}^2\\text{ mol}^{-1}$).\nStep 4: (c) OR choice with $\\text{CH}_3\\text{COOH}$:\nSimilarity: On dilution, $\\kappa$ decreases and $\\Lambda_m$ increases for both $\\text{CH}_3\\text{COOH}$ and $\\text{KCl}$.\nDifference: For $\\text{KCl}$ (strong electrolyte), $\\Lambda_m$ rises gently and linearly against $c^{1/2}$ so $\\Lambda_m^\\circ$ can be found by extrapolation; for $\\text{CH}_3\\text{COOH}$ (weak electrolyte), $\\Lambda_m$ jumps steeply at low concentration as $\\alpha$ increases sharply, so $\\Lambda_m^\\circ$ cannot be obtained graphically.",
+            "stepwise_marking_scheme_breakdown": "1 mark for (a) (fewer ions per unit volume) + 1 mark for (b) ($\\alpha = 0.94$) + 2 marks for either (c) option (1M stating higher / similarity + 1M ionic mobility reason / steep vs gentle rise difference).",
+            "final_answer_boxed": "(a) Fewer ions per unit volume on dilution; (b) $\\alpha = 0.94$; (c) Higher for $\\text{HCl}$ (smaller, faster $\\text{H}^+$ ion) OR Similarity: $\\kappa$ falls and $\\Lambda_m$ rises; Difference: gentle linear rise for $\\text{KCl}$ vs steep non-extrapolatable rise for $\\text{CH}_3\\text{COOH}$."
+        },
+        "examiner_intent_analysis": {
+            "concept_tested": "Data-table analysis of conductivity, molar conductivity, ionic mobility, and strong vs weak dilution trends",
+            "why_this_question_is_asked": "Authentic CBSE 2023 Case Study (Q28/Q29) testing real experimental conductance reasoning.",
+            "common_student_mistake": "Using $1.41 \\times 10^{-3}$ ($\\kappa$) instead of $141.0$ ($\\Lambda_m$) to calculate $\\alpha$ in part (b).",
+            "trap_zone": "Forgetting to explain why $\\text{H}^+$ conducts faster than $\\text{K}^+$ after correctly predicting 'higher'."
+        },
+        "quiz_mode": {
+            "visible_after_attempt": true
+        }
+    },
+    {
+        "question_id": "ELE-P-CB-29",
+        "year": "CBSE pattern",
+        "question_type": "Case-Based",
+        "marks": 4,
+        "tier": "L2",
+        "priority": "high",
+        "question_text": "Read the passage and examine the galvanic cell diagram shown above, then answer the questions that follow:\nIn a galvanic cell (such as the Daniell cell with $E^\\circ_{\\text{cell}} = 1.10\\text{ V}$), a spontaneous redox reaction generates electrical energy while a salt bridge connects the two half-cell solutions. Conversely, applying an external opposing potential greater than $E^\\circ_{\\text{cell}}$ turns the setup into an electrolytic cell where electrical energy drives a non-spontaneous chemical change, governed quantitatively by Faraday's laws of electrolysis.\n(a) What happens to the cell voltage if the salt bridge is removed from the galvanic cell shown above, and why? (1M)\n(b) Can copper sulphate solution be stored in a zinc pot? Justify using $E^\\circ_{\\text{Cu}^{2+}/\\text{Cu}} = +0.34\\text{ V}$ and $E^\\circ_{\\text{Zn}^{2+}/\\text{Zn}} = -0.76\\text{ V}$. (1M)\n(c) Predict the products formed at the cathode and anode during electrolysis (using platinum electrodes) of:\n(i) aqueous $\\text{CuCl}_2$, and (ii) concentrated $\\text{H}_2\\text{SO}_4$.\nOR\n(c) State Faraday's second law of electrolysis. How many Faradays of electricity are required to oxidise $1\\text{ mol}$ of $\\text{H}_2\\text{O}$ to $\\text{O}_2$? (2M)",
+        "if_graph_or_diagram_required": {
+            "required": true,
+            "diagram_description_for_rendering": "Spoiler-free base setup of the Daniell galvanic cell showing Zn rod in ZnSO4(aq) beaker on the left, Cu rod in CuSO4(aq) beaker on the right, inverted U-tube salt bridge, and external wire with voltmeter."
+        },
+        "visual": {
+            "kind": "diagram",
+            "diagram_id": "CHEM12-CH02-FIG01@0"
+        },
+        "board_style_answer": {
+            "structured_answer": "Step 1: (a) Removing the salt bridge breaks the internal electrical circuit and stops ions from keeping both solutions electrically neutral, so current stops immediately and the cell voltage drops to zero.\nStep 2: (b) No, $\\text{CuSO}_4$ solution cannot be stored in a zinc pot. For $\\text{Zn(s)} + \\text{Cu}^{2+}\\text{(aq)} \\to \\text{Zn}^{2+}\\text{(aq)} + \\text{Cu(s)}$, $E^\\circ_{\\text{cell}} = +0.34 - (-0.76) = +1.10\\text{ V} > 0$. Because $E^\\circ_{\\text{cell}}$ is positive, the reaction is spontaneous, so zinc will dissolve and corrode the pot.\nStep 3: (c) First choice (inert $\\text{Pt}$ electrodes):\n(i) Aqueous $\\text{CuCl}_2$: Cathode gives $\\text{Cu(s)}$ ($\\text{Cu}^{2+} + 2e^- \\to \\text{Cu}$); Anode gives $\\text{Cl}_2\\text{(g)}$ ($2\\text{Cl}^- \\to \\text{Cl}_2 + 2e^-$, preferred over $\\text{O}_2$ due to overpotential).\n(ii) Concentrated $\\text{H}_2\\text{SO}_4$: Cathode gives $\\text{H}_2\\text{(g)}$ ($2\\text{H}^+ + 2e^- \\to \\text{H}_2$); Anode gives peroxodisulphate ion $\\text{S}_2\\text{O}_8^{2-}\\text{(aq)}$ ($2\\text{SO}_4^{2-} \\to \\text{S}_2\\text{O}_8^{2-} + 2e^-$).\nStep 4: (c) OR choice:\nFaraday's second law: When the same quantity of electricity is passed through different electrolytic solutions connected in series, the amounts of different substances liberated are proportional to their chemical equivalent weights.\nFor oxidising $1\\text{ mol}$ of $\\text{H}_2\\text{O}$: $\\text{H}_2\\text{O(l)} \\to \\frac{1}{2}\\text{O}_2\\text{(g)} + 2\\text{H}^+\\text{(aq)} + 2e^-$, so $2\\text{ F}$ of charge is required.",
+            "stepwise_marking_scheme_breakdown": "1 mark for (a) (voltage drops to zero + breaks circuit / neutrality) + 1 mark for (b) (No + $E^\\circ_{\\text{cell}} = +1.10\\text{ V} > 0$ spontaneous) + 2 marks for either (c) option (0.5M per product OR 1M law statement + 1M $2\\text{ F}$ with balanced half-equation).",
+            "final_answer_boxed": "(a) Drops to $0\\text{ V}$ (circuit breaks, neutrality lost); (b) No ($E^\\circ_{\\text{cell}} = +1.10\\text{ V}$, spontaneous); (c) (i) $\\text{Cu}$ (cathode), $\\text{Cl}_2$ (anode), (ii) $\\text{H}_2$ (cathode), $\\text{S}_2\\text{O}_8^{2-}$ (anode) OR Faraday's 2nd law + $2\\text{ F}$."
+        },
+        "examiner_intent_analysis": {
+            "concept_tested": "Galvanic cell salt bridge, storage feasibility, selective electrolysis products, and Faraday's second law",
+            "why_this_question_is_asked": "Combines CBSE 2022 Q16, 2024 Q27, and 2026 Q16 case-study checkpoints into one visual Daniell-cell scenario.",
+            "common_student_mistake": "Writing $4\\text{ F}$ for $1\\text{ mol}$ of $\\text{H}_2\\text{O} \\to \\text{O}_2$ by forgetting that $2\\text{H}_2\\text{O} \\to \\text{O}_2 + 4\\text{H}^+ + 4e^-$ uses $4\\text{ F}$ for $2\\text{ mol}$ of $\\text{H}_2\\text{O}$ (so $2\\text{ F}$ per mole of $\\text{H}_2\\text{O}$).",
+            "trap_zone": "Writing $\\text{O}_2$ at the anode for concentrated $\\text{H}_2\\text{SO}_4$ instead of $\\text{S}_2\\text{O}_8^{2-}$ (dilute gives $\\text{O}_2$; concentrated gives $\\text{S}_2\\text{O}_8^{2-}$)."
+        },
+        "quiz_mode": {
+            "visible_after_attempt": true
+        }
+    },
+    {
+        "question_id": "ELE-P-5M-30",
+        "year": "2025",
+        "question_type": "5M",
+        "marks": 5,
+        "tier": "L2",
+        "priority": "high",
+        "question_text": "Answer the following questions:\n(i) The conductivity of a $0.20\\text{ M}$ solution of $\\text{KCl}$ is $2.48 \\times 10^{-2}\\text{ S cm}^{-1}$. Calculate its molar conductivity ($\\Lambda_m$) and degree of dissociation ($\\alpha$). Given: $\\lambda^\\circ_{\\text{K}^+} = 73.5\\text{ S cm}^2\\text{ mol}^{-1}$ and $\\lambda^\\circ_{\\text{Cl}^-} = 76.5\\text{ S cm}^2\\text{ mol}^{-1}$. (2M)\n(ii) Calculate $\\Delta_r G^\\circ$ for the following cell reaction:\n$\\text{Mg(s)} + \\text{Cu}^{2+}\\text{(aq)} \\to \\text{Mg}^{2+}\\text{(aq)} + \\text{Cu(s)}$\nGiven: $E^\\circ_{\\text{Mg}^{2+}/\\text{Mg}} = -2.37\\text{ V}$, $E^\\circ_{\\text{Cu}^{2+}/\\text{Cu}} = +0.34\\text{ V}$, $1\\text{ F} = 96500\\text{ C mol}^{-1}$. (2M)\n(iii) Differentiate between a primary battery and a secondary battery, and state the effect of increasing temperature on the electrical conductance of a metallic conductor versus an electrolytic solution. (1M)",
+        "if_graph_or_diagram_required": {
+            "required": false,
+            "diagram_description_for_rendering": ""
+        },
+        "board_style_answer": {
+            "structured_answer": "Step 1: For part (i), calculate $\\Lambda_m$ of $0.20\\text{ M}$ $\\text{KCl}$:\n$\\Lambda_m = \\frac{\\kappa \\times 1000}{M} = \\frac{2.48 \\times 10^{-2} \\times 1000}{0.20} = \\frac{24.8}{0.20} = 124\\text{ S cm}^2\\text{ mol}^{-1}$.\nStep 2: Find $\\Lambda_m^\\circ(\\text{KCl})$ by Kohlrausch's law and calculate $\\alpha$:\n$\\Lambda_m^\\circ(\\text{KCl}) = 73.5 + 76.5 = 150.0\\text{ S cm}^2\\text{ mol}^{-1}$\n$\\alpha = \\frac{\\Lambda_m}{\\Lambda_m^\\circ} = \\frac{124}{150.0} = 0.827$ (or $82.7\\%)$.\nStep 3: For part (ii), identify $n = 2$ ($\\text{Mg}$ oxidised at anode, $\\text{Cu}^{2+}$ reduced at cathode) and find $E^\\circ_{\\text{cell}}$:\n$E^\\circ_{\\text{cell}} = E^\\circ_{\\text{cathode}} - E^\\circ_{\\text{anode}} = +0.34 - (-2.37) = +2.71\\text{ V}$.\nStep 4: Compute $\\Delta_r G^\\circ$ and convert to $\\text{kJ mol}^{-1}$:\n$\\Delta_r G^\\circ = -nFE^\\circ_{\\text{cell}} = -2 \\times 96500 \\times 2.71 = -523030\\text{ J mol}^{-1} = -523.03\\text{ kJ mol}^{-1}$.\nStep 5: For part (iii):\nPrimary vs secondary battery: In a primary battery, the cell reaction occurs only once and the cell cannot be recharged (e.g., dry cell, mercury cell); a secondary battery can be recharged by passing external current in the opposite direction (e.g., lead storage battery).\nTemperature effect: Increasing temperature decreases metallic conductance (vibrating metal kernels obstruct electrons) but increases electrolytic conductance (ions move faster as solution viscosity drops).",
+            "stepwise_marking_scheme_breakdown": "2 marks for (i) (1M $\\Lambda_m = 124\\text{ S cm}^2\\text{ mol}^{-1}$ + 1M $\\Lambda_m^\\circ = 150.0$ and $\\alpha = 0.827$) + 2 marks for (ii) (0.5M $E^\\circ_{\\text{cell}} = 2.71\\text{ V}$ + 0.5M formula + 1M $-523.03\\text{ kJ mol}^{-1}$) + 1 mark for (iii) (0.5M battery difference + 0.5M opposite temperature trends).",
+            "final_answer_boxed": "(i) $\\Lambda_m = 124\\text{ S cm}^2\\text{ mol}^{-1}$, $\\alpha = 0.827$; (ii) $\\Delta_r G^\\circ = -523.03\\text{ kJ mol}^{-1}$; (iii) Primary = non-rechargeable, Secondary = rechargeable; Higher $T$ lowers metallic conductance and raises ionic conductance."
+        },
+        "examiner_intent_analysis": {
+            "concept_tested": "Multi-concept 5M combo: conductance/Kohlrausch, $\\Delta_r G^\\circ$, battery types, and temperature dependence of conductance",
+            "why_this_question_is_asked": "Mirrors CBSE 2025 Q38(b) and 2026 Q18(A), testing speed and accuracy across three independent electrochemistry subtopics.",
+            "common_student_mistake": "Subtracting $0.34 - 2.37 = -2.03\\text{ V}$ instead of $0.34 - (-2.37) = +2.71\\text{ V}$, or claiming metallic conductance rises with temperature.",
+            "trap_zone": "Missing the double negative in $+0.34 - (-2.37)$ and writing the wrong sign for $\\Delta_r G^\\circ$."
+        },
+        "quiz_mode": {
+            "visible_after_attempt": true
+        }
+    },
+    {
+        "question_id": "ELE-P-5M-31",
+        "year": "2026",
+        "question_type": "5M",
+        "marks": 5,
+        "tier": "L3",
+        "priority": "high",
+        "question_text": "Answer the following questions:\n(a) Calculate $E^\\circ_{\\text{cell}}$ at $298\\text{ K}$ for the following reaction which is at equilibrium:\n$\\text{Cu(s)} + 2\\text{Ag}^+\\text{(aq)} \\to \\text{Cu}^{2+}\\text{(aq)} + 2\\text{Ag(s)}$\nGiven: Equilibrium constant $K_c = 10^{15}$, $\\log 10 = 1$. Also explain why $K_c$ is related to $E^\\circ_{\\text{cell}}$ and not to $E_{\\text{cell}}$. (2M)\n(b) Write the anode, cathode, and overall reactions taking place during use (discharge) of:\n(i) a lead storage battery, and (ii) a dry cell (Leclanche cell). (2M)\n(c) How much electricity in coulombs is required for the oxidation of $1\\text{ mol}$ of $\\text{FeO}$ to $\\text{Fe}_2\\text{O}_3$ ($1\\text{ F} = 96500\\text{ C mol}^{-1}$)? Also state how the $\\text{pH}$ of an aqueous $\\text{NaCl}$ solution changes during its electrolysis. (1M)",
+        "if_graph_or_diagram_required": {
+            "required": false,
+            "diagram_description_for_rendering": ""
+        },
+        "board_style_answer": {
+            "structured_answer": "Step 1: For part (a), find the number of electrons transferred: $\\text{Cu}$ loses $2$ electrons and $2\\text{Ag}^+$ gain $2$ electrons, so $n = 2$.\nStep 2: Apply the equilibrium formula at $298\\text{ K}$:\n$E^\\circ_{\\text{cell}} = \\frac{0.059}{n}\\log K_c = \\frac{0.059}{2}\\log(10^{15}) = 0.0295 \\times 15 = 0.4425\\text{ V} \\approx 0.44\\text{ V}$.\nWhy $K_c$ links only to $E^\\circ_{\\text{cell}}$: At chemical equilibrium, the cell stops doing net work so $E_{\\text{cell}} = 0$, whereas $E^\\circ_{\\text{cell}}$ stays a fixed non-zero constant at that temperature.\nStep 3: For part (b)(i), lead storage battery during discharge:\nAnode: $\\text{Pb(s)} + \\text{SO}_4^{2-}\\text{(aq)} \\to \\text{PbSO}_4\\text{(s)} + 2e^-$\nCathode: $\\text{PbO}_2\\text{(s)} + \\text{SO}_4^{2-}\\text{(aq)} + 4\\text{H}^+\\text{(aq)} + 2e^- \\to \\text{PbSO}_4\\text{(s)} + 2\\text{H}_2\\text{O(l)}$\nOverall: $\\text{Pb(s)} + \\text{PbO}_2\\text{(s)} + 2\\text{H}_2\\text{SO}_4\\text{(aq)} \\to 2\\text{PbSO}_4\\text{(s)} + 2\\text{H}_2\\text{O(l)}$.\nStep 4: For part (b)(ii), dry cell (Leclanche cell) during use:\nAnode: $\\text{Zn(s)} \\to \\text{Zn}^{2+}\\text{(aq)} + 2e^-$\nCathode: $\\text{MnO}_2\\text{(s)} + \\text{NH}_4^+\\text{(aq)} + e^- \\to \\text{MnO(OH)(s)} + \\text{NH}_3\\text{(g)}$\nOverall: $\\text{Zn(s)} + 2\\text{MnO}_2\\text{(s)} + 2\\text{NH}_4^+\\text{(aq)} \\to \\text{Zn}^{2+}\\text{(aq)} + 2\\text{MnO(OH)(s)} + 2\\text{NH}_3\\text{(g)}$ (the $\\text{NH}_3$ gas is trapped by $\\text{Zn}^{2+}$ as $[\\text{Zn(NH}_3)_4]^{2+}$).\nStep 5: For part (c), check the change in iron's oxidation state from $\\text{FeO}$ ($+2$) to $\\text{Fe}_2\\text{O}_3$ ($+3$):\n$\\text{Fe}^{2+} \\to \\text{Fe}^{3+} + e^-$, so $1\\text{ mol}$ of $\\text{FeO}$ needs $1\\text{ mol}$ of electrons $= 1\\text{ F} = 96500\\text{ C}$.\nDuring electrolysis of aqueous $\\text{NaCl}$, water reduces at the cathode ($\\text{H}_2\\text{O(l)} + e^- \\to \\frac{1}{2}\\text{H}_2\\text{(g)} + \\text{OH}^-\\text{(aq)}$), producing $\\text{OH}^-$ ions ($\\text{NaOH}$), so the $\\text{pH}$ of the solution increases.",
+            "stepwise_marking_scheme_breakdown": "2 marks for (a) (1M formula + $E^\\circ_{\\text{cell}} = 0.44\\text{ V}$ + 1M $E_{\\text{cell}} = 0$ at equilibrium) + 2 marks for (b) (1M lead storage reactions + 1M dry cell reactions) + 1 mark for (c) (0.5M $96500\\text{ C}$ + 0.5M $\\text{pH}$ increases due to $\\text{OH}^-$).",
+            "final_answer_boxed": "(a) $E^\\circ_{\\text{cell}} = 0.44\\text{ V}$ ($E_{\\text{cell}} = 0$ at equilibrium); (b) Lead storage & dry cell balanced reactions above; (c) $96500\\text{ C}$; $\\text{pH}$ increases."
+        },
+        "examiner_intent_analysis": {
+            "concept_tested": "Reverse equilibrium-to-$E^\\circ$ math, commercial battery discharge reactions, Faraday charge count, and brine electrolysis pH shift",
+            "why_this_question_is_asked": "Combines CBSE 2026 Q20(a), 2026 Q19(a), and 2024 Q31(a) into one high-yield 5M full-chapter check.",
+            "common_student_mistake": "Multiplying $96500\\text{ C}$ by $2$ for $\\text{FeO} \\to \\text{Fe}_2\\text{O}_3$ because $\\text{Fe}_2\\text{O}_3$ contains $2$ iron atoms, forgetting the question asked for $1\\text{ mol}$ of $\\text{FeO}$ (only $1\\text{ mol}$ of $\\text{Fe}$).",
+            "trap_zone": "Using $n = 2$ for $1\\text{ mol}$ of $\\text{FeO}$ instead of $n = 1$, or forgetting the $4\\text{H}^+$ ions in the lead storage cathode equation."
+        },
+        "quiz_mode": {
+            "visible_after_attempt": true
+        }
+    },
+    {
+        "question_id": "ELE-P-5M-32",
+        "year": "2026",
+        "question_type": "5M",
+        "marks": 5,
+        "tier": "L3",
+        "priority": "high",
+        "question_text": "Answer the following questions:\n(a) For the cell reaction at $25^\\circ\\text{C}$ ($298\\text{ K}$):\n$2\\text{AgCl(s)} + \\text{H}_2\\text{(g)}(0.4\\text{ atm}) \\to 2\\text{Ag(s)} + 2\\text{H}^+(0.1\\text{ M}) + 2\\text{Cl}^-(0.2\\text{ M})$\nCalculate the emf of the cell ($E_{\\text{cell}}$). Given: $\\Delta_r G^\\circ = -43500\\text{ J mol}^{-1}$, $1\\text{ F} = 96500\\text{ C mol}^{-1}$, $\\log 10 = 1$. (3M)\n(b) (i) Calculate $\\Delta_r G^\\circ$ at $25^\\circ\\text{C}$ for $2\\text{Au(s)} + 3\\text{Ca}^{2+}(1\\text{ M}) \\to 2\\text{Au}^{3+}(1\\text{ M}) + 3\\text{Ca(s)}$ and predict whether it is spontaneous. (Given: $E^\\circ_{\\text{Au}^{3+}/\\text{Au}} = +1.50\\text{ V}$, $E^\\circ_{\\text{Ca}^{2+}/\\text{Ca}} = -2.87\\text{ V}$)\n(ii) Tarnished silver contains $\\text{Ag}_2\\text{S}$. Can this tarnish be removed by placing tarnished silverware in an aluminium pan containing an inert electrolyte solution such as $\\text{NaCl}$? Justify using $E^\\circ_{\\text{Ag}_2\\text{S}/\\text{Ag}} = -0.71\\text{ V}$ and $E^\\circ_{\\text{Al}^{3+}/\\text{Al}} = -1.66\\text{ V}$. (2M)",
+        "if_graph_or_diagram_required": {
+            "required": false,
+            "diagram_description_for_rendering": ""
+        },
+        "board_style_answer": {
+            "structured_answer": "Step 1: For part (a), identify $n$ from the half-reactions: $\\text{H}_2\\text{(g)} \\to 2\\text{H}^+ + 2e^-$ and $2\\text{AgCl(s)} + 2e^- \\to 2\\text{Ag(s)} + 2\\text{Cl}^-$, so $n = 2$.\nStep 2: Find $E^\\circ_{\\text{cell}}$ from $\\Delta_r G^\\circ = -nFE^\\circ_{\\text{cell}}$:\n$E^\\circ_{\\text{cell}} = \\frac{-\\Delta_r G^\\circ}{nF} = \\frac{-(-43500)}{2 \\times 96500} = \\frac{43500}{193000} = +0.2254\\text{ V}$.\nStep 3: Write the Nernst equation omitting pure solids $\\text{AgCl(s)}$ and $\\text{Ag(s)}$, and placing gas pressure $p_{\\text{H}_2}$ in the denominator:\n$E_{\\text{cell}} = E^\\circ_{\\text{cell}} - \\frac{0.059}{2}\\log\\frac{[\\text{H}^+]^2[\\text{Cl}^-]^2}{p_{\\text{H}_2}}$.\nStep 4: Compute the reaction quotient carefully:\n$Q = \\frac{(0.1)^2 \\times (0.2)^2}{0.4} = \\frac{0.01 \\times 0.04}{0.4} = \\frac{0.0004}{0.4} = 10^{-3}$, so $\\log Q = -3$.\nStep 5: Watch the double negative and solve for $E_{\\text{cell}}$:\n$E_{\\text{cell}} = 0.2254 - 0.0295(-3) = 0.2254 + 0.0885 = 0.3139\\text{ V} \\approx 0.314\\text{ V}$.\nStep 6: For part (b)(i), $\\text{Au}$ is oxidised (anode) and $\\text{Ca}^{2+}$ is reduced (cathode) with $n = 6$:\n$E^\\circ_{\\text{cell}} = E^\\circ_{\\text{cathode}} - E^\\circ_{\\text{anode}} = -2.87 - (+1.50) = -4.37\\text{ V}$\n$\\Delta_r G^\\circ = -nFE^\\circ_{\\text{cell}} = -6 \\times 96500 \\times (-4.37) = +2530230\\text{ J mol}^{-1} = +2530.23\\text{ kJ mol}^{-1}$.\nBecause $\\Delta_r G^\\circ > 0$ (and $E^\\circ_{\\text{cell}} < 0$), the reaction is non-spontaneous.\nStep 7: For part (b)(ii), to remove tarnish, $\\text{Ag}_2\\text{S}$ must be reduced to $\\text{Ag}$ (cathode) while $\\text{Al}$ is oxidised to $\\text{Al}^{3+}$ (anode):\n$E^\\circ_{\\text{cell}} = E^\\circ_{\\text{cathode}} - E^\\circ_{\\text{anode}} = -0.71 - (-1.66) = +0.95\\text{ V}$.\nSince $E^\\circ_{\\text{cell}}$ is positive, the reaction is spontaneous, so yes, the tarnish can be removed.",
+            "stepwise_marking_scheme_breakdown": "3 marks for (a) (1M $E^\\circ_{\\text{cell}} = 0.2254\\text{ V}$ + 1M Nernst setup with $Q = 10^{-3}$ + 1M final $E_{\\text{cell}} = 0.314\\text{ V}$) + 1 mark for (b)(i) ($E^\\circ_{\\text{cell}} = -4.37\\text{ V}$, $\\Delta_r G^\\circ = +2530.23\\text{ kJ mol}^{-1}$, non-spontaneous) + 1 mark for (b)(ii) ($E^\\circ_{\\text{cell}} = +0.95\\text{ V} > 0$, yes).",
+            "final_answer_boxed": "(a) $E_{\\text{cell}} = 0.314\\text{ V}$; (b)(i) $\\Delta_r G^\\circ = +2530.23\\text{ kJ mol}^{-1}$ (non-spontaneous); (b)(ii) Yes ($E^\\circ_{\\text{cell}} = +0.95\\text{ V} > 0$)"
+        },
+        "examiner_intent_analysis": {
+            "concept_tested": "Two-bridge $\\Delta_r G^\\circ \\to E^\\circ_{\\text{cell}} \\to E_{\\text{cell}}$ gas-pressure Nernst and spontaneity prediction",
+            "why_this_question_is_asked": "Combines the toughest 2026 paper numerical (Q17b) with the 2025 spontaneity/silverware problem (Q33A) to test complete thermodynamic mastery.",
+            "common_student_mistake": "Forgetting to include $p_{\\text{H}_2} = 0.4\\text{ atm}$ in the denominator of $Q$, or subtracting $0.0885$ instead of adding it when $\\log Q = -3$.",
+            "trap_zone": "Swapping anode and cathode in (b)(i) to force a positive $E^\\circ_{\\text{cell}}$ instead of following the reaction direction given."
+        },
+        "quiz_mode": {
+            "visible_after_attempt": true
+        }
+    },
+    {
+        "question_id": "ELE-P-5M-33",
+        "year": "CBSE pattern",
+        "question_type": "5M",
+        "marks": 5,
+        "tier": "L3",
+        "priority": "medium",
+        "question_text": "Answer the following questions:\n(a) Calculate the electrode potential at $298\\text{ K}$ for a half-cell containing $0.01\\text{ M}$ $\\text{K}_2\\text{Cr}_2\\text{O}_7\\text{(aq)}$, $0.01\\text{ M}$ $\\text{Cr}^{3+}\\text{(aq)}$, and $1.0 \\times 10^{-4}\\text{ M}$ $\\text{H}^+\\text{(aq)}$. The half-cell reaction is:\n$\\text{Cr}_2\\text{O}_7^{2-}\\text{(aq)} + 14\\text{H}^+\\text{(aq)} + 6e^- \\to 2\\text{Cr}^{3+}\\text{(aq)} + 7\\text{H}_2\\text{O(l)}$, $E^\\circ = +1.33\\text{ V}$, $\\log 10 = 1$. (2M)\n(b) Three electrolytic cells A, B, and C containing solutions of $\\text{ZnSO}_4$, $\\text{AgNO}_3$, and $\\text{CuSO}_4$ respectively are connected in series. A steady current of $1.5\\text{ A}$ was passed through them until $1.45\\text{ g}$ of silver deposited at the cathode of cell B. How long did the current flow, and what masses of copper and zinc were deposited? (Atomic masses: $\\text{Ag} = 108$, $\\text{Cu} = 63.5$, $\\text{Zn} = 65.3\\text{ g mol}^{-1}$; $1\\text{ F} = 96500\\text{ C mol}^{-1}$) (3M)",
+        "if_graph_or_diagram_required": {
+            "required": false,
+            "diagram_description_for_rendering": ""
+        },
+        "board_style_answer": {
+            "structured_answer": "Step 1: For part (a), identify $n = 6$ and omit pure liquid $\\text{H}_2\\text{O}$ from the quotient. Write the half-cell Nernst equation with exact powers ($2$ on $\\text{Cr}^{3+}$ and $14$ on $\\text{H}^+$):\n$E = E^\\circ - \\frac{0.059}{6}\\log\\frac{[\\text{Cr}^{3+}]^2}{[\\text{Cr}_2\\text{O}_7^{2-}][\\text{H}^+]^{14}}$.\nStep 2: Calculate the quotient and simplify the powers of ten:\n$Q = \\frac{(10^{-2})^2}{(10^{-2})(10^{-4})^{14}} = \\frac{10^{-4}}{10^{-2} \\times 10^{-56}} = \\frac{10^{-4}}{10^{-58}} = 10^{54}$, so $\\log Q = 54$.\nStep 3: Substitute into the Nernst equation:\n$E = 1.33 - \\frac{0.059}{6}(54) = 1.33 - 0.059(9) = 1.33 - 0.531 = 0.799\\text{ V} \\approx 0.80\\text{ V}$.\nStep 4: For part (b), use cell B ($\\text{Ag}^+ + e^- \\to \\text{Ag}$, $n = 1$) to find the total charge $Q$ that passed through all three cells in series:\n$Q = \\frac{w_{\\text{Ag}} \\cdot nF}{M_{\\text{Ag}}} = \\frac{1.45 \\times 1 \\times 96500}{108} = \\frac{139925}{108} = 1295.6\\text{ C}$.\nStep 5: Calculate the time of current flow using $Q = It$:\n$t = \\frac{Q}{I} = \\frac{1295.6}{1.5} = 863.7\\text{ s}$ (about $14\\text{ min } 24\\text{ s}$).\nStep 6: Because cells A, B, and C are in series, the exact same charge $Q = 1295.6\\text{ C}$ passes through cells C and A.\nFor $\\text{Cu}$ ($\\text{Cu}^{2+} + 2e^- \\to \\text{Cu}$, $n = 2$):\n$w_{\\text{Cu}} = \\frac{M_{\\text{Cu}} \\cdot Q}{nF} = \\frac{63.5 \\times 1295.6}{2 \\times 96500} = 0.426\\text{ g}$.\nFor $\\text{Zn}$ ($\\text{Zn}^{2+} + 2e^- \\to \\text{Zn}$, $n = 2$):\n$w_{\\text{Zn}} = \\frac{M_{\\text{Zn}} \\cdot Q}{nF} = \\frac{65.3 \\times 1295.6}{2 \\times 96500} = 0.438\\text{ g}$.",
+            "stepwise_marking_scheme_breakdown": "2 marks for (a) (0.5M Nernst equation with $[\\text{H}^+]^{14}$ + 0.5M $Q = 10^{54}$ + 1M final $E = 0.80\\text{ V}$) + 3 marks for (b) (1M $Q = 1295.6\\text{ C}$ and $t = 863.7\\text{ s}$ + 1M $w_{\\text{Cu}} = 0.426\\text{ g}$ + 1M $w_{\\text{Zn}} = 0.438\\text{ g}$).",
+            "final_answer_boxed": "(a) $E = 0.80\\text{ V}$; (b) $t = 863.7\\text{ s}$, $w_{\\text{Cu}} = 0.426\\text{ g}$, $w_{\\text{Zn}} = 0.438\\text{ g}$"
+        },
+        "examiner_intent_analysis": {
+            "concept_tested": "High-power multi-ion acidic Nernst equation and Faraday's second law for series electrolytic cells",
+            "why_this_question_is_asked": "Pairs CBSE 2025 Q31B(b) with NCERT Back Exercise 2.16—the two hardest pure-calculation archetypes in the chapter.",
+            "common_student_mistake": "Forgetting the exponent $14$ on $[\\text{H}^+]$ in part (a), or forgetting $n = 2$ for $\\text{Cu}^{2+}$ and $\\text{Zn}^{2+}$ while using $n = 1$ from $\\text{Ag}^+$ in part (b).",
+            "trap_zone": "Using $(10^{-4})^{14} = 10^{-18}$ (adding exponents instead of multiplying to get $10^{-56}$)."
+        },
+        "quiz_mode": {
+            "visible_after_attempt": true
+        }
+    },
+    {
+        "chapter_pattern_analysis": {
+            "most_repeated_concepts": [
+                "Nernst equation for full cells and single electrodes at 298 K",
+                "Conductivity (kappa) vs molar conductivity (Lambda_m) dilution trends and Kohlrausch law",
+                "Gibbs energy (Delta_r G°) and equilibrium constant (log K_c) from E°_cell",
+                "Faraday's laws of electrolysis and selective electrolysis products (overpotential of O2)",
+                "Lead storage battery, mercury cell constant voltage, and H2-O2 fuel cell"
+            ],
+            "high_probability_2026_focus": [
+                "Unequal-electron (n = 6) and gas-pressure Nernst numericals",
+                "Two-step KCl cell constant bridge and weak acid K_a via Kohlrausch law",
+                "Aqueous NaCl vs very dilute NaCl vs conc. H2SO4 electrolysis products",
+                "Lead storage recharging equation and mercury cell reasoning",
+                "Assertion-Reason traps on AC vs DC, overpotential, and E_ext > 1.1 V"
+            ],
+            "numerical_weightage_trend": "Very High (typically 5 to 6 marks out of 9M across 3M and 5M sections)",
+            "case_based_trend": "High (appears regularly in 4M Section D on conductance tables, batteries, or electrolysis)",
+            "assertion_reason_trend": "Very High (1 to 2 questions across sets every year on dilution, AC/DC, overpotential, and Daniell reversal)"
+        }
+    }
+]

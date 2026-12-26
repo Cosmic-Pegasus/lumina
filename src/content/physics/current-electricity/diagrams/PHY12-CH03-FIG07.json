@@ -1,0 +1,69 @@
+{
+  "id": "PHY12-CH03-FIG07",
+  "title": "Wheatstone bridge",
+  "alt": "A diamond of four resistors: R2 from A to B, R4 from B to C, R1 from A to D and R3 from D to C. A galvanometer G joins B and D, and a cell is connected across A and C.",
+  "size": [450, 370],
+  "world": {"x": [0, 10], "y": [-1.2, 6.8]},
+  "elements": [
+    {"type": "resistor", "from": [1.2, 3.6], "to": [5, 6], "label": "R_2", "label_dir": 125},
+    {"type": "resistor", "from": [5, 6], "to": [8.8, 3.6], "label": "R_4", "label_dir": 55},
+    {"type": "resistor", "from": [1.2, 3.6], "to": [5, 1.2], "label": "R_1", "label_dir": 235},
+    {"type": "resistor", "from": [5, 1.2], "to": [8.8, 3.6], "label": "R_3", "label_dir": -55},
+    {"type": "meter", "from": [5, 6], "to": [5, 1.2]},
+    {"type": "polyline", "points": [[1.2, 3.6], [1.2, -0.3], [3, -0.3]], "style": "wire"},
+    {"type": "polyline", "points": [[7, -0.3], [8.8, -0.3], [8.8, 3.6]], "style": "wire"},
+    {"type": "cell", "from": [3, -0.3], "to": [7, -0.3], "label": "ε", "plus": "from", "label_dir": -90},
+    {"type": "point", "at": [1.2, 3.6], "label": "A", "label_dir": 180},
+    {"type": "point", "at": [5, 6], "label": "B", "label_dir": 90},
+    {"type": "point", "at": [8.8, 3.6], "label": "C", "label_dir": 0},
+    {"type": "point", "at": [5, 1.2], "label": "D", "label_dir": -90},
+    {
+      "step": 1,
+      "type": "current",
+      "from": [1.2, 3.6],
+      "to": [5, 6],
+      "label": "I_2",
+      "at": 0.17,
+      "label_dir": 125
+    },
+    {
+      "step": 1,
+      "type": "current",
+      "from": [1.2, 3.6],
+      "to": [5, 1.2],
+      "label": "I_1",
+      "at": 0.17,
+      "label_dir": 235
+    },
+    {
+      "step": 1,
+      "type": "current",
+      "from": [5, 6],
+      "to": [8.8, 3.6],
+      "label": "I_4",
+      "at": 0.83,
+      "label_dir": 55
+    },
+    {
+      "step": 1,
+      "type": "current",
+      "from": [5, 1.2],
+      "to": [8.8, 3.6],
+      "label": "I_3",
+      "at": 0.83,
+      "label_dir": -55
+    },
+    {"step": 1, "type": "text", "at": [5.95, 4.6], "text": "I_g = 0", "font": "math"},
+    {"step": 2, "type": "arc_arrow", "center": [3.45, 3.6], "r": 0.55, "from_deg": 150, "to_deg": 420},
+    {"step": 2, "type": "arc_arrow", "center": [6.75, 3.5], "r": 0.55, "from_deg": -30, "to_deg": 240}
+  ],
+  "steps": [
+    {
+      "caption": "Four resistors make the diamond ABCD. G joins B and D, and the cell is across A and C."
+    },
+    {
+      "caption": "When the bridge is balanced no current passes through G, so I₃ = I₁ and I₄ = I₂."
+    },
+    {"caption": "Go round ADBA and then CBDC. The two equations give R₂/R₁ = R₄/R₃."}
+  ]
+}

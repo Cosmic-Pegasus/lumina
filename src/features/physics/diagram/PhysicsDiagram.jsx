@@ -54,7 +54,7 @@ function phoneScene(spec) {
       return [f.x - 2, y, f.w + 4, Math.min(end, f.y + f.h - 1) - y];
     });
     out = {
-      scene: { ...scene, items: rest }, wide, views,
+      scene: { ...scene, items: rest }, wide, views, from: frames.map((f) => f.step),
     };
   } else {
     const isNote = (e) => e.type === 'text' && typeof e.text === 'string' && (e.text.length > 20 || (e.text.length > 11 && /[=→]/.test(e.text))) && !e.text.includes('\\');
@@ -139,7 +139,7 @@ export default function PhysicsDiagram({ spec, step, showCaption = true, classNa
   const ref = useRef(null);
   const narrow = useSlim(ref);
   const seen = useSeen(ref);
-  const { scene, views, notes = [], wide } = useMemo(() => {
+  const { scene, views: sheets, notes = [], wide, from } = useMemo(() => {
     try {
       if (narrow && spec) return phoneScene(spec);
       const whole = compile(spec);
@@ -148,6 +148,16 @@ export default function PhysicsDiagram({ spec, step, showCaption = true, classNa
       return { scene: { error: e.message } };
     }
   }, [spec, narrow]);
+  // a figure marked "grow" adds rows underneath or a panel beside it, so until they come it ends where its drawing ends
+  const views = useMemo(() => {
+    if (!spec?.grow || step == null || !sheets) return sheets;
+    if (from) return sheets.filter((v, i) => from[i] <= step);
+    const soFar = { ...scene, items: scene.items.filter((it) => it.step <= step), labels: scene.labels.filter((l) => l.step <= step) };
+    const [x, top, w, h] = sheets[0];
+    const panels = soFar.items.filter((it) => it.t === 'rect' && !it.fill && it.h > scene.height * 0.5);
+    if (panels.length) return [[x, top, Math.min(w, Math.max(...panels.map((p) => p.x + p.w)) + 10), h]];
+    return [[x, top, w, drawnBox(soFar)[1] - top]];
+  }, [spec, step, scene, sheets, from]);
 
   if (!spec) return null;
   if (scene.error) {

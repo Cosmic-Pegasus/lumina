@@ -17,7 +17,7 @@ const SCENES = {
   seats: Seats, halves: Halves, slots: Slots, seeding: Seeding, sixlines: SixLines, bracket: Bracket, cyclic: Cyclic, staircase: Staircase, tabular: Tabular,
   ties: Ties, walls: Walls, benefits: Benefits, runs: Runs,
   slow: Slow, illnesses: Illnesses, picks: Picks, avoid: Avoid, breathing: Breathing, sketch: Sketch, names: Names,
-  pose: ({ n }) => <PosePlayer id={n} />, poses: ({ n, avoid }) => <PoseGroup ids={n} avoid={avoid} />,
+  pose: ({ n }) => <PosePlayer id={n} />, poses: ({ n }) => <PoseGroup ids={n} />,
 };
 /** These draw what the file describes; without that description there is nothing to draw. */
 const NEEDS = ['levels', 'committees', 'combination', 'benefits', 'runs', 'avoid'];

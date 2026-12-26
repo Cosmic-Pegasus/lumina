@@ -4,7 +4,9 @@ import { CHAPTERS } from '../physical-education/peChapters';
 import { normalizePe } from '../physical-education/pePath';
 import { rows } from '../physical-education/peText';
 import { Written, inline, linesOf } from '../physical-education/PePractice';
-import { List, Pairs, Para, Topic, part, some } from './parts';
+import { EmblemBoth } from '../physical-education/visuals/Emblems';
+import { ILLS, POSES } from '../physical-education/visuals/yoga/poses';
+import { Grid, List, Pairs, Para, Topic, part, some } from './parts';
 
 const Lines = ({ s }) => rows(s).map((r, i) => <Para key={i}><T>{r}</T></Para>);
 
@@ -13,9 +15,21 @@ export function notes(content, id) {
   const l2 = d.levels[2];
   const l3 = d.levels[3];
   const formulas = Object.values(d.formulas);
+  const table = d.visuals[d.extra.notesTable]?.spec;
+  const poses = d.meta.unit_id === 'PE12-U03' ? Object.values(POSES) : [];
   return [
     part('ideas', 'The chapter, idea by idea', <Pairs wide rows={Object.values(d.cards).map((c) => [<T key="a">{c.board_heading}</T>, <Lines key="b" s={c.plain_line} />])} />),
-    part('formulas', 'Formulas', formulas.length > 0 && <Pairs wide rows={formulas.map((f) => [<T key="a">{f.name}</T>, <React.Fragment key="b"><Para><T>{f.expression}</T></Para>{f.quick_example && <p className="nt-small"><T>{f.quick_example}</T></p>}</React.Fragment>])} />),
+    part('illnesses', 'The five illnesses', table && <Grid heads={table.columns} rows={table.rows.map((r) => [r.label, ...r.cells])} />),
+    part('poses', 'Every pose: benefits and contraindications', poses.length > 0 && (
+      <>{poses.map((p) => <Topic key={p.id} title={p.name}><Pairs wide rows={[['Listed for', [...p.ills].map((c) => ILLS[c]).join(', ')], ['Benefits', <List key="b" items={p.good} />], ['Contraindications', <List key="c" items={p.avoid} />]]} /></Topic>)}</>
+    )),
+    part('pictures', 'Pictures to know', Object.keys(d.pics).length > 0 && (
+      <>{Object.values(d.pics).map((p) => <Topic key={p.id} title={<T>{p.title}</T>}><EmblemBoth id={p.draw} /><List items={p.labels} draw={(l) => <T>{l}</T>} /></Topic>)}</>
+    )),
+    part('tables', 'Tables to learn', some(d.extra.tables).length > 0 && (
+      <>{d.extra.tables.map((t) => <Topic key={t.id} title={<T>{t.title}</T>}><Grid heads={t.spec.columns} rows={t.spec.rows.map((r) => [r.label, ...r.cells])} /></Topic>)}</>
+    )),
+    part('formulas', 'Formulas', formulas.length > 0 && <Pairs wide rows={formulas.map((f) => [<T key="a">{f.name}</T>, <React.Fragment key="b"><Lines s={f.expression} />{f.quick_example && rows(f.quick_example).map((r) => <p key={r} className="nt-small"><T>{r}</T></p>)}</React.Fragment>])} />),
     part('words', 'Words to know', <Pairs rows={Object.values(d.words).map((w) => [<T key="a">{w.term}</T>, <T key="b">{w.plain_meaning}</T>])} />),
     part('answers', 'Answers the board wants, heading by heading', some(l2.rubric_playbooks).length > 0 && (
       <>{l2.rubric_playbooks.map((r) => <Topic key={r.id} title={<T>{d.extra.titles?.[r.id] || r.question_trigger}</T>}><Pairs wide rows={r.mandatory_headings.map((h) => [<T key="a">{h.heading}</T>, <List key="b" items={h.bullet_points} draw={(b) => <T>{b}</T>} />])} /></Topic>)}</>

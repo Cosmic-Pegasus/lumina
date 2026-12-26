@@ -30,6 +30,7 @@ export function filesFor(path) {
   const studio = { physics: 'physics/PhysicsStudio', chemistry: 'chemistry/ChemStudio', mathematics: 'maths/MathStudio', 'physical-education': 'physical-education/PeStudio', english: 'english/EnglishStudio' }[subject];
   if (name === 'chapter') files.push(`src/features/${studio}.jsx`);
   if (['summary', 'questions'].includes(name)) files.push(`src/features/notes/${NOTES[folder] || folder}.jsx`);
+  if (name === 'summary' && folder === 'english') files.push('src/features/english/summary/ExamSummary.jsx');
   if (written && part !== 'practice' && name !== 'questions') files.push(`src/content/${folder}/${id}/lesson.json`);
   return files;
 }

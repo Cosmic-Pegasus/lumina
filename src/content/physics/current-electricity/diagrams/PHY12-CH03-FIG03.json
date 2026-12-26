@@ -1,0 +1,31 @@
+{
+  "id": "PHY12-CH03-FIG03",
+  "title": "A cell with internal resistance",
+  "alt": "A dashed box holds a cell of emf epsilon in series with its internal resistance r. The box is joined through a key K to an external resistor R.",
+  "size": [565, 370],
+  "world": {"x": [0, 10], "y": [0, 6.2]},
+  "elements": [
+    {"type": "rect", "region": [2, 3.9, 8, 6], "style": "guide"},
+    {"type": "polyline", "points": [[2, 5], [1, 5], [1, 1], [2.6, 1]], "style": "wire"},
+    {"type": "polyline", "points": [[8, 5], [9, 5], [9, 4]], "style": "wire"},
+    {"type": "polyline", "points": [[9, 2], [9, 1], [7.4, 1]], "style": "wire"},
+    {"type": "cell", "from": [2, 5], "to": [5, 5], "label": "ε", "plus": "to", "label_dir": 90},
+    {"type": "resistor", "from": [5, 5], "to": [8, 5], "label": "r", "label_dir": 90},
+    {"type": "point", "at": [2, 5]},
+    {"type": "point", "at": [8, 5]},
+    {"type": "key", "from": [9, 4], "to": [9, 2], "label": "K", "label_dir": 180},
+    {"type": "resistor", "from": [2.6, 1], "to": [7.4, 1], "label": "R", "label_dir": 90},
+    {"step": 1, "type": "current", "from": [9, 5], "to": [9, 4], "label": "I", "label_dir": 180, "at": 0.55},
+    {"step": 1, "type": "current", "from": [2.6, 1], "to": [1, 1], "label": "I", "label_dir": 90, "at": 0.4},
+    {"step": 2, "type": "dimension", "from": [2, 5], "to": [8, 5], "offset": -1.75, "label": "V"}
+  ],
+  "steps": [
+    {
+      "caption": "Set-up: the dashed box is the real cell, an emf ε in series with its own resistance r."
+    },
+    {"caption": "With K closed, the current I leaves the + plate and goes round through R."},
+    {
+      "caption": "V is measured across the whole box: V = ε − Ir while the cell supplies current."
+    }
+  ]
+}

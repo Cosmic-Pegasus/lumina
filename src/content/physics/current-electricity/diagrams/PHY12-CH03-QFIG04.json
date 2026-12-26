@@ -1,0 +1,27 @@
+{
+  "id": "PHY12-CH03-QFIG04",
+  "title": "Steady state with a capacitor",
+  "alt": "Three branches join P on the left to Q on the right. Top: cell V and resistor R. Middle: cell V and capacitor C. Bottom: cell 2V and resistor 2R. Every negative plate faces P.",
+  "size": [549, 370],
+  "world": {"x": [0, 10], "y": [0, 6.4]},
+  "elements": [
+    {"type": "polyline", "points": [[1, 5.2], [1, 1.2]], "style": "wire"},
+    {"type": "polyline", "points": [[9, 5.2], [9, 1.2]], "style": "wire"},
+    {"type": "cell", "from": [1, 5.2], "to": [4.6, 5.2], "label": "V", "plus": "to", "label_dir": 90},
+    {"type": "resistor", "from": [4.6, 5.2], "to": [9, 5.2], "label": "R", "label_dir": 90},
+    {"type": "cell", "from": [1, 3.2], "to": [4.6, 3.2], "label": "V", "plus": "to", "label_dir": 90},
+    {"type": "capacitor", "from": [4.6, 3.2], "to": [9, 3.2], "label": "C", "label_dir": 90},
+    {
+      "type": "cell",
+      "from": [1, 1.2],
+      "to": [4.6, 1.2],
+      "label": "2V",
+      "plus": "to",
+      "label_dir": 90,
+      "font": "math"
+    },
+    {"type": "resistor", "from": [4.6, 1.2], "to": [9, 1.2], "label": "2R", "label_dir": 90, "font": "math"},
+    {"type": "point", "at": [1, 3.2], "label": "P", "label_dir": 180},
+    {"type": "point", "at": [9, 3.2], "label": "Q", "label_dir": 0}
+  ]
+}

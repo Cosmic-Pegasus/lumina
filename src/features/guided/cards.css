@@ -77,7 +77,7 @@
   .gd-pairs > div { grid-template-columns: minmax(0, 1fr); }
   .gd-fig { margin-top: 24px; }
   .gd-fig + * { margin-top: 26px; }
-  .gd-part.is-threaded .gd-fig { position: relative; z-index: 1; margin-left: -40px; background: var(--g); }
+  .gd-part.is-threaded .gd-fig { position: relative; z-index: 1; margin-bottom: 26px; margin-left: -40px; background: var(--g); box-shadow: -3px 0 0 var(--g); }
   .gd-fig:has(+ .gd-work) { margin-top: 0; }
 }
 @media (max-width: 819px) and (min-height: 740px) {

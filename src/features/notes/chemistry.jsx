@@ -1,4 +1,5 @@
 import React from 'react';
+import { Asked, Lines as AnswerLines, figureOf, paperSet } from '../chemistry/Asked';
 import { T } from '../chemistry/ChemBits';
 import { cleanTitle, typeset } from '../chemistry/chemText';
 import { tidyDeep } from '../chemistry/chemInorganic';
@@ -7,10 +8,16 @@ import { reactionsOf, tidyOrganicDeep } from '../chemistry/chemOrganic';
 import { normalizeChemistry } from '../chemistry/chemPath';
 import { OrganicChapter, Reaction } from '../chemistry/organic/Molecule';
 import { Written } from '../chemistry/Pieces';
+import '../chemistry/chemistry.css';
+import '../chemistry/pages.css';
 import { Grid, List, Pairs, Para, Topic, Working, part, some } from './parts';
 
 const all = (d, ...keys) => [1, 2, 3].flatMap((n) => keys.flatMap((k) => some(d.levels[n]?.[k])));
-const Name = ({ children }) => <T>{tidyName(cleanTitle(String(children || '')), true).replace(/S_\{?N\}?/g, '$\\text{S}_\\text{N}$')}</T>;
+/** A heading that already holds typed maths is shown as it is; the rest has its names tidied. */
+const Name = ({ children }) => {
+  const raw = cleanTitle(String(children || ''));
+  return <T>{raw.includes('$') ? raw : tidyName(raw, true).replace(/S_\{?N\}?/g, '$\\text{S}_\\text{N}$').replace(/_\{(\w+)\}/g, '_$1')}</T>;
+};
 const Lines = ({ text }) => <>{typeset(text).split('\n').map((l) => l.trim()).filter(Boolean).map((l, i) => <Para key={i}><T>{l}</T></Para>)}</>;
 const steps = (list) => <Working lines={some(list).map((s) => <Written latex={s.board_exam_step_latex} />)} />;
 const rows = (list) => some(list).map((r) => [<T key="a">{r.label}</T>, <T key="b">{r.detail}</T>]);
@@ -65,23 +72,24 @@ export function notes(content, id) {
 const yearOf = (y) => (/^\d/.test(y || '') ? `CBSE ${y}` : String(y || '').replace('SQP', 'Sample paper'));
 const flat = (s) => String(s || '').replace(/\n+/g, ' ');
 
-function paper(q) {
+function paper(q, d) {
   const options = Object.entries(q.quiz_mode?.options || {});
-  const base = { ask: <Lines text={q.question_text} />, marks: q.marks, from: yearOf(q.year) };
+  const figure = figureOf(q, d);
+  const base = { ask: <>{figure}<Asked text={q.question_text} /></>, marks: q.marks, from: yearOf(q.year) };
   const a = q.board_style_answer || {};
   if (options.length) {
     const right = options.find(([k]) => k === q.quiz_mode.correct_option_if_mcq)?.[1] || a.final_answer_boxed;
     return { ...base, options: options.map(([k, v]) => <T key={k}>{typeset(v)}</T>), right: <T>{typeset(right)}</T>, question: flat(q.question_text), plain: flat(right) };
   }
-  return { ...base, answer: <Lines text={a.structured_answer} />, question: flat(q.question_text), plain: flat(a.structured_answer) };
+  return { ...base, answer: <AnswerLines text={a.structured_answer} />, question: flat(q.question_text), plain: flat(a.structured_answer) };
 }
 
 export function questions({ lesson, papers }, id) {
   const d = normalizeChemistry(lesson, id);
-  let list = some(papers?.questions);
+  let list = some(paperSet(papers)?.questions);
   if (d.branch === 'organic') list = tidyOrganicDeep(list, {});
   if (d.branch === 'inorganic') list = tidyDeep(list);
-  const asked = list.map(paper);
+  const asked = list.map((q) => paper(q, d));
   const reasons = all(d, 'give_reason_pairs', 'give_reason_chains', 'give_reason_and_ranking_chains');
   return [
     { id: 'mcqs', title: 'One mark questions', items: asked.filter((q) => q.marks <= 1) },

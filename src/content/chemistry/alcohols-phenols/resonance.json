@@ -1,0 +1,590 @@
+{
+  "note": "Resonance forms, drawn by scripts/organic-engine.mjs. A card shows one through its resonance_refs.",
+  "RES01": {
+    "title": "Why is the phenoxide ion so stable?",
+    "steps": [
+      {
+        "reactant": "[O-:7][C:1]1=[CH:2][CH:3]=[CH:4][CH:5]=[CH:6]1",
+        "arrows": [
+          {
+            "from": {
+              "lone_pair": 7
+            },
+            "to": {
+              "bond": [
+                7,
+                1
+              ]
+            }
+          },
+          {
+            "from": {
+              "bond": [
+                1,
+                2
+              ]
+            },
+            "to": {
+              "atom": 2
+            }
+          }
+        ],
+        "product": "[O:7]=[C:1]1[CH-:2][CH:3]=[CH:4][CH:5]=[CH:6]1",
+        "say": "Oxygen starts with the negative charge. It pushes a lone pair towards the ring, and the charge lands on an ortho carbon."
+      },
+      {
+        "reactant": "[O:7]=[C:1]1[CH-:2][CH:3]=[CH:4][CH:5]=[CH:6]1",
+        "arrows": [
+          {
+            "from": {
+              "lone_pair": 2
+            },
+            "to": {
+              "bond": [
+                2,
+                3
+              ]
+            }
+          },
+          {
+            "from": {
+              "bond": [
+                3,
+                4
+              ]
+            },
+            "to": {
+              "atom": 4
+            }
+          }
+        ],
+        "product": "[O:7]=[C:1]1[CH:2]=[CH:3][CH-:4][CH:5]=[CH:6]1",
+        "say": "The charge moves on to the para carbon."
+      },
+      {
+        "reactant": "[O:7]=[C:1]1[CH:2]=[CH:3][CH-:4][CH:5]=[CH:6]1",
+        "arrows": [
+          {
+            "from": {
+              "lone_pair": 4
+            },
+            "to": {
+              "bond": [
+                4,
+                5
+              ]
+            }
+          },
+          {
+            "from": {
+              "bond": [
+                5,
+                6
+              ]
+            },
+            "to": {
+              "atom": 6
+            }
+          }
+        ],
+        "product": "[O:7]=[C:1]1[CH:2]=[CH:3][CH:4]=[CH:5][CH-:6]1",
+        "say": "It ends on the other ortho carbon. The charge is spread over oxygen and three ring carbons, and no form needs a positive charge, so this ion is steady."
+      }
+    ]
+  },
+  "RES02": {
+    "title": "Where does the lone pair of phenol go?",
+    "steps": [
+      {
+        "reactant": "[OH:7][C:1]1=[CH:2][CH:3]=[CH:4][CH:5]=[CH:6]1",
+        "arrows": [
+          {
+            "from": {
+              "lone_pair": 7
+            },
+            "to": {
+              "bond": [
+                7,
+                1
+              ]
+            }
+          },
+          {
+            "from": {
+              "bond": [
+                1,
+                2
+              ]
+            },
+            "to": {
+              "atom": 2
+            }
+          }
+        ],
+        "product": "[OH+:7]=[C:1]1[CH-:2][CH:3]=[CH:4][CH:5]=[CH:6]1",
+        "say": "Oxygen shares a lone pair with the ring. Oxygen turns positive and an ortho carbon turns negative."
+      },
+      {
+        "reactant": "[OH+:7]=[C:1]1[CH-:2][CH:3]=[CH:4][CH:5]=[CH:6]1",
+        "arrows": [
+          {
+            "from": {
+              "lone_pair": 2
+            },
+            "to": {
+              "bond": [
+                2,
+                3
+              ]
+            }
+          },
+          {
+            "from": {
+              "bond": [
+                3,
+                4
+              ]
+            },
+            "to": {
+              "atom": 4
+            }
+          }
+        ],
+        "product": "[OH+:7]=[C:1]1[CH:2]=[CH:3][CH-:4][CH:5]=[CH:6]1",
+        "say": "The negative charge moves to the para carbon."
+      },
+      {
+        "reactant": "[OH+:7]=[C:1]1[CH:2]=[CH:3][CH-:4][CH:5]=[CH:6]1",
+        "arrows": [
+          {
+            "from": {
+              "lone_pair": 4
+            },
+            "to": {
+              "bond": [
+                4,
+                5
+              ]
+            }
+          },
+          {
+            "from": {
+              "bond": [
+                5,
+                6
+              ]
+            },
+            "to": {
+              "atom": 6
+            }
+          }
+        ],
+        "product": "[OH+:7]=[C:1]1[CH:2]=[CH:3][CH:4]=[CH:5][CH-:6]1",
+        "say": "It ends on the other ortho carbon. The ring is now rich in electrons at ortho and para, and the C–O bond is partly double, so it is hard to break."
+      }
+    ]
+  },
+  "RES03": {
+    "title": "How does a para nitro group help?",
+    "steps": [
+      {
+        "reactant": "[O-:7][C:1]1=[CH:2][CH:3]=[C:4]([N+:8](=[O:9])[O-:10])[CH:5]=[CH:6]1",
+        "arrows": [
+          {
+            "from": {
+              "lone_pair": 7
+            },
+            "to": {
+              "bond": [
+                7,
+                1
+              ]
+            }
+          },
+          {
+            "from": {
+              "bond": [
+                1,
+                2
+              ]
+            },
+            "to": {
+              "atom": 2
+            }
+          }
+        ],
+        "product": "[O:7]=[C:1]1[CH-:2][CH:3]=[C:4]([N+:8](=[O:9])[O-:10])[CH:5]=[CH:6]1",
+        "say": "The charge leaves oxygen and lands on an ortho carbon, as in any phenoxide ion."
+      },
+      {
+        "reactant": "[O:7]=[C:1]1[CH-:2][CH:3]=[C:4]([N+:8](=[O:9])[O-:10])[CH:5]=[CH:6]1",
+        "arrows": [
+          {
+            "from": {
+              "lone_pair": 2
+            },
+            "to": {
+              "bond": [
+                2,
+                3
+              ]
+            }
+          },
+          {
+            "from": {
+              "bond": [
+                3,
+                4
+              ]
+            },
+            "to": {
+              "atom": 4
+            }
+          }
+        ],
+        "product": "[O:7]=[C:1]1[CH:2]=[CH:3][C-:4]([N+:8](=[O:9])[O-:10])[CH:5]=[CH:6]1",
+        "say": "It moves to the para carbon, right where the nitro group sits."
+      },
+      {
+        "reactant": "[O:7]=[C:1]1[CH:2]=[CH:3][C-:4]([N+:8](=[O:9])[O-:10])[CH:5]=[CH:6]1",
+        "arrows": [
+          {
+            "from": {
+              "lone_pair": 4
+            },
+            "to": {
+              "bond": [
+                4,
+                8
+              ]
+            }
+          },
+          {
+            "from": {
+              "bond": [
+                8,
+                9
+              ]
+            },
+            "to": {
+              "atom": 9
+            }
+          }
+        ],
+        "product": "[O:7]=[C:1]1[CH:2]=[CH:3][C:4](=[N+:8]([O-:9])[O-:10])[CH:5]=[CH:6]1",
+        "say": "The nitro group takes the charge onto its own oxygen. That is one extra place to spread it, so this ion is steadier and p-nitrophenol is a stronger acid."
+      }
+    ]
+  },
+  "RES04": {
+    "title": "Why does –OCH₃ send new groups to ortho and para?",
+    "steps": [
+      {
+        "reactant": "[CH3:8][O:7][C:1]1=[CH:2][CH:3]=[CH:4][CH:5]=[CH:6]1",
+        "arrows": [
+          {
+            "from": {
+              "lone_pair": 7
+            },
+            "to": {
+              "bond": [
+                7,
+                1
+              ]
+            }
+          },
+          {
+            "from": {
+              "bond": [
+                1,
+                2
+              ]
+            },
+            "to": {
+              "atom": 2
+            }
+          }
+        ],
+        "product": "[CH3:8][O+:7]=[C:1]1[CH-:2][CH:3]=[CH:4][CH:5]=[CH:6]1",
+        "say": "Oxygen shares a lone pair with the ring, so an ortho carbon turns negative."
+      },
+      {
+        "reactant": "[CH3:8][O+:7]=[C:1]1[CH-:2][CH:3]=[CH:4][CH:5]=[CH:6]1",
+        "arrows": [
+          {
+            "from": {
+              "lone_pair": 2
+            },
+            "to": {
+              "bond": [
+                2,
+                3
+              ]
+            }
+          },
+          {
+            "from": {
+              "bond": [
+                3,
+                4
+              ]
+            },
+            "to": {
+              "atom": 4
+            }
+          }
+        ],
+        "product": "[CH3:8][O+:7]=[C:1]1[CH:2]=[CH:3][CH-:4][CH:5]=[CH:6]1",
+        "say": "The negative charge moves to the para carbon."
+      },
+      {
+        "reactant": "[CH3:8][O+:7]=[C:1]1[CH:2]=[CH:3][CH-:4][CH:5]=[CH:6]1",
+        "arrows": [
+          {
+            "from": {
+              "lone_pair": 4
+            },
+            "to": {
+              "bond": [
+                4,
+                5
+              ]
+            }
+          },
+          {
+            "from": {
+              "bond": [
+                5,
+                6
+              ]
+            },
+            "to": {
+              "atom": 6
+            }
+          }
+        ],
+        "product": "[CH3:8][O+:7]=[C:1]1[CH:2]=[CH:3][CH:4]=[CH:5][CH-:6]1",
+        "say": "It ends on the other ortho carbon. A positive electrophile goes where the electrons are: ortho and para. The C–O bond to the ring is partly double, so HI cuts the CH₃ side."
+      }
+    ]
+  },
+  "RES05": {
+    "title": "Why does the benzyl cation form so easily?",
+    "steps": [
+      {
+        "reactant": "[CH2+:7][C:1]1=[CH:2][CH:3]=[CH:4][CH:5]=[CH:6]1",
+        "arrows": [
+          {
+            "from": {
+              "bond": [
+                1,
+                2
+              ]
+            },
+            "to": {
+              "bond": [
+                1,
+                7
+              ]
+            }
+          }
+        ],
+        "product": "[CH2:7]=[C:1]1[CH+:2][CH:3]=[CH:4][CH:5]=[CH:6]1",
+        "say": "The ring sends a pair of electrons to the empty carbon. The positive charge moves to an ortho carbon."
+      },
+      {
+        "reactant": "[CH2:7]=[C:1]1[CH+:2][CH:3]=[CH:4][CH:5]=[CH:6]1",
+        "arrows": [
+          {
+            "from": {
+              "bond": [
+                3,
+                4
+              ]
+            },
+            "to": {
+              "bond": [
+                2,
+                3
+              ]
+            }
+          }
+        ],
+        "product": "[CH2:7]=[C:1]1[CH:2]=[CH:3][CH+:4][CH:5]=[CH:6]1",
+        "say": "It moves to the para carbon."
+      },
+      {
+        "reactant": "[CH2:7]=[C:1]1[CH:2]=[CH:3][CH+:4][CH:5]=[CH:6]1",
+        "arrows": [
+          {
+            "from": {
+              "bond": [
+                5,
+                6
+              ]
+            },
+            "to": {
+              "bond": [
+                4,
+                5
+              ]
+            }
+          }
+        ],
+        "product": "[CH2:7]=[C:1]1[CH:2]=[CH:3][CH:4]=[CH:5][CH+:6]1",
+        "say": "It ends on the other ortho carbon. The whole ring shares the charge, so this cation is steady even though it is primary."
+      }
+    ]
+  },
+  "molecules": {
+    "hexenol": {
+      "smiles": "C=CC(O)CCC",
+      "iupac_name": "hex-1-en-3-ol"
+    },
+    "benzylol": {
+      "smiles": "OCc1ccccc1",
+      "iupac_name": "phenylmethanol"
+    },
+    "ocresol": {
+      "smiles": "Cc1ccccc1O",
+      "iupac_name": "2-methylphenol"
+    },
+    "mcresol": {
+      "smiles": "Cc1cccc(O)c1",
+      "iupac_name": "3-methylphenol"
+    },
+    "hydroxyester": {
+      "smiles": "COC(=O)CC1CCCCC1O",
+      "iupac_name": "methyl 2-(2-hydroxycyclohexyl)acetate"
+    },
+    "ketoester": {
+      "smiles": "COC(=O)CC1CCCCC1=O",
+      "iupac_name": "methyl 2-(2-oxocyclohexyl)acetate"
+    },
+    "naphenox": {
+      "smiles": "[Na+].[O-]c1ccc([N+](=O)[O-])cc1",
+      "iupac_name": "sodium 4-nitrophenoxide"
+    },
+    "mebr": {
+      "smiles": "CBr",
+      "iupac_name": "bromomethane"
+    },
+    "etbu": {
+      "smiles": "CCOC(C)(C)C",
+      "iupac_name": "2-ethoxy-2-methylpropane"
+    },
+    "butene": {
+      "smiles": "C=CCC",
+      "iupac_name": "but-1-ene"
+    },
+    "mebutanol": {
+      "smiles": "CC(C)C(C)O",
+      "iupac_name": "3-methylbutan-2-ol"
+    },
+    "brmebutane": {
+      "smiles": "CCC(C)(C)Br",
+      "iupac_name": "2-bromo-2-methylbutane"
+    },
+    "bnet": {
+      "smiles": "CCOCc1ccccc1",
+      "iupac_name": "benzyl ethyl ether"
+    },
+    "bni": {
+      "smiles": "ICc1ccccc1",
+      "iupac_name": "iodomethylbenzene"
+    },
+    "oacanis": {
+      "smiles": "COc1ccccc1C(C)=O",
+      "iupac_name": "1-(2-methoxyphenyl)ethanone"
+    },
+    "obrphenol": {
+      "smiles": "Oc1ccccc1Br",
+      "iupac_name": "2-bromophenol"
+    },
+    "natbu": {
+      "smiles": "CC(C)(C)[O-].[Na+]",
+      "iupac_name": "sodium tert-butoxide"
+    },
+    "etcl": {
+      "smiles": "CCCl",
+      "iupac_name": "chloroethane"
+    },
+    "tbucl": {
+      "smiles": "CC(C)(C)Cl",
+      "iupac_name": "2-chloro-2-methylpropane"
+    },
+    "mei": {
+      "smiles": "CI",
+      "iupac_name": "iodomethane"
+    },
+    "chxmgbr": {
+      "smiles": "Br[Mg]C1CCCCC1",
+      "iupac_name": "cyclohexylmagnesium bromide"
+    },
+    "chxmeoh": {
+      "smiles": "OCC1CCCCC1",
+      "iupac_name": "cyclohexylmethanol"
+    },
+    "methanal": {
+      "smiles": "C=O",
+      "iupac_name": "methanal"
+    }
+  },
+  "FILM01": {
+    "title": "Watch the electrons move",
+    "steps": [
+      {
+        "reactant": "[CH3:1][O-:2].[CH3:3][Br:4]",
+        "arrows": [
+          {
+            "from": {
+              "lone_pair": 2
+            },
+            "to": {
+              "atom": 3
+            }
+          },
+          {
+            "from": {
+              "bond": [
+                3,
+                4
+              ]
+            },
+            "to": {
+              "atom": 4
+            }
+          }
+        ],
+        "product": "[CH3:1][O:2][CH3:3].[Br-:4]",
+        "say": "The alkoxide oxygen pushes a lone pair at the carbon, and bromine leaves with its pair. It is all one step, so the carbon must be open: use a 1° halide."
+      }
+    ]
+  },
+  "FILM02": {
+    "title": "Watch the hydrogen shift",
+    "steps": [
+      {
+        "reactant": "[CH3:1][CH+:2][C:3]([H:6])([CH3:4])[CH3:5]",
+        "arrows": [
+          {
+            "from": {
+              "bond": [
+                3,
+                6
+              ]
+            },
+            "to": {
+              "bond": [
+                6,
+                2
+              ]
+            }
+          }
+        ],
+        "product": "[CH3:1][CH:2]([H:6])[C+:3]([CH3:4])[CH3:5]",
+        "say": "H moves over with its pair of electrons. The charge is now on a 3° carbon, which is steadier. Br⁻ joins there, so you get 2-bromo-2-methylbutane."
+      }
+    ]
+  }
+}

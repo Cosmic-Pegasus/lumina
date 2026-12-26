@@ -4,8 +4,8 @@ import reactHooks from 'eslint-plugin-react-hooks'
 import { defineConfig, globalIgnores } from 'eslint/config'
 
 export default defineConfig([
-  // .agents and .claude hold tools for AI assistants, not app code
-  globalIgnores(['dist', '.agents', '.claude']),
+  // .agents and .claude hold tools for AI assistants, launch-film and vesper-reel make videos: not app code
+  globalIgnores(['dist', '.agents', '.claude', 'launch-film', 'vesper-reel']),
   {
     files: ['**/*.{js,jsx,mjs}'],
     extends: [js.configs.recommended],

@@ -1,0 +1,3 @@
+- Film, thread, props, score and sounds: made in code for Vesper. No stock pictures or sounds, no generated images.
+- Screens: Vesper's own site. The lecture, notes, PDF, chat and calendar are illustrations; the 16 February paper is from the site's date list.
+- Type: Archivo, SIL Open Font License (`fonts/OFL-Archivo.txt`). 3D: three.js, MIT. Rendering tools: Lemo-Opuscar.

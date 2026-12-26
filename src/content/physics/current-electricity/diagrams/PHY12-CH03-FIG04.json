@@ -1,0 +1,83 @@
+{
+  "id": "PHY12-CH03-FIG04",
+  "title": "Two cells in series",
+  "alt": "Two cells with internal resistances r1 and r2 are joined end to end between A, B and C, with both positive plates facing A.",
+  "size": [435, 370],
+  "grow": true,
+  "world": {"x": [0, 10], "y": [-6.4, 1.9]},
+  "elements": [
+    {"type": "cell", "from": [0.6, 1], "to": [2.7, 1], "label": "ε_1", "plus": "from", "label_dir": 90},
+    {"type": "resistor", "from": [2.7, 1], "to": [5, 1], "label": "r_1", "label_dir": 90},
+    {"type": "cell", "from": [5, 1], "to": [7.1, 1], "label": "ε_2", "plus": "from", "label_dir": 90},
+    {"type": "resistor", "from": [7.1, 1], "to": [9.4, 1], "label": "r_2", "label_dir": 90},
+    {"type": "point", "at": [0.6, 1], "label": "A", "label_dir": 90},
+    {"type": "point", "at": [5, 1], "label": "B", "label_dir": 90},
+    {"type": "point", "at": [9.4, 1], "label": "C", "label_dir": 90},
+    {"type": "current", "from": [0.6, 1], "to": [0.1, 1], "label": "I", "label_dir": -90, "at": 0.5},
+    {"step": 1, "type": "dimension", "from": [0.6, 1], "to": [5, 1], "offset": -1.15, "label": "V_{AB}"},
+    {"step": 2, "type": "dimension", "from": [5, 1], "to": [9.4, 1], "offset": -1.15, "label": "V_{BC}"},
+    {"step": 3, "type": "dimension", "from": [0.6, 1], "to": [9.4, 1], "offset": -2.05, "label": "V_{AC}"},
+    {
+      "step": 3,
+      "type": "text",
+      "at": [0.6, -2],
+      "text": "One equal cell",
+      "anchor": "start",
+      "role": "muted"
+    },
+    {
+      "step": 3,
+      "type": "cell",
+      "from": [0.6, -3.45],
+      "to": [5, -3.45],
+      "label": "ε_1 + ε_2",
+      "plus": "from",
+      "label_dir": 90
+    },
+    {
+      "step": 3,
+      "type": "resistor",
+      "from": [5, -3.45],
+      "to": [9.4, -3.45],
+      "label": "r_1 + r_2",
+      "label_dir": 90
+    },
+    {"step": 3, "type": "point", "at": [0.6, -3.45], "label": "A", "label_dir": 180},
+    {"step": 3, "type": "point", "at": [9.4, -3.45], "label": "C", "label_dir": 0},
+    {
+      "step": 3,
+      "type": "text",
+      "at": [0.6, -4.45],
+      "text": "If cell 2 is reversed",
+      "anchor": "start",
+      "role": "muted"
+    },
+    {
+      "step": 3,
+      "type": "cell",
+      "from": [0.6, -5.9],
+      "to": [5, -5.9],
+      "label": "ε_1 - ε_2",
+      "plus": "from",
+      "label_dir": 90
+    },
+    {
+      "step": 3,
+      "type": "resistor",
+      "from": [5, -5.9],
+      "to": [9.4, -5.9],
+      "label": "r_1 + r_2",
+      "label_dir": 90
+    },
+    {"step": 3, "type": "point", "at": [0.6, -5.9], "label": "A", "label_dir": 180},
+    {"step": 3, "type": "point", "at": [9.4, -5.9], "label": "C", "label_dir": 0}
+  ],
+  "steps": [
+    {"caption": "The + plate of each cell faces A, and the same current I passes through both."},
+    {"caption": "Across the first cell: V(A) − V(B) = ε₁ − Ir₁."},
+    {"caption": "Across the second cell: V(B) − V(C) = ε₂ − Ir₂."},
+    {
+      "caption": "Add them. One cell of emf ε₁ + ε₂ and resistance r₁ + r₂ does the same job. Reverse cell 2 and its emf is subtracted, but r₂ is still added."
+    }
+  ]
+}

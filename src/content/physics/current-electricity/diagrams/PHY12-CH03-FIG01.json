@@ -1,0 +1,89 @@
+{
+  "id": "PHY12-CH03-FIG01",
+  "title": "Zig-zag path and drift of an electron",
+  "alt": "An electron bounces between fixed positive ions along straight lines from A to B with no field. With a field pointing left, its paths curve and it ends further right, at B prime.",
+  "size": [640, 334],
+  "world": {"x": [0, 10], "y": [-0.2, 4.6]},
+  "elements": [
+    {"type": "charge", "at": [2.3, 3.24], "q": 1, "radius": 7, "label": false},
+    {"type": "charge", "at": [3.7, 0.86], "q": 1, "radius": 7, "label": false},
+    {"type": "charge", "at": [4.8, 3.44], "q": 1, "radius": 7, "label": false},
+    {"type": "charge", "at": [6.3, 1.46], "q": 1, "radius": 7, "label": false},
+    {"type": "polyline", "points": [[1.1, 1.5], [2.4, 3], [3.8, 1.1], [4.9, 3.2], [6.4, 1.7], [7.6, 3]]},
+    {"type": "point", "at": [1.1, 1.5], "label": "A", "label_dir": 180},
+    {"type": "point", "at": [7.6, 3], "label": "B", "label_dir": 90},
+    {
+      "step": 1,
+      "type": "vector",
+      "from": [9.6, 4.3],
+      "to": [7.4, 4.3],
+      "label": "\\vec{E}",
+      "label_dir": -90,
+      "label_at": "mid"
+    },
+    {"step": 1, "type": "charge", "at": [2.82, 3.24], "q": 1, "radius": 7, "label": false},
+    {"step": 1, "type": "charge", "at": [4.56, 0.86], "q": 1, "radius": 7, "label": false},
+    {"step": 1, "type": "charge", "at": [5.96, 3.44], "q": 1, "radius": 7, "label": false},
+    {"step": 1, "type": "charge", "at": [7.82, 1.46], "q": 1, "radius": 7, "label": false},
+    {
+      "step": 1,
+      "type": "curve",
+      "x": "1.1 + 1.3*t + 0.3*t^2",
+      "y": "1.5 + 1.5*t",
+      "t": [0, 1],
+      "style": "component"
+    },
+    {
+      "step": 1,
+      "type": "curve",
+      "x": "2.7 + 1.4*t + 0.34*t^2",
+      "y": "3 + -1.9*t",
+      "t": [0, 1],
+      "style": "component"
+    },
+    {
+      "step": 1,
+      "type": "curve",
+      "x": "4.44 + 1.1*t + 0.3*t^2",
+      "y": "1.1 + 2.1*t",
+      "t": [0, 1],
+      "style": "component"
+    },
+    {
+      "step": 1,
+      "type": "curve",
+      "x": "5.84 + 1.5*t + 0.36*t^2",
+      "y": "3.2 + -1.5*t",
+      "t": [0, 1],
+      "style": "component"
+    },
+    {
+      "step": 1,
+      "type": "curve",
+      "x": "7.7 + 1.2*t + 0.3*t^2",
+      "y": "1.7 + 1.3*t",
+      "t": [0, 1],
+      "style": "component"
+    },
+    {"step": 1, "type": "point", "at": [9.2, 3], "label": "B′", "label_dir": 90},
+    {
+      "step": 2,
+      "type": "vector",
+      "from": [7.6, 2.55],
+      "to": [9.2, 2.55],
+      "style": "force",
+      "label": "\\vec{v}_d",
+      "label_dir": -90,
+      "label_at": "mid"
+    }
+  ],
+  "steps": [
+    {
+      "caption": "No field: the electron goes in straight lines between collisions with fixed ions, from A to B."
+    },
+    {
+      "caption": "Field E to the left: the force on an electron is to the right, so each path bends right and it reaches B′ instead (dashed)."
+    },
+    {"caption": "The extra shift from B to B′ is the drift. It is opposite to E."}
+  ]
+}

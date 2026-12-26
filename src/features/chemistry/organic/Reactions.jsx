@@ -5,7 +5,7 @@ import { T } from '../ChemBits';
 import { tidyName } from '../chemNames';
 import { chainOf, rankOf, resonanceOf, shortId } from '../chemOrganic';
 import { Say } from '../Pieces';
-import { Resonance } from './Mechanism';
+import { MechanismPlayer, Resonance } from './Mechanism';
 import { Mol, MolRow, Reaction, drawingsOf, nameOf, useChapter } from './Molecule';
 import { Ladder } from './Pictures';
 import { SCENES } from './Scenes';
@@ -25,17 +25,23 @@ export function Ranking({ card, ids }) {
       {ids.map((m, i) => (
         <li key={m}>
           <span className="om-end">{i === 0 ? r.first : i === ids.length - 1 ? r.last : ''}</span>
-          <Mol id={m} />
+          <Mol id={m} tight />
         </li>
       ))}
     </ol>
   );
 }
 
+/** Resonance forms, or, for a FILM, the reaction itself, one push of electrons at a time. */
+export function Drawn({ id }) {
+  const m = drawingsOf(useChapter().chapterId).mechanisms[id];
+  return /^FILM/.test(id) ? <MechanismPlayer id={id} steps={m.say.map((say) => ({ say }))} /> : <Resonance id={id} />;
+}
+
 export function Extra({ card }) {
   const data = useChapter();
   const { mechanisms } = drawingsOf(data.chapterId);
-  return resonanceOf(card, data).filter((r) => mechanisms[r]).map((r) => <Help key={r} ask={mechanisms[r].title}><Resonance id={r} /></Help>);
+  return resonanceOf(card, data).filter((r) => mechanisms[r]).map((r) => <Help key={r} ask={mechanisms[r].title}><Drawn id={r} /></Help>);
 }
 
 /** One arrow. The reagent stays hidden until the student has named it. */

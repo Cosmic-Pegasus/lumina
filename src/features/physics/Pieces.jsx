@@ -15,14 +15,14 @@ import { paint } from './live/kit';
 
 /* ── Lines ── */
 
-/** "(r < R)" and "⇒ …" may also move to the next line. */
-const ASIDE = /\\ (?=\(r |\(r<|\(r\\)|\\ (?=\\Rightarrow)/;
+/** "(r < R)", "⇒ …" and a closing "(words)" may also move to the next line. */
+const ASIDE = /\\ (?=\(r |\(r<|\(r\\)|\\ (?=\\Rightarrow)|\\;\s*(?=\(\\text\{[^{}]*\}\)\s*$)/;
 
 /** One line of maths. It turns at "=" when there is no room, and only then gets smaller. */
 export function Line({ latex, big = false }) {
   return (
     <Fit as="span" least={0.5} className={`px-ln ${big ? 'is-big' : ''}`}>
-      {turns(String(latex || '')).flatMap((p) => p.split(ASIDE)).map((p, i, all) => <span key={i} className={`px-turn ${/\\quad\s*$/.test(p) ? 'is-gap' : /^(\(r|\\Rightarrow)/.test(all[i + 1] || '') ? 'is-near' : ''}`}><Tex display>{`${i ? '{}' : ''}${paint(p.replace(/\\\s*$/, ''))}`}</Tex></span>)}
+      {turns(String(latex || '')).flatMap((p) => p.split(ASIDE)).map((p, i, all) => <span key={i} className={`px-turn ${/\\quad\s*$/.test(p) ? 'is-gap' : /^(\(r|\(\\text|\\Rightarrow)/.test(all[i + 1] || '') ? 'is-near' : ''}`}><Tex display>{`${i ? '{}' : ''}${paint(p.replace(/\\\s*$/, ''))}`}</Tex></span>)}
     </Fit>
   );
 }
@@ -36,12 +36,12 @@ const TAIL = /^(.*?[^\s;,].*?)(\\text\{ [^}]{6,}\}.*)$/;
 export function Written({ latex, big }) {
   const s = String(latex || '');
   if (/\$/.test(s)) return <p className="px-say"><PhysicsText text={s} /></p>;
-  if (isSentence(s)) return <p className="px-say"><PhysicsText text={latexToMixed(s).mixed} /></p>;
+  if (isSentence(s)) return <p className="px-say"><PhysicsText text={latexToMixed(paint(s)).mixed} /></p>;
   // "a = b \quad c = d" and "(a) … \quad (b) …" are separate statements
   const parts = s.split(/[,;]?\s*\\q?quad(?![a-z])\s*/).filter((p) => p.trim());
   return parts.map((p, i) => {
     const [, head, tail] = TAIL.exec(p) || [null, p];
-    return <React.Fragment key={i}><Line latex={head} big={big} />{tail && <p className="px-say is-tail"><PhysicsText text={latexToMixed(tail).mixed.trim()} /></p>}</React.Fragment>;
+    return <React.Fragment key={i}><Line latex={head} big={big} />{tail && <p className="px-say is-tail"><PhysicsText text={latexToMixed(paint(tail)).mixed.trim()} /></p>}</React.Fragment>;
   });
 }
 
@@ -108,7 +108,7 @@ export function KeyWords({ text, keys }) {
     rest = rest.slice(i + k.length);
   });
   parts.push(rest);
-  return <Note><p className="gd-exact">{parts.map((p, i) => (typeof p === 'string' ? <PhysicsText key={i} text={p} /> : <mark key={i}>{p.k}</mark>))}</p></Note>;
+  return <Note><p className="gd-exact">{parts.map((p, i) => (typeof p === 'string' ? <PhysicsText key={i} text={p} /> : <mark key={i}><PhysicsText text={p.k} /></mark>))}</p></Note>;
 }
 
 /* ── Pictures ── */
